@@ -973,7 +973,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.mull_rollouts = mull_rollouts
         self.mull_turns = mull_turns
         self.ink_search = ink_search
-        self.mull = mull   # "model" (learned, default) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
+        self.mull = mull   # "model" (learned, default) | "model-blind" | "duels" (real players, duels.ink) | "checklist" (old rules) | sim | keep7 | ...
         self.extra_turns = extra_turns
         self.top_k = top_k
         self.samples = samples
@@ -1108,6 +1108,8 @@ class LookaheadPolicy(GreedyPolicy):
             return []
         if self.mull in ("model", "model-blind"):
             return model_mulligan(self, g, p, hand, blind=(self.mull == "model-blind"))
+        if self.mull == "duels":
+            return duels_mulligan(self, g, p, hand)
         if self.mull == "learned":
             # opening-hand win-rate differences measured in keep-7 games for this matchup
             # (analyze_openers.py): bottom cards that clearly lose when in the opener
@@ -1202,6 +1204,18 @@ def model_mulligan(policy, g, p, hand, blind=False):
     opp = None if blind else known_opp_deck(policy)
     ids = [g.c(u).def_id for u in hand]
     back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp, rng=policy.rng)
+    return [hand[i] for i in back]
+
+
+def duels_mulligan(policy, g, p, hand):
+    """Keep what real duels.ink players keep with this deck (lorcana/duels_mulligan.py), on the play or
+    on the draw. Decks without duels.ink data fall back to the learned model."""
+    from . import duels_mulligan as DM
+    me = g.players[p]
+    deck = DM.deck_key([g.c(u).def_id for u in me.deck + hand])
+    back = DM.choose_bottom([g.c(u).def_id for u in hand], deck, g.first == p) if deck else None
+    if back is None:
+        return model_mulligan(policy, g, p, hand)
     return [hand[i] for i in back]
 
 
