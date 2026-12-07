@@ -35,6 +35,28 @@ DEFAULT_W = load_weights()
 W = dict(DEFAULT_W)
 
 
+# Circle of Life (Emerald/Amber) combo pieces
+MMS, WITHER, CIRCLE, PHILLIP, CHART_TOPPER = "10-97", "13-101", "9-26", "9-73", "9-77"
+COMBO_SETUP = {MMS, WITHER, CIRCLE}
+COMBO_PAYOFF = {WITHER, CIRCLE, PHILLIP, MMS}
+
+
+def _act_card(g, a):
+    if a[0] in ("play", "sing", "shift"):
+        return g.c(a[1]).def_id
+    return None
+
+
+def is_combo_setup(g, a):
+    """Actions whose payoff usually comes from the next action this turn:
+    Malicious, Mean, and Scary (damage everything) -> To Wither a Flower / Prince Phillip,
+    To Wither a Flower -> Prince Phillip, Circle of Life -> reanimated Phillip,
+    Max Goof Chart Topper quest -> replayed song from discard."""
+    if _act_card(g, a) in COMBO_SETUP:
+        return True
+    return a[0] == "quest" and g.c(a[1]).def_id == CHART_TOPPER
+
+
 def char_value(g, u, h=0.0):
     c = g.c(u)
     d = c.d
@@ -47,8 +69,6 @@ def char_value_static(d):
     """Value of a card definition independent of board state (for hand decisions)."""
     if d.type == "character":
         return 1.6 * d.lore + 0.35 * d.strength + 0.35 * d.willpower + 0.2 * d.cost
-    if d.song:
-        return 2.4 + 0.3 * d.cost   # songs are usually played for free by a singer
     return 1.0 + 0.3 * d.cost
 
 
@@ -155,7 +175,13 @@ def evaluate(g, p, mover=None):
 class GreedyPolicy:
     name = "greedy"
 
-    def __init__(self, seed=None, w=None):
+    # Optional AI upgrades (see README "AI features"); empty = original AI.
+    ALL_FEATURES = ("song_ink", "circle_discard", "combo", "combo_ink")
+    ROUND2_FEATURES = ALL_FEATURES + ("ink_more", "mull_fix")
+
+    def __init__(self, seed=None, w=None, feat=()):
+        self.feat = (set(self.ALL_FEATURES) if feat == "all" else
+                     set(self.ROUND2_FEATURES) if feat == "round2" else set(feat))
         self.rng = random.Random(seed)
         self.simulating = False
         self.w = dict(DEFAULT_W, **(w or {}))
@@ -191,15 +217,17 @@ class GreedyPolicy:
             seen.add(D(u).id)
         kept = [u for u in hand if u not in back]
         inkables = [u for u in kept if D(u).inkable]
-        early = [u for u in kept if D(u).cost <= 3 and D(u).type == "character"]
+        early = [u for u in kept if D(u).cost <= 3 and (D(u).type == "character" or "mull_fix" in self.feat)]
         if len(inkables) < 3:
             for u in kept:
                 if not D(u).inkable and D(u).cost >= 2:
                     back.add(u)
         if not early or (on_play and len(early) < 2 and not any(D(u).cost <= 2 for u in early)):
-            for u in kept:
-                if D(u).cost >= 4:
-                    back.add(u)
+            big = [u for u in kept if D(u).cost >= 4]
+            if "mull_fix" in self.feat and big:
+                big.remove(min(big, key=lambda u: D(u).cost))   # keep the cheapest 4+ card
+            for u in big:
+                back.add(u)
         return list(back)
 
     # ---- main phase
@@ -220,6 +248,38 @@ class GreedyPolicy:
         return best
 
     def score_action(self, g, p, a):
+        sc = self._score_single(g, p, a)
+        if "combo" in self.feat and is_combo_setup(g, a):
+            sc = max(sc, self._score_combo(g, p, a))
+        return sc
+
+    def _score_combo(self, g, p, a):
+        """Best score of `a` followed by one combo payoff action this turn."""
+        h = g.clone()
+        h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
+        prev = self.simulating
+        self.simulating = True
+        try:
+            try:
+                h.do(a)
+            except GameOver:
+                return evaluate(h, p)
+            best = -1e18
+            for b in h.legal_actions():
+                if _act_card(h, b) not in COMBO_PAYOFF:
+                    continue
+                k = h.clone()
+                k.policies = h.policies
+                try:
+                    k.do(b)
+                except GameOver:
+                    pass
+                best = max(best, evaluate(k, p))
+            return best
+        finally:
+            self.simulating = prev
+
+    def _score_single(self, g, p, a):
         h = g.clone()
         h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
         prev = self.simulating
@@ -247,6 +307,9 @@ class GreedyPolicy:
             big = [D(u).cost for u in hand if not D(u).song and D(u).cost > ink_now]
             if big and len(hand) >= 2:
                 cap = max(cap, min(max(big), 9))
+        if "ink_more" in self.feat and max_cost > ink_now and len(hand) >= 2:
+            stop_early = False   # keep inking toward an expensive card in hand (Phillip 9, Circle of Life 8)
+            cap = max(cap, min(max_cost, 9))
         if ink_now >= cap or stop_early:
             rest = [a for a in actions if a[0] != "ink"]
             if rest:
@@ -264,10 +327,21 @@ class GreedyPolicy:
         def keep_value(u):
             d = D(u)
             v = char_value_static(d)
+            if d.song and "song_ink" in self.feat:
+                v = 2.4 + 0.3 * d.cost   # songs are usually played for free by a singer
             if u in needed:
                 v += 4
             if d.evasive or d.bodyguard:
                 v += 1.0
+            ids = {D(h).id for h in hand if h != u}
+            if "combo_ink" not in self.feat:
+                return v
+            if d.id in (PHILLIP, CIRCLE):
+                v += 4.0
+            if d.id == MMS:
+                v += 3.0 if (ids & {WITHER, PHILLIP, CIRCLE}) else 2.0
+            if d.id == WITHER and (ids & {MMS}):
+                v += 1.5
             dup = sum(1 for h in hand if D(h).id == d.id)
             v -= 0.8 * (dup - 1)
             if d.cost > ink_now + 4:
@@ -323,7 +397,7 @@ class GreedyPolicy:
         if kind == "discard_own":
             # with Circle of Life in hand, a big character in the discard is a free reanimation target
             hand = g.players[p].hand
-            if any(g.c(u).def_id == "9-26" for u in hand):
+            if "circle_discard" in self.feat and any(g.c(u).def_id == "9-26" for u in hand):
                 big = [u for u in options if g.c(u).d.type == "character" and g.c(u).d.cost >= 7]
                 if big:
                     return max(big, key=lambda u: g.c(u).d.cost)
@@ -460,8 +534,8 @@ class LookaheadPolicy(GreedyPolicy):
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
-                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0):
-        super().__init__(seed, w)
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, feat=()):
+        super().__init__(seed, w, feat)
         self.combos = combos
         self.combo_margin = combo_margin
         self.stop_cont = stop_cont
@@ -596,7 +670,7 @@ class LookaheadPolicy(GreedyPolicy):
         rng = random.Random(seed) if seed is not None else self.rng
         h = g.clone()
         determinize(h, p, rng)
-        greedy = GreedyPolicy(rng.random(), self.w)
+        greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
         greedy.simulating = True
         h.policies = [greedy, greedy]
         prev = self.simulating

@@ -38,13 +38,17 @@ Summary table: `results/summary-going-second-runs.csv`. Head-to-head AI test res
 
 ## Results: Porfiry vs Worlds 2026 #1 Emerald/Amber "Circle of Life"
 
-| Run | AI | Games | Porfiry win rate |
-| --- | --- | --- | --- |
-| Alternating first player | look-ahead, both sides (`all_challenges`, `top_k` 6, `samples` 4) | 1,000 | 67.8% ± 2.9 (67.4% first, 68.2% second) |
+![Win rate by AI version](results/charts/porfiry-vs-circle-of-life-win-rates.png)
 
-Saved in `results/porfiry-vs-circle-of-life-1000.jsonl`. The AI plays the Emerald/Amber combo (Malicious, Mean,
-and Scary or To Wither a Flower into Prince Phillip, often reanimated by Circle of Life) far less than a strong
-human would, so treat this number as an upper bound for Porfiry.
+| Run | AI | Games | Porfiry win rate (95%) | First / second |
+| --- | --- | --- | --- | --- |
+| First AI | look-ahead both sides (`all_challenges`, `top_k` 6, `samples` 4) | 1,000 | 67.8% ± 2.9 | 67.4% / 68.2% |
+| Round 1 upgrade | + `feat: "all"` both sides (combos, combo-piece inking), Circle of Life `race` 5.5 | 5,000 | 68.0% ± 1.3 | 65.7% / 70.4% |
+| Round 2 upgrade | + `feat: "round2"` (ink past 7 toward big cards, steadier mulligans) | 750 (stopped early) | 64.8% ± 3.4 | not recorded |
+
+A/B screening runs for each AI change are in `results/experiments/`; none moved the win rate past noise.
+Logged-game analysis scripts and a 120-game sample are in `results/analysis/`. The AI still plays the
+Emerald/Amber combo less often than a strong human would, so treat these numbers as an upper bound for Porfiry.
 
 ## AI upgrade round 3 (2026-12-07): 100-game multi-deck sim
 
