@@ -137,13 +137,9 @@ def evaluate(g, p, mover=None):
         s += v
     for u in g.chars(o):
         v = char_value(g, u, h)
-<<<<<<< HEAD
         if we_move and W.get("opp_threat", 0) and threatened(g, u):
             v *= W["opp_threat"]
-        c = g.c(u)
-=======
         c = g.cr(u)
->>>>>>> origin/claude/project-thread-atzq2v
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
             v += W["shield"]
         s -= W["opp_mult"] * v
