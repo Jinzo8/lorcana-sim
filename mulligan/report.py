@@ -41,8 +41,8 @@ def mull_stats(deck, opp, first, hands, rng):
         gain += v - HandModel(deck, opp).win_prob(hand, first)
         for c in set(hand):
             seen[c] += 1
-        for i in set(back):
-            bottomed[hand[i]] += 1
+        for c in {hand[i] for i in back}:
+            bottomed[c] += 1
     return sent, {c: 100 * bottomed[c] / seen[c] for c in seen}, 100 * gain / hands
 
 
@@ -61,9 +61,9 @@ def main():
         L.append("| Card | Cost | Ink | On the play | On the draw | Sent back (play/draw) |")
         L.append("| --- | --- | --- | --- | --- | --- |")
         st = {f: mull_stats(deck, None, f, a.mull_hands, rng) for f in (1, 0)}
-        for c in sorted(kv[1], key=lambda c: -(kv[1][c] + kv[0][c])):
+        for c in sorted(kv[1], key=lambda c: -(kv[1][c] + kv[0].get(c, 0))):
             d = CARDS[c]
-            L.append(f"| {d.full_name} | {d.cost} | {'yes' if d.inkable else 'no'} | {kv[1][c]:+.1f} | {kv[0][c]:+.1f} | "
+            L.append(f"| {d.full_name} | {d.cost} | {'yes' if d.inkable else 'no'} | {kv[1][c]:+.1f} | {kv[0].get(c, 0):+.1f} | "
                      f"{st[1][1].get(c, 0):.0f}% / {st[0][1].get(c, 0):.0f}% |")
         for f in (1, 0):
             s, _, g = st[f]
@@ -76,6 +76,8 @@ def main():
             kvo = {f: keep_values(deck, opp, f, a.hands // 2, rng) for f in (1, 0)}
             diffs = []
             for c in kvo[1]:
+                if c not in kvo[0] or c not in kv[0] or c not in kv[1]:
+                    continue
                 o = (kvo[1][c] + kvo[0][c]) / 2
                 b = (kv[1][c] + kv[0][c]) / 2
                 if abs(o - b) >= 2:

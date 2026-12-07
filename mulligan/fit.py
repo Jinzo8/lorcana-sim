@@ -91,7 +91,7 @@ def main():
         mlam_scores = {}
         oi = np.array([o for _, o, *_ in rs])
         pen2 = np.ones(len(names))
-        for ml in (10, 30, 100, 300):
+        for ml in (30, 100, 300, 1000, 3000, 1e6):
             tot, n = 0.0, 0
             for q in opps:
                 m = oi == q

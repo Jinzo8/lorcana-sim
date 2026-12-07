@@ -179,7 +179,7 @@ class GreedyPolicy:
             for u in kept:
                 if D(u).cost >= 4:
                     back.add(u)
-        return list(back)
+        return [u for u in hand if u in back]   # hand order: set order varies between Python builds
 
     # ---- main phase
     def choose_action(self, g, p, actions):
