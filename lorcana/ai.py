@@ -554,6 +554,8 @@ class LookaheadPolicy(GreedyPolicy):
                                 rollouts=self.mull_rollouts, turns=self.mull_turns)
         if self.mull == "keep7":
             return []
+        if self.mull in ("model", "model-blind"):
+            return model_mulligan(self, g, p, hand, blind=(self.mull == "model-blind"))
         if self.mull == "learned":
             # opening-hand win-rate differences measured in keep-7 games for this matchup
             # (analyze_openers.py): bottom cards that clearly lose when in the opener
@@ -612,6 +614,24 @@ PORFIRY_VS_AMBER_STEEL_OPENERS = {
     "10-235": -1.3, "10-207": -1.3, "14-14": -4.3, "11-10": -4.9, "10-D23-14": -6.1,
     "14-206": -9.4, "14-16": -9.9,
 }
+
+# --------------------------------------------------------------- learned mulligan (lorcana/mulligan.py)
+def model_mulligan(policy, g, p, hand, blind=False):
+    """Bottom what the per-deck opening-hand model says to; falls back to the checklist for unknown decks."""
+    from . import mulligan as M
+    me, o = g.players[p], g.opp(p)
+    mine = [g.c(u).def_id for u in me.deck + hand]
+    deck = M.deck_key(mine)
+    if deck is None or deck not in M.load_models():
+        return GreedyPolicy.mulligan(policy, g, p, hand)
+    opp = None
+    if not blind:   # games 2-3 of a match: we know what the opponent plays
+        pl = g.players[o]
+        opp = M.deck_key([g.c(u).def_id for u in pl.deck + pl.hand + pl.play])
+    ids = [g.c(u).def_id for u in hand]
+    back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp, rng=policy.rng)
+    return [hand[i] for i in back]
+
 
 # --------------------------------------------------------------- simulation mulligan
 BLIND_POOL = ["amber-steel-worlds", "lilo-stitch-songs", "porfiry"]   # decks we might face in game 1
