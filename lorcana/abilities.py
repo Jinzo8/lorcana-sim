@@ -3,6 +3,8 @@
 Every function takes the Game as first argument. Card ids match cards.py.
 """
 
+from . import generic as G
+
 LEAD_DETECTIVE = "10-235"
 
 
@@ -23,7 +25,12 @@ def _lead_detective_active(g, uid):
 
 def challenger_bonus(g, uid):
     c = g.cr(uid)
-    return c.d.challenger + c.tmp.get("challenger", 0)
+    n = c.d.challenger + c.tmp.get("challenger", 0)
+    if c.mods or len(c.tmp) > 1:
+        n += G.temp_total(c, "kw:challenger")
+    if g.aura_ids:
+        n += G.static_total(g, uid, "kw:challenger")
+    return n
 
 
 def strength(g, uid, challenging=False):
@@ -31,6 +38,8 @@ def strength(g, uid, challenging=False):
     s = c.d.strength + c.tmp.get("str", 0)
     if c.mods:
         s += sum(m[1] for m in c.mods if m[0] == "str")
+    if g.aura_ids:
+        s += G.static_total(g, uid, "str")
     if challenging:
         s += challenger_bonus(g, uid)
     return max(0, s)
@@ -41,6 +50,10 @@ def willpower(g, uid):
     c = cards[uid]
     d = c.d
     w = d.willpower
+    if c.tmp or c.mods:
+        w += G.temp_total(c, "wp")
+    if g.aura_ids:
+        w += G.static_total(g, uid, "wp")
     if c.zone == "play" and "amber" in d.colors:
         for u in g.players[c.owner].play:
             o = cards[u]
@@ -83,6 +96,10 @@ def can_play_char(g, p, uid):
 def lore_value(g, uid):
     c = g.cards[uid]
     n = c.d.lore
+    if c.tmp or c.mods:
+        n += G.temp_total(c, "lore")
+    if g.aura_ids:
+        n += G.static_total(g, uid, "lore")
     if c.damage == 0 and c.def_id not in ("11-2", "14-89"):
         return max(0, n)   # fast path: none of the modifiers below can apply
     if c.def_id == "11-2" and any(g.cr(u).d.name == "Stitch" or "Stitch" in g.cr(u).d.name.split(" & ")
@@ -98,6 +115,10 @@ def lore_value(g, uid):
 def resist(g, uid):
     c = g.cr(uid)
     r = c.d.resist
+    if c.tmp or c.mods:
+        r += G.temp_total(c, "kw:resist")
+    if g.aura_ids:
+        r += G.static_total(g, uid, "kw:resist")
     if _lead_detective_active(g, uid):
         r += 2
     if c.def_id == "11-191" and not g.players[c.owner].hand:
@@ -105,9 +126,18 @@ def resist(g, uid):
     return r
 
 
+def _kw(g, uid, kw):
+    c = g.cards[uid]
+    if getattr(c.d, kw):
+        return True
+    if not c.tmp and not c.mods and not g.aura_ids:
+        return False
+    return G.granted(g, uid, kw)
+
+
 def has_support(g, uid):
     c = g.cr(uid)
-    if c.d.support:
+    if _kw(g, uid, "support"):
         return True
     if c.def_id == "14-RPH-5" and _others_with_class(g, c.owner, "Detective", exclude=uid):
         return True
@@ -115,35 +145,63 @@ def has_support(g, uid):
 
 
 def has_alert(g, uid):
-    return g.cr(uid).d.alert or _lead_detective_active(g, uid)
+    return _kw(g, uid, "alert") or _lead_detective_active(g, uid)
 
 
 def has_evasive(g, uid):
-    return g.cr(uid).d.evasive
+    return _kw(g, uid, "evasive")
 
 
 def has_rush(g, uid):
-    return g.cr(uid).d.rush
+    return _kw(g, uid, "rush")
 
 
 def has_ward(g, uid):
-    return g.cr(uid).d.ward
+    return _kw(g, uid, "ward")
 
 
 def has_bodyguard(g, uid):
-    return g.cr(uid).d.bodyguard
+    return _kw(g, uid, "bodyguard")
 
 
 def has_reckless(g, uid):
-    return g.cr(uid).d.reckless
+    return _kw(g, uid, "reckless")
 
 
 def can_challenge_ready(g, uid):
-    return g.cr(uid).tmp.get("challenge_ready", False)
+    c = g.cr(uid)
+    if c.tmp.get("challenge_ready", False):
+        return True
+    return not c.d.handwritten and G.flag(g, uid, "challenge_ready")
+
+
+def _gen_flag(g, uid, name):
+    c = g.cards[uid]
+    if c.d.handwritten and not c.tmp and not c.mods:
+        return False
+    return G.flag(g, uid, name)
+
+
+def can_quest(g, uid):
+    return not _gen_flag(g, uid, "cant_quest")
+
+
+def can_challenge(g, uid):
+    return not _gen_flag(g, uid, "cant_challenge")
+
+
+def can_be_challenged(g, uid, attacker=None):
+    return not _gen_flag(g, uid, "cant_be_challenged")
 
 
 def can_ready(g, uid):
     c = g.cr(uid)
+    if c.d.type == "item" and g.aura_ids is not None:
+        for u in g.players[1 - c.owner].play:
+            if g.cards[u].def_id == "12-124" and g.cards[u].d.type == "character":   # Vincenzo: NEUTRALIZE
+                return False
+    if (c.mods or not c.d.handwritten) and _gen_flag(g, uid, "cant_ready"):
+        return False
     if c.def_id == "10-173" and len(g.players[c.owner].hand) >= 3:   # Goliath: STONE BY DAY
         return False
     return True
@@ -151,6 +209,8 @@ def can_ready(g, uid):
 
 def cost_modifier(g, p, uid):
     c = g.cr(uid)
+    if not c.d.handwritten:
+        return G.cost_mod(g, p, uid)
     if c.def_id == "11-25" and p != g.first and g.players[p].turns_taken == 1:  # Angel: UNDERDOG
         return -1
     if c.def_id == "11-3" and _has_named(g, p, "Lilo"):   # Pudge: GOOD FRIEND
@@ -218,6 +278,9 @@ def on_play(g, uid, shifted=False):
     o = g.opp(p)
     pl = g.players[p]
     did = c.def_id
+    if not c.d.handwritten:
+        G.on_play(g, uid, shifted)
+        return
 
     if did == "14-16":      # Elisa Maza: FOLLOW THE TRAIL
         if _others_with_class(g, p, "Detective", exclude=uid):

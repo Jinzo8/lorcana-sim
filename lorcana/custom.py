@@ -1,0 +1,146 @@
+"""Hand-written abilities for Core cards whose text the parser can't handle (mostly cards from top decks).
+
+CUSTOM[def_id] maps the start of an ability's text to replacement Ability object(s). Effects are the same
+tuples generic.py runs; ("py", fn) calls fn(g, src, p, ctx) for anything bespoke.
+"""
+from .textparse import Ability
+
+
+def A(trigger, effects, name="", text="", **kw):
+    return Ability(name=name, trigger=trigger, effects=effects, text=text or name, **kw)
+
+
+def py(fn):
+    return ("py", fn)
+
+
+# ---------------------------------------------------------------- Aladdin & Genie - Mischievous Pals
+def _sleight_of_hand(g, src, p, ctx):
+    """Put any number of cards from hand on the bottom, draw that many plus 1. AI: bottom uninkable cards
+    it can't cast soon and extra copies of expensive cards."""
+    pl = g.players[p]
+    ink = len(pl.inkwell)
+    bottom = [u for u in pl.hand if g.cr(u).d.cost > ink + 3]
+    for u in bottom:
+        pl.hand.remove(u)
+        g.c(u).zone = "deck"
+        pl.deck.append(u)
+    g.draw(p, len(bottom) + 1)
+
+
+# ---------------------------------------------------------------- Belle - Snowfield Strategist
+def _winter_stockpile(g, src, p, ctx):
+    for u in ctx.get("prev", []):
+        if g.cr(u).zone == "discard" and g.cr(u).owner == p:
+            g.move(u, "inkwell")
+            g.c(u).exerted = True
+
+
+# ---------------------------------------------------------------- Hades - Looking for a Deal
+def _hades_deal(g, src, p, ctx):
+    o = g.opp(p)
+    from .abilities import choosable
+    opts = choosable(g, p, g.chars(o))
+    if not opts:
+        return
+    t = g.ask(p, "debuff", opts, may=True)
+    if t is None:
+        return
+    from .ai import char_value
+    # opponent tucks it if it's worth more than 2 of our cards
+    if char_value(g, t) > 2 * 1.2:
+        for x in g.cr(t).under:
+            g.move(x, "discard")
+        g.c(t).under = []
+        g.move(t, "deck")
+        g.put_bottom(o, [t])
+        g.log(f"  P{o} puts {g.name(t)} on the bottom of their deck")
+    else:
+        g.draw(p, 2)
+
+
+# ---------------------------------------------------------------- Priscilla - Efficient Clerk
+def _filing_system(g, src, p, ctx):
+    pl = g.players[p]
+    top = pl.deck[:2]
+    if not top:
+        return
+    keep = g.ask(p, "look_take", top, allow_none=False) or top[0]
+    g.move(keep, "hand")
+    for u in top:
+        if u != keep:
+            g.move(u, "inkwell")
+            g.c(u).exerted = True
+
+
+# ---------------------------------------------------------------- Retro Evolution Device
+def _turn_into_dinosaur(g, src, p, ctx):
+    mine = g.chars(p)
+    if not mine:
+        return
+    pl = g.players[p]
+    # banish our cheapest character that has a better upgrade in hand
+    best = None
+    for u in mine:
+        cap = g.cr(u).d.cost + 2
+        ups = [h for h in pl.hand if g.cr(h).d.type == "character" and g.cr(h).d.cost <= cap]
+        if ups:
+            up = max(ups, key=lambda h: g.cr(h).d.cost)
+            gain = g.cr(up).d.cost - g.cr(u).d.cost
+            if best is None or gain > best[0]:
+                best = (gain, u, up)
+    if best is None:
+        u = min(mine, key=lambda x: g.cr(x).d.cost)
+        g.banish(u)
+        return
+    _, u, up = best
+    g.banish(u)
+    if g.cr(up).zone == "hand":
+        g.play_for_free(p, up)
+
+
+# ---------------------------------------------------------------- Taran - Magically Armed
+def _weaken_cauldron(g, src, p, ctx):
+    o = g.opp(p)
+    pool = g.players[o].discard
+    for _ in range(2):
+        chars = [u for u in pool if g.cr(u).d.type == "character"]
+        pick = max(chars or pool, key=lambda u: g.cr(u).d.cost, default=None)
+        if pick is None:
+            return
+        g.move(pick, "deck")
+        g.put_bottom(o, [pick])
+
+
+# ---------------------------------------------------------------- The Leviathan - Guardian of Atlantis
+def _its_a_machine(g, src, p, ctx):
+    if g.players[p].discarded_turn < 2:
+        return
+    from .abilities import choosable
+    from .ai import char_value
+    o = g.opp(p)
+    opts = sorted(choosable(g, p, g.chars(o)), key=lambda u: -char_value(g, u))
+    budget = 10
+    for u in opts:
+        s = g.strength(u)
+        if s <= budget:
+            budget -= s
+            g.banish(u)
+
+
+CUSTOM = {
+    "13-59": {"SLEIGHT OF HAND": A(("play",), [py(_sleight_of_hand)], "SLEIGHT OF HAND")},
+    "11-158": {"WINTER STOCKPILE": A(("your_banished",), [py(_winter_stockpile)], "WINTER STOCKPILE")},
+    "10-56": {"WHAT D'YA SAY?": A(("play",), [py(_hades_deal)], "WHAT D'YA SAY?")},
+    "14-148": {"Filing System": A(("quest",), [py(_filing_system)], "Filing System")},
+    "11-100": {"TURN INTO DINOSAUR": A(("activated",), [py(_turn_into_dinosaur)], "TURN INTO DINOSAUR",
+                                       cost={"exert": True, "ink": 1, "needs_char": True})},
+    "11-44": {"WEAKEN THE CAULDRON": A(("play",), [py(_weaken_cauldron)], "WEAKEN THE CAULDRON")},
+    "12-125": {"IT'S A MACHINE!": A(("play",), [py(_its_a_machine)], "IT'S A MACHINE!")},
+    # Morph - Little Imitator (any character can shift onto it) and Vincenzo Santorini (opposing items
+    # don't ready) are handled in engine.legal_actions / abilities.can_ready.
+    "13-57": {"ADVANCED MIMICRY": A(("static",), [("flag", "shift_onto_any", None)], "ADVANCED MIMICRY")},
+    "12-124": {"NEUTRALIZE": A(("static",), [("flag", "opp_items_no_ready", None)], "NEUTRALIZE")},
+    # The Torn Corner: 'Mend the Photo' (play from discard when milled) is not modelled
+    "14-133": {"Mend the Photo": []},
+}
