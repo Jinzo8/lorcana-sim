@@ -144,3 +144,7 @@
 {"i": 73, "first": "megatron", "seed": 3073, "deck_megatron": "porfiry-v1", "deck_optimus": "amber-steel-worlds", "winner": "optimus", "turns": 22, "lore": [8, 20], "deck_left": [42, 42], "ink": [7, 5], "secs": 13.1}
 {"i": 71, "first": "optimus", "seed": 3071, "deck_megatron": "porfiry-v1", "deck_optimus": "porfiry", "winner": "megatron", "turns": 18, "lore": [20, 13], "deck_left": [39, 43], "ink": [9, 6], "secs": 39.8}
 {"i": 73, "first": "optimus", "seed": 3073, "deck_megatron": "porfiry-v1", "deck_optimus": "amber-steel-worlds", "winner": "optimus", "turns": 13, "lore": [3, 20], "deck_left": [45, 46], "ink": [6, 5], "secs": 7.2}
+{"i": 74, "first": "megatron", "seed": 3074, "deck_megatron": "emerald-ruby-worlds", "deck_optimus": "emerald-ruby-worlds", "winner": "megatron", "turns": 25, "lore": [21, 16], "deck_left": [29, 33], "ink": [12, 7], "secs": 20.2}
+{"i": 72, "first": "megatron", "seed": 3072, "deck_megatron": "detectives-worlds", "deck_optimus": "princess-aggro-worlds", "winner": "megatron", "turns": 13, "lore": [20, 10], "deck_left": [38, 44], "ink": [11, 6], "secs": 55.0}
+{"i": 74, "first": "optimus", "seed": 3074, "deck_megatron": "emerald-ruby-worlds", "deck_optimus": "emerald-ruby-worlds", "winner": "megatron", "turns": 30, "lore": [20, 14], "deck_left": [30, 30], "ink": [12, 7], "secs": 24.9}
+{"i": 76, "first": "megatron", "seed": 3076, "deck_megatron": "circle-of-life-worlds", "deck_optimus": "emerald-ruby-worlds", "winner": "megatron", "turns": 21, "lore": [20, 3], "deck_left": [41, 40], "ink": [9, 7], "secs": 8.1}
