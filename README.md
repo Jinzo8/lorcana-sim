@@ -50,6 +50,26 @@ A/B screening runs for each AI change are in `results/experiments/`; none moved 
 Logged-game analysis scripts and a 120-game sample are in `results/analysis/`. The AI still plays the
 Emerald/Amber combo less often than a strong human would, so treat these numbers as an upper bound for Porfiry.
 
+## AI upgrade round 3 (2026-12-07): 100-game multi-deck sim
+
+`python sim100.py --games 100 --out results/x` plays every deck pairing and mirror (all five decks),
+saves every game log and a per-turn audit (unspent ink, cards left in hand). `python h2h_all.py NEW OLD`
+plays two AI configs against each other across every pairing, both seats and both play orders.
+
+| Change | Head-to-head vs previous AI |
+| --- | --- |
+| Look-ahead judges the position from the side about to move, and also tries "play this, then end the turn" (now default) | 52.0% ± 3.5 (800 games) |
+| Turn-aware judging alone | 50.5% ± 3.5 (800) |
+| Ink every turn up to 7 | 38.5% ± 6.9 (200), rejected |
+| Keep removal and combo cards out of the inkwell | 45.5% ± 6.9 (200), rejected |
+| Two-step combo search + keep key cards + ink toward 9-drops | 44.5% ± 6.9 (200), rejected |
+| 6 samples instead of 2; threat weights; inking thresholds | 47 to 50% (200 each), no gain |
+
+Same 100 seeds, old vs new AI: turns that ended with a castable character still in hand dropped from
+11 to 4, and turns spent doing nothing but inking from 66 to 54 (`analysis/blunders.py`).
+
+Deck-by-deck advice for human play, backed by these runs: `docs/playbook.md`.
+
 ## Known gaps
 
 Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.
