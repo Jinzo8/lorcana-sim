@@ -167,7 +167,9 @@ class MCTSPolicy:
     name = "mcts"
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
-                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, **_ignored):
+                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="playouts",
+                 **_ignored):
+        self.mull = mull   # "playouts" (default) | "duels" (real players' keeps) | "duels+playouts" (adds that hand as a candidate)
         self.prune, self.prune_min, self.z, self.eps, self.ink_frac = prune, prune_min, z, eps, ink_frac
         self.smart, self.board = smart, board
         self.rng = random.Random(seed)
@@ -294,8 +296,21 @@ class MCTSPolicy:
 
     # --------------------------------------------------------------- mulligan
     def mulligan(self, g, p, hand):
+        duels = None
+        if self.mull in ("duels", "duels+playouts"):
+            # duels.ink opening-hand data: outside knowledge from real games, not from ai.py
+            from . import duels_mulligan as DM
+            me = g.players[p]
+            deck = DM.deck_key([g.cr(u).def_id for u in me.deck + hand])
+            idx = DM.choose_bottom([g.cr(u).def_id for u in hand], deck, g.first == p) if deck else None
+            if idx is not None:
+                duels = [hand[i] for i in idx]
+                if self.mull == "duels":
+                    return duels
         costs = sorted({g.cr(u).d.cost for u in hand}, reverse=True)
         cands = [[]]
+        if duels and duels not in cands:
+            cands.append(duels)
         for k in costs:
             back = [u for u in hand if g.cr(u).d.cost >= k]
             if len(back) <= 4 and back not in cands:
