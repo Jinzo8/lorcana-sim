@@ -186,13 +186,15 @@ class MCTSPolicy:
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
-                 deny=1.0, my_weights=None, root_bonus=None, **_ignored):
+                 deny=1.0, my_weights=None, root_bonus=None, safe_bonus=0.0, **_ignored):
         # "deny lore" style: deny > 1 weighs the opponent's lore more than its own; my_weights changes only
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
         self.deny = deny
         self.my_w = dict(PLAYOUT_W, **my_weights) if my_weights else None
         self.root_bonus = root_bonus or {}
+        # milder deny style: a bonus only for challenges that banish the defender and leave the attacker alive
+        self.safe_bonus = safe_bonus
         self.mull = mull   # "duels-hand" (default) | "duels" (real players' keeps, per card) | "playouts" | "duels+playouts" (adds that hand as a candidate)
         self.prune, self.prune_min, self.z, self.eps, self.ink_frac = prune, prune_min, z, eps, ink_frac
         self.smart, self.board = smart, board
@@ -222,6 +224,12 @@ class MCTSPolicy:
         res = [[] for _ in range(n_a)]
         # common random numbers: the k-th playout of every move uses the same seed (same re-dealt hidden
         # cards, same playout dice), so moves are compared on the same luck and differences show sooner
+        bonus = [self.root_bonus.get(a[0], 0.0) for a in actions]
+        if self.safe_bonus:
+            cache = {}
+            for j, a in enumerate(actions):
+                if a[0] == "challenge" and challenge_factor(g, a[1], a[2], cache) == 5.0:
+                    bonus[j] += self.safe_bonus
         seeds = []
         used = 0
         while used < budget:
@@ -234,7 +242,7 @@ class MCTSPolicy:
             while len(seeds) <= k:
                 seeds.append(self.rng.random())
             r, rec = self._simulate(g, p, actions[i], seeds[k])
-            r += self.root_bonus.get(actions[i][0], 0.0)
+            r += bonus[i]
             used += 1
             tot[i] += r
             cnt[i] += 1

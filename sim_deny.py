@@ -1,6 +1,6 @@
 """Megatron (Detectives) always first vs Optimus (Amber/Steel). Megatron config from --mega (JSON kw).
 python sim_deny.py --games 200 --mega '{"deny":2.0}' --out results/megatron-deny/x.jsonl"""
-import argparse, json, math, multiprocessing as mp, time
+import argparse, json, math, multiprocessing as mp, os, time
 from collections import Counter
 from lorcana.ai import LookaheadPolicy
 from lorcana.decks import DECKS
@@ -69,8 +69,9 @@ def main():
     ap.add_argument("--seed", type=int, default=7000)
     ap.add_argument("--mega", default="{}")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--procs", type=int, default=os.cpu_count())
     A = ap.parse_args()
-    with mp.Pool(4, initializer=_init, initargs=(A,)) as pool, open(A.out, "w") as f:
+    with mp.Pool(A.procs, initializer=_init, initargs=(A,)) as pool, open(A.out, "w") as f:
         for k, r in enumerate(pool.imap_unordered(one, range(A.games))):
             f.write(json.dumps(r) + "\n"); f.flush()
             if (k + 1) % 25 == 0:
