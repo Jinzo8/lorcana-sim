@@ -112,6 +112,7 @@ class Game:
         self.logging = log
         self.opening = [None, None]
         self.log_lines = []
+        self.track = None   # set to {} to record per-card stats (match.py); never copied into lookahead clones
         self.banished_turn = 0      # characters banished this turn (card conditions)
         self.banished_ids = ()
         self.challenge_ctx = None   # (attacker, defender) while a challenge resolves
@@ -162,6 +163,7 @@ class Game:
         g.players = ps
         g.logging = False
         g.log_lines = []
+        g.track = None
         return g
 
     def c(self, uid) -> CardInst:
@@ -450,6 +452,9 @@ class Game:
             self.opening[p] = {"dealt": [self.c(u).def_id for u in dealt],
                                "bottomed": [self.c(u).def_id for u in back],
                                "kept": [self.c(u).def_id for u in pl.hand]}
+            if self.track is not None:
+                self.track.setdefault("mulligan", [0, 0])[p] = len(back)
+                self.track.setdefault("opening", [[], []])[p] = [self.c(u).def_id for u in pl.hand]
 
     # ------------------------------------------------------------- turn flow
     def play_game(self):
@@ -777,6 +782,7 @@ class Game:
                 self.c(s).exerted = True
             self.log(f"sings {self.name(u)} with {', '.join(self.name(s) for s in singers)}")
             self.singers = tuple(singers)
+            self._track_play(p, u)
             if self.ev_ids:
                 from .generic import emit
                 for s in singers:
@@ -795,6 +801,9 @@ class Game:
                 emit(self, "exert", {"prev": [u], "player": p})
                 emit(self, "quest", {"prev": [u], "player": p})
             n = self.lore_value(u)
+            if self.track is not None:
+                q = self.track.setdefault("quest_lore", [{}, {}])[p]
+                q[c.def_id] = q.get(c.def_id, 0) + n
             self.gain_lore(p, n)
             self.log(f"quests with {self.name(u)} (+{n}, now {pl.lore})")
             pl.quested_turn += 1
@@ -854,7 +863,12 @@ class Game:
         self.move(u, "hand")
         self.log(f"{self.name(u)} returns to hand (Temporary Shift)")
 
+    def _track_play(self, p, u):
+        if self.track is not None:
+            self.track.setdefault("plays", [[], []])[p].append([self.players[p].turns_taken, self.c(u).def_id])
+
     def _paid(self, p, u, cost):
+        self._track_play(p, u)
         if self.ev_ids:
             from .generic import emit
             emit(self, "paid", {"prev": [u], "player": p, "cost": cost})
