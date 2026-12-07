@@ -234,9 +234,17 @@ class GreedyPolicy:
     ALL_FEATURES = ("song_ink", "circle_discard", "combo", "combo_ink")
     ROUND2_FEATURES = ALL_FEATURES + ("ink_more", "mull_fix")
 
+    # Fixes that are on unless switched off with "no_<name>" (each tested head-to-head vs the old play):
+    #   ink_far  value cards in hand by how soon they can be cast when choosing what to ink, so the AI
+    #            stops inking its only early play while holding 6-9 cost cards it can't cast for turns
+    DEFAULT_ON = ("ink_far",)
+
     def __init__(self, seed=None, w=None, feat=()):
-        self.feat = (set(self.ALL_FEATURES) if feat == "all" else
-                     set(self.ROUND2_FEATURES) if feat == "round2" else set(feat))
+        feat = (set(self.ALL_FEATURES) if feat == "all" else
+                set(self.ROUND2_FEATURES) if feat == "round2" else set(feat))
+        off = {f[3:] for f in feat if f.startswith("no_")}
+        self.feat = (feat | set(self.DEFAULT_ON)) - off
+        self.feat |= {"no_" + f for f in off}   # keep the switches so rollout policies inherit them
         self.rng = random.Random(seed)
         self.simulating = False
         self.w = dict(DEFAULT_W, **(w or {}))
@@ -388,6 +396,14 @@ class GreedyPolicy:
                 v += 4
             if d.evasive or d.bodyguard:
                 v += 1.0
+            if "ink_far" in self.feat:
+                # a card we can't cast for several turns is worth less than a play for this turn or the next
+                # (songs are often sung for free, so only count their ink cost for big songs)
+                ink_after = ink_now + 1
+                if not (d.song and d.cost <= 4):
+                    v -= W.get("ink_far", 0.8) * min(6, max(0, d.cost - ink_after - 1))
+                dup = sum(1 for h in hand if D(h).id == d.id)
+                v -= 0.6 * (dup - 1)
             ids = {D(h).id for h in hand if h != u}
             if "combo_ink" not in self.feat:
                 return v
