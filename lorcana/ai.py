@@ -22,7 +22,7 @@ BASE_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "th
           "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5,
           "lore_lin": 3.0, "lore_sq": 0.08, "race_cap": 4.0, "race_future": 0.6,
           "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15, "combo": 0.0,
-          "combo14": 1.0}
+          "combo14": 1.0, "retro": 0.0, "retro_keep": 0.0}
 
 
 def load_weights(path=WEIGHTS_FILE):
@@ -179,6 +179,27 @@ def char_value(g, u, h=0.0):
             + W["c_wp"] * remaining + W["c_cost"] * d.cost)
 
 
+RETRO_DEVICE = "11-100"
+
+
+def retro_potential(g, p):
+    """Retro Evolution Device in play (ready next turn): the best upgrade it could make from our board and
+    hand (banish a character, play one costing up to 2 more for free, e.g. Olaf -> Leviathan,
+    Milo -> Phillip), so the look-ahead sees why the device and the upgrade targets are worth holding."""
+    pl = g.players[p]
+    if not any(g.cr(u).def_id == RETRO_DEVICE for u in pl.play):
+        return 0.0
+    hand = [g.cr(h).d for h in pl.hand if g.cr(h).d.type == "character"]
+    best = 0.0
+    for u in g.chars(p):
+        cap = g.cr(u).d.cost + 2
+        lost = char_value(g, u)
+        for d in hand:
+            if d.cost <= cap:
+                best = max(best, char_value_static(d) - lost)
+    return min(best, 6.0)
+
+
 def char_value_static(d):
     """Value of a card definition independent of board state (for hand decisions)."""
     if d.type == "character":
@@ -207,26 +228,6 @@ def card_value_in_hand(g, u):
     return 0.6 + 0.1 * d.cost
 
 
-def attackers(g, o):
-    """Challenge profile of o's characters for threatened(): (can hit evasive, damage it deals).
-    Depends only on o's board, so callers that test many targets can compute it once."""
-    from .abilities import strength, willpower
-    chars = g.chars(o)
-    # same as abilities.challenge_damage(g, a), with its Dale - Ready for His Shot board scan done once
-    dale = any(g.cr(u).def_id == "12-22" for u in chars)
-    out = []
-    for a in chars:
-        ac = g.cr(a)
-        if ac.d.cant_challenge:
-            continue
-        dmg = max(0, willpower(g, a)) if dale else strength(g, a)
-        out.append((g.has_evasive(a) or ac.d.alert, dmg + ac.d.challenger))
-    return out
-
-
-def threatened(g, u, atk=None):
-    """Can an opposing character kill this exerted character on their next turn?
-    atk: attackers(g, opponent) if the caller already has it (same answer, faster)."""
 def _attackers(g, o):
     """Opposing characters that could challenge next turn, as (uid, evasive-or-alert, damage dealt).
     Computed once per evaluation instead of once per exerted defender."""
@@ -247,8 +248,6 @@ def threatened(g, u, remaining=None, attackers=None):
         return False
     if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
         return False
-    o = g.opp(c.owner)
-    remaining = g.willpower(u) - c.damage
     if remaining is None:
         remaining = g.willpower(u) - c.damage
     if attackers is None:
@@ -261,19 +260,6 @@ def threatened(g, u, remaining=None, attackers=None):
     if W.get("bg_aware", 0) and not c.d.bodyguard:
         # an opposing character that challenges must pick an exerted Bodyguard if it can
         guards = [b for b in g.chars(c.owner) if b != u and g.cr(b).exerted and g.cr(b).d.bodyguard]
-    if guards and any(not g.has_evasive(b) for b in guards):
-        return False          # every challenger has to go into a non-evasive Bodyguard
-    # left: no guards, or only evasive guards (which block every challenger that can reach evasive)
-    evasive = g.has_evasive(u)
-    if atk is None:
-        atk = attackers(g, o)
-    need = remaining + base_resist
-    for reach, dmg in atk:
-        if evasive and not reach:
-            continue
-        if guards and reach:
-            continue
-        if dmg >= need:
     evasive = g.has_evasive(u)
     for a, reach, dmg in attackers:
         if evasive and not reach:
@@ -332,29 +318,6 @@ def evaluate(g, p, mover=None):
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
     we_move = mover == p
-    atk_o = atk_p = None     # attackers() of each side, computed once on first need
-    for u in g.chars(p):
-        v = char_value(g, u, h)
-        if not we_move and g.cr(u).exerted:
-            if atk_o is None:
-                atk_o = attackers(g, o)
-            threat = threatened(g, u, atk_o)
-        else:
-            threat = False
-        if threat:
-            v *= W["threat_ahead"] if ahead else W["threat_behind"]
-        s += v
-    for u in g.chars(o):
-        v = char_value(g, u, h)
-        if we_move and W.get("opp_threat", 0) and g.cr(u).exerted:
-            if atk_p is None:
-                atk_p = attackers(g, p)
-            threat = threatened(g, u, atk_p)
-        else:
-            threat = False
-        if threat:
-            v *= W["opp_threat"]
-        c = g.cr(u)
     k_lore = W["c_lore"] + W["lore_h"] * h
     c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
     cards = g.cards
@@ -407,6 +370,8 @@ def evaluate(g, p, mover=None):
     s -= W["ink"] * min(len(op.inkwell), 7) + W["ink_over7"] * max(0, len(op.inkwell) - 7)
     if W.get("combo"):
         s += W["combo"] * combo_potential(g, p)
+    if W.get("retro"):
+        s += W["retro"] * retro_potential(g, p)
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
                              - stone_by_day_penalty(g, p) + W["opp_mult"] * stone_by_day_penalty(g, o))
@@ -506,14 +471,11 @@ class GreedyPolicy:
         off = {f[3:] for f in feat if f.startswith("no_")}
         self.feat = (feat | set(self.DEFAULT_ON)) - off
         self.feat |= {"no_" + f for f in off}   # keep the switches so rollout policies inherit them
-        self.rng = self._make_rng(seed)
+        self.rng = random.Random(seed)
         self.simulating = False
         self.simulating_support = False
         self.w = dict(DEFAULT_W, **(w or {}))
         self.deck_prior = None   # P(opponent deck) from earlier games of a Bo3 (match.py sets it)
-
-    def _make_rng(self, seed):
-        return random.Random(seed)
 
     def _with_w(self, fn, *args):
         old = dict(W)
@@ -700,6 +662,9 @@ class GreedyPolicy:
                 dup = sum(1 for h in hand if D(h).id == d.id)
                 v -= 0.6 * (dup - 1)
             ids = {D(h).id for h in hand if h != u}
+            if d.id == RETRO_DEVICE and W.get("retro_keep", 0):
+                # the Retro Evolution Device decks' engine: keep one out of the inkwell
+                v += W["retro_keep"] / max(1, sum(1 for h in hand if D(h).id == d.id))
             if "combo_ink" not in self.feat:
                 return v
             if d.id in (PHILLIP, CIRCLE):
@@ -1028,14 +993,6 @@ GreedyPolicy._best_replayed_song = _best_replayed_song
 
 
 class _QuickPolicy(GreedyPolicy):
-    """Opponent stand-in during one-ply lookahead: never asked for actions."""
-    _RNG = random.Random(0)
-
-    def _make_rng(self, seed):
-        # never draws random numbers, and a fresh unseeded Random() reads the OS entropy pool:
-        # about 4% of all sim time went to seeding these (one per look-ahead move)
-        return _QuickPolicy._RNG
-
     """Opponent stand-in during one-ply lookahead: never asked for actions.
     Built hundreds of thousands of times per game, so it skips GreedyPolicy.__init__ (seeding a Random
     from os.urandom and copying the weights). It never uses its rng, and its weights and features are
@@ -1516,6 +1473,12 @@ def duels_hand_mulligan(policy, g, p, hand, lam=None):
         back = DM.choose_bottom_hand([g.c(u).def_id for u in hand], [g.c(u).def_id for u in me.deck],
                                      g.first == p, deck, model_deck=M.deck_key(all_ids),
                                      lam=policy.duels_lam if lam is None else lam, rng=policy.rng)
+    if back is None:   # no full duels.ink data (Princess Aggro, Leviathan, Retro Device): the archetype panel
+        pv = DM.panel_values(all_ids)
+        if pv is not None:
+            back = DM.choose_bottom_hand([g.c(u).def_id for u in hand], [g.c(u).def_id for u in me.deck],
+                                         g.first == p, None, model_deck=M.deck_key(all_ids),
+                                         lam=policy.duels_lam if lam is None else lam, rng=policy.rng, values=pv)
     if back is None:
         return model_mulligan(policy, g, p, hand)
     return [hand[i] for i in back]
