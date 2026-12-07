@@ -437,7 +437,7 @@ class LookaheadPolicy(GreedyPolicy):
     name = "lookahead"
 
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
-                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None,
+                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull="model",
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0):
         super().__init__(seed, w)
@@ -450,7 +450,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.mull_rollouts = mull_rollouts
         self.mull_turns = mull_turns
         self.ink_search = ink_search
-        self.mull = mull
+        self.mull = mull   # "model" (learned, default) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
         self.extra_turns = extra_turns
         self.top_k = top_k
         self.samples = samples

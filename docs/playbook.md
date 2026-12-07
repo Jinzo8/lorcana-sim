@@ -39,9 +39,18 @@ Lilo & Stitch is the exception: it did better going second (64%) than first (49%
   the race, quest only with characters that survive, or that are worth trading.
 - **At the start of your turn, count which of their characters are exerted.** Those are free
   challenge targets, and taking them is often worth more than questing.
-- **Mulligan lightly.** For every deck, hands kept with 0 or 1 cards sent back won as often as or more
-  often than heavier mulligans (Amber/Steel kept 7: 71%, sent back 1: 61%, sent back 2+: 14% over 7
-  games). Send back only clear excess: a third uninkable, a second 5+ drop, or duplicate 4+ drops.
+- **Mulligan harder than feels natural: send back your 4+ drops.** A mulligan learned from 4,496
+  simulated keep-7 games (every deck pairing) beat the old "send back only clear excess" checklist
+  **56.6% to 43.4% over 800 head-to-head games** (±3.5), and 55.5% (±4.9, 400 games) when it doesn't know
+  the opponent's deck, which is the game 1 situation. It usually sends back 2 to 4 cards: it keeps
+  1 to 3 cost characters and almost always bottoms 4+ cost cards, removal and combo pieces, hunting for a
+  curve. The earlier "mulligan lightly" advice came from comparing hands by how many cards were sent back,
+  which likely just showed that bad hands lose (bad hands are the ones that get heavy mulligans). Per-deck lists are below and the full
+  tables (play vs draw, by opponent) are in `results/mulligan/keep-values.md`.
+- **Reading the per-card keep values.** Each is the change in win chance from keeping that card instead
+  of a random replacement, in points. Single-card numbers are roughly ±2 points, so treat the
+  ordering of the top and bottom few as reliable and the middle as a coin flip. They describe how the
+  sim AI plays, so combo pieces the AI can't use well (Circle of Life) look worse than they are.
 
 ## Porfiry (Amber/Sapphire Detectives): 46.5% overall
 
@@ -56,6 +65,10 @@ Lilo & Stitch is the exception: it did better going second (64%) than first (49%
 - **Matchups:** good against Circle of Life (59%). Even to slightly behind against Amber/Steel and Lilo
   & Stitch (41% each). Against Amber/Steel, challenge Mickey - Expedition Leader and Lilo - Bundled Up
   before they snowball lore.
+- **Mulligan (learned):** keep Bagheera, Day Camp Instructor, On the Case, Uncovering Clues, Daisy Duck,
+  Hamm and the 1-drops. Send back Gaston, Lead Detective, Always Vigilant, Toy Drive Officer, Fangmeyer and
+  The Horseman Strikes!. Against Amber/Steel, go even lower: send back every 4+ and keep Higgins, Pluto
+  and Day Camp Instructor (each about +3 to +4 points).
 
 ## Porfiry v1: 42.5% overall
 
@@ -64,6 +77,9 @@ Lilo & Stitch is the exception: it did better going second (64%) than first (49%
 - **Best cards:** Judy - Uncovering Clues (52%), Day Camp Instructor (50%), Helpful Officer (50%),
   Fangmeyer (49%).
 - **Weakest:** The Horseman Strikes! (31%), Besties, Assemble! (37%), Hamm (39%).
+- **Mulligan (learned):** On the Case is the best card to keep (+8 points). Then Day Camp Instructor,
+  Daisy Duck, Helpful Officer, The Horseman Strikes! and Providing Backup. Always send back Toy Drive Officer
+  (-7), Lead Detective, Fangmeyer, Always Vigilant, Gaston and Elisa Maza.
 
 ## Amber/Steel (Worlds 2026 #6): 66% overall, the best deck in the sim
 
@@ -76,7 +92,10 @@ Lilo & Stitch is the exception: it did better going second (64%) than first (49%
   (72%), Dale (71%), Grandmother Willow (70%), Pudge (69%).
 - **Don't ink:** Dale (62% when inked vs 71% when played), Mickey - Amber Champion.
 - **Fine to ink:** Toulouse, spare Stitch - Protector of Frogs, Mickey - Expedition Leader.
-- **Mulligan:** keep 7 whenever you have a turn 1 to 2 play (71% when keeping 7).
+- **Mulligan (learned):** keep Lilo - Bundled Up, Pudge, Stitch - Protector of Frogs, Lilo - Snow Artist,
+  Dale and Mike Wazowski. Send back Chief Powhatan (-6 to -8), Mickey - Expedition Leader, Clawhauser,
+  and usually Nani, Strength of a Raging Fire and Mickey - Amber Champion: they are good cards, but not in
+  your opening 7. Toulouse and Thomas are fine to send back for a better 1 to 2 drop.
 - **Play order matters most for this deck:** 82% going first, 50% going second.
 
 ## Lilo & Stitch Songs (duels.ink bot list): 56.5% overall
@@ -90,6 +109,10 @@ Lilo & Stitch is the exception: it did better going second (64%) than first (49%
 - **Matchups:** crushes Porfiry v1 (85%), beats Porfiry (59%), loses to Amber/Steel (38%). Better going
   second (64%) than first (49%) in the sim, likely because Angel - Siren Singer's discount only works
   on the draw.
+- **Mulligan (learned):** keep Stitch - Protector of Frogs, Lilo - Patient Weaver, Ursula - Vanessa,
+  Grandmother Willow, Meilin Lee and Angel - Siren Singer. Send back Ariel, Strength of a Raging Fire,
+  Stitch - Carefree Snowboarder, Goliath, Chief Powhatan and Pleakley. (Look at This Family scores well,
+  but it is a single copy, so read that as noise.)
 
 ## Circle of Life (Worlds 2026 #1 Emerald/Amber): 38.5% in the sim, so the AI underplays it
 
@@ -110,6 +133,10 @@ The data shows what matters:
   (47 to 57% win when inked).
 - **Matchups:** hopeless in the sim against Amber/Steel (9%: their cheap characters rebuild after a
   wipe, and they pressure early). Close to even against everything else.
+- **Mulligan (learned, sim AI):** keep Meilin Lee, Chernabog, Akood et Emuti, Don Karnage and Lenny.
+  Send back Prince Phillip, To Wither a Flower, Malicious, Angel and Strike a Good Match. This is the
+  mulligan for an AI that rarely assembles the combo. A human who can set up Malicious into Phillip should
+  keep one Malicious alongside the early plays.
 
 ## Where the AI still falls short (for future upgrades)
 
