@@ -54,7 +54,9 @@ def deck_key(def_ids):
         n = len(ids & set(cards))
         if n > best_n:
             best, best_n = name, n
-    return best if best_n >= max(8, len(ids) // 2) else None
+    # most of the deck must be in the data: Princess Aggro shares 8 of its 17 cards with Amber/Steel and was
+    # mulliganed with Amber/Steel's keep rates (5.4 cards bottomed per hand, often all 7)
+    return best if best_n >= max(8, 0.75 * len(ids)) else None
 
 
 def choose_bottom(hand_ids, deck, on_play, cut=0.5):
@@ -78,7 +80,7 @@ def card_value(deck, cid, on_play):
 
 
 def choose_bottom_hand(hand_ids, library_ids, on_play, deck, model_deck=None, lam=0.5, samples=48, rng=None,
-                       margin=0.003):
+                       margin=0.003, values=None):
     """Score whole hands: for every way to bottom part of the hand (all 128 subsets), draw the
     replacements from the library (same draws for every option) and score each resulting 7 as
 
@@ -87,10 +89,11 @@ def choose_bottom_hand(hand_ids, library_ids, on_play, deck, model_deck=None, la
     The learned model (lorcana/mulligan.py) judges the hand's shape: ink count, early plays, curve,
     big uninkables. duels.ink says which cards real players want. A bottomed card only helps if what
     replaces it is expected to be better, so the cut is relative to this deck, not a fixed 50%.
+    values: card values to use instead of the full data (panel_values, for decks with only the panel).
     Returns indices to bottom, or None when the deck has no duels.ink data."""
     import math
     import random
-    if deck not in load():
+    if values is None and deck not in load():
         return None
     model = None
     if model_deck:
@@ -108,7 +111,7 @@ def choose_bottom_hand(hand_ids, library_ids, on_play, deck, model_deck=None, la
 
     def val(c):
         if c not in vals:
-            vals[c] = card_value(deck, c, on_play)
+            vals[c] = values.get(c, 0.0) if values is not None else card_value(deck, c, on_play)
         return vals[c]
 
     cache = {}
@@ -166,3 +169,20 @@ def panel_bottom(hand_ids, deck_ids, cut=0.5):
         if p + st.get("delta", 0.0) / 100 < cut:
             back.append(i)
     return sorted(back)
+
+
+def panel_values(deck_ids):
+    """Card values (keep rate - 50% + kept-vs-bottomed gap) from the archetype panel, for decks with no
+    full data, keyed by card id; None if no archetype matches. Cards the panel doesn't list are 0."""
+    from .cards import CARDS
+    full = lambda c: CARDS[c].name + (" - " + CARDS[c].version if CARDS[c].version else "")
+    names = {full(c) for c in set(deck_ids)}
+    arch = max(_panel().values(), key=lambda a: len(names & set(a["cards"])))
+    if len(names & set(arch["cards"])) < 5:
+        return None
+    out = {}
+    for c in set(deck_ids):
+        st = arch["cards"].get(full(c))
+        if st:
+            out[c] = st.get("keep1", st.get("keep")) + st.get("delta", 0.0) / 100 - 0.5
+    return out

@@ -74,26 +74,27 @@ def _filing_system(g, src, p, ctx):
 
 
 # ---------------------------------------------------------------- Retro Evolution Device
-def _turn_into_dinosaur(g, src, p, ctx):
-    mine = g.chars(p)
-    if not mine:
-        return
+def _dino_options(g, p):
+    """(banished, upgrade) pairs: a character of ours and a character in hand costing up to 2 more."""
     pl = g.players[p]
-    # banish our cheapest character that has a better upgrade in hand
-    best = None
-    for u in mine:
-        cap = g.cr(u).d.cost + 2
-        ups = [h for h in pl.hand if g.cr(h).d.type == "character" and g.cr(h).d.cost <= cap]
-        if ups:
-            up = max(ups, key=lambda h: g.cr(h).d.cost)
-            gain = g.cr(up).d.cost - g.cr(u).d.cost
-            if best is None or gain > best[0]:
-                best = (gain, u, up)
-    if best is None:
-        u = min(mine, key=lambda x: g.cr(x).d.cost)
-        g.banish(u)
+    hand = [h for h in pl.hand if g.cr(h).d.type == "character"]
+    return [(u, h) for u in g.chars(p) for h in hand if g.cr(h).d.cost <= g.cr(u).d.cost + 2]
+
+
+def _dino_can(g, src):
+    # Legal with no upgrade in hand too (it banishes and plays nothing), but that only throws a character
+    # away, so neither AI is offered it (logs: both AIs banished Tod / Roller Bob / Phillip for nothing).
+    return bool(_dino_options(g, g.cr(src).owner))
+
+
+def _turn_into_dinosaur(g, src, p, ctx):
+    opts = _dino_options(g, p)
+    if not opts:
         return
-    _, u, up = best
+    from .ai import char_value, char_value_static
+    # the biggest upgrade we can get (Olaf -> Leviathan, Milo -> Phillip), giving up the least for it
+    u, up = max(opts, key=lambda x: (char_value_static(g.cr(x[1]).d) - char_value(g, x[0]),
+                                     g.cr(x[1]).d.cost))
     g.banish(u)
     if g.cr(up).zone == "hand":
         g.play_for_free(p, up)
@@ -140,7 +141,7 @@ CUSTOM = {
     "10-56": {"WHAT D'YA SAY?": A(("play",), [py(_hades_deal)], "WHAT D'YA SAY?")},
     "14-148": {"Filing System": A(("quest",), [py(_filing_system)], "Filing System")},
     "11-100": {"TURN INTO DINOSAUR": A(("activated",), [py(_turn_into_dinosaur)], "TURN INTO DINOSAUR",
-                                       cost={"exert": True, "ink": 1, "needs_char": True})},
+                                       cost={"exert": True, "ink": 1, "needs_char": True, "can": _dino_can})},
     "11-44": {"WEAKEN THE CAULDRON": A(("play",), [py(_weaken_cauldron)], "WEAKEN THE CAULDRON")},
     "12-125": {"IT'S A MACHINE!": A(("play",), [py(_its_a_machine)], "IT'S A MACHINE!")},
     # Morph - Little Imitator (any character can shift onto it) and Vincenzo Santorini (opposing items
