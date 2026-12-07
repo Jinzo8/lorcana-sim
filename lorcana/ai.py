@@ -103,11 +103,17 @@ def threatened(g, u):
     base_resist = c.d.resist + (2 if c.def_id == "11-191" and not g.players[c.owner].hand else 0)
     if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
         return False
+    guards = []
+    if W.get("bg_aware", 0) and not c.d.bodyguard:
+        # an opposing character that challenges must pick an exerted Bodyguard if it can
+        guards = [b for b in g.chars(c.owner) if b != u and g.cr(b).exerted and g.cr(b).d.bodyguard]
     for a in g.chars(o):
         ac = g.cr(a)
         if ac.d.cant_challenge:
             continue
         if g.has_evasive(u) and not (g.has_evasive(a) or ac.d.alert):
+            continue
+        if guards and any(not g.has_evasive(b) or g.has_evasive(a) or ac.d.alert for b in guards):
             continue
         if challenge_damage(g, a) + ac.d.challenger - base_resist >= remaining:
             return True
@@ -442,7 +448,15 @@ class GreedyPolicy:
         if kind in ("may_draw", "may_ink_top"):
             return True
         if kind == "bodyguard_exert":
-            return False
+            if not W.get("bg_aware", 0):
+                return False
+            # a character played this turn can't quest anyway: enter exerted (so opposing challenges must
+            # go into it) whenever it survives any challenge they can make
+            u = info.get("uid")
+            g.c(u).exerted = True
+            safe = not threatened(g, u)
+            g.c(u).exerted = False
+            return safe
         if kind == "may_take_revealed":
             return True
         if kind == "enter_exerted":
