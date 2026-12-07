@@ -75,7 +75,10 @@ def to_state(snap):
     def field_card(c):
         return {"id": note(c), "ref": c.get("instanceId"), "exerted": bool(c.get("exerted")),
                 "damage": c.get("damage") or 0, "dry": not c.get("justPlayed", False),
-                "under": [note(u) for u in c.get("cardsUnder") or [] if u.get("id")]}
+                "under": [note(u) for u in c.get("cardsUnder") or [] if u.get("id")],
+                # this turn's strength changes, e.g. Support's +N (also on opposing characters)
+                "str_mod": sum(e.get("value") or 0 for e in c.get("appliedEffects") or []
+                               if e.get("type") == "strength_modifier")}
 
     def ink(p):
         well = p.get("inkwell") or []
@@ -95,6 +98,11 @@ def to_state(snap):
             "play": [field_card(c) for c in mp.get("field") or [] if c.get("type") in ("character", None)]
             + [field_card(c) for c in mp.get("items") or [] if c.get("id")],
             "discard": discard(mp), **ink(mp)}
+    if current == me_id:
+        # characters that entered play this turn (a shifted one shows as justPlayed too), for
+        # "if you've played 2+ characters this turn" (Judy Hopps - Always Vigilant)
+        mine["chars_played"] = sum(1 for c in mp.get("field") or []
+                                   if c.get("type") in ("character", None) and c.get("justPlayed"))
     if mp.get("deckOrder"):
         mine["deck"] = list(mp["deckOrder"])          # exact remaining deck, top first
     theirs = {"lore": op.get("lore", 0), "inked": inked and current == opp_id, "ink_drops": op.get("inkDrops", 0),
