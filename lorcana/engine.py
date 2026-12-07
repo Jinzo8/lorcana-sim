@@ -64,6 +64,7 @@ class Game:
         self.winner = None
         self.ended = False
         self.logging = log
+        self.opening = [None, None]
         self.log_lines = []
         uid = 0
         for p, deck in enumerate(decks):
@@ -258,6 +259,7 @@ class Game:
             self.draw(p, 7)
         for p in (self.first, self.opp(self.first)):
             pl = self.players[p]
+            dealt = list(pl.hand)
             back = self.policies[p].mulligan(self, p, list(pl.hand)) or []
             if back:
                 for u in back:
@@ -267,6 +269,9 @@ class Game:
                 self.draw(p, len(back))
                 self.rng.shuffle(pl.deck)
             self.log(f"P{p} mulligans {len(back)}")
+            self.opening[p] = {"dealt": [self.c(u).def_id for u in dealt],
+                               "bottomed": [self.c(u).def_id for u in back],
+                               "kept": [self.c(u).def_id for u in pl.hand]}
 
     # ------------------------------------------------------------- turn flow
     def play_game(self):
