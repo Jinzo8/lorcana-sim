@@ -1,0 +1,22 @@
+{
+ "_note": "CMA-ES mean after gen 18, greedy self-play vs reference",
+ "lore_lin": 2.4093,
+ "lore_sq": 0.0289,
+ "race": 3.414,
+ "race_cap": 7.9327,
+ "race_future": 1.3085,
+ "lore_h": 2.4848,
+ "c_lore": 3.5407,
+ "c_str": 0.1117,
+ "c_wp": 0.4672,
+ "c_cost": 0.197,
+ "opp_mult": 1.1159,
+ "threat_ahead": 0.7986,
+ "threat_behind": 0.6596,
+ "opp_threat": 0.4637,
+ "hand": 0.1787,
+ "ink": 0.3891,
+ "ink_over7": 0.1415,
+ "ink_drop": 0.1803,
+ "shield": -0.6971
+}

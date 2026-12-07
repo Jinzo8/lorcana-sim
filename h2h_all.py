@@ -2,7 +2,8 @@
 
 python h2h_all.py NEW OLD --games 800
 python h2h_all.py NEW OLD --target 3 --games 2000     # stop once the 95% interval is within +/-3 points
-Each config: {"ai": "lookahead"|"greedy", "kw": {policy options}, "w": {evaluation weights}}.
+Each config: {"ai": "lookahead"|"greedy", "kw": {policy options}, "w": {evaluation weights} | "base" | "path.json"}.
+(Default weights come from lorcana/eval_weights.json; "base" = the PR #2 hand-picked set.)
 
 Variance reduction (common random numbers): games come in blocks of 4 that share one seed, so both decks
 get the exact same shuffles in all 4 games. Within a block each AI plays each deck once going first and
@@ -13,7 +14,7 @@ The naive (unpaired) interval is also printed for comparison.
 """
 import argparse, itertools, json, math, multiprocessing as mp
 from collections import defaultdict
-from lorcana.ai import GreedyPolicy, LookaheadPolicy
+from lorcana.ai import BASE_W, GreedyPolicy, LookaheadPolicy, load_weights
 from lorcana.decks import DECKS
 from lorcana.engine import Game
 
@@ -23,8 +24,17 @@ NAMES = list(DECKS)
 PAIRS = list(itertools.combinations(NAMES, 2)) + [(n, n) for n in NAMES]
 
 
+def weights(w):
+    """w: dict of overrides, "base" (PR #2 hand-picked values), or a path to a weights JSON file."""
+    if w == "base":
+        return dict(BASE_W)
+    if isinstance(w, str):
+        return load_weights(w)
+    return w
+
+
 def make(cfg, seed):
-    return AIS[cfg.get("ai", "lookahead")](seed, w=cfg.get("w"), **cfg.get("kw", {}))
+    return AIS[cfg.get("ai", "lookahead")](seed, w=weights(cfg.get("w")), **cfg.get("kw", {}))
 
 
 def one(i):

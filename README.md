@@ -109,3 +109,11 @@ AI scores all 128 ways to bottom cards by sampling replacement draws and picks t
 `LookaheadPolicy(mull="model")` is now the default (uses the opponent's deck when known); `"model-blind"`
 ignores the opponent and `"checklist"` is the old rule set. Against the old checklist: 56.6% ± 3.5 over
 800 games (`model`), 55.5% ± 4.9 over 400 (`model-blind`). Readable keep values: `python -m mulligan.report`.
+
+## Evaluation weights and self-play tuning
+
+The AI's position evaluation weights live in `lorcana/eval_weights.json` (keys missing there fall back to
+`BASE_W` in `lorcana/ai.py`, the PR #2 hand-picked set). `python tune_cma.py --gens 40 --games 800`
+tunes them by CMA-ES self-play (`--resume` continues a stopped run). Test a weight file with
+`python h2h_all.py '{"w":"path.json"}' '{"w":"base"}' --games 800`. First result: no gain over the
+hand-picked weights for the lookahead AI (50.4% ±3.5); see `results/tuning/RESULTS.md`.
