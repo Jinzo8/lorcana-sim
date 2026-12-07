@@ -1,0 +1,6 @@
+new {"kw":{"mull":"model"}} vs old {}: new scores 56.6% +/- 3.5 over 800 games, avg 18.1 turns
+  by new AI's deck: porfiry 60% (164), porfiry-v1 54% (160), amber-steel-worlds 68% (160), lilo-stitch-songs 60% (158), circle-of-life-worlds 42% (158)
+
+real	16m58.295s
+user	61m30.181s
+sys	5m18.455s

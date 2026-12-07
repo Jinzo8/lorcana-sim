@@ -1,0 +1,130 @@
+"""Learned mulligan: a per-deck win-probability model of the opening hand, fit on keep-7 games.
+
+Model (one per deck, see mulligan/fit.py): logistic regression on features of the 7-card hand
+(which cards it holds, inkable count, early plays, curve) plus play/draw and the opponent's deck.
+A matchup model is the deck's pooled model nudged toward that matchup's own data.
+
+Deciding a mulligan: for each way to bottom some of the hand (all 128 subsets), sample the cards
+that would replace them from the rest of the deck, and average the model's win probability of the
+resulting 7. Bottom the subset with the highest average.
+"""
+import json
+import math
+import os
+import random
+from collections import Counter
+
+from .cards import CARDS
+
+WEIGHTS_PATH = os.path.join(os.path.dirname(__file__), "mulligan_weights.json")
+_MODELS = None
+
+
+def deck_key(def_ids):
+    """Name of the known deck (lorcana.decks.DECKS) with exactly this card list, else None."""
+    from .decks import DECKS
+    c = Counter(def_ids)
+    for name, d in DECKS.items():
+        if Counter(d) == c:
+            return name
+    return None
+
+
+def feature_names(deck_ids):
+    cards = sorted(set(deck_ids))
+    names = ["bias", "first"]
+    names += [f"has:{c}" for c in cards] + [f"extra:{c}" for c in cards]
+    names += [f"ink{k}" for k in ("<=3", "4", "6", "7")]          # vs 5 inkables
+    names += [f"cheap{k}" for k in ("0", "1", "3", "4+")]          # cost 1-2 plays, vs 2
+    names += ["n3", "n5+", "first*cheap", "has_play_by_3", "uninkable_big"]
+    return names
+
+
+def featurize(hand_ids, first, names, index=None):
+    """Feature vector (list of floats) for a 7-card hand. first: 1 if this player goes first."""
+    index = index or {n: i for i, n in enumerate(names)}
+    x = [0.0] * len(names)
+    x[0] = 1.0
+    x[1] = float(first)
+    cnt = Counter(hand_ids)
+    for c, k in cnt.items():
+        i = index.get(f"has:{c}")
+        if i is not None:
+            x[i] = 1.0
+            x[index[f"extra:{c}"]] = float(min(k, 3) - 1)
+    D = [CARDS[c] for c in hand_ids]
+    ink = sum(d.inkable for d in D)
+    key = "<=3" if ink <= 3 else str(ink) if ink != 5 else None
+    if key:
+        x[index[f"ink{key}"]] = 1.0
+    cheap = sum(d.cost <= 2 for d in D)
+    key = "4+" if cheap >= 4 else str(cheap) if cheap != 2 else None
+    if key:
+        x[index[f"cheap{key}"]] = 1.0
+    x[index["n3"]] = float(sum(d.cost == 3 for d in D))
+    x[index["n5+"]] = float(sum(d.cost >= 5 for d in D))
+    x[index["first*cheap"]] = float(first) * min(cheap, 4)
+    x[index["has_play_by_3"]] = float(any(d.cost <= 3 and d.type == "character" for d in D))
+    x[index["uninkable_big"]] = float(sum((not d.inkable) and d.cost >= 4 for d in D))
+    return x
+
+
+def load_models():
+    global _MODELS
+    if _MODELS is None:
+        with open(WEIGHTS_PATH) as f:
+            _MODELS = json.load(f)
+    return _MODELS
+
+
+def _sig(z):
+    return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
+
+
+class HandModel:
+    def __init__(self, deck, opp=None):
+        m = load_models()[deck]
+        self.names = m["names"]
+        self.index = {n: i for i, n in enumerate(self.names)}
+        w = m["matchup"].get(opp) if opp else None
+        self.w = w if w is not None else m["pooled"]
+        # pooled model: average the per-opponent intercepts when the opponent is unknown
+        self.b = m["opp_bias"].get(opp, 0.0) if (opp and w is None) else 0.0
+        if not opp:
+            self.b = sum(m["opp_bias"].values()) / max(1, len(m["opp_bias"]))
+
+    def win_prob(self, hand_ids, first):
+        x = featurize(hand_ids, first, self.names, self.index)
+        return _sig(self.b + sum(a * b for a, b in zip(self.w, x)))
+
+
+def choose_bottom(hand_ids, library_ids, first, deck, opp=None, samples=48, rng=None, margin=0.003):
+    """Indices into hand_ids to bottom. library_ids: the cards left in the deck (order unknown)."""
+    rng = rng or random.Random()
+    model = HandModel(deck, opp)
+    n = len(hand_ids)
+    # common random draws: the same shuffled libraries score every candidate
+    libs = []
+    for _ in range(samples):
+        lib = list(library_ids)
+        rng.shuffle(lib)
+        libs.append(lib[:n])
+    cache = {}
+
+    def prob(h):
+        k = tuple(sorted(h))
+        if k not in cache:
+            cache[k] = model.win_prob(list(k), first)
+        return cache[k]
+
+    keep_v = prob(hand_ids)
+    best, best_v = [], keep_v
+    for mask in range(1, 1 << n):
+        back = [i for i in range(n) if mask >> i & 1]
+        kept = [hand_ids[i] for i in range(n) if not mask >> i & 1]
+        v = sum(prob(kept + lib[:len(back)]) for lib in libs) / samples
+        if v > best_v:
+            best, best_v = back, v
+    if best_v < keep_v + margin:   # keep the hand unless bottoming clearly helps
+        return [], keep_v
+    return best, best_v

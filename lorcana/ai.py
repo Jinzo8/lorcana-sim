@@ -630,6 +630,8 @@ class LookaheadPolicy(GreedyPolicy):
                                 rollouts=self.mull_rollouts, turns=self.mull_turns)
         if self.mull == "keep7":
             return []
+        if self.mull == "model":
+            return model_mulligan(self, g, p, hand)
         if self.mull == "learned":
             # opening-hand win-rate differences measured in keep-7 games for this matchup
             # (analyze_openers.py): bottom cards that clearly lose when in the opener
@@ -690,6 +692,32 @@ PORFIRY_VS_AMBER_STEEL_OPENERS = {
     "10-235": -1.3, "10-207": -1.3, "14-14": -4.3, "11-10": -4.9, "10-D23-14": -6.1,
     "14-206": -9.4, "14-16": -9.9,
 }
+
+# --------------------------------------------------------------- learned matchup mulligan (lorcana/mulligan.py)
+def known_opp_deck(policy, min_p=0.9):
+    """The opponent's deck if a real player would know it: what earlier games of the match showed
+    (Bo3 games 2-3). None in game 1."""
+    prior = policy.deck_prior
+    if not prior:
+        return None
+    name = max(prior, key=prior.get)
+    return name if prior[name] >= min_p else None
+
+
+def model_mulligan(policy, g, p, hand):
+    """Per-deck opening-hand model with a per-matchup version (fit on keep-7 games, mulligan/fit.py).
+    Game 1: the general model for our deck. Games 2-3: the model for the matchup we saw.
+    Decks without a model fall back to the checklist."""
+    from . import mulligan as M
+    me = g.players[p]
+    deck = M.deck_key([g.c(u).def_id for u in me.deck + hand])
+    if deck is None or deck not in M.load_models():
+        return GreedyPolicy.mulligan(policy, g, p, hand)
+    opp = known_opp_deck(policy)
+    ids = [g.c(u).def_id for u in hand]
+    back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp, rng=policy.rng)
+    return [hand[i] for i in back]
+
 
 # --------------------------------------------------------------- simulation mulligan
 BLIND_POOL = ["amber-steel-worlds", "lilo-stitch-songs", "porfiry"]   # decks we might face in game 1

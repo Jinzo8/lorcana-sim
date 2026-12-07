@@ -1,0 +1,2 @@
+new {"kw":{"mull":"model-blind"}} vs old {}: new scores 55.5% +/- 4.9 over 400 games, avg 18.4 turns
+  by new AI's deck: porfiry 54% (80), porfiry-v1 52% (80), amber-steel-worlds 64% (80), lilo-stitch-songs 66% (80), circle-of-life-worlds 41% (80)
