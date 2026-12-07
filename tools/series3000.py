@@ -14,7 +14,28 @@ from lorcana.mcts import MCTSPolicy
 from lorcana.decks import DECKS
 from lorcana.engine import Game
 
-POOL = sorted(DECKS)
+from lorcana.abilities import lore_value
+
+EXCLUDE = os.environ.get("SERIES_EXCLUDE", "").split(",")   # e.g. emerald-ruby-worlds
+POOL = sorted(d for d in DECKS if d not in EXCLUDE)
+TL = {}
+_end = Game.end_turn
+
+
+def _end_turn(self):
+    tl = TL.get(id(self))
+    if tl is not None:   # snapshot at the end of every turn: hand, board, board lore, inkwell, lore, deck
+        row = [self.turn, self.active]
+        for q in (0, 1):
+            pl = self.players[q]
+            ch = self.chars(q)
+            row.append([len(pl.hand), len(ch), sum(lore_value(self, u) for u in ch), len(pl.inkwell), pl.lore,
+                        len(pl.deck), sum(self.c(u).d.cost for u in ch)])
+        tl.append(row)
+    return _end(self)
+
+
+Game.end_turn = _end_turn
 # "maximum logic" settings (slower than the defaults)
 OPTIMUS = dict(top_k=10, samples=8, endgame=12, all_challenges=True, adaptive=4)
 MEGATRON = dict(iters=1000, mull_iters=48)
@@ -32,8 +53,10 @@ def one(job):
     seed = A.seed + i
     pols = [MCTSPolicy(seed * 31 + 1, **MEGATRON), LookaheadPolicy(seed * 31 + 2, **OPTIMUS)]  # seat 0 = Megatron
     g = Game([DECKS[dm], DECKS[do]], pols, seed=seed, first=0 if mfirst else 1, log=True)
+    TL[id(g)] = tl = []
     t0 = time.time()
     w = g.play_game()
+    TL.pop(id(g), None)
     tag = f"g{i:04d}_{'M' if mfirst else 'O'}"
     with gzip.open(os.path.join(A.out, "logs", tag + ".log.gz"), "wt") as lf:
         lf.write("\n".join(g.log_lines))
@@ -43,6 +66,7 @@ def one(job):
             "winner": {0: "megatron", 1: "optimus", None: None}[w], "turns": g.turn,
             "lore": [pl[0].lore, pl[1].lore], "deck_left": [len(pl[0].deck), len(pl[1].deck)],
             "ink": [len(pl[0].inkwell), len(pl[1].inkwell)] if hasattr(pl[0], "inkwell") else None,
+            "timeline": tl,   # [turn, active, [hand, chars, board_lore, ink, lore, deck, board_cost] x2]
             "secs": round(time.time() - t0, 1)}
 
 
