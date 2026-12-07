@@ -183,9 +183,9 @@ class MCTSPolicy:
     name = "mcts"
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
-                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels",
+                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  **_ignored):
-        self.mull = mull   # "duels" (real players' keeps, default) | "playouts" | "duels+playouts" (adds that hand as a candidate)
+        self.mull = mull   # "duels-hand" (default) | "duels" (real players' keeps, per card) | "playouts" | "duels+playouts" (adds that hand as a candidate)
         self.prune, self.prune_min, self.z, self.eps, self.ink_frac = prune, prune_min, z, eps, ink_frac
         self.smart, self.board = smart, board
         self.rng = random.Random(seed)
@@ -313,6 +313,16 @@ class MCTSPolicy:
     # --------------------------------------------------------------- mulligan
     def mulligan(self, g, p, hand):
         duels = None
+        if self.mull == "duels-hand":
+            # whole-hand duels.ink scoring (duels_mulligan.choose_bottom_hand) without ai.py's learned model:
+            # duels.ink card values, judged against the cards that would replace them
+            from . import duels_mulligan as DM
+            me = g.players[p]
+            deck = DM.deck_key([g.cr(u).def_id for u in me.deck + hand])
+            idx = DM.choose_bottom_hand([g.cr(u).def_id for u in hand], [g.cr(u).def_id for u in me.deck],
+                                        g.first == p, deck, lam=1.0, rng=self.rng) if deck else None
+            if idx is not None:
+                return [hand[i] for i in idx]
         if self.mull in ("duels", "duels+playouts"):
             # duels.ink opening-hand data: outside knowledge from real games, not from ai.py
             from . import duels_mulligan as DM

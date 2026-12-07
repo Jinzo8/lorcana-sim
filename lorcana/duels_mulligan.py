@@ -70,6 +70,68 @@ def choose_bottom(hand_ids, deck, on_play, cut=0.5):
     return back
 
 
+# --------------------------------------------------------------- whole-hand version
+def card_value(deck, cid, on_play):
+    """How much real players like this card in an opener, centred on 0 (keep rate - 50% + win-rate gap)."""
+    s = keep_score(deck, cid, on_play)
+    return 0.0 if s is None else s - 0.5
+
+
+def choose_bottom_hand(hand_ids, library_ids, on_play, deck, model_deck=None, lam=0.5, samples=48, rng=None,
+                       margin=0.003):
+    """Score whole hands: for every way to bottom part of the hand (all 128 subsets), draw the
+    replacements from the library (same draws for every option) and score each resulting 7 as
+
+        logit(learned hand model's win chance) + lam * sum of duels.ink card values
+
+    The learned model (lorcana/mulligan.py) judges the hand's shape: ink count, early plays, curve,
+    big uninkables. duels.ink says which cards real players want. A bottomed card only helps if what
+    replaces it is expected to be better, so the cut is relative to this deck, not a fixed 50%.
+    Returns indices to bottom, or None when the deck has no duels.ink data."""
+    import math
+    import random
+    if deck not in load():
+        return None
+    model = None
+    if model_deck:
+        from . import mulligan as M
+        if model_deck in M.load_models():
+            model = M.HandModel(model_deck)
+    rng = rng or random.Random()
+    n = len(hand_ids)
+    libs = []
+    for _ in range(samples):
+        lib = list(library_ids)
+        rng.shuffle(lib)
+        libs.append(lib[:n])
+    vals = {}
+
+    def val(c):
+        if c not in vals:
+            vals[c] = card_value(deck, c, on_play)
+        return vals[c]
+
+    cache = {}
+
+    def score(h):
+        k = tuple(sorted(h))
+        if k not in cache:
+            v = lam * sum(val(c) for c in k)
+            if model:
+                p = min(max(model.win_prob(list(k), int(on_play)), 1e-6), 1 - 1e-6)
+                v += math.log(p / (1 - p))
+            cache[k] = v
+        return cache[k]
+
+    keep_v = score(hand_ids)
+    best, best_v = [], keep_v
+    for mask in range(1, 1 << n):
+        back = [i for i in range(n) if mask >> i & 1]
+        kept = [hand_ids[i] for i in range(n) if not mask >> i & 1]
+        v = sum(score(kept + lib[:len(back)]) for lib in libs) / samples
+        if v > best_v:
+            best, best_v = back, v
+    return best if best_v >= keep_v + margin else []
 # ------------------------------------------------------------------ fallback: the public archetype panel
 PANEL_PATH = os.path.join(os.path.dirname(__file__), "data", "duels_panel.json")
 
