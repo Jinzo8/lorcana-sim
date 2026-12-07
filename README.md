@@ -14,6 +14,9 @@ python tune.py '{"opp_mult":1.3}' --games 3000                                  
 
 Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `lilo-stitch-songs` (see `lorcana/decks.py`).
 
+PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not faster in testing
+(`results/pypy-benchmark/`), so plain Python is the recommended way to run.
+
 ## Layout
 
 - `lorcana/engine.py` – game state, turn structure, inking, questing, challenges, shift, singing, state checks

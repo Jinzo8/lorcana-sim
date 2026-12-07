@@ -187,7 +187,7 @@ class GreedyPolicy:
                 big.remove(min(big, key=lambda u: D(u).cost))   # keep the cheapest 4+ card
             for u in big:
                 back.add(u)
-        return list(back)
+        return [u for u in hand if u in back]  # hand order: set order differs between Python builds
 
     # ---- main phase
     def choose_action(self, g, p, actions):
