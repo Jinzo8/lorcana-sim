@@ -3,7 +3,10 @@
 Data (cost, stats, ink, classifications) comes from the duels.ink card database.
 Abilities are implemented by hand in abilities.py and attached by card id.
 """
-from dataclasses import dataclass, field
+import json
+import os
+import re
+from dataclasses import dataclass, field, replace
 from typing import Optional
 
 
@@ -40,6 +43,13 @@ class CardDef:
     adventurous: bool = False
     may_enter_exerted: bool = False
     text: str = ""
+    # added with the Core card database (lorcana/data/core_cards.json)
+    move_cost: Optional[int] = None    # locations
+    vanish: bool = False
+    shift_any: bool = False            # Universal Shift
+    shift_class: Optional[str] = None  # "[Classification] Shift": shift onto a character with that class
+    abilities: tuple = ()              # ability texts (keywords stripped), parsed by textparse.py
+    handwritten: bool = True           # abilities implemented by hand in abilities.py
 
     @property
     def full_name(self):
@@ -145,6 +155,89 @@ REPRINTS = {
     "3-18": "9-21",     # Pluto - Friendly Pooch (Into the Inklands printing)
     "4-132": "9-134",   # Medallion Weights (Ursula's Return printing)
 }
+
+
+HANDWRITTEN = set(CARDS)
+ALIASES = {}    # other printings' ids -> canonical id
+
+
+KEYWORDS = ("Evasive", "Bodyguard", "Ward", "Rush", "Reckless", "Alert", "Support", "Vanish")
+_KW_RE = re.compile(r"^(Universal Shift|Shift|[A-Z][a-z]+ Shift|Singer|Sing Together|Resist|Challenger|Boost)"
+                    r" \+?(\d+)(?: \{I\})?\s*|^(" + "|".join(KEYWORDS) + r")\b\s*")
+
+
+def split_keywords(lines):
+    """Pull keyword abilities off the front of each ability line. Returns (keywords dict, other lines)."""
+    kws, rest = {}, []
+    for line in lines:
+        while True:
+            m = _KW_RE.match(line)
+            if not m:
+                break
+            if m.group(3):
+                kws[m.group(3).lower()] = True
+            else:
+                kws[m.group(1)] = int(m.group(2))
+            line = line[m.end():].lstrip(" .")
+        if line:
+            rest.append(line)
+    return kws, rest
+
+
+def _from_db(e):
+    kws, rest = split_keywords(e["abilities"])
+    kw = dict(evasive=kws.get("evasive", False), bodyguard=kws.get("bodyguard", False),
+              ward=kws.get("ward", False), rush=kws.get("rush", False), reckless=kws.get("reckless", False),
+              alert=kws.get("alert", False), support=kws.get("support", False), vanish=kws.get("vanish", False),
+              resist=kws.get("Resist", 0), challenger=kws.get("Challenger", 0), singer=kws.get("Singer"),
+              sing_together=kws.get("Sing Together"), boost=kws.get("Boost"))
+    for k, v in kws.items():
+        if k == "Shift":
+            kw["shift"] = v
+        elif k == "Universal Shift":
+            kw["shift"], kw["shift_any"] = v, True
+        elif isinstance(k, str) and k.endswith(" Shift"):
+            kw["shift"], kw["shift_class"] = v, k[:-6]
+    typ = e["type"]
+    return CardDef(id=e["id"], name=e["name"], version=e["version"], type=typ, colors=tuple(e["colors"]),
+                   cost=e["cost"], inkable=e["inkable"], strength=e["s"], willpower=e["w"], lore=e["l"],
+                   classifications=tuple(e["cls"]), song=e["song"], move_cost=e["move"],
+                   text=" / ".join(e["abilities"]), abilities=tuple(rest), handwritten=False, **kw)
+
+
+def _load_db():
+    path = os.path.join(os.path.dirname(__file__), "data", "core_cards.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        db = json.load(f)["cards"]
+    by_name = {d.full_name.lower(): cid for cid, d in CARDS.items()}
+    for e in db:
+        full = (e["name"] + (" - " + e["version"] if e["version"] else "")).lower()
+        ids = [e["id"]] + e["alt"]
+        hand = by_name.get(full)
+        if hand is not None:
+            # hand-written card: keep it, but remember its ability text and the other printings' ids
+            CARDS[hand] = replace(CARDS[hand], abilities=split_keywords(e["abilities"])[1],
+                                  text=CARDS[hand].text or " / ".join(e["abilities"]))
+            for i in ids:
+                if i != hand and i not in HANDWRITTEN:
+                    ALIASES[i] = hand
+            continue
+        d = _from_db(e)
+        CARDS[d.id] = d
+        for i in e["alt"]:
+            if i not in CARDS:
+                ALIASES[i] = d.id
+
+
+_load_db()
+for _a, _c in ALIASES.items():
+    CARDS.setdefault(_a, CARDS[_c])
+
+
+def canon(id):
+    return ALIASES.get(id, id)
 
 
 def card(id) -> CardDef:
