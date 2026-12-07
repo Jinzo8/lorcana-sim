@@ -164,6 +164,14 @@ def evaluate(g, p, mover=None):
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
             v += W["shield"]
         s -= W["opp_mult"] * v
+    # locations (lore every turn) and items: valued from their printed numbers
+    for q, sign in ((p, 1.0), (o, -W["opp_mult"])):
+        for u in g.players[q].play:
+            d = g.cr(u).d
+            if d.type == "location":
+                s += sign * (W["c_lore"] * g.lore_value(u) + 0.15 * (g.willpower(u) - g.cr(u).damage) + 0.2 * d.cost)
+            elif d.type == "item":
+                s += sign * (0.5 + 0.25 * d.cost)
     s += W["hand"] * len(me.hand) - W["hand"] * len(op.hand)
     s += W["ink_drop"] * (me.ink_drops - op.ink_drops)
     s += W["ink"] * min(len(me.inkwell), 7) + W["ink_over7"] * max(0, len(me.inkwell) - 7)
@@ -511,7 +519,42 @@ class GreedyPolicy:
         if kind == "pump_alien":
             ready = [u for u in options if not g.c(u).exerted]
             return ready[0] if ready else None
-        return options[0] if options else None
+        return self._choose_generic(g, p, kind, options, info)
+
+    def _choose_generic(self, g, p, kind, options, info):
+        """Choices asked by abilities parsed from card text (generic.py)."""
+        o = g.opp(p)
+        may = info.get("may", True)
+        if kind in ("may_effect", "may_pay", "may_discard_for"):
+            return True
+        if not options:
+            return None
+        val = lambda u: (char_value(g, u) if g.cr(u).d.type == "character" else 1.0 + 0.4 * g.cr(u).d.cost)
+        if kind in ("debuff", "banish_target"):
+            theirs = [u for u in options if g.cr(u).owner == o]
+            if theirs:
+                return max(theirs, key=val)
+            return None if may else min(options, key=val)
+        if kind == "buff":
+            mine = [u for u in options if g.cr(u).owner == p]
+            if mine:
+                ready = [u for u in mine if not g.cr(u).exerted] or mine
+                return max(ready, key=val)
+            return None if may else min(options, key=val)
+        if kind == "ready_target":
+            mine = [u for u in options if g.cr(u).owner == p and g.cr(u).exerted]
+            if mine:
+                return max(mine, key=lambda u: g.lore_value(u))
+            return None if may else options[0]
+        if kind in ("banish_own", "exert_own"):
+            return min(options, key=val)
+        if kind == "scry_top":
+            return max(options, key=lambda u: card_value_in_hand(g, u) + 0.1 * g.cr(u).d.lore)
+        if kind in ("play_free",):
+            return max(options, key=lambda u: g.cr(u).d.cost)
+        if kind == "ink_from_hand":
+            return min(options, key=lambda u: g.cr(u).d.cost)
+        return options[0]
 
 
 def _sim_song(g, p, u):

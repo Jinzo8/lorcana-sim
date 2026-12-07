@@ -7,7 +7,7 @@ import copy
 import random
 from dataclasses import dataclass, field
 
-from .cards import card as cdef
+from .cards import card as cdef, canon
 
 WIN_LORE = 20
 MAX_TURNS = 80  # safety cap; game is a draw if reached
@@ -26,8 +26,10 @@ class CardInst:
     tmp: dict = field(default_factory=dict)     # "this turn" modifiers
     used: set = field(default_factory=set)      # once-per-turn ability flags
     mods: list = field(default_factory=list)    # (stat, amount, expires_at_start_of_player)
+    at: int = -1                                # uid of the location this character is at (-1: none)
 
     def __post_init__(self):
+        self.def_id = canon(self.def_id)   # other printings -> the id abilities are keyed on
         self.d = cdef(self.def_id)   # cached card definition
 
     def copy(self):
@@ -37,6 +39,7 @@ class CardInst:
         n.uid, n.def_id, n.owner, n.zone = self.uid, self.def_id, self.owner, self.zone
         n.exerted, n.damage, n.entered_turn, n.d = self.exerted, self.damage, self.entered_turn, self.d
         n.under, n.tmp, n.used, n.mods = list(self.under), dict(self.tmp), set(self.used), list(self.mods)
+        n.at = self.at
         return n
 
 
@@ -60,6 +63,11 @@ class PlayerState:
     # public information for opponent modelling (see ai.OppModel)
     known_hand: set = field(default_factory=set)   # cards in hand the opponent has seen (bounced, returned, revealed)
     unspent_last: int = 0    # ink left unused at the end of this player's last turn
+    # this-turn counters for card conditions (generic.py)
+    played_types: dict = field(default_factory=dict)    # "character"/"action"/"song"/"item"/"location"/"cls:X" -> n
+    type_discounts: dict = field(default_factory=dict)  # "item"/"action"/... -> ink off the next one
+    quested_turn: int = 0
+    challenged_turn: int = 0
 
     def copy(self):
         # Explicit copy (fast under PyPy). Keep in sync with the fields above.
@@ -70,6 +78,8 @@ class PlayerState:
         q.deck, q.hand, q.play = list(self.deck), list(self.hand), list(self.play)
         q.inkwell, q.discard, q.discounts = list(self.inkwell), list(self.discard), list(self.discounts)
         q.known_hand, q.unspent_last = set(self.known_hand), self.unspent_last
+        q.played_types, q.type_discounts = dict(self.played_types), dict(self.type_discounts)
+        q.quested_turn, q.challenged_turn = self.quested_turn, self.challenged_turn
         return q
 
 
@@ -90,6 +100,9 @@ class Game:
         self.logging = log
         self.opening = [None, None]
         self.log_lines = []
+        self.banished_turn = 0      # characters banished this turn (card conditions)
+        self.banished_ids = ()
+        self.challenge_ctx = None   # (attacker, defender) while a challenge resolves
         uid = 0
         for p, deck in enumerate(decks):
             for def_id in deck:
@@ -99,6 +112,9 @@ class Game:
                 uid += 1
         for p in self.players:
             self.rng.shuffle(p.deck)
+        from .generic import has_aura
+        # cards whose continuous effects change other cards' numbers (empty for hand-written decks: no cost)
+        self.aura_ids = frozenset(c.def_id for c in self.cards.values() if has_aura(c.def_id))
         self.first = self.rng.randrange(2) if first is None else first
         self.active = self.first
 
@@ -163,7 +179,8 @@ class Game:
     # ------------------------------------------------ derived (static) values
     from .abilities import (strength, willpower, lore_value, resist, has_support, has_alert,
                             has_evasive, has_rush, has_ward, has_bodyguard, has_reckless,
-                            can_challenge_ready, can_ready, challenger_bonus, has_class)
+                            can_challenge_ready, can_ready, challenger_bonus, has_class,
+                            can_quest, can_challenge, can_be_challenged)
 
     # ------------------------------------------------------------- zone moves
     def move(self, uid, zone):
@@ -185,6 +202,12 @@ class Game:
         if zone != "play":
             c.exerted = False
             c.damage = 0
+            if c.at != -1:
+                c.at = -1
+            if c.d.type == "location":
+                for x in pl.play:
+                    if self.cards[x].at == uid:
+                        self.c(x).at = -1
         # fresh containers on every zone change (clones share containers of cards not in play)
         c.tmp = {}
         c.used = set()
@@ -237,6 +260,19 @@ class Game:
             self.move(u, "discard")
         c.under = []
         self.move(uid, "discard")
+        if c.d.type == "character":
+            self.banished_turn += 1
+            self.banished_ids = self.banished_ids + (c.def_id,)
+        if not c.d.handwritten:
+            from .generic import on_banished
+            ctx = self.challenge_ctx
+            in_ch = ctx is not None and uid in ctx
+            by = None if not in_ch else (ctx[1] if uid == ctx[0] else ctx[0])
+            on_banished(self, uid, in_ch, by)
+        elif self.challenge_ctx is not None and uid in self.challenge_ctx:
+            from .generic import on_banished
+            ctx = self.challenge_ctx
+            on_banished(self, uid, True, ctx[1] if uid == ctx[0] else ctx[0])
 
     def deal_damage(self, uid, amount, source=None, ignore_resist=False):
         """Deal damage after Resist. Returns damage actually dealt."""
@@ -324,6 +360,11 @@ class Game:
         pl.discounts = []
         pl.chars_played = 0
         pl.inked = False
+        pl.played_types = {}
+        pl.type_discounts = {}
+        pl.quested_turn = pl.challenged_turn = 0
+        self.banished_turn = 0
+        self.banished_ids = ()
         for q in self.players:
             q.discarded_turn = 0
         for u in pl.play + pl.inkwell:
@@ -341,6 +382,14 @@ class Game:
             if q.no_actions_until == p:
                 q.no_actions_until = -1
         start_of_turn(self, p)
+        # locations: gain their lore at the start of your turn
+        for u in pl.play:
+            c = self.cards[u]
+            if c.d.type == "location":
+                self.gain_lore(p, self.lore_value(u))
+        from . import generic
+        generic.start_of_turn(self, p)
+        self.state_check()
         if not (p == self.first and pl.turns_taken == 1):
             self.draw(p)
         self.state_check()
@@ -352,6 +401,8 @@ class Game:
             self.players[p].missed_ink += 1
         self.players[p].unspent_last = self.ink_available(p)
         end_of_turn(self, p)
+        from . import generic
+        generic.end_of_turn(self, p)
         self.state_check()
         if not self.players[p].deck:
             self.log(f"P{p} ends turn with an empty deck and loses")
@@ -379,6 +430,16 @@ class Game:
         pl = self.players[p]
         return max(0, base - sum(pl.discounts) + cost_modifier(self, p, uid))
 
+    def other_cost(self, p, uid):
+        """Cost of an action, item or location (type discounts and the card's own cost reductions)."""
+        from .abilities import cost_modifier
+        d = self.cards[uid].d
+        n = d.cost + cost_modifier(self, p, uid)
+        td = self.players[p].type_discounts
+        if td:
+            n -= td.get("song" if d.song else d.type, 0) + (td.get("action", 0) if d.song else 0)
+        return max(0, n)
+
     def legal_actions(self):
         from .abilities import activated_abilities, can_play_char
         p = self.active
@@ -404,25 +465,31 @@ class Game:
                 if self.char_cost(p, u, d.cost) <= ink:
                     acts.append(("play", u))
                 if d.shift is not None and self.char_cost(p, u, d.shift) <= ink:
-                    names = d.shift_names or (d.name,)
+                    names = d.shift_names or tuple(d.name.split(" & "))
                     for t in self.chars(p):
-                        if self.c(t).d.name in names or any(n in self.c(t).d.name.split(" & ") for n in names):
+                        td = self.c(t).d
+                        if d.shift_any or (d.shift_class and td.has_class(d.shift_class)) or \
+                                td.name in names or any(n in td.name.split(" & ") for n in names):
                             acts.append(("shift", u, t))
             else:
                 if d.type == "action" and no_actions:
                     continue
-                if d.cost <= ink:
+                if self.other_cost(p, u) <= ink:
                     acts.append(("play", u))
                 if d.song:
                     for singers in self.singer_options(p, d):
                         acts.append(("sing", u, singers))
+        locs = [u for u in pl.play if self.cards[u].d.type == "location"]
         for u in self.chars(p):
             c = self.c(u)
+            for loc in locs:
+                if c.at != loc and self.cards[loc].d.move_cost is not None and self.cards[loc].d.move_cost <= ink:
+                    acts.append(("move", u, loc))
             if c.exerted or not self.is_dry(u):
                 continue
-            if not self.has_reckless(u):
+            if not self.has_reckless(u) and self.can_quest(u):
                 acts.append(("quest", u))
-            if not c.d.cant_challenge:
+            if not c.d.cant_challenge and self.can_challenge(u):
                 for t in self.challenge_targets(u):
                     acts.append(("challenge", u, t))
         for u in pl.play:
@@ -430,6 +497,8 @@ class Game:
             if c.d.boost is not None and "boost" not in c.used and ink >= c.d.boost and pl.deck:
                 acts.append(("boost", u))
         acts += activated_abilities(self, p)
+        from .generic import activated_actions
+        acts += activated_actions(self, p)
         # Adventurous: must quest each turn if able
         if not any(a[0] == "quest" and self.c(a[1]).d.adventurous for a in acts):
             acts.append(("end",))
@@ -469,10 +538,18 @@ class Game:
                 continue
             if self.has_evasive(t) and not (self.has_evasive(att) or self.has_alert(att)):
                 continue
+            if not self.can_be_challenged(t, att):
+                continue
             targets.append(t)
         guards = [t for t in targets if self.has_bodyguard(t) and self.c(t).exerted]
         if guards:
             targets = guards
+        # locations can always be challenged (Bodyguard only protects characters)
+        for t in self.players[o].play:
+            if self.cards[t].d.type == "location":
+                if self.has_evasive(t) and not (self.has_evasive(att) or self.has_alert(att)):
+                    continue
+                targets.append(t)
         return targets
 
     # --------------------------------------------------------------- actions
@@ -498,9 +575,17 @@ class Game:
                 self.log(f"plays {d.full_name} for {cost}")
                 self.enter_play(u)
             else:
-                self.pay_ink(p, d.cost)
-                self.log(f"plays {d.full_name} for {d.cost}")
-                self.resolve_action(u)
+                cost = self.other_cost(p, u)
+                self.pay_ink(p, cost)
+                if pl.type_discounts:
+                    pl.type_discounts.pop("song" if d.song else d.type, None)
+                    if d.song:
+                        pl.type_discounts.pop("action", None)
+                self.log(f"plays {d.full_name} for {cost}")
+                if d.type == "action":
+                    self.resolve_action(u)
+                else:
+                    self.enter_play(u)
         elif kind == "shift":
             u, t = act[1], act[2]
             d = self.c(u).d
@@ -522,9 +607,12 @@ class Game:
             n = self.lore_value(u)
             self.gain_lore(p, n)
             self.log(f"quests with {self.name(u)} (+{n}, now {pl.lore})")
+            pl.quested_turn += 1
             self.state_check()
             A.on_quest(self, u)
             A.on_other_quest(self, u)
+            from .generic import on_quest
+            on_quest(self, u)
             if self.has_support(u):
                 A.support(self, u)
         elif kind == "challenge":
@@ -540,6 +628,14 @@ class Game:
             self.log(f"boosts {self.name(u)}")
         elif kind == "ability":
             A.use_ability(self, act)
+        elif kind == "gen_ability":
+            from .generic import use_activated
+            use_activated(self, act)
+        elif kind == "move":
+            u, loc = act[1], act[2]
+            self.pay_ink(p, self.cards[loc].d.move_cost)
+            self.c(u).at = loc
+            self.log(f"moves {self.name(u)} to {self.name(loc)}")
         self.state_check()
 
     def enter_play(self, u, shift_onto=None):
@@ -568,31 +664,81 @@ class Game:
                 c.exerted = True
             elif c.d.may_enter_exerted and self.ask(p, "enter_exerted", [True, False], uid=u) is True:
                 c.exerted = True
+            if not c.d.handwritten:
+                from .generic import abil
+                ga = abil(c.def_id)
+                if ga is not None and ga.flags:
+                    if "enters_exerted" in ga.flags:
+                        c.exerted = True
+                    elif "may_enter_exerted" in ga.flags and self.ask(p, "enter_exerted", [True, False], uid=u) is True:
+                        c.exerted = True
+                    if "enter_damage" in ga.flags:
+                        c.damage += ga.flags["enter_damage"]
         if c.d.type == "character":
             pl.chars_played += 1
+        self._count_play(p, c.d)
         A.on_play(self, u, shifted=shift_onto is not None)
+        from .generic import after_play_any
+        after_play_any(self, u)
         self.state_check()
+
+    def _count_play(self, p, d):
+        pt = self.players[p].played_types
+        t = "song" if d.song else d.type
+        pt[t] = pt.get(t, 0) + 1
+        if d.song:
+            pt["action"] = pt.get("action", 0) + 1
+        for cl in d.classifications:
+            pt["cls:" + cl] = pt.get("cls:" + cl, 0) + 1
+
+    def play_for_free(self, p, u):
+        """Play card u (from hand or discard) without paying its cost."""
+        d = self.c(u).d
+        self.log(f"  P{p} plays {d.full_name} for free")
+        if d.type == "action":
+            self.resolve_action(u)
+        else:
+            self.enter_play(u)
 
     def resolve_action(self, u):
         from . import abilities as A
         p = self.c(u).owner
-        self.players[p].hand.remove(u)
+        pl = self.players[p]
+        for z in (pl.hand, pl.discard, pl.deck):
+            if u in z:
+                z.remove(u)
+                break
         self.c(u).zone = "resolving"
+        self._count_play(p, self.c(u).d)
         A.on_play(self, u)
-        self.move(u, "discard")
+        if self.c(u).zone == "resolving":
+            self.move(u, "discard")
         A.after_song(self, u)
         A.on_action_played(self, p)
+        from .generic import after_play_any
+        after_play_any(self, u)
         self.state_check()
 
     def challenge(self, att, dfn):
         from . import abilities as A
+        from . import generic
         a, t = self.c(att), self.c(dfn)
         a.exerted = True
         a.tmp["challenging"] = True
-        sa = A.challenge_damage(self, att, challenging=True)
-        sd = A.challenge_damage(self, dfn)
-        da = self.deal_damage(dfn, sa, source=att)
-        dd = self.deal_damage(att, sd, source=dfn)
-        self.log(f"{self.name(att)} challenges {self.name(dfn)}: deals {da}, takes {dd}")
-        a.tmp.pop("challenging", None)
-        self.state_check()
+        self.players[a.owner].challenged_turn += 1
+        is_loc = t.d.type == "location"
+        self.challenge_ctx = (att, dfn)
+        try:
+            if not is_loc:
+                generic.on_challenge(self, att, dfn)
+                if self.c(att).zone != "play" or self.c(dfn).zone != "play":
+                    return
+            sa = A.challenge_damage(self, att, challenging=True)
+            sd = 0 if is_loc else A.challenge_damage(self, dfn)
+            da = self.deal_damage(dfn, sa, source=att)
+            dd = self.deal_damage(att, sd, source=dfn)
+            self.log(f"{self.name(att)} challenges {self.name(dfn)}: deals {da}, takes {dd}")
+            a.tmp.pop("challenging", None)
+            self.state_check()
+        finally:
+            self.challenge_ctx = None
