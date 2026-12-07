@@ -40,9 +40,27 @@ DETECTIVES_WORLDS = (
     ["10-235"] * 3 + ["13-34"] * 2
 )
 
+# Worlds 2026 (Fanfinity, Dec 4) #3 IHT_Alessandro Danesi, Amber/Emerald "Princess Aggro"
+# (same 60 as #7 Carretta; #2 Moluk finalist played a close variant)
+PRINCESS_AGGRO_WORLDS = (
+    ["9-6"] * 4 + ["10-74"] * 3 + ["14-23"] * 4 + ["9-21"] * 4 + ["11-1"] * 3 + ["13-85"] * 2 +
+    ["11-13"] * 4 + ["13-18"] * 4 + ["13-12"] * 4 + ["9-90"] * 4 + ["11-20"] * 4 + ["12-22"] * 4 +
+    ["12-86"] * 4 + ["10-23"] * 3 + ["12-26"] * 4 + ["11-22"] * 2 + ["14-18"] * 3
+)
+
+# Worlds 2026 (Fanfinity, Dec 4) #6 Saddler_hs, Emerald/Ruby Leviathan tempo (same 60 as #14 TT_Cav0)
+EMERALD_RUBY_WORLDS = (
+    ["12-123"] * 1 + ["12-87"] * 2 + ["14-89"] * 3 + ["12-113"] * 3 + ["13-81"] * 4 + ["11-79"] * 1 +
+    ["11-122"] * 4 + ["9-73"] * 3 + ["12-125"] * 4 + ["9-96"] * 4 + ["12-129"] * 4 + ["14-96"] * 4 +
+    ["13-102"] * 2 + ["11-94"] * 4 + ["10-97"] * 4 + ["12-96"] * 1 + ["12-95"] * 2 + ["14-132"] * 2 +
+    ["11-100"] * 4 + ["14-133"] * 4
+)
+
 DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMBER_STEEL_WORLDS,
          "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS,
-         "detectives-worlds": DETECTIVES_WORLDS}
+         "detectives-worlds": DETECTIVES_WORLDS,
+         "princess-aggro-worlds": PRINCESS_AGGRO_WORLDS,
+         "emerald-ruby-worlds": EMERALD_RUBY_WORLDS}
 
 
 def validate(deck):

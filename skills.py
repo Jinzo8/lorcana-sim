@@ -25,7 +25,8 @@ ARMS = {
     "learned_eval": {"w": {"learned": 1}},
     "peek_deck": {"feat": ALL + ["peek_deck"]},                     # old behaviour: look at the opponent's real cards
 }
-DECKS_ALL = ["porfiry", "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds"]
+DECKS_ALL = ["porfiry", "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds",
+             "princess-aggro-worlds", "emerald-ruby-worlds"]
 OPP_KW = {"circle-of-life-worlds": {"w": {"race": 5.5}}}
 
 
