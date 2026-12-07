@@ -1,0 +1,41 @@
+701 probed decisions; teacher disagrees by >8: 44; mean gap 5.18
+  challenge->play        total gap    792.1  big disagreements 6
+  play->play             total gap    596.8  big disagreements 6
+  play->quest            total gap    511.4  big disagreements 5
+  quest->play            total gap    430.0  big disagreements 2
+  play->challenge        total gap    328.0  big disagreements 5
+  challenge->quest       total gap    267.8  big disagreements 2
+  quest->quest           total gap    145.9  big disagreements 2
+  quest->challenge       total gap     93.3  big disagreements 2
+  end->quest             total gap     87.2  big disagreements 4
+  end->play              total gap     77.2  big disagreements 1
+  challenge->sing        total gap     66.5  big disagreements 1
+  play->sing             total gap     46.0  big disagreements 1
+  quest->end             total gap     44.1  big disagreements 1
+  shift->play            total gap     38.6  big disagreements 1
+  end->challenge         total gap     32.0  big disagreements 2
+    291.4 amber-st T15 [16, 8] chose [challenge Mickey Mouse - Amber Champion -> Fangmeyer - Icy Officer] teacher [play Dale - Ready for His Shot]
+    256.9 lilo-sti T24 [17, 9] chose [quest Angel - Experiment 624] teacher [play Angel - Siren Singer]
+    244.5 amber-st T15 [16, 8] chose [play Dale - Ready for His Shot] teacher [quest Toulouse - Rough and Tumble]
+    240.6 porfiry- T21 [16, 6] chose [challenge Elisa Maza - Hardworking Detective -> Max Goof - Chart Topper] teacher [quest Elisa Maza - Hardworking Detective]
+    201.2 porfiry T16 [14, 3] chose [challenge Pluto - Friendly Pooch -> Judy Hopps - Always Vigilant] teacher [play Higgins - Undercover Officer]
+    188.2 lilo-sti T12 [12, 10] chose [play Angel - Experiment 624] teacher [play Goliath - Clan Leader]
+    175.3 circle-o T15 [10, 12] chose [challenge Meilin Lee - Losing Control -> Thomas - Wide-Eyed Recruit] teacher [play Tod - Clever Fox]
+    168.2 circle-o T17 [10, 8] chose [play Malicious, Mean, and Scary] teacher [play Chernabog - Unnatural Force]
+    154.1 lilo-sti T12 [10, 7] chose [quest Lilo & Stitch - Fun-Loving Friends] teacher [play Grandmother Willow - Ancient Advisor]
+    119.5 circle-o T17 [10, 8] chose [play Malicious, Mean, and Scary] teacher [play Chernabog - Unnatural Force]
+    118.0 amber-st T16 [13, 14] chose [play Nani - Stage Manager] teacher [challenge Mickey Mouse - Amber Champion -> Meilin Lee - Losing Control]
+     95.3 amber-st T13 [15, 11] chose [play Pudge - Controls the Weather] teacher [quest Mike Wazowski - Heroic Climber]
+     93.1 amber-st T16 [13, 14] chose [play Nani - Stage Manager] teacher [challenge Mickey Mouse - Amber Champion -> Meilin Lee - Losing Control]
+     93.0 amber-st T13 [14, 11] chose [quest Stitch - Protector of Frogs] teacher [quest Mike Wazowski - Heroic Climber]
+     86.6 amber-st T16 [14, 14] chose [play Pudge - Controls the Weather] teacher [quest Grandmother Willow - Ancient Advisor]
+     77.2 lilo-sti T22 [18, 14] chose [end] teacher [play Meilin Lee - Losing Control]
+     76.7 amber-st T10 [6, 5] chose [challenge Nani - Stage Manager -> Lilo - Bundled Up] teacher [play Thomas - Wide-Eyed Recruit]
+     72.5 amber-st T11 [5, 12] chose [play Toulouse - Rough and Tumble] teacher [challenge Mike Wazowski - Heroic Climber -> Mickey Mouse - Best in Town]
+     50.1 circle-o T13 [6, 9] chose [challenge Chernabog - Unnatural Force -> Higgins - Undercover Officer] teacher [sing Akood et Emuti]
+     46.0 circle-o T15 [1, 15] chose [play Akood et Emuti] teacher [sing Akood et Emuti]
+     45.3 amber-st T13 [14, 11] chose [quest Stitch - Protector of Frogs] teacher [quest Mike Wazowski - Heroic Climber]
+     38.0 porfiry T14 [9, 1] chose [shift Judy Hopps - Lead Detective] teacher [play Judy Hopps - Lead Detective]
+     35.6 porfiry- T17 [14, 11] chose [play Nick Wilde - Toy Drive Officer] teacher [quest Gaston - Superior Archer]
+     34.3 circle-o T15 [2, 17] chose [quest Max Goof - Chart Topper] teacher [challenge Max Goof - Chart Topper -> Stitch - Carefree Snowboarder]
+     29.0 amber-st T16 [13, 14] chose [quest Mickey Mouse - Expedition Leader] teacher [challenge Mickey Mouse - Expedition Leader -> Don Karnage - Debonair Pirate]
