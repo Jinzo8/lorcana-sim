@@ -15,6 +15,7 @@ python batch.py --deck-a porfiry --deck-b amber-steel-worlds --games 1000 \
 python tune.py '{"opp_mult":1.3}' --games 3000                                    # test AI weight changes
 ```
 
+Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds` (see `lorcana/decks.py`).
 Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `lilo-stitch-songs`, `detectives-worlds` (see `lorcana/decks.py`).
 
 PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not faster in testing
@@ -25,6 +26,7 @@ PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not
 - `lorcana/engine.py` – game state, turn structure, inking, questing, challenges, shift, singing, state checks
 - `lorcana/abilities.py` – card abilities, implemented card by card
 - `lorcana/cards.py` – card definitions (data from duels.ink)
+- `lorcana/mcts.py` – `MCTSPolicy` ("Megatron"), an independent Monte Carlo rival AI (see below)
 - `lorcana/ai.py` – `GreedyPolicy` (one-step), `LookaheadPolicy` (plays out the rest of the turn and the
   opponent's next turn over sampled hidden hands). Strongest settings so far:
   `{"all_challenges": true, "top_k": 6, "samples": 4}`
@@ -105,6 +107,40 @@ when losing) 50.0%, `w: {combo: 0.5}` + `combo_keep` (Circle of Life / Phillip s
 `plans: 2` (sampled turn plans) 50.0%. Main's `feat: "round2"`: 52.8% (400), 47.2% (800), and 50.0% ± 3.3
 with the paired harness. None adopted. Logs: `results/experiments/`.
 
+## Rival AI: Megatron vs Optimus (2026-12-07)
+
+The main AI (`LookaheadPolicy` in `lorcana/ai.py`) is **Optimus**. **Megatron** (`MCTSPolicy` in
+`lorcana/mcts.py`) is a second AI built to share nothing with it: it imports only the rules engine, with no
+evaluation function, weights, card lists, deck rules or effect-choice heuristics from `ai.py`. At each
+decision it re-deals the hidden cards, tries every legal action with a few hundred short random playouts
+(UCB1 at the root), scores each playout by the lore race, and picks targets inside effects from the same
+playouts. Its point is to be an outside yardstick, so Optimus changes stop being measured only against Optimus.
+
+```
+python h2h_all.py megatron optimus --games 240            # every deck pairing, both seats, both play orders
+python h2h_all.py '{"ai":"megatron","kw":{"iters":500}}' optimus   # stronger (slower) Megatron
+python h2h_all.py NEW_OPTIMUS_CONFIG megatron             # test an Optimus change against the rival
+```
+
+| Megatron version (60-game screens vs Optimus) | Megatron score |
+| --- | --- |
+| random playouts to the end of the game, 100 per decision | 8.3% |
+| playouts stop after 4 turns, scored by lore lead | 21.7% |
+| + quest-heavy playouts, board lore in the score | 31.7% |
+| + 250 playouts per decision | 36.7% |
+| + shared playout seeds, drop settled moves early, smaller budget for ink-only choices (default) | see below |
+
+Full runs, 240 games each, the 4-deck pool (Lilo & Stitch Songs removed 2026-12-07), same seeds:
+
+| Megatron search | Megatron score | Time (4 cores) |
+| --- | --- | --- |
+| first version (`{"prune": false, "ink_frac": 1.0}`) | 43.8% ± 5.9 | 13.0 min |
+| smarter search (default) | 48.3% ± 7.0 | 8.7 min |
+
+The smarter search uses about 40% fewer playouts per move with no loss of strength. Megatron does best
+with Amber/Steel (70%) and worst with Circle of Life (27 to 38%), whose combo plan random playouts rarely
+find. (On the old 5-deck pool, with Lilo & Stitch Songs, the first version scored 32.9% ± 5.3.)
+Results: `results/rival/`.
 ## Best-of-3 matches across all decks
 
 `python match.py --out results/bo3/x.jsonl` plays 100 Bo3 matches (loser goes first), `python analyze_bo3.py`

@@ -16,7 +16,7 @@ from lorcana.decks import DECKS
 from lorcana.engine import Game, GameOver
 from lorcana.learned import NAMES, features
 
-POOL = ["porfiry", "porfiry-v1", "amber-steel-worlds", "lilo-stitch-songs", "circle-of-life-worlds", "detectives-worlds"]
+POOL = ["porfiry", "porfiry-v1", "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds"]
 LA = {"all_challenges": True, "top_k": 6, "samples": 4, "feat": "all"}
 
 

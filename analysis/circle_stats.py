@@ -5,9 +5,9 @@ from lorcana.ai import LookaheadPolicy
 from lorcana.decks import DECKS
 from lorcana.engine import Game
 KW = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
-OPP = ["porfiry", "amber-steel-worlds", "lilo-stitch-songs", "porfiry-v1"]
+OPP = ["porfiry", "amber-steel-worlds", "porfiry-v1"]
 def one(i):
-    g = Game([DECKS["circle-of-life-worlds"], DECKS[OPP[i % 4]]], [LookaheadPolicy(i*7+1, **KW), LookaheadPolicy(i*7+2)], seed=5000+i, first=(i//4) % 2, log=True)
+    g = Game([DECKS["circle-of-life-worlds"], DECKS[OPP[i % 3]]], [LookaheadPolicy(i*7+1, **KW), LookaheadPolicy(i*7+2)], seed=5000+i, first=(i//4) % 2, log=True)
     g.play_game()
     return g.winner, g.log_lines
 if __name__ == "__main__":
