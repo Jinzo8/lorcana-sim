@@ -1,0 +1,31 @@
+== base
+  porfiry win rate 66.0% +/- 6.6 (95%)  [132-68, draws 0]
+  porfiry going first 64.0%, going second 68.0%
+== ea_feat
+  porfiry win rate 70.0% +/- 6.4 (95%)  [140-60, draws 0]
+  porfiry going first 70.0%, going second 70.0%
+== p_feat
+  porfiry win rate 67.0% +/- 6.5 (95%)  [134-66, draws 0]
+  porfiry going first 64.0%, going second 70.0%
+== both_feat
+  porfiry win rate 68.0% +/- 6.5 (95%)  [136-64, draws 0]
+  porfiry going first 65.0%, going second 71.0%
+== ea_search
+  porfiry win rate 65.5% +/- 6.6 (95%)  [131-69, draws 0]
+  porfiry going first 62.0%, going second 69.0%
+== p_search
+  porfiry win rate 68.0% +/- 6.5 (95%)  [136-64, draws 0]
+  porfiry going first 63.0%, going second 73.0%
+== ea_hand
+  porfiry win rate 67.0% +/- 6.5 (95%)  [134-66, draws 0]
+  porfiry going first 64.0%, going second 70.0%
+== ea_race
+  porfiry win rate 64.5% +/- 6.6 (95%)  [129-71, draws 0]
+  porfiry going first 60.0%, going second 69.0%
+== p_race
+  porfiry win rate 65.5% +/- 6.6 (95%)  [131-69, draws 0]
+  porfiry going first 66.0%, going second 65.0%
+== p_opp
+  porfiry win rate 65.5% +/- 6.6 (95%)  [131-69, draws 0]
+  porfiry going first 66.0%, going second 65.0%
+DONE

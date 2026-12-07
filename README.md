@@ -12,7 +12,7 @@ python batch.py --deck-a porfiry --deck-b amber-steel-worlds --games 1000 \
 python tune.py '{"opp_mult":1.3}' --games 3000                                    # test AI weight changes
 ```
 
-Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `lilo-stitch-songs` (see `lorcana/decks.py`).
+Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `lilo-stitch-songs` (see `lorcana/decks.py`).
 
 ## Layout
 
@@ -35,6 +35,20 @@ Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `lilo-stitch-songs` (see `
 | 5 | upgrade round 2, both sides (stopped early) | 1,126 | 24.7% ± 2.5 | porfiry-second-vs-amber-steel-5000-v4.jsonl |
 
 Summary table: `results/summary-going-second-runs.csv`. Head-to-head AI test results: `results/upgrade-tests-*.txt`.
+
+## Results: Porfiry vs Worlds 2026 #1 Emerald/Amber "Circle of Life"
+
+![Win rate by AI version](results/charts/porfiry-vs-circle-of-life-win-rates.png)
+
+| Run | AI | Games | Porfiry win rate (95%) | First / second |
+| --- | --- | --- | --- | --- |
+| First AI | look-ahead both sides (`all_challenges`, `top_k` 6, `samples` 4) | 1,000 | 67.8% ± 2.9 | 67.4% / 68.2% |
+| Round 1 upgrade | + `feat: "all"` both sides (combos, combo-piece inking), Circle of Life `race` 5.5 | 5,000 | 68.0% ± 1.3 | 65.7% / 70.4% |
+| Round 2 upgrade | + `feat: "round2"` (ink past 7 toward big cards, steadier mulligans) | 750 (stopped early) | 64.8% ± 3.4 | not recorded |
+
+A/B screening runs for each AI change are in `results/experiments/`; none moved the win rate past noise.
+Logged-game analysis scripts and a 120-game sample are in `results/analysis/`. The AI still plays the
+Emerald/Amber combo less often than a strong human would, so treat these numbers as an upper bound for Porfiry.
 
 ## Known gaps
 

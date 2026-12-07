@@ -78,6 +78,10 @@ def lore_value(g, uid):
     if c.def_id == "11-2" and any(g.c(u).d.name == "Stitch" or "Stitch" in g.c(u).d.name.split(" & ")
                                    for u in g.chars(c.owner) if u != uid):
         n += 1
+    if c.def_id == "14-89" and sum(1 for u in g.players[c.owner].discard if g.c(u).d.song) >= 5:
+        n += 3   # Max Goof Karaoke Star: BRAND-NEW PLAYLIST
+    if c.damage > 0 and any(g.c(u).def_id == "14-88" and g.c(u).exerted for u in g.chars(g.opp(c.owner))):
+        n -= 1   # Don Karnage Debonair Pirate: SO SUAVE
     return max(0, n)
 
 
@@ -279,6 +283,111 @@ def on_play(g, uid, shifted=False):
     elif did == "4-28":     # Look at This Family
         look_and_take(g, p, 5, lambda cc: cc.d.type == "character", max_take=2)
 
+    # ---- Emerald/Amber "Circle of Life" (Worlds 2026 #1)
+    elif did == "13-85":    # Aladdin Doing His Part: CLEAR IT OUT (items) - no items in supported decks
+        pass
+    elif did == "12-79":    # Lenny: TAKE A GOOD LOOK - opponent reveals hand, discard an action of your choice
+        opts = [u for u in g.players[o].hand if g.c(u).d.type == "action"]
+        if opts:
+            pick = g.ask(p, "discard_from_opponent", opts, may=False) or opts[0]
+            g.move(pick, "discard")
+            g.log(f"  P{o} discards {g.name(pick)}")
+    elif did in ("13-81", "11-94"):   # Tod: PROBLEM SOLVING / Strike a Good Match: draw 2, discard 1
+        g.draw(p, 2)
+        if pl.hand:
+            pick = g.ask(p, "discard_own", list(pl.hand), may=False) or pl.hand[0]
+            g.move(pick, "discard")
+            g.log(f"  discards {g.name(pick)}")
+    elif did == "14-89":    # Max Goof Karaoke Star: SWEET REMIX
+        opts = [u for u in pl.hand if g.c(u).d.song]
+        if opts:
+            pick = g.ask(p, "discard_song_draw2", opts, may=True)
+            if pick is not None:
+                g.move(pick, "discard")
+                g.draw(p, 2)
+                g.log(f"  discards {g.name(pick)}, draws 2")
+    elif did == "9-75":     # Max Goof Rebellious Teen: PERSONAL SOUNDTRACK
+        opts = [u for u in pl.discard if g.c(u).d.song and g.c(u).d.cost <= 3]
+        if opts and g.ink_available(p) >= 1:
+            pick = g.ask(p, "return_song", opts, may=True)
+            if pick is not None:
+                g.pay_ink(p, 1)
+                g.move(pick, "hand")
+                g.log(f"  pays 1 to return {g.name(pick)}")
+    elif did == "11-77":    # Chernabog: DARK DANCE
+        opts = choosable(g, p, g.chars(o))
+        if opts:
+            pick = g.ask(p, "shuffle_away", opts, may=True)
+            if pick is not None:
+                pc = g.c(pick)
+                g.log(f"  shuffles {g.name(pick)} into P{o}'s deck")
+                for x in pc.under:
+                    g.move(x, "discard")
+                pc.under = []
+                g.move(pick, "deck")
+                g.rng.shuffle(g.players[o].deck)
+                _play_from_discard(g, o)
+    elif did == "14-88":    # Don Karnage: LASTING IMPRESSION
+        for u in list(g.chars(o)):
+            g.deal_damage(u, 1, ignore_resist=True)
+    elif did == "12-82":    # Milo Thatch: SCHOLAR'S GAMBIT
+        targets = choosable(g, p, [u for u in g.all_chars() if u != uid])
+        if targets and pl.hand:
+            pick = g.ask(p, "bounce", targets, may=True)
+            if pick is not None:
+                disc = g.ask(p, "discard_own", list(pl.hand), may=False) or pl.hand[0]
+                g.move(disc, "discard")
+                tc = g.c(pick)
+                for x in tc.under:
+                    g.move(x, "discard")
+                tc.under = []
+                g.move(pick, "hand")
+                g.log(f"  discards {g.name(disc)}, returns {g.name(pick)} to hand")
+    elif did == "9-73":     # Prince Phillip: SWIFT AND SURE
+        for u in list(g.chars(o)):
+            if g.c(u).damage > 0:
+                g.banish(u)
+    elif did == "10-97":    # Malicious, Mean, and Scary: 1 damage counter on each opposing character
+        for u in list(g.chars(o)):
+            g.put_damage(u, 1)
+    elif did == "13-101":   # To Wither a Flower: 2 damage to each damaged opposing character
+        for u in list(g.chars(o)):
+            if g.c(u).damage > 0:
+                g.deal_damage(u, 2)
+    elif did == "9-26":     # Circle of Life: play a character from your discard for free
+        _play_from_discard(g, p)
+
+
+def _play_from_discard(g, p):
+    """Player p may play a character card from their discard for free."""
+    opts = [u for u in g.players[p].discard if g.c(u).d.type == "character" and can_play_char(g, p, u)]
+    if not opts:
+        return
+    pick = g.ask(p, "play_from_discard", opts, may=True)
+    if pick is not None:
+        g.log(f"  P{p} plays {g.name(pick)} from discard for free")
+        g.enter_play(pick)
+
+
+def replay_song_from_discard(g, p, u):
+    """Max Goof Chart Topper: play song u from discard for free, then put it on the bottom of the deck."""
+    pl = g.players[p]
+    pl.discard.remove(u)
+    g.c(u).zone = "resolving"
+    g.log(f"  plays {g.name(u)} from discard for free")
+    on_play(g, u)
+    g.put_bottom(p, [u])
+    after_song(g, u)
+    on_action_played(g, p)
+
+
+def on_action_played(g, p):
+    for u in g.chars(p):
+        c = g.c(u)
+        if c.def_id == "12-79" and g.active == p and "comin_up" not in c.used and c.exerted:  # Lenny
+            c.used.add("comin_up")
+            c.exerted = False
+
 
 def _find_a_friend(g, p):
     for q in (p, g.opp(p)):
@@ -335,6 +444,12 @@ def on_quest(g, uid):
                 t = g.c(pick)
                 t.tmp["challenger"] = t.tmp.get("challenger", 0) + 2
                 t.tmp["challenge_ready"] = True
+    elif c.def_id == "9-77":    # Max Goof Chart Topper: NUMBER ONE HIT
+        opts = [u for u in g.players[p].discard if g.c(u).d.song and g.c(u).d.cost <= 4]
+        if opts:
+            pick = g.ask(p, "song_from_discard", opts, may=True)
+            if pick is not None:
+                replay_song_from_discard(g, p, pick)
     elif c.def_id == "11-7":    # Stitch Carefree Snowboarder: BRING YOUR FRIENDS
         if len([u for u in g.chars(p) if u != uid]) >= 2 and g.ask(p, "may_draw", [True, False]) is not False:
             g.draw(p)
@@ -373,6 +488,10 @@ def end_of_turn(g, p):
     for u in g.chars(p):
         if g.c(u).def_id == "14-14" and pl.chars_played >= 2:   # Nick Toy Drive: COMMUNITY OUTREACH
             g.draw(p)
+    if pl.discarded_turn >= 2:
+        for u in g.chars(p):
+            if g.c(u).def_id == "12-82":   # Milo Thatch: PRACTICAL KNOWLEDGE
+                g.draw(p)
     for u in g.all_chars():
         if g.c(u).def_id == "10-173":   # Goliath: DUSK TO DAWN (affects the player whose turn ends)
             if len(pl.hand) > 2:
