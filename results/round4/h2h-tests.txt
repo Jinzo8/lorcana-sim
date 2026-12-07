@@ -1,0 +1,10 @@
+new {"kw":{"samples":4,"top_k":4}} vs old {"kw":{}}: new scores 49.4% +/- 3.1 over 1000 games, avg 18.2 turns
+  by new AI's deck: porfiry 45% (200), porfiry-v1 47% (200), amber-steel-worlds 66% (200), lilo-stitch-songs 53% (200), circle-of-life-worlds 36% (200)
+new {"kw":{"prune":true}} vs old {"kw":{}}: new scores 50.1% +/- 3.1 over 1000 games, avg 18.1 turns
+  by new AI's deck: porfiry 46% (200), porfiry-v1 46% (200), amber-steel-worlds 65% (200), lilo-stitch-songs 56% (200), circle-of-life-worlds 38% (200)
+new {"kw":{"noise_roll":1.0}} vs old {"kw":{}}: new scores 47.8% +/- 3.1 over 1000 games, avg 18.1 turns
+  by new AI's deck: porfiry 44% (200), porfiry-v1 44% (200), amber-steel-worlds 66% (200), lilo-stitch-songs 51% (200), circle-of-life-worlds 34% (200)
+new {"w":{"burst":0.15}} vs old {"kw":{}}: new scores 49.6% +/- 3.1 over 1000 games, avg 18.2 turns
+  by new AI's deck: porfiry 46% (200), porfiry-v1 48% (200), amber-steel-worlds 64% (200), lilo-stitch-songs 54% (200), circle-of-life-worlds 36% (200)
+new {"kw":{"role":0.5}} vs old {"kw":{}}: new scores 50.3% +/- 3.1 over 1000 games, avg 18.2 turns
+  by new AI's deck: porfiry 46% (200), porfiry-v1 48% (200), amber-steel-worlds 65% (200), lilo-stitch-songs 57% (200), circle-of-life-worlds 36% (200)
