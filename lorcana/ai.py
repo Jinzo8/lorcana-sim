@@ -57,6 +57,46 @@ def is_combo_setup(g, a):
     return a[0] == "quest" and g.c(a[1]).def_id == CHART_TOPPER
 
 
+# --------------------------------------------------------------- set 14 (Hyperia City) combos
+# Two-card lines from set 14 whose set-up card looks poor on its own, so the one-step ranking misses it.
+# Each entry: a set-up action, then a payoff action this turn. Sources: docs/set14-combos.md.
+AFTER_CHAR = {"14-206", "14-PD1-13", "14-15"}   # Judy Always Vigilant, Judy Day Camp, Clawhauser: need
+                                               # another character played first this turn
+AURORA_REFRAIN = "14-19"     # Aurora Delightful Musician: returns a song (cost <= 3) played this turn
+KARNAGE, BERLIOZ, CEO = "14-88", "14-186", "14-195"
+HORACE, AIR_DROP, MIMS_MALICE, PIRATE_PLANE = "14-82", "14-94", "14-61", "14-202"
+SHERE_TIGER = "10-88"        # Shere Khan Fearsome Tiger: quest -> banish a damaged opposing character
+DAMAGED_PAYOFF = {PHILLIP, WITHER, HORACE, AIR_DROP, MIMS_MALICE}
+PINGERS = {KARNAGE, BERLIOZ, PIRATE_PLANE, MMS}
+
+
+def combo14_payoff(g, p, a):
+    """If `a` sets up a set 14 combo that a card we hold (or have in play) can cash in this turn,
+    return a test for the payoff actions; otherwise None."""
+    cid = _act_card(g, a)
+    if cid is None:
+        return None
+    d = g.c(a[1]).d
+    hand = {g.c(u).def_id for u in g.players[p].hand if u != a[1]}
+    tests = []
+    # 1. any character first, then a "played another character this turn" card
+    if d.type == "character" and cid not in AFTER_CHAR and g.players[p].chars_played == 0 and hand & AFTER_CHAR:
+        tests.append(lambda h, b: _act_card(h, b) in AFTER_CHAR)
+    # 2. sing / cast a cheap song, then Aurora Delightful Musician returns it to hand
+    if d.song and d.cost <= 3 and AURORA_REFRAIN in hand:
+        tests.append(lambda h, b: _act_card(h, b) == AURORA_REFRAIN)
+    # 3. damage everything / ping, then the "damaged" payoffs (Phillip, Wither, Horace, Air Drop, Mim's Malice)
+    #    or a challenge into the softened character
+    if cid in PINGERS:
+        tests.append(lambda h, b: _act_card(h, b) in DAMAGED_PAYOFF or b[0] == "challenge")
+    # 4. Shere Khan Khan Industries CEO: chosen character can challenge ready characters this turn
+    if cid == CEO:
+        tests.append(lambda h, b: b[0] == "challenge")
+    if not tests:
+        return None
+    return lambda h, b: any(t(h, b) for t in tests)
+
+
 def char_value(g, u, h=0.0):
     c = g.cr(u)
     d = c.d
@@ -83,6 +123,8 @@ KEY_CARDS = {
     "2-201": 1.5, "9-P3-8": 1.5,   # Strength of a Raging Fire
     "2-31": 1.5,    # World's Greatest Criminal Mind
     "13-15": 1.0, "14-206": 1.0,   # Gaston / Judy Always Vigilant: banish a 5+ strength character
+    "14-88": 2.0,   # Don Karnage Debonair Pirate: 1 damage to every opposing character (Phillip / Wither set-up)
+    "14-94": 1.0,   # Air Drop: 5 damage to a damaged character
 }
 
 
@@ -246,6 +288,7 @@ class GreedyPolicy:
 
     # Optional AI upgrades (see README "AI features"); empty = original AI.
     ALL_FEATURES = ("song_ink", "circle_discard", "combo", "combo_ink")
+    # combo14: look one play past the set-up half of the set 14 (Hyperia City) combos (combo14_payoff)
     ROUND2_FEATURES = ALL_FEATURES + ("ink_more", "mull_fix")
 
     # Fixes that are on unless switched off with "no_<name>" (each tested head-to-head vs the old play):
@@ -332,9 +375,13 @@ class GreedyPolicy:
         sc = self._score_single(g, p, a)
         if "combo" in self.feat and is_combo_setup(g, a):
             sc = max(sc, self._score_combo(g, p, a))
+        if "combo14" in self.feat:
+            pay = combo14_payoff(g, p, a)
+            if pay is not None:
+                sc = max(sc, self._score_combo(g, p, a, pay))
         return sc
 
-    def _score_combo(self, g, p, a):
+    def _score_combo(self, g, p, a, payoff=None):
         """Best score of `a` followed by one combo payoff action this turn."""
         h = g.clone()
         h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
@@ -347,7 +394,7 @@ class GreedyPolicy:
                 return evaluate(h, p)
             best = -1e18
             for b in h.legal_actions():
-                if _act_card(h, b) not in COMBO_PAYOFF:
+                if not (payoff(h, b) if payoff else _act_card(h, b) in COMBO_PAYOFF):
                     continue
                 k = h.clone()
                 k.policies = h.policies
