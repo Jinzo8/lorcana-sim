@@ -688,6 +688,9 @@ _TRIGGERS = [
     (r"Whenever one of your (?:(?P<cls>[A-Z][\w ]*?) )?characters quests,? ", ("your_quests", "cls", False)),
     (r"Whenever an opposing character is banished in a challenge,? ", ("opp_banished_challenge",)),
     (r"When this character leaves play,? ", ("banished",)),
+    (r"Whenever an opposing character is banished,? ", ("opp_banished",)),
+    (r"Whenever (?:a|another) character is banished,? ", ("any_banished",)),
+    (r"Whenever one of your other (?:(?P<cls>[A-Z][\w ]*?) )?characters is banished in a challenge,? ", ("your_banished_ch", "cls")),
     (r"When this character is challenged,? ", ("challenged",)),
     (r"Whenever (?:he|she|it) challenges another character,? ", ("challenges",)),
     (r"Whenever one of your (?:other )?(?:(?P<cls>[A-Z][\w ]*?) )?characters challenges another character,? ", ("your_challenges", "cls")),
@@ -805,16 +808,16 @@ def _parse_ability(name, body, line, d):
         ab.once = True
         body = m.group(1)
         body = body[0].upper() + body[1:]
-    m = re.match(r"During your turn, (whenever .*)$", body)
+    m = re.match(r"During (your turn|an opponent's turn|opponents' turns), ((?:when|whenever) .*)$", body)
     if m:
-        ab.cond = ("my_turn",)
-        body = m.group(1)[0].upper() + m.group(1)[1:]
+        ab.cond = ("my_turn",) if m.group(1) == "your turn" else ("opp_turn",)
+        body = m.group(2)[0].upper() + m.group(2)[1:]
 
     for pat, trig in _TRIGGERS:
         m = re.match(pat, body)
         if m:
             rest = body[m.end():]
-            if trig[0] in ("you_play", "your_quests", "your_challenges", "your_banishes"):
+            if trig[0] in ("you_play", "your_quests", "your_challenges", "your_banishes", "your_banished_ch"):
                 cls = m.groupdict().get("cls")
                 trig = tuple(cls if x == "cls" else x for x in trig)
             if trig[0] == "opp_play":
@@ -868,7 +871,7 @@ def parse_static(body, d):
     if m and cond is None:
         cond = ("my_turn",)
         s = m.group(1)[0].upper() + m.group(1)[1:]
-    m = re.match(r"During an opponent's turn, (.*)$", s)
+    m = re.match(r"During (?:an opponent's turn|opponents' turns), (.*)$", s)
     if m and cond is None:
         cond = ("opp_turn",)
         s = m.group(1)[0].upper() + m.group(1)[1:]
@@ -952,7 +955,7 @@ def parse_card(d):
     # "Choose one:" + bullet lines: modal effects -> join
     joined = []
     for ln in lines:
-        if joined and re.match(r"^[•*\-] ", ln) and re.search(r"(Choose one|following|:)\s*$|^[•*\-] ", joined[-1]):
+        if joined and re.match(r"^[•*\-] ", ln) and re.search(r"[Cc]hoose one|following|:\s*$", joined[-1]):
             joined[-1] += " " + ln
         else:
             joined.append(ln)

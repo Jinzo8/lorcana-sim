@@ -749,6 +749,12 @@ def on_banished(g, uid, in_challenge, by=None):
         fire(g, by, "banishes", {"prev": [uid]})
         _fire_others(g, g.cr(by).owner, "your_banishes", by, {"prev": [uid]}, _cls_ok(g, by))
     if c.d.type == "character":
+        _fire_others(g, g.opp(c.owner), "opp_banished", uid, {"prev": [uid]})
+        for q in (c.owner, g.opp(c.owner)):
+            _fire_others(g, q, "any_banished", uid, {"prev": [uid]})
+        if in_challenge:
+            _fire_others(g, c.owner, "your_banished_ch", uid, {"prev": [uid]},
+                         lambda u, ab: u != uid and (not ab.trigger[1] or c.d.has_class(ab.trigger[1])))
         for u in list(g.players[c.owner].play):
             a2 = abil(g.cr(u).def_id)
             if a2 is not None:
