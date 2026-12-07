@@ -135,11 +135,16 @@ def evaluate(g, p):
 
 # --------------------------------------------------------------- policies
 def _opp_speed(g, p):
-    """Read the opponent's deck (its cards are known from the decklist/meta): fast, normal or slow."""
-    o = g.opp(p)
-    pl = g.players[o]
-    cards = pl.hand + pl.deck + pl.play + pl.inkwell + pl.discard
-    avg = sum(g.c(u).d.cost for u in cards) / max(1, len(cards))
+    """Fast, normal or slow, from what a real player knows: the opponent's cards seen so far, matched
+    against the known meta decks. Nothing seen yet (a Bo1 mulligan) -> "normal"."""
+    from .decks import DECKS
+    from .opponent import deck_posterior, seen_cards
+    seen = seen_cards(g, g.opp(p))
+    if not seen:
+        return "normal"
+    post = deck_posterior(seen, DECKS)
+    from .cards import card as _cdef
+    avg = sum(w * sum(_cdef(c).cost for c in DECKS[k]) / len(DECKS[k]) for k, w in post.items())
     return "fast" if avg < 2.7 else "slow" if avg >= 3.8 else "normal"
 
 
@@ -618,7 +623,8 @@ class LookaheadPolicy(GreedyPolicy):
 
     def mulligan(self, g, p, hand):
         if self.mull in ("sim", "sim-blind"):
-            return sim_mulligan(self, g, p, hand, blind=(self.mull == "sim-blind"),
+            # a real player doesn't know the opponent's deck at the mulligan: always blind
+            return sim_mulligan(self, g, p, hand, blind=True,
                                 rollouts=self.mull_rollouts, turns=self.mull_turns)
         if self.mull == "keep7":
             return []
@@ -642,6 +648,7 @@ class LookaheadPolicy(GreedyPolicy):
     def rollout(self, g, p, a, seed=None):
         rng = random.Random(seed) if seed is not None else self.rng
         h = g.clone()
+        h.rng = random.Random(rng.random())   # don't replay the real game's future shuffles
         determinize(h, p, rng, read_hand="read_hand" in self.feat, infer_deck="peek_deck" not in self.feat)   # deck tracking is on by default (Hayden 2026-12-07)
         greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
         greedy.simulating = True

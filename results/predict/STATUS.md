@@ -35,3 +35,16 @@ Per deck, play_around: Amber/Steel -30, Porfiry -16, Lilo & Stitch -15, Circle -
 ## Decision (Hayden, 2026-12-07)
 Keep decklist tracking, on by default (feat "peek_deck" restores the old peeking). Ink reads (`play_around`) removed from the code;
 its test data stays in round1/round2.jsonl for reference.
+
+## Hidden-information audit (Hayden: "the AI must play the way a real player does", 2026-12-07)
+Fixed:
+- Look-ahead guessed the opponent's hidden cards from their real deck -> now deck tracking (default).
+- Look-ahead copies kept the real game's random-number state, so they could replay future shuffles
+  (e.g. Chernabog shuffling a card into a deck) -> each copy now gets its own random stream.
+- Matchup-aware mulligan (`mull_matchup`) read the opponent's whole real deck -> now uses only seen cards
+  matched to meta decks ("normal" when nothing is seen, i.e. every Bo1 mulligan).
+- Simulation mulligan (`mull="sim"`) played test hands against the opponent's real deck -> always blind now.
+Already fine: own deck is reshuffled in every look-ahead; scoring uses only public counts (hand size, ink,
+board, lore); "look at top N" choices only see cards the rules reveal; Lenny sees a revealed hand.
+Still matchup-tuned by design: `mull="learned"` uses a Porfiry-vs-Amber/Steel opener table (opt-in, off by default).
+Follow-up: in Bo3, a real player knows the opponent's deck after game 1; match.py could pass that in.
