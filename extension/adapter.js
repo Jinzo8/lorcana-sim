@@ -241,6 +241,83 @@
   }
   const isPatch = (v) => Array.isArray(v) && v.length && v.every((o) => isObj(o) && typeof o.op === "string" && typeof o.path === "string");
 
+  // ------------------------------------------------------------------ duels.ink
+  // duels.ink game socket (wss://ws*.duels.ink/game/<id>) sends plain JSON, a full snapshot
+  // every time: {type: "init" | "game_update", game: {currentPlayer, turnNumber, status,
+  // winner, viewingAs, firstPlayer, hasInkedThisTurn, myPlayer: {hand, field, items, inkwell,
+  // discard, lore, deckCount}, opponent: {handCount, ...same zones}}}. Seats are 1-based;
+  // turnNumber counts rounds (both players' turns share a number); inkwell entries are
+  // {card: {...}, hidden}; field/hand cards are {definitionId, instanceId, exerted, damage,
+  // justPlayed, cardsUnder}.
+  function duelsCard(c, zone) {
+    if (isObj(c) && isObj(c.card)) c = c.card;
+    if (!isObj(c) || typeof c.definitionId !== "string") return null;
+    const out = { id: c.definitionId, ref: c.instanceId, exerted: !!c.exerted };
+    if (zone === "play") {
+      out.damage = typeof c.damage === "number" ? c.damage : 0;
+      out.dry = !c.justPlayed;
+      if (Array.isArray(c.cardsUnder) && c.cardsUnder.length)
+        out.under = c.cardsUnder.map((u) => (isObj(u) && isObj(u.card) ? u.card : u)).map((u) => (isObj(u) ? u.definitionId : u)).filter(Boolean);
+    }
+    return out;
+  }
+
+  function duelsPlayer(p, isActive, inkedThisTurn) {
+    const out = {
+      lore: Number(p.lore || 0),
+      inked: isActive && !!inkedThisTurn,
+      deck_count: Number(p.deckCount ?? 0),
+      play: [...(p.field || []), ...(p.items || [])].map((c) => duelsCard(c, "play")).filter(Boolean),
+      discard: (p.discard || []).map((c) => duelsCard(c, "discard")).filter(Boolean).map((c) => c.id),
+    };
+    if (Array.isArray(p.hand)) out.hand = p.hand.map((c) => duelsCard(c, "hand")).filter(Boolean);
+    else out.hand_count = Number(p.handCount ?? 0);
+    const ink = p.inkwell || [];
+    const inkCards = ink.map((c) => duelsCard(c, "inkwell"));
+    if (inkCards.every(Boolean)) out.inkwell = inkCards;
+    else {
+      out.inkwell_count = ink.length;
+      out.ink_ready = ink.filter((c) => !((isObj(c.card) ? c.card : c).exerted)).length;
+    }
+    return out;
+  }
+
+  KNOWN_FORMATS.push({
+    name: "duels.ink",
+    test: (m) => isObj(m) && (m.type === "init" || m.type === "game_update" || m.type === "game_state") &&
+      isObj(m.game) && isObj(m.game.myPlayer) && isObj(m.game.opponent),
+    toState(m, settings) {
+      const g = m.game;
+      const mySeat = Number(g.viewingAs) || 1;            // 1 or 2
+      const oppSeat = mySeat === 1 ? 2 : 1;
+      const cur = Number(g.currentPlayer) || mySeat;
+      const players = [];
+      players[mySeat - 1] = duelsPlayer(g.myPlayer, cur === mySeat, g.hasInkedThisTurn);
+      players[oppSeat - 1] = duelsPlayer(g.opponent, cur === oppSeat, g.hasInkedThisTurn);
+      const first = g.firstPlayer != null ? Number(g.firstPlayer) : null;
+      const round = Number(g.turnNumber) || 1;
+      const status = String(g.status || "");
+      const state = {
+        me: settings && (settings.me === 0 || settings.me === 1) ? settings.me : mySeat - 1,
+        active: cur - 1,
+        turn: (round - 1) * 2 + (first == null || cur === first ? 1 : 2),
+        phase: /mull|coin/i.test(status) ? "mulligan" : "main",
+        players,
+        _meta: { activeKnown: true, status, gameId: g.id,
+          lastAction: m.takenAction || null, message: m.message || null,
+          botDeck: (g.botGameConfig && g.botGameConfig.deckId) || null },
+      };
+      if (first != null) state.first = first - 1;
+      if (/(over|ended|finished|complete)/i.test(status)) state._meta.ended = true;
+      if (g.winner !== null && g.winner !== undefined) {
+        const w = Number(g.winner);
+        state._meta.winner = w === 1 || w === 2 ? w - 1 : g.winner;
+        state._meta.ended = true;
+      }
+      return state;
+    },
+  });
+
   // ------------------------------------------------------------------ tracker
   class Tracker {
     constructor() { this.doc = null; this.state = null; this.source = null; }

@@ -48,7 +48,9 @@
   function onState(s, source) {
     const prev = lastState;
     const lore = (x) => x.players.reduce((a, p) => a + (p.lore || 0), 0);
-    if (!gameId || (prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn)))) {
+    const sid = s._meta && s._meta.gameId, pid = prev && prev._meta && prev._meta.gameId;
+    const newGame = sid && pid ? sid !== pid : prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn));
+    if (!gameId || newGame) {
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: prev });
       gameId = newGameId();
       api("/log", { game_id: gameId, type: "start", url: location.href, source, settings });
@@ -97,16 +99,23 @@
   const renderSoon = () => { clearTimeout(renderTimer); renderTimer = setTimeout(render, 500); };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  // In fullscreen only the fullscreen element (and its children) is drawn, so the panel has to
+  // live inside it; otherwise it sits on <html> so page re-renders of <body> can't remove it.
+  const hostParent = () => document.fullscreenElement || document.documentElement;
+  document.addEventListener("fullscreenchange", () => { if (host) { hostParent().appendChild(host); } });
+
   function ensureHost() {
-    if (host && host.isConnected) return true;
-    if (!document.body) return false;
-    host = document.createElement("div");
-    host.id = "lorcana-advisor";
-    host.style.cssText = "position:fixed;top:12px;right:12px;z-index:2147483647;";
-    shadow = host.attachShadow({ mode: "open" });
-    document.body.appendChild(host);
-    api("/decks").then((r) => { if (r.ok) { decks = r.data; render(); } else { error = r.error; render(); } });
-    makeDraggable();
+    if (host && host.isConnected) { if (host.parentNode !== hostParent()) hostParent().appendChild(host); return true; }
+    if (!document.documentElement || !document.body) return false;
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "lorcana-advisor";
+      host.style.cssText = "position:fixed;top:12px;right:12px;z-index:2147483647;";
+      shadow = host.attachShadow({ mode: "open" });
+      makeDraggable();
+    }
+    hostParent().appendChild(host);
+    if (!decks.length) api("/decks").then((r) => { if (r.ok) { decks = r.data; render(); } else { error = r.error; render(); } });
     return true;
   }
 
