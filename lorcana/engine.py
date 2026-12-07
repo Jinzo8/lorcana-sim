@@ -187,6 +187,7 @@ class Game:
                             has_evasive, has_rush, has_ward, has_bodyguard, has_reckless,
                             can_challenge_ready, can_ready, challenger_bonus, has_class,
                             can_quest, can_challenge, can_be_challenged)
+    from .generic import flag
 
     # ------------------------------------------------------------- zone moves
     def move(self, uid, zone):
@@ -235,6 +236,18 @@ class Game:
                 pl.deck.remove(u)
             pl.deck.append(u)
             self.c(u).zone = "deck"
+
+    def put_under(self, u):
+        """Put the top card of u's owner's deck facedown under u (Boost)."""
+        c = self.c(u)
+        pl = self.players[c.owner]
+        if not pl.deck:
+            return
+        top = pl.deck.pop(0)
+        self.c(top).zone = "under"
+        c.under.append(top)
+        from .generic import on_boost
+        on_boost(self, u)
 
     def ink_top_of_deck(self, p, exerted=True):
         pl = self.players[p]
@@ -490,6 +503,8 @@ class Game:
         for u in self.chars(p):
             c = self.c(u)
             for loc in locs:
+                if c.at != loc and not c.d.handwritten and self.flag(u, "cant_move"):
+                    break
                 if c.at != loc and self.cards[loc].d.move_cost is not None and self.cards[loc].d.move_cost <= ink:
                     acts.append(("move", u, loc))
             if c.exerted or not self.is_dry(u):
@@ -629,9 +644,7 @@ class Game:
             c = self.c(u)
             self.pay_ink(p, c.d.boost)
             c.used.add("boost")
-            top = pl.deck.pop(0)
-            self.c(top).zone = "under"
-            c.under.append(top)
+            self.put_under(u)
             self.log(f"boosts {self.name(u)}")
         elif kind == "ability":
             A.use_ability(self, act)

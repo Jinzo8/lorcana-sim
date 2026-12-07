@@ -193,6 +193,8 @@ def cond_ok(g, src, cond, ctx=None):
         return pl.quested_turn > 0
     if k == "ink_drop":
         return pl.ink_drops > 0
+    if k == "own_under":
+        return any(g.cr(u).under for u in pl.play)
     if k == "discard_min":
         return len(pl.discard) >= cond[1]
     if k == "ink_all_exerted":
@@ -370,6 +372,15 @@ def _effect(g, src, p, e, ctx):
         modes = e[1]
         i = g.ask(p, "choose_mode", list(range(len(modes))), may=False, modes=modes, src=src)
         run_effects(g, src, p, modes[i or 0], ctx)
+    elif k == "self_to_hand":
+        if g.cr(src).zone == "discard":
+            g.move(src, "hand")
+    elif k == "boost_free":
+        opts = [u for u in pl.play if g.cr(u).d.boost is not None]
+        if opts and pl.deck:
+            x = g.ask(p, "buff", opts, may=True)
+            if x is not None:
+                g.put_under(x)
     elif k == "discard_hand":
         for x in list(pl.hand):
             g.move(x, "discard")
@@ -653,6 +664,12 @@ def after_play_any(g, uid):
     c = g.cr(uid)
     p = c.owner
     d = c.d
+    for u in list(g.players[g.opp(p)].play):
+        a = abil(g.cr(u).def_id)
+        if a is not None:
+            for ab in a.by_trigger.get("opp_play", ()):
+                if _type_ok(d, ab.trigger[1]):
+                    run(g, u, ab, {})
     for u in list(g.players[p].play):
         if u == uid:
             continue
@@ -670,6 +687,7 @@ def after_play_any(g, uid):
 
 def on_quest(g, uid):
     fire(g, uid, "quest")
+    on_quest_here(g, uid)
     p = g.cr(uid).owner
     for u in list(g.players[p].play):
         a = abil(g.cr(u).def_id)
@@ -684,9 +702,37 @@ def on_quest(g, uid):
             run(g, u, ab, {"prev": [uid]})
 
 
+def _fire_others(g, p, trig, subject, ctx, check=None):
+    for u in list(g.players[p].play):
+        a = abil(g.cr(u).def_id)
+        if a is None:
+            continue
+        for ab in a.by_trigger.get(trig, ()):
+            if check is not None and not check(u, ab):
+                continue
+            run(g, u, ab, dict(ctx))
+
+
+def _cls_ok(g, subject):
+    return lambda u, ab: (len(ab.trigger) < 2 or not ab.trigger[1] or g.has_class(subject, ab.trigger[1]))
+
+
 def on_challenge(g, att, dfn):
     fire(g, att, "challenges", {"prev": [dfn]})
+    _fire_others(g, g.cr(att).owner, "your_challenges", att, {"prev": [dfn]}, _cls_ok(g, att))
     fire(g, dfn, "challenged", {"prev": [att]})
+
+
+def on_boost(g, uid):
+    """A card was put under uid."""
+    fire(g, uid, "boosted")
+    _fire_others(g, g.cr(uid).owner, "you_boost", uid, {"prev": [uid]})
+
+
+def on_quest_here(g, uid):
+    loc = g.cr(uid).at
+    if loc is not None and loc >= 0 and g.cr(loc).zone == "play":
+        fire(g, loc, "here_quests", {"prev": [uid]})
 
 
 def on_banished(g, uid, in_challenge, by=None):
@@ -701,6 +747,7 @@ def on_banished(g, uid, in_challenge, by=None):
                 run(g, uid, ab, {"controller": c.owner})
     if in_challenge and by is not None and g.cr(by).zone == "play":
         fire(g, by, "banishes", {"prev": [uid]})
+        _fire_others(g, g.cr(by).owner, "your_banishes", by, {"prev": [uid]}, _cls_ok(g, by))
     if c.d.type == "character":
         for u in list(g.players[c.owner].play):
             a2 = abil(g.cr(u).def_id)

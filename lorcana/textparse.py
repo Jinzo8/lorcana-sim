@@ -309,9 +309,9 @@ def _parse_effect(s):
         return [("look", int(m.group(1)), {}, num(m.group(2)))]
 
     # ---- discard pile
-    m = re.match(r"Return (?:a|an|up to (\d+)) (.*?) cards? (?:with cost (\d+) or less )?from your discard to your hand$", s)
+    m = re.match(r"Return (?:a|an|up to (\d+)) (.*?) cards? (?:with cost (\d+) or less |named (.+?) )?from your discard to your hand$", s)
     if m:
-        f = _card_filter(m.group(2))
+        f = _card_filter(m.group(2) + (" named " + m.group(4) if m.group(4) else ""))
         if m.group(3):
             f["cost_max"] = int(m.group(3))
         return [("from_discard", f, int(m.group(1) or 1))]
@@ -337,6 +337,17 @@ def _parse_effect(s):
     m = re.match(r"Banish chosen character of yours to (.*)$", s)
     if m:
         return [("banish", {"scope": "chosen", "side": "own", "types": ("character",)}), ("ifdo", parse_effect(m.group(1)))]
+    m = re.match(r"Return this card from your discard to your hand$", s)
+    if m:
+        return [("self_to_hand",)]
+    m = re.match(r"(?:You may )?[Pp]ut the top card of your deck facedown under one of your characters or locations with Boost$", s)
+    if m:
+        return [("boost_free",)]
+    m = re.match(r"Put (chosen .*?) into (?:its|their) player's inkwell facedown(?: and exerted)?$", s)
+    if m:
+        spec, rest = parse_target(m.group(1))
+        _end(rest)
+        return [("ink_target", spec)]
     m = re.match(r"Banish this (?:item|character|location)$", s)
     if m:
         return [("banish", {"scope": "self"})]
@@ -421,6 +432,9 @@ def _parse_effect(s):
         if dur is None:
             raise Unparsed("no duration: " + s)
         return [("mods", spec, _stat_changes(body), dur)]
+    rest = re.sub(r"can't challenge and must quest(?: if able)?( during their next turn)?(?: if able)?$", r"can't challenge\1", rest)
+    if rest == "can't challenge":
+        rest = "can't challenge during their next turn"
     m = re.match(r"can't (quest|challenge|ready|be challenged|quest or challenge|challenge or quest|sing songs)"
                  r"(?: at the start of their next turn| during their next turn| until the start of your next turn|"
                  r" for the rest of this turn| this turn)$", rest)
@@ -466,6 +480,12 @@ def parse_cond(s):
     m = re.match(r"you have (\d+) or more cards in your discard$", s)
     if m:
         return ("discard_min", int(m.group(1)))
+    m = re.match(r"you have a character or location in play with a card under (?:them|it)$", s)
+    if m:
+        return ("own_under",)
+    m = re.match(r"there's a card under this character$|this character has at least one card under (?:it|him|her)$", s)
+    if m:
+        return ("has_under",)
     m = re.match(r"you have an ink drop$", s)
     if m:
         return ("ink_drop",)
@@ -667,6 +687,16 @@ _TRIGGERS = [
     (r"Whenever one of your other (?:(?P<cls>[A-Z][\w ]*?) )?characters quests,? ", ("your_quests", "cls", True)),
     (r"Whenever one of your (?:(?P<cls>[A-Z][\w ]*?) )?characters quests,? ", ("your_quests", "cls", False)),
     (r"Whenever an opposing character is banished in a challenge,? ", ("opp_banished_challenge",)),
+    (r"When this character leaves play,? ", ("banished",)),
+    (r"When this character is challenged,? ", ("challenged",)),
+    (r"Whenever (?:he|she|it) challenges another character,? ", ("challenges",)),
+    (r"Whenever one of your (?:other )?(?:(?P<cls>[A-Z][\w ]*?) )?characters challenges another character,? ", ("your_challenges", "cls")),
+    (r"Whenever one of your (?:other )?(?:(?P<cls>[A-Z][\w ]*?) )?characters banishes another character in a challenge,? ", ("your_banishes", "cls")),
+    (r"Whenever you put a card under this character,? ", ("boosted",)),
+    (r"Whenever you put a card under one of your characters or locations,? ", ("you_boost",)),
+    (r"Whenever an opponent plays a (song|character|action|item),? ", ("opp_play", "1")),
+    (r"Whenever a character quests while here,? ", ("here_quests",)),
+    (r"Whenever (?:a|one of your) characters? is banished while here,? ", ("here_banished",)),
     (r"Whenever one of your (?:other )?characters is banished,? ", ("your_banished",)),
 ]
 
@@ -784,9 +814,11 @@ def _parse_ability(name, body, line, d):
         m = re.match(pat, body)
         if m:
             rest = body[m.end():]
-            if trig[0] in ("you_play", "your_quests"):
+            if trig[0] in ("you_play", "your_quests", "your_challenges", "your_banishes"):
                 cls = m.groupdict().get("cls")
                 trig = tuple(cls if x == "cls" else x for x in trig)
+            if trig[0] == "opp_play":
+                trig = ("opp_play", m.group(1))
             ab.trigger = trig
             mc = re.match(r"if (.+?), (.*)$", rest)
             if mc:
@@ -823,7 +855,7 @@ def parse_static(body, d):
     """Continuous effects -> list of ('aura', who, changes, cond) / ('flag', ...) / ('cost', n, cond)."""
     s = body.strip().rstrip(".")
     cond = None
-    m = re.match(r"(?:While|If) (.+?), (.*)$", s)
+    m = re.match(r"(?:While|If|As long as) (.+?), (.*)$", s)
     if m:
         cond = parse_cond(m.group(1))
         s = m.group(2)
@@ -866,6 +898,12 @@ def parse_static(body, d):
         if what in ("character you have in play", "location you have in play", "item you have in play"):
             return [("cost_per", int(m.group(2)), ("play", what.split()[0], None))]
         raise Unparsed("cost per: " + what)
+    m = re.match(r"This character can't move to locations$", s)
+    if m:
+        return [("flag", "cant_move", cond)]
+    m = re.match(r"This character can't ready at the start of your turn$", s)
+    if m:
+        return [("flag", "cant_ready", cond)]
     m = re.match(r"(?:This (?:character|item|location)) (?:gets|gains) (.*)$", s)
     if m and cond is not None:
         return [("aura", {"scope": "self"}, _stat_changes(m.group(1)), cond)]
