@@ -14,6 +14,9 @@ python tune.py '{"opp_mult":1.3}' --games 3000                                  
 
 Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `lilo-stitch-songs` (see `lorcana/decks.py`).
 
+PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not faster in testing
+(`results/pypy-benchmark/`), so plain Python is the recommended way to run.
+
 ## Layout
 
 - `lorcana/engine.py` – game state, turn structure, inking, questing, challenges, shift, singing, state checks
@@ -22,6 +25,8 @@ Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `
 - `lorcana/ai.py` – `GreedyPolicy` (one-step), `LookaheadPolicy` (plays out the rest of the turn and the
   opponent's next turn over sampled hidden hands). Strongest settings so far:
   `{"all_challenges": true, "top_k": 6, "samples": 4}`
+- `advisor/`, `extension/` – live move advisor for duels.ink: a local server that runs the AI on a
+  real game position, and a Chrome overlay that reads your game and shows the move (see `extension/README.md`)
 - `decks/`, `docs/strategy-notes.md` – decklists and strategy notes the AI follows
 
 ## Results so far (Porfiry going second vs Worlds 2026 Amber/Steel)
@@ -50,7 +55,70 @@ A/B screening runs for each AI change are in `results/experiments/`; none moved 
 Logged-game analysis scripts and a 120-game sample are in `results/analysis/`. The AI still plays the
 Emerald/Amber combo less often than a strong human would, so treat these numbers as an upper bound for Porfiry.
 
+## AI upgrade round 3 (2026-12-07): 100-game multi-deck sim
+
+`python sim100.py --games 100 --out results/x` plays every deck pairing and mirror (all five decks),
+saves every game log and a per-turn audit (unspent ink, cards left in hand). `python h2h_all.py NEW OLD`
+plays two AI configs against each other across every pairing, both seats and both play orders.
+
+| Change | Head-to-head vs previous AI |
+| --- | --- |
+| Look-ahead judges the position from the side about to move, and also tries "play this, then end the turn" (now default) | 52.0% ± 3.5 (800 games) |
+| Turn-aware judging alone | 50.5% ± 3.5 (800) |
+| Ink every turn up to 7 | 38.5% ± 6.9 (200), rejected |
+| Keep removal and combo cards out of the inkwell | 45.5% ± 6.9 (200), rejected |
+| Two-step combo search + keep key cards + ink toward 9-drops | 44.5% ± 6.9 (200), rejected |
+| 6 samples instead of 2; threat weights; inking thresholds | 47 to 50% (200 each), no gain |
+
+Same 100 seeds, old vs new AI: turns that ended with a castable character still in hand dropped from
+11 to 4, and turns spent doing nothing but inking from 66 to 54 (`analysis/blunders.py`).
+
+Deck-by-deck advice for human play, backed by these runs: `docs/playbook.md`.
+
+## Testing AI changes (sharper head-to-head)
+
+`python h2h_all.py NEW OLD --games 400` plays two AI configs across every deck pairing and mirror.
+Games come in blocks of 4 on one seed: both decks get the same shuffles in all 4 games, and each AI plays
+each deck once going first and once going second (duplicate format). Rollout seeds follow the seat, not
+the AI, so two identical configs now play identical games (A/A test: exactly 50.0%). The error bar is
+computed from block scores, so shared card and matchup luck cancels.
+
+| 400 games | Naive error bar (old script) | Paired error bar |
+| --- | --- | --- |
+| Greedy AI, `race` 3 vs 6 | ± 4.9 | ± 2.1 |
+| Look-ahead AI, main's `feat: "round2"` vs none | ± 4.9 | ± 3.3 |
+
+For the look-ahead AI that is about 2.2x fewer games for the same certainty (400 paired games are as sharp
+as ~880 unpaired). Options: `--target 3` stops once the 95% interval is within ±3 points, `--out f.jsonl`
+saves every game, and the report shows the new AI's edge per deck pairing with its own error bar.
+
+## AI upgrade round 4 (2026-12-07): search, opponent model, combo planning (all off by default)
+
+Look-ahead options in `lorcana/ai.py`, each tested over 400 games vs the round 3 AI (old ± 4.9 error bars):
+`opp_model` (sample the opponent's hand from known and likely cards) 48.2%, `winprob: 25` (choose by
+chance to win, fitted in `analysis/calibrate_eval.py`) 51.5%, plus `desperate: 0.3` (look 2 turns further
+when losing) 50.0%, `w: {combo: 0.5}` + `combo_keep` (Circle of Life / Phillip set-up value) 50.2%,
+`plans: 2` (sampled turn plans) 50.0%. Main's `feat: "round2"`: 52.8% (400), 47.2% (800), and 50.0% ± 3.3
+with the paired harness. None adopted. Logs: `results/experiments/`.
+
 ## Known gaps
 
 Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.
 "Bag" triggers resolve immediately.
+
+## Learned mulligan (default for the look-ahead AI)
+
+`lorcana/mulligan.py` holds a per-deck logistic model of the win chance of an opening 7, fit on 4,496
+keep-7 games (`mulligan/gen_openers.py`, `mulligan/fit.py`, data in `results/mulligan/`). To mulligan, the
+AI scores all 128 ways to bottom cards by sampling replacement draws and picks the best.
+`LookaheadPolicy(mull="model")` is now the default (uses the opponent's deck when known); `"model-blind"`
+ignores the opponent and `"checklist"` is the old rule set. Against the old checklist: 56.6% ± 3.5 over
+800 games (`model`), 55.5% ± 4.9 over 400 (`model-blind`). Readable keep values: `python -m mulligan.report`.
+
+## Evaluation weights and self-play tuning
+
+The AI's position evaluation weights live in `lorcana/eval_weights.json` (keys missing there fall back to
+`BASE_W` in `lorcana/ai.py`, the PR #2 hand-picked set). `python tune_cma.py --gens 40 --games 800`
+tunes them by CMA-ES self-play (`--resume` continues a stopped run). Test a weight file with
+`python h2h_all.py '{"w":"path.json"}' '{"w":"base"}' --games 800`. First result: no gain over the
+hand-picked weights for the lookahead AI (50.4% ±3.5); see `results/tuning/RESULTS.md`.

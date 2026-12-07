@@ -1,0 +1,2 @@
+new {"ai":"lookahead","kw":{"feat":"round2"}} vs old {"ai":"lookahead"}: new scores 47.2% +/- 3.5 over 800 games, avg 18.3 turns
+  by new AI's deck: porfiry 49% (164), porfiry-v1 46% (160), amber-steel-worlds 63% (160), lilo-stitch-songs 51% (158), circle-of-life-worlds 28% (158)

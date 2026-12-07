@@ -8,85 +8,95 @@ LEAD_DETECTIVE = "10-235"
 
 # ------------------------------------------------------------- static values
 def has_class(g, uid, cls):
-    return g.c(uid).d.has_class(cls)
+    return g.cr(uid).d.has_class(cls)
 
 
 def _others_with_class(g, p, cls, exclude=None):
-    return [u for u in g.chars(p) if u != exclude and g.c(u).d.has_class(cls)]
+    return [u for u in g.chars(p) if u != exclude and g.cr(u).d.has_class(cls)]
 
 
 def _lead_detective_active(g, uid):
-    c = g.c(uid)
+    c = g.cr(uid)
     return (c.zone == "play" and g.active == c.owner and c.d.has_class("Detective")
-            and any(g.c(u).def_id == LEAD_DETECTIVE for u in g.chars(c.owner)))
+            and any(g.cr(u).def_id == LEAD_DETECTIVE for u in g.chars(c.owner)))
 
 
 def challenger_bonus(g, uid):
-    c = g.c(uid)
+    c = g.cr(uid)
     return c.d.challenger + c.tmp.get("challenger", 0)
 
 
 def strength(g, uid, challenging=False):
-    c = g.c(uid)
-    s = c.d.strength + c.tmp.get("str", 0) + sum(m[1] for m in c.mods if m[0] == "str")
+    c = g.cards[uid]
+    s = c.d.strength + c.tmp.get("str", 0)
+    if c.mods:
+        s += sum(m[1] for m in c.mods if m[0] == "str")
     if challenging:
         s += challenger_bonus(g, uid)
     return max(0, s)
 
 
 def willpower(g, uid):
-    c = g.c(uid)
-    w = c.d.willpower
-    if c.zone == "play" and "amber" in c.d.colors:
-        w += 2 * sum(1 for u in g.chars(c.owner) if u != uid and g.c(u).def_id == "10-DIS-6")
+    cards = g.cards
+    c = cards[uid]
+    d = c.d
+    w = d.willpower
+    if c.zone == "play" and "amber" in d.colors:
+        for u in g.players[c.owner].play:
+            o = cards[u]
+            if o.def_id == "10-DIS-6" and u != uid and o.d.type == "character":
+                w += 2
     return w
 
 
 def challenge_damage(g, uid, challenging=False):
     """Damage this character deals in a challenge (Dale - Ready for His Shot: use willpower)."""
-    c = g.c(uid)
-    if any(g.c(u).def_id == "12-22" for u in g.chars(c.owner)):
+    cards = g.cards
+    c = cards[uid]
+    if any(cards[u].def_id == "12-22" for u in g.chars(c.owner)):
         return max(0, willpower(g, uid) + (challenger_bonus(g, uid) if challenging else 0))
     return strength(g, uid, challenging=challenging)
 
 
 def singer_value(g, uid):
-    c = g.c(uid)
+    c = g.cr(uid)
     v = c.d.singer if c.d.singer is not None else c.d.cost
     if c.def_id == "10-DIS-6":
-        others = sum(1 for u in g.chars(c.owner) if u != uid and "amber" in g.c(u).d.colors)
+        others = sum(1 for u in g.chars(c.owner) if u != uid and "amber" in g.cr(u).d.colors)
         if others >= 2:
             v = max(v, 8)
     return v
 
 
 def _has_named(g, p, name, exclude=None):
-    return any(u != exclude and (g.c(u).d.name == name or name in g.c(u).d.name.split(" & "))
+    return any(u != exclude and (g.cr(u).d.name == name or name in g.cr(u).d.name.split(" & "))
                for u in g.chars(p))
 
 
 def can_play_char(g, p, uid):
-    c = g.c(uid)
+    c = g.cr(uid)
     if c.def_id == "14-15":   # Clawhauser: only if you played another character this turn
         return g.players[p].chars_played >= 1
     return True
 
 
 def lore_value(g, uid):
-    c = g.c(uid)
+    c = g.cards[uid]
     n = c.d.lore
-    if c.def_id == "11-2" and any(g.c(u).d.name == "Stitch" or "Stitch" in g.c(u).d.name.split(" & ")
+    if c.damage == 0 and c.def_id not in ("11-2", "14-89"):
+        return max(0, n)   # fast path: none of the modifiers below can apply
+    if c.def_id == "11-2" and any(g.cr(u).d.name == "Stitch" or "Stitch" in g.cr(u).d.name.split(" & ")
                                    for u in g.chars(c.owner) if u != uid):
         n += 1
-    if c.def_id == "14-89" and sum(1 for u in g.players[c.owner].discard if g.c(u).d.song) >= 5:
+    if c.def_id == "14-89" and sum(1 for u in g.players[c.owner].discard if g.cr(u).d.song) >= 5:
         n += 3   # Max Goof Karaoke Star: BRAND-NEW PLAYLIST
-    if c.damage > 0 and any(g.c(u).def_id == "14-88" and g.c(u).exerted for u in g.chars(g.opp(c.owner))):
+    if c.damage > 0 and any(g.cr(u).def_id == "14-88" and g.cr(u).exerted for u in g.chars(g.opp(c.owner))):
         n -= 1   # Don Karnage Debonair Pirate: SO SUAVE
     return max(0, n)
 
 
 def resist(g, uid):
-    c = g.c(uid)
+    c = g.cr(uid)
     r = c.d.resist
     if _lead_detective_active(g, uid):
         r += 2
@@ -96,7 +106,7 @@ def resist(g, uid):
 
 
 def has_support(g, uid):
-    c = g.c(uid)
+    c = g.cr(uid)
     if c.d.support:
         return True
     if c.def_id == "14-RPH-5" and _others_with_class(g, c.owner, "Detective", exclude=uid):
@@ -105,42 +115,42 @@ def has_support(g, uid):
 
 
 def has_alert(g, uid):
-    return g.c(uid).d.alert or _lead_detective_active(g, uid)
+    return g.cr(uid).d.alert or _lead_detective_active(g, uid)
 
 
 def has_evasive(g, uid):
-    return g.c(uid).d.evasive
+    return g.cr(uid).d.evasive
 
 
 def has_rush(g, uid):
-    return g.c(uid).d.rush
+    return g.cr(uid).d.rush
 
 
 def has_ward(g, uid):
-    return g.c(uid).d.ward
+    return g.cr(uid).d.ward
 
 
 def has_bodyguard(g, uid):
-    return g.c(uid).d.bodyguard
+    return g.cr(uid).d.bodyguard
 
 
 def has_reckless(g, uid):
-    return g.c(uid).d.reckless
+    return g.cr(uid).d.reckless
 
 
 def can_challenge_ready(g, uid):
-    return g.c(uid).tmp.get("challenge_ready", False)
+    return g.cr(uid).tmp.get("challenge_ready", False)
 
 
 def can_ready(g, uid):
-    c = g.c(uid)
+    c = g.cr(uid)
     if c.def_id == "10-173" and len(g.players[c.owner].hand) >= 3:   # Goliath: STONE BY DAY
         return False
     return True
 
 
 def cost_modifier(g, p, uid):
-    c = g.c(uid)
+    c = g.cr(uid)
     if c.def_id == "11-25" and p != g.first and g.players[p].turns_taken == 1:  # Angel: UNDERDOG
         return -1
     if c.def_id == "11-3" and _has_named(g, p, "Lilo"):   # Pudge: GOOD FRIEND
@@ -288,6 +298,7 @@ def on_play(g, uid, shifted=False):
         pass
     elif did == "12-79":    # Lenny: TAKE A GOOD LOOK - opponent reveals hand, discard an action of your choice
         opts = [u for u in g.players[o].hand if g.c(u).d.type == "action"]
+        g.players[o].known_hand.update(g.players[o].hand)   # hand revealed
         if opts:
             pick = g.ask(p, "discard_from_opponent", opts, may=False) or opts[0]
             g.move(pick, "discard")

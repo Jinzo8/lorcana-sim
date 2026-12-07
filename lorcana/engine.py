@@ -30,6 +30,15 @@ class CardInst:
     def __post_init__(self):
         self.d = cdef(self.def_id)   # cached card definition
 
+    def copy(self):
+        # Explicit field-by-field copy: much faster than __dict__.update under PyPy.
+        # Keep in sync with the fields above.
+        n = CardInst.__new__(CardInst)
+        n.uid, n.def_id, n.owner, n.zone = self.uid, self.def_id, self.owner, self.zone
+        n.exerted, n.damage, n.entered_turn, n.d = self.exerted, self.damage, self.entered_turn, self.d
+        n.under, n.tmp, n.used, n.mods = list(self.under), dict(self.tmp), set(self.used), list(self.mods)
+        return n
+
 
 @dataclass
 class PlayerState:
@@ -48,6 +57,20 @@ class PlayerState:
     ink_drops: int = 0       # Mickey Best in Town HOT DOG
     no_actions_until: int = -1  # can't play actions until start of this player's turn (Toulouse)
     discarded_turn: int = 0  # cards put into this player's discard this turn (Milo Thatch)
+    # public information for opponent modelling (see ai.OppModel)
+    known_hand: set = field(default_factory=set)   # cards in hand the opponent has seen (bounced, returned, revealed)
+    unspent_last: int = 0    # ink left unused at the end of this player's last turn
+
+    def copy(self):
+        # Explicit copy (fast under PyPy). Keep in sync with the fields above.
+        q = PlayerState.__new__(PlayerState)
+        q.idx, q.lore, q.chars_played, q.inked = self.idx, self.lore, self.chars_played, self.inked
+        q.turns_taken, q.missed_ink, q.ink_drops = self.turns_taken, self.missed_ink, self.ink_drops
+        q.no_actions_until, q.discarded_turn = self.no_actions_until, self.discarded_turn
+        q.deck, q.hand, q.play = list(self.deck), list(self.hand), list(self.play)
+        q.inkwell, q.discard, q.discounts = list(self.inkwell), list(self.discard), list(self.discounts)
+        q.known_hand, q.unspent_last = set(self.known_hand), self.unspent_last
+        return q
 
 
 class GameOver(Exception):
@@ -88,7 +111,7 @@ class Game:
         """Fast structural copy (much cheaper than deepcopy)."""
         g = Game.__new__(Game)
         g.__dict__.update(self.__dict__)
-        g.rng = random.Random()
+        g.rng = random.Random.__new__(random.Random)   # skip seeding (os.urandom); setstate fills it
         g.rng.setstate(self.rng.getstate())
         # copy-on-write: both games share card objects until one of them touches a card
         g.cards = dict(self.cards)
@@ -96,11 +119,7 @@ class Game:
         self._owned = set()
         ps = []
         for pl in self.players:
-            q = PlayerState.__new__(PlayerState)
-            q.__dict__.update(pl.__dict__)
-            for z in ("deck", "hand", "play", "inkwell", "discard", "discounts"):
-                setattr(q, z, list(getattr(pl, z)))
-            ps.append(q)
+            ps.append(pl.copy())
         g.players = ps
         g.logging = False
         g.log_lines = []
@@ -109,16 +128,14 @@ class Game:
     def c(self, uid) -> CardInst:
         if uid in self._owned:
             return self.cards[uid]
-        o = self.cards[uid]
-        n = CardInst.__new__(CardInst)
-        n.__dict__.update(o.__dict__)
-        n.under = list(o.under)
-        n.tmp = dict(o.tmp)
-        n.used = set(o.used)
-        n.mods = list(o.mods)
+        n = self.cards[uid].copy()
         self.cards[uid] = n
         self._owned.add(uid)
         return n
+
+    def cr(self, uid) -> CardInst:
+        """Read-only access: no copy-on-write. Never modify the returned card; use c() for that."""
+        return self.cards[uid]
 
     def opp(self, p):
         return 1 - p
@@ -133,7 +150,8 @@ class Game:
         return self.policies[p].choose(self, p, kind, options, info)
 
     def chars(self, p):
-        return [u for u in self.players[p].play if self.c(u).d.type == "character"]
+        cards = self.cards
+        return [u for u in self.players[p].play if cards[u].d.type == "character"]
 
     def all_chars(self):
         return self.chars(0) + self.chars(1)
@@ -151,6 +169,10 @@ class Game:
     def move(self, uid, zone):
         c = self.c(uid)
         pl = self.players[c.owner]
+        if zone == "hand" and c.zone in ("play", "discard", "inkwell", "under"):
+            pl.known_hand.add(uid)      # moved to hand from a public zone: both players know it
+        elif zone != "hand":
+            pl.known_hand.discard(uid)
         for z in ("deck", "hand", "play", "inkwell", "discard"):
             lst = getattr(pl, z)
             if uid in lst:
@@ -252,7 +274,7 @@ class Game:
                 if self.players[p].lore >= WIN_LORE and not self.ended:
                     self.end_game(p)
             for uid in list(self.players[0].play + self.players[1].play):
-                c = self.c(uid)
+                c = self.cards[uid]
                 if c.d.type in ("character", "location") and c.damage >= self.willpower(uid):
                     self.banish(uid)
                     changed = True
@@ -328,6 +350,7 @@ class Game:
         p = self.active
         if not self.players[p].inked and self.players[p].turns_taken <= 6:
             self.players[p].missed_ink += 1
+        self.players[p].unspent_last = self.ink_available(p)
         end_of_turn(self, p)
         self.state_check()
         if not self.players[p].deck:
