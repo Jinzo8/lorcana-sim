@@ -288,6 +288,7 @@ def on_play(g, uid, shifted=False):
         pass
     elif did == "12-79":    # Lenny: TAKE A GOOD LOOK - opponent reveals hand, discard an action of your choice
         opts = [u for u in g.players[o].hand if g.c(u).d.type == "action"]
+        g.players[o].known_hand.update(g.players[o].hand)   # hand revealed
         if opts:
             pick = g.ask(p, "discard_from_opponent", opts, may=False) or opts[0]
             g.move(pick, "discard")

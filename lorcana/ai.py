@@ -12,7 +12,7 @@ from .engine import WIN_LORE, GameOver, Game
 # --------------------------------------------------------------- evaluation
 # Evaluation weights. Defaults tuned by self-play; a policy can carry its own set (see GreedyPolicy.w).
 DEFAULT_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "threat_behind": 0.45,
-             "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5}
+             "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5, "combo": 0.0}
 W = dict(DEFAULT_W)
 
 
@@ -147,7 +147,62 @@ def evaluate(g, p, mover=None):
     s += 0.4 * me.ink_drops - 0.4 * op.ink_drops
     s += W["ink"] * min(len(me.inkwell), 7) + 0.15 * max(0, len(me.inkwell) - 7)
     s -= W["ink"] * min(len(op.inkwell), 7) + 0.15 * max(0, len(op.inkwell) - 7)
+    if W.get("combo"):
+        s += W["combo"] * combo_potential(g, p)
     return s
+
+
+# --------------------------------------------------------------- combo planning
+# Multi-turn combos the evaluation should "see coming": a combo's value is what it would destroy if it
+# went off next turn, times how close we are to having every piece. Only our own cards are used
+# (the opponent's hand is hidden), so this never peeks.
+CIRCLE, PHILLIP, MALICIOUS, WITHER, KARNAGE = "9-26", "9-73", "10-97", "13-101", "14-88"
+
+
+def _next_turn_ink(g, p):
+    pl = g.players[p]
+    return len(pl.inkwell) + (0 if pl.inked and g.active == p else 1 if any(g.c(u).d.inkable for u in pl.hand) else 0)
+
+
+def combo_potential(g, p):
+    """Circle of Life / Prince Phillip wipe: Phillip entering play banishes every damaged opposing
+    character. Pieces: Phillip reachable (in discard + Circle of Life to sing/cast, or in hand with 9 ink,
+    or shift 6 onto a Phillip in play) and a damaged opposing board (already damaged, or Malicious, Mean,
+    and Scary / Don Karnage to damage everything first)."""
+    pl = g.players[p]
+    o = g.opp(p)
+    opp = g.chars(o)
+    if not opp:
+        return 0.0
+    hand_ids = [g.c(u).def_id for u in pl.hand]
+    if CIRCLE not in hand_ids and PHILLIP not in hand_ids:
+        return 0.0
+    ink = _next_turn_ink(g, p)
+    phillip_disc = any(g.c(u).def_id == PHILLIP for u in pl.discard)
+    sing_power = sum(g.c(u).d.cost for u in g.chars(p))
+    reach = 0.0
+    if CIRCLE in hand_ids and (ink >= 8 or sing_power >= 8):
+        if phillip_disc:
+            reach = 1.0
+        elif PHILLIP in hand_ids:
+            reach = 0.35   # still has to discard it (Tod, Strike a Good Match, Milo)
+    if PHILLIP in hand_ids:
+        if ink >= 9:
+            reach = max(reach, 0.9)
+        elif ink >= 6 and any(g.c(u).def_id == PHILLIP for u in g.chars(p)):
+            reach = max(reach, 0.9)
+        elif ink >= 7:
+            reach = max(reach, 0.3)
+    if not reach:
+        return 0.0
+    spread = MALICIOUS in hand_ids or KARNAGE in hand_ids
+    payoff = 0.0
+    for u in opp:
+        if g.c(u).damage > 0:
+            payoff += char_value(g, u)
+        elif spread:
+            payoff += 0.5 * char_value(g, u)
+    return reach * payoff
 
 
 # --------------------------------------------------------------- policies
@@ -286,10 +341,9 @@ class GreedyPolicy:
             big = [D(u).cost for u in hand if not D(u).song and D(u).cost > ink_now]
             if big and len(hand) >= 2:
                 cap = max(cap, min(max(big), 9))
-        stop = ink_now >= cap or stop_early
         if "ink_more" in self.feat and max_cost > ink_now and len(hand) >= 2:
-            stop = False   # keep inking toward an expensive card in hand (Phillip 9, Circle of Life 8)
-        if stop:
+            stop_early = False   # keep inking toward an expensive card in hand (Phillip 9, Circle of Life 8)
+        if ink_now >= cap or stop_early:
             rest = [a for a in actions if a[0] != "ink"]
             if rest:
                 return self.choose_action(g, p, rest)
@@ -325,6 +379,8 @@ class GreedyPolicy:
             v -= 0.8 * (dup - 1)
             if d.cost > ink_now + 4:
                 v -= 1.5
+            if W.get("combo_keep", 0) and d.id in (CIRCLE, PHILLIP, MALICIOUS):
+                v += W["combo_keep"] / max(1, dup)
             if W.get("key_keep", 0):
                 v += W["key_keep"] * KEY_CARDS.get(d.id, 0.0) / max(1, dup)
             return v
@@ -496,6 +552,78 @@ def determinize(g, p, rng):
     rng.shuffle(g.players[p].deck)
 
 
+
+def hand_weight(g, o, u):
+    """Relative likelihood that unseen card u is in player o's hand, from what o did last turn.
+    A card o could have played with the ink they left unused is less likely to be held (players
+    rarely sit on castable cards), unless it is a reactive card worth holding (removal, songs)."""
+    d = g.c(u).d
+    spare = g.players[o].unspent_last
+    if spare <= 0 or d.cost > spare:
+        return 1.0
+    if d.type == "character":
+        return 0.35
+    return 0.75   # actions/songs are often held on purpose
+
+
+def determinize_model(g, p, rng):
+    """Like determinize, but sample the opponent's hand from an opponent model: cards they are known
+    to hold (bounced, returned from discard, revealed) stay in hand, and the other hand slots are
+    filled by weighted sampling (hand_weight) from the cards we haven't seen."""
+    o = g.opp(p)
+    op = g.players[o]
+    n = len(op.hand)
+    known = [u for u in op.hand if u in op.known_hand]
+    pool = [u for u in op.hand + op.deck if u not in op.known_hand]
+    k = n - len(known)
+    wts = [hand_weight(g, o, u) for u in pool]
+    hand = []
+    # weighted sampling without replacement (Efraimidis-Spirakis keys)
+    keyed = sorted(range(len(pool)), key=lambda i: -(rng.random() ** (1.0 / wts[i])))
+    pick = set(keyed[:k])
+    hand = known + [pool[i] for i in sorted(pick)]
+    deck = [pool[i] for i in range(len(pool)) if i not in pick]
+    rng.shuffle(deck)
+    op.hand, op.deck = hand, deck
+    for u in op.hand:
+        g.c(u).zone = "hand"
+    for u in op.deck:
+        g.c(u).zone = "deck"
+    rng.shuffle(g.players[p].deck)
+
+
+def win_prob(e, T=25.0, b=0.6):
+    """Evaluation -> chance to win, fitted on 7,000 self-play positions (analysis/calibrate_eval.py)."""
+    import math
+    if e >= 1e5:
+        return 1.0
+    if e <= -1e5:
+        return 0.0
+    return 1.0 / (1.0 + math.exp(-max(-50.0, min(50.0, e / T + b))))
+
+
+class NoisyGreedy(GreedyPolicy):
+    """Greedy with softmax noise over the one-step scores: used to sample alternative turn plans."""
+    def __init__(self, seed=None, w=None, temp=3.0, feat=()):
+        super().__init__(seed, w, feat)
+        self.temp = temp
+
+    def _choose_action(self, g, p, actions):
+        import math
+        inks = [a for a in actions if a[0] == "ink"]
+        if inks:
+            return self.choose_ink(g, p, inks, actions)
+        sc = [(evaluate(g, p) if a[0] == "end" else self.score_action(g, p, a), a) for a in actions]
+        top = max(x for x, _ in sc)
+        ws = [math.exp(max(-30.0, (x - top) / self.temp)) for x, _ in sc]
+        r = self.rng.random() * sum(ws)
+        for wgt, (_, a) in zip(ws, sc):
+            r -= wgt
+            if r <= 0:
+                return a
+        return sc[-1][1]
+
+
 class LookaheadPolicy(GreedyPolicy):
     """For the top-K greedy candidates, play out the rest of our turn and the opponent's whole
     next turn (both greedy, opponent's hidden cards sampled), average over a few samples, and
@@ -513,8 +641,20 @@ class LookaheadPolicy(GreedyPolicy):
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
-                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, feat=()):
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0,
+                 opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
+                 desperate_turns=2, combo_keep=False, feat=()):
         super().__init__(seed, w, feat)
+        self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model
+        self.winprob = winprob              # >0: average win chances (sigmoid(eval/T)) instead of raw scores
+        self.plans = plans                  # extra randomized turn plans tried for the best first actions
+        self.plan_temp = plan_temp
+        self.plan_top = plan_top
+        self.desperate = desperate          # when our win chance is below this, look further ahead ...
+        self.desperate_turns = desperate_turns   # ... this many extra turns (our next turn + their reply)
+        if combo_keep:                      # keep combo pieces (Circle of Life, Phillip, Malicious) out of the inkwell
+            self.w.setdefault("combo_keep", 3.0 if combo_keep is True else float(combo_keep))
+        self._horizon = 0
         self.combos = combos
         self.combo_margin = combo_margin
         self.stop_cont = stop_cont
@@ -537,6 +677,7 @@ class LookaheadPolicy(GreedyPolicy):
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
+        self._horizon = 0
         inks = [a for a in actions if a[0] == "ink"]
         if inks:
             if self.ink_search:
@@ -564,6 +705,12 @@ class LookaheadPolicy(GreedyPolicy):
             top.append(("end",))
         if len(top) == 1:
             return top[0]
+        # losing: look further ahead so the search can see its outs (a combo next turn, a lore race it
+        # can still win) and, with winprob, it maximises the chance of winning rather than the average
+        # score, which favours high-variance lines when behind and safe lines when ahead
+        self._horizon = 0
+        if self.desperate and win_prob(evaluate(g, p)) < self.desperate:
+            self._horizon = self.desperate_turns
         seeds = [self.rng.random() for _ in range(self.samples + self.adaptive)]
         totals = {}
         for k, a in enumerate(top):
@@ -576,6 +723,16 @@ class LookaheadPolicy(GreedyPolicy):
                     totals[k] = alt
         mean = lambda k: sum(totals[k]) / len(totals[k])
         order = sorted(totals, key=mean, reverse=True)
+        if self.plans:
+            # plan search: for the best few first actions, sample other ways to finish the turn
+            # (softmax over one-step scores) and keep each action's best plan
+            for k in [k for k in order if top[k][0] != "end"][:self.plan_top]:
+                for j in range(self.plans):
+                    alt = [self.rollout(g, p, top[k], seeds[s] if self.crn else None, noisy=j + 1)
+                           for s in range(self.samples)]
+                    if sum(alt) > sum(totals[k]):
+                        totals[k] = alt
+            order = sorted(totals, key=mean, reverse=True)
         if self.adaptive and len(order) > 1 and mean(order[0]) - mean(order[1]) < self.close:
             for k in order[:2]:
                 totals[k] += [self.rollout(g, p, top[k], seeds[s] if self.crn else None)
@@ -645,13 +802,18 @@ class LookaheadPolicy(GreedyPolicy):
             return [u for u in hand if not D(u).inkable or D(u).cost >= 5]
         return super().mulligan(g, p, hand)
 
-    def rollout(self, g, p, a, seed=None, cont=True):
+    def rollout(self, g, p, a, seed=None, cont=True, noisy=0):
         rng = random.Random(seed) if seed is not None else self.rng
         h = g.clone()
-        determinize(h, p, rng)
+        (determinize_model if self.opp_model else determinize)(h, p, rng)
         greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
         greedy.simulating = True
         h.policies = [greedy, greedy]
+        mine = greedy
+        if noisy:
+            mine = NoisyGreedy(rng.random() + noisy, self.w, self.plan_temp, tuple(self.feat))
+            mine.simulating = True
+            h.policies[p] = mine
         prev = self.simulating
         self.simulating = True
         try:
@@ -659,13 +821,14 @@ class LookaheadPolicy(GreedyPolicy):
                 h.do(a)
                 while cont:
                     acts = h.legal_actions()
-                    nxt = greedy.choose_action(h, p, acts)
+                    nxt = mine.choose_action(h, p, acts)
                     if nxt[0] == "end":
                         break
                     h.do(nxt)
             h.end_turn()
+            h.policies[p] = greedy
             h.take_turn()   # opponent's full turn
-            for _ in range(self.extra_turns):
+            for _ in range(self.extra_turns + self._horizon):
                 h.take_turn()
         except GameOver:
             pass
@@ -675,7 +838,8 @@ class LookaheadPolicy(GreedyPolicy):
             for u in h.chars(p):
                 if h.can_ready(u):
                     h.c(u).exerted = False
-        return evaluate(h, p, mover=h.active if self.turn_aware else None)
+        v = evaluate(h, p, mover=h.active if self.turn_aware else None)
+        return win_prob(v, self.winprob) if self.winprob else v
 
 
 # Porfiry vs Worlds Amber/Steel: win-rate difference (points) with the card in the opening 7,
