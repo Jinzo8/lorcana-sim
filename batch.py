@@ -50,10 +50,18 @@ def main():
     jobs = [(a.deck_a, a.deck_b, a.ai_a, a.ai_b, a.seed * 100000 + i, i % 2 if a.first < 0 else a.first, kw_a, kw_b)
             for i in range(a.games)]
     t0 = time.time()
+    out = None
+    if a.out:
+        os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+        out = open(a.out, "a")   # one line per game, written as each game finishes
     with mp.Pool(a.procs) as pool:
         res = []
-        for k, r in enumerate(pool.imap(play_one, jobs, chunksize=4)):
+        for k, r in enumerate(pool.imap_unordered(play_one, jobs, chunksize=2)):
             res.append(r)
+            if out:
+                out.write(json.dumps({"deck_a": a.deck_a, "deck_b": a.deck_b, "ai_a": a.ai_a, "ai_b": a.ai_b,
+                                      "kw_a": kw_a, "kw_b": kw_b, **r}) + "\n")
+                out.flush()
             if (k + 1) % 250 == 0:
                 print(f"  {k+1} games, {a.deck_a} wins {sum(x['winner'] == 0 for x in res)}", flush=True)
     dt = time.time() - t0
@@ -70,12 +78,8 @@ def main():
     print(f"  {a.deck_a} going first {100*a_first:.1f}%, going second {100*a_second:.1f}%")
     print(f"  avg turns {sum(r['turns'] for r in res)/n:.1f}; avg final lore {sum(r['lore'][0] for r in res)/n:.1f} vs {sum(r['lore'][1] for r in res)/n:.1f}")
     print(f"  missed ink drops (first 6 turns) per game: {sum(r['missed_ink'][0] for r in res)/n:.2f} vs {sum(r['missed_ink'][1] for r in res)/n:.2f}")
-    if a.out:
-        os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-        with open(a.out, "w") as f:
-            for r in res:
-                f.write(json.dumps({"deck_a": a.deck_a, "deck_b": a.deck_b, "ai_a": a.ai_a, "ai_b": a.ai_b,
-                                    "kw_a": kw_a, "kw_b": kw_b, **r}) + "\n")
+    if out:
+        out.close()
 
 
 if __name__ == "__main__":

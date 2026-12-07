@@ -328,21 +328,38 @@ def determinize(g, p, rng):
 class LookaheadPolicy(GreedyPolicy):
     """For the top-K greedy candidates, play out the rest of our turn and the opponent's whole
     next turn (both greedy, opponent's hidden cards sampled), average over a few samples, and
-    pick the action whose resulting position is best for us after the opponent has replied."""
+    pick the action whose resulting position is best for us after the opponent has replied.
+
+    Options (each tested head-to-head before becoming a default):
+      all_challenges  always look ahead on every challenge, not just the top-K by one-step score
+      crn             compare candidates on the same sampled opponent hands (common random numbers)
+      ready_eval      judge the position at the start of our next turn (our characters readied)
+      adaptive        when the best two candidates are close, add extra samples to separate them
+      extra_turns     keep playing greedily for N more turns before judging
+    """
     name = "lookahead"
 
-    def __init__(self, seed=None, top_k=4, samples=2, w=None, all_challenges=False, extra_turns=0):
+    def __init__(self, seed=None, top_k=4, samples=2, w=None, all_challenges=True, extra_turns=0,
+                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None):
         super().__init__(seed, w)
+        self.ink_search = ink_search
+        self.mull = mull
         self.extra_turns = extra_turns
         self.top_k = top_k
         self.samples = samples
         self.all_challenges = all_challenges
+        self.crn = crn
+        self.ready_eval = ready_eval
+        self.adaptive = adaptive
+        self.close = close
 
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
         inks = [a for a in actions if a[0] == "ink"]
         if inks:
+            if self.ink_search:
+                return self.search_ink(g, p, inks, actions)
             return self.choose_ink(g, p, inks, actions)
         cands = [a for a in actions if a[0] != "end"]
         if not cands:
@@ -357,20 +374,57 @@ class LookaheadPolicy(GreedyPolicy):
             top.append(("end",))
         if len(top) == 1:
             return top[0]
-        best, best_v = None, -1e18
-        for a in top:
-            v = 0.0
-            for s in range(self.samples):
-                v += self.rollout(g, p, a)
-            v /= self.samples
-            if v > best_v:
+        seeds = [self.rng.random() for _ in range(self.samples + self.adaptive)]
+        totals = {}
+        for k, a in enumerate(top):
+            totals[k] = [self.rollout(g, p, a, seeds[s] if self.crn else None) for s in range(self.samples)]
+        mean = lambda k: sum(totals[k]) / len(totals[k])
+        order = sorted(totals, key=mean, reverse=True)
+        if self.adaptive and len(order) > 1 and mean(order[0]) - mean(order[1]) < self.close:
+            for k in order[:2]:
+                totals[k] += [self.rollout(g, p, top[k], seeds[s] if self.crn else None)
+                              for s in range(self.samples, self.samples + self.adaptive)]
+            order = sorted(order[:2], key=mean, reverse=True) + order[2:]
+        return top[order[0]]
+
+    def search_ink(self, g, p, inks, actions):
+        """Pick the ink card by simulation: ink it, finish the turn greedily, let the opponent reply."""
+        heur = self.choose_ink(g, p, inks, actions)
+        if heur[0] != "ink":
+            return heur   # heuristic says don't ink this turn
+        # candidates: the heuristic pick plus the 3 cheapest-to-lose alternatives
+        hand_vals = sorted(inks, key=lambda a: char_value_static(g.c(a[1]).d))
+        cands = [heur] + [a for a in hand_vals if a != heur][:3]
+        if len(cands) == 1:
+            return heur
+        seeds = [self.rng.random() for _ in range(self.samples)]
+        best, best_v = heur, -1e18
+        for a in cands:
+            v = sum(self.rollout(g, p, a, s) for s in seeds) / len(seeds)
+            if v > best_v + (0 if a is not heur else -1e-9):
                 best, best_v = a, v
         return best
 
-    def rollout(self, g, p, a):
+    def mulligan(self, g, p, hand):
+        if self.mull == "keep7":
+            return []
+        if self.mull == "light":
+            D = lambda u: g.c(u).d
+            unink = sorted([u for u in hand if not D(u).inkable], key=lambda u: -D(u).cost)
+            back = unink[:max(0, len(unink) - 2)]
+            exp = sorted([u for u in hand if D(u).cost >= 5 and u not in back], key=lambda u: -D(u).cost)
+            back += exp[:max(0, len(exp) - 1)]
+            return back
+        if self.mull == "hard":
+            D = lambda u: g.c(u).d
+            return [u for u in hand if not D(u).inkable or D(u).cost >= 5]
+        return super().mulligan(g, p, hand)
+
+    def rollout(self, g, p, a, seed=None):
+        rng = random.Random(seed) if seed is not None else self.rng
         h = g.clone()
-        determinize(h, p, self.rng)
-        greedy = GreedyPolicy(self.rng.random(), self.w)
+        determinize(h, p, rng)
+        greedy = GreedyPolicy(rng.random(), self.w)
         greedy.simulating = True
         h.policies = [greedy, greedy]
         prev = self.simulating
@@ -392,4 +446,8 @@ class LookaheadPolicy(GreedyPolicy):
             pass
         finally:
             self.simulating = prev
+        if self.ready_eval and not h.ended and h.active == p:
+            for u in h.chars(p):
+                if h.can_ready(u):
+                    h.c(u).exerted = False
         return evaluate(h, p)
