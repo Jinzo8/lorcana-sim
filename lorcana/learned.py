@@ -32,7 +32,7 @@ def _side(g, p):
         else:
             if atk is None:
                 atk = _attackers(g, g.opp(p))
-            if threatened(g, u, attackers=atk):
+            if threatened(g, u, None, atk):
                 at_risk += lv + 0.25 * c.d.cost
         if g.has_evasive(u):
             evasive += lv
