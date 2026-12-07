@@ -39,13 +39,16 @@ def test_old_behaviour_flag():
     assert pick is None or g.c(pick).owner == 0
 
 
-def test_lookahead_plays_the_line():
-    pol = LookaheadPolicy(3)
+def test_line_banishes_with_support_on_opponent():
+    # quest Nick (Support goes on an opposing character), play Eilonwy, shift Judy Always Vigilant
+    pol = GreedyPolicy(3)
     g, _, _ = build_game(_state(["14-206", "10-7", "10-217", "14-9"]), [pol, GreedyPolicy(2)])
+    hand = {g.c(u).def_id: u for u in g.players[0].hand}
+    mine = {g.c(u).def_id: u for u in g.chars(0)}
     before = len(g.chars(1))
-    for _ in range(10):
-        a = pol.choose_action(g, 0, g.legal_actions())
-        if a[0] == "end":
-            break
-        g.do(a)
-    assert len(g.chars(1)) < before
+    g.do(("ink", hand["10-217"]))
+    g.do(("quest", mine["14-RPH-5"]))
+    assert any(g.strength(u) >= 5 for u in g.chars(1))
+    g.do(("play", hand["10-7"]))
+    g.do(("shift", hand["14-206"], mine["14-9"]))
+    assert len(g.chars(1)) == before - 1

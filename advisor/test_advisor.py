@@ -34,6 +34,97 @@ def test_unknown_cards_and_names():
     assert out["unknown_cards"] == ["99-999"], out["unknown_cards"]
 
 
+def _card(cid, **kw):
+    from lorcana.cards import CARDS
+    d = CARDS.get(cid)
+    base = {"id": cid, "fullName": d.full_name if d else "Test Card - Stand In", "type": "character",
+            "cost": d.cost if d else 2, "inkable": True, "strength": 2, "willpower": 3, "lore": 1,
+            "abilities": [{"ability": "Evasive"}], "subtypes": ["Storyborn"], "instanceId": "i-" + cid,
+            "damage": 0, "exerted": False, "justPlayed": False, "cardsUnder": []}
+    base.update(kw)
+    return base
+
+
+def duels_snapshot():
+    """A small duels.ink snapshot in the shape its client receives (see advisor/duels.py)."""
+    return {
+        "id": "test-game", "currentPlayer": 2, "firstPlayer": 1, "turnNumber": 3, "viewingAs": 2,
+        "status": "playing", "hasInkedThisTurn": False, "pendingPrompts": [], "winner": None,
+        "myPlayer": {"hand": [_card("14-9"), _card("14-RPH-5"), _card("10-12")],
+                     "field": [_card("14-PD1-13"), _card("10-5", justPlayed=True)],
+                     "items": [], "discard": [], "lore": 2, "inkDrops": 0, "deckCount": 3,
+                     "deckOrder": ["10-7", "14-16", "10-235"],
+                     "inkwell": [{"hidden": True, "exerted": False}, {"hidden": True, "exerted": False},
+                                 {"hidden": False, "card": _card("14-14", exerted=True)}]},
+        "opponent": {"handCount": 4, "deckCount": 45, "items": [], "discard": [_card("99-T1")],
+                     "field": [_card("99-T2", exerted=True, damage=1)], "lore": 3, "inkDrops": 0,
+                     "inkwell": [{"hidden": True, "exerted": True}] * 3},
+    }
+
+
+def test_duels_mapping():
+    from .duels import to_state
+    st = to_state(duels_snapshot())
+    assert st["me"] == 1 and st["active"] == 1 and st["first"] == 0 and st["turn"] == 4
+    me = st["players"][1]
+    assert me["inkwell_count"] == 3 and me["ink_ready"] == 2 and me["deck"] == ["10-7", "14-16", "10-235"]
+    assert [c["dry"] for c in me["play"]] == [True, False]
+    assert st["cards"]["99-T2"]["evasive"] is True
+    out = advise(st)
+    assert out["best"]["kind"] in ("ink", "play", "quest", "challenge", "end"), out["best"]
+    assert out["my_deck"] is None and out["plan"]
+
+
+def test_duels_prompt_and_mulligan():
+    from .duels import to_state
+    snap = duels_snapshot()
+    snap["pendingPrompts"] = [{"player": 2, "type": "select_target", "message": "chooseCharacterToHeal"}]
+    assert advise(to_state(snap))["best"]["kind"] == "prompt"
+    snap["pendingPrompts"] = []
+    snap["status"] = "mulligan"
+    snap["mulliganState"] = {"currentMulliganPlayer": 2, "myDone": False}
+    assert "mulligan" in advise(to_state(snap))
+
+
+def test_reprint_ids_use_real_cards():
+    st = sample_state(7, 3)
+    me = st["players"][st["me"]]
+    me["hand"].append({"id": "3-18", "ref": "pluto"})    # Pluto - Friendly Pooch, older printing
+    out = advise(st)
+    assert not out["unknown_cards"], out["unknown_cards"]
+    assert not any("Unknown" in r["text"] for r in out["ranking"]), out["ranking"]
+
+
+def test_blind_card_never_suggested():
+    st = sample_state(7, 3)
+    me = st["players"][st["me"]]
+    me["hand"] = [{"id": "99-998", "ref": "x"}]          # only an unknown card in hand
+    out = advise(st)
+    assert out["unknown_cards"] == ["99-998"]
+    assert not any("Unknown card" in p for p in out["plan"]), out["plan"]
+    assert out["confidence"] == "low" and "doesn't know" in out["warnings"][0], out["warnings"]
+
+
+def test_medallion_weights():
+    from lorcana.ai import GreedyPolicy
+    from .state import build_game
+    st = {"me": 0, "active": 0, "first": 0, "turn": 5, "phase": "main", "players": [
+        {"lore": 0, "hand": [], "inkwell_count": 4, "deck": ["10-5"] * 5,
+         "play": [{"id": "4-132"}, {"id": "14-9"}]},
+        {"lore": 0, "hand_count": 3, "inkwell_count": 4, "deck_count": 20,
+         "play": [{"id": "11-1", "exerted": True}]}]}
+    g, _, unknown = build_game(st, [GreedyPolicy(1), GreedyPolicy(2)])
+    assert not unknown
+    acts = [a for a in g.legal_actions() if a[0] == "ability" and a[2] == "discipline_and_strength"]
+    assert acts, g.legal_actions()
+    judy, thomas = g.players[0].play[1], g.players[1].play[0]
+    hand0 = len(g.players[0].hand)
+    g.do(acts[0])
+    assert g.strength(judy) == 4 and g.ink_available(0) == 2
+    g.do(("challenge", judy, thomas))
+    assert len(g.players[0].hand) == hand0 + 1     # drew from Medallion Weights
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -594,11 +594,29 @@ def activated_abilities(g, p):
             acts.append(("ability", u, "loose_change"))
         if c.def_id == "11-191" and "good_aim" not in c.used and pl.hand:  # Angel 624: GOOD AIM
             acts.append(("ability", u, "good_aim"))
+    ink = g.ink_available(p)
+    for u in pl.play:
+        c = g.c(u)
+        if c.def_id == "9-134" and not c.exerted and ink >= 2:   # Medallion Weights (items need no drying)
+            # only worth it on a character that can still challenge this turn
+            for t in g.chars(p):
+                tc = g.c(t)
+                if not tc.exerted and g.is_dry(t) and not tc.d.cant_challenge and g.challenge_targets(t):
+                    acts.append(("ability", u, "discipline_and_strength", t))
     return acts
 
 
+def on_challenge(g, att):
+    """After a challenge resolves (attacker may have been banished)."""
+    c = g.c(att)
+    if c.tmp.get("medallion_draw") and g.players[c.owner].deck:
+        if g.ask(c.owner, "may_draw", [True, False]) is True:
+            g.draw(c.owner)
+            g.log(f"{g.name(att)}: Medallion Weights, draws a card")
+
+
 def use_ability(g, act):
-    _, uid, name = act
+    _, uid, name = act[:3]
     c = g.c(uid)
     p = c.owner
     pl = g.players[p]
@@ -606,6 +624,14 @@ def use_ability(g, act):
         c.exerted = True
         pl.discounts.append(1)
         g.log(f"{g.name(uid)}: LOOSE CHANGE")
+    elif name == "discipline_and_strength":
+        t = act[3]
+        c.exerted = True
+        g.pay_ink(p, 2)
+        tc = g.c(t)
+        tc.tmp["str"] = tc.tmp.get("str", 0) + 2
+        tc.tmp["medallion_draw"] = tc.tmp.get("medallion_draw", 0) + 1
+        g.log(f"{g.name(uid)}: DISCIPLINE AND STRENGTH on {g.name(t)} (+2 strength)")
     elif name == "good_aim":
         c.used.add("good_aim")
         pick = g.ask(p, "discard_own", list(pl.hand), may=False) or pl.hand[0]

@@ -763,6 +763,7 @@ class Game:
             dd = self.deal_damage(att, sd, source=dfn)
             self.log(f"{self.name(att)} challenges {self.name(dfn)}: deals {da}, takes {dd}")
             a.tmp.pop("challenging", None)
+            A.on_challenge(self, att)
             self.state_check()
         finally:
             self.challenge_ctx = None

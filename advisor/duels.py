@@ -1,0 +1,180 @@
+"""duels.ink game snapshots -> advisor state (advisor/state.py format), and .replay.gz files.
+
+duels.ink sends (and records in replays) a per-player view of the game: one snapshot object, then
+JSON-Patch frames that update it. Mapped from a real replay (duels-replay-v1, Dec 2026). Key fields:
+
+  viewingAs / currentPlayer / firstPlayer   player ids 1 and 2
+  turnNumber      counts each player's turns separately: the first player's turn N and the
+                  second player's turn N+1 make up one round (sim turn = 2N-1 / 2N-2)
+  status          "mulligan" | "playing" | "finished"; winner = player id
+  hasInkedThisTurn
+  myPlayer        hand (full card objects), field, items, inkwell ({hidden, exerted} or, for ink
+                  added this turn, {hidden: false, card: {..., exerted}}), discard,
+                  lore, inkDrops, deckCount, deckOrder (our remaining deck, top first)
+  opponent        handCount, deckCount, field, items, inkwell, discard, lore, inkDrops
+  field card      id ("14-206"), fullName, cost/strength/willpower/lore, abilities
+                  ([{"ability": "Shift", "value": 2}, ...]), instanceId, damage, exerted,
+                  justPlayed (= still drying), cardsUnder, hasQuestedThisTurn
+  pendingPrompts  choices waiting on a player (targets, trigger order, may-abilities)
+"""
+import gzip
+import json
+
+from lorcana.cards import CARDS, REPRINTS
+
+KEYWORDS = {"bodyguard": "bodyguard", "evasive": "evasive", "rush": "rush", "ward": "ward",
+            "support": "support", "reckless": "reckless", "alert": "alert"}
+
+
+def card_def(c):
+    """Stats for a card the sim doesn't implement, from a duels.ink card object."""
+    d = {"name": c.get("fullName") or c.get("name", c.get("id")), "type": c.get("type", "character"),
+         "cost": c.get("cost") or 0, "inkable": c.get("inkable", True), "strength": c.get("strength") or 0,
+         "willpower": c.get("willpower") or 0, "lore": c.get("lore") or 0, "colors": c.get("colors") or ["amber"],
+         "classifications": c.get("subtypes") or []}
+    for a in c.get("abilities") or []:
+        k = str(a.get("ability", "")).lower()
+        if k in KEYWORDS:
+            d[KEYWORDS[k]] = True
+        elif k in ("challenger", "resist"):
+            d[k] = a.get("value") or 0
+        elif k == "shift" and a.get("shiftCostType", "ink") == "ink":
+            d["shift"] = a.get("value")
+        elif k == "singer":
+            d["singer"] = a.get("value")
+    if d["type"] == "action" and "Song" in (c.get("subtypes") or []):
+        d["song"] = True
+    return d
+
+
+def sim_turn(snap):
+    """duels.ink turnNumber -> the sim's turn counter (both players' turns)."""
+    n = snap.get("turnNumber") or 1
+    first = snap.get("firstPlayer") or 1
+    cur = snap.get("currentPlayer") or first
+    return 2 * n - 1 if cur == first else 2 * (n - 1)
+
+
+def to_state(snap):
+    """Map a duels.ink snapshot to the advisor format. Our seat is index 0 in the sim when we're player 1."""
+    me_id = snap.get("viewingAs") or 1
+    opp_id = 2 if me_id == 1 else 1
+    idx = {me_id: 0, opp_id: 1} if me_id == 1 else {me_id: 1, opp_id: 0}
+    me = idx[me_id]
+    defs = {}
+
+    def note(c):
+        cid = c.get("id")
+        if cid and cid not in CARDS and cid not in REPRINTS and cid not in defs:
+            defs[cid] = card_def(c)
+        return cid
+
+    def hand_card(c):
+        return {"id": note(c), "ref": c.get("instanceId")}
+
+    def field_card(c):
+        return {"id": note(c), "ref": c.get("instanceId"), "exerted": bool(c.get("exerted")),
+                "damage": c.get("damage") or 0, "dry": not c.get("justPlayed", False),
+                "under": [note(u) for u in c.get("cardsUnder") or [] if u.get("id")],
+                # this turn's strength changes, e.g. Support's +N (also on opposing characters)
+                "str_mod": sum(e.get("value") or 0 for e in c.get("appliedEffects") or []
+                               if e.get("type") == "strength_modifier")}
+
+    def ink(p):
+        well = p.get("inkwell") or []
+        # face-down ink is {"hidden": true, "exerted": ...}; ink added this turn is {"hidden": false, "card": {...}}
+        ex = lambda i: i.get("exerted", (i.get("card") or {}).get("exerted", False))
+        return {"inkwell_count": len(well), "ink_ready": sum(1 for i in well if not ex(i))}
+
+    def discard(p):
+        return [note(c) for c in p.get("discard") or [] if isinstance(c, dict) and c.get("id")]
+
+    current = snap.get("currentPlayer")
+    inked = bool(snap.get("hasInkedThisTurn"))
+    mp, op = snap.get("myPlayer") or {}, snap.get("opponent") or {}
+    mine = {"lore": mp.get("lore", 0), "inked": inked and current == me_id, "ink_drops": mp.get("inkDrops", 0),
+            "hand": [hand_card(c) for c in mp.get("hand") or []],
+            "deck_count": mp.get("deckCount", 0),
+            "play": [field_card(c) for c in mp.get("field") or [] if c.get("type") in ("character", None)]
+            + [field_card(c) for c in mp.get("items") or [] if c.get("id")],
+            "discard": discard(mp), **ink(mp)}
+    if current == me_id:
+        # characters that entered play this turn (a shifted one shows as justPlayed too), for
+        # "if you've played 2+ characters this turn" (Judy Hopps - Always Vigilant)
+        mine["chars_played"] = sum(1 for c in mp.get("field") or []
+                                   if c.get("type") in ("character", None) and c.get("justPlayed"))
+    if mp.get("deckOrder"):
+        mine["deck"] = list(mp["deckOrder"])          # exact remaining deck, top first
+    theirs = {"lore": op.get("lore", 0), "inked": inked and current == opp_id, "ink_drops": op.get("inkDrops", 0),
+              "hand_count": op.get("handCount", 0), "deck_count": op.get("deckCount", 0),
+              "play": [field_card(c) for c in op.get("field") or [] if c.get("type") in ("character", None)]
+            + [field_card(c) for c in op.get("items") or [] if c.get("id")],
+              "discard": discard(op), **ink(op)}
+    players = [None, None]
+    players[idx[me_id]] = mine
+    players[idx[opp_id]] = theirs
+    status = snap.get("status")
+    ms = snap.get("mulliganState") or {}
+    phase = "main"
+    if status == "mulligan":
+        phase = "mulligan" if (ms.get("currentMulliganPlayer") == me_id and not ms.get("myDone")) else "wait"
+    elif status == "finished":
+        phase = "finished"
+    prompts = [p for p in snap.get("pendingPrompts") or [] if p.get("player") == me_id]
+    state = {"me": me, "active": idx.get(current, me), "first": idx.get(snap.get("firstPlayer"), 0),
+             "turn": sim_turn(snap), "phase": phase, "players": players, "cards": defs,
+             "game_id": snap.get("id")}
+    if prompts:
+        state["prompt"] = {"type": prompts[0].get("type"), "message": prompts[0].get("message"),
+                           "source": prompts[0].get("sourceAbility")}
+    if snap.get("winner") is not None:
+        state["winner"] = idx.get(snap["winner"])
+    colors = (snap.get("mulliganInks") or {}).get("opponentInks")
+    if colors:
+        state["opp_colors"] = colors
+    return state
+
+
+# ---------------------------------------------------------------- replays
+def apply_patch(doc, ops):
+    for op in ops:
+        parts = [p.replace("~1", "/").replace("~0", "~") for p in op["path"].split("/")[1:]]
+        o = doc
+        for k in parts[:-1]:
+            o = o[int(k)] if isinstance(o, list) else o.setdefault(k, {})
+        last = parts[-1]
+        if op["op"] == "remove":
+            if isinstance(o, list):
+                o.pop(int(last))
+            else:
+                o.pop(last, None)
+        elif op["op"] == "add" and isinstance(o, list):
+            if last == "-":
+                o.append(op["value"])
+            else:
+                o.insert(int(last), op["value"])
+        elif isinstance(o, list):
+            o[int(last)] = op["value"]
+        else:
+            o[last] = op["value"]
+    return doc
+
+
+def load_replay(path):
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def replay_steps(replay):
+    """Yield (frame or None, snapshot before frame, snapshot after frame, log lines of the frame)."""
+    import copy
+    snap = copy.deepcopy(replay["baseSnapshot"])
+    logs = replay.get("logs") or []
+    nlog = replay.get("baseSnapshotLogCount") or 0
+    for f in replay.get("frames") or []:
+        before = copy.deepcopy(snap)
+        apply_patch(snap, f.get("patch") or [])
+        upto = f.get("logCountAfter", nlog)
+        yield f, before, copy.deepcopy(snap), logs[nlog:upto]
+        nlog = upto
