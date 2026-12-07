@@ -1014,7 +1014,7 @@ class LookaheadPolicy(GreedyPolicy):
     name = "lookahead"
 
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
-                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull="duels",
+                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull="duels-hand", duels_lam=0.5,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
@@ -1041,7 +1041,8 @@ class LookaheadPolicy(GreedyPolicy):
         self.mull_rollouts = mull_rollouts
         self.mull_turns = mull_turns
         self.ink_search = ink_search
-        self.mull = mull   # "duels" (real players, duels.ink; default) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
+        self.duels_lam = duels_lam   # weight of duels.ink card preferences in the "duels-hand" mulligan
+        self.mull = mull   # "duels-hand" (default: whole hands, learned model + duels.ink) | "duels" (per card) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
         self.extra_turns = extra_turns
         self.top_k = top_k
         self.samples = samples
@@ -1178,6 +1179,8 @@ class LookaheadPolicy(GreedyPolicy):
             return model_mulligan(self, g, p, hand, blind=(self.mull == "model-blind"))
         if self.mull == "duels":
             return duels_mulligan(self, g, p, hand)
+        if self.mull == "duels-hand":
+            return duels_hand_mulligan(self, g, p, hand)
         if self.mull == "learned":
             # opening-hand win-rate differences measured in keep-7 games for this matchup
             # (analyze_openers.py): bottom cards that clearly lose when in the opener
@@ -1282,6 +1285,24 @@ def duels_mulligan(policy, g, p, hand):
     me = g.players[p]
     deck = DM.deck_key([g.c(u).def_id for u in me.deck + hand])
     back = DM.choose_bottom([g.c(u).def_id for u in hand], deck, g.first == p) if deck else None
+    if back is None:
+        return model_mulligan(policy, g, p, hand)
+    return [hand[i] for i in back]
+
+
+def duels_hand_mulligan(policy, g, p, hand, lam=None):
+    """Whole-hand mulligan: the learned hand model (shape, curve, ink) plus duels.ink players' card
+    preferences, scored over every way to bottom part of the hand (lorcana/duels_mulligan.py)."""
+    from . import duels_mulligan as DM
+    from . import mulligan as M
+    me = g.players[p]
+    all_ids = [g.c(u).def_id for u in me.deck + hand]
+    deck = DM.deck_key(all_ids)
+    back = None
+    if deck:
+        back = DM.choose_bottom_hand([g.c(u).def_id for u in hand], [g.c(u).def_id for u in me.deck],
+                                     g.first == p, deck, model_deck=M.deck_key(all_ids),
+                                     lam=policy.duels_lam if lam is None else lam, rng=policy.rng)
     if back is None:
         return model_mulligan(policy, g, p, hand)
     return [hand[i] for i in back]

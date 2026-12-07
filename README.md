@@ -158,6 +158,15 @@ default for both AIs (Hayden's call) so they mulligan like real players. The old
 keep rate on its own bottoms a lot of cards (Circle of Life often sends back 5 or 6), because players decide
 per hand, not per card.
 
+**Whole-hand version (default since 2026-12-07): `mull: "duels-hand"`.** For every way to bottom part of the
+hand (all 128), it draws the replacement cards from the library and scores each resulting 7 as the learned
+hand model's win chance (shape: ink count, early plays, curve; as a logit) plus 0.5 × the sum of duels.ink card
+values (keep rate − 50% + win-rate gap). A card is only bottomed if what replaces it is expected to be better,
+so Circle of Life now sends back 3.8 cards on average instead of 4.7. Megatron uses the duels.ink part only
+(no learned model). Tests: 51.0% ± 4.6 vs the old learned mulligan (200 paired games,
+`results/experiments/duels-hand-mulligan-vs-model-h2h-200.jsonl`) and 50% ± 17 vs the per-card duels.ink
+mulligan (50 games). Even with the old default, and it plays like real players.
+
 ## Best-of-3 matches across all decks
 
 `python match.py --out results/bo3/x.jsonl` plays 100 Bo3 matches (loser goes first), `python analyze_bo3.py`
