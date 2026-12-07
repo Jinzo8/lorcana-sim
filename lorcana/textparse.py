@@ -463,6 +463,9 @@ def parse_cond(s):
             return ("and", parse_cond(a), parse_cond(b if b.startswith(("you", "an", "a ", "this", "none", "if")) else b))
         except Unparsed:
             pass
+    m = re.match(r"you have (\d+) or more cards in your discard$", s)
+    if m:
+        return ("discard_min", int(m.group(1)))
     m = re.match(r"you have an ink drop$", s)
     if m:
         return ("ink_drop",)
@@ -702,7 +705,13 @@ def parse_body(text):
         sent = sent.strip()
         # "If ..., <effect>" inside the body
         m = re.match(r"If (.+?), (.*)$", sent)
+        mi = re.match(r"If (.+?), (.*?) instead\.?$", sent)
         try:
+            if mi and effects:
+                cond = parse_cond(mi.group(1))
+                new = parse_effect(mi.group(2))
+                effects[-1] = ("ifelse", cond, new, [effects[-1]])
+                continue
             if m and not sent.startswith("If you do"):
                 cond = parse_cond(m.group(1))
                 effects.append(("if", cond, parse_effect(m.group(2))))
@@ -725,7 +734,7 @@ def parse_body(text):
     return effects, bad > 0
 
 
-_START_RE = re.compile(r"(?<= )(?=(?:When|Whenever|At the|During|While|If|Once|\{E\}|\d+ \{I\}|Your|This|Each|Chosen|"
+_START_RE = re.compile(r"(?<= )(?=\{E\}|\d+ \{I\}|(?:When|Whenever|At the|During|While|If|Once|Your|This|Each|Chosen|"
                        r"For each|Characters|Opposing|All|You|Banish|Choose|Deal|Draw|Return|Exert|Ready|Look|Put|"
                        r"Remove|Gain|Play|Reveal|Move|Get|Discard)\b)")
 
@@ -848,6 +857,18 @@ def parse_static(body, d):
     m = re.match(r"You pay (\d+) \{I\} less to play this (?:character|item|action|location)$", s)
     if m:
         return [("cost", int(m.group(1)), cond)]
+    m = re.match(r"For each (.+?), you pay (\d+) \{I\} less to play this (?:character|item|action|location)$", s)
+    if m and cond is None:
+        what = m.group(1)
+        mm = re.match(r"(?:(\w+) )?(character|action|item|song|location)? ?card in your discard$", what)
+        if mm:
+            return [("cost_per", int(m.group(2)), ("discard", mm.group(2) or "card", mm.group(1)))]
+        if what in ("character you have in play", "location you have in play", "item you have in play"):
+            return [("cost_per", int(m.group(2)), ("play", what.split()[0], None))]
+        raise Unparsed("cost per: " + what)
+    m = re.match(r"(?:This (?:character|item|location)) (?:gets|gains) (.*)$", s)
+    if m and cond is not None:
+        return [("aura", {"scope": "self"}, _stat_changes(m.group(1)), cond)]
     m = re.match(r"(?:Characters|Your characters) (?:get|gain) (.*) while here$", s)
     if m:
         who = {"scope": "each", "types": ("character",), "here": True}

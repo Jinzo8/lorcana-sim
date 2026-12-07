@@ -196,6 +196,10 @@ def can_be_challenged(g, uid, attacker=None):
 
 def can_ready(g, uid):
     c = g.cr(uid)
+    if c.d.type == "item" and g.aura_ids is not None:
+        for u in g.players[1 - c.owner].play:
+            if g.cards[u].def_id == "12-124" and g.cards[u].d.type == "character":   # Vincenzo: NEUTRALIZE
+                return False
     if (c.mods or not c.d.handwritten) and _gen_flag(g, uid, "cant_ready"):
         return False
     if c.def_id == "10-173" and len(g.players[c.owner].hand) >= 3:   # Goliath: STONE BY DAY

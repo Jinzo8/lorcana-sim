@@ -42,15 +42,41 @@ def abil(def_id):
     if r is not False:
         return r
     d = CARDS[def_id]
+    from .custom import CUSTOM
     if d.handwritten or not d.abilities:
         r = None
     else:
         ab, bad = parse_card(d)
+        if def_id in CUSTOM:
+            # hand-written replacements for some ability lines (custom.py), keyed by ability text start
+            repl = CUSTOM[def_id]
+            ab = [a for a in ab if not any(a.text.startswith(k) for k in repl)]
+            bad = [b for b in bad if not any(b.startswith(k) for k in repl)]
+            for v in repl.values():
+                ab += v if isinstance(v, list) else [v]
         r = CardAbilities(ab, bad)
         if not (r.by_trigger or r.statics or r.activated or r.flags):
             r = None
     _CACHE[def_id] = r
     return r
+
+
+def card_status(def_id):
+    """'hand-written' | 'vanilla' | 'full' | 'partial' | 'stub' and the ability lines not implemented."""
+    d = CARDS[def_id]
+    if d.handwritten:
+        return "hand-written", []
+    if not d.abilities:
+        return "vanilla", []
+    a = abil(def_id)
+    if a is None:
+        return "stub", list(d.abilities)
+    every = [x for t in a.by_trigger.values() for x in t] + a.activated
+    missing = list(a.unparsed) + [x.text for x in every if x.partial]
+    implemented = bool(every or a.statics or a.flags)
+    if not missing:
+        return "full", []
+    return ("partial" if implemented else "stub"), missing
 
 
 # cards whose statics/auras can change other cards' numbers: decided per def id
@@ -167,6 +193,8 @@ def cond_ok(g, src, cond, ctx=None):
         return pl.quested_turn > 0
     if k == "ink_drop":
         return pl.ink_drops > 0
+    if k == "discard_min":
+        return len(pl.discard) >= cond[1]
     if k == "ink_all_exerted":
         return all(g.cr(u).exerted for u in pl.inkwell)
     return False
@@ -319,7 +347,11 @@ def _effect(g, src, p, e, ctx):
     k = e[0]
     o = g.opp(p)
     pl = g.players[p]
-    if k == "may":
+    if k == "py":
+        e[1](g, src, p, ctx)
+    elif k == "ifelse":
+        run_effects(g, src, p, e[2] if cond_ok(g, src, e[1], ctx) else e[3], ctx)
+    elif k == "may":
         if g.ask(p, "may_effect", [True, False], uid=src, effects=e[1]) is False:
             ctx["did"] = False
             return
@@ -669,6 +701,18 @@ def on_banished(g, uid, in_challenge, by=None):
                 run(g, uid, ab, {"controller": c.owner})
     if in_challenge and by is not None and g.cr(by).zone == "play":
         fire(g, by, "banishes", {"prev": [uid]})
+    if c.d.type == "character":
+        for u in list(g.players[c.owner].play):
+            a2 = abil(g.cr(u).def_id)
+            if a2 is not None:
+                for ab in a2.by_trigger.get("your_banished", ()):
+                    run(g, u, ab, {"prev": [uid]})
+        if in_challenge:
+            for u in list(g.players[g.opp(c.owner)].play):
+                a2 = abil(g.cr(u).def_id)
+                if a2 is not None:
+                    for ab in a2.by_trigger.get("opp_banished_challenge", ()):
+                        run(g, u, ab, {"prev": [uid]})
 
 
 def start_of_turn(g, p):
@@ -699,6 +743,8 @@ def activated_actions(g, p):
             if cost.get("ink", 0) > ink:
                 continue
             if cost.get("discard") and not g.players[p].hand:
+                continue
+            if cost.get("needs_char") and not g.chars(p):
                 continue
             if ab.once and ("once:" + ab.text[:24]) in c.used:
                 continue
@@ -861,4 +907,10 @@ def cost_mod(g, p, uid):
         for st in a.statics:
             if st[0] == "cost" and (st[2] is None or cond_ok(g, uid, st[2])):
                 n -= st[1]
+            elif st[0] == "cost_per":
+                where, typ, cls = st[2]
+                pl = g.players[p]
+                pool = pl.discard if where == "discard" else pl.play
+                cnt = sum(1 for u in pool if _type_ok(g.cr(u).d, typ) and (cls is None or g.cr(u).d.has_class(cls)))
+                n -= st[1] * cnt
     return n

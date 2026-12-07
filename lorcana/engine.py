@@ -83,6 +83,12 @@ class PlayerState:
         return q
 
 
+def _shift_any_onto(def_id):
+    from .generic import abil
+    a = abil(def_id)
+    return a is not None and "shift_onto_any" in a.flags
+
+
 class GameOver(Exception):
     pass
 
@@ -469,7 +475,8 @@ class Game:
                     for t in self.chars(p):
                         td = self.c(t).d
                         if d.shift_any or (d.shift_class and td.has_class(d.shift_class)) or \
-                                td.name in names or any(n in td.name.split(" & ") for n in names):
+                                td.name in names or any(n in td.name.split(" & ") for n in names) or \
+                                (not td.handwritten and _shift_any_onto(td.id)):
                             acts.append(("shift", u, t))
             else:
                 if d.type == "action" and no_actions:
