@@ -35,12 +35,19 @@ def duels_prior(deck, delta_w=0.1):
     if _DUELS is None:
         with open(DUELS_PATH) as f:
             _DUELS = json.load(f)
-    arch = _DUELS["deck_map"].get(deck)
-    if arch is None:
-        return {}
     by_name = {}
     for k, d in CARDS.items():
         by_name.setdefault(d.name + (" - " + d.version if d.version else ""), []).append(k)
+    arch = _DUELS["deck_map"].get(deck)
+    if arch is None:
+        # a deck not in the map: the archetype whose listed cards overlap its decklist most (5+ cards)
+        from .decks import DECKS
+        ids = set(DECKS.get(deck, ()))
+        hits = {a: sum(bool(ids & set(by_name.get(n, ()))) for n in v["cards"])
+                for a, v in _DUELS["archetypes"].items()}
+        arch = max(hits, key=hits.get) if hits and max(hits.values()) >= 5 else None
+    if arch is None:
+        return {}
     out = {}
     for name, st in _DUELS["archetypes"][arch]["cards"].items():
         p1 = st.get("keep1", st.get("keep"))
