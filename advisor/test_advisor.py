@@ -86,6 +86,45 @@ def test_duels_prompt_and_mulligan():
     assert "mulligan" in advise(to_state(snap))
 
 
+def test_reprint_ids_use_real_cards():
+    st = sample_state(7, 3)
+    me = st["players"][st["me"]]
+    me["hand"].append({"id": "3-18", "ref": "pluto"})    # Pluto - Friendly Pooch, older printing
+    out = advise(st)
+    assert not out["unknown_cards"], out["unknown_cards"]
+    assert not any("Unknown" in r["text"] for r in out["ranking"]), out["ranking"]
+
+
+def test_blind_card_never_suggested():
+    st = sample_state(7, 3)
+    me = st["players"][st["me"]]
+    me["hand"] = [{"id": "99-998", "ref": "x"}]          # only an unknown card in hand
+    out = advise(st)
+    assert out["unknown_cards"] == ["99-998"]
+    assert not any("Unknown card" in p for p in out["plan"]), out["plan"]
+    assert out["confidence"] == "low" and "doesn't know" in out["warnings"][0], out["warnings"]
+
+
+def test_medallion_weights():
+    from lorcana.ai import GreedyPolicy
+    from .state import build_game
+    st = {"me": 0, "active": 0, "first": 0, "turn": 5, "phase": "main", "players": [
+        {"lore": 0, "hand": [], "inkwell_count": 4, "deck": ["10-5"] * 5,
+         "play": [{"id": "4-132"}, {"id": "14-9"}]},
+        {"lore": 0, "hand_count": 3, "inkwell_count": 4, "deck_count": 20,
+         "play": [{"id": "11-1", "exerted": True}]}]}
+    g, _, unknown = build_game(st, [GreedyPolicy(1), GreedyPolicy(2)])
+    assert not unknown
+    acts = [a for a in g.legal_actions() if a[0] == "ability" and a[2] == "discipline_and_strength"]
+    assert acts, g.legal_actions()
+    judy, thomas = g.players[0].play[1], g.players[1].play[0]
+    hand0 = len(g.players[0].hand)
+    g.do(acts[0])
+    assert g.strength(judy) == 4 and g.ink_available(0) == 2
+    g.do(("challenge", judy, thomas))
+    assert len(g.players[0].hand) == hand0 + 1     # drew from Medallion Weights
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

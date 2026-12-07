@@ -14,7 +14,7 @@ from lorcana.ai import GreedyPolicy, LookaheadPolicy, turns_to_win
 from lorcana.decks import DECKS
 from lorcana.engine import GameOver
 
-from .state import build_game
+from .state import STANDINS, build_game
 
 # more samples than in batch sims: we only need one decision, so accuracy beats speed
 DEFAULT_AI = {"top_k": 6, "samples": 6, "all_challenges": True}
@@ -41,7 +41,8 @@ def describe(g, a):
     if k == "boost":
         return f"Boost {n(a[1])}"
     if k == "ability":
-        return f"Use {n(a[1])}: {a[2].replace('_', ' ').upper()}"
+        on = f" on {n(a[3])}" if len(a) > 3 else ""
+        return f"Use {n(a[1])}: {a[2].replace('_', ' ').upper()}{on}"
     if k == "end":
         return "End turn"
     return str(a)
@@ -195,7 +196,12 @@ def advise(state, ai=None, plan_steps=12, seed=1):
         return out
 
     out["race"] = _race(g, me)
-    actions = g.legal_actions()
+    # A card with no known stats or text is a blind guess: never build the suggestion on playing it.
+    # Cards with real stats but unknown abilities ("vanilla") may be played, with a warning.
+    blind = lambda h, a: a[0] in ("ink", "play", "shift", "sing") and STANDINS.get(h.c(a[1]).def_id) == "unknown"
+    known_only = lambda h, acts: [a for a in acts if not blind(h, a)] or acts
+    all_actions = g.legal_actions()
+    actions = known_only(g, all_actions)
     best = pol.choose_action(g, me, actions)        # the real AI decision, with all its upgrades
     ranking = [{"score": round(sc, 1), **_act_json(g, a, refs)} for sc, a in rank_actions(pol, g, me, actions)]
     best_j = _act_json(g, best, refs)
@@ -212,7 +218,7 @@ def advise(state, ai=None, plan_steps=12, seed=1):
     try:
         for _ in range(plan_steps):
             acts = h.legal_actions()
-            a = best if first else pol.choose_action(h, me, acts)
+            a = best if first else pol.choose_action(h, me, known_only(h, acts))
             first = False
             plan.append(describe(h, a))
             plan_acts.append(_act_json(h, a, refs))
@@ -228,8 +234,28 @@ def advise(state, ai=None, plan_steps=12, seed=1):
     out["plan"] = plan
     out["plan_actions"] = plan_acts
     out["lore_after_plan"] = [h.players[me].lore, h.players[1 - me].lore]
+    out["warnings"] = _standin_warnings(g, me, plan_acts, all_actions, blind)
+    out["confidence"] = "low" if out["warnings"] else "normal"
     out["ms"] = int((time.time() - t0) * 1000)
     return out
+
+
+def _standin_warnings(g, me, plan_acts, all_actions, blind):
+    """Plain-language warnings when the suggestion rests on cards the sim only guesses at."""
+    warn = []
+    held = sorted({g.name(a[1]) for a in all_actions if blind(g, a)})
+    if held:
+        warn.append(f"You hold {', '.join(held)}, which the sim doesn't know at all. The suggestion doesn't play or ink "
+                    "it, so check whether using it is better.")
+    used = sorted({c["name"] for a in plan_acts for c in a["cards"] if STANDINS.get(c["id"]) == "vanilla"})
+    if used:
+        warn.append(f"This line uses {', '.join(used)}: the sim knows its stats but not its abilities, so "
+                    "double-check it.")
+    theirs = sorted({g.name(u) for u in g.players[1 - me].play if STANDINS.get(g.c(u).def_id)})
+    if theirs:
+        warn.append(f"Opponent's {', '.join(theirs)} is played as a plain stand-in, so their threats may be "
+                    "misjudged.")
+    return warn
 
 
 def _mulligan(pol, g, me, hand, my_deck, opp_deck):
