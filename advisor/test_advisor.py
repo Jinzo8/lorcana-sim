@@ -138,7 +138,7 @@ def test_mulligan_detail_and_thinking():
     assert out["thinking"] and all(t["topic"] and t["text"] for t in out["thinking"])
     main = advise(sample_state(7, 3))
     topics = [t["topic"] for t in main["thinking"]]
-    assert "Lore math" in topics and "Why this move" in topics, topics
+    assert "Lore math" not in topics and "Why this move" in topics, topics
     # explain_bottom makes the same call as choose_bottom with the same random draws
     deck = next(d for d in M.load_models() if d in DECKS)
     lib = list(DECKS[deck])

@@ -28,7 +28,7 @@ Open a game on duels.ink. The overlay (top right, drag it by its title) shows:
 - a warning when the game has cards the sim doesn't know yet (they're played as plain stand-ins);
 - during your mulligan, a keep / put back call for every card with the numbers behind it, and the
   next-best mulligan choices with their estimated win chance;
-- **What I'm thinking**: the AI's live reasoning for this position (lore math, rollout scores of its
+- **What I'm thinking**: the AI's live reasoning for this position (lethal-on-board checks, rollout scores of its
   pick vs the runner-up, what its line leaves exposed, their questers, what they may play next);
 - **Matchup tips**: what the sims already learned about your deck and this matchup (from
   `docs/playbook.md` and the learned mulligan model), kept separate from the live reasoning;
