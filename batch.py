@@ -28,6 +28,7 @@ def play_one(args):
         "lore": [g.players[0].lore, g.players[1].lore],
         "missed_ink": [g.players[0].missed_ink, g.players[1].missed_ink],
         "ink": [len(g.players[0].inkwell), len(g.players[1].inkwell)],
+        "opening": g.opening,
     }
 
 

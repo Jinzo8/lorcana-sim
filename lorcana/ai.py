@@ -6,7 +6,7 @@ action until ending the turn scores highest. Choices inside effects use simple r
 """
 import random
 
-from .engine import WIN_LORE, GameOver
+from .engine import WIN_LORE, GameOver, Game
 
 
 # --------------------------------------------------------------- evaluation
@@ -438,12 +438,17 @@ class LookaheadPolicy(GreedyPolicy):
 
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None,
-                 turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0):
+                 turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0):
         super().__init__(seed, w)
         self.combos = combos
         self.combo_margin = combo_margin
         self.stop_cont = stop_cont
         self.turn_aware = turn_aware
+        self.mull_table = mull_table
+        self.mull_cut = mull_cut
+        self.mull_rollouts = mull_rollouts
+        self.mull_turns = mull_turns
         self.ink_search = ink_search
         self.mull = mull
         self.extra_turns = extra_turns
@@ -544,8 +549,16 @@ class LookaheadPolicy(GreedyPolicy):
         return best
 
     def mulligan(self, g, p, hand):
+        if self.mull in ("sim", "sim-blind"):
+            return sim_mulligan(self, g, p, hand, blind=(self.mull == "sim-blind"),
+                                rollouts=self.mull_rollouts, turns=self.mull_turns)
         if self.mull == "keep7":
             return []
+        if self.mull == "learned":
+            # opening-hand win-rate differences measured in keep-7 games for this matchup
+            # (analyze_openers.py): bottom cards that clearly lose when in the opener
+            table = self.mull_table or PORFIRY_VS_AMBER_STEEL_OPENERS
+            return [u for u in hand if table.get(g.c(u).def_id, 0) <= self.mull_cut]
         if self.mull == "light":
             D = lambda u: g.c(u).d
             unink = sorted([u for u in hand if not D(u).inkable], key=lambda u: -D(u).cost)
@@ -589,3 +602,117 @@ class LookaheadPolicy(GreedyPolicy):
                 if h.can_ready(u):
                     h.c(u).exerted = False
         return evaluate(h, p, mover=h.active if self.turn_aware else None)
+
+
+# Porfiry vs Worlds Amber/Steel: win-rate difference (points) with the card in the opening 7,
+# from 1,420 keep-7 games (results/mulligan-keep7-porfiry-vs-amber-steel.jsonl)
+PORFIRY_VS_AMBER_STEEL_OPENERS = {
+    "14-PD1-13": 11.2, "10-12": 10.4, "14-RPH-5": 10.2, "14-9": 9.1, "10-5": 3.3, "10-137": 1.4,
+    "9-21": 0.8, "13-15": 0.5, "12-11": 0.3, "10-7": 0.2, "10-217": -0.6, "12-140": -1.0,
+    "10-235": -1.3, "10-207": -1.3, "14-14": -4.3, "11-10": -4.9, "10-D23-14": -6.1,
+    "14-206": -9.4, "14-16": -9.9,
+}
+
+# --------------------------------------------------------------- simulation mulligan
+BLIND_POOL = ["amber-steel-worlds", "lilo-stitch-songs", "porfiry"]   # decks we might face in game 1
+
+
+def mulligan_candidates(g, p, hand, heuristic):
+    """Sensible ways to mulligan this hand, as lists of uids to bottom."""
+    D = lambda u: g.c(u).d
+    cands = [[], list(heuristic)]
+    unink = [u for u in hand if not D(u).inkable]
+    big = [u for u in hand if D(u).cost >= 5]
+    cands += [unink, big, list(dict.fromkeys(unink + big))]
+    # "game plan" keep: the best card at each cost 1-4 (a curve), any shift card whose base is kept
+    # and the base for a kept shift card, plus a second 1- or 2-drop; bottom the rest
+    keep = []
+    for cost in (1, 2, 3, 4):
+        at = sorted([u for u in hand if D(u).cost == cost], key=lambda u: -char_value_static(D(u)))
+        keep += at[:1]
+    cheap = [u for u in hand if D(u).cost <= 2 and u not in keep]
+    keep += cheap[:1]
+    names = {D(u).name for u in keep}
+    for u in hand:
+        if u not in keep and D(u).shift is not None and (D(u).shift_names or (D(u).name,))[0] in names:
+            keep.append(u)
+    for u in list(keep):
+        if D(u).shift is not None:
+            base = [v for v in hand if v not in keep and D(v).name in (D(u).shift_names or (D(u).name,))]
+            keep += base[:1]
+    cands.append([u for u in hand if u not in keep])
+    # single swaps: bottom only the most expensive card / only the worst uninkable
+    if hand:
+        cands.append([max(hand, key=lambda u: D(u).cost)])
+    if unink:
+        cands.append([max(unink, key=lambda u: D(u).cost)])
+    out, seen = [], set()
+    for c in cands:
+        key = tuple(sorted(c))
+        if key not in seen and len(c) <= 7:
+            seen.add(key)
+            out.append(c)
+    return out
+
+
+def _mull_rollout(g, p, keep_ids, bottom_ids, opp_deck, seed, turns):
+    """Play the first `turns` rounds from a hand of keep_ids (+ replacements), greedy on both sides."""
+    from .decks import DECKS  # noqa: F401  (decks are lists of ids)
+    o = g.opp(p)
+    my_deck = [g.c(u).def_id for u in g.players[p].deck + g.players[p].hand]
+    decks = [None, None]
+    decks[p], decks[o] = my_deck, opp_deck
+    pol = GreedyPolicy(seed)
+    pol.simulating = True
+    h = Game(decks, [pol, pol], seed=seed, first=g.first)
+    me = h.players[p]
+    # move the kept cards into hand, bottomed ones to the bottom, then draw replacements
+    pool = list(me.deck)
+    hand = []
+    for cid in keep_ids:
+        u = next(x for x in pool if h.c(x).def_id == cid)
+        pool.remove(u); hand.append(u)
+    bottom = []
+    for cid in bottom_ids:
+        u = next(x for x in pool if h.c(x).def_id == cid)
+        pool.remove(u); bottom.append(u)
+    me.deck = pool + bottom
+    for u in hand:
+        h.c(u).zone = "hand"
+    me.hand = hand
+    h.draw(p, len(bottom_ids))
+    h.draw(o, 7)
+    back = pol.mulligan(h, o, list(h.players[o].hand)) or []
+    for u in back:
+        h.players[o].hand.remove(u); h.c(u).zone = "deck"; h.players[o].deck.append(u)
+    h.draw(o, len(back))
+    try:
+        for _ in range(2 * turns):
+            h.take_turn()
+    except GameOver:
+        pass
+    return evaluate(h, p)
+
+
+def sim_mulligan(policy, g, p, hand, blind=False, rollouts=24, turns=3):
+    from .decks import DECKS
+    from .engine import Game as _G  # noqa: F401
+    heuristic = GreedyPolicy.mulligan(policy, g, p, hand) or []
+    cands = mulligan_candidates(g, p, hand, heuristic)
+    o = g.opp(p)
+    actual_opp = [g.c(u).def_id for pl in [g.players[o]] for u in pl.deck + pl.hand + pl.play]
+    seeds = [policy.rng.randrange(1 << 30) for _ in range(rollouts)]
+    if blind:
+        pool = [d for d in BLIND_POOL]
+        opp_decks = [DECKS[pool[i % len(pool)]] for i in range(rollouts)]
+    else:
+        opp_decks = [actual_opp] * rollouts
+    best, best_v = heuristic, -1e18
+    for c in cands:
+        keep_ids = [g.c(u).def_id for u in hand if u not in c]
+        bottom_ids = [g.c(u).def_id for u in c]
+        v = sum(_mull_rollout(g, p, keep_ids, bottom_ids, opp_decks[i], seeds[i], turns)
+                for i in range(rollouts)) / rollouts
+        if v > best_v:
+            best, best_v = c, v
+    return list(best)
