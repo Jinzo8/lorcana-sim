@@ -25,6 +25,8 @@ PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not
 - `lorcana/ai.py` – `GreedyPolicy` (one-step), `LookaheadPolicy` (plays out the rest of the turn and the
   opponent's next turn over sampled hidden hands). Strongest settings so far:
   `{"all_challenges": true, "top_k": 6, "samples": 4}`
+- `advisor/`, `extension/` – live move advisor for duels.ink: a local server that runs the AI on a
+  real game position, and a Chrome overlay that reads your game and shows the move (see `extension/README.md`)
 - `decks/`, `docs/strategy-notes.md` – decklists and strategy notes the AI follows
 
 ## Results so far (Porfiry going second vs Worlds 2026 Amber/Steel)
