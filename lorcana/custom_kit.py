@@ -106,7 +106,8 @@ def mine(g, src, u):
 def choose(g, p, opts, kind="debuff", may=False, **info):
     """p chooses one of opts (Ward respected for opposing cards); None if none / declined."""
     from .abilities import choosable
-    opts = choosable(g, p, [u for u in opts if g.cr(u).zone == "play"])
+    from .generic import must_choose
+    opts = must_choose(g, p, choosable(g, p, [u for u in opts if g.cr(u).zone == "play"]))
     if not opts:
         return None
     x = g.ask(p, kind, opts, may=may, **info)

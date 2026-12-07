@@ -155,3 +155,5 @@ from .custom_cards1 import CARDS1  # noqa: E402
 _merge(CARDS1)
 from .custom_cards2 import CARDS2  # noqa: E402
 _merge(CARDS2)
+from .custom_cards3 import CARDS3  # noqa: E402
+_merge(CARDS3)

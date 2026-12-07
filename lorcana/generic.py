@@ -291,10 +291,19 @@ def candidates(g, p, spec, src, ctx):
 _GOOD = {"heal", "ready", "mods+", "grant"}
 
 
+def must_choose(g, p, opts):
+    """'Opponents must choose this character for actions and abilities if able.'"""
+    if g.aura_ids and opts:
+        forced = [u for u in opts if aura_flag(g, u, "must_choose", p)]
+        if forced:
+            return forced
+    return opts
+
+
 def pick(g, p, kind, opts, may, n=1, **info):
     """Ask p to pick up to n targets. Returns a list."""
     out = []
-    opts = list(opts)
+    opts = must_choose(g, p, list(opts))
     for i in range(n):
         if not opts:
             break
@@ -1011,6 +1020,9 @@ def flag(g, u, name):
         return True
     a = abil(c.def_id)
     if a is not None and name in a.flags:
+        if name == "cant_ready" and g.aura_ids and any(x.startswith("STONE BY DAY") for x in c.d.abilities) \
+                and aura_flag(g, u, "no_stone"):
+            return False
         cond = a.flags[name]
         return cond is None or not isinstance(cond, tuple) or cond_ok(g, u, cond)
     return False

@@ -392,7 +392,7 @@ def _collateral_damage(g, s, p, ctx):
 def _grave_outcome(g, s, p, ctx):
     bi = g.banish_info
     if bi and bi[0] == s and bi[1]:
-        discard_own(g, g.opp(p), bi[1])
+        discard_own(g, g.opp(p), len(bi[1]))
 
 
 # 11-92 Tod - Knows All the Tricks
@@ -418,7 +418,7 @@ def _well_wishes(g, s, p, ctx):
     if u is None or u == s or g.active == p or g.cr(u).owner != p or g.cr(u).d.type != "character":
         return
     if bi and bi[0] == u and bi[1]:
-        draw(g, p, bi[1])
+        draw(g, p, len(bi[1]))
 
 
 # 11-103 Wreck-it Ralph - Raging Wrecker

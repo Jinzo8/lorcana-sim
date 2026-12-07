@@ -113,6 +113,7 @@ class Game:
         self.left_discard_turn = 0  # cards that left a discard this turn
         self.turn_fx = ()           # (player, effect) for 'for the rest of this turn' effects of actions
         self.banish_info = None     # (uid, cards under it, its strength, exerted character there) of the last banish
+        self.locks = ()             # (locked player, until start of this player's turn, what) e.g. "items"
         uid = 0
         for p, deck in enumerate(decks):
             for def_id in deck:
@@ -303,7 +304,7 @@ class Game:
             return
         self.log(f"{self.name(uid)} is banished")
         if not c.d.handwritten or self.ev_ids:
-            self.banish_info = (uid, len(c.under), self.strength(uid),
+            self.banish_info = (uid, tuple(c.under), self.strength(uid),
                                 c.d.type == "location" and any(self.cards[x].at == uid and self.cards[x].exerted
                                                                for x in self.players[c.owner].play))
         for u in c.under:
@@ -328,6 +329,8 @@ class Game:
             from .generic import emit
             ctx = self.challenge_ctx
             in_ch = ctx is not None and uid in ctx
+            if in_ch and c.d.type == "character":
+                self.turn_fx = self.turn_fx + ((c.owner, "ch_banished"),)
             emit(self, "banished", {"prev": [uid], "in_challenge": in_ch, "at": was_at,
                                     "by": (ctx[1] if uid == ctx[0] else ctx[0]) if in_ch else None})
 
@@ -357,6 +360,8 @@ class Game:
         c = self.c(uid)
         had = c.damage
         c.damage = max(0, c.damage - n)
+        if had > c.damage and self.aura_ids is not None and (c.owner, "healed") not in self.turn_fx:
+            self.turn_fx = self.turn_fx + ((c.owner, "healed"),)
         if had > c.damage and self.ev_ids:
             from .generic import emit
             emit(self, "heal", {"prev": [uid], "amount": had - c.damage, "player": c.owner})
@@ -431,6 +436,8 @@ class Game:
         self.banished_ids = ()
         self.left_discard_turn = 0
         self.turn_fx = ()
+        if self.locks:
+            self.locks = tuple(x for x in self.locks if x[1] != p)
         for q in self.players:
             q.discarded_turn = 0
         for u in pl.play + pl.inkwell:
@@ -558,6 +565,8 @@ class Game:
             else:
                 if d.type == "action" and no_actions:
                     continue
+                if self.locks and any(x[0] == p and x[2] == d.type for x in self.locks):
+                    continue
                 if self.other_cost(p, u) <= ink:
                     acts.append(("play", u))
                 if d.song:
@@ -571,7 +580,11 @@ class Game:
                     break
                 if c.at != loc and self.cards[loc].d.move_cost is not None and self.move_cost(u, loc) <= ink:
                     acts.append(("move", u, loc))
-            if c.exerted or not self.is_dry(u):
+            if c.exerted:
+                continue
+            if not self.is_dry(u):
+                if not c.d.handwritten and self.flag(u, "quest_fresh") and self.can_quest(u):
+                    acts.append(("quest", u))
                 continue
             if not self.has_reckless(u) and self.can_quest(u):
                 acts.append(("quest", u))
@@ -593,6 +606,10 @@ class Game:
     def singer_options(self, p, d):
         """Ways to sing song d: list of tuples of character uids to exert."""
         ready = [u for u in self.chars(p) if not self.c(u).exerted and self.is_dry(u)]
+        if self.aura_ids:
+            ready = [u for u in ready if self.cards[u].d.handwritten or not self.flag(u, "cant_sing")]
+            if d.sing_together is None:
+                ready = [u for u in ready if self.cards[u].d.handwritten or not self.flag(u, "only_sing_together")]
         from .abilities import singer_value
         val = lambda u: singer_value(self, u)
         opts = []
@@ -620,7 +637,9 @@ class Game:
         targets = []
         for t in self.chars(o):
             tc = self.c(t)
-            if not tc.exerted and not self.can_challenge_ready(att):
+            if not tc.exerted and not self.can_challenge_ready(att) and not (
+                    not self.cards[att].d.handwritten and self.has_class(t, "Villain")
+                    and self.flag(att, "challenge_ready_villain")):
                 continue
             if self.has_evasive(t) and not (self.has_evasive(att) or self.has_alert(att)):
                 continue

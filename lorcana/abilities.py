@@ -217,7 +217,8 @@ def can_ready(g, uid):
                 return False
     if (c.mods or not c.d.handwritten) and _gen_flag(g, uid, "cant_ready"):
         return False
-    if c.def_id == "10-173" and len(g.players[c.owner].hand) >= 3:   # Goliath: STONE BY DAY
+    if c.def_id == "10-173" and len(g.players[c.owner].hand) >= 3 and not (
+            g.aura_ids and G.aura_flag(g, uid, "no_stone")):   # Goliath: STONE BY DAY
         return False
     return True
 
