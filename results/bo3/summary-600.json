@@ -1,0 +1,2747 @@
+{
+ "decks": [
+  "porfiry",
+  "porfiry-v1",
+  "amber-steel-worlds",
+  "lilo-stitch-songs",
+  "circle-of-life-worlds",
+  "detectives-worlds"
+ ],
+ "match_matrix": {
+  "porfiry|porfiry-v1": [
+   33,
+   60
+  ],
+  "porfiry|amber-steel-worlds": [
+   24,
+   60
+  ],
+  "porfiry|lilo-stitch-songs": [
+   31,
+   60
+  ],
+  "porfiry|circle-of-life-worlds": [
+   37,
+   60
+  ],
+  "porfiry|detectives-worlds": [
+   35,
+   60
+  ],
+  "porfiry-v1|porfiry": [
+   27,
+   60
+  ],
+  "porfiry-v1|amber-steel-worlds": [
+   5,
+   30
+  ],
+  "porfiry-v1|lilo-stitch-songs": [
+   11,
+   30
+  ],
+  "porfiry-v1|circle-of-life-worlds": [
+   25,
+   30
+  ],
+  "porfiry-v1|detectives-worlds": [
+   17,
+   30
+  ],
+  "amber-steel-worlds|porfiry": [
+   36,
+   60
+  ],
+  "amber-steel-worlds|porfiry-v1": [
+   25,
+   30
+  ],
+  "amber-steel-worlds|lilo-stitch-songs": [
+   24,
+   30
+  ],
+  "amber-steel-worlds|circle-of-life-worlds": [
+   21,
+   30
+  ],
+  "amber-steel-worlds|detectives-worlds": [
+   24,
+   30
+  ],
+  "lilo-stitch-songs|porfiry": [
+   29,
+   60
+  ],
+  "lilo-stitch-songs|porfiry-v1": [
+   19,
+   30
+  ],
+  "lilo-stitch-songs|amber-steel-worlds": [
+   6,
+   30
+  ],
+  "lilo-stitch-songs|circle-of-life-worlds": [
+   18,
+   30
+  ],
+  "lilo-stitch-songs|detectives-worlds": [
+   21,
+   30
+  ],
+  "circle-of-life-worlds|porfiry": [
+   23,
+   60
+  ],
+  "circle-of-life-worlds|porfiry-v1": [
+   5,
+   30
+  ],
+  "circle-of-life-worlds|amber-steel-worlds": [
+   9,
+   30
+  ],
+  "circle-of-life-worlds|lilo-stitch-songs": [
+   12,
+   30
+  ],
+  "circle-of-life-worlds|detectives-worlds": [
+   6,
+   30
+  ],
+  "detectives-worlds|porfiry": [
+   25,
+   60
+  ],
+  "detectives-worlds|porfiry-v1": [
+   13,
+   30
+  ],
+  "detectives-worlds|amber-steel-worlds": [
+   6,
+   30
+  ],
+  "detectives-worlds|lilo-stitch-songs": [
+   9,
+   30
+  ],
+  "detectives-worlds|circle-of-life-worlds": [
+   24,
+   30
+  ]
+ },
+ "game_matrix": {
+  "porfiry|porfiry-v1": [
+   78,
+   148
+  ],
+  "porfiry|amber-steel-worlds": [
+   65,
+   151
+  ],
+  "porfiry|lilo-stitch-songs": [
+   78,
+   157
+  ],
+  "porfiry|circle-of-life-worlds": [
+   84,
+   142
+  ],
+  "porfiry|detectives-worlds": [
+   78,
+   142
+  ],
+  "porfiry-v1|porfiry": [
+   70,
+   148
+  ],
+  "porfiry-v1|amber-steel-worlds": [
+   23,
+   77
+  ],
+  "porfiry-v1|lilo-stitch-songs": [
+   34,
+   80
+  ],
+  "porfiry-v1|circle-of-life-worlds": [
+   55,
+   78
+  ],
+  "porfiry-v1|detectives-worlds": [
+   39,
+   72
+  ],
+  "amber-steel-worlds|porfiry": [
+   86,
+   151
+  ],
+  "amber-steel-worlds|porfiry-v1": [
+   54,
+   77
+  ],
+  "amber-steel-worlds|lilo-stitch-songs": [
+   51,
+   75
+  ],
+  "amber-steel-worlds|circle-of-life-worlds": [
+   49,
+   73
+  ],
+  "amber-steel-worlds|detectives-worlds": [
+   53,
+   79
+  ],
+  "lilo-stitch-songs|porfiry": [
+   79,
+   157
+  ],
+  "lilo-stitch-songs|porfiry-v1": [
+   46,
+   80
+  ],
+  "lilo-stitch-songs|amber-steel-worlds": [
+   24,
+   75
+  ],
+  "lilo-stitch-songs|circle-of-life-worlds": [
+   42,
+   73
+  ],
+  "lilo-stitch-songs|detectives-worlds": [
+   48,
+   83
+  ],
+  "circle-of-life-worlds|porfiry": [
+   58,
+   142
+  ],
+  "circle-of-life-worlds|porfiry-v1": [
+   23,
+   78
+  ],
+  "circle-of-life-worlds|amber-steel-worlds": [
+   24,
+   73
+  ],
+  "circle-of-life-worlds|lilo-stitch-songs": [
+   31,
+   73
+  ],
+  "circle-of-life-worlds|detectives-worlds": [
+   25,
+   76
+  ],
+  "detectives-worlds|porfiry": [
+   64,
+   142
+  ],
+  "detectives-worlds|porfiry-v1": [
+   33,
+   72
+  ],
+  "detectives-worlds|amber-steel-worlds": [
+   26,
+   79
+  ],
+  "detectives-worlds|lilo-stitch-songs": [
+   35,
+   83
+  ],
+  "detectives-worlds|circle-of-life-worlds": [
+   51,
+   76
+  ]
+ },
+ "overall": {
+  "porfiry": {
+   "match": [
+    160,
+    300
+   ],
+   "game": [
+    383,
+    740
+   ]
+  },
+  "porfiry-v1": {
+   "match": [
+    85,
+    180
+   ],
+   "game": [
+    221,
+    455
+   ]
+  },
+  "amber-steel-worlds": {
+   "match": [
+    130,
+    180
+   ],
+   "game": [
+    293,
+    455
+   ]
+  },
+  "lilo-stitch-songs": {
+   "match": [
+    93,
+    180
+   ],
+   "game": [
+    239,
+    468
+   ]
+  },
+  "circle-of-life-worlds": {
+   "match": [
+    55,
+    180
+   ],
+   "game": [
+    161,
+    442
+   ]
+  },
+  "detectives-worlds": {
+   "match": [
+    77,
+    180
+   ],
+   "game": [
+    209,
+    452
+   ]
+  }
+ },
+ "first": {
+  "g1_n": 600,
+  "g1_w": 331,
+  "g2+_n": 906,
+  "g2+_w": 483
+ },
+ "first_by_deck": {
+  "porfiry-v1": {
+   "first_n": 226,
+   "first_w": 121,
+   "second_n": 229,
+   "second_w": 100
+  },
+  "porfiry": {
+   "second_n": 366,
+   "second_w": 183,
+   "first_n": 374,
+   "first_w": 200
+  },
+  "amber-steel-worlds": {
+   "second_n": 255,
+   "second_w": 140,
+   "first_n": 200,
+   "first_w": 153
+  },
+  "lilo-stitch-songs": {
+   "first_n": 239,
+   "first_w": 141,
+   "second_n": 229,
+   "second_w": 98
+  },
+  "circle-of-life-worlds": {
+   "first_n": 257,
+   "first_w": 95,
+   "second_n": 185,
+   "second_w": 66
+  },
+  "detectives-worlds": {
+   "first_n": 210,
+   "first_w": 104,
+   "second_n": 242,
+   "second_w": 105
+  }
+ },
+ "series": {
+  "matches": 600,
+  "game3": 306,
+  "comebacks": 129,
+  "g1_winner_wins_match": 471,
+  "coin_winner_wins_match": 316,
+  "game3_first_player": [
+   177,
+   306
+  ]
+ },
+ "length": {
+  "porfiry|porfiry-v1": 25.10135135135135,
+  "amber-steel-worlds|porfiry": 16.735099337748345,
+  "lilo-stitch-songs|porfiry": 22.388535031847134,
+  "circle-of-life-worlds|porfiry": 22.408450704225352,
+  "detectives-worlds|porfiry": 22.56338028169014,
+  "amber-steel-worlds|porfiry-v1": 15.857142857142858,
+  "lilo-stitch-songs|porfiry-v1": 21.1625,
+  "circle-of-life-worlds|porfiry-v1": 22.55128205128205,
+  "detectives-worlds|porfiry-v1": 22.694444444444443,
+  "amber-steel-worlds|lilo-stitch-songs": 14.373333333333333,
+  "amber-steel-worlds|circle-of-life-worlds": 16.19178082191781,
+  "amber-steel-worlds|detectives-worlds": 14.784810126582279,
+  "circle-of-life-worlds|lilo-stitch-songs": 20.315068493150687,
+  "detectives-worlds|lilo-stitch-songs": 19.19277108433735,
+  "circle-of-life-worlds|detectives-worlds": 21.289473684210527
+ },
+ "mulligan": {
+  "porfiry": {
+   "0": [
+    180,
+    345
+   ],
+   "1": [
+    137,
+    271
+   ],
+   "2": [
+    66,
+    124
+   ]
+  },
+  "porfiry-v1": {
+   "2": [
+    61,
+    119
+   ],
+   "0": [
+    81,
+    168
+   ],
+   "1": [
+    79,
+    168
+   ]
+  },
+  "amber-steel-worlds": {
+   "1": [
+    63,
+    107
+   ],
+   "0": [
+    221,
+    333
+   ],
+   "2": [
+    9,
+    15
+   ]
+  },
+  "lilo-stitch-songs": {
+   "0": [
+    113,
+    204
+   ],
+   "1": [
+    75,
+    162
+   ],
+   "2": [
+    51,
+    102
+   ]
+  },
+  "circle-of-life-worlds": {
+   "0": [
+    31,
+    90
+   ],
+   "1": [
+    49,
+    134
+   ],
+   "2": [
+    81,
+    218
+   ]
+  },
+  "detectives-worlds": {
+   "1": [
+    74,
+    172
+   ],
+   "2": [
+    43,
+    83
+   ],
+   "0": [
+    92,
+    197
+   ]
+  }
+ },
+ "missed_ink": {
+  "porfiry": {
+   "0": [
+    173,
+    356
+   ],
+   "1": [
+    184,
+    344
+   ],
+   "2": [
+    26,
+    40
+   ]
+  },
+  "porfiry-v1": {
+   "0": [
+    133,
+    283
+   ],
+   "1": [
+    84,
+    164
+   ],
+   "2": [
+    4,
+    8
+   ]
+  },
+  "amber-steel-worlds": {
+   "1": [
+    181,
+    312
+   ],
+   "0": [
+    112,
+    143
+   ]
+  },
+  "lilo-stitch-songs": {
+   "1": [
+    178,
+    323
+   ],
+   "0": [
+    61,
+    145
+   ]
+  },
+  "circle-of-life-worlds": {
+   "0": [
+    156,
+    425
+   ],
+   "1": [
+    5,
+    17
+   ]
+  },
+  "detectives-worlds": {
+   "0": [
+    71,
+    174
+   ],
+   "2": [
+    31,
+    57
+   ],
+   "1": [
+    107,
+    221
+   ]
+  }
+ },
+ "cards": {
+  "porfiry": [
+   {
+    "id": "10-12",
+    "name": "Bagheera - Cautious Explorer",
+    "in_hand": [
+     109,
+     180
+    ],
+    "not_in_hand": [
+     274,
+     560
+    ],
+    "delta": 0.11626984126984125,
+    "played": [
+     201,
+     345
+    ],
+    "lore_per_game": 0.5148648648648648,
+    "lore_share": 0.03433051000180213
+   },
+   {
+    "id": "10-5",
+    "name": "Higgins - Undercover Officer",
+    "in_hand": [
+     171,
+     302
+    ],
+    "not_in_hand": [
+     212,
+     438
+    ],
+    "delta": 0.08220690072273129,
+    "played": [
+     242,
+     454
+    ],
+    "lore_per_game": 1.0648648648648649,
+    "lore_share": 0.07100378446566949
+   },
+   {
+    "id": "10-217",
+    "name": "Daisy Duck - Ghost Finder",
+    "in_hand": [
+     102,
+     179
+    ],
+    "not_in_hand": [
+     281,
+     561
+    ],
+    "delta": 0.06894113663748891,
+    "played": [
+     124,
+     233
+    ],
+    "lore_per_game": 0.4135135135135135,
+    "lore_share": 0.02757253559199856
+   },
+   {
+    "id": "10-137",
+    "name": "Judy Hopps - On the Case",
+    "in_hand": [
+     91,
+     167
+    ],
+    "not_in_hand": [
+     292,
+     573
+    ],
+    "delta": 0.03531157580127697,
+    "played": [
+     154,
+     284
+    ],
+    "lore_per_game": 0.30405405405405406,
+    "lore_share": 0.020273923229410705
+   },
+   {
+    "id": "13-15",
+    "name": "Gaston - Superior Archer",
+    "in_hand": [
+     123,
+     229
+    ],
+    "not_in_hand": [
+     260,
+     511
+    ],
+    "delta": 0.0283116416992113,
+    "played": [
+     165,
+     315
+    ],
+    "lore_per_game": 0.4945945945945946,
+    "lore_share": 0.03297891511984141
+   },
+   {
+    "id": "14-14",
+    "name": "Nick Wilde - Toy Drive Officer",
+    "in_hand": [
+     149,
+     279
+    ],
+    "not_in_hand": [
+     234,
+     461
+    ],
+    "delta": 0.02645798832209867,
+    "played": [
+     275,
+     518
+    ],
+    "lore_per_game": 1.3067567567567568,
+    "lore_share": 0.087132816723734
+   },
+   {
+    "id": "11-10",
+    "name": "Fangmeyer - Icy Officer",
+    "in_hand": [
+     87,
+     163
+    ],
+    "not_in_hand": [
+     296,
+     577
+    ],
+    "delta": 0.020744064390596617,
+    "played": [
+     295,
+     510
+    ],
+    "lore_per_game": 2.0405405405405403,
+    "lore_share": 0.13606055145071183
+   },
+   {
+    "id": "14-RPH-5",
+    "name": "Nick Wilde - Providing Backup",
+    "in_hand": [
+     169,
+     320
+    ],
+    "not_in_hand": [
+     214,
+     420
+    ],
+    "delta": 0.018601190476190466,
+    "played": [
+     224,
+     396
+    ],
+    "lore_per_game": 0.8635135135135135,
+    "lore_share": 0.0575779419715264
+   },
+   {
+    "id": "10-D23-14",
+    "name": "Judy Hopps - Uncovering Clues",
+    "in_hand": [
+     164,
+     317
+    ],
+    "not_in_hand": [
+     219,
+     423
+    ],
+    "delta": -0.00038033872519405154,
+    "played": [
+     196,
+     309
+    ],
+    "lore_per_game": 0.4581081081081081,
+    "lore_share": 0.030546044332312127
+   },
+   {
+    "id": "14-9",
+    "name": "Judy Hopps - Helpful Officer",
+    "in_hand": [
+     160,
+     311
+    ],
+    "not_in_hand": [
+     223,
+     429
+    ],
+    "delta": -0.00534406643731411,
+    "played": [
+     226,
+     408
+    ],
+    "lore_per_game": 0.5743243243243243,
+    "lore_share": 0.03829518832222022
+   },
+   {
+    "id": "14-16",
+    "name": "Elisa Maza - Hardworking Detective",
+    "in_hand": [
+     131,
+     256
+    ],
+    "not_in_hand": [
+     252,
+     484
+    ],
+    "delta": -0.00894240702479343,
+    "played": [
+     202,
+     370
+    ],
+    "lore_per_game": 0.595945945945946,
+    "lore_share": 0.03973688952964498
+   },
+   {
+    "id": "10-235",
+    "name": "Judy Hopps - Lead Detective",
+    "in_hand": [
+     105,
+     210
+    ],
+    "not_in_hand": [
+     278,
+     530
+    ],
+    "delta": -0.024528301886792447,
+    "played": [
+     279,
+     524
+    ],
+    "lore_per_game": 1.9378378378378378,
+    "lore_share": 0.12921247071544423
+   },
+   {
+    "id": "12-11",
+    "name": "Hamm - Piggy Bank",
+    "in_hand": [
+     47,
+     98
+    ],
+    "not_in_hand": [
+     336,
+     642
+    ],
+    "delta": -0.0437726492466145,
+    "played": [
+     53,
+     125
+    ],
+    "lore_per_game": 0.16486486486486487,
+    "lore_share": 0.010992971706613805
+   },
+   {
+    "id": "14-PD1-13",
+    "name": "Judy Hopps - Day Camp Instructor",
+    "in_hand": [
+     150,
+     307
+    ],
+    "not_in_hand": [
+     233,
+     433
+    ],
+    "delta": -0.049506887031617874,
+    "played": [
+     301,
+     556
+    ],
+    "lore_per_game": 1.1297297297297297,
+    "lore_share": 0.07532888808794377
+   },
+   {
+    "id": "14-206",
+    "name": "Judy Hopps - Always Vigilant",
+    "in_hand": [
+     157,
+     321
+    ],
+    "not_in_hand": [
+     226,
+     419
+    ],
+    "delta": -0.050282901731611374,
+    "played": [
+     274,
+     536
+    ],
+    "lore_per_game": 0.8216216216216217,
+    "lore_share": 0.05478464588214093
+   },
+   {
+    "id": "9-21",
+    "name": "Pluto - Friendly Pooch",
+    "in_hand": [
+     123,
+     258
+    ],
+    "not_in_hand": [
+     260,
+     482
+    ],
+    "delta": -0.06267490109041779,
+    "played": [
+     246,
+     486
+    ],
+    "lore_per_game": 1.1824324324324325,
+    "lore_share": 0.07884303478104163
+   },
+   {
+    "id": "10-7",
+    "name": "Eilonwy - Princess of Llyr",
+    "in_hand": [
+     155,
+     322
+    ],
+    "not_in_hand": [
+     228,
+     418
+    ],
+    "delta": -0.0640880858272162,
+    "played": [
+     183,
+     376
+    ],
+    "lore_per_game": 0.745945945945946,
+    "lore_share": 0.049738691656154264
+   },
+   {
+    "id": "12-140",
+    "name": "Fauna - Good-Natured Fairy",
+    "in_hand": [
+     86,
+     187
+    ],
+    "not_in_hand": [
+     297,
+     553
+    ],
+    "delta": -0.07717747628395427,
+    "played": [
+     112,
+     212
+    ],
+    "lore_per_game": 0.3837837837837838,
+    "lore_share": 0.025590196431789513
+   },
+   {
+    "id": "10-207",
+    "name": "The Horseman Strikes!",
+    "in_hand": [
+     123,
+     268
+    ],
+    "not_in_hand": [
+     260,
+     472
+    ],
+    "delta": -0.09189223374652161,
+    "played": [
+     66,
+     146
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   }
+  ],
+  "porfiry-v1": [
+   {
+    "id": "10-5",
+    "name": "Higgins - Undercover Officer",
+    "in_hand": [
+     110,
+     204
+    ],
+    "not_in_hand": [
+     111,
+     251
+    ],
+    "delta": 0.09698461057729862,
+    "played": [
+     155,
+     293
+    ],
+    "lore_per_game": 1.0879120879120878,
+    "lore_share": 0.07878402037243355
+   },
+   {
+    "id": "12-11",
+    "name": "Hamm - Piggy Bank",
+    "in_hand": [
+     81,
+     152
+    ],
+    "not_in_hand": [
+     140,
+     303
+    ],
+    "delta": 0.07084853222164328,
+    "played": [
+     98,
+     183
+    ],
+    "lore_per_game": 0.3956043956043956,
+    "lore_share": 0.028648734680884927
+   },
+   {
+    "id": "11-10",
+    "name": "Fangmeyer - Icy Officer",
+    "in_hand": [
+     72,
+     136
+    ],
+    "not_in_hand": [
+     149,
+     319
+    ],
+    "delta": 0.06232712520744976,
+    "played": [
+     197,
+     371
+    ],
+    "lore_per_game": 2.9098901098901098,
+    "lore_share": 0.21072735954162025
+   },
+   {
+    "id": "14-RPH-5",
+    "name": "Nick Wilde - Providing Backup",
+    "in_hand": [
+     107,
+     207
+    ],
+    "not_in_hand": [
+     114,
+     248
+    ],
+    "delta": 0.05723079320554775,
+    "played": [
+     129,
+     251
+    ],
+    "lore_per_game": 0.810989010989011,
+    "lore_share": 0.0587299060958141
+   },
+   {
+    "id": "10-137",
+    "name": "Judy Hopps - On the Case",
+    "in_hand": [
+     62,
+     123
+    ],
+    "not_in_hand": [
+     159,
+     332
+    ],
+    "delta": 0.025149377999804046,
+    "played": [
+     122,
+     217
+    ],
+    "lore_per_game": 0.3912087912087912,
+    "lore_share": 0.028330415406652872
+   },
+   {
+    "id": "14-PD1-13",
+    "name": "Judy Hopps - Day Camp Instructor",
+    "in_hand": [
+     102,
+     207
+    ],
+    "not_in_hand": [
+     119,
+     248
+    ],
+    "delta": 0.012914913510986448,
+    "played": [
+     184,
+     368
+    ],
+    "lore_per_game": 1.1054945054945056,
+    "lore_share": 0.08005729746936177
+   },
+   {
+    "id": "10-19",
+    "name": "Mowgli - Man Cub",
+    "in_hand": [
+     48,
+     97
+    ],
+    "not_in_hand": [
+     173,
+     358
+    ],
+    "delta": 0.011605137361055118,
+    "played": [
+     45,
+     86
+    ],
+    "lore_per_game": 0.2087912087912088,
+    "lore_share": 0.0151201655260226
+   },
+   {
+    "id": "14-14",
+    "name": "Nick Wilde - Toy Drive Officer",
+    "in_hand": [
+     95,
+     193
+    ],
+    "not_in_hand": [
+     126,
+     262
+    ],
+    "delta": 0.011311948740260203,
+    "played": [
+     166,
+     318
+    ],
+    "lore_per_game": 1.312087912087912,
+    "lore_share": 0.09501830335826834
+   },
+   {
+    "id": "13-15",
+    "name": "Gaston - Superior Archer",
+    "in_hand": [
+     85,
+     174
+    ],
+    "not_in_hand": [
+     136,
+     281
+    ],
+    "delta": 0.0045199820018816395,
+    "played": [
+     131,
+     241
+    ],
+    "lore_per_game": 0.6967032967032967,
+    "lore_share": 0.05045360496578068
+   },
+   {
+    "id": "10-D23-14",
+    "name": "Judy Hopps - Uncovering Clues",
+    "in_hand": [
+     97,
+     199
+    ],
+    "not_in_hand": [
+     124,
+     256
+    ],
+    "delta": 0.0030621859296482423,
+    "played": [
+     116,
+     209
+    ],
+    "lore_per_game": 0.389010989010989,
+    "lore_share": 0.028171255769536847
+   },
+   {
+    "id": "13-34",
+    "name": "Besties, Assemble!",
+    "in_hand": [
+     82,
+     173
+    ],
+    "not_in_hand": [
+     139,
+     282
+    ],
+    "delta": -0.01891936211208134,
+    "played": [
+     48,
+     102
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "14-9",
+    "name": "Judy Hopps - Helpful Officer",
+    "in_hand": [
+     98,
+     207
+    ],
+    "not_in_hand": [
+     123,
+     248
+    ],
+    "delta": -0.022537790244662625,
+    "played": [
+     132,
+     258
+    ],
+    "lore_per_game": 0.621978021978022,
+    "lore_share": 0.045042177303835744
+   },
+   {
+    "id": "10-217",
+    "name": "Daisy Duck - Ghost Finder",
+    "in_hand": [
+     50,
+     110
+    ],
+    "not_in_hand": [
+     171,
+     345
+    ],
+    "delta": -0.04110671936758897,
+    "played": [
+     101,
+     169
+    ],
+    "lore_per_game": 0.4043956043956044,
+    "lore_share": 0.029285373229349036
+   },
+   {
+    "id": "14-206",
+    "name": "Judy Hopps - Always Vigilant",
+    "in_hand": [
+     90,
+     195
+    ],
+    "not_in_hand": [
+     131,
+     260
+    ],
+    "delta": -0.04230769230769227,
+    "played": [
+     161,
+     334
+    ],
+    "lore_per_game": 0.7956043956043956,
+    "lore_share": 0.05761578863600191
+   },
+   {
+    "id": "14-16",
+    "name": "Elisa Maza - Hardworking Detective",
+    "in_hand": [
+     90,
+     195
+    ],
+    "not_in_hand": [
+     131,
+     260
+    ],
+    "delta": -0.04230769230769227,
+    "played": [
+     120,
+     248
+    ],
+    "lore_per_game": 0.6395604395604395,
+    "lore_share": 0.04631545440076397
+   },
+   {
+    "id": "10-235",
+    "name": "Judy Hopps - Lead Detective",
+    "in_hand": [
+     46,
+     102
+    ],
+    "not_in_hand": [
+     175,
+     353
+    ],
+    "delta": -0.04477031605843468,
+    "played": [
+     179,
+     336
+    ],
+    "lore_per_game": 2.0395604395604394,
+    "lore_share": 0.1477001432436734
+   },
+   {
+    "id": "10-207",
+    "name": "The Horseman Strikes!",
+    "in_hand": [
+     84,
+     198
+    ],
+    "not_in_hand": [
+     137,
+     257
+    ],
+    "delta": -0.10883150571866523,
+    "played": [
+     52,
+     108
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   }
+  ],
+  "amber-steel-worlds": [
+   {
+    "id": "13-180",
+    "name": "Stitch - Protector of Frogs",
+    "in_hand": [
+     134,
+     193
+    ],
+    "not_in_hand": [
+     159,
+     262
+    ],
+    "delta": 0.0874302891270815,
+    "played": [
+     132,
+     200
+    ],
+    "lore_per_game": 0.5054945054945055,
+    "lore_share": 0.02777106978990582
+   },
+   {
+    "id": "12-22",
+    "name": "Dale - Ready for His Shot",
+    "in_hand": [
+     125,
+     181
+    ],
+    "not_in_hand": [
+     168,
+     274
+    ],
+    "delta": 0.07746904867524296,
+    "played": [
+     177,
+     271
+    ],
+    "lore_per_game": 1.4307692307692308,
+    "lore_share": 0.078604201883603
+   },
+   {
+    "id": "14-15",
+    "name": "Clawhauser - Safety Officer",
+    "in_hand": [
+     36,
+     51
+    ],
+    "not_in_hand": [
+     257,
+     404
+    ],
+    "delta": 0.06974373907979037,
+    "played": [
+     40,
+     67
+    ],
+    "lore_per_game": 0.06813186813186813,
+    "lore_share": 0.0037430572325525234
+   },
+   {
+    "id": "11-3",
+    "name": "Pudge - Controls the Weather",
+    "in_hand": [
+     125,
+     184
+    ],
+    "not_in_hand": [
+     168,
+     271
+    ],
+    "delta": 0.05942162682496388,
+    "played": [
+     152,
+     252
+    ],
+    "lore_per_game": 0.7714285714285715,
+    "lore_share": 0.04238106737503019
+   },
+   {
+    "id": "14-182",
+    "name": "Toulouse - Rough and Tumble",
+    "in_hand": [
+     121,
+     178
+    ],
+    "not_in_hand": [
+     172,
+     277
+    ],
+    "delta": 0.05883665274003158,
+    "played": [
+     56,
+     109
+    ],
+    "lore_per_game": 0.210989010989011,
+    "lore_share": 0.011591403042743299
+   },
+   {
+    "id": "13-18",
+    "name": "Mike Wazowski - Heroic Climber",
+    "in_hand": [
+     121,
+     179
+    ],
+    "not_in_hand": [
+     172,
+     276
+    ],
+    "delta": 0.052789247834183484,
+    "played": [
+     196,
+     303
+    ],
+    "lore_per_game": 0.978021978021978,
+    "lore_share": 0.053730982854383
+   },
+   {
+    "id": "11-195",
+    "name": "Lilo - Bundled Up",
+    "in_hand": [
+     106,
+     160
+    ],
+    "not_in_hand": [
+     187,
+     295
+    ],
+    "delta": 0.028601694915254217,
+    "played": [
+     200,
+     317
+    ],
+    "lore_per_game": 2.758241758241758,
+    "lore_share": 0.15153344602752958
+   },
+   {
+    "id": "14-23",
+    "name": "Mickey Mouse - Best in Town",
+    "in_hand": [
+     121,
+     186
+    ],
+    "not_in_hand": [
+     172,
+     269
+    ],
+    "delta": 0.011132429947635636,
+    "played": [
+     200,
+     327
+    ],
+    "lore_per_game": 3.8109890109890108,
+    "lore_share": 0.20936971745955082
+   },
+   {
+    "id": "11-20",
+    "name": "Nani - Stage Manager",
+    "in_hand": [
+     126,
+     194
+    ],
+    "not_in_hand": [
+     167,
+     261
+    ],
+    "delta": 0.009637792787455135,
+    "played": [
+     118,
+     187
+    ],
+    "lore_per_game": 0.21318681318681318,
+    "lore_share": 0.011712146824438541
+   },
+   {
+    "id": "11-1",
+    "name": "Thomas - Wide-Eyed Recruit",
+    "in_hand": [
+     122,
+     189
+    ],
+    "not_in_hand": [
+     171,
+     266
+    ],
+    "delta": 0.002645502645502562,
+    "played": [
+     130,
+     209
+    ],
+    "lore_per_game": 0.8593406593406593,
+    "lore_share": 0.047210818642839894
+   },
+   {
+    "id": "9-P3-8",
+    "name": "Strength of a Raging Fire",
+    "in_hand": [
+     129,
+     204
+    ],
+    "not_in_hand": [
+     164,
+     251
+    ],
+    "delta": -0.021033513006796345,
+    "played": [
+     43,
+     93
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "11-2",
+    "name": "Lilo - Snow Artist",
+    "in_hand": [
+     122,
+     195
+    ],
+    "not_in_hand": [
+     171,
+     260
+    ],
+    "delta": -0.03205128205128205,
+    "played": [
+     82,
+     142
+    ],
+    "lore_per_game": 0.389010989010989,
+    "lore_share": 0.02137164936005796
+   },
+   {
+    "id": "13-31",
+    "name": "Lilo & Stitch - Fun-Loving Friends",
+    "in_hand": [
+     107,
+     172
+    ],
+    "not_in_hand": [
+     186,
+     283
+    ],
+    "delta": -0.03515079299860302,
+    "played": [
+     183,
+     299
+    ],
+    "lore_per_game": 3.756043956043956,
+    "lore_share": 0.20635112291716975
+   },
+   {
+    "id": "10-DIS-6",
+    "name": "Mickey Mouse - Amber Champion",
+    "in_hand": [
+     56,
+     92
+    ],
+    "not_in_hand": [
+     237,
+     363
+    ],
+    "delta": -0.04419690980955804,
+    "played": [
+     69,
+     112
+    ],
+    "lore_per_game": 0.12747252747252746,
+    "lore_share": 0.0070031393383240765
+   },
+   {
+    "id": "11-13",
+    "name": "Grandmother Willow - Ancient Advisor",
+    "in_hand": [
+     114,
+     185
+    ],
+    "not_in_hand": [
+     179,
+     270
+    ],
+    "delta": -0.046746746746746726,
+    "played": [
+     197,
+     327
+    ],
+    "lore_per_game": 0.8043956043956044,
+    "lore_share": 0.044192224100458824
+   },
+   {
+    "id": "11-11",
+    "name": "Chief Powhatan - Protective Leader",
+    "in_hand": [
+     63,
+     118
+    ],
+    "not_in_hand": [
+     230,
+     337
+    ],
+    "delta": -0.14859427651762813,
+    "played": [
+     81,
+     159
+    ],
+    "lore_per_game": 0.2703296703296703,
+    "lore_share": 0.01485148514851485
+   },
+   {
+    "id": "12-26",
+    "name": "Mickey Mouse - Expedition Leader",
+    "in_hand": [
+     96,
+     176
+    ],
+    "not_in_hand": [
+     197,
+     279
+    ],
+    "delta": -0.1606386445096123,
+    "played": [
+     144,
+     260
+    ],
+    "lore_per_game": 1.2483516483516484,
+    "lore_share": 0.06858246800289786
+   }
+  ],
+  "lilo-stitch-songs": [
+   {
+    "id": "13-31",
+    "name": "Lilo & Stitch - Fun-Loving Friends",
+    "in_hand": [
+     92,
+     154
+    ],
+    "not_in_hand": [
+     147,
+     314
+    ],
+    "delta": 0.12924973116055916,
+    "played": [
+     191,
+     350
+    ],
+    "lore_per_game": 5.935897435897436,
+    "lore_share": 0.375151924375422
+   },
+   {
+    "id": "11-25",
+    "name": "Angel - Siren Singer",
+    "in_hand": [
+     121,
+     209
+    ],
+    "not_in_hand": [
+     118,
+     259
+    ],
+    "delta": 0.12334891282259708,
+    "played": [
+     114,
+     241
+    ],
+    "lore_per_game": 0.5042735042735043,
+    "lore_share": 0.03187035786630655
+   },
+   {
+    "id": "11-18",
+    "name": "Pleakley - Arctic Naturalist",
+    "in_hand": [
+     43,
+     72
+    ],
+    "not_in_hand": [
+     196,
+     396
+    ],
+    "delta": 0.10227272727272724,
+    "played": [
+     34,
+     78
+    ],
+    "lore_per_game": 0.14102564102564102,
+    "lore_share": 0.008912896691424713
+   },
+   {
+    "id": "11-195",
+    "name": "Lilo - Bundled Up",
+    "in_hand": [
+     32,
+     56
+    ],
+    "not_in_hand": [
+     207,
+     412
+    ],
+    "delta": 0.06900138696255198,
+    "played": [
+     76,
+     141
+    ],
+    "lore_per_game": 1.0341880341880343,
+    "lore_share": 0.06536124240378123
+   },
+   {
+    "id": "11-13",
+    "name": "Grandmother Willow - Ancient Advisor",
+    "in_hand": [
+     58,
+     104
+    ],
+    "not_in_hand": [
+     181,
+     364
+    ],
+    "delta": 0.06043956043956045,
+    "played": [
+     115,
+     218
+    ],
+    "lore_per_game": 0.5747863247863247,
+    "lore_share": 0.036326806212018906
+   },
+   {
+    "id": "10-173",
+    "name": "Goliath - Clan Leader",
+    "in_hand": [
+     18,
+     32
+    ],
+    "not_in_hand": [
+     221,
+     436
+    ],
+    "delta": 0.05561926605504586,
+    "played": [
+     31,
+     68
+    ],
+    "lore_per_game": 0.11965811965811966,
+    "lore_share": 0.007562457798784605
+   },
+   {
+    "id": "13-180",
+    "name": "Stitch - Protector of Frogs",
+    "in_hand": [
+     107,
+     200
+    ],
+    "not_in_hand": [
+     132,
+     268
+    ],
+    "delta": 0.04246268656716423,
+    "played": [
+     149,
+     296
+    ],
+    "lore_per_game": 0.9722222222222222,
+    "lore_share": 0.06144496961512492
+   },
+   {
+    "id": "13-16",
+    "name": "Meilin Lee - Losing Control",
+    "in_hand": [
+     112,
+     211
+    ],
+    "not_in_hand": [
+     127,
+     257
+    ],
+    "delta": 0.03664226307927787,
+    "played": [
+     114,
+     237
+    ],
+    "lore_per_game": 0.6282051282051282,
+    "lore_share": 0.039702903443619174
+   },
+   {
+    "id": "11-191",
+    "name": "Angel - Experiment 624",
+    "in_hand": [
+     103,
+     197
+    ],
+    "not_in_hand": [
+     136,
+     271
+    ],
+    "delta": 0.020997621143724166,
+    "played": [
+     133,
+     255
+    ],
+    "lore_per_game": 0.7307692307692307,
+    "lore_share": 0.046185010128291695
+   },
+   {
+    "id": "10-197",
+    "name": "He Hurled His Thunderbolt",
+    "in_hand": [
+     95,
+     182
+    ],
+    "not_in_hand": [
+     144,
+     286
+    ],
+    "delta": 0.018481518481518466,
+    "played": [
+     183,
+     349
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "13-10",
+    "name": "Lilo - Patient Weaver",
+    "in_hand": [
+     31,
+     61
+    ],
+    "not_in_hand": [
+     208,
+     407
+    ],
+    "delta": -0.0028597897450356458,
+    "played": [
+     35,
+     73
+    ],
+    "lore_per_game": 0.1111111111111111,
+    "lore_share": 0.007022282241728562
+   },
+   {
+    "id": "10-19",
+    "name": "Mowgli - Man Cub",
+    "in_hand": [
+     60,
+     118
+    ],
+    "not_in_hand": [
+     179,
+     350
+    ],
+    "delta": -0.0029539951573850365,
+    "played": [
+     40,
+     77
+    ],
+    "lore_per_game": 0.1794871794871795,
+    "lore_share": 0.011343686698176907
+   },
+   {
+    "id": "9-174",
+    "name": "Lilo - Best Explorer Ever",
+    "in_hand": [
+     31,
+     63
+    ],
+    "not_in_hand": [
+     208,
+     405
+    ],
+    "delta": -0.02151675485008825,
+    "played": [
+     22,
+     53
+    ],
+    "lore_per_game": 0.11965811965811966,
+    "lore_share": 0.007562457798784605
+   },
+   {
+    "id": "11-2",
+    "name": "Lilo - Snow Artist",
+    "in_hand": [
+     29,
+     59
+    ],
+    "not_in_hand": [
+     210,
+     409
+    ],
+    "delta": -0.021922009034022638,
+    "played": [
+     34,
+     67
+    ],
+    "lore_per_game": 0.15384615384615385,
+    "lore_share": 0.009723160027008779
+   },
+   {
+    "id": "4-25",
+    "name": "Ursula - Vanessa",
+    "in_hand": [
+     109,
+     220
+    ],
+    "not_in_hand": [
+     130,
+     248
+    ],
+    "delta": -0.028739002932551272,
+    "played": [
+     140,
+     285
+    ],
+    "lore_per_game": 0.9786324786324786,
+    "lore_share": 0.06185010128291695
+   },
+   {
+    "id": "11-7",
+    "name": "Stitch - Carefree Snowboarder",
+    "in_hand": [
+     80,
+     164
+    ],
+    "not_in_hand": [
+     159,
+     304
+    ],
+    "delta": -0.035221437740693196,
+    "played": [
+     133,
+     274
+    ],
+    "lore_per_game": 1.735042735042735,
+    "lore_share": 0.10965563808237677
+   },
+   {
+    "id": "10-17",
+    "name": "Ariel - Ethereal Voice",
+    "in_hand": [
+     94,
+     195
+    ],
+    "not_in_hand": [
+     145,
+     273
+    ],
+    "delta": -0.049084249084249076,
+    "played": [
+     147,
+     310
+    ],
+    "lore_per_game": 1.6111111111111112,
+    "lore_share": 0.10182309250506415
+   },
+   {
+    "id": "2-31",
+    "name": "World's Greatest Criminal Mind",
+    "in_hand": [
+     70,
+     151
+    ],
+    "not_in_hand": [
+     169,
+     317
+    ],
+    "delta": -0.06954686945076988,
+    "played": [
+     33,
+     78
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "13-15",
+    "name": "Gaston - Superior Archer",
+    "in_hand": [
+     19,
+     44
+    ],
+    "not_in_hand": [
+     220,
+     424
+    ],
+    "delta": -0.08704974271012006,
+    "played": [
+     42,
+     81
+    ],
+    "lore_per_game": 0.11752136752136752,
+    "lore_share": 0.007427413909520594
+   },
+   {
+    "id": "2-201",
+    "name": "Strength of a Raging Fire",
+    "in_hand": [
+     99,
+     215
+    ],
+    "not_in_hand": [
+     140,
+     253
+    ],
+    "delta": -0.09289456751539665,
+    "played": [
+     84,
+     167
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "11-29",
+    "name": "Akood et Emuti",
+    "in_hand": [
+     87,
+     194
+    ],
+    "not_in_hand": [
+     152,
+     274
+    ],
+    "delta": -0.10629091730002255,
+    "played": [
+     137,
+     292
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "11-11",
+    "name": "Chief Powhatan - Protective Leader",
+    "in_hand": [
+     25,
+     66
+    ],
+    "not_in_hand": [
+     214,
+     402
+    ],
+    "delta": -0.15355042966983268,
+    "played": [
+     33,
+     77
+    ],
+    "lore_per_game": 0.1752136752136752,
+    "lore_share": 0.011073598919648885
+   },
+   {
+    "id": "4-28",
+    "name": "Look at This Family",
+    "in_hand": [
+     5,
+     21
+    ],
+    "not_in_hand": [
+     234,
+     447
+    ],
+    "delta": -0.285394694790668,
+    "played": [
+     5,
+     14
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   }
+  ],
+  "circle-of-life-worlds": [
+   {
+    "id": "13-85",
+    "name": "Aladdin - Doing His Part",
+    "in_hand": [
+     28,
+     58
+    ],
+    "not_in_hand": [
+     133,
+     384
+    ],
+    "delta": 0.1364044540229885,
+    "played": [
+     35,
+     74
+    ],
+    "lore_per_game": 0.1334841628959276,
+    "lore_share": 0.010694217872031902
+   },
+   {
+    "id": "14-88",
+    "name": "Don Karnage - Debonair Pirate",
+    "in_hand": [
+     28,
+     60
+    ],
+    "not_in_hand": [
+     133,
+     382
+    ],
+    "delta": 0.11849912739965096,
+    "played": [
+     97,
+     214
+    ],
+    "lore_per_game": 1.4615384615384615,
+    "lore_share": 0.1170926228022476
+   },
+   {
+    "id": "11-77",
+    "name": "Chernabog - Unnatural Force",
+    "in_hand": [
+     50,
+     115
+    ],
+    "not_in_hand": [
+     111,
+     327
+    ],
+    "delta": 0.09533306741124847,
+    "played": [
+     119,
+     292
+    ],
+    "lore_per_game": 1.1402714932126696,
+    "lore_share": 0.09135399673735727
+   },
+   {
+    "id": "11-29",
+    "name": "Akood et Emuti",
+    "in_hand": [
+     83,
+     204
+    ],
+    "not_in_hand": [
+     78,
+     238
+    ],
+    "delta": 0.07913165266106442,
+    "played": [
+     137,
+     333
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "4-25",
+    "name": "Ursula - Vanessa",
+    "in_hand": [
+     79,
+     196
+    ],
+    "not_in_hand": [
+     82,
+     246
+    ],
+    "delta": 0.0697278911564626,
+    "played": [
+     106,
+     301
+    ],
+    "lore_per_game": 1.081447963800905,
+    "lore_share": 0.08664129055646184
+   },
+   {
+    "id": "10-17",
+    "name": "Ariel - Ethereal Voice",
+    "in_hand": [
+     46,
+     111
+    ],
+    "not_in_hand": [
+     115,
+     331
+    ],
+    "delta": 0.06698239024523012,
+    "played": [
+     76,
+     188
+    ],
+    "lore_per_game": 0.832579185520362,
+    "lore_share": 0.06670291825267355
+   },
+   {
+    "id": "9-77",
+    "name": "Max Goof - Chart Topper",
+    "in_hand": [
+     49,
+     120
+    ],
+    "not_in_hand": [
+     112,
+     322
+    ],
+    "delta": 0.060507246376811596,
+    "played": [
+     89,
+     207
+    ],
+    "lore_per_game": 1.502262443438914,
+    "lore_share": 0.1203552655428675
+   },
+   {
+    "id": "14-89",
+    "name": "Max Goof - Karaoke Star",
+    "in_hand": [
+     28,
+     68
+    ],
+    "not_in_hand": [
+     133,
+     374
+    ],
+    "delta": 0.05614973262032086,
+    "played": [
+     28,
+     77
+    ],
+    "lore_per_game": 0.2579185520361991,
+    "lore_share": 0.02066340402392605
+   },
+   {
+    "id": "13-16",
+    "name": "Meilin Lee - Losing Control",
+    "in_hand": [
+     83,
+     213
+    ],
+    "not_in_hand": [
+     78,
+     229
+    ],
+    "delta": 0.049060007790557025,
+    "played": [
+     126,
+     311
+    ],
+    "lore_per_game": 0.6561085972850679,
+    "lore_share": 0.052564799709987314
+   },
+   {
+    "id": "11-94",
+    "name": "Strike a Good Match",
+    "in_hand": [
+     73,
+     200
+    ],
+    "not_in_hand": [
+     88,
+     242
+    ],
+    "delta": 0.0013636363636363447,
+    "played": [
+     42,
+     125
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "13-81",
+    "name": "Tod - Clever Fox",
+    "in_hand": [
+     78,
+     214
+    ],
+    "not_in_hand": [
+     83,
+     228
+    ],
+    "delta": 0.00045089358911293287,
+    "played": [
+     58,
+     140
+    ],
+    "lore_per_game": 0.2986425339366516,
+    "lore_share": 0.02392604676454595
+   },
+   {
+    "id": "9-75",
+    "name": "Max Goof - Rebellious Teen",
+    "in_hand": [
+     75,
+     209
+    ],
+    "not_in_hand": [
+     86,
+     233
+    ],
+    "delta": -0.01024703780520364,
+    "played": [
+     68,
+     209
+    ],
+    "lore_per_game": 0.334841628959276,
+    "lore_share": 0.026826173645096974
+   },
+   {
+    "id": "11-25",
+    "name": "Angel - Siren Singer",
+    "in_hand": [
+     78,
+     221
+    ],
+    "not_in_hand": [
+     83,
+     221
+    ],
+    "delta": -0.022624434389140247,
+    "played": [
+     81,
+     264
+    ],
+    "lore_per_game": 0.5113122171945701,
+    "lore_share": 0.04096429218778322
+   },
+   {
+    "id": "9-73",
+    "name": "Prince Phillip - Vanquisher of Foes",
+    "in_hand": [
+     23,
+     69
+    ],
+    "not_in_hand": [
+     138,
+     373
+    ],
+    "delta": -0.03663985701519218,
+    "played": [
+     40,
+     60
+    ],
+    "lore_per_game": 0.665158371040724,
+    "lore_share": 0.05328983143012507
+   },
+   {
+    "id": "10-97",
+    "name": "Malicious, Mean, and Scary",
+    "in_hand": [
+     67,
+     199
+    ],
+    "not_in_hand": [
+     94,
+     243
+    ],
+    "delta": -0.050147858634737474,
+    "played": [
+     108,
+     260
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "9-26",
+    "name": "Circle of Life",
+    "in_hand": [
+     28,
+     97
+    ],
+    "not_in_hand": [
+     133,
+     345
+    ],
+    "delta": -0.09684745256237864,
+    "played": [
+     57,
+     84
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "12-79",
+    "name": "Lenny - Toy Binoculars",
+    "in_hand": [
+     21,
+     76
+    ],
+    "not_in_hand": [
+     140,
+     366
+    ],
+    "delta": -0.10619787172850154,
+    "played": [
+     14,
+     34
+    ],
+    "lore_per_game": 0.07692307692307693,
+    "lore_share": 0.0061627696211709266
+   },
+   {
+    "id": "12-82",
+    "name": "Milo Thatch - Getting His Hands Dirty",
+    "in_hand": [
+     32,
+     114
+    ],
+    "not_in_hand": [
+     129,
+     328
+    ],
+    "delta": -0.11259092854086439,
+    "played": [
+     127,
+     293
+    ],
+    "lore_per_game": 3.5294117647058822,
+    "lore_share": 0.28276237085372485
+   },
+   {
+    "id": "13-101",
+    "name": "To Wither a Flower",
+    "in_hand": [
+     38,
+     139
+    ],
+    "not_in_hand": [
+     123,
+     303
+    ],
+    "delta": -0.13255929909537717,
+    "played": [
+     85,
+     257
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   }
+  ],
+  "detectives-worlds": [
+   {
+    "id": "10-137",
+    "name": "Judy Hopps - On the Case",
+    "in_hand": [
+     54,
+     98
+    ],
+    "not_in_hand": [
+     155,
+     354
+    ],
+    "delta": 0.11316730081863247,
+    "played": [
+     86,
+     146
+    ],
+    "lore_per_game": 0.18584070796460178,
+    "lore_share": 0.013261761919797915
+   },
+   {
+    "id": "9-21",
+    "name": "Pluto - Friendly Pooch",
+    "in_hand": [
+     94,
+     186
+    ],
+    "not_in_hand": [
+     115,
+     266
+    ],
+    "delta": 0.07304551701835232,
+    "played": [
+     160,
+     337
+    ],
+    "lore_per_game": 1.5132743362831858,
+    "lore_share": 0.10798863277549732
+   },
+   {
+    "id": "11-158",
+    "name": "Belle - Snowfield Strategist",
+    "in_hand": [
+     57,
+     112
+    ],
+    "not_in_hand": [
+     152,
+     340
+    ],
+    "delta": 0.06186974789915961,
+    "played": [
+     97,
+     203
+    ],
+    "lore_per_game": 0.8672566371681416,
+    "lore_share": 0.06188822229239027
+   },
+   {
+    "id": "14-PD1-13",
+    "name": "Judy Hopps - Day Camp Instructor",
+    "in_hand": [
+     91,
+     184
+    ],
+    "not_in_hand": [
+     118,
+     268
+    ],
+    "delta": 0.05426670992861776,
+    "played": [
+     164,
+     334
+    ],
+    "lore_per_game": 0.918141592920354,
+    "lore_share": 0.06551941900852541
+   },
+   {
+    "id": "14-9",
+    "name": "Judy Hopps - Helpful Officer",
+    "in_hand": [
+     98,
+     203
+    ],
+    "not_in_hand": [
+     111,
+     249
+    ],
+    "delta": 0.03697548815953472,
+    "played": [
+     125,
+     247
+    ],
+    "lore_per_game": 0.6017699115044248,
+    "lore_share": 0.0429428481212504
+   },
+   {
+    "id": "10-5",
+    "name": "Higgins - Undercover Officer",
+    "in_hand": [
+     49,
+     101
+    ],
+    "not_in_hand": [
+     160,
+     351
+    ],
+    "delta": 0.029308059011029286,
+    "played": [
+     80,
+     155
+    ],
+    "lore_per_game": 0.4778761061946903,
+    "lore_share": 0.03410167350805179
+   },
+   {
+    "id": "12-22",
+    "name": "Dale - Ready for His Shot",
+    "in_hand": [
+     34,
+     71
+    ],
+    "not_in_hand": [
+     175,
+     381
+    ],
+    "delta": 0.01955565413478244,
+    "played": [
+     63,
+     122
+    ],
+    "lore_per_game": 0.5663716814159292,
+    "lore_share": 0.040416798231765076
+   },
+   {
+    "id": "10-19",
+    "name": "Mowgli - Man Cub",
+    "in_hand": [
+     54,
+     114
+    ],
+    "not_in_hand": [
+     155,
+     338
+    ],
+    "delta": 0.015104328869511019,
+    "played": [
+     38,
+     86
+    ],
+    "lore_per_game": 0.21460176991150443,
+    "lore_share": 0.015314177455004737
+   },
+   {
+    "id": "13-34",
+    "name": "Besties, Assemble!",
+    "in_hand": [
+     54,
+     114
+    ],
+    "not_in_hand": [
+     155,
+     338
+    ],
+    "delta": 0.015104328869511019,
+    "played": [
+     46,
+     74
+    ],
+    "lore_per_game": 0.0,
+    "lore_share": 0.0
+   },
+   {
+    "id": "12-26",
+    "name": "Mickey Mouse - Expedition Leader",
+    "in_hand": [
+     52,
+     113
+    ],
+    "not_in_hand": [
+     157,
+     339
+    ],
+    "delta": -0.0029498525073746173,
+    "played": [
+     99,
+     215
+    ],
+    "lore_per_game": 0.9778761061946902,
+    "lore_share": 0.06978212819703189
+   },
+   {
+    "id": "11-145",
+    "name": "Darkwing Duck - Drake Mallard",
+    "in_hand": [
+     69,
+     150
+    ],
+    "not_in_hand": [
+     140,
+     302
+    ],
+    "delta": -0.0035761589403973115,
+    "played": [
+     78,
+     157
+    ],
+    "lore_per_game": 0.2831858407079646,
+    "lore_share": 0.020208399115882538
+   },
+   {
+    "id": "14-148",
+    "name": "Priscilla - Efficient Clerk",
+    "in_hand": [
+     92,
+     200
+    ],
+    "not_in_hand": [
+     117,
+     252
+    ],
+    "delta": -0.004285714285714282,
+    "played": [
+     161,
+     330
+    ],
+    "lore_per_game": 1.508849557522124,
+    "lore_share": 0.10767287653931165
+   },
+   {
+    "id": "13-15",
+    "name": "Gaston - Superior Archer",
+    "in_hand": [
+     66,
+     146
+    ],
+    "not_in_hand": [
+     143,
+     306
+    ],
+    "delta": -0.015265466917360582,
+    "played": [
+     101,
+     176
+    ],
+    "lore_per_game": 0.3163716814159292,
+    "lore_share": 0.022576570887275025
+   },
+   {
+    "id": "14-14",
+    "name": "Nick Wilde - Toy Drive Officer",
+    "in_hand": [
+     73,
+     162
+    ],
+    "not_in_hand": [
+     136,
+     290
+    ],
+    "delta": -0.018348233290762017,
+    "played": [
+     158,
+     300
+    ],
+    "lore_per_game": 1.0243362831858407,
+    "lore_share": 0.07309756867698138
+   },
+   {
+    "id": "11-10",
+    "name": "Fangmeyer - Icy Officer",
+    "in_hand": [
+     33,
+     74
+    ],
+    "not_in_hand": [
+     176,
+     378
+    ],
+    "delta": -0.01966251966251964,
+    "played": [
+     159,
+     285
+    ],
+    "lore_per_game": 1.4933628318584071,
+    "lore_share": 0.10656772971266182
+   },
+   {
+    "id": "14-16",
+    "name": "Elisa Maza - Hardworking Detective",
+    "in_hand": [
+     91,
+     205
+    ],
+    "not_in_hand": [
+     118,
+     247
+    ],
+    "delta": -0.03383035449787697,
+    "played": [
+     99,
+     188
+    ],
+    "lore_per_game": 0.34513274336283184,
+    "lore_share": 0.024628986422481843
+   },
+   {
+    "id": "14-RPH-5",
+    "name": "Nick Wilde - Providing Backup",
+    "in_hand": [
+     88,
+     200
+    ],
+    "not_in_hand": [
+     121,
+     252
+    ],
+    "delta": -0.04015873015873017,
+    "played": [
+     116,
+     213
+    ],
+    "lore_per_game": 0.581858407079646,
+    "lore_share": 0.0415219450584149
+   },
+   {
+    "id": "10-235",
+    "name": "Judy Hopps - Lead Detective",
+    "in_hand": [
+     43,
+     102
+    ],
+    "not_in_hand": [
+     166,
+     350
+    ],
+    "delta": -0.05271708683473392,
+    "played": [
+     139,
+     275
+    ],
+    "lore_per_game": 1.3097345132743363,
+    "lore_share": 0.09346384591095674
+   },
+   {
+    "id": "10-D23-14",
+    "name": "Judy Hopps - Uncovering Clues",
+    "in_hand": [
+     78,
+     182
+    ],
+    "not_in_hand": [
+     131,
+     270
+    ],
+    "delta": -0.056613756613756616,
+    "played": [
+     93,
+     153
+    ],
+    "lore_per_game": 0.29646017699115046,
+    "lore_share": 0.021155667824439534
+   },
+   {
+    "id": "14-206",
+    "name": "Judy Hopps - Always Vigilant",
+    "in_hand": [
+     73,
+     176
+    ],
+    "not_in_hand": [
+     136,
+     276
+    ],
+    "delta": -0.07798089591567853,
+    "played": [
+     130,
+     272
+    ],
+    "lore_per_game": 0.5309734513274337,
+    "lore_share": 0.03789074834227976
+   }
+  ]
+ }
+}

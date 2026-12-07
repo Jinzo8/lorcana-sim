@@ -1,0 +1,121 @@
+Matches: 600
+
+Overall (match win %, game win %):
+  Porfiry                matches 53% (160/300)    games 52% (383/740)
+  Porfiry v1             matches 47% (85/180)     games 49% (221/455)
+  Amber/Steel (W#6)      matches 72% (130/180)    games 64% (293/455)
+  Lilo&Stitch Songs      matches 52% (93/180)     games 51% (239/468)
+  Circle of Life (W#1)   matches 31% (55/180)     games 36% (161/442)
+  Detectives (W#4)       matches 43% (77/180)     games 46% (209/452)
+
+Match win % (row deck vs column deck):
+                             Porfiry    Porfiry v1  Amber/Steel   Lilo&Stitch   Circle of Li  Detectives (
+Porfiry                            -      55% n=60      40% n=60      52% n=60      62% n=60      58% n=60
+Porfiry v1                  45% n=60             -      17% n=30      37% n=30      83% n=30      57% n=30
+Amber/Steel (W#6)           60% n=60      83% n=30             -      80% n=30      70% n=30      80% n=30
+Lilo&Stitch Songs           48% n=60      63% n=30      20% n=30             -      60% n=30      70% n=30
+Circle of Life (W#1)        38% n=60      17% n=30      30% n=30      40% n=30             -      20% n=30
+Detectives (W#4)            42% n=60      43% n=30      20% n=30      30% n=30      80% n=30             -
+
+Game win % (row vs column):
+Porfiry                            -     53% n=148     43% n=151     50% n=157     59% n=142     55% n=142
+Porfiry v1                 47% n=148             -      30% n=77      42% n=80      71% n=78      54% n=72
+Amber/Steel (W#6)          57% n=151      70% n=77             -      68% n=75      67% n=73      67% n=79
+Lilo&Stitch Songs          50% n=157      58% n=80      32% n=75             -      58% n=73      58% n=83
+Circle of Life (W#1)       41% n=142      29% n=78      33% n=73      42% n=73             -      33% n=76
+Detectives (W#4)           45% n=142      46% n=72      33% n=79      42% n=83      67% n=76             -
+
+Going first wins: game 1 (coin flip) 55% (331/600); games 2-3 (loser picks first) 53% (483/906)
+Game 3 played in 51% (306/600) of matches; game-3 first player wins 58% (177/306)
+Game 1 winner takes the match 78% (471/600); coin-flip winner takes the match 53% (316/600)
+
+Going first vs second by deck (game win %):
+  Porfiry                first 53% (200/374)    second 50% (183/366)
+  Porfiry v1             first 54% (121/226)    second 44% (100/229)
+  Amber/Steel (W#6)      first 76% (153/200)    second 55% (140/255)
+  Lilo&Stitch Songs      first 59% (141/239)    second 43% (98/229)
+  Circle of Life (W#1)   first 37% (95/257)     second 36% (66/185)
+  Detectives (W#4)       first 50% (104/210)    second 43% (105/242)
+
+Average game length (turns, both players):
+  Amber/Steel (W#6) vs Lilo&Stitch Songs: 14.4
+  Amber/Steel (W#6) vs Detectives (W#4): 14.8
+  Amber/Steel (W#6) vs Porfiry v1: 15.9
+  Amber/Steel (W#6) vs Circle of Life (W#1): 16.2
+  Amber/Steel (W#6) vs Porfiry: 16.7
+  Detectives (W#4) vs Lilo&Stitch Songs: 19.2
+  Circle of Life (W#1) vs Lilo&Stitch Songs: 20.3
+  Lilo&Stitch Songs vs Porfiry v1: 21.2
+  Circle of Life (W#1) vs Detectives (W#4): 21.3
+  Lilo&Stitch Songs vs Porfiry: 22.4
+  Circle of Life (W#1) vs Porfiry: 22.4
+  Circle of Life (W#1) vs Porfiry v1: 22.6
+  Detectives (W#4) vs Porfiry: 22.6
+  Detectives (W#4) vs Porfiry v1: 22.7
+  Porfiry vs Porfiry v1: 25.1
+
+Win % by mulligan size (0 / 1 / 2+ cards):
+  Porfiry                52% (180/345)  51% (137/271)  53% (66/124)
+  Porfiry v1             48% (81/168)  47% (79/168)  51% (61/119)
+  Amber/Steel (W#6)      66% (221/333)  59% (63/107)  60% (9/15)
+  Lilo&Stitch Songs      55% (113/204)  46% (75/162)  50% (51/102)
+  Circle of Life (W#1)   34% (31/90)  37% (49/134)  37% (81/218)
+  Detectives (W#4)       47% (92/197)  43% (74/172)  52% (43/83)
+
+Win % by missed ink drops in first 6 turns (0 / 1 / 2+):
+  Porfiry                49% (173/356)  53% (184/344)  65% (26/40)
+  Porfiry v1             47% (133/283)  51% (84/164)  50% (4/8)
+  Amber/Steel (W#6)      78% (112/143)  58% (181/312)  -
+  Lilo&Stitch Songs      42% (61/145)  55% (178/323)  -
+  Circle of Life (W#1)   37% (156/425)  29% (5/17)  -
+  Detectives (W#4)       41% (71/174)  48% (107/221)  54% (31/57)
+
+Key cards (win % with the card in the kept opening hand minus without; top lore earners)
+  Porfiry:
+    + Bagheera - Cautious Explorer               +12 pts (in hand 61% (109/180))
+    + Higgins - Undercover Officer               +8 pts (in hand 57% (171/302))
+    + Daisy Duck - Ghost Finder                  +7 pts (in hand 57% (102/179))
+    - Eilonwy - Princess of Llyr                 -6 pts (in hand 48% (155/322))
+    - Fauna - Good-Natured Fairy                 -8 pts (in hand 46% (86/187))
+    - The Horseman Strikes!                      -9 pts (in hand 46% (123/268))
+    lore: Fangmeyer - Icy Officer 2.0/game (14%); Judy Hopps - Lead Detective 1.9/game (13%); Nick Wilde - Toy Drive Officer 1.3/game (9%)
+  Porfiry v1:
+    + Higgins - Undercover Officer               +10 pts (in hand 54% (110/204))
+    + Hamm - Piggy Bank                          +7 pts (in hand 53% (81/152))
+    + Fangmeyer - Icy Officer                    +6 pts (in hand 53% (72/136))
+    - Elisa Maza - Hardworking Detective         -4 pts (in hand 46% (90/195))
+    - Judy Hopps - Lead Detective                -4 pts (in hand 45% (46/102))
+    - The Horseman Strikes!                      -11 pts (in hand 42% (84/198))
+    lore: Fangmeyer - Icy Officer 2.9/game (21%); Judy Hopps - Lead Detective 2.0/game (15%); Nick Wilde - Toy Drive Officer 1.3/game (10%)
+  Amber/Steel (W#6):
+    + Stitch - Protector of Frogs                +9 pts (in hand 69% (134/193))
+    + Dale - Ready for His Shot                  +8 pts (in hand 69% (125/181))
+    + Clawhauser - Safety Officer                +7 pts (in hand 71% (36/51))
+    - Grandmother Willow - Ancient Advisor       -5 pts (in hand 62% (114/185))
+    - Chief Powhatan - Protective Leader         -15 pts (in hand 53% (63/118))
+    - Mickey Mouse - Expedition Leader           -16 pts (in hand 55% (96/176))
+    lore: Mickey Mouse - Best in Town 3.8/game (21%); Lilo & Stitch - Fun-Loving Friends 3.8/game (21%); Lilo - Bundled Up 2.8/game (15%)
+  Lilo&Stitch Songs:
+    + Lilo & Stitch - Fun-Loving Friends         +13 pts (in hand 60% (92/154))
+    + Angel - Siren Singer                       +12 pts (in hand 58% (121/209))
+    + Pleakley - Arctic Naturalist               +10 pts (in hand 60% (43/72))
+    - Akood et Emuti                             -11 pts (in hand 45% (87/194))
+    - Chief Powhatan - Protective Leader         -15 pts (in hand 38% (25/66))
+    - Look at This Family                        -29 pts (in hand 24% (5/21))
+    lore: Lilo & Stitch - Fun-Loving Friends 5.9/game (38%); Stitch - Carefree Snowboarder 1.7/game (11%); Ariel - Ethereal Voice 1.6/game (10%)
+  Circle of Life (W#1):
+    + Aladdin - Doing His Part                   +14 pts (in hand 48% (28/58))
+    + Don Karnage - Debonair Pirate              +12 pts (in hand 47% (28/60))
+    + Chernabog - Unnatural Force                +10 pts (in hand 43% (50/115))
+    - Lenny - Toy Binoculars                     -11 pts (in hand 28% (21/76))
+    - Milo Thatch - Getting His Hands Dirty      -11 pts (in hand 28% (32/114))
+    - To Wither a Flower                         -13 pts (in hand 27% (38/139))
+    lore: Milo Thatch - Getting His Hands Dirty 3.5/game (28%); Max Goof - Chart Topper 1.5/game (12%); Don Karnage - Debonair Pirate 1.5/game (12%)
+  Detectives (W#4):
+    + Judy Hopps - On the Case                   +11 pts (in hand 55% (54/98))
+    + Pluto - Friendly Pooch                     +7 pts (in hand 51% (94/186))
+    + Belle - Snowfield Strategist               +6 pts (in hand 51% (57/112))
+    - Judy Hopps - Lead Detective                -5 pts (in hand 42% (43/102))
+    - Judy Hopps - Uncovering Clues              -6 pts (in hand 43% (78/182))
+    - Judy Hopps - Always Vigilant               -8 pts (in hand 41% (73/176))
+    lore: Pluto - Friendly Pooch 1.5/game (11%); Priscilla - Efficient Clerk 1.5/game (11%); Fangmeyer - Icy Officer 1.5/game (11%)
