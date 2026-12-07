@@ -100,3 +100,12 @@ with the paired harness. None adopted. Logs: `results/experiments/`.
 
 Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.
 "Bag" triggers resolve immediately.
+
+## Learned mulligan (default for the look-ahead AI)
+
+`lorcana/mulligan.py` holds a per-deck logistic model of the win chance of an opening 7, fit on 4,496
+keep-7 games (`mulligan/gen_openers.py`, `mulligan/fit.py`, data in `results/mulligan/`). To mulligan, the
+AI scores all 128 ways to bottom cards by sampling replacement draws and picks the best.
+`LookaheadPolicy(mull="model")` is now the default (uses the opponent's deck when known); `"model-blind"`
+ignores the opponent and `"checklist"` is the old rule set. Against the old checklist: 56.6% ± 3.5 over
+800 games (`model`), 55.5% ± 4.9 over 400 (`model-blind`). Readable keep values: `python -m mulligan.report`.

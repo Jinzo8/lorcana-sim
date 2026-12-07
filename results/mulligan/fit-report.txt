@@ -1,0 +1,48 @@
+4496 keep-7 games, 8992 opening hands
+
+== porfiry: 1796 hands, win 48.5%; lambda 100; CV log loss 0.6732 vs 0.6758 without hand features (gain 2.6 mnats)
+   matchup shrinkage 30: CV log loss 0.6596 (pooled in-sample 0.6626)
+   vs porfiry: 600 hands, win 50.0%
+   vs porfiry-v1: 298 hands, win 52.0%
+   vs amber-steel-worlds: 298 hands, win 35.2%
+   vs lilo-stitch-songs: 300 hands, win 38.0%
+   vs circle-of-life-worlds: 300 hands, win 65.7%
+   biggest pooled effects (log-odds): first -0.13, has:10-12 +0.09, first*cheap +0.09, has:10-207 -0.08, has:14-206 -0.07, has:10-D23-14 +0.06, n5+ -0.05, extra:10-D23-14 +0.05, extra:10-235 -0.05, extra:10-7 +0.05, has:14-PD1-13 +0.05, ink7 +0.04, has:14-14 -0.04, ink4 +0.04
+
+== porfiry-v1: 1798 hands, win 47.1%; lambda 30; CV log loss 0.6516 vs 0.6629 without hand features (gain 11.3 mnats)
+   matchup shrinkage 1000000.0: CV log loss 0.6365 (pooled in-sample 0.6365)
+   vs porfiry: 298 hands, win 48.0%
+   vs porfiry-v1: 600 hands, win 50.0%
+   vs amber-steel-worlds: 300 hands, win 30.3%
+   vs lilo-stitch-songs: 300 hands, win 37.3%
+   vs circle-of-life-worlds: 300 hands, win 67.0%
+   biggest pooled effects (log-odds): first +0.44, has:10-137 +0.21, has:14-14 -0.18, uninkable_big -0.16, cheap1 -0.15, n3 +0.12, has:11-10 +0.12, has:14-206 -0.11, extra:10-5 +0.10, extra:14-PD1-13 +0.09, extra:14-206 -0.09, has:14-16 -0.09, cheap4+ +0.09, extra:14-16 -0.09
+
+== amber-steel-worlds: 1798 hands, win 64.3%; lambda 30; CV log loss 0.5888 vs 0.5962 without hand features (gain 7.4 mnats)
+   matchup shrinkage 1000000.0: CV log loss 0.5737 (pooled in-sample 0.5737)
+   vs porfiry: 298 hands, win 64.8%
+   vs porfiry-v1: 300 hands, win 69.7%
+   vs amber-steel-worlds: 600 hands, win 50.0%
+   vs lilo-stitch-songs: 300 hands, win 73.3%
+   vs circle-of-life-worlds: 300 hands, win 78.0%
+   biggest pooled effects (log-odds): first +0.70, has:11-11 -0.30, has:12-22 +0.19, extra:12-26 -0.18, has:11-3 +0.15, has:13-180 +0.15, has:12-26 -0.15, has:11-195 +0.14, has:11-2 +0.12, first*cheap +0.12, cheap1 -0.11, extra:11-13 -0.10, has:14-15 -0.08, cheap4+ +0.08
+
+== lilo-stitch-songs: 1800 hands, win 53.7%; lambda 30; CV log loss 0.6318 vs 0.6353 without hand features (gain 3.5 mnats)
+   matchup shrinkage 1000000.0: CV log loss 0.6152 (pooled in-sample 0.6152)
+   vs porfiry: 300 hands, win 62.0%
+   vs porfiry-v1: 300 hands, win 62.7%
+   vs amber-steel-worlds: 300 hands, win 26.7%
+   vs lilo-stitch-songs: 600 hands, win 50.0%
+   vs circle-of-life-worlds: 300 hands, win 71.0%
+   biggest pooled effects (log-odds): first +0.75, extra:11-29 -0.19, has:4-28 +0.15, cheap1 -0.14, extra:10-17 -0.14, cheap0 -0.14, has:13-16 +0.13, ink<=3 -0.12, has:10-17 -0.10, extra:11-7 -0.10, extra:13-180 +0.10, has:2-31 +0.10, has:13-10 +0.09, has:4-25 +0.09
+
+== circle-of-life-worlds: 1800 hands, win 36.4%; lambda 30; CV log loss 0.6225 vs 0.6344 without hand features (gain 11.9 mnats)
+   matchup shrinkage 1000000.0: CV log loss 0.6053 (pooled in-sample 0.6053)
+   vs porfiry: 300 hands, win 34.3%
+   vs porfiry-v1: 300 hands, win 33.0%
+   vs amber-steel-worlds: 300 hands, win 22.0%
+   vs lilo-stitch-songs: 300 hands, win 29.0%
+   vs circle-of-life-worlds: 600 hands, win 50.0%
+   biggest pooled effects (log-odds): first +0.29, has:13-16 +0.25, has:11-77 +0.24, has:9-73 -0.19, has:10-97 -0.18, has:13-101 -0.17, ink4 +0.13, extra:13-101 -0.12, extra:12-82 -0.12, has:11-29 +0.11, cheap1 +0.11, extra:9-73 -0.11, has:9-77 +0.11, n3 +0.10
+
+saved /home/user/lorcana-sim/lorcana/mulligan_weights.json
