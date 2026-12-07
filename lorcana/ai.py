@@ -20,7 +20,8 @@ WEIGHTS_FILE = _os.path.join(_os.path.dirname(__file__), "eval_weights.json")
 BASE_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "threat_behind": 0.45,
           "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5,
           "lore_lin": 3.0, "lore_sq": 0.08, "race_cap": 4.0, "race_future": 0.6,
-          "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15, "combo": 0.0}
+          "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15, "combo": 0.0,
+          "combo14": 1.0}
 
 
 def load_weights(path=WEIGHTS_FILE):
@@ -58,43 +59,115 @@ def is_combo_setup(g, a):
 
 
 # --------------------------------------------------------------- set 14 (Hyperia City) combos
-# Two-card lines from set 14 whose set-up card looks poor on its own, so the one-step ranking misses it.
-# Each entry: a set-up action, then a payoff action this turn. Sources: docs/set14-combos.md.
-AFTER_CHAR = {"14-206", "14-PD1-13", "14-15"}   # Judy Always Vigilant, Judy Day Camp, Clawhauser: need
-                                               # another character played first this turn
-AURORA_REFRAIN = "14-19"     # Aurora Delightful Musician: returns a song (cost <= 3) played this turn
-KARNAGE, BERLIOZ, CEO = "14-88", "14-186", "14-195"
-HORACE, AIR_DROP, MIMS_MALICE, PIRATE_PLANE = "14-82", "14-94", "14-61", "14-202"
-SHERE_TIGER = "10-88"        # Shere Khan Fearsome Tiger: quest -> banish a damaged opposing character
-DAMAGED_PAYOFF = {PHILLIP, WITHER, HORACE, AIR_DROP, MIMS_MALICE}
-PINGERS = {KARNAGE, BERLIOZ, PIRATE_PLANE, MMS}
+# Two-play lines from the set 14 meta whose set-up play looks poor on its own, so the one-step ranking
+# misses it. combo14_payoff(set-up) returns a test for the payoff actions; the AI then scores the set-up
+# by its best payoff this turn. Cards by full name (alt-art ids share it). Sources: docs/set14-combos.md.
+AFTER_CHAR = {"Judy Hopps - Always Vigilant", "Judy Hopps - Day Camp Instructor", "Clawhauser - Safety Officer",
+              "Nick Wilde - Toy Drive Officer"}       # need another character played this turn
+RAGING_FIRE = "Strength of a Raging Fire"              # damage = number of your characters
+PINGERS = {"Don Karnage - Debonair Pirate", "Berlioz - Tiny Rascal", "Pirate Plane", "Malicious, Mean, and Scary",
+           "Horace - Clumsy Clod"}
+DAMAGED_PAYOFF = {"Prince Phillip - Vanquisher of Foes", "To Wither a Flower", "Horace - Clumsy Clod", "Air Drop",
+                  "Mim's Malice", "Shere Khan - Fearsome Tiger"}
+FINISHERS = {"Air Drop", "Horace - Clumsy Clod", "Berlioz - Tiny Rascal", "Pirate Plane", "Mim's Malice",
+             "Jousting Match", "Angel - Experiment 624"}   # finish a character a challenge left damaged
+REDUCERS = {"Pluto - Friendly Pooch", "Grandmother Willow - Ancient Advisor", "Aurora - Holding Court"}
+DROP_MAKERS = {"Shere Khan - Opportunistic Tycoon", "Merlin - Ink Drop Tinkerer", "Baymax - Lab Assistant",
+               "Fred - Awesome Boss", "Meilin Lee - Ecstatic Fan", "Mickey Mouse - Best in Town"}
+DROP_PAYOFF = {"Jousting Match", "Wasabi - Future Thinker", "Madam Mim - Resourceful Trickster",
+               "Madam Mim - Bauble Chaser", "Sir Kay - Determined to Win", "Wasabi - Called into Battle"}
+MILLERS = {"Rivera Family Photo", "Héctor Rivera - Street Musician", "Though I Have to Say Goodbye"}
+DISCARD10 = {"Dante - Loyal Alebrije", "Dante - Strange and Endearing", "Pepita - Imelda's Right Hand",
+             "Everyone Knows Juanita", "Rivera Family Photo"}
+SONG_PAYOFF = {"Aurora - Delightful Musician"}           # returns a song (cost <= 3) played this turn
+SONG_SINGERS = {"Miguel Rivera - Street Musician", "Héctor Rivera - Gone to Pieces", "Powerline - Megastar",
+                "Meilin Lee - Ecstatic Fan"}            # in play: want a song played / in discard
+GARGOYLE_ENABLERS = {"Demona - Imperious Spellcaster", "Goliath - Transformed Warrior",
+                     "Demona - Scourge of the Wyvern Clan", "Shere Khan - Khan Industries CEO"}
+
+
+def _nm(g, u):
+    return g.c(u).d.full_name
+
+
+def _act_name(g, a):
+    """Full name of the card an action uses (played, sung, shifted, activated, questing or challenging)."""
+    if a[0] in ("play", "sing", "shift", "ability", "gen_ability", "quest", "challenge") and len(a) > 1:
+        return _nm(g, a[1])
+    return None
 
 
 def combo14_payoff(g, p, a):
-    """If `a` sets up a set 14 combo that a card we hold (or have in play) can cash in this turn,
-    return a test for the payoff actions; otherwise None."""
-    cid = _act_card(g, a)
-    if cid is None:
+    """If `a` sets up a set 14 combo that a card we hold or have in play can cash in this turn, return a
+    test (h, b) -> bool for the payoff actions; otherwise None."""
+    name = _act_name(g, a)
+    if name is None:
         return None
+    pl = g.players[p]
     d = g.c(a[1]).d
-    hand = {g.c(u).def_id for u in g.players[p].hand if u != a[1]}
+    hand = {_nm(g, u) for u in pl.hand if u != a[1]}
+    board = {_nm(g, u) for u in pl.play}
+    is_play = a[0] in ("play", "shift")
     tests = []
-    # 1. any character first, then a "played another character this turn" card
-    if d.type == "character" and cid not in AFTER_CHAR and g.players[p].chars_played == 0 and hand & AFTER_CHAR:
-        tests.append(lambda h, b: _act_card(h, b) in AFTER_CHAR)
-    # 2. sing / cast a cheap song, then Aurora Delightful Musician returns it to hand
-    if d.song and d.cost <= 3 and AURORA_REFRAIN in hand:
-        tests.append(lambda h, b: _act_card(h, b) == AURORA_REFRAIN)
-    # 3. damage everything / ping, then the "damaged" payoffs (Phillip, Wither, Horace, Air Drop, Mim's Malice)
-    #    or a challenge into the softened character
-    if cid in PINGERS:
-        tests.append(lambda h, b: _act_card(h, b) in DAMAGED_PAYOFF or b[0] == "challenge")
-    # 4. Shere Khan Khan Industries CEO: chosen character can challenge ready characters this turn
-    if cid == CEO:
-        tests.append(lambda h, b: b[0] == "challenge")
+    is_ = lambda names: (lambda h, b: _act_name(h, b) in names and b[0] in ("play", "shift", "sing"))
+    # 1. any character first, then a "played another character this turn" card (Judy, Clawhauser, Nick)
+    if is_play and d.type == "character" and name not in AFTER_CHAR and pl.chars_played == 0 and hand & AFTER_CHAR:
+        tests.append(is_(AFTER_CHAR))
+    # 2. go wide, then Strength of a Raging Fire (damage = number of your characters)
+    if is_play and d.type == "character" and RAGING_FIRE in hand:
+        tests.append(is_({RAGING_FIRE}))
+    # 3. damage everything / ping, then the "damaged" payoffs or a challenge into the softened character
+    if is_play and name in PINGERS or a[0] == "sing" and name in PINGERS:
+        tests.append(lambda h, b: _act_name(h, b) in DAMAGED_PAYOFF and b[0] != "challenge" or b[0] == "challenge")
+    # 4. challenge first, then finish the survivor (Air Drop, Horace, Berlioz, Jousting Match, ...)
+    if a[0] == "challenge" and hand & FINISHERS:
+        tests.append(is_(FINISHERS))
+    # 5. Don Karnage - Khan's Courier, then shift Don Karnage - Debonair Pirate onto it for 4
+    if is_play and name == "Don Karnage - Khan's Courier" and "Don Karnage - Debonair Pirate" in hand:
+        tests.append(lambda h, b: b[0] == "shift" and _act_name(h, b) == "Don Karnage - Debonair Pirate")
+    # 6. cost reducers (Pluto, Grandmother Willow, Aurora quest), then a bigger character (Elinor turn 3)
+    if name in REDUCERS and (a[0] in ("ability", "gen_ability") or is_play or a[0] == "quest"):
+        tests.append(lambda h, b: b[0] in ("play", "shift") and h.c(b[1]).d.type == "character" and h.c(b[1]).d.cost >= 2)
+    # 7. songs: a cheap song, then Aurora returns it; any song with Miguel / Héctor / Powerline / Meilin out,
+    #    then quest or sing again
+    if d.song and (a[0] == "sing" or is_play):
+        if d.cost <= 3 and hand & SONG_PAYOFF:
+            tests.append(is_(SONG_PAYOFF))
+        if board & SONG_SINGERS:
+            tests.append(lambda h, b: b[0] in ("quest", "sing") or _act_name(h, b) in DROP_PAYOFF)
+    # 8. Max Goof - Karaoke Star discards a song, then Max Goof - Chart Topper quests and replays it
+    if is_play and name == "Max Goof - Karaoke Star" and "Max Goof - Chart Topper" in board:
+        tests.append(lambda h, b: b[0] == "quest" and _act_name(h, b) == "Max Goof - Chart Topper")
+    # 9. ink drop makers, then the cards that want a drop removed / held
+    if name in DROP_MAKERS and is_play and hand & DROP_PAYOFF:
+        tests.append(is_(DROP_PAYOFF))
+    # 10. Coco discard: mill toward 10 cards, then the 10+ discard payoffs
+    if name in MILLERS and len(pl.discard) >= 6 and (hand | board) & DISCARD10:
+        tests.append(lambda h, b: _act_name(h, b) in DISCARD10)
+    # 11. Gargoyles / CEO: give Rush+Evasive, exert their board, or let a character hit ready ones -> challenge
+    if name in GARGOYLE_ENABLERS:
+        tests.append(lambda h, b: b[0] in ("challenge", "quest"))
     if not tests:
         return None
     return lambda h, b: any(t(h, b) for t in tests)
+
+
+def toulouse_lock_value(g, p):
+    """Toulouse - Rough and Tumble: opponents can't play actions until our next turn. Worth more the more
+    actions the opponent has shown (public discard), e.g. Circle of Life's Malicious / Wither / Circle."""
+    o = g.opp(p)
+    if g.players[o].no_actions_until != p:
+        return 0.0
+    seen = sum(1 for u in g.players[o].discard if g.c(u).d.type == "action")
+    return min(4, seen) * 0.5
+
+
+def stone_by_day_penalty(g, p):
+    """Gargoyles with Stone by Day can't ready while their owner holds 3+ cards."""
+    if len(g.players[p].hand) < 3 or any(_nm(g, u) == "Angela - Night Warrior" for u in g.chars(p)):
+        return 0.0
+    return sum(0.5 * char_value(g, u) for u in g.chars(p)
+               if g.cr(u).exerted and "STONE BY DAY" in g.c(u).d.text.upper())
 
 
 def char_value(g, u, h=0.0):
@@ -226,6 +299,9 @@ def evaluate(g, p, mover=None):
     s -= W["ink"] * min(len(op.inkwell), 7) + W["ink_over7"] * max(0, len(op.inkwell) - 7)
     if W.get("combo"):
         s += W["combo"] * combo_potential(g, p)
+    if W.get("combo14"):
+        s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
+                             - stone_by_day_penalty(g, p) + W["opp_mult"] * stone_by_day_penalty(g, o))
     return s
 
 
@@ -297,7 +373,9 @@ class GreedyPolicy:
     #   choice_v2  discard (Tod, Strike a Good Match, Milo, Angel 624) the card we least want to keep, and
     #            pitch Phillip/Milo when Circle of Life is in hand; pick Circle of Life's reanimation target
     #            by simulating each one instead of by printed stats
-    DEFAULT_ON = ("ink_far", "choice_v2")
+    #   combo14  set 14 (Hyperia City) combos: score a set-up play by its best payoff play this turn
+    #            (combo14_payoff), plus Toulouse's action lock and Stone by Day in the evaluation
+    DEFAULT_ON = ("ink_far", "choice_v2", "combo14")
 
     def __init__(self, seed=None, w=None, feat=()):
         feat = (set(self.ALL_FEATURES) if feat == "all" else
