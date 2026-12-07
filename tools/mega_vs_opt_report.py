@@ -91,8 +91,8 @@ def main(d):
             rows = sorted(((w / t, t, cid) for cid, (w, t) in cnt.items() if t >= 150), reverse=True)
             if rows:
                 P(f"  {who} on {deck} (base {100*sum(r['winner']==who for r in s)/len(s):.1f}%):")
-                for wr, t, cid in rows[:4] + [None] + rows[-4:]:
-                    P("     ..." if wr is None else f"    {100*wr:5.1f}%  n={t:4d}  {nm(cid)}")
+                for row in rows[:4] + [None] + rows[-4:]:
+                    P("     ..." if row is None else f"    {100*row[0]:5.1f}%  n={row[1]:4d}  {nm(row[2])}")
     # stability: by chain and by halves
     P("")
     P("Megatron by chain: " + ", ".join(

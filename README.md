@@ -141,6 +141,15 @@ The smarter search uses about 40% fewer playouts per move with no loss of streng
 with Amber/Steel (70%) and worst with Circle of Life (27 to 38%), whose combo plan random playouts rarely
 find. (On the old 5-deck pool, with Lilo & Stitch Songs, the first version scored 32.9% ± 5.3.)
 Results: `results/rival/`.
+## Megatron vs Optimus, 3,000 games (2026-12-07)
+
+Amber/Steel vs Detectives, the AIs swap decks every game, the loser goes first, Megatron first in game 1
+(`tools/mega_vs_opt.py`, 4 chains of 750). Megatron **47.7%** (45.9 to 49.5). With the same deck and play
+order, Optimus wins about 6 points more in every spot (Amber/Steel on the play 90.3% vs 84.5%; on the draw
+66.2% vs 60.1%). Amber/Steel beats Detectives 87% on the play and 64% on the draw. The first player won 79%,
+mostly because the loser takes Amber/Steel and goes first. No rules bugs found (`tools/log_audit.py` over all
+3,000 logs). Details: `results/mega-vs-opt-3000/FINDINGS.md`.
+
 ## Mulligans from duels.ink players (2026-12-07, the default for both AIs)
 
 `lorcana/data/duels_openers.json` holds duels.ink's opening-hand stats (Core Set 14 BO1, all time) for our
