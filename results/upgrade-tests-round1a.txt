@@ -1,0 +1,5 @@
+new {"kw":{"crn":true,"all_challenges":true}} vs old {"kw":{"crn":true}}: score 52.5% +/- 4.9 (as porfiry 35.5%, as amber-steel-worlds 69.5%)
+new {"kw":{"crn":true,"ink_search":true}} vs old {"kw":{"crn":true}}: score 51.7% +/- 4.9 (as porfiry 37.0%, as amber-steel-worlds 66.5%)
+new {"kw":{"crn":true,"mull":"light"}} vs old {"kw":{"crn":true}}: score 46.0% +/- 4.9 (as porfiry 28.0%, as amber-steel-worlds 64.0%)
+new {"kw":{"crn":true,"mull":"hard"}} vs old {"kw":{"crn":true}}: score 47.2% +/- 4.9 (as porfiry 29.5%, as amber-steel-worlds 65.0%)
+new {"kw":{"crn":true,"samples":4}} vs old {"kw":{"crn":true}}: score 47.2% +/- 4.9 (as porfiry 27.5%, as amber-steel-worlds 67.0%)

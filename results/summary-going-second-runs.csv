@@ -1,0 +1,6 @@
+run,label,detail,games,win_pct,margin_pct,fair
+1,First AI,Both decks on the first look-ahead AI (Dec 6),500,18.0,3.4,yes
+2,Porfiry upgraded only,Only Porfiry had the smarter AI,5000,25.6,1.2,no
+3,Both upgraded,Both decks smarter; stopped at 2000,2000,23.7,1.9,yes
+4,Upgrade round 1,Both decks; shared hand guesses and challenge checks,5000,25.8,1.2,yes
+5,Upgrade round 2,Both decks; stopped early at 1126,1126,24.7,2.5,yes

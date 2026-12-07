@@ -24,13 +24,17 @@ Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `lilo-stitch-songs` (see `
   `{"all_challenges": true, "top_k": 6, "samples": 4}`
 - `decks/`, `docs/strategy-notes.md` – decklists and strategy notes the AI follows
 
-## Results so far (Porfiry vs Worlds 2026 Amber/Steel)
+## Results so far (Porfiry going second vs Worlds 2026 Amber/Steel)
 
-| Run | AI | Games | Porfiry win rate |
-| --- | --- | --- | --- |
-| Alternating first player | look-ahead, both sides | 1,000 | 27.1% (36% first, 18% second) |
-| Porfiry going second | upgraded for Porfiry only | 5,000 | 25.6% ± 1.2 |
-| Porfiry going second | upgraded for both sides | 2,000 (stopped early) | 23.7% ± 1.9 |
+| Run | AI | Games | Porfiry win rate | File |
+| --- | --- | --- | --- | --- |
+| 1 | first look-ahead, both sides | 500 (of 1,000 alternating) | 18.0% | porfiry-vs-amber-steel-lookahead.jsonl |
+| 2 | upgraded for Porfiry only (not fair) | 5,000 | 25.6% ± 1.2 | porfiry-second-vs-amber-steel-5000.jsonl |
+| 3 | upgraded, both sides (stopped early) | 2,000 | 23.7% ± 1.9 | porfiry-second-vs-amber-steel-fair-partial.txt (totals only) |
+| 4 | upgrade round 1, both sides | 5,000 | 25.8% ± 1.2 | porfiry-second-vs-amber-steel-5000-v3.jsonl |
+| 5 | upgrade round 2, both sides (stopped early) | 1,126 | 24.7% ± 2.5 | porfiry-second-vs-amber-steel-5000-v4.jsonl |
+
+Summary table: `results/summary-going-second-runs.csv`. Head-to-head AI test results: `results/upgrade-tests-*.txt`.
 
 ## Known gaps
 

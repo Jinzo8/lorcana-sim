@@ -1,0 +1,2 @@
+new {"kw":{"crn":true,"all_challenges":true}} vs old {"kw":{"all_challenges":true,"top_k":6,"samples":4}}: score 52.5% +/- 4.9 (as porfiry 36.0%, as amber-steel-worlds 69.0%)
+new {"kw":{"top_k":6},"w":{"race":6.0,"hand":0.8,"lore_h":2.0}} vs old {}: score 53.2% +/- 3.5 (as porfiry 41.5%, as amber-steel-worlds 65.0%)

@@ -1,0 +1,2 @@
+# Head-to-head tests (400 games unless noted), new AI config vs old
+crn vs base: 56.8%; ready_eval vs base: 47.5%; crn+adaptive vs base: 56.2%
