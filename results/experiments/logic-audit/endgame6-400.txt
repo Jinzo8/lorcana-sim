@@ -1,0 +1,18 @@
+new {"kw":{"endgame":6}} vs old {}: new scores 50.5% +/- 0.7 (paired, 100 blocks of 4) [naive +/- 4.9] over 400 games, avg 18.3 turns
+  by new AI's deck: porfiry 41% (80), porfiry-v1 44% (80), amber-steel-worlds 69% (80), lilo-stitch-songs 59% (80), circle-of-life-worlds 40% (80)
+  by pairing (new AI's edge, both sides played by both AIs):
+    amber-steel-worlds     vs amber-steel-worlds      54.2% +/-  8.2 (24 games)
+    amber-steel-worlds     vs circle-of-life-worlds   50.0% +/-  0.0 (28 games)
+    amber-steel-worlds     vs lilo-stitch-songs       50.0% +/-  0.0 (28 games)
+    circle-of-life-worlds  vs circle-of-life-worlds   50.0% +/-  0.0 (24 games)
+    lilo-stitch-songs      vs circle-of-life-worlds   50.0% +/-  0.0 (28 games)
+    lilo-stitch-songs      vs lilo-stitch-songs       50.0% +/-  0.0 (24 games)
+    porfiry                vs amber-steel-worlds      50.0% +/-  0.0 (28 games)
+    porfiry                vs circle-of-life-worlds   50.0% +/-  0.0 (28 games)
+    porfiry                vs lilo-stitch-songs       50.0% +/-  0.0 (28 games)
+    porfiry                vs porfiry                 50.0% +/-  0.0 (24 games)
+    porfiry                vs porfiry-v1              53.6% +/-  7.0 (28 games)
+    porfiry-v1             vs amber-steel-worlds      50.0% +/-  0.0 (28 games)
+    porfiry-v1             vs circle-of-life-worlds   50.0% +/-  0.0 (28 games)
+    porfiry-v1             vs lilo-stitch-songs       50.0% +/-  0.0 (28 games)
+    porfiry-v1             vs porfiry-v1              50.0% +/-  0.0 (24 games)

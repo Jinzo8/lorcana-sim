@@ -17,6 +17,7 @@ class Audit(Game):
         super().begin_turn()
         self._acts = []
         self._ink_ctx = None
+        self._paid_songs = []
 
     def do(self, act):
         p = self.active
@@ -42,6 +43,11 @@ class Audit(Game):
                 self.flag("suicide_challenge", f"{self.name(a)} into {self.name(t)}")
             elif not kills and self.cr(a).d.cost >= self.cr(t).d.cost and sa == 0:
                 self.flag("zero_damage_challenge", f"{self.name(a)} into {self.name(t)}")
+        if act[0] == "play" and self.cr(act[1]).d.song:
+            from lorcana.abilities import singer_value
+            d = self.cr(act[1]).d
+            self._paid_songs.append((d.full_name, [u for u in self.chars(self.active) if not self.cr(u).exerted
+                                     and self.is_dry(u) and singer_value(self, u) >= d.cost]))
         self._acts.append(act[0])
         super().do(act)
 
@@ -62,6 +68,10 @@ class Audit(Game):
                and self.cr(u).def_id != "14-15"]
         if aff:
             self.flag("unspent_ink_char", f"{left} ink left, held {[self.name(u) for u in aff]}")
+        for song, singers in self._paid_songs:
+            idle = [u for u in singers if u in ready]
+            if idle:
+                self.flag("paid_for_song_singer_idle", f"paid for {song}; {self.name(idle[0])} could sing and stayed idle")
         if ready:
             self.flag("idle_ready_chars", f"{[self.name(u) for u in ready]} lore {pl.lore}-{self.players[1-p].lore}")
         o = 1 - p
@@ -106,6 +116,6 @@ if __name__ == "__main__":
     print(f"{A.games} games, {turns} turns")
     for k, v in tot.most_common():
         print(f"  {k:32s} {v:5d}  ({100*v/turns:.1f}% of turns)  " +
-              ", ".join(f"{d.split('-')[0]}:{by_deck[d][k]}" for d in NAMES))
+              ", ".join(f"{d[:9]}:{by_deck[d][k]}" for d in NAMES))
         for e in ex[k][:6]:
             print("      ", e)

@@ -377,6 +377,13 @@ class GreedyPolicy:
             rest = [a for a in actions if a[0] != "ink"]
             if rest:
                 return self.choose_action(g, p, rest)
+        keep_value = self.keep_values(g, p, hand, ink_now)
+        return min(inks, key=lambda a: keep_value(a[1]))
+
+
+    def keep_values(self, g, p, hand, ink_now):
+        """How much we want to keep each card in hand (lowest = best to ink or discard)."""
+        D = lambda u: g.c(u).d
         # plan a curve for the next turns: for ink levels ink_now+1 .. ink_now+4, the best card
         # that costs exactly that (or shift into what we have) is "needed"
         needed = set()
@@ -423,7 +430,7 @@ class GreedyPolicy:
                 v += W["key_keep"] * KEY_CARDS.get(d.id, 0.0) / max(1, dup)
             return v
 
-        return min(inks, key=lambda a: keep_value(a[1]))
+        return keep_value
 
     # ---- choices inside effects
     def choose(self, g, p, kind, options, info):
@@ -467,6 +474,18 @@ class GreedyPolicy:
             return min(options, key=lambda u: g.c(u).damage)
         if kind == "discard_from_opponent":
             return max(options, key=lambda u: g.c(u).d.cost)
+        if kind == "discard_own" and "choice_v2" in self.feat:
+            hand = g.players[p].hand
+            kv = self.keep_values(g, p, list(hand), len(g.players[p].inkwell))
+            circle = any(g.c(u).def_id == CIRCLE for u in hand)
+
+            def disc_val(u):
+                d = g.c(u).d
+                v = kv(u)
+                if circle and d.type == "character" and d.cost >= 7 and d.id != CIRCLE:
+                    v -= 8.0   # a free Circle of Life target
+                return v
+            return min(options, key=disc_val)
         if kind == "discard_own":
             # with Circle of Life in hand, a big character in the discard is a free reanimation target
             hand = g.players[p].hand
@@ -507,6 +526,8 @@ class GreedyPolicy:
                     return 1 + 2 * sum(1 for x in opp_chars if g.willpower(x) - g.c(x).damage <= 1) + 0.5 * len(opp_chars)
                 return 1 + 0.1 * d.cost
             return max(options, key=song_val)
+        if kind == "play_from_discard" and "choice_v2" in self.feat and not self.simulating:
+            return self._sim_pick(g, p, options, lambda h, u: h.enter_play(u))
         if kind == "play_from_discard":
             return max(options, key=lambda u: char_value_static(g.c(u).d))
         if kind == "bounce":
@@ -528,6 +549,31 @@ class GreedyPolicy:
             ready = [u for u in options if not g.c(u).exerted]
             return ready[0] if ready else None
         return options[0] if options else None
+
+
+def _sim_pick(self, g, p, options, apply):
+    """Pick the option whose result evaluates best for p (one clone per distinct card)."""
+    best, best_v, seen = options[0], -1e18, set()
+    for u in options:
+        if g.c(u).def_id in seen:
+            continue
+        seen.add(g.c(u).def_id)
+        h = g.clone()
+        h.policies = [_QuickPolicy(), _QuickPolicy()]
+        for pol in h.policies:
+            pol.simulating = True
+        try:
+            apply(h, u)
+            h.state_check()
+        except GameOver:
+            pass
+        v = evaluate(h, p)
+        if v > best_v:
+            best, best_v = u, v
+    return best
+
+
+GreedyPolicy._sim_pick = _sim_pick
 
 
 def _sim_song(g, p, u):
@@ -681,8 +727,10 @@ class LookaheadPolicy(GreedyPolicy):
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
-                 desperate_turns=2, combo_keep=False, feat=()):
+                 desperate_turns=2, combo_keep=False, endgame=0, endgame_lore=14, feat=()):
         super().__init__(seed, w, feat)
+        self.endgame = endgame              # samples per candidate once either player is near 20 lore
+        self.endgame_lore = endgame_lore
         self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model
         self.winprob = winprob              # >0: average win chances (sigmoid(eval/T)) instead of raw scores
         self.plans = plans                  # extra randomized turn plans tried for the best first actions
@@ -749,14 +797,18 @@ class LookaheadPolicy(GreedyPolicy):
         self._horizon = 0
         if self.desperate and win_prob(evaluate(g, p)) < self.desperate:
             self._horizon = self.desperate_turns
-        seeds = [self.rng.random() for _ in range(self.samples + self.adaptive)]
+        n_s = self.samples
+        if self.endgame and self._is_endgame(g, p):
+            # near the end a turn is won or lost on a few sampled futures: two samples are too noisy
+            n_s = max(n_s, self.endgame)
+        seeds = [self.rng.random() for _ in range(n_s + self.adaptive)]
         totals = {}
         for k, a in enumerate(top):
-            totals[k] = [self.rollout(g, p, a, seeds[s] if self.crn else None) for s in range(self.samples)]
+            totals[k] = [self.rollout(g, p, a, seeds[s] if self.crn else None) for s in range(n_s)]
             if self.stop_cont and a[0] != "end":
                 # the greedy continuation often throws the turn away (e.g. questing everything into a
                 # board that kills it): also try "do this, then end the turn" and keep the better plan
-                alt = [self.rollout(g, p, a, seeds[s] if self.crn else None, cont=False) for s in range(self.samples)]
+                alt = [self.rollout(g, p, a, seeds[s] if self.crn else None, cont=False) for s in range(n_s)]
                 if sum(alt) > sum(totals[k]):
                     totals[k] = alt
         mean = lambda k: sum(totals[k]) / len(totals[k])
@@ -767,16 +819,23 @@ class LookaheadPolicy(GreedyPolicy):
             for k in [k for k in order if top[k][0] != "end"][:self.plan_top]:
                 for j in range(self.plans):
                     alt = [self.rollout(g, p, top[k], seeds[s] if self.crn else None, noisy=j + 1)
-                           for s in range(self.samples)]
+                           for s in range(n_s)]
                     if sum(alt) > sum(totals[k]):
                         totals[k] = alt
             order = sorted(totals, key=mean, reverse=True)
         if self.adaptive and len(order) > 1 and mean(order[0]) - mean(order[1]) < self.close:
             for k in order[:2]:
                 totals[k] += [self.rollout(g, p, top[k], seeds[s] if self.crn else None)
-                              for s in range(self.samples, self.samples + self.adaptive)]
+                              for s in range(n_s, n_s + self.adaptive)]
             order = sorted(order[:2], key=mean, reverse=True) + order[2:]
         return top[order[0]]
+
+    def _is_endgame(self, g, p):
+        for q in (p, g.opp(p)):
+            pl = g.players[q]
+            if pl.lore >= self.endgame_lore or pl.lore + sum(g.lore_value(u) for u in g.chars(q)) >= 20:
+                return True
+        return False
 
     def two_step(self, g, p, a):
         """Best one-step evaluation after action a followed by one more play this turn."""

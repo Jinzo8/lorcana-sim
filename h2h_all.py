@@ -38,6 +38,8 @@ def make(cfg, seed):
 
 
 def one(i):
+    if A.only:
+        PAIRS[:] = [x for x in PAIRS if A.only in x]
     new, old = json.loads(A.new), json.loads(A.old)
     block, k = divmod(i, 4)
     da, db = PAIRS[block % len(PAIRS)]
@@ -105,7 +107,10 @@ def main():
                     help="stop early once the paired 95%% half-width is at most this many points")
     ap.add_argument("--chunk", type=int, default=120, help="games per round with --target (multiple of 4)")
     ap.add_argument("--out", help="write one JSON line per game here")
+    ap.add_argument("--only", help="only deck pairings that include this deck")
     A = ap.parse_args()
+    if A.only:
+        PAIRS[:] = [x for x in PAIRS if A.only in x]
     r = []
     with mp.Pool() as p:
         if A.target:
