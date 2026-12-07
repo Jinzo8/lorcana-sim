@@ -1,0 +1,5 @@
+Porfiry (going second) vs Worlds 2026 Amber/Steel (PandemoniumHeart), Bo1 Core
+Both decks on the upgraded look-ahead AI (all_challenges, top_k 6, samples 4). Run seed 78.
+Stopped early at Hayden's request (2026-12-07) after 2,000 of 5,000 games.
+Porfiry wins: 474 / 2000 = 23.7% (95% margin +/- 1.9)
+Per-game records weren't saved (the runner wrote them only at the end); this count comes from the progress log.

@@ -1,0 +1,124 @@
+"""Card definitions for the cards the simulator currently supports.
+
+Data (cost, stats, ink, classifications) comes from the duels.ink card database.
+Abilities are implemented by hand in abilities.py and attached by card id.
+"""
+from dataclasses import dataclass, field
+from typing import Optional
+
+
+@dataclass(frozen=True)
+class CardDef:
+    id: str
+    name: str            # base name, e.g. "Judy Hopps"
+    version: str         # e.g. "Lead Detective"
+    type: str            # character | action | item | location
+    colors: tuple
+    cost: int
+    inkable: bool
+    strength: int = 0
+    willpower: int = 0
+    lore: int = 0
+    classifications: tuple = ()
+    song: bool = False
+    # keywords
+    shift: Optional[int] = None
+    shift_names: tuple = ()   # names this can shift onto (defaults to own name)
+    singer: Optional[int] = None
+    sing_together: Optional[int] = None
+    support: bool = False
+    resist: int = 0
+    bodyguard: bool = False
+    evasive: bool = False
+    alert: bool = False
+    rush: bool = False
+    ward: bool = False
+    reckless: bool = False
+    challenger: int = 0
+    boost: Optional[int] = None
+    cant_challenge: bool = False
+    adventurous: bool = False
+    may_enter_exerted: bool = False
+    text: str = ""
+
+    @property
+    def full_name(self):
+        return f"{self.name} - {self.version}" if self.version else self.name
+
+    def has_class(self, c):
+        return c in self.classifications
+
+
+def C(id, full, type, colors, cost, inkable, s=0, w=0, l=0, cls=(), **kw):
+    name, _, version = full.partition(" - ")
+    return CardDef(id=id, name=name, version=version, type=type, colors=tuple(colors.split(",")),
+                   cost=cost, inkable=inkable, strength=s, willpower=w, lore=l,
+                   classifications=tuple(cls), **kw)
+
+
+CARDS = {c.id: c for c in [
+    # ---------------- Porfiry (Amber/Sapphire detectives) ----------------
+    C("14-16", "Elisa Maza - Hardworking Detective", "character", "amber", 4, True, 3, 4, 1, ("Storyborn", "Hero", "Detective")),
+    C("11-10", "Fangmeyer - Icy Officer", "character", "amber", 5, False, 4, 4, 2, ("Storyborn", "Ally", "Detective")),
+    C("13-15", "Gaston - Superior Archer", "character", "amber", 5, True, 3, 4, 1, ("Storyborn", "Villain")),
+    C("14-206", "Judy Hopps - Always Vigilant", "character", "amber", 4, True, 4, 4, 1, ("Dreamborn", "Hero", "Detective"), shift=2),
+    C("14-PD1-13", "Judy Hopps - Day Camp Instructor", "character", "sapphire", 2, False, 2, 2, 1, ("Storyborn", "Hero", "Detective"), support=True),
+    C("14-9", "Judy Hopps - Helpful Officer", "character", "amber", 1, True, 2, 1, 1, ("Storyborn", "Hero", "Detective")),
+    C("10-235", "Judy Hopps - Lead Detective", "character", "sapphire", 6, True, 6, 4, 2, ("Floodborn", "Hero", "Detective"), shift=4),
+    C("10-D23-14", "Judy Hopps - Uncovering Clues", "character", "sapphire", 4, True, 3, 3, 1, ("Storyborn", "Hero", "Detective")),
+    C("14-RPH-5", "Nick Wilde - Providing Backup", "character", "amber", 2, True, 3, 2, 1, ("Storyborn", "Ally", "Detective")),
+    C("14-14", "Nick Wilde - Toy Drive Officer", "character", "amber", 4, False, 2, 4, 1, ("Dreamborn", "Ally", "Detective"), support=True),
+    C("13-34", "Besties, Assemble!", "action", "amber", 1, True),
+    C("10-19", "Mowgli - Man Cub", "character", "amber", 2, True, 1, 2, 1, ("Storyborn", "Hero")),
+    C("10-5", "Higgins - Undercover Officer", "character", "amber", 1, True, 2, 2, 1, ("Dreamborn", "Ally", "Detective")),
+    C("12-11", "Hamm - Piggy Bank", "character", "amber", 2, True, 2, 3, 1, ("Storyborn", "Ally", "Toy")),
+    C("10-217", "Daisy Duck - Ghost Finder", "character", "sapphire", 2, True, 2, 3, 1, ("Dreamborn", "Hero", "Detective"), support=True),
+    C("10-207", "The Horseman Strikes!", "action", "amber", 3, True),
+    C("10-137", "Judy Hopps - On the Case", "character", "sapphire", 3, True, 4, 3, 1, ("Storyborn", "Hero", "Detective")),
+
+    # ---------------- Lilo & Stitch Songs (Amber/Steel, duels.ink meta bot deck) ----------------
+    C("11-2", "Lilo - Snow Artist", "character", "amber", 1, True, 1, 2, 1, ("Storyborn", "Hero")),
+    C("13-180", "Stitch - Protector of Frogs", "character", "steel", 1, True, 1, 3, 1, ("Storyborn", "Hero", "Alien")),
+    C("11-25", "Angel - Siren Singer", "character", "amber", 2, True, 2, 2, 1, ("Storyborn", "Ally", "Alien"), singer=3),
+    C("11-13", "Grandmother Willow - Ancient Advisor", "character", "amber", 2, False, 1, 2, 1, ("Storyborn", "Mentor")),
+    C("11-195", "Lilo - Bundled Up", "character", "steel", 2, False, 1, 2, 2, ("Dreamborn", "Hero")),
+    C("13-10", "Lilo - Patient Weaver", "character", "amber", 2, True, 2, 3, 1, ("Storyborn", "Hero"), support=True),
+    C("4-25", "Ursula - Vanessa", "character", "amber", 2, True, 1, 4, 1, ("Storyborn", "Villain", "Sorcerer"), singer=4),
+    C("11-29", "Akood et Emuti", "action", "amber", 3, False, song=True),
+    C("9-174", "Lilo - Best Explorer Ever", "character", "steel", 3, True, 2, 2, 1, ("Storyborn", "Hero")),
+    C("13-16", "Meilin Lee - Losing Control", "character", "amber", 3, True, 2, 3, 1, ("Storyborn", "Hero", "Red Panda")),
+    C("11-18", "Pleakley - Arctic Naturalist", "character", "amber", 3, True, 2, 4, 1, ("Dreamborn", "Ally", "Alien")),
+    C("2-201", "Strength of a Raging Fire", "action", "steel", 3, True, song=True),
+    C("2-31", "World's Greatest Criminal Mind", "action", "amber", 3, True, song=True),
+    C("11-191", "Angel - Experiment 624", "character", "steel", 4, True, 3, 3, 1, ("Storyborn", "Ally", "Alien")),
+    C("10-17", "Ariel - Ethereal Voice", "character", "amber", 4, True, 3, 4, 2, ("Storyborn", "Hero", "Princess", "Whisper"), boost=1),
+    C("11-11", "Chief Powhatan - Protective Leader", "character", "amber", 4, True, 5, 5, 1, ("Storyborn", "Mentor", "King"), bodyguard=True, cant_challenge=True),
+    C("10-197", "He Hurled His Thunderbolt", "action", "steel", 4, False, song=True),
+    C("13-31", "Lilo & Stitch - Fun-Loving Friends", "character", "amber,steel", 5, True, 3, 5, 3, ("Storyborn", "Team", "Hero", "Alien"),
+      shift=3, shift_names=("Lilo", "Stitch"), resist=1, support=True),
+    C("11-7", "Stitch - Carefree Snowboarder", "character", "amber", 5, True, 4, 5, 2, ("Storyborn", "Hero", "Alien")),
+    C("10-173", "Goliath - Clan Leader", "character", "steel", 6, True, 6, 5, 2, ("Dreamborn", "Hero", "Gargoyle")),
+    C("4-28", "Look at This Family", "action", "amber", 7, True, song=True, sing_together=7),
+    # ---------------- Porfiry v2 additions ----------------
+    C("10-7", "Eilonwy - Princess of Llyr", "character", "amber", 1, True, 2, 1, 1, ("Storyborn", "Ally", "Princess"), support=True),
+    C("12-140", "Fauna - Good-Natured Fairy", "character", "sapphire", 1, True, 2, 1, 1, ("Storyborn", "Ally", "Fairy"), support=True),
+    C("9-21", "Pluto - Friendly Pooch", "character", "amber", 1, False, 0, 2, 1, ("Storyborn", "Ally")),
+    C("10-12", "Bagheera - Cautious Explorer", "character", "amber", 3, True, 4, 4, 1, ("Storyborn", "Ally")),
+
+    # ---------------- Worlds 2026 #6 Amber/Steel (PandemoniumHeart) ----------------
+    C("14-23", "Mickey Mouse - Best in Town", "character", "amber", 1, True, 0, 4, 2, ("Dreamborn", "Hero"), adventurous=True, cant_challenge=True),
+    C("11-1", "Thomas - Wide-Eyed Recruit", "character", "amber", 1, True, 0, 4, 1, ("Storyborn", "Ally")),
+    C("13-18", "Mike Wazowski - Heroic Climber", "character", "amber", 2, False, 0, 4, 1, ("Storyborn", "Hero", "Monster")),
+    C("11-3", "Pudge - Controls the Weather", "character", "amber", 2, True, 1, 3, 1, ("Storyborn", "Deity")),
+    C("14-182", "Toulouse - Rough and Tumble", "character", "steel", 2, True, 1, 2, 1, ("Storyborn", "Ally")),
+    C("14-15", "Clawhauser - Safety Officer", "character", "amber", 3, True, 3, 5, 1, ("Storyborn", "Ally", "Detective"), bodyguard=True),
+    C("11-20", "Nani - Stage Manager", "character", "amber", 3, True, 3, 3, 1, ("Dreamborn", "Hero")),
+    C("12-22", "Dale - Ready for His Shot", "character", "amber", 4, True, 0, 4, 2, ("Dreamborn", "Hero")),
+    C("10-DIS-6", "Mickey Mouse - Amber Champion", "character", "amber", 4, True, 2, 5, 1, ("Dreamborn", "Hero")),
+    C("12-26", "Mickey Mouse - Expedition Leader", "character", "amber", 4, True, 2, 3, 2, ("Dreamborn", "Hero"), may_enter_exerted=True),
+    C("9-P3-8", "Strength of a Raging Fire", "action", "steel", 3, True, song=True),
+]}
+
+
+def card(id) -> CardDef:
+    return CARDS[id]

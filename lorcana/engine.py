@@ -1,0 +1,557 @@
+"""Core rules engine for Disney Lorcana (two-player, Core constructed, Bo1).
+
+Based on the Disney Lorcana Comprehensive Rules v2.0.0 (effective 2026-02-05).
+Simplifications are listed in README.md.
+"""
+import copy
+import random
+from dataclasses import dataclass, field
+
+from .cards import card as cdef
+
+WIN_LORE = 20
+MAX_TURNS = 80  # safety cap; game is a draw if reached
+
+
+@dataclass
+class CardInst:
+    uid: int
+    def_id: str
+    owner: int
+    zone: str = "deck"          # deck | hand | play | inkwell | discard | under
+    exerted: bool = False
+    damage: int = 0
+    entered_turn: int = -1      # game turn number it entered play (for drying)
+    under: list = field(default_factory=list)   # uids under this card (shift base / boost)
+    tmp: dict = field(default_factory=dict)     # "this turn" modifiers
+    used: set = field(default_factory=set)      # once-per-turn ability flags
+    mods: list = field(default_factory=list)    # (stat, amount, expires_at_start_of_player)
+
+    def __post_init__(self):
+        self.d = cdef(self.def_id)   # cached card definition
+
+
+@dataclass
+class PlayerState:
+    idx: int
+    lore: int = 0
+    deck: list = field(default_factory=list)
+    hand: list = field(default_factory=list)
+    play: list = field(default_factory=list)
+    inkwell: list = field(default_factory=list)
+    discard: list = field(default_factory=list)
+    discounts: list = field(default_factory=list)   # pending "next character costs N less"
+    chars_played: int = 0
+    inked: bool = False
+    turns_taken: int = 0
+    missed_ink: int = 0      # turns (within first 6) without inking
+    ink_drops: int = 0       # Mickey Best in Town HOT DOG
+    no_actions_until: int = -1  # can't play actions until start of this player's turn (Toulouse)
+
+
+class GameOver(Exception):
+    pass
+
+
+class Game:
+    def __init__(self, decks, policies, seed=None, first=None, log=False):
+        self.rng = random.Random(seed)
+        self.policies = policies
+        self.cards = {}
+        self._owned = set()
+        self.players = [PlayerState(0), PlayerState(1)]
+        self.turn = 0
+        self.winner = None
+        self.ended = False
+        self.logging = log
+        self.log_lines = []
+        uid = 0
+        for p, deck in enumerate(decks):
+            for def_id in deck:
+                self.cards[uid] = CardInst(uid, def_id, p)
+                self._owned.add(uid)
+                self.players[p].deck.append(uid)
+                uid += 1
+        for p in self.players:
+            self.rng.shuffle(p.deck)
+        self.first = self.rng.randrange(2) if first is None else first
+        self.active = self.first
+
+    # ------------------------------------------------------------------ utils
+    def log(self, msg):
+        if self.logging:
+            self.log_lines.append(f"T{self.turn} P{self.active}: {msg}")
+
+    def clone(self):
+        """Fast structural copy (much cheaper than deepcopy)."""
+        g = Game.__new__(Game)
+        g.__dict__.update(self.__dict__)
+        g.rng = random.Random()
+        g.rng.setstate(self.rng.getstate())
+        # copy-on-write: both games share card objects until one of them touches a card
+        g.cards = dict(self.cards)
+        g._owned = set()
+        self._owned = set()
+        ps = []
+        for pl in self.players:
+            q = PlayerState.__new__(PlayerState)
+            q.__dict__.update(pl.__dict__)
+            for z in ("deck", "hand", "play", "inkwell", "discard", "discounts"):
+                setattr(q, z, list(getattr(pl, z)))
+            ps.append(q)
+        g.players = ps
+        g.logging = False
+        g.log_lines = []
+        return g
+
+    def c(self, uid) -> CardInst:
+        if uid in self._owned:
+            return self.cards[uid]
+        o = self.cards[uid]
+        n = CardInst.__new__(CardInst)
+        n.__dict__.update(o.__dict__)
+        n.under = list(o.under)
+        n.tmp = dict(o.tmp)
+        n.used = set(o.used)
+        n.mods = list(o.mods)
+        self.cards[uid] = n
+        self._owned.add(uid)
+        return n
+
+    def opp(self, p):
+        return 1 - p
+
+    def name(self, uid):
+        return self.c(uid).d.full_name
+
+    def ask(self, p, kind, options, **info):
+        """Ask player p's policy to make a choice. Returns an element of options (or None if allowed)."""
+        if not options and not info.get("allow_none", True):
+            return None
+        return self.policies[p].choose(self, p, kind, options, info)
+
+    def chars(self, p):
+        return [u for u in self.players[p].play if self.c(u).d.type == "character"]
+
+    def all_chars(self):
+        return self.chars(0) + self.chars(1)
+
+    def is_dry(self, uid):
+        c = self.c(uid)
+        return c.entered_turn < self.turn or self.has_rush(uid)
+
+    # ------------------------------------------------ derived (static) values
+    from .abilities import (strength, willpower, lore_value, resist, has_support, has_alert,
+                            has_evasive, has_rush, has_ward, has_bodyguard, has_reckless,
+                            can_challenge_ready, can_ready, challenger_bonus, has_class)
+
+    # ------------------------------------------------------------- zone moves
+    def move(self, uid, zone):
+        c = self.c(uid)
+        pl = self.players[c.owner]
+        for z in ("deck", "hand", "play", "inkwell", "discard"):
+            lst = getattr(pl, z)
+            if uid in lst:
+                lst.remove(uid)
+        c.zone = zone
+        if zone in ("deck", "hand", "play", "inkwell", "discard"):
+            getattr(pl, zone).append(uid)
+        if zone != "play":
+            c.exerted = False
+            c.damage = 0
+        # fresh containers on every zone change (clones share containers of cards not in play)
+        c.tmp = {}
+        c.used = set()
+        c.mods = []
+        c.under = list(c.under)
+
+    def draw(self, p, n=1):
+        pl = self.players[p]
+        for _ in range(n):
+            if not pl.deck:
+                return
+            uid = pl.deck.pop(0)
+            self.move(uid, "hand")
+
+    def put_bottom(self, p, uids):
+        pl = self.players[p]
+        for u in uids:
+            if u in pl.deck:
+                pl.deck.remove(u)
+            pl.deck.append(u)
+            self.c(u).zone = "deck"
+
+    def ink_top_of_deck(self, p, exerted=True):
+        pl = self.players[p]
+        if pl.deck:
+            uid = pl.deck.pop(0)
+            self.move(uid, "inkwell")
+            self.c(uid).exerted = exerted
+
+    def ready_ink(self, p):
+        return [u for u in self.players[p].inkwell if not self.c(u).exerted]
+
+    def ink_available(self, p):
+        return len(self.ready_ink(p)) + self.players[p].ink_drops
+
+    def pay_ink(self, p, n):
+        avail = self.ready_ink(p)
+        pl = self.players[p]
+        assert len(avail) + pl.ink_drops >= n, "not enough ink"
+        for u in avail[:n]:
+            self.c(u).exerted = True
+        pl.ink_drops -= max(0, n - len(avail))
+
+    def banish(self, uid):
+        c = self.c(uid)
+        if c.zone != "play":
+            return
+        self.log(f"{self.name(uid)} is banished")
+        for u in c.under:
+            self.move(u, "discard")
+        c.under = []
+        self.move(uid, "discard")
+
+    def deal_damage(self, uid, amount, source=None):
+        """Deal damage after Resist. Returns damage actually dealt."""
+        from .abilities import prevent_damage
+        c = self.c(uid)
+        if c.zone != "play" or amount <= 0:
+            return 0
+        amount = max(0, amount - self.resist(uid))
+        if amount > 0 and prevent_damage(self, uid):
+            amount = 0
+        c.damage += amount
+        return amount
+
+    def heal(self, uid, n):
+        c = self.c(uid)
+        c.damage = max(0, c.damage - n)
+
+    def gain_lore(self, p, n):
+        if n > 0:
+            self.players[p].lore += n
+
+    # ----------------------------------------------------------- state checks
+    def state_check(self):
+        changed = True
+        while changed:
+            changed = False
+            for p in (self.active, self.opp(self.active)):
+                if self.players[p].lore >= WIN_LORE and not self.ended:
+                    self.end_game(p)
+            for uid in list(self.players[0].play + self.players[1].play):
+                c = self.c(uid)
+                if c.d.type in ("character", "location") and c.damage >= self.willpower(uid):
+                    self.banish(uid)
+                    changed = True
+
+    def end_game(self, winner):
+        self.winner = winner
+        self.ended = True
+        self.log(f"GAME OVER: P{winner} wins" if winner is not None else "GAME OVER: draw")
+        raise GameOver()
+
+    # ------------------------------------------------------------------ setup
+    def setup(self):
+        for p in (self.first, self.opp(self.first)):
+            self.draw(p, 7)
+        for p in (self.first, self.opp(self.first)):
+            pl = self.players[p]
+            back = self.policies[p].mulligan(self, p, list(pl.hand)) or []
+            if back:
+                for u in back:
+                    pl.hand.remove(u)
+                    self.c(u).zone = "deck"
+                    pl.deck.append(u)
+                self.draw(p, len(back))
+                self.rng.shuffle(pl.deck)
+            self.log(f"P{p} mulligans {len(back)}")
+
+    # ------------------------------------------------------------- turn flow
+    def play_game(self):
+        try:
+            self.setup()
+            while not self.ended:
+                self.take_turn()
+        except GameOver:
+            pass
+        return self.winner
+
+    def begin_turn(self):
+        from .abilities import start_of_turn
+        p = self.active
+        pl = self.players[p]
+        self.turn += 1
+        pl.turns_taken += 1
+        pl.discounts = []
+        pl.chars_played = 0
+        pl.inked = False
+        for u in pl.play + pl.inkwell:
+            c = self.c(u)
+            if c.zone == "play" and not self.can_ready(u):
+                continue
+            c.exerted = False
+        for u in self.players[0].play + self.players[1].play:
+            c = self.c(u)
+            c.tmp = {}
+            c.used = set()
+            if c.mods:
+                c.mods = [m for m in c.mods if m[2] != p]
+        for q in self.players:
+            if q.no_actions_until == p:
+                q.no_actions_until = -1
+        start_of_turn(self, p)
+        if not (p == self.first and pl.turns_taken == 1):
+            self.draw(p)
+        self.state_check()
+
+    def end_turn(self):
+        from .abilities import end_of_turn
+        p = self.active
+        if not self.players[p].inked and self.players[p].turns_taken <= 6:
+            self.players[p].missed_ink += 1
+        end_of_turn(self, p)
+        self.state_check()
+        if not self.players[p].deck:
+            self.log(f"P{p} ends turn with an empty deck and loses")
+            self.end_game(self.opp(p))
+        for u in self.players[0].play + self.players[1].play:
+            self.c(u).tmp = {}
+        if self.turn >= MAX_TURNS:
+            self.end_game(None)
+        self.active = self.opp(p)
+
+    def take_turn(self):
+        self.begin_turn()
+        pol = self.policies[self.active]
+        while True:
+            actions = self.legal_actions()
+            act = pol.choose_action(self, self.active, actions)
+            if act[0] == "end":
+                break
+            self.do(act)
+        self.end_turn()
+
+    # ---------------------------------------------------------- legal moves
+    def char_cost(self, p, uid, base):
+        from .abilities import cost_modifier
+        pl = self.players[p]
+        return max(0, base - sum(pl.discounts) + cost_modifier(self, p, uid))
+
+    def legal_actions(self):
+        from .abilities import activated_abilities, can_play_char
+        p = self.active
+        pl = self.players[p]
+        ink = self.ink_available(p)
+        no_actions = pl.no_actions_until != -1
+        acts = []
+        if not pl.inked:
+            seen = set()
+            for u in pl.hand:
+                if self.c(u).d.inkable and self.c(u).def_id not in seen:
+                    seen.add(self.c(u).def_id)
+                    acts.append(("ink", u))
+        seen = set()
+        for u in pl.hand:
+            d = self.c(u).d
+            if d.id in seen:
+                continue
+            seen.add(d.id)
+            if d.type == "character":
+                if not can_play_char(self, p, u):
+                    continue
+                if self.char_cost(p, u, d.cost) <= ink:
+                    acts.append(("play", u))
+                if d.shift is not None and self.char_cost(p, u, d.shift) <= ink:
+                    names = d.shift_names or (d.name,)
+                    for t in self.chars(p):
+                        if self.c(t).d.name in names or any(n in self.c(t).d.name.split(" & ") for n in names):
+                            acts.append(("shift", u, t))
+            else:
+                if d.type == "action" and no_actions:
+                    continue
+                if d.cost <= ink:
+                    acts.append(("play", u))
+                if d.song:
+                    for singers in self.singer_options(p, d):
+                        acts.append(("sing", u, singers))
+        for u in self.chars(p):
+            c = self.c(u)
+            if c.exerted or not self.is_dry(u):
+                continue
+            if not self.has_reckless(u):
+                acts.append(("quest", u))
+            if not c.d.cant_challenge:
+                for t in self.challenge_targets(u):
+                    acts.append(("challenge", u, t))
+        for u in pl.play:
+            c = self.c(u)
+            if c.d.boost is not None and "boost" not in c.used and ink >= c.d.boost and pl.deck:
+                acts.append(("boost", u))
+        acts += activated_abilities(self, p)
+        # Adventurous: must quest each turn if able
+        if not any(a[0] == "quest" and self.c(a[1]).d.adventurous for a in acts):
+            acts.append(("end",))
+        return acts
+
+    def singer_options(self, p, d):
+        """Ways to sing song d: list of tuples of character uids to exert."""
+        ready = [u for u in self.chars(p) if not self.c(u).exerted and self.is_dry(u)]
+        from .abilities import singer_value
+        val = lambda u: singer_value(self, u)
+        opts = []
+        singles = [u for u in ready if val(u) >= d.cost]
+        if singles:
+            # cheapest-valued singer that qualifies (one option per distinct card def)
+            seen = set()
+            for u in sorted(singles, key=lambda u: (self.c(u).d.lore, val(u))):
+                if self.c(u).def_id not in seen:
+                    seen.add(self.c(u).def_id)
+                    opts.append((u,))
+        if d.sing_together is not None and not singles:
+            chosen, total = [], 0
+            for u in sorted(ready, key=lambda u: -val(u)):
+                chosen.append(u)
+                total += val(u)
+                if total >= d.sing_together:
+                    opts.append(tuple(chosen))
+                    break
+        return opts
+
+    def challenge_targets(self, att):
+        p = self.c(att).owner
+        o = self.opp(p)
+        targets = []
+        for t in self.chars(o):
+            tc = self.c(t)
+            if not tc.exerted and not self.can_challenge_ready(att):
+                continue
+            if self.has_evasive(t) and not (self.has_evasive(att) or self.has_alert(att)):
+                continue
+            targets.append(t)
+        guards = [t for t in targets if self.has_bodyguard(t) and self.c(t).exerted]
+        if guards:
+            targets = guards
+        return targets
+
+    # --------------------------------------------------------------- actions
+    def do(self, act):
+        from . import abilities as A
+        p = self.active
+        pl = self.players[p]
+        kind = act[0]
+        if kind == "ink":
+            u = act[1]
+            self.log(f"inks {self.name(u)}")
+            self.move(u, "inkwell")
+            pl.inked = True
+        elif kind == "play":
+            u = act[1]
+            d = self.c(u).d
+            if d.type == "character":
+                from .abilities import cost_modifier
+                cost = self.char_cost(p, u, d.cost)
+                self.pay_ink(p, cost)
+                if d.cost + cost_modifier(self, p, u) > 0:   # a free play doesn't use up discounts
+                    pl.discounts = []
+                self.log(f"plays {d.full_name} for {cost}")
+                self.enter_play(u)
+            else:
+                self.pay_ink(p, d.cost)
+                self.log(f"plays {d.full_name} for {d.cost}")
+                self.resolve_action(u)
+        elif kind == "shift":
+            u, t = act[1], act[2]
+            d = self.c(u).d
+            cost = self.char_cost(p, u, d.shift)
+            self.pay_ink(p, cost)
+            pl.discounts = []
+            self.log(f"shifts {d.full_name} onto {self.name(t)} for {cost}")
+            self.enter_play(u, shift_onto=t)
+        elif kind == "sing":
+            u, singers = act[1], act[2]
+            for s in singers:
+                self.c(s).exerted = True
+            self.log(f"sings {self.name(u)} with {', '.join(self.name(s) for s in singers)}")
+            self.resolve_action(u)
+        elif kind == "quest":
+            u = act[1]
+            c = self.c(u)
+            c.exerted = True
+            n = self.lore_value(u)
+            self.gain_lore(p, n)
+            self.log(f"quests with {self.name(u)} (+{n}, now {pl.lore})")
+            self.state_check()
+            A.on_quest(self, u)
+            A.on_other_quest(self, u)
+            if self.has_support(u):
+                A.support(self, u)
+        elif kind == "challenge":
+            self.challenge(act[1], act[2])
+        elif kind == "boost":
+            u = act[1]
+            c = self.c(u)
+            self.pay_ink(p, c.d.boost)
+            c.used.add("boost")
+            top = pl.deck.pop(0)
+            self.c(top).zone = "under"
+            c.under.append(top)
+            self.log(f"boosts {self.name(u)}")
+        elif kind == "ability":
+            A.use_ability(self, act)
+        self.state_check()
+
+    def enter_play(self, u, shift_onto=None):
+        from . import abilities as A
+        p = self.c(u).owner
+        pl = self.players[p]
+        c = self.c(u)
+        if shift_onto is not None:
+            base = self.c(shift_onto)
+            idx = pl.play.index(shift_onto)
+            pl.hand.remove(u)
+            pl.play.insert(idx, u)
+            pl.play.remove(shift_onto)
+            c.zone = "play"
+            c.tmp, c.used, c.mods = {}, set(), []
+            c.exerted, c.damage, c.entered_turn = base.exerted, base.damage, base.entered_turn
+            c.under = base.under + [shift_onto]
+            base.zone = "under"
+            base.under = []
+            base.exerted = False
+            base.damage = 0
+        else:
+            self.move(u, "play")
+            c.entered_turn = self.turn
+            if c.d.bodyguard and self.ask(p, "bodyguard_exert", [True, False], uid=u) is True:
+                c.exerted = True
+            elif c.d.may_enter_exerted and self.ask(p, "enter_exerted", [True, False], uid=u) is True:
+                c.exerted = True
+        if c.d.type == "character":
+            pl.chars_played += 1
+        A.on_play(self, u, shifted=shift_onto is not None)
+        self.state_check()
+
+    def resolve_action(self, u):
+        from . import abilities as A
+        p = self.c(u).owner
+        self.players[p].hand.remove(u)
+        self.c(u).zone = "resolving"
+        A.on_play(self, u)
+        self.move(u, "discard")
+        A.after_song(self, u)
+        self.state_check()
+
+    def challenge(self, att, dfn):
+        from . import abilities as A
+        a, t = self.c(att), self.c(dfn)
+        a.exerted = True
+        a.tmp["challenging"] = True
+        sa = A.challenge_damage(self, att, challenging=True)
+        sd = A.challenge_damage(self, dfn)
+        da = self.deal_damage(dfn, sa, source=att)
+        dd = self.deal_damage(att, sd, source=dfn)
+        self.log(f"{self.name(att)} challenges {self.name(dfn)}: deals {da}, takes {dd}")
+        a.tmp.pop("challenging", None)
+        self.state_check()
