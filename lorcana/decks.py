@@ -41,8 +41,6 @@ DETECTIVES_WORLDS = (
 )
 
 DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMBER_STEEL_WORLDS,
-         "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS}
-         "lilo-stitch-songs": LILO_STITCH_SONGS,
          "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS,
          "detectives-worlds": DETECTIVES_WORLDS}
 
