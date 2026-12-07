@@ -2,7 +2,7 @@
 
 python h2h_all.py NEW OLD --games 800
 python h2h_all.py NEW OLD --target 3 --games 2000     # stop once the 95% interval is within +/-3 points
-Each config: {"ai": "lookahead"|"greedy", "kw": {policy options}, "w": {evaluation weights} | "base" | "path.json"}.
+Each config: {"ai": "lookahead"|"greedy"|"mcts", "kw": {policy options}, "w": {evaluation weights} | "base" | "path.json"}.
 (Default weights come from lorcana/eval_weights.json; "base" = the PR #2 hand-picked set.)
 
 Variance reduction (common random numbers): games come in blocks of 4 that share one seed, so both decks
@@ -17,8 +17,9 @@ from collections import defaultdict
 from lorcana.ai import BASE_W, GreedyPolicy, LookaheadPolicy, load_weights
 from lorcana.decks import DECKS
 from lorcana.engine import Game
+from lorcana.mcts import MCTSPolicy
 
-AIS = {"greedy": GreedyPolicy, "lookahead": LookaheadPolicy}
+AIS = {"greedy": GreedyPolicy, "lookahead": LookaheadPolicy, "mcts": MCTSPolicy}
 A = None
 NAMES = list(DECKS)
 PAIRS = list(itertools.combinations(NAMES, 2)) + [(n, n) for n in NAMES]
