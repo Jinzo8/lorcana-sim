@@ -553,7 +553,7 @@ class LookaheadPolicy(GreedyPolicy):
     name = "lookahead"
 
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
-                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None,
+                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull="model",
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, feat=()):
         super().__init__(seed, w, feat)
         self.mull_table = mull_table
