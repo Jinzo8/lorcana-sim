@@ -10,9 +10,28 @@ from .engine import WIN_LORE, GameOver, Game
 
 
 # --------------------------------------------------------------- evaluation
-# Evaluation weights. Defaults tuned by self-play; a policy can carry its own set (see GreedyPolicy.w).
-DEFAULT_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "threat_behind": 0.45,
-             "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5}
+# Evaluation weights live in eval_weights.json (tuned by self-play, see tune_spsa.py) so other AI work
+# can read and extend them without touching this file. A policy can carry its own set (GreedyPolicy.w).
+import json as _json
+import os as _os
+
+WEIGHTS_FILE = _os.path.join(_os.path.dirname(__file__), "eval_weights.json")
+# PR #2 hand-picked values; used for any key the JSON file does not set.
+BASE_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "threat_behind": 0.45,
+          "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5,
+          "lore_lin": 3.0, "lore_sq": 0.08, "race_cap": 4.0, "race_future": 0.6,
+          "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15}
+
+
+def load_weights(path=WEIGHTS_FILE):
+    w = dict(BASE_W)
+    if path and _os.path.exists(path):
+        with open(path) as f:
+            w.update({k: v for k, v in _json.load(f).items() if not k.startswith("_")})
+    return w
+
+
+DEFAULT_W = load_weights()
 W = dict(DEFAULT_W)
 
 
@@ -20,7 +39,8 @@ def char_value(g, u, h=0.0):
     c = g.c(u)
     d = c.d
     remaining = max(0, g.willpower(u) - c.damage)
-    return (1.6 + W["lore_h"] * h) * g.lore_value(u) + 0.35 * d.strength + 0.3 * remaining + 0.25 * d.cost
+    return ((W["c_lore"] + W["lore_h"] * h) * g.lore_value(u) + W["c_str"] * d.strength
+            + W["c_wp"] * remaining + W["c_cost"] * d.cost)
 
 
 def char_value_static(d):
@@ -83,7 +103,7 @@ def turns_to_win(g, p):
     need = max(0, WIN_LORE - g.players[p].lore)
     if need == 0:
         return 0
-    rate = board_lore(g, p) + 0.6  # +0.6/turn for future plays
+    rate = board_lore(g, p) + W["race_future"]  # lore/turn expected from future plays
     return need / rate
 
 
@@ -101,12 +121,13 @@ def evaluate(g, p, mover=None):
     me, op = g.players[p], g.players[o]
 
     def lore_score(l):
-        return l * 3.0 + (l ** 2) * 0.08
+        return l * W["lore_lin"] + (l ** 2) * W["lore_sq"]
 
     s = lore_score(me.lore) - lore_score(op.lore)
     # lore-race clock (guides: count turns to 20 for both players)
     t_me, t_op = turns_to_win(g, p), turns_to_win(g, o)
-    s += W["race"] * max(-4.0, min(4.0, t_op - t_me))
+    cap = W["race_cap"]
+    s += W["race"] * max(-cap, min(cap, t_op - t_me))
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
     we_move = mover == p
@@ -124,9 +145,9 @@ def evaluate(g, p, mover=None):
             v += W["shield"]
         s -= W["opp_mult"] * v
     s += W["hand"] * len(me.hand) - W["hand"] * len(op.hand)
-    s += 0.4 * me.ink_drops - 0.4 * op.ink_drops
-    s += W["ink"] * min(len(me.inkwell), 7) + 0.15 * max(0, len(me.inkwell) - 7)
-    s -= W["ink"] * min(len(op.inkwell), 7) + 0.15 * max(0, len(op.inkwell) - 7)
+    s += W["ink_drop"] * (me.ink_drops - op.ink_drops)
+    s += W["ink"] * min(len(me.inkwell), 7) + W["ink_over7"] * max(0, len(me.inkwell) - 7)
+    s -= W["ink"] * min(len(op.inkwell), 7) + W["ink_over7"] * max(0, len(op.inkwell) - 7)
     return s
 
 

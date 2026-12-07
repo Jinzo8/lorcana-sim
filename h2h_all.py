@@ -1,12 +1,13 @@
 """Head-to-head of two AI configs across every deck pairing (incl. mirrors), both seats, both play orders.
 
 python h2h_all.py NEW OLD --games 200
-Each config: {"ai": "lookahead"|"greedy", "kw": {policy options}, "w": {evaluation weights}}.
+Each config: {"ai": "lookahead"|"greedy", "kw": {policy options}, "w": {evaluation weights} | "base" | "path.json"}.
+(Default weights come from lorcana/eval_weights.json; "base" = the PR #2 hand-picked set.)
 Games come in blocks of 4 on one seed: new AI as P0/P1 x going first/second, so luck mostly cancels.
 """
 import argparse, itertools, json, math, multiprocessing as mp
 from collections import defaultdict
-from lorcana.ai import GreedyPolicy, LookaheadPolicy
+from lorcana.ai import BASE_W, GreedyPolicy, LookaheadPolicy, load_weights
 from lorcana.decks import DECKS
 from lorcana.engine import Game
 
@@ -16,8 +17,17 @@ NAMES = list(DECKS)
 PAIRS = list(itertools.combinations(NAMES, 2)) + [(n, n) for n in NAMES]
 
 
+def weights(w):
+    """w: dict of overrides, "base" (PR #2 hand-picked values), or a path to a weights JSON file."""
+    if w == "base":
+        return dict(BASE_W)
+    if isinstance(w, str):
+        return load_weights(w)
+    return w
+
+
 def make(cfg, seed):
-    return AIS[cfg.get("ai", "lookahead")](seed, w=cfg.get("w"), **cfg.get("kw", {}))
+    return AIS[cfg.get("ai", "lookahead")](seed, w=weights(cfg.get("w")), **cfg.get("kw", {}))
 
 
 def one(i):
