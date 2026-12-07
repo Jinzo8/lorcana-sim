@@ -319,6 +319,8 @@ class MCTSPolicy:
             me = g.players[p]
             deck = DM.deck_key([g.cr(u).def_id for u in me.deck + hand])
             idx = DM.choose_bottom([g.cr(u).def_id for u in hand], deck, g.first == p) if deck else None
+            if idx is None:   # no full data for this deck: the public archetype panel (data/duels_panel.json)
+                idx = DM.panel_bottom([g.cr(u).def_id for u in hand], [g.cr(u).def_id for u in me.deck + hand])
             if idx is not None:
                 duels = [hand[i] for i in idx]
                 if self.mull == "duels":
