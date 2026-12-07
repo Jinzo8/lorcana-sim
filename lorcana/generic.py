@@ -423,9 +423,9 @@ def _effect(g, src, p, e, ctx):
     elif k == "ink_top":
         g.ink_top_of_deck(p, exerted=e[1])
     elif k == "ink_drop":
-        pl.ink_drops += e[2]
+        g.get_drop(p, e[2])
         if e[1] == "each":
-            g.players[o].ink_drops += e[2]
+            g.get_drop(o, e[2])
     elif k == "ink_self":
         if g.cr(src).zone in ("play", "resolving", "discard", "hand"):
             _leave_play(g, src)
@@ -719,7 +719,7 @@ def after_play_any(g, uid):
         if a is not None:
             for ab in a.by_trigger.get("opp_play", ()):
                 if _type_ok(d, ab.trigger[1]):
-                    run(g, u, ab, {})
+                    run(g, u, ab, {"played": uid})
     for u in list(g.players[p].play):
         if u == uid:
             continue
@@ -865,7 +865,8 @@ def activated_actions(g, p):
 def _users(g, src, pred):
     """Ready, dry characters that may use a '{E} - ...' ability granted by src."""
     p = g.cr(src).owner
-    return [x for x in g.chars(p) if not g.cr(x).exerted and g.is_dry(x) and pred(g, src, x)]
+    return [x for x in g.players[p].play if not g.cr(x).exerted and g.cr(x).d.type in ("character", "item")
+            and (g.cr(x).d.type != "character" or g.is_dry(x)) and pred(g, src, x)]
 
 
 def use_activated(g, act):

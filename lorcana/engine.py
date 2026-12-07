@@ -120,6 +120,7 @@ class Game:
         self.turn_fx = ()           # (player, effect) for 'for the rest of this turn' effects of actions
         self.banish_info = None     # (uid, cards under it, its strength, exerted character there) of the last banish
         self.locks = ()             # (locked player, until start of this player's turn, what) e.g. "items"
+        self.drop_used = 0          # ink drops used by the last payment ("if you removed an ink drop to play")
         uid = 0
         for p, deck in enumerate(decks):
             for def_id in deck:
@@ -239,6 +240,12 @@ class Game:
         c.under = list(c.under)
         if old == "discard" and zone != "discard":
             self.left_discard_turn += 1
+        if zone == "discard" and old in ("hand", "deck") and not c.d.handwritten:
+            from .generic import abil, fire
+            a = abil(c.def_id)
+            trig = "self_discarded" if old == "hand" else "self_milled"
+            if a is not None and trig in a.by_trigger:
+                fire(self, uid, trig, {"controller": c.owner})
         if zone == "inkwell" and self.aura_ids:
             from .generic import aura_flag
             if aura_flag(self, uid, "ink_exerted"):
@@ -302,11 +309,37 @@ class Game:
         assert len(avail) + pl.ink_drops >= n, "not enough ink"
         for u in avail[:n]:
             self.c(u).exerted = True
-        pl.ink_drops -= max(0, n - len(avail))
+        used = max(0, n - len(avail))
+        self.drop_used = used
+        if used:
+            pl.ink_drops -= used
+            if self.ev_ids:
+                from .generic import emit
+                emit(self, "drop_removed", {"player": p, "prev": [], "amount": used})
+
+    def get_drop(self, p, n=1):
+        """p gets n ink drops (Baymax - Amped Up: a card from the top of the deck into the inkwell instead)."""
+        for _ in range(n):
+            if self.aura_ids and self.players[p].deck and any(
+                    self.cards[u].def_id == "14-158" for u in self.players[p].play):
+                self.ink_top_of_deck(p)
+            else:
+                self.players[p].ink_drops += 1
+        if (p, "got_drop") not in self.turn_fx:
+            self.turn_fx = self.turn_fx + ((p, "got_drop"),)
 
     def banish(self, uid):
         c = self.c(uid)
         if c.zone != "play":
+            return
+        if not c.d.handwritten and self.flag(uid, "banish_to_ink"):   # 'put them into your inkwell instead'
+            self.log(f"{self.name(uid)} goes to the inkwell instead of being banished")
+            for u in c.under:
+                self.move(u, "inkwell")
+                self.c(u).exerted = True
+            c.under = []
+            self.move(uid, "inkwell")
+            self.c(uid).exerted = True
             return
         self.log(f"{self.name(uid)} is banished")
         if not c.d.handwritten or self.ev_ids:
@@ -351,6 +384,8 @@ class Game:
         if amount > 0 and prevent_damage(self, uid):
             amount = 0
         c.damage += amount
+        if amount and self.aura_ids and (c.owner, "damaged") not in self.turn_fx:
+            self.turn_fx = self.turn_fx + ((c.owner, "damaged"),)
         if amount and self.ev_ids:
             from .generic import emit
             emit(self, "damage", {"prev": [uid], "source": source, "amount": amount})
@@ -482,6 +517,9 @@ class Game:
         end_of_turn(self, p)
         from . import generic
         generic.end_of_turn(self, p)
+        for u in list(self.players[p].play):
+            if self.cards[u].d.temp_shift and self.cards[u].tmp.get("temp_shift"):
+                self._unshift(u)
         self.state_check()
         if not self.players[p].deck:
             self.log(f"P{p} ends turn with an empty deck and loses")
@@ -535,8 +573,10 @@ class Game:
         acts = []
         if not pl.inked:
             seen = set()
+            all_ink = self.aura_ids and any(self.flag(x, "all_inkable") for x in pl.play
+                                            if not self.cards[x].d.handwritten)
             for u in pl.hand:
-                if self.c(u).d.inkable and self.c(u).def_id not in seen:
+                if (self.c(u).d.inkable or all_ink) and self.c(u).def_id not in seen:
                     seen.add(self.c(u).def_id)
                     acts.append(("ink", u))
             if self.aura_ids and pl.discard:
@@ -547,8 +587,8 @@ class Game:
                             acts.append(("ink", u))
         seen = set()
         hand = pl.hand
-        if self.aura_ids and pl.discard and any(self.flag(x, "play_from_discard") for x in pl.play
-                                                if not self.cards[x].d.handwritten):
+        if pl.discard and ((p, "discard_play") in self.turn_fx or self.aura_ids and any(
+                self.flag(x, "play_from_discard") for x in pl.play if not self.cards[x].d.handwritten)):
             hand = hand + [x for x in pl.discard if self.cards[x].d.type == "character"]
         for u in hand:
             d = self.c(u).d
@@ -568,10 +608,13 @@ class Game:
                 if not d.handwritten and self.aura_ids:
                     from .generic import shift_cost
                     sc = shift_cost(self, u, sc)
-                if sc is not None and self.char_cost(p, u, sc) <= ink:
+                if sc is not None and self.char_cost(p, u, sc) <= ink + 1:
                     names = d.shift_names or tuple(d.name.split(" & "))
+                    base_cost = self.char_cost(p, u, sc)
                     for t in self.chars(p):
                         td = self.c(t).d
+                        if base_cost > ink and (td.handwritten or not self.flag(t, "shift_discount") or base_cost - 1 > ink):
+                            continue
                         if d.shift_any or (d.shift_class and td.has_class(d.shift_class)) or \
                                 td.name in names or any(n in td.name.split(" & ") for n in names) or \
                                 (not td.handwritten and (_shift_any_onto(td.id) or _also_named(td.id) in names)):
@@ -721,6 +764,8 @@ class Game:
                 from .generic import shift_cost
                 sc = shift_cost(self, u, sc)
             cost = self.char_cost(p, u, sc)
+            if cost and not self.cards[t].d.handwritten and self.flag(t, "shift_discount"):
+                cost -= 1        # Belle - Always Reading: DREAMING OF MORE
             self.pay_ink(p, cost)
             pl.discounts = []
             self.log(f"shifts {d.full_name} onto {self.name(t)} for {cost}")
@@ -791,6 +836,24 @@ class Game:
                 emit(self, "moved", {"prev": [u], "loc": loc, "player": p})
         self.state_check()
 
+    def _unshift(self, u):
+        """Temporary Shift: u goes back to hand (damage removed), the card it was shifted onto stays in play."""
+        c = self.c(u)
+        pl = self.players[c.owner]
+        if not c.under:
+            return
+        base = c.under[-1]
+        b = self.c(base)
+        idx = pl.play.index(u)
+        pl.play.insert(idx, base)
+        b.zone = "play"
+        b.under = c.under[:-1]
+        b.exerted, b.entered_turn, b.at = c.exerted, c.entered_turn, c.at
+        b.tmp, b.used, b.mods = {}, set(), []
+        c.under = []
+        self.move(u, "hand")
+        self.log(f"{self.name(u)} returns to hand (Temporary Shift)")
+
     def _paid(self, p, u, cost):
         if self.ev_ids:
             from .generic import emit
@@ -804,13 +867,18 @@ class Game:
         if shift_onto is not None:
             base = self.c(shift_onto)
             idx = pl.play.index(shift_onto)
-            pl.hand.remove(u)
+            from_discard = u in pl.discard
+            (pl.discard if from_discard else pl.hand).remove(u)
             pl.play.insert(idx, u)
             pl.play.remove(shift_onto)
             c.zone = "play"
             c.tmp, c.used, c.mods = {}, set(), []
             c.exerted, c.damage, c.entered_turn = base.exerted, base.damage, base.entered_turn
             c.under = base.under + [shift_onto]
+            if c.d.temp_shift:
+                c.tmp["temp_shift"] = 1
+            if from_discard:
+                c.exerted = True     # The Horned King - Merciless Master: they enter play exerted
             base.zone = "under"
             base.under = []
             base.exerted = False
@@ -899,6 +967,8 @@ class Game:
                 self.gain_lore(a.owner, a.tmp.pop("ch_lore"))
             if a.tmp.get("ch_draw") and not is_loc:
                 self.draw(a.owner, a.tmp["ch_draw"])
+            if self.turn_fx and (a.owner, "ch_drop") in self.turn_fx and not is_loc:   # Yama
+                self.get_drop(a.owner)
             if a.tmp.get("ch_drain") and not is_loc:     # Hero Work
                 o = self.players[1 - a.owner]
                 o.lore = max(0, o.lore - 1)

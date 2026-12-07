@@ -85,6 +85,8 @@ def singer_value(g, uid):
     v = c.d.singer if c.d.singer is not None else c.d.cost
     if g.aura_ids:
         v += G.static_total(g, uid, "sing")
+    if c.tmp or c.mods:
+        v += G.temp_total(c, "sing")
     if c.def_id == "10-DIS-6":
         others = sum(1 for u in g.chars(c.owner) if u != uid and "amber" in g.cr(u).d.colors)
         if others >= 2:
