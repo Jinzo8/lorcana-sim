@@ -492,12 +492,11 @@ def _hand_likelihood(g, o, hand):
     return w
 
 
-def determinize(g, p, rng, read_hand=False, infer_deck=False, stratum=None):
+def determinize(g, p, rng, read_hand=False, infer_deck=False):
     """Hide information player p can't know: shuffle opponent's hand+deck together and our own deck.
     read_hand: keep cards we've seen go back to their hand, and prefer hands that explain the ink
     they left unspent last turn (rejection sampling).
-    infer_deck: don't peek at the opponent's real cards; refill them from the inferred decklist.
-    stratum: (threat def_ids, want) - make their hand + next draw hold (or not) a castable answer."""
+    infer_deck: don't peek at the opponent's real cards; refill them from the inferred decklist."""
     o = g.opp(p)
     op = g.players[o]
     n = len(op.hand)
@@ -505,10 +504,7 @@ def determinize(g, p, rng, read_hand=False, infer_deck=False, stratum=None):
         from .decks import DECKS
         from .opponent import infer_hidden
         infer_hidden(g, p, rng, DECKS)
-    if stratum is not None:
-        from .opponent import shuffle_with_stratum
-        shuffle_with_stratum(g, p, rng, stratum[0], stratum[1])
-    elif read_hand:
+    if read_hand:
         known = [u for u in op.hand if u in op.known]
         pool = [u for u in op.hand + op.deck if u not in op.known]
         k = n - len(known)
@@ -590,17 +586,6 @@ class LookaheadPolicy(GreedyPolicy):
         if len(top) == 1:
             return top[0]
         seeds = [self.rng.random() for _ in range(self.samples + self.adaptive)]
-        strata = self.threat_strata(g, p)
-        if strata is not None:
-            # ink/cost read: half the guessed hands hold a castable answer, half don't, weighted by the odds
-            q, threats = strata
-            half = self.samples // 2
-            kinds = [(threats, True)] * half + [(threats, False)] * (self.samples - half)
-            score = {}
-            for k, a in enumerate(top):
-                vals = [self.rollout(g, p, a, seeds[s] if self.crn else None, kinds[s]) for s in range(self.samples)]
-                score[k] = q * sum(vals[:half]) / half + (1 - q) * sum(vals[half:]) / (self.samples - half)
-            return top[max(score, key=score.get)]
         totals = {}
         for k, a in enumerate(top):
             totals[k] = [self.rollout(g, p, a, seeds[s] if self.crn else None) for s in range(self.samples)]
@@ -654,28 +639,10 @@ class LookaheadPolicy(GreedyPolicy):
             return [u for u in hand if not D(u).inkable or D(u).cost >= 5]
         return super().mulligan(g, p, hand)
 
-    def threat_strata(self, g, p):
-        """(q, threats) when the opponent may hold a castable answer next turn, else None."""
-        if "play_around" not in self.feat or self.samples < 2:
-            return None
-        from .opponent import threat_odds
-        if "infer_deck" in self.feat:   # judge the odds on an inferred copy, not their real cards
-            from .decks import DECKS
-            from .opponent import infer_hidden
-            h = g.clone()
-            infer_hidden(h, p, self.rng, DECKS)
-            q, threats = threat_odds(h, p)
-        else:
-            q, threats = threat_odds(g, p)
-        if not threats or q < 0.03 or q > 0.97:
-            return None
-        return q, threats
-
-    def rollout(self, g, p, a, seed=None, stratum=None):
+    def rollout(self, g, p, a, seed=None):
         rng = random.Random(seed) if seed is not None else self.rng
         h = g.clone()
-        determinize(h, p, rng, read_hand="read_hand" in self.feat, infer_deck="infer_deck" in self.feat,
-                    stratum=stratum)
+        determinize(h, p, rng, read_hand="read_hand" in self.feat, infer_deck="infer_deck" in self.feat)
         greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
         greedy.simulating = True
         h.policies = [greedy, greedy]

@@ -23,9 +23,7 @@ ARMS = {
     "hand_reading": {"feat": ALL + ["read_hand"]},
     "matchup_mulligan": {"feat": ALL + ["mull_matchup"]},
     "learned_eval": {"w": {"learned": 1}},
-    "play_around": {"feat": ALL + ["play_around"]},                 # ink/cost reads: weigh their likely answers
     "infer_deck": {"feat": ALL + ["infer_deck"]},                   # no peeking: infer their list from seen cards
-    "predict_both": {"feat": ALL + ["play_around", "infer_deck"]},
 }
 DECKS_ALL = ["porfiry", "amber-steel-worlds", "lilo-stitch-songs", "circle-of-life-worlds", "detectives-worlds"]
 OPP_KW = {"circle-of-life-worlds": {"w": {"race": 5.5}}}

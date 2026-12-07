@@ -31,3 +31,7 @@ Per deck, play_around: Amber/Steel -30, Porfiry -16, Lilo & Stitch -15, Circle -
   for the duels.ink advisor, where the real deck isn't known.
 - Neither feature is on by default. Recommendation: keep infer_deck for the advisor; drop play_around
   or retry it with odds-proportional hand counts and 6+ guessed hands.
+
+## Decision (Hayden, 2026-12-07)
+Keep decklist tracking (`infer_deck`, still an opt-in feature flag). Ink reads (`play_around`) removed from the code;
+its test data stays in round1/round2.jsonl for reference.
