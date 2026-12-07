@@ -1,0 +1,25 @@
+  250 games, porfiry wins 164
+  500 games, porfiry wins 334
+  750 games, porfiry wins 496
+  1000 games, porfiry wins 670
+  1250 games, porfiry wins 833
+  1500 games, porfiry wins 1000
+  1750 games, porfiry wins 1179
+  2000 games, porfiry wins 1358
+  2250 games, porfiry wins 1520
+  2500 games, porfiry wins 1690
+  2750 games, porfiry wins 1858
+  3000 games, porfiry wins 2034
+  3250 games, porfiry wins 2204
+  3500 games, porfiry wins 2380
+  3750 games, porfiry wins 2561
+  4000 games, porfiry wins 2727
+  4250 games, porfiry wins 2899
+  4500 games, porfiry wins 3062
+  4750 games, porfiry wins 3227
+  5000 games, porfiry wins 3401
+porfiry (lookahead) vs circle-of-life-worlds (lookahead): 5000 games in 5315s
+  porfiry win rate 68.0% +/- 1.3 (95%)  [3401-1599, draws 0]
+  porfiry going first 65.7%, going second 70.4%
+  avg turns 22.7; avg final lore 16.8 vs 11.9
+  missed ink drops (first 6 turns) per game: 0.62 vs 0.03
