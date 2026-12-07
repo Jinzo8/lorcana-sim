@@ -251,7 +251,10 @@ class GreedyPolicy:
     # Fixes that are on unless switched off with "no_<name>" (each tested head-to-head vs the old play):
     #   ink_far  value cards in hand by how soon they can be cast when choosing what to ink, so the AI
     #            stops inking its only early play while holding 6-9 cost cards it can't cast for turns
-    DEFAULT_ON = ("ink_far",)
+    #   choice_v2  discard (Tod, Strike a Good Match, Milo, Angel 624) the card we least want to keep, and
+    #            pitch Phillip/Milo when Circle of Life is in hand; pick Circle of Life's reanimation target
+    #            by simulating each one instead of by printed stats
+    DEFAULT_ON = ("ink_far", "choice_v2")
 
     def __init__(self, seed=None, w=None, feat=()):
         feat = (set(self.ALL_FEATURES) if feat == "all" else
@@ -874,7 +877,7 @@ class LookaheadPolicy(GreedyPolicy):
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
-                 desperate_turns=2, combo_keep=False, endgame=0, endgame_lore=14, feat=()):
+                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, feat=()):
         super().__init__(seed, w, feat)
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
