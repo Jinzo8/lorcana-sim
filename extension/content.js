@@ -2,7 +2,7 @@
 // asks the local advice server for a move, shows it, and logs the game for later learning.
 // It only reads the page; it never clicks or sends game actions.
 (() => {
-  if (window.top !== window && !location.href.includes("duels.ink")) return;
+  if (window.top !== window) return;   // one overlay per tab (hook.js still runs in frames)
   const A = globalThis.LorcanaAdapter;
   const tracker = new A.Tracker();
   const frames = [];          // capture buffer (for mapping duels.ink's format)
@@ -45,43 +45,64 @@
     return (m ? m[1] : "game") + "-" + new Date().toISOString().replace(/[:.]/g, "-");
   }
 
+  // drop images and card text before sending a duels.ink snapshot to the local server
+  const HEAVY = new Set(["imageUrl", "imageSmallUrl", "flavorText", "rulesText", "foil", "tcgplayer", "franchises",
+    "specialAbilities", "preferences", "playerRanks", "triggerBagView"]);
+  const slim = (snap) => JSON.parse(JSON.stringify(snap, (k, v) => (HEAVY.has(k) ? undefined : v)));
+  const wire = (s) => (s.duels ? { duels: slim(s.duels) } : s);
+
   function onState(s, source) {
     const prev = lastState;
     const lore = (x) => x.players.reduce((a, p) => a + (p.lore || 0), 0);
-    if (!gameId || (prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn)))) {
+    const sid = s._meta && s._meta.gameId;
+    if (sid && sid !== (prev && prev._meta && prev._meta.gameId)) {
+      if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: wire(prev) });
+      gameId = sid;
+      advice = null;
+      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings });
+    } else if (!sid && (!gameId || (prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn))))) {
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: prev });
       gameId = newGameId();
       api("/log", { game_id: gameId, type: "start", url: location.href, source, settings });
     }
-    const key = JSON.stringify(s);
+    const key = JSON.stringify(s.duels ? slim(s.duels) : s);
     if (key === lastKey) return;
     lastKey = key;
     lastState = s;
-    api("/log", { game_id: gameId, type: "snapshot", state: s });
-    if (s._meta && (s._meta.ended || s._meta.winner !== undefined)) {
-      api("/log", { game_id: gameId, type: "result", winner: s._meta.winner ?? null, me: s.me, state: s });
+    if (advice) adviceStale = true;
+    const ended = s._meta && (s._meta.ended || s._meta.winner !== undefined);
+    if (!loggedResult) api("/log", { game_id: gameId, type: "snapshot", ...(s.duels ? { duels: JSON.parse(key) } : { state: s }) });
+    if (ended && !loggedResult) {
+      loggedResult = true;
+      api("/log", { game_id: gameId, type: "result", winner: s._meta.winner ?? null, me: s.me });
     }
+    if (!ended) loggedResult = false;
     render();
-    if (settings.auto && s.active === s.me) requestAdvice();
+    const mine = s.phase === "mulligan" || (s.phase !== "wait" && s.phase !== "finished" && s.active === s.me && !(s._meta && s._meta.prompt));
+    if (settings.auto && mine) requestAdvice();
   }
+  let loggedResult = false;
 
   // ---------------------------------------------------------------- advice
   async function requestAdvice(force) {
     if (!lastState) return;
-    const body = { ...lastState, game_id: gameId };
+    const body = { ...wire(lastState), game_id: gameId };
     if (settings.myDeck) body.my_deck = settings.myDeck;
     if (settings.oppDeck) body.opp_deck = settings.oppDeck;
     if (settings.me !== "auto") body.me = Number(settings.me);
     const key = JSON.stringify(body);
     if (!force && key === lastAdviceKey) return;
-    if (busy) { setTimeout(() => requestAdvice(force), 300); return; }
+    if (busy) { pending = true; return; }
     busy = true; error = ""; render();
+    const forState = lastKey;
     const r = await api("/advise", body);
     busy = false;
     lastAdviceKey = key;
-    if (r.ok) advice = r.data; else error = (r.data && r.data.error) || r.error || "advice failed";
+    if (r.ok) { advice = r.data; adviceFor = key; adviceStale = forState !== lastKey; } else error = (r.data && r.data.error) || r.error || "advice failed";
     render();
+    if (pending) { pending = false; requestAdvice(); }   // the game moved on while we were thinking
   }
+  let pending = false, adviceFor = "", adviceStale = false;
 
   function downloadCapture() {
     const blob = new Blob([JSON.stringify({ url: location.href, captured: new Date().toISOString(),
@@ -133,13 +154,20 @@
     if (!ensureHost()) { document.addEventListener("DOMContentLoaded", render, { once: true }); return; }
     const s = lastState;
     const status = s
-      ? `Game read (${esc(tracker.source || "test")}) · turn ${esc(s.turn ?? "?")} · lore ${s.players[s.me].lore}–${s.players[1 - s.me].lore} · ${s.active === s.me ? "<b>your turn</b>" : "opponent's turn"}`
+      ? `Game read (${esc(tracker.source || "test")}) · turn ${esc(s.turn ?? "?")} · lore ${s.players[s.me].lore}–${s.players[1 - s.me].lore} · ${
+          s.phase === "finished" ? "game over" : s.phase === "mulligan" ? "<b>your mulligan</b>" : s.phase === "wait" ? "opponent's mulligan"
+          : s._meta && s._meta.prompt ? "<b>finish your choice</b>" : s.active === s.me ? "<b>your turn</b>" : "opponent's turn"}`
       : frames.length ? `Watching traffic (${frames.length} frames), no game state recognised yet` : "Waiting for a game…";
     let body = "";
     if (busy) body += `<div class="muted">Thinking…</div>`;
     if (error) body += `<div class="err">${esc(error)}</div>`;
-    if (advice && !busy) {
-      body += `<div class="best">${esc(advice.best?.text)}</div>`;
+    if (s && s._meta && s._meta.prompt) body += `<div class="note">Finish the choice on screen first.</div>`;
+    else if (s && s.phase !== "mulligan" && s.active !== s.me && s.phase !== "finished") body += `<div class="note">Opponent's turn: next suggestion when your turn starts.</div>`;
+    if (advice) {
+      const stale = busy || adviceStale ? " stale" : "";
+      if (adviceStale && !busy) body += `<div class="muted">Last suggestion (the board has changed since):</div>`;
+      body += `<div class="best${stale}">${esc(advice.best?.text)}</div>`;
+      if (advice.race) body += `<div class="race">${esc(advice.race.text)}</div>`;
       if (advice.plan && advice.plan.length) body += `<div class="lbl">Suggested turn</div><ol>${advice.plan.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>`;
       if (advice.ranking && advice.ranking.length > 1) {
         body += `<details><summary>Other options</summary><table>${advice.ranking.slice(0, 10).map((r) =>
@@ -147,6 +175,8 @@
       }
       if (advice.unknown_cards && advice.unknown_cards.length) body += `<div class="warn">Cards the sim doesn't know yet (played as plain stand-ins): ${esc(advice.unknown_cards.join(", "))}</div>`;
       if (s && !(s._meta && s._meta.activeKnown) && tracker.source === "generic") body += `<div class="warn">Couldn't tell whose turn it is from the game data; assuming yours.</div>`;
+      if (advice.tips && advice.tips.length) body += `<details><summary>Deck tips (${esc(advice.my_deck)})</summary><ul>${advice.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`;
+      if (advice.opp_deck_guess) body += `<div class="muted">Opponent looks like: ${esc(advice.opp_deck_guess)}</div>`;
       body += `<div class="muted">${esc(advice.ms ?? "")} ms</div>`;
     }
     shadow.innerHTML = `
@@ -155,7 +185,8 @@
   .hdr{cursor:move;padding:7px 10px;background:#2b2f4a;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;font-weight:600}
   .hdr button{background:none;border:0;color:#ccd;cursor:pointer;font-size:14px}
   .c{padding:8px 10px} .muted{color:#99a;font-size:11px} .err{color:#ff8a80} .warn{color:#ffd180;font-size:12px;margin-top:6px}
-  .best{font-size:16px;font-weight:700;color:#ffe082;margin:6px 0}
+  .best{font-size:16px;font-weight:700;color:#ffe082;margin:6px 0} .best.stale{opacity:.45} .note{color:#c5e1a5;margin:4px 0}
+  .race{font-size:12px;color:#b3c7ff;margin-bottom:4px} ul{margin:4px 0 0 16px;padding:0;font-size:12px}
   .lbl{color:#aab;font-size:11px;text-transform:uppercase;margin-top:6px} ol{margin:4px 0 0 18px;padding:0}
   table{font-size:12px;border-collapse:collapse} td{padding:1px 4px;vertical-align:top} td:first-child{color:#99a;text-align:right}
   .row{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap} select,button.b{background:#33395a;color:#eee;border:1px solid #556;border-radius:5px;padding:2px 6px;font-size:12px}

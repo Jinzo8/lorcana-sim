@@ -21,7 +21,9 @@ needs to know about duels.ink. Format (fields marked ? are optional):
      "deck_count": 40,
      "inkwell": [{"id": "10-5", "exerted": true}, ...] or "inkwell_count"/"ink_ready",
      "play": [{"id": "14-206", "exerted": false, "damage": 1, "dry": true, "under": ["14-9"]}],
-     "discard": ["13-34", ...]}
+     "discard": ["13-34", ...],
+     "deck": ["10-5", ...],              # ? exact remaining deck, top first (duels.ink gives ours)
+     "ink_drops": 0}                     # ? extra ink from effects this turn
   ]
 }
 Card ids are duels.ink ids ("14-9", "10-D23-14"); every card entry may also be an object
@@ -167,6 +169,12 @@ def build_game(state, policies, seed=0):
     # hidden zones: fill from the decklist minus what we've seen, else from seen cards
     for p, ps in enumerate(state["players"]):
         pl = g.players[p]
+        pl.ink_drops = int(ps.get("ink_drops", 0) or 0)
+        if ps.get("deck") and not (0 if ps.get("hand") else int(ps.get("hand_count", 0))):
+            # exact remaining deck (duels.ink tells us our own deck order)
+            for cid in ps["deck"]:
+                pl.deck.append(add(p, cid, "deck"))
+            continue
         spec = state.get("my_deck") if p == me else state.get("opp_deck")
         pool = _decklist(spec, defs, unknown)
         if pool:

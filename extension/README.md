@@ -33,12 +33,28 @@ guesses their hand from the list), or which seat is yours if it guesses wrong.
 ## Reading duels.ink's game data
 
 duels.ink has no public API, so the extension listens to the page's own WebSocket traffic and
-JSON responses. `adapter.js` has a generic reader (JSON, Socket.IO and MessagePack frames; finds
-two players with hand / inkwell / play / discard zones; cards by duels.ink id like `14-9`).
-If the overlay says "no game state recognised", click **Save capture** after a few turns and
-share the file: it holds the raw frames, which is what's needed to add an exact duels.ink
-mapping to `KNOWN_FORMATS` in `adapter.js`. Captures include your game data only (no passwords:
-those aren't sent over the game socket), but have a look before sharing.
+JSON responses (read-only). duels.ink's format was worked out from a real replay: the client gets
+one snapshot of the game from its own seat (`viewingAs`, `currentPlayer`, `myPlayer`, `opponent`,
+`pendingPrompts`, ...) and then JSON-Patch updates. The extension keeps that snapshot current and
+sends it to the local server, which maps it into the sim in `advisor/duels.py`. So a fix to the
+mapping only needs a server restart, not a new extension.
+
+If duels.ink's live socket turns out to wrap things differently from its replays, the generic
+reader in `adapter.js` is the fallback. If the overlay says "no game state recognised", click
+**Save capture** after a few turns and share the file (it holds the raw frames; no passwords).
+
+What the overlay handles: your mulligan (the learned per-deck mulligan model), every main-phase
+decision, "finish the choice on screen" while duels.ink waits on a target or trigger choice, and
+the opponent's turn. It dims a suggestion once the board has changed since it was made.
+Items and locations aren't simulated yet, and cards the sim doesn't implement are played as
+plain characters with their printed stats and keywords (the overlay lists them).
+
+## Replay review
+
+Open http://127.0.0.1:8765/review (with the server running) and pick a `.replay.gz` downloaded
+from duels.ink. For each of your turns it shows the AI's plan next to what you did, and marks
+the moves where it would have played differently. Same thing from the command line:
+`python -m advisor.review game.replay.gz --out review.md`.
 
 ## Game logs (for getting smarter over time)
 

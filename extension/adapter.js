@@ -4,7 +4,8 @@
 // Socket.IO ("42[...]") and MessagePack frames, looks for an object holding two players with
 // zones (hand / inkwell / play / discard / deck) and reads cards by their duels.ink ids
 // ("14-9", "10-D23-14"). Once we have a captured game, a dedicated mapping for duels.ink's
-// exact format goes in `KNOWN_FORMATS` below and wins over the generic reader.
+// exact format goes in `KNOWN_FORMATS` below and wins over the generic reader. duels.ink's own
+// snapshot + JSON-Patch format (seen in its replays) is recognised first; see "duels.ink" below.
 (function (root) {
   const ID_RE = /^\d{1,3}-(?:[A-Za-z0-9]{1,6}-)?[A-Za-z0-9]{1,6}$/;
   const ZONES = {
@@ -241,12 +242,78 @@
   }
   const isPatch = (v) => Array.isArray(v) && v.length && v.every((o) => isObj(o) && typeof o.op === "string" && typeof o.path === "string");
 
+  // ------------------------------------------------------------------ duels.ink
+  // duels.ink sends a per-player snapshot ({viewingAs, currentPlayer, myPlayer, opponent, ...})
+  // and then JSON-Patch arrays that update it (format read from a real .replay.gz, Dec 2026).
+  // The extension keeps the snapshot current and sends it to the advice server, which does the
+  // mapping into the sim (advisor/duels.py), so mapping fixes don't need an extension update.
+  const isDuelsSnap = (o) => isObj(o) && isObj(o.myPlayer) && isObj(o.opponent) && ("currentPlayer" in o || "viewingAs" in o);
+  function deepFind(v, pred, depth = 0) {
+    if (!v || typeof v !== "object" || depth > 6) return null;
+    if (pred(v)) return v;
+    for (const k of Array.isArray(v) ? v : Object.values(v)) {
+      const r = deepFind(k, pred, depth + 1);
+      if (r) return r;
+    }
+    return null;
+  }
+  function patchIn(v, depth = 0) {
+    if (isPatch(v)) return v;
+    if (Array.isArray(v) && depth <= 5) {
+      for (const x of v) { const r = x && typeof x === "object" ? patchIn(x, depth + 1) : null; if (r) return r; }
+      return null;
+    }
+    if (!isObj(v) || depth > 5) return null;
+    for (const k of ["patch", "patches", "ops", "operations", "diff", "delta"]) if (isPatch(v[k])) return v[k];
+    for (const x of Object.values(v)) { const r = isObj(x) ? patchIn(x, depth + 1) : null; if (r) return r; }
+    return null;
+  }
+  function applyPatchInPlace(d, ops) {
+    for (const op of ops) {
+      const parts = op.path.split("/").slice(1).map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
+      let o = d;
+      for (const k of parts.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; }
+      const last = parts[parts.length - 1];
+      if (op.op === "remove") Array.isArray(o) ? o.splice(+last, 1) : delete o[last];
+      else if (op.op === "add" && Array.isArray(o)) last === "-" ? o.push(op.value) : o.splice(+last, 0, op.value);
+      else o[last] = op.value;
+    }
+  }
+  function duelsSummary(snap) {
+    const meId = snap.viewingAs || 1;
+    const me = meId - 1;
+    const players = [{}, {}];
+    players[me] = { lore: snap.myPlayer.lore || 0 };
+    players[1 - me] = { lore: snap.opponent.lore || 0 };
+    const ms = snap.mulliganState || {};
+    let phase = "main";
+    if (snap.status === "mulligan") phase = ms.currentMulliganPlayer === meId && !ms.myDone ? "mulligan" : "wait";
+    else if (snap.status === "finished") phase = "finished";
+    const prompt = (snap.pendingPrompts || []).some((p) => p.player === meId);
+    return { duels: snap, me, active: (snap.currentPlayer || meId) - 1, turn: snap.turnNumber, phase, players,
+      _meta: { activeKnown: true, prompt, gameId: snap.id, ended: snap.status === "finished",
+               winner: snap.winner != null ? snap.winner - 1 : undefined } };
+  }
+
   // ------------------------------------------------------------------ tracker
   class Tracker {
-    constructor() { this.doc = null; this.state = null; this.source = null; }
+    constructor() { this.doc = null; this.state = null; this.source = null; this.duels = null; }
     // returns the new state if this frame changed it, else null
     ingest(frame, settings) {
       for (let msg of decodeFrame(frame)) {
+        const snap = deepFind(msg, isDuelsSnap);
+        if (snap) {
+          this.duels = structuredClone(snap); this.source = "duels.ink";
+          return (this.state = duelsSummary(this.duels));
+        }
+        if (this.duels) {
+          const ops = patchIn(msg);
+          if (ops) {
+            try { applyPatchInPlace(this.duels, ops); } catch (e) { console.debug("[lorcana-advisor] patch failed", e); }
+            return (this.state = duelsSummary(this.duels));
+          }
+          continue;
+        }
         // Socket.IO style [event, payload]
         const payloads = Array.isArray(msg) && typeof msg[0] === "string" && !isPatch(msg) ? msg.slice(1) : [msg];
         for (const p of payloads) {
@@ -267,5 +334,5 @@
     }
   }
 
-  root.LorcanaAdapter = { Tracker, decodeFrame, genericToState, findGame, KNOWN_FORMATS, ID_RE };
+  root.LorcanaAdapter = { Tracker, decodeFrame, genericToState, findGame, KNOWN_FORMATS, ID_RE, duelsSummary, isDuelsSnap };
 })(typeof globalThis !== "undefined" ? globalThis : this);

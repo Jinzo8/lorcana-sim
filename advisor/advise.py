@@ -1,17 +1,26 @@
 """Ask the sim's AI what to do in a live position.
 
-advise(state) -> {"best": {...}, "ranking": [...], "plan": [...], "mulligan": [...], ...}
-Uses LookaheadPolicy (see lorcana/ai.py) with more samples than in batch sims, since we
-only need one decision and accuracy matters more than speed.
+advise(state) -> {"best", "ranking", "plan", "race", "mulligan", "tips", ...}
+The best move is exactly what LookaheadPolicy (lorcana/ai.py) would play, so every AI upgrade
+merged there shows up in the overlay. The ranking of alternatives is a cheaper re-scoring of the
+same candidates, for explanation only.
 """
+import os
+import re
 import time
+from collections import Counter
 
-from lorcana.ai import LookaheadPolicy, GreedyPolicy
+from lorcana.ai import GreedyPolicy, LookaheadPolicy, turns_to_win
+from lorcana.decks import DECKS
 from lorcana.engine import GameOver
 
 from .state import build_game
 
-DEFAULT_AI = {"top_k": 6, "samples": 8, "all_challenges": True}
+# more samples than in batch sims: we only need one decision, so accuracy beats speed
+DEFAULT_AI = {"top_k": 6, "samples": 6, "all_challenges": True}
+PLAYBOOK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "playbook.md")
+PLAYBOOK_HEADINGS = {"porfiry": "## Porfiry (", "porfiry-v1": "## Porfiry v1", "amber-steel-worlds": "## Amber/Steel",
+                     "lilo-stitch-songs": "## Lilo & Stitch", "circle-of-life-worlds": "## Circle of Life"}
 
 
 def describe(g, a):
@@ -47,9 +56,53 @@ def _act_json(g, a, refs):
     return out
 
 
+def nearest_deck(ids, min_overlap=40):
+    """The known decklist sharing the most cards with ids (a list of card ids), if close enough."""
+    c = Counter(ids)
+    best, best_n = None, 0
+    for name, d in DECKS.items():
+        n = sum((c & Counter(d)).values())
+        if n > best_n:
+            best, best_n = name, n
+    return best if best_n >= min_overlap else None
+
+
+def guess_opp_deck(seen):
+    """A known deck that contains every card we've seen from the opponent (needs 3+ distinct cards)."""
+    distinct = set(seen)
+    if len(distinct) < 3:
+        return None
+    for name, d in DECKS.items():
+        if distinct <= set(d):
+            return name
+    return None
+
+
+def playbook_tips(deck, limit=6):
+    head = PLAYBOOK_HEADINGS.get(deck)
+    if not head or not os.path.exists(PLAYBOOK):
+        return []
+    text = open(PLAYBOOK, encoding="utf-8").read()
+    i = text.find(head)
+    if i < 0:
+        return []
+    sec = text[i:].split("\n## ", 2)[0]
+    tips, cur = [], None
+    for line in sec.splitlines()[1:]:
+        if line.startswith("- "):
+            cur = line[2:].strip()
+            tips.append(cur)
+        elif cur is not None and line.startswith("  ") and line.strip():
+            tips[-1] += " " + line.strip()
+        else:
+            cur = None
+    clean = lambda t: re.sub(r"\*\*|`", "", t)
+    return [clean(t) for t in tips[:limit]]
+
+
 def rank_actions(pol, g, p, actions):
-    """Same search as LookaheadPolicy._choose_action, but returns every candidate's score."""
-    cands = [a for a in actions if a[0] != "end"]
+    """Score each candidate with the look-ahead rollout (incl. 'do this, then end the turn')."""
+    cands = [a for a in actions if a[0] not in ("end", "ink")]
     scored = sorted(((pol.score_action(g, p, a), i, a) for i, a in enumerate(cands)), reverse=True)
     top = [a for _, _, a in scored[:pol.top_k]]
     if pol.all_challenges:
@@ -59,63 +112,110 @@ def rank_actions(pol, g, p, actions):
     seeds = [pol.rng.random() for _ in range(pol.samples)]
     res = []
     for a in top:
-        vals = [pol.rollout(g, p, a, s) for s in seeds]
-        res.append((sum(vals) / len(vals), a))
+        v = sum(pol.rollout(g, p, a, s) for s in seeds) / len(seeds)
+        if getattr(pol, "stop_cont", False) and a[0] != "end":
+            v = max(v, sum(pol.rollout(g, p, a, s, cont=False) for s in seeds) / len(seeds))
+        res.append((v, a))
     res.sort(key=lambda t: -t[0])
     return res
 
 
+def _race(g, me):
+    o = 1 - me
+    t_me, t_op = turns_to_win(g, me), turns_to_win(g, o)
+    fmt = lambda t: "now" if t == 0 else f"~{t:.1f} turns"
+    lead = "you're ahead in the race" if t_me < t_op - 0.5 else "they're ahead in the race" if t_op < t_me - 0.5 else "the race is close"
+    return {"me": round(t_me, 1), "opp": round(t_op, 1),
+            "text": f"Lore {g.players[me].lore}-{g.players[o].lore}. At this pace you reach 20 in {fmt(t_me)}, "
+                    f"they do in {fmt(t_op)}: {lead}."}
+
+
 def advise(state, ai=None, plan_steps=12, seed=1):
     t0 = time.time()
+    state = dict(state)
+    me = state.get("me", 0)
+    meps = state["players"][me]
+    opp = state["players"][1 - me]
+    out = {}
+
+    # which decks: our own from what we can see (duels.ink gives our whole library), theirs by guess
+    my_ids = ([c if isinstance(c, str) else c.get("id") for c in meps.get("hand") or []] + list(meps.get("deck") or [])
+              + [c.get("id") for c in meps.get("play") or []] + list(meps.get("discard") or []))
+    my_deck = state.get("my_deck") if isinstance(state.get("my_deck"), str) else nearest_deck(my_ids)
+    if not state.get("my_deck") and my_deck and not meps.get("deck"):
+        state["my_deck"] = my_deck
+    opp_seen = [c.get("id") for c in opp.get("play") or []] + list(opp.get("discard") or [])
+    if not state.get("opp_deck"):
+        g_opp = guess_opp_deck(opp_seen)
+        if g_opp:
+            state["opp_deck"] = g_opp
+            out["opp_deck_guess"] = g_opp
+    out["my_deck"] = my_deck
+    out["tips"] = playbook_tips(my_deck)
+
+    phase = state.get("phase", "main")
+    if phase == "finished":
+        out["best"] = {"kind": "done", "text": "Game over"}
+        return out
+    if phase == "wait":
+        out["best"] = {"kind": "wait", "text": "Waiting for the opponent's mulligan"}
+        return out
+    if state.get("prompt") and phase != "mulligan":
+        pr = state["prompt"]
+        out["best"] = {"kind": "prompt", "text": "Finish the choice on screen"
+                       + (f" ({pr.get('source')})" if pr.get("source") else "")}
+        out["prompt"] = pr
+        return out
+
     cfg = dict(DEFAULT_AI, **(ai or {}))
+    if phase == "mulligan":
+        cfg.setdefault("mull", "model" if state.get("opp_deck") else "model-blind")
     pol = LookaheadPolicy(seed, **cfg)
     other = GreedyPolicy(seed + 1)
-    me = state.get("me", 0)
     pols = [pol, other] if me == 0 else [other, pol]
     g, refs, unknown = build_game(state, pols, seed=seed)
-    out = {"unknown_cards": sorted(unknown)}
+    visible = {x if isinstance(x, str) else x.get("id") for ps in state["players"]
+               for z in ("hand", "play", "discard") for x in ps.get(z) or []}
+    out["unknown_cards"] = sorted(unknown & visible)   # unknown cards still in a library don't matter yet
+    out["vanilla_cards"] = sorted(state.get("cards") or {})
 
-    if state.get("phase") == "mulligan":
+    if phase == "mulligan":
         hand = list(g.players[me].hand)
-        back = pol.mulligan(g, me, hand) or []
+        back = _mulligan(pol, g, me, hand, my_deck, state.get("opp_deck"))
         out["mulligan"] = [{"id": g.c(u).def_id, "name": g.name(u), "ref": refs.get(u)} for u in back]
         out["best"] = {"kind": "mulligan",
                        "text": ("Keep all 7" if not back else
-                                "Put back: " + ", ".join(g.name(u) for u in back))}
+                                f"Put back {len(back)}: " + ", ".join(g.name(u) for u in back))}
         out["ms"] = int((time.time() - t0) * 1000)
         return out
 
     if g.active != me:
         out["best"] = {"kind": "wait", "text": "Opponent's turn"}
+        out["race"] = _race(g, me)
         return out
 
+    out["race"] = _race(g, me)
     actions = g.legal_actions()
-    inks = [a for a in actions if a[0] == "ink"]
-    ranking = []
-    if inks:
-        # the AI inks first with a curve heuristic; show its pick, then rank the rest
-        pick = pol.choose_ink(g, me, inks, actions)
-        if pick[0] == "ink":
-            ranking.append({"score": None, **_act_json(g, pick, refs), "note": "ink first"})
-        rest = [a for a in actions if a[0] != "ink"]
-        for sc, a in rank_actions(pol, g, me, rest):
-            ranking.append({"score": round(sc, 1), **_act_json(g, a, refs)})
-    else:
-        for sc, a in rank_actions(pol, g, me, actions):
-            ranking.append({"score": round(sc, 1), **_act_json(g, a, refs)})
-    out["ranking"] = ranking
-    out["best"] = ranking[0] if ranking else {"kind": "end", "text": "End turn"}
+    best = pol.choose_action(g, me, actions)        # the real AI decision, with all its upgrades
+    ranking = [{"score": round(sc, 1), **_act_json(g, a, refs)} for sc, a in rank_actions(pol, g, me, actions)]
+    best_j = _act_json(g, best, refs)
+    ranking = [r for r in ranking if r["text"] != best_j["text"]]
+    out["best"] = {**best_j, "score": None}
+    out["ranking"] = [out["best"]] + ranking
 
     # suggested rest of turn: keep asking the look-ahead AI on a copy of the game
-    plan = []
+    plan, plan_acts = [], []
     h = g.clone()
     h.policies = pols
     h.logging = True
+    first = True
     try:
         for _ in range(plan_steps):
             acts = h.legal_actions()
-            a = pol.choose_action(h, me, acts)
+            a = best if first else pol.choose_action(h, me, acts)
+            first = False
             plan.append(describe(h, a))
+            plan_acts.append(_act_json(h, a, refs))
             if a[0] == "end":
                 break
             n0 = len(h.log_lines)
@@ -126,6 +226,22 @@ def advise(state, ai=None, plan_steps=12, seed=1):
     except GameOver:
         plan.append("(wins the game)")
     out["plan"] = plan
-    out["lore_after_plan"] = [h.players[0].lore, h.players[1].lore]
+    out["plan_actions"] = plan_acts
+    out["lore_after_plan"] = [h.players[me].lore, h.players[1 - me].lore]
     out["ms"] = int((time.time() - t0) * 1000)
     return out
+
+
+def _mulligan(pol, g, me, hand, my_deck, opp_deck):
+    """Learned per-deck mulligan model (lorcana/mulligan.py) using the nearest known decklist."""
+    try:
+        from lorcana import mulligan as M
+        if my_deck and my_deck in M.load_models():
+            opp = opp_deck if isinstance(opp_deck, str) else None
+            ids = [g.c(u).def_id for u in hand]
+            lib = [g.c(u).def_id for u in g.players[me].deck]
+            back, _ = M.choose_bottom(ids, lib, int(g.first == me), my_deck, opp, rng=pol.rng)
+            return [hand[i] for i in back]
+    except Exception:   # model files missing or an unknown card: fall back to the AI's own rule
+        pass
+    return pol.mulligan(g, me, hand) or []
