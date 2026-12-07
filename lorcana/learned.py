@@ -19,7 +19,7 @@ def _side(g, p):
     chars = g.chars(p)
     lore_board = 0; strength = 0; will = 0; ready = 0; at_risk = 0; evasive = 0; guard = 0; big = 0
     for u in chars:
-        c = g.c(u)
+        c = g.cr(u)
         lv = g.lore_value(u)
         lore_board += lv
         strength += g.strength(u)

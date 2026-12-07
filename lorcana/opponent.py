@@ -44,9 +44,9 @@ def seen_cards(g, o):
     op = g.players[o]
     out = []
     for u in op.play + op.discard:
-        out.append(g.c(u).def_id)
-        out += [g.c(x).def_id for x in g.c(u).under]
-    out += [g.c(u).def_id for u in op.hand if u in op.known]
+        out.append(g.cr(u).def_id)
+        out += [g.cr(x).def_id for x in g.cr(u).under]
+    out += [g.cr(u).def_id for u in op.hand if u in op.known]
     return out
 
 
@@ -125,9 +125,9 @@ def threat_odds(g, p):
     op = g.players[o]
     known = [u for u in op.hand if u in op.known]
     pool = [u for u in op.hand + op.deck if u not in op.known]
-    ids = [g.c(u).def_id for u in pool]
-    threats = castable_threats(g, o, ids + [g.c(u).def_id for u in known])
-    if any(g.c(u).def_id in threats for u in known):
+    ids = [g.cr(u).def_id for u in pool]
+    threats = castable_threats(g, o, ids + [g.cr(u).def_id for u in known])
+    if any(g.cr(u).def_id in threats for u in known):
         return 1.0, threats
     k = len(op.hand) - len(known) + (1 if op.deck else 0)   # unknown hand cards + next draw
     m = sum(1 for c in ids if c in threats)
@@ -146,7 +146,7 @@ def shuffle_with_stratum(g, p, rng, threats, want):
     pool = [u for u in op.hand + op.deck if u not in op.known]
     n_hand = len(op.hand) - len(known)
     k = n_hand + (1 if op.deck else 0)
-    is_t = lambda u: g.c(u).def_id in threats
+    is_t = lambda u: g.cr(u).def_id in threats
     if want:
         for _ in range(60):
             rng.shuffle(pool)
