@@ -105,6 +105,11 @@ CARDS = {c.id: c for c in [
     C("9-21", "Pluto - Friendly Pooch", "character", "amber", 1, False, 0, 2, 1, ("Storyborn", "Ally")),
     C("10-12", "Bagheera - Cautious Explorer", "character", "amber", 3, True, 4, 4, 1, ("Storyborn", "Ally")),
 
+    # ---------------- Worlds 2026 #4 Amber/Sapphire detectives (ShanersEdict) ----------------
+    C("11-145", "Darkwing Duck - Drake Mallard", "character", "sapphire", 2, True, 4, 1, 1, ("Storyborn", "Super", "Hero", "Detective"), ward=True),
+    C("14-148", "Priscilla - Efficient Clerk", "character", "sapphire", 3, True, 0, 4, 2, ("Storyborn", "Ally")),
+    C("11-158", "Belle - Snowfield Strategist", "character", "sapphire", 4, True, 2, 3, 2, ("Storyborn", "Hero", "Princess")),
+
     # ---------------- Worlds 2026 #6 Amber/Steel (PandemoniumHeart) ----------------
     C("14-23", "Mickey Mouse - Best in Town", "character", "amber", 1, True, 0, 4, 2, ("Dreamborn", "Hero"), adventurous=True, cant_challenge=True),
     C("11-1", "Thomas - Wide-Eyed Recruit", "character", "amber", 1, True, 0, 4, 1, ("Storyborn", "Ally")),

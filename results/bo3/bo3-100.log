@@ -1,0 +1,11 @@
+  10/100 matches, 43s
+  20/100 matches, 84s
+  30/100 matches, 115s
+  40/100 matches, 144s
+  50/100 matches, 179s
+  60/100 matches, 212s
+  70/100 matches, 240s
+  80/100 matches, 287s
+  90/100 matches, 338s
+  100/100 matches, 376s
+done: 100 matches in 376s -> results/bo3/bo3-100.jsonl

@@ -40,9 +40,18 @@ CIRCLE_OF_LIFE_WORLDS = (
     ["9-26"] * 4
 )
 
+# Worlds 2026 (Fanfinity, Dec 4) #4 ShanersEdict, Amber/Sapphire detectives (2-2)
+DETECTIVES_WORLDS = (
+    ["10-5"] * 2 + ["14-9"] * 4 + ["9-21"] * 4 + ["11-145"] * 2 + ["14-PD1-13"] * 4 + ["10-19"] * 2 +
+    ["14-RPH-5"] * 4 + ["10-137"] * 2 + ["14-148"] * 4 + ["11-158"] * 2 + ["12-22"] * 1 + ["14-16"] * 4 +
+    ["14-206"] * 4 + ["10-D23-14"] * 4 + ["12-26"] * 2 + ["14-14"] * 4 + ["11-10"] * 3 + ["13-15"] * 3 +
+    ["10-235"] * 3 + ["13-34"] * 2
+)
+
 DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMBER_STEEL_WORLDS,
          "lilo-stitch-songs": LILO_STITCH_SONGS,
-         "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS}
+         "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS,
+         "detectives-worlds": DETECTIVES_WORLDS}
 
 
 def validate(deck):
