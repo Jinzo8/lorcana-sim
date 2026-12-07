@@ -7,10 +7,10 @@ hand-picked weights, BASE_W) over every deck pairing incl. mirrors, both seats a
 orders (blocks of 4 games on one seed, like h2h_all.py). All candidates of a generation share
 the same seeds (common random numbers); seeds change every generation so it can't overfit them.
 Search space: positive weights are tuned as base * exp(x * scale), so x=0 is the reference set.
-Writes <out>.log (one line per generation) and <out>.json (CMA mean = best estimate so far,
+Writes <out>.pkl (full CMA-ES state; rerun with --resume to continue from the last generation), <out>.log (one line per generation) and <out>.json (CMA mean = best estimate so far,
 in eval_weights.json format). Greedy self-play is ~60 games/s on 4 cores; lookahead is ~0.7.
 """
-import argparse, itertools, json, math, multiprocessing as mp, time
+import argparse, itertools, json, math, multiprocessing as mp, os, pickle, time
 import numpy as np
 import cma
 from lorcana.ai import BASE_W, GreedyPolicy, LookaheadPolicy
@@ -75,6 +75,7 @@ def main():
     ap.add_argument("--ref", default=None, help="reference weights JSON (default: BASE_W)")
     ap.add_argument("--start", default=None, help="start from this weights JSON instead of the reference")
     ap.add_argument("--out", default="results/tuning/cma")
+    ap.add_argument("--resume", action="store_true", help="continue from <out>.pkl")
     A = ap.parse_args()
     ref = dict(BASE_W)
     if A.ref:
@@ -90,10 +91,13 @@ def main():
     opts = {"seed": 1, "verbose": -9, "bounds": [-4, 4]}
     if A.popsize:
         opts["popsize"] = A.popsize
-    es = cma.CMAEvolutionStrategy(x0, A.sigma, opts)
+    es, start_gen = cma.CMAEvolutionStrategy(x0, A.sigma, opts), 0
+    if A.resume and os.path.exists(A.out + ".pkl"):
+        es, start_gen = pickle.load(open(A.out + ".pkl", "rb"))
+        print(f"resumed at gen {start_gen}", flush=True)
     log = open(A.out + ".log", "a")
     with mp.Pool() as pool:
-        for gen in range(A.gens):
+        for gen in range(start_gen, A.gens):
             t = time.time()
             xs = es.ask()
             ws = [dict(ref, **decode(x, ref)) for x in xs]
@@ -105,6 +109,8 @@ def main():
             print(line, flush=True); log.write(line + "\n"); log.flush()
             json.dump(dict(_note=f"CMA-ES mean after gen {gen}, {A.ai} self-play vs reference", **mean_w),
                       open(A.out + ".json", "w"), indent=1)
+            pickle.dump((es, gen + 1), open(A.out + ".pkl.tmp", "wb"))
+            os.replace(A.out + ".pkl.tmp", A.out + ".pkl")
 
 
 if __name__ == "__main__":
