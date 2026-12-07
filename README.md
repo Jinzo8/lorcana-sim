@@ -141,7 +141,7 @@ The smarter search uses about 40% fewer playouts per move with no loss of streng
 with Amber/Steel (70%) and worst with Circle of Life (27 to 38%), whose combo plan random playouts rarely
 find. (On the old 5-deck pool, with Lilo & Stitch Songs, the first version scored 32.9% ± 5.3.)
 Results: `results/rival/`.
-## Mulligans from duels.ink players (2026-12-07, off by default)
+## Mulligans from duels.ink players (2026-12-07, the default for both AIs)
 
 `lorcana/data/duels_openers.json` holds duels.ink's opening-hand stats (Core Set 14 BO1, all time) for our
 Porfiry, Detectives, Amber/Steel and Circle of Life lists: for each card, how often real players kept it and
@@ -152,7 +152,9 @@ adds the duels.ink hand to its playout candidates). Refresh the data with `tools
 browser console on duels.ink.
 
 First test, Optimus with duels.ink mulligans vs the current learned mulligan: 43.5% ± 7.4 over 200 paired
-games (`results/experiments/duels-mulligan-optimus-h2h-200.jsonl`), so it stays off. Copying each card's
+games (`results/experiments/duels-mulligan-optimus-h2h-200.jsonl`), not a clear gain, but it is now the
+default for both AIs (Hayden's call) so they mulligan like real players. The old defaults are `mull: "model"`
+(Optimus) and `mull: "playouts"` (Megatron). Decks without duels.ink data (Porfiry v1) use the learned model. Copying each card's
 keep rate on its own bottoms a lot of cards (Circle of Life often sends back 5 or 6), because players decide
 per hand, not per card.
 
