@@ -118,13 +118,17 @@ class Game:
                 uid += 1
         for p in self.players:
             self.rng.shuffle(p.deck)
-        from .generic import has_aura
-        # cards whose continuous effects change other cards' numbers (empty for hand-written decks: no cost)
-        self.aura_ids = frozenset(c.def_id for c in self.cards.values() if has_aura(c.def_id))
+        self.refresh_auras()
         self.first = self.rng.randrange(2) if first is None else first
         self.active = self.first
 
     # ------------------------------------------------------------------ utils
+    def refresh_auras(self):
+        """Cards whose continuous effects change other cards' numbers (empty for the hand-written decks,
+        so they pay nothing for it). Call again after adding cards to a game by hand."""
+        from .generic import has_aura
+        self.aura_ids = frozenset(c.def_id for c in self.cards.values() if has_aura(c.def_id))
+
     def log(self, msg):
         if self.logging:
             self.log_lines.append(f"T{self.turn} P{self.active}: {msg}")

@@ -197,6 +197,7 @@ def build_game(state, policies, seed=0):
     for p in (0, 1):
         g.players[p].turns_taken = (g.turn + (1 if p == g.first else 0)) // 2
     g.players[active].chars_played = 0
+    g.refresh_auras()
     return g, refs, unknown
 
 

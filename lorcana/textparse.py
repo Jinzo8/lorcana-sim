@@ -907,6 +907,14 @@ def parse_static(body, d):
     m = re.match(r"(?:This (?:character|item|location)) (?:gets|gains) (.*)$", s)
     if m and cond is not None:
         return [("aura", {"scope": "self"}, _stat_changes(m.group(1)), cond)]
+    m = re.match(r"(Your )?(?:([A-Z]\w+) )?[Cc]haracters (?:here )?(?:get|gain) (.*?)(?: while here)?$", s)
+    if m and ("while here" in s or "characters here" in s):
+        who = {"scope": "each", "types": ("character",), "here": True}
+        if m.group(1):
+            who["side"] = "own"
+        if m.group(2) and m.group(2) not in ("Your",):
+            who["cls"] = (m.group(2),)
+        return [("aura", who, _stat_changes(m.group(3)), cond)]
     m = re.match(r"(?:Characters|Your characters) (?:get|gain) (.*) while here$", s)
     if m:
         who = {"scope": "each", "types": ("character",), "here": True}
