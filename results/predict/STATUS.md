@@ -1,4 +1,4 @@
-# Opponent prediction: status (paused 2026-12-07)
+# Opponent prediction: results (2026-12-07)
 
 ## Built (lorcana/opponent.py, hooked into LookaheadPolicy; off unless the feature is named)
 - `infer_deck` (decklist tracking): the AI no longer peeks at the opponent's real cards. It keeps a
@@ -8,17 +8,26 @@
 - `play_around` (ink and cost reads): from the opponent's next-turn ink (inkwell + 1) and singers on
   board, lists the interaction cards they could cast next turn and the exact odds they hold one
   (hand + next draw). Look-ahead splits guessed hands half "they have an answer" / half "they don't",
-  weighted by those odds. Fires on almost every decision; odds seen 16-88%.
-- skills.py: arms play_around, infer_deck, predict_both; `--learned` puts both sides on the learned eval.
+  weighted by those odds.
+- Merged the look-ahead speed-up branch (claude/project-thread-atzq2v): about 1.4x faster here.
+  Fixed its fast state copy dropping `known`/`unspent`.
 
-## Test (stopped by request at 62 of 600 games, ~21 per arm, far too few to read)
-`skills.py --learned --decks all --games 10 --arms baseline,play_around,predict_both --seed 11`
-Win rate of the deck with the arm: baseline 61.9% (21), play_around 42.9% (21), predict_both 55.0% (20).
-Noise at this size is about +-21 pts, so nothing is shown yet.
+## Test: 298 paired games (skills.py --learned --games 5 --seed 11), all 5 decks vs every other deck,
+both sides on the learned eval; summary in round2-summary.txt (analyze_predict.py)
+| Arm | Win % (arm) | Win % (baseline, same shuffles) | Diff (95%) |
+| --- | --- | --- | --- |
+| play_around (ink reads, peeking at deck) | 42.4 | 54.5 | -12.1 +- 7.6 |
+| predict_both (ink reads + deck inference) | 51.5 | 54.5 | -3.0 +- 7.7 |
+Per deck, play_around: Amber/Steel -30, Porfiry -16, Lilo & Stitch -15, Circle -5, Detectives +5.
 
-## Next
-- Speed: these games run about 5/min on 4 cores (learned eval), so 600 games is ~2 h.
-  Consider merging the speed-up branch claude/project-thread-atzq2v first.
-- Resume the run (same command, maybe --games 5 for 300 games) and check whether play_around's early dip is real.
-  If it is, likely cause: half the guessed hands always hold an answer, so with samples=4 each stratum
-  is only 2 hands; try samples=6, or only stratify when q is between 0.2 and 0.8.
+## What it means
+- Ink reads as built hurt. A check on fixed positions (60 rollouts per move) shows the split estimate
+  matches plain sampling, so the logic is right; the loss is most likely noise: with 4 guessed hands
+  each half gets only 2, which makes move scores noisier when the odds are far from 50/50.
+  The answer cards in these decks also barely change outcomes (hands with and without one scored
+  only a few points apart), so there is little to gain from playing around them.
+- Deck inference costs nothing measurable: predict_both is ~9 pts better than play_around alone
+  (same ink reads), within noise of zero vs baseline. It makes the AI honest (no peeking), which matters
+  for the duels.ink advisor, where the real deck isn't known.
+- Neither feature is on by default. Recommendation: keep infer_deck for the advisor; drop play_around
+  or retry it with odds-proportional hand counts and 6+ guessed hands.
