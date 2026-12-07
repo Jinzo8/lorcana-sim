@@ -530,8 +530,11 @@ def on_quest(g, uid):
 
 
 def support(g, uid):
+    # "another chosen character": any character in play, an opposing one too (not one with Ward).
+    # Buffing an opponent's character can set up removal that cares about strength (Judy Hopps -
+    # Always Vigilant, Gaston, ...: banish a character with 5+ strength).
     p = g.c(uid).owner
-    opts = [u for u in g.chars(p) if u != uid]
+    opts = choosable(g, p, [u for u in g.all_chars() if u != uid])
     if not opts:
         return
     pick = g.ask(p, "support", opts, amount=strength(g, uid), may=True)
