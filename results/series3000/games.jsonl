@@ -42,3 +42,4 @@
 {"i": 20, "first": "optimus", "seed": 3020, "deck_megatron": "circle-of-life-worlds", "deck_optimus": "detectives-worlds", "winner": "optimus", "turns": 23, "lore": [10, 20], "deck_left": [35, 33], "ink": [10, 11], "secs": 13.1}
 {"i": 22, "first": "megatron", "seed": 3022, "deck_megatron": "amber-steel-worlds", "deck_optimus": "circle-of-life-worlds", "winner": "optimus", "turns": 20, "lore": [16, 20], "deck_left": [45, 34], "ink": [5, 7], "secs": 8.4}
 {"i": 23, "first": "megatron", "seed": 3023, "deck_megatron": "emerald-amethyst-red", "deck_optimus": "amber-steel-worlds", "winner": "optimus", "turns": 12, "lore": [0, 20], "deck_left": [46, 46], "ink": [4, 5], "secs": 2.9}
+{"i": 23, "first": "optimus", "seed": 3023, "deck_megatron": "emerald-amethyst-red", "deck_optimus": "amber-steel-worlds", "winner": "optimus", "turns": 9, "lore": [0, 20], "deck_left": [47, 48], "ink": [2, 5], "secs": 3.1}
