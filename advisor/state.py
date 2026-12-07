@@ -28,6 +28,8 @@ needs to know about duels.ink. Format (fields marked ? are optional):
 }
 Card ids are duels.ink ids ("14-9", "10-D23-14"); every card entry may also be an object
 {"id": ..., "ref": "<duels.ink instance id>"} so suggestions can point back at the card.
+Optional: a "play" entry's "str_mod" (strength gained/lost this turn, e.g. from Support) and the active
+player's "chars_played" (characters played so far this turn, for "if you've played 2+ characters").
 """
 import random
 
@@ -177,6 +179,8 @@ def build_game(state, policies, seed=0):
             c = g.c(u)
             c.exerted = bool(info.get("exerted", False))
             c.damage = int(info.get("damage", 0) or 0)
+            if info.get("str_mod"):
+                c.tmp["str"] = int(info["str_mod"])
             dry = info.get("dry", True)
             c.entered_turn = turn - 1 if dry else turn
             for y in info.get("under") or []:
@@ -229,7 +233,7 @@ def build_game(state, policies, seed=0):
         g.first = active if g.turn % 2 == 1 else 1 - active
     for p in (0, 1):
         g.players[p].turns_taken = (g.turn + (1 if p == g.first else 0)) // 2
-    g.players[active].chars_played = 0
+    g.players[active].chars_played = int(state["players"][active].get("chars_played", 0) or 0)
     return g, refs, unknown
 
 
@@ -257,7 +261,9 @@ def export_state(g, me, my_deck=None, opp_deck=None):
               "inkwell": [{"id": g.c(u).def_id, "exerted": g.c(u).exerted, "ref": f"c{u}"} for u in pl.inkwell],
               "play": [{"id": g.c(u).def_id, "exerted": g.c(u).exerted, "damage": g.c(u).damage,
                         "dry": g.c(u).entered_turn < g.turn, "ref": f"c{u}",
-                        "under": [g.c(x).def_id for x in g.c(u).under]} for u in pl.play],
+                        "under": [g.c(x).def_id for x in g.c(u).under],
+                        "str_mod": g.c(u).tmp.get("str", 0)} for u in pl.play],
+              "chars_played": pl.chars_played if p == g.active else 0,
               "discard": [g.c(u).def_id for u in pl.discard]}
         if p == me:
             ps["hand"] = [{"id": g.c(u).def_id, "ref": f"c{u}"} for u in pl.hand]
