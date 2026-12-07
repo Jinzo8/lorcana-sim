@@ -183,9 +183,9 @@ class MCTSPolicy:
     name = "mcts"
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
-                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="playouts",
+                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels",
                  **_ignored):
-        self.mull = mull   # "playouts" (default) | "duels" (real players' keeps) | "duels+playouts" (adds that hand as a candidate)
+        self.mull = mull   # "duels" (real players' keeps, default) | "playouts" | "duels+playouts" (adds that hand as a candidate)
         self.prune, self.prune_min, self.z, self.eps, self.ink_frac = prune, prune_min, z, eps, ink_frac
         self.smart, self.board = smart, board
         self.rng = random.Random(seed)
