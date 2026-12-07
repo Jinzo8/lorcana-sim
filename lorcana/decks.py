@@ -32,8 +32,17 @@ LILO_STITCH_SONGS = (
     ["10-173"] + ["4-28"]
 )
 
+# Worlds 2026 (Fanfinity, Dec 4) #1 Jacob Frank, Emerald/Amber "Circle of Life" (6-0)
+CIRCLE_OF_LIFE_WORLDS = (
+    ["13-85"] * 1 + ["11-25"] * 4 + ["4-25"] * 4 + ["12-79"] * 1 + ["14-89"] * 1 + ["9-75"] * 4 +
+    ["13-16"] * 4 + ["13-81"] * 4 + ["10-17"] * 2 + ["11-77"] * 3 + ["14-88"] * 2 + ["9-77"] * 3 +
+    ["12-82"] * 4 + ["9-73"] * 4 + ["11-94"] * 4 + ["11-29"] * 4 + ["10-97"] * 4 + ["13-101"] * 3 +
+    ["9-26"] * 4
+)
+
 DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMBER_STEEL_WORLDS,
-         "lilo-stitch-songs": LILO_STITCH_SONGS}
+         "lilo-stitch-songs": LILO_STITCH_SONGS,
+         "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS}
 
 
 def validate(deck):

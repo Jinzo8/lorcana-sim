@@ -47,6 +47,7 @@ class PlayerState:
     missed_ink: int = 0      # turns (within first 6) without inking
     ink_drops: int = 0       # Mickey Best in Town HOT DOG
     no_actions_until: int = -1  # can't play actions until start of this player's turn (Toulouse)
+    discarded_turn: int = 0  # cards put into this player's discard this turn (Milo Thatch)
 
 
 class GameOver(Exception):
@@ -156,6 +157,8 @@ class Game:
         c.zone = zone
         if zone in ("deck", "hand", "play", "inkwell", "discard"):
             getattr(pl, zone).append(uid)
+        if zone == "discard":
+            pl.discarded_turn += 1
         if zone != "play":
             c.exerted = False
             c.damage = 0
@@ -212,17 +215,24 @@ class Game:
         c.under = []
         self.move(uid, "discard")
 
-    def deal_damage(self, uid, amount, source=None):
+    def deal_damage(self, uid, amount, source=None, ignore_resist=False):
         """Deal damage after Resist. Returns damage actually dealt."""
         from .abilities import prevent_damage
         c = self.c(uid)
         if c.zone != "play" or amount <= 0:
             return 0
-        amount = max(0, amount - self.resist(uid))
+        if not ignore_resist:
+            amount = max(0, amount - self.resist(uid))
         if amount > 0 and prevent_damage(self, uid):
             amount = 0
         c.damage += amount
         return amount
+
+    def put_damage(self, uid, n):
+        """Put damage counters (not "dealt": Resist and damage prevention don't apply)."""
+        c = self.c(uid)
+        if c.zone == "play" and n > 0:
+            c.damage += n
 
     def heal(self, uid, n):
         c = self.c(uid)
@@ -287,6 +297,8 @@ class Game:
         pl.discounts = []
         pl.chars_played = 0
         pl.inked = False
+        for q in self.players:
+            q.discarded_turn = 0
         for u in pl.play + pl.inkwell:
             c = self.c(u)
             if c.zone == "play" and not self.can_ready(u):
@@ -541,6 +553,7 @@ class Game:
         A.on_play(self, u)
         self.move(u, "discard")
         A.after_song(self, u)
+        A.on_action_played(self, p)
         self.state_check()
 
     def challenge(self, att, dfn):

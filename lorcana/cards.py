@@ -117,6 +117,22 @@ CARDS = {c.id: c for c in [
     C("10-DIS-6", "Mickey Mouse - Amber Champion", "character", "amber", 4, True, 2, 5, 1, ("Dreamborn", "Hero")),
     C("12-26", "Mickey Mouse - Expedition Leader", "character", "amber", 4, True, 2, 3, 2, ("Dreamborn", "Hero"), may_enter_exerted=True),
     C("9-P3-8", "Strength of a Raging Fire", "action", "steel", 3, True, song=True),
+    # ---------------- Worlds 2026 #1 Emerald/Amber "Circle of Life" (Jacob Frank) ----------------
+    # Stats and text from the Lorcast card database (api.lorcast.com), 2026-12-07.
+    C("13-85", "Aladdin - Doing His Part", "character", "emerald", 2, True, 3, 2, 1, ("Dreamborn", "Hero")),
+    C("12-79", "Lenny - Toy Binoculars", "character", "emerald", 3, True, 0, 2, 1, ("Storyborn", "Ally", "Toy")),
+    C("14-89", "Max Goof - Karaoke Star", "character", "emerald", 3, True, 1, 3, 1, ("Dreamborn", "Hero")),
+    C("9-75", "Max Goof - Rebellious Teen", "character", "emerald", 3, True, 2, 2, 1, ("Storyborn", "Hero")),
+    C("13-81", "Tod - Clever Fox", "character", "emerald", 3, True, 1, 2, 1, ("Storyborn", "Hero")),
+    C("11-77", "Chernabog - Unnatural Force", "character", "emerald", 5, False, 5, 4, 2, ("Storyborn", "Villain")),
+    C("14-88", "Don Karnage - Debonair Pirate", "character", "emerald", 6, False, 3, 6, 2, ("Dreamborn", "Villain", "Prince", "Pirate"), shift=4),
+    C("9-77", "Max Goof - Chart Topper", "character", "emerald", 6, True, 4, 5, 2, ("Floodborn", "Hero"), shift=4),
+    C("12-82", "Milo Thatch - Getting His Hands Dirty", "character", "emerald", 7, True, 5, 5, 3, ("Dreamborn", "Hero"), ward=True),
+    C("9-73", "Prince Phillip - Vanquisher of Foes", "character", "emerald", 9, True, 6, 6, 3, ("Floodborn", "Hero", "Prince"), shift=6, evasive=True),
+    C("11-94", "Strike a Good Match", "action", "emerald", 2, True, song=True),
+    C("10-97", "Malicious, Mean, and Scary", "action", "emerald", 3, True, song=True),
+    C("13-101", "To Wither a Flower", "action", "emerald", 4, False, song=True),
+    C("9-26", "Circle of Life", "action", "amber", 8, True, song=True, sing_together=8),
 ]}
 
 
