@@ -1,0 +1,17 @@
+Megatron {"kw": {"prune": false, "ink_frac": 1.0}} vs Optimus: Megatron scores 43.8% +/- 5.9 (paired, 60 blocks of 4) [naive +/- 6.3] over 240 games, avg 18.0 turns
+  by Megatron's deck: porfiry 35% (60), porfiry-v1 43% (60), amber-steel-worlds 70% (60), circle-of-life-worlds 27% (60)
+  by pairing (Megatron's edge, both sides played by both AIs):
+    amber-steel-worlds     vs amber-steel-worlds      62.5% +/- 21.0 (24 games)
+    amber-steel-worlds     vs circle-of-life-worlds   41.7% +/- 20.7 (24 games)
+    circle-of-life-worlds  vs circle-of-life-worlds   37.5% +/- 21.0 (24 games)
+    porfiry                vs amber-steel-worlds      62.5% +/- 11.0 (24 games)
+    porfiry                vs circle-of-life-worlds   37.5% +/- 11.0 (24 games)
+    porfiry                vs porfiry                 20.8% +/- 15.1 (24 games)
+    porfiry                vs porfiry-v1              45.8% +/- 23.4 (24 games)
+    porfiry-v1             vs amber-steel-worlds      50.0% +/- 17.9 (24 games)
+    porfiry-v1             vs circle-of-life-worlds   37.5% +/- 11.0 (24 games)
+    porfiry-v1             vs porfiry-v1              41.7% +/- 16.3 (24 games)
+
+real	12m57.040s
+user	50m7.282s
+sys	0m40.825s

@@ -11,7 +11,7 @@ from lorcana.decks import DECKS
 from lorcana.mulligan import HandModel, choose_bottom
 
 SHORT = {"porfiry": "Porfiry", "porfiry-v1": "Porfiry v1", "amber-steel-worlds": "Amber/Steel",
-         "lilo-stitch-songs": "Lilo & Stitch", "circle-of-life-worlds": "Circle of Life"}
+         "circle-of-life-worlds": "Circle of Life"}
 
 
 def keep_values(deck, opp, first, hands, rng):

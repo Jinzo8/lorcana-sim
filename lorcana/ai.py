@@ -1206,7 +1206,7 @@ def model_mulligan(policy, g, p, hand, blind=False):
 
 
 # --------------------------------------------------------------- simulation mulligan
-BLIND_POOL = ["amber-steel-worlds", "lilo-stitch-songs", "porfiry"]   # decks we might face in game 1
+BLIND_POOL = ["amber-steel-worlds", "porfiry"]   # decks we might face in game 1
 
 
 def mulligan_candidates(g, p, hand, heuristic):

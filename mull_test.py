@@ -11,7 +11,7 @@ from lorcana.opponent import update_prior
 
 BASE = {"all_challenges": True, "top_k": 6, "samples": 4, "feat": "all", "w": {"learned": 1}}
 NEW = dict(BASE, mull="model")
-DECKS_T = ["porfiry", "amber-steel-worlds", "lilo-stitch-songs", "circle-of-life-worlds"]
+DECKS_T = ["porfiry", "amber-steel-worlds", "circle-of-life-worlds"]
 
 
 def match(job):
