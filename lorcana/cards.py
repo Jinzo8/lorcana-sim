@@ -133,7 +133,18 @@ CARDS = {c.id: c for c in [
     C("10-97", "Malicious, Mean, and Scary", "action", "emerald", 3, True, song=True),
     C("13-101", "To Wither a Flower", "action", "emerald", 4, False, song=True),
     C("9-26", "Circle of Life", "action", "amber", 8, True, song=True, sing_together=8),
+    # ---------------- seen on duels.ink (advisor) ----------------
+    # DISCIPLINE AND STRENGTH {E}, 2 {I}: chosen character gets +2 {S} this turn; whenever they
+    # challenge another character this turn, you may draw a card. (Inkable not confirmed.)
+    C("9-134", "Medallion Weights", "item", "ruby", 2, True),
 ]}
+
+# Reprints: duels.ink ids of other printings of a card the sim already implements.
+# The advisor maps these to the sim's id so the card keeps its abilities.
+REPRINTS = {
+    "3-18": "9-21",     # Pluto - Friendly Pooch (Into the Inklands printing)
+    "4-132": "9-134",   # Medallion Weights (Ursula's Return printing)
+}
 
 
 def card(id) -> CardDef:

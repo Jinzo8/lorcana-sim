@@ -497,6 +497,13 @@ class Game:
                     pl.discounts = []
                 self.log(f"plays {d.full_name} for {cost}")
                 self.enter_play(u)
+            elif d.type == "item":
+                self.pay_ink(p, d.cost)
+                self.log(f"plays {d.full_name} for {d.cost}")
+                self.move(u, "play")
+                self.c(u).entered_turn = self.turn
+                A.on_play(self, u)
+                self.state_check()
             else:
                 self.pay_ink(p, d.cost)
                 self.log(f"plays {d.full_name} for {d.cost}")
@@ -595,4 +602,5 @@ class Game:
         dd = self.deal_damage(att, sd, source=dfn)
         self.log(f"{self.name(att)} challenges {self.name(dfn)}: deals {da}, takes {dd}")
         a.tmp.pop("challenging", None)
+        A.on_challenge(self, att)
         self.state_check()

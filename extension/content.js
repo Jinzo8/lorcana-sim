@@ -167,13 +167,14 @@
       const stale = busy || adviceStale ? " stale" : "";
       if (adviceStale && !busy) body += `<div class="muted">Last suggestion (the board has changed since):</div>`;
       body += `<div class="best${stale}">${esc(advice.best?.text)}</div>`;
+      if (advice.warnings && advice.warnings.length) body += `<div class="caution"><b>Low confidence.</b> ${advice.warnings.map(esc).join(" ")}</div>`;
       if (advice.race) body += `<div class="race">${esc(advice.race.text)}</div>`;
       if (advice.plan && advice.plan.length) body += `<div class="lbl">Suggested turn</div><ol>${advice.plan.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>`;
       if (advice.ranking && advice.ranking.length > 1) {
         body += `<details><summary>Other options</summary><table>${advice.ranking.slice(0, 10).map((r) =>
           `<tr><td>${r.score == null ? "" : esc(r.score)}</td><td>${esc(r.text)}</td></tr>`).join("")}</table></details>`;
       }
-      if (advice.unknown_cards && advice.unknown_cards.length) body += `<div class="warn">Cards the sim doesn't know yet (played as plain stand-ins): ${esc(advice.unknown_cards.join(", "))}</div>`;
+      if (advice.unknown_cards && advice.unknown_cards.length) body += `<div class="warn">Cards the sim doesn't know yet: ${esc(advice.unknown_cards.join(", "))}</div>`;
       if (s && !(s._meta && s._meta.activeKnown) && tracker.source === "generic") body += `<div class="warn">Couldn't tell whose turn it is from the game data; assuming yours.</div>`;
       if (advice.tips && advice.tips.length) body += `<details><summary>Deck tips (${esc(advice.my_deck)})</summary><ul>${advice.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`;
       if (advice.opp_deck_guess) body += `<div class="muted">Opponent looks like: ${esc(advice.opp_deck_guess)}</div>`;
@@ -185,6 +186,7 @@
   .hdr{cursor:move;padding:7px 10px;background:#2b2f4a;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;font-weight:600}
   .hdr button{background:none;border:0;color:#ccd;cursor:pointer;font-size:14px}
   .c{padding:8px 10px} .muted{color:#99a;font-size:11px} .err{color:#ff8a80} .warn{color:#ffd180;font-size:12px;margin-top:6px}
+  .caution{color:#ffab91;font-size:12px;border-left:3px solid #ff7043;padding:3px 6px;margin:4px 0;background:rgba(255,112,67,.08)}
   .best{font-size:16px;font-weight:700;color:#ffe082;margin:6px 0} .best.stale{opacity:.45} .note{color:#c5e1a5;margin:4px 0}
   .race{font-size:12px;color:#b3c7ff;margin-bottom:4px} ul{margin:4px 0 0 16px;padding:0;font-size:12px}
   .lbl{color:#aab;font-size:11px;text-transform:uppercase;margin-top:6px} ol{margin:4px 0 0 18px;padding:0}

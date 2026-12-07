@@ -20,7 +20,7 @@ JSON-Patch frames that update it. Mapped from a real replay (duels-replay-v1, De
 import gzip
 import json
 
-from lorcana.cards import CARDS
+from lorcana.cards import CARDS, REPRINTS
 
 KEYWORDS = {"bodyguard": "bodyguard", "evasive": "evasive", "rush": "rush", "ward": "ward",
             "support": "support", "reckless": "reckless", "alert": "alert"}
@@ -65,7 +65,7 @@ def to_state(snap):
 
     def note(c):
         cid = c.get("id")
-        if cid and cid not in CARDS and cid not in defs:
+        if cid and cid not in CARDS and cid not in REPRINTS and cid not in defs:
             defs[cid] = card_def(c)
         return cid
 
@@ -92,13 +92,15 @@ def to_state(snap):
     mine = {"lore": mp.get("lore", 0), "inked": inked and current == me_id, "ink_drops": mp.get("inkDrops", 0),
             "hand": [hand_card(c) for c in mp.get("hand") or []],
             "deck_count": mp.get("deckCount", 0),
-            "play": [field_card(c) for c in mp.get("field") or [] if c.get("type") in ("character", None)],
+            "play": [field_card(c) for c in mp.get("field") or [] if c.get("type") in ("character", None)]
+            + [field_card(c) for c in mp.get("items") or [] if c.get("id")],
             "discard": discard(mp), **ink(mp)}
     if mp.get("deckOrder"):
         mine["deck"] = list(mp["deckOrder"])          # exact remaining deck, top first
     theirs = {"lore": op.get("lore", 0), "inked": inked and current == opp_id, "ink_drops": op.get("inkDrops", 0),
               "hand_count": op.get("handCount", 0), "deck_count": op.get("deckCount", 0),
-              "play": [field_card(c) for c in op.get("field") or [] if c.get("type") in ("character", None)],
+              "play": [field_card(c) for c in op.get("field") or [] if c.get("type") in ("character", None)]
+            + [field_card(c) for c in op.get("items") or [] if c.get("id")],
               "discard": discard(op), **ink(op)}
     players = [None, None]
     players[idx[me_id]] = mine
@@ -113,8 +115,7 @@ def to_state(snap):
     prompts = [p for p in snap.get("pendingPrompts") or [] if p.get("player") == me_id]
     state = {"me": me, "active": idx.get(current, me), "first": idx.get(snap.get("firstPlayer"), 0),
              "turn": sim_turn(snap), "phase": phase, "players": players, "cards": defs,
-             "game_id": snap.get("id"),
-             "items_ignored": len(mp.get("items") or []) + len(op.get("items") or [])}
+             "game_id": snap.get("id")}
     if prompts:
         state["prompt"] = {"type": prompts[0].get("type"), "message": prompts[0].get("message"),
                            "source": prompts[0].get("sourceAbility")}
