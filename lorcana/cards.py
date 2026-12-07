@@ -72,6 +72,9 @@ CARDS = {c.id: c for c in [
     C("10-19", "Mowgli - Man Cub", "character", "amber", 2, True, 1, 2, 1, ("Storyborn", "Hero")),
     C("10-5", "Higgins - Undercover Officer", "character", "amber", 1, True, 2, 2, 1, ("Dreamborn", "Ally", "Detective")),
     C("12-11", "Hamm - Piggy Bank", "character", "amber", 2, True, 2, 3, 1, ("Storyborn", "Ally", "Toy")),
+    # seen live on duels.ink; stats from Lorcast, abilities not simulated yet
+    C("12-128", "Pterodactyl Janie Doll - Sid's Toy", "character", "ruby", 1, True, 1, 1, 1, ("Storyborn", "Ally", "Toy")),
+    C("12-119", "Babyhead - Leader of Sid's Toys", "character", "ruby", 4, False, 3, 3, 1, ("Storyborn", "Ally", "Toy")),
     C("10-217", "Daisy Duck - Ghost Finder", "character", "sapphire", 2, True, 2, 3, 1, ("Dreamborn", "Hero", "Detective"), support=True),
     C("10-207", "The Horseman Strikes!", "action", "amber", 3, True),
     C("10-137", "Judy Hopps - On the Case", "character", "sapphire", 3, True, 4, 3, 1, ("Storyborn", "Hero", "Detective")),
