@@ -15,7 +15,7 @@ _MODEL = None
 
 def _side(g, p):
     """p's half of the features, as a list in FEATURES order."""
-    from .ai import attackers, threatened   # late import (ai imports this module)
+    from .ai import _attackers, threatened   # late import (ai imports this module)
     pl = g.players[p]
     chars = g.chars(p)
     lore_board = 0; strength = 0; will = 0; ready = 0; at_risk = 0; evasive = 0; guard = 0; big = 0
@@ -31,8 +31,8 @@ def _side(g, p):
             ready += 1
         else:
             if atk is None:
-                atk = attackers(g, g.opp(p))
-            if threatened(g, u, atk):
+                atk = _attackers(g, g.opp(p))
+            if threatened(g, u, attackers=atk):
                 at_risk += lv + 0.25 * c.d.cost
         if g.has_evasive(u):
             evasive += lv

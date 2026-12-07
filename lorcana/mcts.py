@@ -76,10 +76,11 @@ def rehide(g, p, rng):
 class PlayoutPolicy:
     """Fast random policy used inside playouts. Optionally records the choices made while recording is on."""
 
-    def __init__(self, rng, weights=None, smart=True):
+    def __init__(self, rng, weights=None, smart=True, seat_w=None):
         self.rng = rng
         self.smart = smart
         self.w = weights or PLAYOUT_W
+        self.seat_w = seat_w or {}   # {player: weights} overrides for one seat (e.g. the searcher's deny style)
         self.record = None        # list of (kind, ordinal, option key) while a root action resolves
         self._ord = {}
 
@@ -87,7 +88,7 @@ class PlayoutPolicy:
         return []
 
     def choose_action(self, g, p, actions):
-        w = self.w
+        w = self.seat_w.get(p, self.w)
         if not g.players[p].inked:
             inks = [a for a in actions if a[0] == "ink"]
             if inks and self.rng.random() < 0.85:
@@ -145,7 +146,7 @@ def challenge_factor(g, att, dfn, cache=None):
     return 0.15 if dies else 0.4
 
 
-def playout(h, p, pol, horizon=None, board=0.0):
+def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
     """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1]."""
     h.policies = [pol, pol]
     start = h.turn
@@ -156,15 +157,16 @@ def playout(h, p, pol, horizon=None, board=0.0):
             h.take_turn()
     except GameOver:
         pass
-    return score(h, p, board)
+    return score(h, p, board, deny)
 
 
-def score(h, p, board=0.0):
+def score(h, p, board=0.0, deny=1.0):
+    """deny: weight of the opponent's lore (and board lore) against p's own; above 1 = keep their lore low."""
     if h.ended:
         return 0.5 if h.winner is None else (1.0 if h.winner == p else 0.0)
-    lead = h.players[p].lore - h.players[1 - p].lore
+    lead = h.players[p].lore - deny * h.players[1 - p].lore
     if board:
-        lead += board * (board_lore(h, p) - board_lore(h, 1 - p))
+        lead += board * (board_lore(h, p) - deny * board_lore(h, 1 - p))
     return 0.5 + 0.5 * math.tanh(lead / 6.0)
 
 
@@ -184,7 +186,13 @@ class MCTSPolicy:
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
-                 **_ignored):
+                 deny=1.0, my_weights=None, root_bonus=None, **_ignored):
+        # "deny lore" style: deny > 1 weighs the opponent's lore more than its own; my_weights changes only
+        # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
+        # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
+        self.deny = deny
+        self.my_w = dict(PLAYOUT_W, **my_weights) if my_weights else None
+        self.root_bonus = root_bonus or {}
         self.mull = mull   # "duels-hand" (default) | "duels" (real players' keeps, per card) | "playouts" | "duels+playouts" (adds that hand as a candidate)
         self.prune, self.prune_min, self.z, self.eps, self.ink_frac = prune, prune_min, z, eps, ink_frac
         self.smart, self.board = smart, board
@@ -226,6 +234,7 @@ class MCTSPolicy:
             while len(seeds) <= k:
                 seeds.append(self.rng.random())
             r, rec = self._simulate(g, p, actions[i], seeds[k])
+            r += self.root_bonus.get(actions[i][0], 0.0)
             used += 1
             tot[i] += r
             cnt[i] += 1
@@ -266,7 +275,7 @@ class MCTSPolicy:
         rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
         rehide(h, p, rng)
-        pol = PlayoutPolicy(rng, self.pw, self.smart)
+        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None)
         h.policies = [pol, pol]
         rec = []
         try:
@@ -284,10 +293,10 @@ class MCTSPolicy:
                     h.do(nxt)
                 h.end_turn()
         except GameOver:
-            return score(h, p, self.board), rec
+            return score(h, p, self.board, self.deny), rec
         finally:
             pol.record = None
-        return playout(h, p, pol, self.horizon, self.board), rec
+        return playout(h, p, pol, self.horizon, self.board, self.deny), rec
 
     # --------------------------------------------------------------- choices inside effects
     def choose(self, g, p, kind, options, info):
@@ -363,7 +372,8 @@ class MCTSPolicy:
                     pl.hand.append(u)
                     h.c(u).zone = "hand"
                 rehide(h, p, rng)
-                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart), self.horizon, self.board)
+                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None),
+                             self.horizon, self.board, self.deny)
             self.stats["playouts"] += len(seeds)
             if v > best_v:
                 best, best_v = back, v
