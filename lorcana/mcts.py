@@ -1,4 +1,5 @@
-"""MCTSPolicy: an independent rival AI, built only on the rules engine.
+"""MCTSPolicy ("Megatron"): an independent rival AI, built only on the rules engine.
+The existing LookaheadPolicy in ai.py is "Optimus".
 
 Why it exists: the main AI (ai.py, LookaheadPolicy) has only ever been measured against itself, so flaws
 it shares with itself stay hidden. This player shares none of its logic. It does not import ai.py: no
@@ -7,8 +8,10 @@ evaluation function, no weights, no card lists, no deck-specific rules, no effec
 How it plays (determinized flat Monte Carlo search with UCB1 at the root):
 - At every decision it has the engine's legal actions. For each playout it copies the game, re-deals
   what it can't see (the opponent's hand from their hand + deck, and its own deck order), takes one
-  root action, then lets a light random playout policy finish the game (all turns, both players).
-  The playout result is win 1, draw 0.5, loss 0. UCB1 spreads the playout budget over root actions,
+  root action, then lets a light random playout policy play on for `horizon` more turns (both
+  players). The playout scores 1 for a win, 0 for a loss, 0.5 for a draw; if the game hasn't ended,
+  0.5 + 0.5 * tanh(lead / 6), where lead = lore lead + board * (lore your characters in play can
+  quest for, minus theirs). Both numbers come straight from the rules engine. UCB1 spreads the playout budget over root actions,
   and the action with the most playouts is played.
 - Choices inside effects (targets, "may" effects, discards, modes): the playouts of each root action
   make these choices at random and remember which option led to which result, so when the chosen
@@ -17,20 +20,25 @@ How it plays (determinized flat Monte Carlo search with UCB1 at the root):
   out to the end of the game from the same shuffles, and the best-scoring one is kept.
 
 The playout policy only knows the rules: ink a card if it hasn't, then pick a random legal action, with
-weights by action type only (a play is likelier than ending the turn). It never looks at card text.
+weights by action type (questing and playing cards are likelier than ending the turn), and challenges
+weighted by plain strength/willpower arithmetic (one that banishes the defender and survives is likelier).
+It never looks at card text or card names.
 
-Options (all optional): iters (playouts per decision, default 160), c (UCB1 exploration, 0.7),
-horizon (stop playouts after this many turns and score the lore lead instead of playing to the end;
-default None = play to the end), mull_iters (playouts per mulligan candidate, 24),
-weights (dict of playout weights per action type).
+Options (all optional): iters (playouts per decision, default 250), c (UCB1 exploration, 0.7),
+horizon (turns a playout runs past the current one, default 4; None = play to the end of the game),
+board (weight of board lore in the score, 1.0), mull_iters (playouts per mulligan candidate, 24),
+weights (playout weights per action type), smart (challenge arithmetic in playouts, True).
+
+Tuning (60-game screens vs Optimus, every deck pairing): full random playouts 8%; horizon 4 22%;
++ quest-heavy playouts and board lore 32%; 250 playouts instead of 100 37%.
 """
 import math
 import random
 
 from .engine import GameOver
 
-PLAYOUT_W = {"ink": 30.0, "play": 8.0, "shift": 8.0, "sing": 6.0, "quest": 6.0, "challenge": 3.0,
-             "move": 1.5, "boost": 2.0, "end": 1.0}
+PLAYOUT_W = {"ink": 30.0, "play": 8.0, "shift": 8.0, "sing": 6.0, "quest": 15.0, "challenge": 3.0,
+             "move": 1.5, "boost": 2.0, "end": 0.5}
 OTHER_W = 2.0   # activated abilities and anything else
 
 
@@ -152,8 +160,8 @@ def board_lore(h, q):
 class MCTSPolicy:
     name = "mcts"
 
-    def __init__(self, seed=None, w=None, iters=160, c=0.7, horizon=None, mull_iters=24, weights=None,
-                 smart=True, board=0.0, **_ignored):
+    def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
+                 smart=True, board=1.0, **_ignored):
         self.smart, self.board = smart, board
         self.rng = random.Random(seed)
         self.iters, self.c, self.horizon = iters, c, horizon

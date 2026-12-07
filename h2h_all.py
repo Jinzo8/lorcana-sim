@@ -2,6 +2,7 @@
 
 python h2h_all.py NEW OLD --games 800
 python h2h_all.py NEW OLD --target 3 --games 2000     # stop once the 95% interval is within +/-3 points
+python h2h_all.py megatron optimus --games 240        # the independent rival (Megatron) vs the main AI (Optimus)
 Each config: {"ai": "lookahead"|"greedy"|"mcts", "kw": {policy options}, "w": {evaluation weights} | "base" | "path.json"}.
 (Default weights come from lorcana/eval_weights.json; "base" = the PR #2 hand-picked set.)
 
@@ -20,6 +21,9 @@ from lorcana.engine import Game
 from lorcana.mcts import MCTSPolicy
 
 AIS = {"greedy": GreedyPolicy, "lookahead": LookaheadPolicy, "mcts": MCTSPolicy}
+# nicknames: Optimus = the main look-ahead AI, Megatron = the independent Monte Carlo rival (lorcana/mcts.py)
+AIS["optimus"], AIS["megatron"] = LookaheadPolicy, MCTSPolicy
+ALIASES = {"optimus": {"ai": "optimus"}, "megatron": {"ai": "megatron"}}
 A = None
 NAMES = list(DECKS)
 PAIRS = list(itertools.combinations(NAMES, 2)) + [(n, n) for n in NAMES]
@@ -34,6 +38,18 @@ def weights(w):
     return w
 
 
+def config(s):
+    """A JSON config, or a nickname: optimus / megatron."""
+    return dict(ALIASES[s.lower()]) if s.lower() in ALIASES else json.loads(s)
+
+
+def ai_name(s):
+    c = config(s)
+    nick = {"optimus": "Optimus", "lookahead": "Optimus", "megatron": "Megatron", "mcts": "Megatron"}.get(c.get("ai", "lookahead"))
+    extra = {k: v for k, v in c.items() if k != "ai"}
+    return nick + (" " + json.dumps(extra) if extra and nick else "") if nick else s
+
+
 def make(cfg, seed):
     return AIS[cfg.get("ai", "lookahead")](seed, w=weights(cfg.get("w")), **cfg.get("kw", {}))
 
@@ -41,7 +57,7 @@ def make(cfg, seed):
 def one(i):
     if A.only:
         PAIRS[:] = [x for x in PAIRS if A.only in x]
-    new, old = json.loads(A.new), json.loads(A.old)
+    new, old = config(A.new), config(A.old)
     block, k = divmod(i, 4)
     da, db = PAIRS[block % len(PAIRS)]
     new_seat, first = k % 2, k // 2
@@ -79,19 +95,19 @@ def summarize(r):
 
 def report(r, label):
     m, paired, naive, nb = summarize(r)
-    print(f"new {A.new} vs old {A.old}: new scores {100*m:.1f}% +/- {100*paired:.1f} (paired, {nb} blocks of 4)"
+    print(f"{ai_name(A.new)} vs {ai_name(A.old)}: {ai_name(A.new).split()[0]} scores {100*m:.1f}% +/- {100*paired:.1f} (paired, {nb} blocks of 4)"
           f" [naive +/- {100*naive:.1f}] over {len(r)} games, avg {sum(x['turns'] for x in r)/len(r):.1f} turns{label}",
           flush=True)
     by = defaultdict(list)
     for x in r:
         by[x["new_deck"]].append(x["score"])
-    print("  by new AI's deck: " + ", ".join(f"{d} {100*sum(v)/len(v):.0f}% ({len(v)})" for d, v in by.items()))
+    print(f"  by {ai_name(A.new).split()[0]}'s deck: " + ", ".join(f"{d} {100*sum(v)/len(v):.0f}% ({len(v)})" for d, v in by.items()))
     # per deck pairing: the new AI's score over whole blocks, where both AIs played both sides of the pairing,
     # so deck strength cancels and what is left is the AI difference in that matchup
     mu = defaultdict(lambda: defaultdict(list))
     for x in r:
         mu[tuple(x["pair"])][x["block"]].append(x["score"])
-    print("  by pairing (new AI's edge, both sides played by both AIs):")
+    print(f"  by pairing ({ai_name(A.new).split()[0]}'s edge, both sides played by both AIs):")
     for pair, blocks in sorted(mu.items()):
         full = [sum(v) / 4 for v in blocks.values() if len(v) == 4]
         if full:
