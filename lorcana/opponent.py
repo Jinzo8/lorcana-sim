@@ -33,8 +33,8 @@ def _log_choose(n, k):
     return lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1)
 
 
-def deck_posterior(seen, decks):
-    """P(deck | seen cards), uniform prior, multivariate-hypergeometric likelihood. A deck that can't
+def deck_posterior(seen, decks, prior=None):
+    """P(deck | seen cards); prior = P(deck) from earlier games of the match (default uniform); multivariate-hypergeometric likelihood. A deck that can't
     contain the seen cards gets a tiny floor so an off-list card doesn't zero everything."""
     s = Counter(seen)
     n_seen = sum(s.values())
@@ -45,19 +45,21 @@ def deck_posterior(seen, decks):
         lp = sum(_log_choose(cnt.get(c, 0), min(k, cnt.get(c, 0))) for c, k in s.items())
         lp -= _log_choose(len(lst), n_seen - miss)
         lp += miss * log(1e-4)
+        if prior is not None:
+            lp += log(max(prior.get(name, 0.0), 1e-9))
         logs[name] = lp
     m = max(logs.values())
     z = sum(exp(v - m) for v in logs.values())
     return {k: exp(v - m) / z for k, v in logs.items()}
 
 
-def infer_hidden(g, p, rng, decks):
+def infer_hidden(g, p, rng, decks, prior=None):
     """Rewrite the opponent's hidden cards (unknown hand + deck) in the clone g as a draw from the
     inferred decklist minus what p has seen."""
     o = g.opp(p)
     op = g.players[o]
     seen = seen_cards(g, o)
-    post = deck_posterior(seen, decks)
+    post = deck_posterior(seen, decks, prior)
     r, acc, name = rng.random(), 0.0, None
     for k, v in post.items():
         acc += v
@@ -74,3 +76,9 @@ def infer_hidden(g, p, rng, decks):
         c.def_id = cid
         c.d = cdef(cid)
     return name, post[name]
+
+
+def update_prior(g, p, decks, prior=None):
+    """After a game of a match: what p now believes about the opponent's deck, for the next game
+    (a real player remembers the cards they saw)."""
+    return deck_posterior(seen_cards(g, g.opp(p)), decks, prior)

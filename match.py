@@ -17,13 +17,19 @@ import time
 from lorcana.ai import LookaheadPolicy
 from lorcana.decks import DECKS, validate
 from lorcana.engine import Game
+from lorcana.opponent import update_prior
+
+MEMORY = True   # players remember the opponent's deck from earlier games of the match (--no-memory turns off)
 
 BASE_KW = {"all_challenges": True, "top_k": 6, "samples": 4, "feat": "all"}
 DECK_KW = {"circle-of-life-worlds": {"w": {"race": 5.5}}}   # tuned in the Circle of Life thread
 
 
 def kw_for(deck):
-    return dict(BASE_KW, **DECK_KW.get(deck, {}))
+    kw = dict(BASE_KW)
+    for k, v in DECK_KW.get(deck, {}).items():
+        kw[k] = dict(kw.get(k) or {}, **v) if k == "w" else v
+    return kw
 
 
 def default_plan():
@@ -36,12 +42,17 @@ def default_plan():
     return plan
 
 
-def play_game(deck_a, deck_b, first, seed):
-    g = Game([DECKS[deck_a], DECKS[deck_b]],
-             [LookaheadPolicy(seed * 31 + 1, **kw_for(deck_a)), LookaheadPolicy(seed * 31 + 2, **kw_for(deck_b))],
-             seed=seed, first=first)
+def play_game(deck_a, deck_b, first, seed, priors=None):
+    pols = [LookaheadPolicy(seed * 31 + 1, **kw_for(deck_a)), LookaheadPolicy(seed * 31 + 2, **kw_for(deck_b))]
+    if priors is not None:
+        for p in (0, 1):
+            pols[p].deck_prior = priors[p]
+    g = Game([DECKS[deck_a], DECKS[deck_b]], pols, seed=seed, first=first)
     g.track = {}
     w = g.play_game()
+    if priors is not None:
+        for p in (0, 1):
+            priors[p] = update_prior(g, p, DECKS, priors[p])
     t = g.track
     return {
         "first": first, "winner": w, "turns": g.turn, "seed": seed,
@@ -63,8 +74,9 @@ def play_match(args):
     first = rng.randrange(2)
     wins = [0, 0]
     games = []
+    priors = [None, None] if MEMORY else None
     while max(wins) < 2:
-        r = play_game(deck_a, deck_b, first, seed * 10 + len(games))
+        r = play_game(deck_a, deck_b, first, seed * 10 + len(games), priors)
         games.append(r)
         w = r["winner"]
         if w is None:          # draw (rare): replay with the same first player
@@ -84,7 +96,13 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     ap.add_argument("--out", required=True)
+    ap.add_argument("--no-memory", action="store_true", help="players forget the opponent's deck between games")
+    ap.add_argument("--learned", action="store_true", help="use the learned win-probability eval")
     a = ap.parse_args()
+    global MEMORY
+    MEMORY = not a.no_memory
+    if a.learned:
+        BASE_KW["w"] = {"learned": 1}
     if a.pairs:
         plan = [tuple(p.split(":")) for p in a.pairs.split(",") for _ in range(a.matches)]
     else:
