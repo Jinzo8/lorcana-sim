@@ -1,0 +1,18 @@
+Optimus {"kw": {"mull": "blend", "mull_lam": 0.01} (run as mull=duels on the pre-rebase branch)} vs Megatron {"kw": {"mull_prior": 0}}: Optimus scores 65.8% +/- 9.3 (paired, 19 blocks of 4) [naive +/- 11.2] over 76 games, avg 18.6 turns
+  by Optimus's deck: porfiry 60% (20), porfiry-v1 64% (14), amber-steel-worlds 86% (14), circle-of-life-worlds 64% (14), detectives-worlds 57% (14)
+  by pairing (Optimus's edge, both sides played by both AIs):
+    amber-steel-worlds     vs amber-steel-worlds      50.0% +/-  nan (4 games)
+    amber-steel-worlds     vs circle-of-life-worlds   50.0% +/-  nan (4 games)
+    amber-steel-worlds     vs detectives-worlds       75.0% +/-  nan (4 games)
+    circle-of-life-worlds  vs circle-of-life-worlds  100.0% +/-  nan (4 games)
+    circle-of-life-worlds  vs detectives-worlds       50.0% +/-  nan (4 games)
+    detectives-worlds      vs detectives-worlds       50.0% +/-  nan (4 games)
+    porfiry                vs amber-steel-worlds      62.5% +/- 24.5 (8 games)
+    porfiry                vs circle-of-life-worlds   87.5% +/- 24.5 (8 games)
+    porfiry                vs detectives-worlds       87.5% +/- 24.5 (8 games)
+    porfiry                vs porfiry                 75.0% +/-  nan (4 games)
+    porfiry                vs porfiry-v1              37.5% +/- 24.5 (8 games)
+    porfiry-v1             vs amber-steel-worlds      75.0% +/-  nan (4 games)
+    porfiry-v1             vs circle-of-life-worlds   75.0% +/-  nan (4 games)
+    porfiry-v1             vs detectives-worlds       50.0% +/-  nan (4 games)
+    porfiry-v1             vs porfiry-v1              50.0% +/-  nan (4 games)

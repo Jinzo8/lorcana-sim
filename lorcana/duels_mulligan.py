@@ -68,3 +68,39 @@ def choose_bottom(hand_ids, deck, on_play, cut=0.5):
         if s is not None and s < cut:
             back.append(i)
     return back
+
+
+# ------------------------------------------------------------------ fallback: the public archetype panel
+PANEL_PATH = os.path.join(os.path.dirname(__file__), "data", "duels_panel.json")
+
+
+@lru_cache(maxsize=1)
+def _panel():
+    with open(PANEL_PATH) as f:
+        return json.load(f)["archetypes"]
+
+
+def panel_bottom(hand_ids, deck_ids, cut=0.5):
+    """For decks with no entry in duels_openers.json: indices of hand cards to bottom using the ~15 cards
+    per archetype shown on the public duels.ink archetype pages (data/duels_panel.json, read by hand).
+    The archetype is the one whose listed cards overlap the decklist most (5+ cards, else None).
+    A 2nd copy uses players' keep-both rate. Cards not listed are kept."""
+    from collections import Counter
+    from .cards import CARDS
+    full = lambda c: CARDS[c].name + (" - " + CARDS[c].version if CARDS[c].version else "")
+    names = {full(c) for c in set(deck_ids)}
+    arch = max(_panel().values(), key=lambda a: len(names & set(a["cards"])))
+    if len(names & set(arch["cards"])) < 5:
+        return None
+    back, seen = [], Counter()
+    for i in sorted(range(len(hand_ids)), key=lambda i: CARDS[hand_ids[i]].cost):
+        st = arch["cards"].get(full(hand_ids[i]))
+        seen[hand_ids[i]] += 1
+        if not st:
+            continue
+        p1 = st.get("keep1", st.get("keep"))
+        p = p1 if seen[hand_ids[i]] == 1 else (st["keep2"] / max(p1, .05) if "keep2" in st else .3 * p1) \
+            if seen[hand_ids[i]] == 2 else .1
+        if p + st.get("delta", 0.0) / 100 < cut:
+            back.append(i)
+    return sorted(back)
