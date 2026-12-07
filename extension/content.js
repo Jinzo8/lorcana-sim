@@ -2,12 +2,13 @@
 // asks the local advice server for a move, shows it, and logs the game for later learning.
 // It only reads the page; it never clicks or sends game actions.
 (() => {
-  if (window.top !== window && !location.href.includes("duels.ink")) return;
+  if (window.top !== window) return;   // one overlay per tab (hook.js still runs in frames)
   const A = globalThis.LorcanaAdapter;
   const tracker = new A.Tracker();
   const frames = [];          // capture buffer (for mapping duels.ink's format)
   const MAX_FRAMES = 20000;
-  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false };
+  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true };
+  let flagOpen = false, flagNote = "", flagMsg = "";
   let lastState = null, lastKey = "", lastAdviceKey = "", gameId = null, busy = false, advice = null, error = "";
   let decks = [];
 
@@ -45,43 +46,64 @@
     return (m ? m[1] : "game") + "-" + new Date().toISOString().replace(/[:.]/g, "-");
   }
 
+  // drop images and card text before sending a duels.ink snapshot to the local server
+  const HEAVY = new Set(["imageUrl", "imageSmallUrl", "flavorText", "rulesText", "foil", "tcgplayer", "franchises",
+    "specialAbilities", "preferences", "playerRanks", "triggerBagView"]);
+  const slim = (snap) => JSON.parse(JSON.stringify(snap, (k, v) => (HEAVY.has(k) ? undefined : v)));
+  const wire = (s) => (s.duels ? { duels: slim(s.duels) } : s);
+
   function onState(s, source) {
     const prev = lastState;
     const lore = (x) => x.players.reduce((a, p) => a + (p.lore || 0), 0);
-    if (!gameId || (prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn)))) {
+    const sid = s._meta && s._meta.gameId;
+    if (sid && sid !== (prev && prev._meta && prev._meta.gameId)) {
+      if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: wire(prev) });
+      gameId = sid;
+      advice = null;
+      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings });
+    } else if (!sid && (!gameId || (prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn))))) {
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: prev });
       gameId = newGameId();
       api("/log", { game_id: gameId, type: "start", url: location.href, source, settings });
     }
-    const key = JSON.stringify(s);
+    const key = JSON.stringify(s.duels ? slim(s.duels) : s);
     if (key === lastKey) return;
     lastKey = key;
     lastState = s;
-    api("/log", { game_id: gameId, type: "snapshot", state: s });
-    if (s._meta && (s._meta.ended || s._meta.winner !== undefined)) {
-      api("/log", { game_id: gameId, type: "result", winner: s._meta.winner ?? null, me: s.me, state: s });
+    if (advice) adviceStale = true;
+    const ended = s._meta && (s._meta.ended || s._meta.winner !== undefined);
+    if (!loggedResult) api("/log", { game_id: gameId, type: "snapshot", ...(s.duels ? { duels: JSON.parse(key) } : { state: s }) });
+    if (ended && !loggedResult) {
+      loggedResult = true;
+      api("/log", { game_id: gameId, type: "result", winner: s._meta.winner ?? null, me: s.me });
     }
+    if (!ended) loggedResult = false;
     render();
-    if (settings.auto && s.active === s.me) requestAdvice();
+    const mine = s.phase === "mulligan" || (s.phase !== "wait" && s.phase !== "finished" && s.active === s.me && !(s._meta && s._meta.prompt));
+    if (settings.auto && mine) requestAdvice();
   }
+  let loggedResult = false;
 
   // ---------------------------------------------------------------- advice
   async function requestAdvice(force) {
     if (!lastState) return;
-    const body = { ...lastState, game_id: gameId };
+    const body = { ...wire(lastState), game_id: gameId };
     if (settings.myDeck) body.my_deck = settings.myDeck;
     if (settings.oppDeck) body.opp_deck = settings.oppDeck;
     if (settings.me !== "auto") body.me = Number(settings.me);
     const key = JSON.stringify(body);
     if (!force && key === lastAdviceKey) return;
-    if (busy) { setTimeout(() => requestAdvice(force), 300); return; }
+    if (busy) { pending = true; return; }
     busy = true; error = ""; render();
+    const forState = lastKey;
     const r = await api("/advise", body);
     busy = false;
     lastAdviceKey = key;
-    if (r.ok) advice = r.data; else error = (r.data && r.data.error) || r.error || "advice failed";
+    if (r.ok) { advice = r.data; adviceFor = key; adviceStale = forState !== lastKey; } else error = (r.data && r.data.error) || r.error || "advice failed";
     render();
+    if (pending) { pending = false; requestAdvice(); }   // the game moved on while we were thinking
   }
+  let pending = false, adviceFor = "", adviceStale = false;
 
   function downloadCapture() {
     const blob = new Blob([JSON.stringify({ url: location.href, captured: new Date().toISOString(),
@@ -133,41 +155,88 @@
     if (!ensureHost()) { document.addEventListener("DOMContentLoaded", render, { once: true }); return; }
     const s = lastState;
     const status = s
-      ? `Game read (${esc(tracker.source || "test")}) · turn ${esc(s.turn ?? "?")} · lore ${s.players[s.me].lore}–${s.players[1 - s.me].lore} · ${s.active === s.me ? "<b>your turn</b>" : "opponent's turn"}`
+      ? `Game read (${esc(tracker.source || "test")}) · turn ${esc(s.turn ?? "?")} · lore ${s.players[s.me].lore}–${s.players[1 - s.me].lore} · ${
+          s.phase === "finished" ? "game over" : s.phase === "mulligan" ? "<b>your mulligan</b>" : s.phase === "wait" ? "opponent's mulligan"
+          : s._meta && s._meta.prompt ? "<b>finish your choice</b>" : s.active === s.me ? "<b>your turn</b>" : "opponent's turn"}`
       : frames.length ? `Watching traffic (${frames.length} frames), no game state recognised yet` : "Waiting for a game…";
     let body = "";
     if (busy) body += `<div class="muted">Thinking…</div>`;
     if (error) body += `<div class="err">${esc(error)}</div>`;
-    if (advice && !busy) {
-      body += `<div class="best">${esc(advice.best?.text)}</div>`;
+    if (s && s._meta && s._meta.prompt) body += `<div class="note">Finish the choice on screen first.</div>`;
+    else if (s && s.phase !== "mulligan" && s.active !== s.me && s.phase !== "finished") body += `<div class="note">Opponent's turn: next suggestion when your turn starts.</div>`;
+    if (advice) {
+      const stale = busy || adviceStale ? " stale" : "";
+      if (adviceStale && !busy) body += `<div class="muted">Last suggestion (the board has changed since):</div>`;
+      body += `<div class="best${stale}">${esc(advice.best?.text)}</div>`;
+      const md = advice.mulligan_detail;
+      if (md && md.cards) {
+        body += `<div class="lbl">Card by card (${md.going_first ? "you go first" : "you go second"})</div><table class="mull">${md.cards.map((c) =>
+          `<tr><td class="${c.keep ? "keep" : "back"}">${c.keep ? "Keep" : "Put back"}</td><td><b>${esc(c.name)}</b><div class="why">${esc(c.reason)}</div></td></tr>`).join("")}</table>`;
+        if (md.options && md.options.length) {
+          body += `<div class="lbl">Other choices (estimated win chance)</div><table>${md.options.map((o, i) =>
+            `<tr${i === 0 ? ' class="pick"' : ""}><td>${esc(o.pct)}%</td><td>${esc(o.text)}${i === 0 ? " ← suggested" : ""}</td></tr>`).join("")}`
+            + (md.options.some((o) => o.text === "Keep all 7") ? "" : `<tr><td>${esc(md.keep_all_pct)}%</td><td>Keep all 7</td></tr>`) + `</table>`
+            + `<div class="muted">Choices within about 1% of each other are close calls: pick whichever fits your read of the matchup.</div>`;
+        }
+      }
+      if (advice.warnings && advice.warnings.length) body += `<div class="caution"><b>Low confidence.</b> ${advice.warnings.map(esc).join(" ")}</div>`;
+      if (advice.race) body += `<div class="race">${esc(advice.race.text)}</div>`;
       if (advice.plan && advice.plan.length) body += `<div class="lbl">Suggested turn</div><ol>${advice.plan.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>`;
+      if (advice.thinking && advice.thinking.length) {
+        body += `<details class="think" ${settings.thinking ? "open" : ""} id="thinkBox"><summary>What I'm thinking <span class="muted">(live reasoning for this position)</span></summary><ul>${advice.thinking.map((t) =>
+          `<li><b>${esc(t.topic)}:</b> ${esc(t.text)}</li>`).join("")}</ul></details>`;
+      }
       if (advice.ranking && advice.ranking.length > 1) {
         body += `<details><summary>Other options</summary><table>${advice.ranking.slice(0, 10).map((r) =>
           `<tr><td>${r.score == null ? "" : esc(r.score)}</td><td>${esc(r.text)}</td></tr>`).join("")}</table></details>`;
       }
-      if (advice.unknown_cards && advice.unknown_cards.length) body += `<div class="warn">Cards the sim doesn't know yet (played as plain stand-ins): ${esc(advice.unknown_cards.join(", "))}</div>`;
+      if (advice.unknown_cards && advice.unknown_cards.length) body += `<div class="warn">Cards the sim doesn't know yet: ${esc(advice.unknown_cards.join(", "))}</div>`;
       if (s && !(s._meta && s._meta.activeKnown) && tracker.source === "generic") body += `<div class="warn">Couldn't tell whose turn it is from the game data; assuming yours.</div>`;
+      if (advice.matchup_tips && advice.matchup_tips.length) {
+        body += `<details class="tips" ${settings.tips ? "open" : ""} id="tipsBox"><summary>Matchup tips <span class="muted">(learned from sims: ${esc(advice.my_deck || "?")}${advice.opp_deck ? " vs " + esc(advice.opp_deck) : ""})</span></summary><ul>${advice.matchup_tips.map((t) =>
+          `<li><b>${esc(t.topic)}:</b> ${esc(t.text)}</li>`).join("")}</ul></details>`;
+      }
+      if (advice.opp_deck_guess) body += `<div class="muted">Opponent looks like: ${esc(advice.opp_deck_guess)}</div>`;
       body += `<div class="muted">${esc(advice.ms ?? "")} ms</div>`;
     }
+    const active = shadow.activeElement;
+    const hadFocus = active && active.id === "flagNote";
+    const caret = hadFocus ? active.selectionStart : 0;
+    const scrollTop = shadow.querySelector(".box")?.scrollTop || 0;
+    host.style.setProperty("--z", settings.scale || 1);
     shadow.innerHTML = `
 <style>
-  .box{font:13px/1.35 system-ui,sans-serif;color:#eee;background:rgba(20,22,35,.94);border:1px solid #556;border-radius:10px;width:330px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  .box{font:14px/1.4 system-ui,sans-serif;color:#eee;background:rgba(20,22,35,.95);border:1px solid #556;border-radius:10px;width:400px;max-height:calc(100vh / var(--z) - 30px);overflow-y:auto;box-shadow:0 6px 24px rgba(0,0,0,.5);zoom:var(--z)}
   .hdr{cursor:move;padding:7px 10px;background:#2b2f4a;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;font-weight:600}
-  .hdr button{background:none;border:0;color:#ccd;cursor:pointer;font-size:14px}
+  .hdr button{background:none;border:0;color:#ccd;cursor:pointer;font-size:14px;margin-left:4px}
+  .mull td{padding:3px 4px;border-top:1px solid #33395a} .mull td:first-child{font-weight:700;white-space:nowrap;text-align:left}
+  .keep{color:#a5d6a7!important} .back{color:#ef9a9a!important} .why{color:#bbc;font-size:12px}
+  tr.pick td{color:#ffe082} .think{margin-top:6px;border-left:3px solid #7e8cff;padding:2px 8px;background:rgba(126,140,255,.08)}
+  .think summary{font-weight:700;color:#c5cae9;cursor:pointer} .think li,.tips li{margin:3px 0}
+  .tips{margin-top:6px;border-left:3px solid #66bb6a;padding:2px 8px;background:rgba(102,187,106,.08)}
+  .tips summary{font-weight:700;color:#c8e6c9;cursor:pointer}
+  button.flag{background:#4a2f33;border-color:#7a4a50} .flagbox textarea{width:100%;box-sizing:border-box;background:#1b1e2e;color:#eee;border:1px solid #556;border-radius:5px;font:13px system-ui;margin-top:4px}
   .c{padding:8px 10px} .muted{color:#99a;font-size:11px} .err{color:#ff8a80} .warn{color:#ffd180;font-size:12px;margin-top:6px}
-  .best{font-size:16px;font-weight:700;color:#ffe082;margin:6px 0}
+  .caution{color:#ffab91;font-size:12px;border-left:3px solid #ff7043;padding:3px 6px;margin:4px 0;background:rgba(255,112,67,.08)}
+  .best{font-size:18px;font-weight:700;color:#ffe082;margin:6px 0} .best.stale{opacity:.45} .note{color:#c5e1a5;margin:4px 0}
+  .race{font-size:12px;color:#b3c7ff;margin-bottom:4px} ul{margin:4px 0 0 16px;padding:0;font-size:13px}
   .lbl{color:#aab;font-size:11px;text-transform:uppercase;margin-top:6px} ol{margin:4px 0 0 18px;padding:0}
   table{font-size:12px;border-collapse:collapse} td{padding:1px 4px;vertical-align:top} td:first-child{color:#99a;text-align:right}
   .row{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap} select,button.b{background:#33395a;color:#eee;border:1px solid #556;border-radius:5px;padding:2px 6px;font-size:12px}
   button.b{cursor:pointer} label{font-size:12px;color:#ccd}
 </style>
 <div class="box">
-  <div class="hdr"><span>Lorcana advisor</span><button id="col">${settings.collapsed ? "▸" : "▾"}</button></div>
+  <div class="hdr"><span>Lorcana advisor</span><span><button id="smaller" title="Smaller text">A−</button><button id="bigger" title="Bigger text">A+</button><button id="col">${settings.collapsed ? "▸" : "▾"}</button></span></div>
   ${settings.collapsed ? "" : `<div class="c">
     <div class="muted">${status}</div>
     ${body}
     <div class="row"><button class="b" id="go">Suggest move</button>
-      <label><input type="checkbox" id="auto" ${settings.auto ? "checked" : ""}> auto on my turn</label></div>
+      <label><input type="checkbox" id="auto" ${settings.auto ? "checked" : ""}> auto on my turn</label>
+      <button class="b flag" id="flag" ${advice ? "" : "disabled"}>This looks wrong</button></div>
+    ${flagOpen ? `<div class="flagbox"><div class="muted">What looks wrong? (optional) Saves this position, the suggestion and the reasoning for review.</div>
+      <textarea id="flagNote" rows="3" placeholder="e.g. it should challenge Flash instead of questing">${esc(flagNote)}</textarea>
+      <div class="row"><button class="b" id="flagSend">Save</button><button class="b" id="flagCancel">Cancel</button></div></div>` : ""}
+    ${flagMsg ? `<div class="note">${esc(flagMsg)}</div>` : ""}
     <details><summary class="muted">Settings &amp; capture</summary>
       <div class="row"><label>My deck <select id="myDeck">${deckOptions(settings.myDeck)}</select></label></div>
       <div class="row"><label>Opponent <select id="oppDeck">${deckOptions(settings.oppDeck)}</select></label></div>
@@ -178,8 +247,30 @@
   </div>`}
 </div>`;
     const $ = (id) => shadow.getElementById(id);
+    shadow.querySelector(".box").scrollTop = scrollTop;
     $("col").onclick = () => { settings.collapsed = !settings.collapsed; saveSettings(); render(); };
+    const zoomBy = (d) => { settings.scale = Math.min(2, Math.max(0.8, Math.round(((settings.scale || 1) + d) * 100) / 100)); saveSettings(); render(); };
+    $("smaller").onclick = () => zoomBy(-0.1);
+    $("bigger").onclick = () => zoomBy(0.1);
     if (settings.collapsed) return;
+    const tb = $("thinkBox");
+    if (tb) tb.ontoggle = () => { if (settings.thinking !== tb.open) { settings.thinking = tb.open; saveSettings(); } };
+    const mb = $("tipsBox");
+    if (mb) mb.ontoggle = () => { if (settings.tips !== mb.open) { settings.tips = mb.open; saveSettings(); } };
+    $("flag").onclick = () => { flagOpen = !flagOpen; flagMsg = ""; render(); if (flagOpen) $("flagNote")?.focus(); };
+    if (flagOpen) {
+      $("flagNote").oninput = (e) => { flagNote = e.target.value; };
+      $("flagCancel").onclick = () => { flagOpen = false; render(); };
+      $("flagSend").onclick = async () => {
+        const body = { game_id: gameId, note: flagNote, advice, ...(lastState ? wire(lastState) : {}) };
+        const r = await api("/flag", body);
+        flagOpen = false; flagNote = "";
+        flagMsg = r.ok ? "Saved for review. Thanks!" : "Couldn't save: " + ((r.data && r.data.error) || r.error);
+        render();
+        setTimeout(() => { flagMsg = ""; render(); }, 6000);
+      };
+      if (hadFocus) { const t = $("flagNote"); t.focus(); t.setSelectionRange(caret, caret); }
+    }
     $("go").onclick = () => requestAdvice(true);
     $("auto").onchange = (e) => { settings.auto = e.target.checked; saveSettings(); };
     $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); };

@@ -21,7 +21,9 @@ needs to know about duels.ink. Format (fields marked ? are optional):
      "deck_count": 40,
      "inkwell": [{"id": "10-5", "exerted": true}, ...] or "inkwell_count"/"ink_ready",
      "play": [{"id": "14-206", "exerted": false, "damage": 1, "dry": true, "under": ["14-9"]}],
-     "discard": ["13-34", ...]}
+     "discard": ["13-34", ...],
+     "deck": ["10-5", ...],              # ? exact remaining deck, top first (duels.ink gives ours)
+     "ink_drops": 0}                     # ? extra ink from effects this turn
   ]
 }
 Card ids are duels.ink ids ("14-9", "10-D23-14"); every card entry may also be an object
@@ -31,24 +33,42 @@ player's "chars_played" (characters played so far this turn, for "if you've play
 """
 import random
 
-from lorcana.cards import CARDS, CardDef
+from lorcana.cards import CARDS, REPRINTS, CardDef
 from lorcana.decks import DECKS
 from lorcana.engine import CardInst, Game
 
 PLACEHOLDER = "advisor-unknown"
+# Cards the advisor registered itself, by id: "unknown" (no stats at all, a 3-cost 2/3/1 guess) or
+# "vanilla" (real stats from the game, but none of its abilities).
+STANDINS = {}
+
+
+def canonical(cid):
+    return REPRINTS.get(cid, cid)
+
+
+def _unknown_def(cid):
+    return CardDef(cid, f"Unknown card ({cid})", "", "character", ("amber",), 3, True, 2, 3, 1,
+                   text="(stand-in: the sim doesn't know this card)")
 
 
 def _ensure_card(cid, defs, unknown):
-    """Make sure the sim knows card id cid; register a vanilla version when it doesn't."""
-    if cid in CARDS:
-        return cid
+    """Make sure the sim knows card id cid; register a stand-in version when it doesn't.
+
+    Returns the id the sim uses (a reprint maps to the printing the sim implements)."""
+    cid = canonical(cid)
     info = (defs or {}).get(cid)
+    kind = STANDINS.get(cid)
+    if cid in CARDS and (kind is None or kind == "vanilla" or not info):
+        if kind == "unknown":
+            unknown.add(cid)
+        return cid
     if not info:
         unknown.add(cid)
-        if PLACEHOLDER not in CARDS:
-            CARDS[PLACEHOLDER] = CardDef(PLACEHOLDER, "Unknown card", "", "character", ("amber",),
-                                         3, True, 2, 3, 1)
-        return PLACEHOLDER
+        CARDS[cid] = _unknown_def(cid)
+        STANDINS[cid] = "unknown"
+        return cid
+    STANDINS[cid] = "vanilla"
     full = info.get("name", cid)
     name, _, version = full.partition(" - ")
     colors = info.get("colors") or ["amber"]
@@ -67,6 +87,13 @@ def _ensure_card(cid, defs, unknown):
         reckless=bool(info.get("reckless", False)), singer=info.get("singer"),
         text="(vanilla stand-in registered by the advisor)")
     return cid
+
+
+def _placeholder():
+    if PLACEHOLDER not in CARDS:
+        CARDS[PLACEHOLDER] = CardDef(PLACEHOLDER, "Unknown card", "", "character", ("amber",), 3, True, 2, 3, 1)
+        STANDINS[PLACEHOLDER] = "unknown"
+    return PLACEHOLDER
 
 
 def _by_name(name):
@@ -171,16 +198,22 @@ def build_game(state, policies, seed=0):
     # hidden zones: fill from the decklist minus what we've seen, else from seen cards
     for p, ps in enumerate(state["players"]):
         pl = g.players[p]
+        pl.ink_drops = int(ps.get("ink_drops", 0) or 0)
+        if ps.get("deck") and not (0 if ps.get("hand") else int(ps.get("hand_count", 0))):
+            # exact remaining deck (duels.ink tells us our own deck order)
+            for cid in ps["deck"]:
+                pl.deck.append(add(p, cid, "deck"))
+            continue
         spec = state.get("my_deck") if p == me else state.get("opp_deck")
         pool = _decklist(spec, defs, unknown)
         if pool:
             pool = list(pool)
             for cid in known[p]:
-                cid = cid if cid in CARDS else PLACEHOLDER
+                cid = canonical(cid)
                 if cid in pool:
                     pool.remove(cid)
         if not pool:
-            seen = [c if c in CARDS else PLACEHOLDER for c in known[p]] or [PLACEHOLDER]
+            seen = [canonical(c) for c in known[p] if canonical(c) in CARDS] or [_placeholder()]
             pool = seen * 15
         rng.shuffle(pool)
         hidden_hand = 0 if ps.get("hand") else int(ps.get("hand_count", 0))

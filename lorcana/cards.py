@@ -48,6 +48,7 @@ class CardDef:
     vanish: bool = False
     shift_any: bool = False            # Universal Shift
     shift_class: Optional[str] = None  # "[Classification] Shift": shift onto a character with that class
+    temp_shift: bool = False           # "Temporary Shift": returns to hand at the end of the turn it was shifted
     abilities: tuple = ()              # ability texts (keywords stripped), parsed by textparse.py
     handwritten: bool = True           # abilities implemented by hand in abilities.py
 
@@ -143,7 +144,18 @@ CARDS = {c.id: c for c in [
     C("10-97", "Malicious, Mean, and Scary", "action", "emerald", 3, True, song=True),
     C("13-101", "To Wither a Flower", "action", "emerald", 4, False, song=True),
     C("9-26", "Circle of Life", "action", "amber", 8, True, song=True, sing_together=8),
+    # ---------------- seen on duels.ink (advisor) ----------------
+    # DISCIPLINE AND STRENGTH {E}, 2 {I}: chosen character gets +2 {S} this turn; whenever they
+    # challenge another character this turn, you may draw a card. (Inkable not confirmed.)
+    C("9-134", "Medallion Weights", "item", "ruby", 2, True),
 ]}
+
+# Reprints: duels.ink ids of other printings of a card the sim already implements.
+# The advisor maps these to the sim's id so the card keeps its abilities.
+REPRINTS = {
+    "3-18": "9-21",     # Pluto - Friendly Pooch (Into the Inklands printing)
+    "4-132": "9-134",   # Medallion Weights (Ursula's Return printing)
+}
 
 
 HANDWRITTEN = set(CARDS)
@@ -151,7 +163,7 @@ ALIASES = {}    # other printings' ids -> canonical id
 
 
 KEYWORDS = ("Evasive", "Bodyguard", "Ward", "Rush", "Reckless", "Alert", "Support", "Vanish")
-_KW_RE = re.compile(r"^(Universal Shift|Shift|[A-Z][a-z]+ Shift|Singer|Sing Together|Resist|Challenger|Boost)"
+_KW_RE = re.compile(r"^(Universal Shift|Shift|Temporary(?: [A-Z][a-z]+)* Shift|[A-Z][a-z]+ Shift|Singer|Sing Together|Resist|Challenger|Boost)"
                     r" \+?(\d+)(?: \{I\})?\s*|^(" + "|".join(KEYWORDS) + r")\b\s*")
 
 
@@ -167,7 +179,7 @@ def split_keywords(lines):
                 kws[m.group(3).lower()] = True
             else:
                 kws[m.group(1)] = int(m.group(2))
-            line = line[m.end():].lstrip(" .")
+            line = line[m.end():].lstrip(" .,")
         if line:
             rest.append(line)
     return kws, rest
@@ -185,6 +197,12 @@ def _from_db(e):
             kw["shift"] = v
         elif k == "Universal Shift":
             kw["shift"], kw["shift_any"] = v, True
+        elif isinstance(k, str) and k.startswith("Temporary"):
+            kw["shift"], kw["temp_shift"] = v, True
+            if k != "Temporary Shift":
+                kw["shift_class"] = k[len("Temporary "):-6]
+        elif k in ("Combo Shift", "Duo Shift", "Team Shift"):
+            kw["shift"] = v      # onto a character with (one of) its names
         elif isinstance(k, str) and k.endswith(" Shift"):
             kw["shift"], kw["shift_class"] = v, k[:-6]
     typ = e["type"]

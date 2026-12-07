@@ -128,6 +128,12 @@ def _its_a_machine(g, src, p, ctx):
             g.banish(u)
 
 
+# ---------------------------------------------------------------- The Torn Corner
+def _mend_the_photo(g, src, p, ctx):
+    if g.cr(src).zone == "discard" and any(g.cr(u).d.name == "Rivera Family Photo" for u in g.players[p].play):
+        g.play_for_free(p, src)
+
+
 CUSTOM = {
     "13-59": {"SLEIGHT OF HAND": A(("play",), [py(_sleight_of_hand)], "SLEIGHT OF HAND")},
     "11-158": {"WINTER STOCKPILE": A(("your_banished",), [py(_winter_stockpile)], "WINTER STOCKPILE")},
@@ -141,6 +147,22 @@ CUSTOM = {
     # don't ready) are handled in engine.legal_actions / abilities.can_ready.
     "13-57": {"ADVANCED MIMICRY": A(("static",), [("flag", "shift_onto_any", None)], "ADVANCED MIMICRY")},
     "12-124": {"NEUTRALIZE": A(("static",), [("flag", "opp_items_no_ready", None)], "NEUTRALIZE")},
-    # The Torn Corner: 'Mend the Photo' (play from discard when milled) is not modelled
-    "14-133": {"Mend the Photo": []},
+    "14-133": {"Mend the Photo": A(("self_milled",), [py(_mend_the_photo)], "Mend the Photo")},
 }
+
+
+def _merge(more):
+    for k, v in more.items():
+        CUSTOM.setdefault(k, {}).update(v)
+
+
+from .custom_cards1 import CARDS1  # noqa: E402
+_merge(CARDS1)
+from .custom_cards2 import CARDS2  # noqa: E402
+_merge(CARDS2)
+from .custom_cards3 import CARDS3  # noqa: E402
+_merge(CARDS3)
+from .custom_cards4 import CARDS4  # noqa: E402
+_merge(CARDS4)
+from .custom_cards5 import CARDS5  # noqa: E402
+_merge(CARDS5)

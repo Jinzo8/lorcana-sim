@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Lorcana replay review</title>
+<style>
+ body{font:14px/1.45 system-ui,sans-serif;background:#14162a;color:#e6e6ee;max-width:980px;margin:24px auto;padding:0 16px}
+ h1{font-size:22px} h2{font-size:16px;margin-top:26px;color:#ffe082} table{border-collapse:collapse;width:100%;margin:6px 0}
+ td,th{border-bottom:1px solid #333a5a;padding:5px 8px;text-align:left;vertical-align:top} th{color:#aab;font-weight:600}
+ em{color:#aab} .no{color:#ff8a80;font-weight:700} .drop{border:2px dashed #556;border-radius:10px;padding:28px;text-align:center;color:#aab}
+ code{background:#262a44;padding:1px 4px;border-radius:4px}
+</style></head><body>
+<h1>Replay review</h1>
+<p>Download a replay from duels.ink (the <code>.replay.gz</code> file), then pick it here. The sim's AI looks at each of
+your decisions and shows what it would have done. It takes about a second per move.</p>
+<div class="drop"><input type="file" id="f" accept=".gz,.json"> <span id="st"></span></div>
+<div id="out"></div>
+<script>
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, (_, x) => x === "no" ? '<span class="no">no</span>' : `<b>${x}</b>`)
+  .replace(/`([^`]+)`/g, "<code>$1</code>").replace(/^_(.*)_$/, "<em>$1</em>"); }
+function md(text) {
+  let html = "", rows = null;
+  for (const line of text.split("\n")) {
+    if (line.startsWith("|")) {
+      const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+      if (cells.every((c) => /^-+$/.test(c))) continue;
+      if (!rows) { rows = []; html += "<table><tr>" + cells.map((c) => `<th>${inline(c)}</th>`).join("") + "</tr>"; continue; }
+      html += "<tr>" + cells.map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>"; continue;
+    }
+    if (rows) { html += "</table>"; rows = null; }
+    if (line.startsWith("# ")) html += `<h1>${inline(line.slice(2))}</h1>`;
+    else if (line.startsWith("## ")) html += `<h2>${inline(line.slice(3))}</h2>`;
+    else if (line.trim()) html += `<p>${inline(line)}</p>`;
+  }
+  return html + (rows ? "</table>" : "");
+}
+document.getElementById("f").onchange = async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const st = document.getElementById("st"); st.textContent = "Reviewing…";
+  const r = await fetch("/review", { method: "POST", body: await file.arrayBuffer() });
+  const j = await r.json();
+  st.textContent = "";
+  document.getElementById("out").innerHTML = j.markdown ? md(j.markdown) : `<p class="no">${esc(j.error || "failed")}</p>`;
+};
+</script></body></html>

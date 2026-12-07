@@ -10,7 +10,14 @@ LEAD_DETECTIVE = "10-235"
 
 # ------------------------------------------------------------- static values
 def has_class(g, uid, cls):
-    return g.cr(uid).d.has_class(cls)
+    c = g.cards[uid]
+    if c.d.has_class(cls):
+        return True
+    if c.tmp and c.tmp.get("cls:" + cls):
+        return True
+    if c.mods and any(m[0] == "cls:" + cls for m in c.mods):
+        return True
+    return bool(g.aura_ids) and G.aura_flag(g, uid, "cls:" + cls)
 
 
 def _others_with_class(g, p, cls, exclude=None):
@@ -40,6 +47,8 @@ def strength(g, uid, challenging=False):
         s += sum(m[1] for m in c.mods if m[0] == "str")
     if g.aura_ids:
         s += G.static_total(g, uid, "str")
+    if g.aura_ids and s < c.d.strength and G.aura_flag(g, uid, "str_floor"):
+        s = c.d.strength
     if challenging:
         s += challenger_bonus(g, uid)
     return max(0, s)
@@ -74,6 +83,10 @@ def challenge_damage(g, uid, challenging=False):
 def singer_value(g, uid):
     c = g.cr(uid)
     v = c.d.singer if c.d.singer is not None else c.d.cost
+    if g.aura_ids:
+        v += G.static_total(g, uid, "sing")
+    if c.tmp or c.mods:
+        v += G.temp_total(c, "sing")
     if c.def_id == "10-DIS-6":
         others = sum(1 for u in g.chars(c.owner) if u != uid and "amber" in g.cr(u).d.colors)
         if others >= 2:
@@ -128,6 +141,8 @@ def resist(g, uid):
 
 def _kw(g, uid, kw):
     c = g.cards[uid]
+    if g.aura_ids and G.aura_flag(g, uid, "no_kw:" + kw):
+        return False
     if getattr(c.d, kw):
         return True
     if not c.tmp and not c.mods and not g.aura_ids:
@@ -177,6 +192,8 @@ def can_challenge_ready(g, uid):
 
 def _gen_flag(g, uid, name):
     c = g.cards[uid]
+    if g.aura_ids and G.aura_flag(g, uid, name):
+        return True
     if c.d.handwritten and not c.tmp and not c.mods:
         return False
     return G.flag(g, uid, name)
@@ -191,6 +208,8 @@ def can_challenge(g, uid):
 
 
 def can_be_challenged(g, uid, attacker=None):
+    if g.aura_ids and attacker is not None and G.aura_flag(g, uid, "cant_be_challenged_by", attacker):
+        return False
     return not _gen_flag(g, uid, "cant_be_challenged")
 
 
@@ -202,7 +221,8 @@ def can_ready(g, uid):
                 return False
     if (c.mods or not c.d.handwritten) and _gen_flag(g, uid, "cant_ready"):
         return False
-    if c.def_id == "10-173" and len(g.players[c.owner].hand) >= 3:   # Goliath: STONE BY DAY
+    if c.def_id == "10-173" and len(g.players[c.owner].hand) >= 3 and not (
+            g.aura_ids and G.aura_flag(g, uid, "no_stone")):   # Goliath: STONE BY DAY
         return False
     return True
 
@@ -222,6 +242,14 @@ def prevent_damage(g, uid):
     c = g.c(uid)
     if c.def_id == "11-195" and g.active != c.owner and "extra_layers" not in c.used:  # Lilo - Bundled Up
         c.used.add("extra_layers")
+        return True
+    if c.tmp.get("shield"):          # 'the next time they would be dealt damage, they take no damage'
+        c.tmp["shield"] = 0
+        return True
+    if c.mods and any(m[0] == "shield" for m in c.mods):
+        c.mods = [m for m in c.mods if m[0] != "shield"]
+        return True
+    if g.aura_ids and G.aura_flag(g, uid, "no_damage"):
         return True
     return False
 
@@ -541,6 +569,8 @@ def support(g, uid):
     if pick is not None:
         t = g.c(pick)
         t.tmp["str"] = t.tmp.get("str", 0) + strength(g, uid)
+        if g.ev_ids:
+            G.emit(g, "support", {"prev": [pick], "player": p})
 
 
 def after_song(g, uid):
@@ -594,11 +624,29 @@ def activated_abilities(g, p):
             acts.append(("ability", u, "loose_change"))
         if c.def_id == "11-191" and "good_aim" not in c.used and pl.hand:  # Angel 624: GOOD AIM
             acts.append(("ability", u, "good_aim"))
+    ink = g.ink_available(p)
+    for u in pl.play:
+        c = g.c(u)
+        if c.def_id == "9-134" and not c.exerted and ink >= 2:   # Medallion Weights (items need no drying)
+            # only worth it on a character that can still challenge this turn
+            for t in g.chars(p):
+                tc = g.c(t)
+                if not tc.exerted and g.is_dry(t) and not tc.d.cant_challenge and g.challenge_targets(t):
+                    acts.append(("ability", u, "discipline_and_strength", t))
     return acts
 
 
+def on_challenge(g, att):
+    """After a challenge resolves (attacker may have been banished)."""
+    c = g.c(att)
+    if c.tmp.get("medallion_draw") and g.players[c.owner].deck:
+        if g.ask(c.owner, "may_draw", [True, False]) is True:
+            g.draw(c.owner)
+            g.log(f"{g.name(att)}: Medallion Weights, draws a card")
+
+
 def use_ability(g, act):
-    _, uid, name = act
+    _, uid, name = act[:3]
     c = g.c(uid)
     p = c.owner
     pl = g.players[p]
@@ -606,6 +654,14 @@ def use_ability(g, act):
         c.exerted = True
         pl.discounts.append(1)
         g.log(f"{g.name(uid)}: LOOSE CHANGE")
+    elif name == "discipline_and_strength":
+        t = act[3]
+        c.exerted = True
+        g.pay_ink(p, 2)
+        tc = g.c(t)
+        tc.tmp["str"] = tc.tmp.get("str", 0) + 2
+        tc.tmp["medallion_draw"] = tc.tmp.get("medallion_draw", 0) + 1
+        g.log(f"{g.name(uid)}: DISCIPLINE AND STRENGTH on {g.name(t)} (+2 strength)")
     elif name == "good_aim":
         c.used.add("good_aim")
         pick = g.ask(p, "discard_own", list(pl.hand), may=False) or pl.hand[0]

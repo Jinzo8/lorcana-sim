@@ -29,7 +29,8 @@ PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not
   opponent's next turn over sampled hidden hands). Strongest settings so far:
   `{"all_challenges": true, "top_k": 6, "samples": 4}`
 - `advisor/`, `extension/` – live move advisor for duels.ink: a local server that runs the AI on a
-  real game position, and a Chrome overlay that reads your game and shows the move (see `extension/README.md`)
+  real game position, a Chrome overlay that reads your duels.ink game and shows the move, and a replay
+  review (`python -m advisor.review game.replay.gz`) that compares your moves with the AI's (see `extension/README.md`)
 - `decks/`, `docs/strategy-notes.md` – decklists and strategy notes the AI follows
 
 ## Results so far (Porfiry going second vs Worlds 2026 Amber/Steel)
