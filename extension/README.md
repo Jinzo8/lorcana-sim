@@ -25,7 +25,18 @@ in `lorcana/` shows up in the overlay without touching the extension.
 Open a game on duels.ink. The overlay (top right, drag it by its title) shows:
 - the best move now, and the AI's suggested order for the rest of your turn;
 - "Other options" with the score of each alternative;
-- a warning when the game has cards the sim doesn't know yet (they're played as plain stand-ins).
+- a warning when the game has cards the sim doesn't know yet (they're played as plain stand-ins);
+- during your mulligan, a keep / put back call for every card with the numbers behind it, and the
+  next-best mulligan choices with their estimated win chance;
+- **What I'm thinking**: the AI's live reasoning for this position (lore math, rollout scores of its
+  pick vs the runner-up, what its line leaves exposed, their questers, what they may play next);
+- **Matchup tips**: what the sims already learned about your deck and this matchup (from
+  `docs/playbook.md` and the learned mulligan model), kept separate from the live reasoning;
+- **This looks wrong**: saves the position, the suggestion and its reasoning plus your note to
+  `data/flagged/flags.jsonl`. Read them back with `python -m advisor.flags` (`--rerun` asks the
+  current AI again, to check whether a fix changed its answer).
+
+**A− / A+** in the title bar change the overlay's size (remembered).
 
 Under **Settings & capture** pick your deck and your opponent's (it fills in your library and
 guesses their hand from the list), or which seat is yours if it guesses wrong.

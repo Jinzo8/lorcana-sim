@@ -15,6 +15,8 @@ from lorcana.decks import DECKS
 from lorcana.engine import GameOver
 
 from .state import STANDINS, build_game
+from .matchup import matchup_tips
+from .thinking import mulligan_thinking, thinking
 
 # more samples than in batch sims: we only need one decision, so accuracy beats speed
 DEFAULT_AI = {"top_k": 6, "samples": 6, "all_challenges": True}
@@ -152,6 +154,7 @@ def advise(state, ai=None, plan_steps=12, seed=1):
             state["opp_deck"] = g_opp
             out["opp_deck_guess"] = g_opp
     out["my_deck"] = my_deck
+    out["opp_deck"] = state.get("opp_deck") if isinstance(state.get("opp_deck"), str) else None
     out["tips"] = playbook_tips(my_deck)
 
     phase = state.get("phase", "main")
@@ -182,17 +185,23 @@ def advise(state, ai=None, plan_steps=12, seed=1):
 
     if phase == "mulligan":
         hand = list(g.players[me].hand)
-        back = _mulligan(pol, g, me, hand, my_deck, state.get("opp_deck"))
+        back, info = _mulligan(pol, g, me, hand, my_deck, state.get("opp_deck"))
         out["mulligan"] = [{"id": g.c(u).def_id, "name": g.name(u), "ref": refs.get(u)} for u in back]
         out["best"] = {"kind": "mulligan",
                        "text": ("Keep all 7" if not back else
                                 f"Put back {len(back)}: " + ", ".join(g.name(u) for u in back))}
+        out["mulligan_detail"] = _mulligan_detail(g, me, hand, back, info)
+        out["thinking"] = mulligan_thinking(g, me, [g.c(u).def_id for u in hand], my_deck, state.get("opp_deck"), info)
+        out["matchup_tips"] = matchup_tips(my_deck, state.get("opp_deck"), "mulligan", (info or {}).get("weights"), g, me)
         out["ms"] = int((time.time() - t0) * 1000)
         return out
 
+    weights = _deck_weights(my_deck, state.get("opp_deck"))
+    out["matchup_tips"] = matchup_tips(my_deck, state.get("opp_deck"), "main", weights, g, me)
     if g.active != me:
         out["best"] = {"kind": "wait", "text": "Opponent's turn"}
         out["race"] = _race(g, me)
+        out["thinking"] = thinking(g, me, my_deck, state.get("opp_deck"), weights, my_turn=False)
         return out
 
     out["race"] = _race(g, me)
@@ -203,14 +212,11 @@ def advise(state, ai=None, plan_steps=12, seed=1):
     all_actions = g.legal_actions()
     actions = known_only(g, all_actions)
     best = pol.choose_action(g, me, actions)        # the real AI decision, with all its upgrades
-    ranking = [{"score": round(sc, 1), **_act_json(g, a, refs)} for sc, a in rank_actions(pol, g, me, actions)]
     best_j = _act_json(g, best, refs)
-    ranking = [r for r in ranking if r["text"] != best_j["text"]]
     out["best"] = {**best_j, "score": None}
-    out["ranking"] = [out["best"]] + ranking
 
     # suggested rest of turn: keep asking the look-ahead AI on a copy of the game
-    plan, plan_acts = [], []
+    plan, plan_acts, raw = [], [], []
     h = g.clone()
     h.policies = pols
     h.logging = True
@@ -222,6 +228,7 @@ def advise(state, ai=None, plan_steps=12, seed=1):
             first = False
             plan.append(describe(h, a))
             plan_acts.append(_act_json(h, a, refs))
+            raw.append(a)
             if a[0] == "end":
                 break
             n0 = len(h.log_lines)
@@ -234,6 +241,24 @@ def advise(state, ai=None, plan_steps=12, seed=1):
     out["plan"] = plan
     out["plan_actions"] = plan_acts
     out["lore_after_plan"] = [h.players[me].lore, h.players[1 - me].lore]
+    # Other options and "why this move": rollout scores of the candidates. The AI always inks first and
+    # picks the ink card by a separate rule, so after an ink suggestion score the decision that follows it.
+    rg, rbest = g, best
+    if best[0] == "ink" and len(raw) > 1:
+        rg = g.clone()
+        rg.policies = pols
+        rg.do(best)
+        rbest = raw[1]
+    ranked = rank_actions(pol, rg, me, known_only(rg, rg.legal_actions()))
+    rbest_t = describe(rg, rbest)
+    ranking = [{"score": round(sc, 1), **_act_json(rg, a, refs)} for sc, a in ranked]
+    out["ranking"] = [out["best"]] + [r for r in ranking if r["text"] != best_j["text"]]
+    by_text = {describe(rg, a): sc for sc, a in ranked}
+    why = [(by_text[rbest_t], rbest_t)] if rbest_t in by_text else []
+    why += [(sc, describe(rg, a)) for sc, a in ranked if describe(rg, a) != rbest_t][:2 - len(why)]
+    if best[0] == "ink":
+        why = [("ink", describe(g, best))] + why
+    out["thinking"] = thinking(g, me, my_deck, state.get("opp_deck"), weights, after=h, ranking=why)
     out["warnings"] = _standin_warnings(g, me, plan_acts, all_actions, blind)
     out["confidence"] = "low" if out["warnings"] else "normal"
     out["ms"] = int((time.time() - t0) * 1000)
@@ -259,15 +284,61 @@ def _standin_warnings(g, me, plan_acts, all_actions, blind):
 
 
 def _mulligan(pol, g, me, hand, my_deck, opp_deck):
-    """Learned per-deck mulligan model (lorcana/mulligan.py) using the nearest known decklist."""
+    """Learned per-deck mulligan model (lorcana/mulligan.py) using the nearest known decklist.
+    Returns (uids to put back, lorcana.mulligan.explain_bottom output or None for the rule-based fallback)."""
     try:
         from lorcana import mulligan as M
         if my_deck and my_deck in M.load_models():
             opp = opp_deck if isinstance(opp_deck, str) else None
             ids = [g.c(u).def_id for u in hand]
             lib = [g.c(u).def_id for u in g.players[me].deck]
-            back, _ = M.choose_bottom(ids, lib, int(g.first == me), my_deck, opp, rng=pol.rng)
-            return [hand[i] for i in back]
+            info = M.explain_bottom(ids, lib, int(g.first == me), my_deck, opp, rng=pol.rng)
+            return [hand[i] for i in info["back"]], info
     except Exception:   # model files missing or an unknown card: fall back to the AI's own rule
         pass
-    return pol.mulligan(g, me, hand) or []
+    return pol.mulligan(g, me, hand) or [], None
+
+
+def _deck_weights(my_deck, opp_deck):
+    """Per-card weights of the learned opening-hand model (higher = better to have early), or {}."""
+    try:
+        from lorcana import mulligan as M
+        if my_deck and my_deck in M.load_models():
+            m = M.HandModel(my_deck, opp_deck if isinstance(opp_deck, str) else None)
+            return {n[4:]: w for n, w in zip(m.names, m.w) if n.startswith("has:")}
+    except Exception:
+        pass
+    return {}
+
+
+def _card_reason(d, keep, delta, weight, first):
+    """The numbers behind one card's keep/put-back call."""
+    bits = [f"{d.cost}-cost {d.type}" + ("" if d.inkable else ", uninkable")]
+    if weight is not None:
+        bits.append(f"opening-hand weight {weight:+.2f}")
+    if delta is not None:
+        bits.append(f"bottom only this: {delta * 100:+.1f}%")
+    return "; ".join(bits)
+
+
+def _mulligan_detail(g, me, hand, back, info):
+    """Per-card keep/put-back with reasons, and the next-best mulligan choices with win chances."""
+    first = g.first == me
+    weights = (info or {}).get("weights") or {}
+    solo = (info or {}).get("solo")
+    cards = []
+    for i, u in enumerate(hand):
+        c = g.c(u)
+        keep = u not in back
+        cards.append({"id": c.def_id, "name": g.name(u), "keep": keep,
+                      "reason": _card_reason(c.d, keep, solo[i] if solo else None, weights.get(c.def_id), first)})
+    out = {"cards": cards, "going_first": first, "source": "learned model" if info else "simple rule"}
+    if info:
+        out["keep_all_pct"] = round(info["keep_prob"] * 100, 1)
+        opts = []
+        for o in info["options"]:
+            names = [g.name(hand[i]) for i in o["back"]]
+            opts.append({"text": "Keep all 7" if not names else f"Put back {len(names)}: " + ", ".join(names),
+                         "pct": round(o["prob"] * 100, 1)})
+        out["options"] = opts
+    return out
