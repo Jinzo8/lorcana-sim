@@ -135,7 +135,16 @@ def _mend_the_photo(g, src, p, ctx):
         g.play_for_free(p, src)
 
 
+# ---------------------------------------------------------------- Pocahontas - Peacekeeper
+def _calming_words(g, src, p, ctx):
+    # "if you used Shift to play her and none of your characters challenged this turn, characters can't
+    # challenge until the start of your next turn": every character, also ones played or shifted later
+    if ctx.get("shifted") and not g.players[p].challenged_turn:
+        g.players[p].no_challenges_until = p
+
+
 CUSTOM = {
+    "11-22": {"CALMING WORDS": A(("play",), [py(_calming_words)], "CALMING WORDS")},
     "13-59": {"SLEIGHT OF HAND": A(("play",), [py(_sleight_of_hand)], "SLEIGHT OF HAND")},
     "11-158": {"WINTER STOCKPILE": A(("your_banished",), [py(_winter_stockpile)], "WINTER STOCKPILE")},
     "10-56": {"WHAT D'YA SAY?": A(("play",), [py(_hades_deal)], "WHAT D'YA SAY?")},

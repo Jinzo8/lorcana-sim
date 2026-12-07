@@ -29,9 +29,24 @@ def test_olaf_and_stegmutt_cost_less_per_card_in_discard():
 
 
 def test_calming_words_stops_every_character_challenging():
-    from lorcana.generic import abil
-    eff = abil("11-22").by_trigger["play"][0].effects[0]
-    assert eff[0] == "cant" and eff[1]["scope"] == "each" and "side" not in eff[1]
+    # Pocahontas - Peacekeeper shifted onto Guiding the Tribe; both sides have ready characters and an
+    # exerted target, and P1 then plays a Rush character (Taran) on their turn
+    g = make_game(p0_play=["13-12", "13-81"], p0_hand=["11-22"], p1_play=["13-85", "13-81"], p1_hand=["11-44"])
+    for u in g.chars(1):
+        g.cards[u].exerted = True
+    g.do(("shift", find(g, 0, "11-22", "hand"), find(g, 0, "13-12")))
+    assert not [a for a in g.legal_actions() if a[0] == "challenge"]
+    g.players[0].no_challenges_until = -1
+    assert [a for a in g.legal_actions() if a[0] == "challenge"]      # (only the lock stops it)
+    g.players[0].no_challenges_until = 0
+    for u in g.chars(0):
+        g.cards[u].exerted = True
+    g.end_turn(); g.begin_turn()
+    assert g.active == 1 and not [a for a in g.legal_actions() if a[0] == "challenge"]
+    g.do(("play", find(g, 1, "11-44", "hand")))
+    assert not [a for a in g.legal_actions() if a[0] == "challenge"]
+    g.end_turn(); g.begin_turn()                                # P0's next turn: challenges allowed again
+    assert g.players[0].no_challenges_until == -1
 
 
 def test_retro_device_needs_an_upgrade_in_hand():
