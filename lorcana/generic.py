@@ -101,6 +101,8 @@ def cond_ok(g, src, cond, ctx=None):
     o = g.opp(p)
     pl = g.players[p]
     k = cond[0]
+    if k == "fn":
+        return cond[1](g, src, ctx or {})
     if k == "and":
         return cond_ok(g, src, cond[1], ctx) and cond_ok(g, src, cond[2], ctx)
     if k == "not":
@@ -533,7 +535,10 @@ def _effect(g, src, p, e, ctx):
     elif k == "exert":
         targets = _targets(g, p, e[1], src, ctx, "debuff")
         for u in targets:
-            g.c(u).exerted = True
+            if not g.cr(u).exerted:
+                g.c(u).exerted = True
+                if g.ev_ids:
+                    emit(g, "exert", {"prev": [u], "player": g.cr(u).owner})
         ctx["prev"] = targets
     elif k == "ready":
         targets = _targets(g, p, e[1], src, ctx, "ready_target")
@@ -638,6 +643,40 @@ def _look(g, p, n, f, take):
     g.put_bottom(p, [u for u in top if u not in taken])
 
 
+# =========================================================================== events
+def has_ev(def_id):
+    a = abil(def_id)
+    return bool(a and any(k.startswith("ev:") for k in a.by_trigger))
+
+
+def emit(g, ev, ctx):
+    """Engine event (engine.py): run every 'ev:<ev>' ability of cards in play. Custom abilities (custom*.py)
+    check in their own code whether the event concerns them."""
+    key = "ev:" + ev
+    ids = g.ev_ids
+    for q in (g.active, 1 - g.active):
+        for u in list(g.players[q].play):
+            c = g.cards[u]
+            if c.def_id in ids and c.zone == "play":
+                for ab in abil(c.def_id).by_trigger.get(key, ()):
+                    run(g, u, ab, ctx)
+
+
+def aura_flag(g, u, name, ctx=None):
+    """Continuous rule effects from cards in play: statics ("aflag", name, fn(g, src, u, ctx) -> bool)."""
+    if not g.aura_ids:
+        return False
+    cards = g.cards
+    for q in (0, 1):
+        for s in g.players[q].play:
+            sd = cards[s].def_id
+            if sd in g.aura_ids:
+                for st in abil(sd).statics:
+                    if st[0] == "aflag" and st[1] == name and st[2](g, s, u, ctx):
+                        return True
+    return False
+
+
 # =========================================================================== hooks
 def fire(g, uid, trig, ctx=None):
     a = abil(g.cr(uid).def_id)
@@ -682,7 +721,7 @@ def after_play_any(g, uid):
                 continue
             if cls and not d.has_class(cls):
                 continue
-            run(g, u, ab, {"prev": [uid] if g.cr(uid).zone == "play" else []})
+            run(g, u, ab, {"prev": [uid] if g.cr(uid).zone == "play" else [], "played": uid})
 
 
 def on_quest(g, uid):
@@ -788,7 +827,10 @@ def activated_actions(g, p):
             continue
         for i, ab in enumerate(a.activated):
             cost = ab.cost
-            if cost.get("exert"):
+            if cost.get("other_exert"):
+                if not _users(g, u, cost["other_exert"]):
+                    continue
+            elif cost.get("exert"):
                 if c.exerted:
                     continue
                 if c.d.type == "character" and not g.is_dry(u):
@@ -799,12 +841,20 @@ def activated_actions(g, p):
                 continue
             if cost.get("needs_char") and not g.chars(p):
                 continue
+            if cost.get("can") and not cost["can"](g, u):
+                continue
             if ab.once and ("once:" + ab.text[:24]) in c.used:
                 continue
-            if not cost.get("exert") and ("act%d" % i) in c.used:
+            if not cost.get("exert") and not cost.get("other_exert") and ("act%d" % i) in c.used:
                 continue   # ink-only abilities: once per turn here to keep the search finite
             acts.append(("gen_ability", u, i))
     return acts
+
+
+def _users(g, src, pred):
+    """Ready, dry characters that may use a '{E} - ...' ability granted by src."""
+    p = g.cr(src).owner
+    return [x for x in g.chars(p) if not g.cr(x).exerted and g.is_dry(x) and pred(g, src, x)]
 
 
 def use_activated(g, act):
@@ -813,7 +863,12 @@ def use_activated(g, act):
     p = c.owner
     ab = abil(c.def_id).activated[i]
     cost = ab.cost
-    if cost.get("exert"):
+    user = None
+    if cost.get("other_exert"):
+        users = _users(g, u, cost["other_exert"])
+        user = g.ask(p, "exert_own", users, may=False) or users[0]
+        g.c(user).exerted = True
+    elif cost.get("exert"):
         c.exerted = True
     else:
         c.used.add("act%d" % i)
@@ -823,10 +878,13 @@ def use_activated(g, act):
         hand = g.players[p].hand
         x = g.ask(p, "discard_own", list(hand), may=False) or hand[0]
         g.move(x, "discard")
+    ctx = {"controller": p, "user": user}
+    if cost.get("pay"):
+        ctx["paid"] = cost["pay"](g, u)
     g.log(f"{g.name(u)}: {ab.name or 'ability'}")
     if cost.get("banish_self"):
         g.banish(u)
-    run(g, u, ab, {"controller": p})
+    run(g, u, ab, ctx)
 
 
 # =========================================================================== statics
@@ -884,6 +942,9 @@ def static_total(g, u, key):
                     if cond is not None and not cond_ok(g, s, cond):
                         continue
                     total += hit
+                elif st[0] == "stat_fn":
+                    if st[1] == key:
+                        total += st[2](g, s, u)
                 elif st[0] == "aura_per" and s == u and st[2] == key:
                     if st[5] is not None and not cond_ok(g, s, st[5]):
                         continue
@@ -953,9 +1014,33 @@ def flag(g, u, name):
     return False
 
 
+def move_mod(g, u, loc):
+    """Change to the ink cost of moving u to loc: statics ("move_fn", fn(g, src, u, loc) -> change)."""
+    n = 0
+    cards = g.cards
+    for q in (0, 1):
+        for s in g.players[q].play:
+            sd = cards[s].def_id
+            if sd in g.aura_ids:
+                for st in abil(sd).statics:
+                    if st[0] == "move_fn":
+                        n += st[1](g, s, u, loc)
+    return n
+
+
 def cost_mod(g, p, uid):
     a = abil(g.cr(uid).def_id)
     n = 0
+    if g.aura_ids:
+        # cost changes from other cards in play: statics ("cost_fn", fn(g, src, uid, p) -> change)
+        cards = g.cards
+        for q in (0, 1):
+            for s in g.players[q].play:
+                sd = cards[s].def_id
+                if sd in g.aura_ids:
+                    for st in abil(sd).statics:
+                        if st[0] == "cost_fn":
+                            n += st[1](g, s, uid, p)
     if a is not None:
         for st in a.statics:
             if st[0] == "cost" and (st[2] is None or cond_ok(g, uid, st[2])):

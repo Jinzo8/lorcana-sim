@@ -109,6 +109,7 @@ class Game:
         self.banished_turn = 0      # characters banished this turn (card conditions)
         self.banished_ids = ()
         self.challenge_ctx = None   # (attacker, defender) while a challenge resolves
+        self.singers = ()           # characters singing the song that is resolving
         uid = 0
         for p, deck in enumerate(decks):
             for def_id in deck:
@@ -126,8 +127,9 @@ class Game:
     def refresh_auras(self):
         """Cards whose continuous effects change other cards' numbers (empty for the hand-written decks,
         so they pay nothing for it). Call again after adding cards to a game by hand."""
-        from .generic import has_aura
+        from .generic import has_aura, has_ev
         self.aura_ids = frozenset(c.def_id for c in self.cards.values() if has_aura(c.def_id))
+        self.ev_ids = frozenset(c.def_id for c in self.cards.values() if has_ev(c.def_id))
 
     def log(self, msg):
         if self.logging:
@@ -197,6 +199,7 @@ class Game:
     def move(self, uid, zone):
         c = self.c(uid)
         pl = self.players[c.owner]
+        old = c.zone
         if zone == "hand" and c.zone in ("play", "discard", "inkwell", "under"):
             pl.known_hand.add(uid)      # moved to hand from a public zone: both players know it
         elif zone != "hand":
@@ -224,6 +227,14 @@ class Game:
         c.used = set()
         c.mods = []
         c.under = list(c.under)
+        if self.ev_ids and old != zone:
+            from .generic import emit
+            if zone == "inkwell":
+                emit(self, "ink", {"prev": [uid], "player": c.owner})
+            elif zone == "discard" and old in ("hand", "deck"):
+                emit(self, "discard" if old == "hand" else "mill", {"prev": [uid], "player": c.owner})
+            if old == "discard":
+                emit(self, "leave_discard", {"prev": [uid], "player": c.owner})
 
     def draw(self, p, n=1):
         pl = self.players[p]
@@ -232,6 +243,9 @@ class Game:
                 return
             uid = pl.deck.pop(0)
             self.move(uid, "hand")
+            if self.ev_ids:
+                from .generic import emit
+                emit(self, "draw", {"prev": [uid], "player": p})
 
     def put_bottom(self, p, uids):
         pl = self.players[p]
@@ -282,6 +296,7 @@ class Game:
         for u in c.under:
             self.move(u, "discard")
         c.under = []
+        was_at = c.at
         self.move(uid, "discard")
         if c.d.type == "character":
             self.banished_turn += 1
@@ -296,6 +311,12 @@ class Game:
             from .generic import on_banished
             ctx = self.challenge_ctx
             on_banished(self, uid, True, ctx[1] if uid == ctx[0] else ctx[0])
+        if self.ev_ids:
+            from .generic import emit
+            ctx = self.challenge_ctx
+            in_ch = ctx is not None and uid in ctx
+            emit(self, "banished", {"prev": [uid], "in_challenge": in_ch, "at": was_at,
+                                    "by": (ctx[1] if uid == ctx[0] else ctx[0]) if in_ch else None})
 
     def deal_damage(self, uid, amount, source=None, ignore_resist=False):
         """Deal damage after Resist. Returns damage actually dealt."""
@@ -308,6 +329,9 @@ class Game:
         if amount > 0 and prevent_damage(self, uid):
             amount = 0
         c.damage += amount
+        if amount and self.ev_ids:
+            from .generic import emit
+            emit(self, "damage", {"prev": [uid], "source": source, "amount": amount})
         return amount
 
     def put_damage(self, uid, n):
@@ -318,7 +342,11 @@ class Game:
 
     def heal(self, uid, n):
         c = self.c(uid)
+        had = c.damage
         c.damage = max(0, c.damage - n)
+        if had > c.damage and self.ev_ids:
+            from .generic import emit
+            emit(self, "heal", {"prev": [uid], "amount": had - c.damage, "player": c.owner})
 
     def gain_lore(self, p, n):
         if n > 0:
@@ -463,6 +491,13 @@ class Game:
             n -= td.get("song" if d.song else d.type, 0) + (td.get("action", 0) if d.song else 0)
         return max(0, n)
 
+    def move_cost(self, u, loc):
+        n = self.cards[loc].d.move_cost
+        if self.aura_ids:
+            from .generic import move_mod
+            n += move_mod(self, u, loc)
+        return max(0, n)
+
     def legal_actions(self):
         from .abilities import activated_abilities, can_play_char
         p = self.active
@@ -509,7 +544,7 @@ class Game:
             for loc in locs:
                 if c.at != loc and not c.d.handwritten and self.flag(u, "cant_move"):
                     break
-                if c.at != loc and self.cards[loc].d.move_cost is not None and self.cards[loc].d.move_cost <= ink:
+                if c.at != loc and self.cards[loc].d.move_cost is not None and self.move_cost(u, loc) <= ink:
                     acts.append(("move", u, loc))
             if c.exerted or not self.is_dry(u):
                 continue
@@ -600,6 +635,7 @@ class Game:
                     pl.discounts = []
                 self.log(f"plays {d.full_name} for {cost}")
                 self.enter_play(u)
+                self._paid(p, u, cost)
             else:
                 cost = self.other_cost(p, u)
                 self.pay_ink(p, cost)
@@ -612,6 +648,7 @@ class Game:
                     self.resolve_action(u)
                 else:
                     self.enter_play(u)
+                self._paid(p, u, cost)
         elif kind == "shift":
             u, t = act[1], act[2]
             d = self.c(u).d
@@ -620,16 +657,29 @@ class Game:
             pl.discounts = []
             self.log(f"shifts {d.full_name} onto {self.name(t)} for {cost}")
             self.enter_play(u, shift_onto=t)
+            self._paid(p, u, cost)
         elif kind == "sing":
             u, singers = act[1], act[2]
             for s in singers:
                 self.c(s).exerted = True
             self.log(f"sings {self.name(u)} with {', '.join(self.name(s) for s in singers)}")
+            self.singers = tuple(singers)
+            if self.ev_ids:
+                from .generic import emit
+                for s in singers:
+                    emit(self, "exert", {"prev": [s], "player": p})
             self.resolve_action(u)
+            if self.ev_ids:
+                for s in singers:
+                    emit(self, "sing", {"prev": [s], "song": u, "player": p, "together": len(singers) > 1})
+            self.singers = ()
         elif kind == "quest":
             u = act[1]
             c = self.c(u)
             c.exerted = True
+            if self.ev_ids:
+                from .generic import emit
+                emit(self, "exert", {"prev": [u], "player": p})
             n = self.lore_value(u)
             self.gain_lore(p, n)
             self.log(f"quests with {self.name(u)} (+{n}, now {pl.lore})")
@@ -657,10 +707,18 @@ class Game:
             use_activated(self, act)
         elif kind == "move":
             u, loc = act[1], act[2]
-            self.pay_ink(p, self.cards[loc].d.move_cost)
+            self.pay_ink(p, self.move_cost(u, loc))
             self.c(u).at = loc
             self.log(f"moves {self.name(u)} to {self.name(loc)}")
+            if self.ev_ids:
+                from .generic import emit
+                emit(self, "moved", {"prev": [u], "loc": loc, "player": p})
         self.state_check()
+
+    def _paid(self, p, u, cost):
+        if self.ev_ids:
+            from .generic import emit
+            emit(self, "paid", {"prev": [u], "player": p, "cost": cost})
 
     def enter_play(self, u, shift_onto=None):
         from . import abilities as A
@@ -681,6 +739,9 @@ class Game:
             base.under = []
             base.exerted = False
             base.damage = 0
+            if self.ev_ids and shift_onto is not None and self.cards[shift_onto].def_id in self.ev_ids:
+                from .generic import fire
+                fire(self, shift_onto, "ev:shifted_on", {"prev": [u], "controller": p})
         else:
             self.move(u, "play")
             c.entered_turn = self.turn
@@ -748,11 +809,23 @@ class Game:
         from . import generic
         a, t = self.c(att), self.c(dfn)
         a.exerted = True
+        if self.ev_ids:
+            from .generic import emit
+            emit(self, "exert", {"prev": [att], "player": a.owner})
         a.tmp["challenging"] = True
         self.players[a.owner].challenged_turn += 1
         is_loc = t.d.type == "location"
         self.challenge_ctx = (att, dfn)
         try:
+            if a.tmp.get("ch_lore"):        # 'the next time they challenge this turn, gain N lore'
+                self.gain_lore(a.owner, a.tmp.pop("ch_lore"))
+            if a.tmp.get("ch_draw") and not is_loc:
+                self.draw(a.owner, a.tmp["ch_draw"])
+            if self.ev_ids:
+                from .generic import emit
+                emit(self, "challenge", {"prev": [att], "target": dfn, "player": a.owner})
+                if self.c(att).zone != "play" or self.c(dfn).zone != "play":
+                    return
             if not is_loc:
                 generic.on_challenge(self, att, dfn)
                 if self.c(att).zone != "play" or self.c(dfn).zone != "play":

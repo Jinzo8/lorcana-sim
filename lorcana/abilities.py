@@ -74,6 +74,8 @@ def challenge_damage(g, uid, challenging=False):
 def singer_value(g, uid):
     c = g.cr(uid)
     v = c.d.singer if c.d.singer is not None else c.d.cost
+    if g.aura_ids:
+        v += G.static_total(g, uid, "sing")
     if c.def_id == "10-DIS-6":
         others = sum(1 for u in g.chars(c.owner) if u != uid and "amber" in g.cr(u).d.colors)
         if others >= 2:
@@ -128,6 +130,8 @@ def resist(g, uid):
 
 def _kw(g, uid, kw):
     c = g.cards[uid]
+    if g.aura_ids and G.aura_flag(g, uid, "no_kw:" + kw):
+        return False
     if getattr(c.d, kw):
         return True
     if not c.tmp and not c.mods and not g.aura_ids:
@@ -177,6 +181,8 @@ def can_challenge_ready(g, uid):
 
 def _gen_flag(g, uid, name):
     c = g.cards[uid]
+    if g.aura_ids and G.aura_flag(g, uid, name):
+        return True
     if c.d.handwritten and not c.tmp and not c.mods:
         return False
     return G.flag(g, uid, name)
@@ -222,6 +228,14 @@ def prevent_damage(g, uid):
     c = g.c(uid)
     if c.def_id == "11-195" and g.active != c.owner and "extra_layers" not in c.used:  # Lilo - Bundled Up
         c.used.add("extra_layers")
+        return True
+    if c.tmp.get("shield"):          # 'the next time they would be dealt damage, they take no damage'
+        c.tmp["shield"] = 0
+        return True
+    if c.mods and any(m[0] == "shield" for m in c.mods):
+        c.mods = [m for m in c.mods if m[0] != "shield"]
+        return True
+    if g.aura_ids and G.aura_flag(g, uid, "no_damage"):
         return True
     return False
 
@@ -541,6 +555,8 @@ def support(g, uid):
     if pick is not None:
         t = g.c(pick)
         t.tmp["str"] = t.tmp.get("str", 0) + strength(g, uid)
+        if g.ev_ids:
+            G.emit(g, "support", {"prev": [pick], "player": p})
 
 
 def after_song(g, uid):

@@ -144,3 +144,12 @@ CUSTOM = {
     # The Torn Corner: 'Mend the Photo' (play from discard when milled) is not modelled
     "14-133": {"Mend the Photo": []},
 }
+
+
+def _merge(more):
+    for k, v in more.items():
+        CUSTOM.setdefault(k, {}).update(v)
+
+
+from .custom_cards1 import CARDS1  # noqa: E402
+_merge(CARDS1)
