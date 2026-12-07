@@ -84,13 +84,13 @@ class PlayerState:
 
 
 def _also_named(def_id):
-    from .generic import abil
+    abil = _G.abil
     a = abil(def_id)
     return a.flags.get("also_named") if a is not None else None
 
 
 def _shift_any_onto(def_id):
-    from .generic import abil
+    abil = _G.abil
     a = abil(def_id)
     return a is not None and "shift_onto_any" in a.flags
 
@@ -139,7 +139,7 @@ class Game:
     def refresh_auras(self):
         """Cards whose continuous effects change other cards' numbers (empty for the hand-written decks,
         so they pay nothing for it). Call again after adding cards to a game by hand."""
-        from .generic import has_aura, has_ev
+        has_aura, has_ev = _G.has_aura, _G.has_ev
         self.aura_ids = frozenset(c.def_id for c in self.cards.values() if has_aura(c.def_id))
         self.ev_ids = frozenset(c.def_id for c in self.cards.values() if has_ev(c.def_id))
 
@@ -151,8 +151,10 @@ class Game:
         """Fast structural copy (much cheaper than deepcopy)."""
         g = Game.__new__(Game)
         g.__dict__.update(self.__dict__)
-        g.rng = random.Random.__new__(random.Random)   # skip seeding (os.urandom); setstate fills it
-        g.rng.setstate(self.rng.getstate())
+        # copy-on-write rng: both games share the generator until either one draws from it (most
+        # lookahead copies never shuffle or pick at random, and copying the state is not cheap)
+        g._rng_own = False
+        self._rng_own = False
         # copy-on-write: both games share card objects until one of them touches a card
         g.cards = dict(self.cards)
         g._owned = set()
@@ -165,6 +167,18 @@ class Game:
         g.log_lines = []
         g.track = None
         return g
+
+    @property
+    def rng(self):
+        if not self._rng_own:
+            r = random.Random.__new__(random.Random)   # skip seeding (os.urandom); setstate fills it
+            r.setstate(self._rng.getstate())
+            self._rng, self._rng_own = r, True
+        return self._rng
+
+    @rng.setter
+    def rng(self, r):
+        self._rng, self._rng_own = r, True
 
     def c(self, uid) -> CardInst:
         if uid in self._owned:
@@ -198,7 +212,7 @@ class Game:
         return self.chars(0) + self.chars(1)
 
     def is_dry(self, uid):
-        c = self.c(uid)
+        c = self.cards[uid]
         return c.entered_turn < self.turn or self.has_rush(uid)
 
     # ------------------------------------------------ derived (static) values
@@ -243,17 +257,17 @@ class Game:
         if old == "discard" and zone != "discard":
             self.left_discard_turn += 1
         if zone == "discard" and old in ("hand", "deck") and not c.d.handwritten:
-            from .generic import abil, fire
+            abil, fire = _G.abil, _G.fire
             a = abil(c.def_id)
             trig = "self_discarded" if old == "hand" else "self_milled"
             if a is not None and trig in a.by_trigger:
                 fire(self, uid, trig, {"controller": c.owner})
         if zone == "inkwell" and self.aura_ids:
-            from .generic import aura_flag
+            aura_flag = _G.aura_flag
             if aura_flag(self, uid, "ink_exerted"):
                 c.exerted = True
         if self.ev_ids and old != zone:
-            from .generic import emit
+            emit = _G.emit
             if zone == "inkwell":
                 emit(self, "ink", {"prev": [uid], "player": c.owner})
             elif zone == "discard" and old in ("hand", "deck"):
@@ -269,7 +283,7 @@ class Game:
             uid = pl.deck.pop(0)
             self.move(uid, "hand")
             if self.ev_ids:
-                from .generic import emit
+                emit = _G.emit
                 emit(self, "draw", {"prev": [uid], "player": p})
 
     def put_bottom(self, p, uids):
@@ -289,7 +303,7 @@ class Game:
         top = pl.deck.pop(0)
         self.c(top).zone = "under"
         c.under.append(top)
-        from .generic import on_boost
+        on_boost = _G.on_boost
         on_boost(self, u)
 
     def ink_top_of_deck(self, p, exerted=True):
@@ -300,7 +314,7 @@ class Game:
             self.c(uid).exerted = exerted
 
     def ready_ink(self, p):
-        return [u for u in self.players[p].inkwell if not self.c(u).exerted]
+        return [u for u in self.players[p].inkwell if not self.cards[u].exerted]
 
     def ink_available(self, p):
         return len(self.ready_ink(p)) + self.players[p].ink_drops
@@ -316,7 +330,7 @@ class Game:
         if used:
             pl.ink_drops -= used
             if self.ev_ids:
-                from .generic import emit
+                emit = _G.emit
                 emit(self, "drop_removed", {"player": p, "prev": [], "amount": used})
 
     def get_drop(self, p, n=1):
@@ -357,17 +371,17 @@ class Game:
             self.banished_turn += 1
             self.banished_ids = self.banished_ids + (c.def_id,)
         if not c.d.handwritten:
-            from .generic import on_banished
+            on_banished = _G.on_banished
             ctx = self.challenge_ctx
             in_ch = ctx is not None and uid in ctx
             by = None if not in_ch else (ctx[1] if uid == ctx[0] else ctx[0])
             on_banished(self, uid, in_ch, by)
         elif self.challenge_ctx is not None and uid in self.challenge_ctx:
-            from .generic import on_banished
+            on_banished = _G.on_banished
             ctx = self.challenge_ctx
             on_banished(self, uid, True, ctx[1] if uid == ctx[0] else ctx[0])
         if self.ev_ids:
-            from .generic import emit
+            emit = _G.emit
             ctx = self.challenge_ctx
             in_ch = ctx is not None and uid in ctx
             if in_ch and c.d.type == "character":
@@ -377,7 +391,7 @@ class Game:
 
     def deal_damage(self, uid, amount, source=None, ignore_resist=False):
         """Deal damage after Resist. Returns damage actually dealt."""
-        from .abilities import prevent_damage
+        prevent_damage = _A.prevent_damage
         c = self.c(uid)
         if c.zone != "play" or amount <= 0:
             return 0
@@ -389,7 +403,7 @@ class Game:
         if amount and self.aura_ids and (c.owner, "damaged") not in self.turn_fx:
             self.turn_fx = self.turn_fx + ((c.owner, "damaged"),)
         if amount and self.ev_ids:
-            from .generic import emit
+            emit = _G.emit
             emit(self, "damage", {"prev": [uid], "source": source, "amount": amount})
         return amount
 
@@ -406,7 +420,7 @@ class Game:
         if had > c.damage and self.aura_ids is not None and (c.owner, "healed") not in self.turn_fx:
             self.turn_fx = self.turn_fx + ((c.owner, "healed"),)
         if had > c.damage and self.ev_ids:
-            from .generic import emit
+            emit = _G.emit
             emit(self, "heal", {"prev": [uid], "amount": had - c.damage, "player": c.owner})
 
     def gain_lore(self, p, n):
@@ -421,8 +435,11 @@ class Game:
             for p in (self.active, self.opp(self.active)):
                 if self.players[p].lore >= WIN_LORE and not self.ended:
                     self.end_game(p)
-            for uid in list(self.players[0].play + self.players[1].play):
+            aura = self.aura_ids
+            for uid in self.players[0].play + self.players[1].play:
                 c = self.cards[uid]
+                if c.damage == 0 and not aura and not c.mods and not c.tmp and c.d.willpower > 0:
+                    continue   # fast path: willpower can only be its printed value or more here
                 if c.d.type in ("character", "location") and c.damage >= self.willpower(uid):
                     self.banish(uid)
                     changed = True
@@ -467,7 +484,7 @@ class Game:
         return self.winner
 
     def begin_turn(self):
-        from .abilities import start_of_turn
+        start_of_turn = _A.start_of_turn
         p = self.active
         pl = self.players[p]
         self.turn += 1
@@ -506,7 +523,7 @@ class Game:
             c = self.cards[u]
             if c.d.type == "location":
                 self.gain_lore(p, self.lore_value(u))
-        from . import generic
+        generic = _G
         generic.start_of_turn(self, p)
         self.state_check()
         if not (p == self.first and pl.turns_taken == 1):
@@ -514,13 +531,13 @@ class Game:
         self.state_check()
 
     def end_turn(self):
-        from .abilities import end_of_turn
+        end_of_turn = _A.end_of_turn
         p = self.active
         if not self.players[p].inked and self.players[p].turns_taken <= 6:
             self.players[p].missed_ink += 1
         self.players[p].unspent_last = self.ink_available(p)
         end_of_turn(self, p)
-        from . import generic
+        generic = _G
         generic.end_of_turn(self, p)
         for u in list(self.players[p].play):
             if self.cards[u].d.temp_shift and self.cards[u].tmp.get("temp_shift"):
@@ -548,13 +565,13 @@ class Game:
 
     # ---------------------------------------------------------- legal moves
     def char_cost(self, p, uid, base):
-        from .abilities import cost_modifier
+        cost_modifier = _A.cost_modifier
         pl = self.players[p]
         return max(0, base - sum(pl.discounts) + cost_modifier(self, p, uid))
 
     def other_cost(self, p, uid):
         """Cost of an action, item or location (type discounts and the card's own cost reductions)."""
-        from .abilities import cost_modifier
+        cost_modifier = _A.cost_modifier
         d = self.cards[uid].d
         n = d.cost + cost_modifier(self, p, uid)
         td = self.players[p].type_discounts
@@ -565,12 +582,12 @@ class Game:
     def move_cost(self, u, loc):
         n = self.cards[loc].d.move_cost
         if self.aura_ids:
-            from .generic import move_mod
+            move_mod = _G.move_mod
             n += move_mod(self, u, loc)
         return max(0, n)
 
     def legal_actions(self):
-        from .abilities import activated_abilities, can_play_char
+        activated_abilities, can_play_char = _A.activated_abilities, _A.can_play_char
         p = self.active
         pl = self.players[p]
         ink = self.ink_available(p)
@@ -581,14 +598,14 @@ class Game:
             all_ink = self.aura_ids and any(self.flag(x, "all_inkable") for x in pl.play
                                             if not self.cards[x].d.handwritten)
             for u in pl.hand:
-                if (self.c(u).d.inkable or all_ink) and self.c(u).def_id not in seen:
-                    seen.add(self.c(u).def_id)
+                if (self.cards[u].d.inkable or all_ink) and self.cards[u].def_id not in seen:
+                    seen.add(self.cards[u].def_id)
                     acts.append(("ink", u))
             if self.aura_ids and pl.discard:
                 if any(self.flag(x, "ink_from_discard") for x in pl.play if not self.cards[x].d.handwritten):
                     for u in pl.discard:
-                        if self.c(u).d.inkable and self.c(u).def_id not in seen:
-                            seen.add(self.c(u).def_id)
+                        if self.cards[u].d.inkable and self.cards[u].def_id not in seen:
+                            seen.add(self.cards[u].def_id)
                             acts.append(("ink", u))
         seen = set()
         hand = pl.hand
@@ -596,12 +613,12 @@ class Game:
                 self.flag(x, "play_from_discard") for x in pl.play if not self.cards[x].d.handwritten)):
             hand = hand + [x for x in pl.discard if self.cards[x].d.type == "character"]
         for u in hand:
-            d = self.c(u).d
+            d = self.cards[u].d
             if d.id in seen:
                 continue
             seen.add(d.id)
             if self.aura_ids and not d.handwritten:
-                from .generic import play_ok
+                play_ok = _G.play_ok
                 if not play_ok(self, p, u):
                     continue
             if d.type == "character":
@@ -611,13 +628,13 @@ class Game:
                     acts.append(("play", u))
                 sc = d.shift
                 if not d.handwritten and self.aura_ids:
-                    from .generic import shift_cost
+                    shift_cost = _G.shift_cost
                     sc = shift_cost(self, u, sc)
                 if sc is not None and self.char_cost(p, u, sc) <= ink + 1:
                     names = d.shift_names or tuple(d.name.split(" & "))
                     base_cost = self.char_cost(p, u, sc)
                     for t in self.chars(p):
-                        td = self.c(t).d
+                        td = self.cards[t].d
                         if base_cost > ink and (td.handwritten or not self.flag(t, "shift_discount") or base_cost - 1 > ink):
                             continue
                         if d.shift_any or (d.shift_class and td.has_class(d.shift_class)) or \
@@ -636,7 +653,7 @@ class Game:
                         acts.append(("sing", u, singers))
         locs = [u for u in pl.play if self.cards[u].d.type == "location"]
         for u in self.chars(p):
-            c = self.c(u)
+            c = self.cards[u]
             for loc in locs:
                 if c.at != loc and not c.d.handwritten and self.flag(u, "cant_move"):
                     break
@@ -654,11 +671,11 @@ class Game:
                 for t in self.challenge_targets(u):
                     acts.append(("challenge", u, t))
         for u in pl.play:
-            c = self.c(u)
+            c = self.cards[u]
             if c.d.boost is not None and "boost" not in c.used and ink >= c.d.boost and pl.deck:
                 acts.append(("boost", u))
         acts += activated_abilities(self, p)
-        from .generic import activated_actions
+        activated_actions = _G.activated_actions
         acts += activated_actions(self, p)
         # Adventurous: must quest each turn if able
         if not any(a[0] == "quest" and (self.c(a[1]).d.adventurous or (self.cards[a[1]].mods and any(
@@ -668,21 +685,21 @@ class Game:
 
     def singer_options(self, p, d):
         """Ways to sing song d: list of tuples of character uids to exert."""
-        ready = [u for u in self.chars(p) if not self.c(u).exerted and self.is_dry(u)]
+        ready = [u for u in self.chars(p) if not self.cards[u].exerted and self.is_dry(u)]
         if self.aura_ids:
             ready = [u for u in ready if self.cards[u].d.handwritten or not self.flag(u, "cant_sing")]
             if d.sing_together is None:
                 ready = [u for u in ready if self.cards[u].d.handwritten or not self.flag(u, "only_sing_together")]
-        from .abilities import singer_value
+        singer_value = _A.singer_value
         val = lambda u: singer_value(self, u)
         opts = []
         singles = [u for u in ready if val(u) >= d.cost]
         if singles:
             # cheapest-valued singer that qualifies (one option per distinct card def)
             seen = set()
-            for u in sorted(singles, key=lambda u: (self.c(u).d.lore, val(u))):
-                if self.c(u).def_id not in seen:
-                    seen.add(self.c(u).def_id)
+            for u in sorted(singles, key=lambda u: (self.cards[u].d.lore, val(u))):
+                if self.cards[u].def_id not in seen:
+                    seen.add(self.cards[u].def_id)
                     opts.append((u,))
         if d.sing_together is not None and not singles:
             chosen, total = [], 0
@@ -695,11 +712,11 @@ class Game:
         return opts
 
     def challenge_targets(self, att):
-        p = self.c(att).owner
+        p = self.cards[att].owner
         o = self.opp(p)
         targets = []
         for t in self.chars(o):
-            tc = self.c(t)
+            tc = self.cards[t]
             if not tc.exerted and not self.can_challenge_ready(att) and not (
                     not self.cards[att].d.handwritten and self.has_class(t, "Villain")
                     and self.flag(att, "challenge_ready_villain")):
@@ -709,7 +726,7 @@ class Game:
             if not self.can_be_challenged(t, att):
                 continue
             targets.append(t)
-        guards = [t for t in targets if self.has_bodyguard(t) and self.c(t).exerted]
+        guards = [t for t in targets if self.has_bodyguard(t) and self.cards[t].exerted]
         if guards:
             targets = guards
         # locations can always be challenged (Bodyguard only protects characters)
@@ -724,7 +741,7 @@ class Game:
 
     # --------------------------------------------------------------- actions
     def do(self, act):
-        from . import abilities as A
+        A = _A
         p = self.active
         pl = self.players[p]
         kind = act[0]
@@ -737,7 +754,7 @@ class Game:
             u = act[1]
             d = self.c(u).d
             if d.type == "character":
-                from .abilities import cost_modifier
+                cost_modifier = _A.cost_modifier
                 cost = self.char_cost(p, u, d.cost)
                 self.pay_ink(p, cost)
                 if d.cost + cost_modifier(self, p, u) > 0:   # a free play doesn't use up discounts
@@ -766,7 +783,7 @@ class Game:
             d = self.c(u).d
             sc = d.shift
             if not d.handwritten and self.aura_ids:
-                from .generic import shift_cost
+                shift_cost = _G.shift_cost
                 sc = shift_cost(self, u, sc)
             cost = self.char_cost(p, u, sc)
             if cost and not self.cards[t].d.handwritten and self.flag(t, "shift_discount"):
@@ -784,7 +801,7 @@ class Game:
             self.singers = tuple(singers)
             self._track_play(p, u)
             if self.ev_ids:
-                from .generic import emit
+                emit = _G.emit
                 for s in singers:
                     emit(self, "exert", {"prev": [s], "player": p})
             self.resolve_action(u)
@@ -797,7 +814,7 @@ class Game:
             c = self.c(u)
             c.exerted = True
             if self.ev_ids:
-                from .generic import emit
+                emit = _G.emit
                 emit(self, "exert", {"prev": [u], "player": p})
                 emit(self, "quest", {"prev": [u], "player": p})
             n = self.lore_value(u)
@@ -814,7 +831,7 @@ class Game:
             self.state_check()
             A.on_quest(self, u)
             A.on_other_quest(self, u)
-            from .generic import on_quest
+            on_quest = _G.on_quest
             on_quest(self, u)
             if self.has_support(u):
                 A.support(self, u)
@@ -827,13 +844,13 @@ class Game:
             c.used.add("boost")
             self.put_under(u)
             if self.ev_ids:
-                from .generic import emit
+                emit = _G.emit
                 emit(self, "boost_used", {"prev": [u], "player": p})
             self.log(f"boosts {self.name(u)}")
         elif kind == "ability":
             A.use_ability(self, act)
         elif kind == "gen_ability":
-            from .generic import use_activated
+            use_activated = _G.use_activated
             use_activated(self, act)
         elif kind == "move":
             u, loc = act[1], act[2]
@@ -841,7 +858,7 @@ class Game:
             self.c(u).at = loc
             self.log(f"moves {self.name(u)} to {self.name(loc)}")
             if self.ev_ids:
-                from .generic import emit
+                emit = _G.emit
                 emit(self, "moved", {"prev": [u], "loc": loc, "player": p})
         self.state_check()
 
@@ -870,11 +887,11 @@ class Game:
     def _paid(self, p, u, cost):
         self._track_play(p, u)
         if self.ev_ids:
-            from .generic import emit
+            emit = _G.emit
             emit(self, "paid", {"prev": [u], "player": p, "cost": cost})
 
     def enter_play(self, u, shift_onto=None):
-        from . import abilities as A
+        A = _A
         p = self.c(u).owner
         pl = self.players[p]
         c = self.c(u)
@@ -898,7 +915,7 @@ class Game:
             base.exerted = False
             base.damage = 0
             if self.ev_ids and shift_onto is not None and self.cards[shift_onto].def_id in self.ev_ids:
-                from .generic import fire
+                fire = _G.fire
                 fire(self, shift_onto, "ev:shifted_on", {"prev": [u], "controller": p})
         else:
             self.move(u, "play")
@@ -908,7 +925,7 @@ class Game:
             elif c.d.may_enter_exerted and self.ask(p, "enter_exerted", [True, False], uid=u) is True:
                 c.exerted = True
             if not c.d.handwritten:
-                from .generic import abil
+                abil = _G.abil
                 ga = abil(c.def_id)
                 if ga is not None and ga.flags:
                     if "enters_exerted" in ga.flags:
@@ -921,7 +938,7 @@ class Game:
             pl.chars_played += 1
         self._count_play(p, c.d)
         A.on_play(self, u, shifted=shift_onto is not None)
-        from .generic import after_play_any
+        after_play_any = _G.after_play_any
         after_play_any(self, u)
         self.state_check()
 
@@ -946,7 +963,7 @@ class Game:
             self.enter_play(u)
 
     def resolve_action(self, u):
-        from . import abilities as A
+        A = _A
         p = self.c(u).owner
         pl = self.players[p]
         for z in (pl.hand, pl.discard, pl.deck):
@@ -960,17 +977,17 @@ class Game:
             self.move(u, "discard")
         A.after_song(self, u)
         A.on_action_played(self, p)
-        from .generic import after_play_any
+        after_play_any = _G.after_play_any
         after_play_any(self, u)
         self.state_check()
 
     def challenge(self, att, dfn):
-        from . import abilities as A
-        from . import generic
+        A = _A
+        generic = _G
         a, t = self.c(att), self.c(dfn)
         a.exerted = True
         if self.ev_ids:
-            from .generic import emit
+            emit = _G.emit
             emit(self, "exert", {"prev": [att], "player": a.owner})
         a.tmp["challenging"] = True
         self.players[a.owner].challenged_turn += 1
@@ -988,7 +1005,7 @@ class Game:
                 o.lore = max(0, o.lore - 1)
                 self.gain_lore(a.owner, 1)
             if self.ev_ids:
-                from .generic import emit
+                emit = _G.emit
                 emit(self, "challenge", {"prev": [att], "target": dfn, "player": a.owner})
                 if self.c(att).zone != "play" or self.c(dfn).zone != "play":
                     return
@@ -1006,3 +1023,8 @@ class Game:
             self.state_check()
         finally:
             self.challenge_ctx = None
+
+
+# imported last: both modules use names from this one. Functions above read them as _A.x / _G.x
+# (a function-level `from .generic import x` costs an import lookup on every call).
+from . import abilities as _A, generic as _G  # noqa: E402
