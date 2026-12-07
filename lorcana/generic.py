@@ -306,6 +306,8 @@ def pick(g, p, kind, opts, may, n=1, **info):
                 break
         out.append(x)
         opts.remove(x)
+        if g.ev_ids:
+            emit(g, "chosen", {"prev": [x], "player": p, "kind": kind})
     return out
 
 
@@ -1014,6 +1016,16 @@ def flag(g, u, name):
     return False
 
 
+def shift_cost(g, u, base):
+    """Shift cost of u in hand: statics ("shift_fn", fn(g, u, base) -> cost or None) on u itself."""
+    a = abil(g.cr(u).def_id)
+    if a is not None:
+        for st in a.statics:
+            if st[0] == "shift_fn":
+                return st[1](g, u, base)
+    return base
+
+
 def move_mod(g, u, loc):
     """Change to the ink cost of moving u to loc: statics ("move_fn", fn(g, src, u, loc) -> change)."""
     n = 0
@@ -1045,6 +1057,8 @@ def cost_mod(g, p, uid):
         for st in a.statics:
             if st[0] == "cost" and (st[2] is None or cond_ok(g, uid, st[2])):
                 n -= st[1]
+            elif st[0] == "cost_self":
+                n += st[1](g, uid, p)
             elif st[0] == "cost_per":
                 where, typ, cls = st[2]
                 pl = g.players[p]

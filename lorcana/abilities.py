@@ -10,7 +10,14 @@ LEAD_DETECTIVE = "10-235"
 
 # ------------------------------------------------------------- static values
 def has_class(g, uid, cls):
-    return g.cr(uid).d.has_class(cls)
+    c = g.cards[uid]
+    if c.d.has_class(cls):
+        return True
+    if c.tmp and c.tmp.get("cls:" + cls):
+        return True
+    if c.mods and any(m[0] == "cls:" + cls for m in c.mods):
+        return True
+    return bool(g.aura_ids) and G.aura_flag(g, uid, "cls:" + cls)
 
 
 def _others_with_class(g, p, cls, exclude=None):
@@ -40,6 +47,8 @@ def strength(g, uid, challenging=False):
         s += sum(m[1] for m in c.mods if m[0] == "str")
     if g.aura_ids:
         s += G.static_total(g, uid, "str")
+    if g.aura_ids and s < c.d.strength and G.aura_flag(g, uid, "str_floor"):
+        s = c.d.strength
     if challenging:
         s += challenger_bonus(g, uid)
     return max(0, s)

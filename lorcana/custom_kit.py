@@ -112,6 +112,9 @@ def choose(g, p, opts, kind="debuff", may=False, **info):
     x = g.ask(p, kind, opts, may=may, **info)
     if x is None and not may:
         x = opts[0]
+    if x is not None and g.ev_ids:
+        from .generic import emit
+        emit(g, "chosen", {"prev": [x], "player": p, "kind": kind})
     return x
 
 

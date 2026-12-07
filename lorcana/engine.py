@@ -110,6 +110,9 @@ class Game:
         self.banished_ids = ()
         self.challenge_ctx = None   # (attacker, defender) while a challenge resolves
         self.singers = ()           # characters singing the song that is resolving
+        self.left_discard_turn = 0  # cards that left a discard this turn
+        self.turn_fx = ()           # (player, effect) for 'for the rest of this turn' effects of actions
+        self.banish_info = None     # (uid, cards under it, its strength, exerted character there) of the last banish
         uid = 0
         for p, deck in enumerate(decks):
             for def_id in deck:
@@ -227,6 +230,12 @@ class Game:
         c.used = set()
         c.mods = []
         c.under = list(c.under)
+        if old == "discard" and zone != "discard":
+            self.left_discard_turn += 1
+        if zone == "inkwell" and self.aura_ids:
+            from .generic import aura_flag
+            if aura_flag(self, uid, "ink_exerted"):
+                c.exerted = True
         if self.ev_ids and old != zone:
             from .generic import emit
             if zone == "inkwell":
@@ -293,6 +302,10 @@ class Game:
         if c.zone != "play":
             return
         self.log(f"{self.name(uid)} is banished")
+        if not c.d.handwritten or self.ev_ids:
+            self.banish_info = (uid, len(c.under), self.strength(uid),
+                                c.d.type == "location" and any(self.cards[x].at == uid and self.cards[x].exerted
+                                                               for x in self.players[c.owner].play))
         for u in c.under:
             self.move(u, "discard")
         c.under = []
@@ -416,6 +429,8 @@ class Game:
         pl.quested_turn = pl.challenged_turn = 0
         self.banished_turn = 0
         self.banished_ids = ()
+        self.left_discard_turn = 0
+        self.turn_fx = ()
         for q in self.players:
             q.discarded_turn = 0
         for u in pl.play + pl.inkwell:
@@ -511,6 +526,12 @@ class Game:
                 if self.c(u).d.inkable and self.c(u).def_id not in seen:
                     seen.add(self.c(u).def_id)
                     acts.append(("ink", u))
+            if self.aura_ids and pl.discard:
+                if any(self.flag(x, "ink_from_discard") for x in pl.play if not self.cards[x].d.handwritten):
+                    for u in pl.discard:
+                        if self.c(u).d.inkable and self.c(u).def_id not in seen:
+                            seen.add(self.c(u).def_id)
+                            acts.append(("ink", u))
         seen = set()
         for u in pl.hand:
             d = self.c(u).d
@@ -522,7 +543,11 @@ class Game:
                     continue
                 if self.char_cost(p, u, d.cost) <= ink:
                     acts.append(("play", u))
-                if d.shift is not None and self.char_cost(p, u, d.shift) <= ink:
+                sc = d.shift
+                if not d.handwritten and self.aura_ids:
+                    from .generic import shift_cost
+                    sc = shift_cost(self, u, sc)
+                if sc is not None and self.char_cost(p, u, sc) <= ink:
                     names = d.shift_names or tuple(d.name.split(" & "))
                     for t in self.chars(p):
                         td = self.c(t).d
@@ -652,7 +677,11 @@ class Game:
         elif kind == "shift":
             u, t = act[1], act[2]
             d = self.c(u).d
-            cost = self.char_cost(p, u, d.shift)
+            sc = d.shift
+            if not d.handwritten and self.aura_ids:
+                from .generic import shift_cost
+                sc = shift_cost(self, u, sc)
+            cost = self.char_cost(p, u, sc)
             self.pay_ink(p, cost)
             pl.discounts = []
             self.log(f"shifts {d.full_name} onto {self.name(t)} for {cost}")
@@ -684,6 +713,10 @@ class Game:
             self.gain_lore(p, n)
             self.log(f"quests with {self.name(u)} (+{n}, now {pl.lore})")
             pl.quested_turn += 1
+            if self.turn_fx:
+                for q, fx in self.turn_fx:
+                    if q == p and fx == "quest_draw":
+                        self.draw(p)
             self.state_check()
             A.on_quest(self, u)
             A.on_other_quest(self, u)
@@ -699,6 +732,9 @@ class Game:
             self.pay_ink(p, c.d.boost)
             c.used.add("boost")
             self.put_under(u)
+            if self.ev_ids:
+                from .generic import emit
+                emit(self, "boost_used", {"prev": [u], "player": p})
             self.log(f"boosts {self.name(u)}")
         elif kind == "ability":
             A.use_ability(self, act)
@@ -775,6 +811,8 @@ class Game:
             pt["action"] = pt.get("action", 0) + 1
         for cl in d.classifications:
             pt["cls:" + cl] = pt.get("cls:" + cl, 0) + 1
+        if d.type == "character" and d.cost >= 5:
+            pt["char5"] = pt.get("char5", 0) + 1
 
     def play_for_free(self, p, u):
         """Play card u (from hand or discard) without paying its cost."""
