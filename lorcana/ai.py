@@ -642,7 +642,7 @@ class LookaheadPolicy(GreedyPolicy):
     def rollout(self, g, p, a, seed=None):
         rng = random.Random(seed) if seed is not None else self.rng
         h = g.clone()
-        determinize(h, p, rng, read_hand="read_hand" in self.feat, infer_deck="infer_deck" in self.feat)
+        determinize(h, p, rng, read_hand="read_hand" in self.feat, infer_deck="peek_deck" not in self.feat)   # deck tracking is on by default (Hayden 2026-12-07)
         greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
         greedy.simulating = True
         h.policies = [greedy, greedy]

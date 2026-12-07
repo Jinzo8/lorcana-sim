@@ -33,5 +33,5 @@ Per deck, play_around: Amber/Steel -30, Porfiry -16, Lilo & Stitch -15, Circle -
   or retry it with odds-proportional hand counts and 6+ guessed hands.
 
 ## Decision (Hayden, 2026-12-07)
-Keep decklist tracking (`infer_deck`, still an opt-in feature flag). Ink reads (`play_around`) removed from the code;
+Keep decklist tracking, on by default (feat "peek_deck" restores the old peeking). Ink reads (`play_around`) removed from the code;
 its test data stays in round1/round2.jsonl for reference.

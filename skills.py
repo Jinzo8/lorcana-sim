@@ -23,7 +23,7 @@ ARMS = {
     "hand_reading": {"feat": ALL + ["read_hand"]},
     "matchup_mulligan": {"feat": ALL + ["mull_matchup"]},
     "learned_eval": {"w": {"learned": 1}},
-    "infer_deck": {"feat": ALL + ["infer_deck"]},                   # no peeking: infer their list from seen cards
+    "peek_deck": {"feat": ALL + ["peek_deck"]},                     # old behaviour: look at the opponent's real cards
 }
 DECKS_ALL = ["porfiry", "amber-steel-worlds", "lilo-stitch-songs", "circle-of-life-worlds", "detectives-worlds"]
 OPP_KW = {"circle-of-life-worlds": {"w": {"race": 5.5}}}

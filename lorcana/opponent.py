@@ -1,6 +1,6 @@
 """Opponent prediction for the look-ahead AI.
 
-1. Decklist tracking (feat "infer_deck"): the AI stops peeking at the opponent's real deck. It keeps a
+1. Decklist tracking (on by default; feat "peek_deck" turns it off): the AI stops peeking at the opponent's real deck. It keeps a
    posterior over the known meta decks (decks.DECKS) from the cards it has seen (in play, discard,
    under shifted characters, and cards it saw go back to hand), then fills the opponent's hidden
    cards (hand + deck) from that list minus what it has seen. Inkwell cards are face down, so they
