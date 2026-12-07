@@ -125,6 +125,47 @@ def test_medallion_weights():
     assert len(g.players[0].hand) == hand0 + 1     # drew from Medallion Weights
 
 
+def test_mulligan_detail_and_thinking():
+    import random
+    from lorcana import mulligan as M
+    from lorcana.decks import DECKS
+    st = sample_state(7, 3)
+    st["phase"] = "mulligan"
+    out = advise(st)
+    md = out.get("mulligan_detail")
+    assert md and len(md["cards"]) == len(st["players"][st["me"]]["hand"]), md
+    assert all(c["reason"] for c in md["cards"])
+    assert out["thinking"] and all(t["topic"] and t["text"] for t in out["thinking"])
+    main = advise(sample_state(7, 3))
+    topics = [t["topic"] for t in main["thinking"]]
+    assert "Lore math" in topics and "Why this move" in topics, topics
+    # explain_bottom makes the same call as choose_bottom with the same random draws
+    deck = next(d for d in M.load_models() if d in DECKS)
+    lib = list(DECKS[deck])
+    for seed in range(5):
+        random.Random(seed).shuffle(lib)
+        hand, rest = lib[:7], lib[7:]
+        a, _ = M.choose_bottom(hand, rest, 1, deck, rng=random.Random(seed))
+        b = M.explain_bottom(hand, rest, 1, deck, rng=random.Random(seed))
+        assert a == b["back"] and len(b["solo"]) == 7 and b["options"][0]["back"] == a
+
+
+def test_flag_saved():
+    import json
+    import os
+    import tempfile
+    from . import server
+    with tempfile.TemporaryDirectory() as d:
+        server.FLAG_FILE = os.path.join(d, "flags.jsonl")
+        server.LOG_DIR = d
+        st = sample_state(7, 3)
+        server.save_flag({"game_id": "g1", "note": "should challenge", "advice": advise(st), "state": st})
+        rec = json.loads(open(server.FLAG_FILE).read().splitlines()[0])
+        assert rec["note"] == "should challenge" and rec["state"]["players"] and rec["advice"]["thinking"]
+        from .flags import describe
+        assert "should challenge" in describe(rec)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

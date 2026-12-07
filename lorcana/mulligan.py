@@ -98,8 +98,8 @@ class HandModel:
         return _sig(self.b + sum(a * b for a, b in zip(self.w, x)))
 
 
-def choose_bottom(hand_ids, library_ids, first, deck, opp=None, samples=48, rng=None, margin=0.003):
-    """Indices into hand_ids to bottom. library_ids: the cards left in the deck (order unknown)."""
+def _score_bottoms(hand_ids, library_ids, first, deck, opp, samples, rng):
+    """(model, keep-7 win prob, [(avg win prob, bottomed indices)] for every non-empty subset)."""
     rng = rng or random.Random()
     model = HandModel(deck, opp)
     n = len(hand_ids)
@@ -118,13 +118,52 @@ def choose_bottom(hand_ids, library_ids, first, deck, opp=None, samples=48, rng=
         return cache[k]
 
     keep_v = prob(hand_ids)
-    best, best_v = [], keep_v
+    scored = []
     for mask in range(1, 1 << n):
         back = [i for i in range(n) if mask >> i & 1]
         kept = [hand_ids[i] for i in range(n) if not mask >> i & 1]
-        v = sum(prob(kept + lib[:len(back)]) for lib in libs) / samples
+        scored.append((sum(prob(kept + lib[:len(back)]) for lib in libs) / samples, back))
+    return model, keep_v, scored
+
+
+def choose_bottom(hand_ids, library_ids, first, deck, opp=None, samples=48, rng=None, margin=0.003):
+    """Indices into hand_ids to bottom. library_ids: the cards left in the deck (order unknown)."""
+    _, keep_v, scored = _score_bottoms(hand_ids, library_ids, first, deck, opp, samples, rng)
+    best, best_v = [], keep_v
+    for v, back in scored:
         if v > best_v:
             best, best_v = back, v
     if best_v < keep_v + margin:   # keep the hand unless bottoming clearly helps
         return [], keep_v
     return best, best_v
+
+
+def explain_bottom(hand_ids, library_ids, first, deck, opp=None, samples=48, rng=None, margin=0.003, top=4):
+    """choose_bottom plus what's behind it, for people: the pick, the next-best options, and for each
+    card how much putting back just that card changes the estimated win chance.
+
+    Returns {"back", "keep_prob", "best_prob", "options": [{"back", "prob"}...] (best first, includes
+    keeping all 7), "solo": [win-prob change from bottoming only card i], "weights": {card: model weight}}.
+    """
+    model, keep_v, scored = _score_bottoms(hand_ids, library_ids, first, deck, opp, samples, rng)
+    best, best_v = [], keep_v
+    for v, back in scored:
+        if v > best_v:
+            best, best_v = back, v
+    if best_v < keep_v + margin:
+        best, best_v = [], keep_v
+    solo = [0.0] * len(hand_ids)
+    for v, back in scored:
+        if len(back) == 1:
+            solo[back[0]] = v - keep_v
+    opts = sorted([(keep_v, [])] + scored, key=lambda t: -t[0])
+    chosen = [{"back": best, "prob": best_v}]
+    for v, back in opts:
+        if len(chosen) > top:
+            break
+        if back != best:
+            chosen.append({"back": back, "prob": v})
+    weights = {c: model.w[model.index[f"has:{c}"]] for c in set(library_ids) | set(hand_ids)
+               if f"has:{c}" in model.index}
+    return {"back": best, "keep_prob": keep_v, "best_prob": best_v, "options": chosen, "solo": solo,
+            "weights": weights}

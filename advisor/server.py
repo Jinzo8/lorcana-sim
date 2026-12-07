@@ -4,6 +4,8 @@
 
 POST /advise   body: game state JSON (see advisor/state.py) -> advice JSON (see advisor/advise.py)
 POST /log      body: {"game_id", "type": "snapshot"|"result"|..., ...} -> appended to the game's log
+POST /flag     body: {"game_id", "note", "advice", "duels" or "state"} -> a "this looks wrong" moment,
+               appended to data/flagged/flags.jsonl for later review (python -m advisor.flags)
 GET  /decks    known decklists
 GET  /health   "ok"
 GET  /demo     a test page that feeds a sample position to the extension's overlay
@@ -57,6 +59,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # state snapshots as the game goes, each piece of advice, and the result.
 # See docs/live-game-logs.md for the format.
 LOG_DIR = os.environ.get("LORCANA_LOG_DIR", os.path.join(os.path.dirname(HERE), "data", "live-games"))
+FLAG_FILE = os.environ.get("LORCANA_FLAG_FILE", os.path.join(os.path.dirname(HERE), "data", "flagged", "flags.jsonl"))
 _log_lock = threading.Lock()
 
 
@@ -68,6 +71,22 @@ def log_event(game_id, rec):
     rec = {"t": time.time(), **rec}
     with _log_lock, open(os.path.join(LOG_DIR, safe + ".jsonl"), "a") as f:
         f.write(json.dumps(rec, separators=(",", ":")) + "\n")
+
+
+def save_flag(body):
+    """A moment the player marked as 'this looks wrong': position, the advice shown, and their note."""
+    rec = {"t": time.time(), "game_id": body.get("game_id"), "note": (body.get("note") or "")[:2000],
+           "advice": body.get("advice")}
+    if isinstance(body.get("duels"), dict):
+        rec["state"] = to_state(body["duels"])
+        rec["duels"] = slim(body["duels"])
+    elif isinstance(body.get("state"), dict):
+        rec["state"] = body["state"]
+    os.makedirs(os.path.dirname(FLAG_FILE), exist_ok=True)
+    with _log_lock, open(FLAG_FILE, "a") as f:
+        f.write(json.dumps(rec, separators=(",", ":")) + "\n")
+    log_event(body.get("game_id"), {"type": "flag", "note": rec["note"]})
+    return rec
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -102,7 +121,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"error": "not found"})
 
     def do_POST(self):
-        if self.path not in ("/advise", "/log", "/review"):
+        if self.path not in ("/advise", "/log", "/review", "/flag"):
             return self._send(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length", 0))
@@ -110,6 +129,9 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/review":
                 return self._send(200, {"markdown": review_bytes(raw)})
             body = json.loads(raw or b"{}")
+            if self.path == "/flag":
+                save_flag(body)
+                return self._send(200, {"ok": True})
             if self.path == "/log":
                 gid = body.pop("game_id", None)
                 if isinstance(body.get("duels"), dict):
