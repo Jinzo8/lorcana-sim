@@ -74,3 +74,11 @@ Deck-by-deck advice for human play, backed by these runs: `docs/playbook.md`.
 
 Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.
 "Bag" triggers resolve immediately.
+
+## Evaluation weights and self-play tuning
+
+The AI's position evaluation weights live in `lorcana/eval_weights.json` (keys missing there fall back to
+`BASE_W` in `lorcana/ai.py`, the PR #2 hand-picked set). `python tune_cma.py --gens 40 --games 800`
+tunes them by CMA-ES self-play (`--resume` continues a stopped run). Test a weight file with
+`python h2h_all.py '{"w":"path.json"}' '{"w":"base"}' --games 800`. First result: no gain over the
+hand-picked weights for the lookahead AI (50.4% ±3.5); see `results/tuning/RESULTS.md`.
