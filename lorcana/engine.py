@@ -48,6 +48,8 @@ class PlayerState:
     ink_drops: int = 0       # Mickey Best in Town HOT DOG
     no_actions_until: int = -1  # can't play actions until start of this player's turn (Toulouse)
     discarded_turn: int = 0  # cards put into this player's discard this turn (Milo Thatch)
+    known: frozenset = frozenset()  # cards in hand the opponent has seen (returned from play/discard)
+    unspent: int = 0         # ready ink left at the end of this player's last turn
 
 
 class GameOver(Exception):
@@ -67,6 +69,7 @@ class Game:
         self.logging = log
         self.opening = [None, None]
         self.log_lines = []
+        self.track = None   # set to {} to record per-card stats (match.py); never copied into lookahead clones
         uid = 0
         for p, deck in enumerate(decks):
             for def_id in deck:
@@ -104,6 +107,7 @@ class Game:
         g.players = ps
         g.logging = False
         g.log_lines = []
+        g.track = None
         return g
 
     def c(self, uid) -> CardInst:
@@ -155,6 +159,10 @@ class Game:
             lst = getattr(pl, z)
             if uid in lst:
                 lst.remove(uid)
+        if zone == "hand" and c.zone in ("play", "discard", "under"):
+            pl.known = pl.known | {uid}
+        elif zone != "hand" and uid in pl.known:
+            pl.known = pl.known - {uid}
         c.zone = zone
         if zone in ("deck", "hand", "play", "inkwell", "discard"):
             getattr(pl, zone).append(uid)
@@ -215,6 +223,9 @@ class Game:
             self.move(u, "discard")
         c.under = []
         self.move(uid, "discard")
+        if c.d.type == "character":
+            from .abilities import on_banished
+            on_banished(self, uid, c.owner, c.def_id == "11-158")
 
     def deal_damage(self, uid, amount, source=None, ignore_resist=False):
         """Deal damage after Resist. Returns damage actually dealt."""
@@ -282,6 +293,9 @@ class Game:
             self.opening[p] = {"dealt": [self.c(u).def_id for u in dealt],
                                "bottomed": [self.c(u).def_id for u in back],
                                "kept": [self.c(u).def_id for u in pl.hand]}
+            if self.track is not None:
+                self.track.setdefault("mulligan", [0, 0])[p] = len(back)
+                self.track.setdefault("opening", [[], []])[p] = [self.c(u).def_id for u in pl.hand]
 
     # ------------------------------------------------------------- turn flow
     def play_game(self):
@@ -328,6 +342,7 @@ class Game:
         p = self.active
         if not self.players[p].inked and self.players[p].turns_taken <= 6:
             self.players[p].missed_ink += 1
+        self.players[p].unspent = self.ink_available(p)
         end_of_turn(self, p)
         self.state_check()
         if not self.players[p].deck:
@@ -473,10 +488,12 @@ class Game:
                 if d.cost + cost_modifier(self, p, u) > 0:   # a free play doesn't use up discounts
                     pl.discounts = []
                 self.log(f"plays {d.full_name} for {cost}")
+                self._track_play(p, u)
                 self.enter_play(u)
             else:
                 self.pay_ink(p, d.cost)
                 self.log(f"plays {d.full_name} for {d.cost}")
+                self._track_play(p, u)
                 self.resolve_action(u)
         elif kind == "shift":
             u, t = act[1], act[2]
@@ -485,18 +502,23 @@ class Game:
             self.pay_ink(p, cost)
             pl.discounts = []
             self.log(f"shifts {d.full_name} onto {self.name(t)} for {cost}")
+            self._track_play(p, u)
             self.enter_play(u, shift_onto=t)
         elif kind == "sing":
             u, singers = act[1], act[2]
             for s in singers:
                 self.c(s).exerted = True
             self.log(f"sings {self.name(u)} with {', '.join(self.name(s) for s in singers)}")
+            self._track_play(p, u)
             self.resolve_action(u)
         elif kind == "quest":
             u = act[1]
             c = self.c(u)
             c.exerted = True
             n = self.lore_value(u)
+            if self.track is not None:
+                q = self.track.setdefault("quest_lore", [{}, {}])[p]
+                q[c.def_id] = q.get(c.def_id, 0) + n
             self.gain_lore(p, n)
             self.log(f"quests with {self.name(u)} (+{n}, now {pl.lore})")
             self.state_check()
@@ -518,6 +540,10 @@ class Game:
         elif kind == "ability":
             A.use_ability(self, act)
         self.state_check()
+
+    def _track_play(self, p, u):
+        if self.track is not None:
+            self.track.setdefault("plays", [[], []])[p].append([self.players[p].turns_taken, self.c(u).def_id])
 
     def enter_play(self, u, shift_onto=None):
         from . import abilities as A

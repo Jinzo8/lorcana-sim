@@ -209,6 +209,8 @@ def on_play(g, uid, shifted=False):
     pl = g.players[p]
     did = c.def_id
 
+    if did == "14-148" and not shifted:   # Priscilla: NOT-SO-SECRET CRUSH (enters play exerted)
+        c.exerted = True
     if did == "14-16":      # Elisa Maza: FOLLOW THE TRAIL
         if _others_with_class(g, p, "Detective", exclude=uid):
             opts = [u for u in g.players[o].hand if g.c(u).d.type != "character"]
@@ -434,6 +436,17 @@ def on_quest(g, uid):
     p = c.owner
     if c.def_id == "10-D23-14":
         _thorough_investigation(g, p)
+    elif c.def_id == "14-148":  # Priscilla: FILING SYSTEM - top 2, one to hand, other to inkwell exerted
+        top = g.players[p].deck[:2]
+        if top:
+            pick = g.ask(p, "look_take", top) if len(top) > 1 else top[0]
+            if pick is None:
+                pick = top[0]
+            g.move(pick, "hand")
+            for u in top:
+                if u != pick:
+                    g.move(u, "inkwell")
+                    g.c(u).exerted = True
     elif c.def_id == "13-18":
         _find_a_friend(g, p)
     elif c.def_id == "9-174":   # Lilo Best Explorer: GO GET 'EM
@@ -535,3 +548,12 @@ def use_ability(g, act):
         g.move(pick, "discard")
         g.log(f"{g.name(uid)}: GOOD AIM, discards {g.name(pick)}")
         damage_chosen(g, p, 2)
+
+
+def on_banished(g, uid, owner, was_belle):
+    """Belle - Snowfield Strategist: WINTER STOCKPILE (put the banished character into your inkwell)."""
+    if was_belle or any(g.c(u).def_id == "11-158" for u in g.chars(owner)):
+        c = g.c(uid)
+        if c.zone == "discard":
+            g.move(uid, "inkwell")
+            c.exerted = True
