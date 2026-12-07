@@ -27,6 +27,8 @@ def char_value_static(d):
     """Value of a card definition independent of board state (for hand decisions)."""
     if d.type == "character":
         return 1.6 * d.lore + 0.35 * d.strength + 0.35 * d.willpower + 0.2 * d.cost
+    if d.song:
+        return 2.4 + 0.3 * d.cost   # songs are usually played for free by a singer
     return 1.0 + 0.3 * d.cost
 
 
@@ -267,6 +269,12 @@ class GreedyPolicy:
         if kind == "discard_from_opponent":
             return max(options, key=lambda u: g.c(u).d.cost)
         if kind == "discard_own":
+            # with Circle of Life in hand, a big character in the discard is a free reanimation target
+            hand = g.players[p].hand
+            if any(g.c(u).def_id == "9-26" for u in hand):
+                big = [u for u in options if g.c(u).d.type == "character" and g.c(u).d.cost >= 7]
+                if big:
+                    return max(big, key=lambda u: g.c(u).d.cost)
             return min(options, key=lambda u: (g.c(u).d.cost if g.c(u).d.inkable else g.c(u).d.cost - 2))
         if kind == "keep_card":
             return max(options, key=lambda u: g.c(u).d.cost)
@@ -290,10 +298,68 @@ class GreedyPolicy:
                     if have < need <= have + amount:
                         return u
             return best
+        if kind == "discard_song_draw2":
+            return min(options, key=lambda u: g.c(u).d.cost)
+        if kind == "return_song":
+            opp_chars = g.chars(o)
+            def song_val(u):
+                d = g.c(u).d
+                if d.id == "10-97":   # Malicious, Mean, and Scary
+                    return 1 + 2 * sum(1 for x in opp_chars if g.willpower(x) - g.c(x).damage <= 1) + 0.5 * len(opp_chars)
+                return 1 + 0.1 * d.cost
+            return max(options, key=song_val)
+        if kind == "play_from_discard":
+            return max(options, key=lambda u: char_value_static(g.c(u).d))
+        if kind == "bounce":
+            theirs = [u for u in options if g.c(u).owner == o]
+            if not theirs:
+                return None
+            best = max(theirs, key=lambda u: char_value(g, u) + 0.3 * g.c(u).d.cost + 0.5 * len(g.c(u).under))
+            return best if (char_value(g, best) + 0.3 * g.c(best).d.cost) >= 3.0 else None
+        if kind == "shuffle_away":
+            # they get to play their best character from discard for free afterwards
+            back = [u for u in g.players[o].discard if g.c(u).d.type == "character"]
+            back_v = max((char_value_static(g.c(u).d) for u in back), default=0.0)
+            best = max(options, key=lambda u: char_value(g, u) + 0.3 * g.c(u).d.cost + 0.5 * len(g.c(u).under))
+            v = char_value(g, best) + 0.3 * g.c(best).d.cost + 0.5 * len(g.c(best).under)
+            return best if v > back_v + 1.0 else None
+        if kind == "song_from_discard":
+            return self._best_replayed_song(g, p, options)
         if kind == "pump_alien":
             ready = [u for u in options if not g.c(u).exerted]
             return ready[0] if ready else None
         return options[0] if options else None
+
+
+def _sim_song(g, p, u):
+    from .abilities import replay_song_from_discard
+    h = g.clone()
+    h.policies = [_QuickPolicy(), _QuickPolicy()]
+    for pol in h.policies:
+        pol.simulating = True
+    try:
+        replay_song_from_discard(h, p, u)
+        h.state_check()
+    except GameOver:
+        pass
+    return evaluate(h, p)
+
+
+def _best_replayed_song(self, g, p, options):
+    base = evaluate(g, p)
+    best, best_v = None, base + 0.3
+    seen = set()
+    for u in options:
+        if g.c(u).def_id in seen:
+            continue
+        seen.add(g.c(u).def_id)
+        v = _sim_song(g, p, u)
+        if v > best_v:
+            best, best_v = u, v
+    return best
+
+
+GreedyPolicy._best_replayed_song = _best_replayed_song
 
 
 class _QuickPolicy(GreedyPolicy):
