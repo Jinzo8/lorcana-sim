@@ -527,6 +527,25 @@ class GreedyPolicy:
         may = info.get("may", True)
         if kind in ("may_effect", "may_pay", "may_discard_for"):
             return True
+        if kind == "choose_mode":
+            # try each mode on a copy of the game and keep the best one
+            from . import generic
+            best, best_v = options[0], -1e18
+            for i in options:
+                h = g.clone()
+                h.policies = [self if q == p else _QuickPolicy() for q in range(2)]
+                prev = self.simulating
+                self.simulating = True
+                try:
+                    generic.run_effects(h, info["src"], p, info["modes"][i], {"prev": []})
+                except GameOver:
+                    pass
+                finally:
+                    self.simulating = prev
+                v = evaluate(h, p)
+                if v > best_v:
+                    best, best_v = i, v
+            return best
         if not options:
             return None
         val = lambda u: (char_value(g, u) if g.cr(u).d.type == "character" else 1.0 + 0.4 * g.cr(u).d.cost)

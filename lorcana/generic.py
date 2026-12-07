@@ -324,13 +324,31 @@ def _effect(g, src, p, e, ctx):
             ctx["did"] = False
             return
         ctx["did"] = True
+        was = ctx.get("may", False)
+        ctx["may"] = True
         run_effects(g, src, p, e[1], ctx)
+        ctx["may"] = was
     elif k == "if":
         if cond_ok(g, src, e[1], ctx):
             run_effects(g, src, p, e[2], ctx)
     elif k == "ifdo":
         if ctx.get("did", True):
             run_effects(g, src, p, e[1], ctx)
+    elif k == "choose":
+        modes = e[1]
+        i = g.ask(p, "choose_mode", list(range(len(modes))), may=False, modes=modes, src=src)
+        run_effects(g, src, p, modes[i or 0], ctx)
+    elif k == "discard_hand":
+        for x in list(pl.hand):
+            g.move(x, "discard")
+    elif k == "discard_random":
+        for _ in range(e[1]):
+            if pl.hand:
+                g.move(g.rng.choice(pl.hand), "discard")
+    elif k == "mill":
+        for _ in range(e[1]):
+            if pl.deck:
+                g.move(pl.deck[0], "discard")
     elif k == "draw":
         who, n = e[1], e[2]
         if who == "each":
@@ -340,10 +358,11 @@ def _effect(g, src, p, e, ctx):
             g.draw(p, n)
     elif k == "lore":
         who, n = e[1], e[2]
-        if who == "you":
-            g.gain_lore(p, n)
-        else:
-            g.players[o].lore = max(0, g.players[o].lore + n)
+        for q in ((p,) if who == "you" else (o,) if who == "opp" else (p, o)):
+            if n > 0:
+                g.gain_lore(q, n)
+            else:
+                g.players[q].lore = max(0, g.players[q].lore + n)
         g.state_check()
     elif k == "ink_top":
         g.ink_top_of_deck(p, exerted=e[1])
@@ -510,7 +529,8 @@ def _effect(g, src, p, e, ctx):
 def _targets(g, p, spec, src, ctx, kind, **info):
     opts = candidates(g, p, spec, src, ctx)
     if spec.get("scope") in ("chosen",):
-        return pick(g, p, kind, opts, may=bool(spec.get("upto")), n=spec.get("upto", 1), **info)
+        return pick(g, p, kind, opts, may=bool(spec.get("upto")) or ctx.get("may", False),
+                    n=spec.get("upto", 1), **info)
     return opts
 
 
@@ -792,6 +812,12 @@ def _count_for_each(g, s, what):
         return sum(1 for u in g.players[p].play if g.cr(u).d.type == "location")
     if w.startswith("opposing character"):
         return len(g.chars(g.opp(p)))
+    if w.startswith("card in opponents' hands"):
+        return len(g.players[g.opp(p)].hand)
+    if w.startswith("card in your discard"):
+        return len(g.players[p].discard)
+    if w.startswith("exerted character you have in play"):
+        return sum(1 for u in g.chars(p) if g.cr(u).exerted)
     return 0
 
 

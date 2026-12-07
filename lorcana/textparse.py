@@ -37,6 +37,12 @@ class Ability:
     partial: bool = False       # some sentences were not understood (their effects are skipped)
 
 
+# "for each ..." counts generic._count_for_each knows
+FOR_EACH = ("card under", "other character you have in play", "character you have in play", "damage on",
+            "card in your hand", "item you have in play", "location you have in play", "opposing character",
+            "card in opponents' hands", "card in your discard", "exerted character you have in play")
+
+
 class Unparsed(Exception):
     pass
 
@@ -197,6 +203,30 @@ def _parse_effect(s):
     m = re.match(r"(?:You )?[Dd]raw (a|an|\d+|two|three) cards?$", s)
     if m:
         return [("draw", "you", num(m.group(1)))]
+    m = re.match(r"Draw (a|\d+) cards? and gain (\d+) lore$", s)
+    if m:
+        return [("draw", "you", num(m.group(1))), ("lore", "you", int(m.group(2)))]
+    m = re.match(r"Each player draws (a|\d+) cards? and gains (\d+) lore$", s)
+    if m:
+        return [("draw", "each", num(m.group(1))), ("lore", "each", int(m.group(2)))]
+    m = re.match(r"Each player loses (\d+) lore$", s)
+    if m:
+        return [("lore", "each", -int(m.group(1)))]
+    m = re.match(r"Each opponent loses (\d+) lore and you gain (\d+) lore$", s)
+    if m:
+        return [("lore", "opp", -int(m.group(1))), ("lore", "you", int(m.group(2)))]
+    m = re.match(r"Discard your hand$", s)
+    if m:
+        return [("discard_hand",)]
+    m = re.match(r"(?:Choose and )?[Dd]iscard (a|\d+) cards? at random$", s)
+    if m:
+        return [("discard_random", num(m.group(1)))]
+    m = re.match(r"Each player may draw a card$", s)
+    if m:
+        return [("draw", "each", 1)]
+    m = re.match(r"Put the top (a|\d+|card) cards? of your deck into your discard$|Put the top card of your deck into your discard$", s)
+    if m:
+        return [("mill", num(m.group(1)) if m.group(1) and m.group(1) != "card" else 1)]
     m = re.match(r"Each player draws (a|\d+) cards?$", s)
     if m:
         return [("draw", "each", num(m.group(1)))]
@@ -304,6 +334,15 @@ def _parse_effect(s):
         return [("play_free", "hand", f)]
 
     # ---- targeted effects
+    m = re.match(r"Banish chosen character of yours to (.*)$", s)
+    if m:
+        return [("banish", {"scope": "chosen", "side": "own", "types": ("character",)}), ("ifdo", parse_effect(m.group(1)))]
+    m = re.match(r"Banish this (?:item|character|location)$", s)
+    if m:
+        return [("banish", {"scope": "self"})]
+    m = re.match(r"Return this (?:item|character|card) to your hand$", s)
+    if m:
+        return [("bounce", {"scope": "self"})]
     m = re.match(r"Deal (\d+) damage to (.*)$", s)
     if m:
         spec, rest = parse_target(m.group(2))
@@ -644,6 +683,18 @@ def _split_sentences(s):
 
 def parse_body(text):
     """Effect text (one or more sentences) -> (effects, partial)."""
+    m = re.match(r"(?:You may )?[Cc]hoose one:\s*(.*)$", text.strip())
+    if m:
+        opts = [x.strip() for x in re.split(r"\s*[•*]\s+|\s+-\s+(?=[A-Z])|^-\s+", m.group(1)) if x.strip()]
+        modes = []
+        for o in opts:
+            effs, part = parse_body(o)
+            if part:
+                raise Unparsed("mode: " + o)
+            modes.append(effs)
+        if len(modes) < 2:
+            raise Unparsed("modes: " + text)
+        return [("choose", modes)], False
     effects = []
     bad = 0
     sents = _split_sentences(text)
@@ -666,17 +717,35 @@ def parse_body(text):
                 continue
             effects += parse_effect(sent)
         except Unparsed:
+            # a rider we can't do ("If ... instead", "For each ...") is dropped; anything else and
+            # the ability is left out entirely rather than run half of it
+            if i == 0 or not re.match(r"(If |Otherwise|This damage|For each|That |Then, if)", sent):
+                raise
             bad += 1
-    if bad == len(sents):
-        raise Unparsed(text)
     return effects, bad > 0
 
 
+_START_RE = re.compile(r"(?<= )(?=(?:When|Whenever|At the|During|While|If|Once|\{E\}|\d+ \{I\}|Your|This|Each|Chosen|"
+                       r"For each|Characters|Opposing|All|You|Banish|Choose|Deal|Draw|Return|Exert|Ready|Look|Put|"
+                       r"Remove|Gain|Play|Reveal|Move|Get|Discard)\b)")
+
+
 def parse_ability(line, d):
-    """One ability line of card d -> Ability (raises Unparsed)."""
+    """One ability line of card d -> Ability (raises Unparsed). The ability's name (if any) is found by
+    trying each place the effect text could start."""
     m = _NAME_RE.match(line)
-    name, body = (m.group(1), line[m.end():]) if m else ("", line)
-    body = body.strip()
+    starts = [m.end()] if m else []
+    starts += [0] + [x.start() for x in _START_RE.finditer(line)]
+    err = None
+    for st in dict.fromkeys(starts):
+        try:
+            return _parse_ability(line[:st].strip(), line[st:].strip(), line, d)
+        except (Unparsed, KeyError, ValueError, IndexError) as e:
+            err = err or e
+    raise err if isinstance(err, Unparsed) else Unparsed(line)
+
+
+def _parse_ability(name, body, line, d):
     ab = Ability(name=name, trigger=None, text=line)
 
     # ---- activated: "{E}, 2 {I} - effect"
@@ -789,6 +858,8 @@ def parse_static(body, d):
     if m:
         body2 = m.group(1)
         mf = re.match(r"\+(\d+) \{(S|W|L)\} for each (.*)$", body2)
+        if mf and not mf.group(3).startswith(FOR_EACH):
+            raise Unparsed("for each: " + mf.group(3))
         if mf:
             return [("aura_per", {"scope": "self"}, STATS[mf.group(2)], int(mf.group(1)), mf.group(3), cond)]
         return [("aura", {"scope": "self"}, _stat_changes(body2), cond)]
@@ -819,7 +890,7 @@ def parse_card(d):
         else:
             joined.append(ln)
     for ln in joined:
-        if re.search(r"Choose one:|choose one of the following", ln, re.I):
+        if re.search(r"choose one of the following", ln, re.I):
             bad.append(ln)
             continue
         try:
