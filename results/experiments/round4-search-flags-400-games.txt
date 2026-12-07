@@ -7,3 +7,6 @@ new {"ai":"lookahead","kw":{"winprob":25}} vs old {"ai":"lookahead"}: new scores
 new {"ai":"lookahead","kw":{"winprob":25,"desperate":0.3}} vs old {"ai":"lookahead"}: new scores 50.0% +/- 4.9 over 400 games, avg 18.4 turns
   by new AI's deck: porfiry 45% (80), porfiry-v1 46% (80), amber-steel-worlds 64% (80), lilo-stitch-songs 55% (80), circle-of-life-worlds 40% (80)
   took 635s
+new {"ai":"lookahead","w":{"combo":0.5},"kw":{"combo_keep":true}} vs old {"ai":"lookahead"}: new scores 50.2% +/- 4.9 over 400 games, avg 18.2 turns
+  by new AI's deck: porfiry 41% (80), porfiry-v1 49% (80), amber-steel-worlds 64% (80), lilo-stitch-songs 55% (80), circle-of-life-worlds 42% (80)
+  took 579s
