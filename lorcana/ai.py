@@ -341,8 +341,10 @@ class LookaheadPolicy(GreedyPolicy):
 
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None,
-                 mull_rollouts=24, mull_turns=3):
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0):
         super().__init__(seed, w)
+        self.mull_table = mull_table
+        self.mull_cut = mull_cut
         self.mull_rollouts = mull_rollouts
         self.mull_turns = mull_turns
         self.ink_search = ink_search
@@ -414,6 +416,11 @@ class LookaheadPolicy(GreedyPolicy):
                                 rollouts=self.mull_rollouts, turns=self.mull_turns)
         if self.mull == "keep7":
             return []
+        if self.mull == "learned":
+            # opening-hand win-rate differences measured in keep-7 games for this matchup
+            # (analyze_openers.py): bottom cards that clearly lose when in the opener
+            table = self.mull_table or PORFIRY_VS_AMBER_STEEL_OPENERS
+            return [u for u in hand if table.get(g.c(u).def_id, 0) <= self.mull_cut]
         if self.mull == "light":
             D = lambda u: g.c(u).d
             unink = sorted([u for u in hand if not D(u).inkable], key=lambda u: -D(u).cost)
@@ -458,6 +465,15 @@ class LookaheadPolicy(GreedyPolicy):
                     h.c(u).exerted = False
         return evaluate(h, p)
 
+
+# Porfiry vs Worlds Amber/Steel: win-rate difference (points) with the card in the opening 7,
+# from 1,420 keep-7 games (results/mulligan-keep7-porfiry-vs-amber-steel.jsonl)
+PORFIRY_VS_AMBER_STEEL_OPENERS = {
+    "14-PD1-13": 11.2, "10-12": 10.4, "14-RPH-5": 10.2, "14-9": 9.1, "10-5": 3.3, "10-137": 1.4,
+    "9-21": 0.8, "13-15": 0.5, "12-11": 0.3, "10-7": 0.2, "10-217": -0.6, "12-140": -1.0,
+    "10-235": -1.3, "10-207": -1.3, "14-14": -4.3, "11-10": -4.9, "10-D23-14": -6.1,
+    "14-206": -9.4, "14-16": -9.9,
+}
 
 # --------------------------------------------------------------- simulation mulligan
 BLIND_POOL = ["amber-steel-worlds", "lilo-stitch-songs", "porfiry"]   # decks we might face in game 1
