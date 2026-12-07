@@ -48,6 +48,9 @@ class PlayerState:
     ink_drops: int = 0       # Mickey Best in Town HOT DOG
     no_actions_until: int = -1  # can't play actions until start of this player's turn (Toulouse)
     discarded_turn: int = 0  # cards put into this player's discard this turn (Milo Thatch)
+    # public information for opponent modelling (see ai.OppModel)
+    known_hand: set = field(default_factory=set)   # cards in hand the opponent has seen (bounced, returned, revealed)
+    unspent_last: int = 0    # ink left unused at the end of this player's last turn
 
 
 class GameOver(Exception):
@@ -100,6 +103,7 @@ class Game:
             q.__dict__.update(pl.__dict__)
             for z in ("deck", "hand", "play", "inkwell", "discard", "discounts"):
                 setattr(q, z, list(getattr(pl, z)))
+            q.known_hand = set(pl.known_hand)
             ps.append(q)
         g.players = ps
         g.logging = False
@@ -151,6 +155,10 @@ class Game:
     def move(self, uid, zone):
         c = self.c(uid)
         pl = self.players[c.owner]
+        if zone == "hand" and c.zone in ("play", "discard", "inkwell", "under"):
+            pl.known_hand.add(uid)      # moved to hand from a public zone: both players know it
+        elif zone != "hand":
+            pl.known_hand.discard(uid)
         for z in ("deck", "hand", "play", "inkwell", "discard"):
             lst = getattr(pl, z)
             if uid in lst:
@@ -328,6 +336,7 @@ class Game:
         p = self.active
         if not self.players[p].inked and self.players[p].turns_taken <= 6:
             self.players[p].missed_ink += 1
+        self.players[p].unspent_last = self.ink_available(p)
         end_of_turn(self, p)
         self.state_check()
         if not self.players[p].deck:
