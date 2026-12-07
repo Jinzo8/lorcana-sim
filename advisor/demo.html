@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Lorcana advisor test page</title>
+<style>body{font:14px system-ui;background:#111;color:#ddd;padding:20px} button{margin:4px}</style></head>
+<body>
+<h2>Lorcana advisor test page</h2>
+<p>With the extension loaded and <code>python -m advisor.server</code> running, the overlay should appear
+top-right. The buttons feed it a sample position from a sim game.</p>
+<button id="frame">Send as a made-up game frame (tests the generic reader)</button>
+<button id="direct">Send in the advisor's own format</button>
+<pre id="out"></pre>
+<script>
+async function sample() { return (await fetch("/demo-state.json")).json(); }
+// Re-shape the advisor format into something that looks like a typical game server message,
+// with nested players, card objects and instance ids, to exercise the generic reader.
+function asServerMessage(s) {
+  const card = (x, zone) => typeof x === "string" ? { cardId: x, instanceId: Math.random().toString(36).slice(2) }
+    : { cardId: x.id, instanceId: x.ref, isExerted: !!x.exerted, damage: x.damage || 0, isDrying: x.dry === false };
+  return ["gameState", { game: { id: "demo123", turnNumber: s.turn, phase: "MAIN", activePlayerId: "p" + s.active,
+    players: s.players.map((p, i) => ({ playerId: "p" + i, lore: p.lore, hasInked: p.inked,
+      hand: p.hand ? p.hand.map((c) => card(c)) : Array.from({ length: p.hand_count }, () => ({ hidden: true })),
+      deck: { count: p.deck_count }, deckCount: p.deck_count,
+      inkwell: p.inkwell.map((c) => card(c)), play: p.play.map((c) => card(c)), discard: p.discard.map((c) => card(c)) })) } }];
+}
+document.getElementById("frame").onclick = async () => {
+  const msg = asServerMessage(await sample());
+  const text = "42" + JSON.stringify(msg);
+  document.getElementById("out").textContent = text.slice(0, 2000);
+  window.postMessage({ __lorcanaAdvisorFrame: { dir: "in", url: "wss://demo", t: Date.now(), text } }, "*");
+};
+document.getElementById("direct").onclick = async () => {
+  const s = await sample();
+  window.postMessage({ __lorcanaAdvisorState: s }, "*");
+};
+</script>
+</body></html>
