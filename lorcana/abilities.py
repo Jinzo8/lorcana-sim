@@ -10,7 +10,14 @@ LEAD_DETECTIVE = "10-235"
 
 # ------------------------------------------------------------- static values
 def has_class(g, uid, cls):
-    return g.cr(uid).d.has_class(cls)
+    c = g.cards[uid]
+    if c.d.has_class(cls):
+        return True
+    if c.tmp and c.tmp.get("cls:" + cls):
+        return True
+    if c.mods and any(m[0] == "cls:" + cls for m in c.mods):
+        return True
+    return bool(g.aura_ids) and G.aura_flag(g, uid, "cls:" + cls)
 
 
 def _others_with_class(g, p, cls, exclude=None):
@@ -40,6 +47,8 @@ def strength(g, uid, challenging=False):
         s += sum(m[1] for m in c.mods if m[0] == "str")
     if g.aura_ids:
         s += G.static_total(g, uid, "str")
+    if g.aura_ids and s < c.d.strength and G.aura_flag(g, uid, "str_floor"):
+        s = c.d.strength
     if challenging:
         s += challenger_bonus(g, uid)
     return max(0, s)
@@ -74,6 +83,10 @@ def challenge_damage(g, uid, challenging=False):
 def singer_value(g, uid):
     c = g.cr(uid)
     v = c.d.singer if c.d.singer is not None else c.d.cost
+    if g.aura_ids:
+        v += G.static_total(g, uid, "sing")
+    if c.tmp or c.mods:
+        v += G.temp_total(c, "sing")
     if c.def_id == "10-DIS-6":
         others = sum(1 for u in g.chars(c.owner) if u != uid and "amber" in g.cr(u).d.colors)
         if others >= 2:
@@ -128,6 +141,8 @@ def resist(g, uid):
 
 def _kw(g, uid, kw):
     c = g.cards[uid]
+    if g.aura_ids and G.aura_flag(g, uid, "no_kw:" + kw):
+        return False
     if getattr(c.d, kw):
         return True
     if not c.tmp and not c.mods and not g.aura_ids:
@@ -177,6 +192,8 @@ def can_challenge_ready(g, uid):
 
 def _gen_flag(g, uid, name):
     c = g.cards[uid]
+    if g.aura_ids and G.aura_flag(g, uid, name):
+        return True
     if c.d.handwritten and not c.tmp and not c.mods:
         return False
     return G.flag(g, uid, name)
@@ -191,6 +208,8 @@ def can_challenge(g, uid):
 
 
 def can_be_challenged(g, uid, attacker=None):
+    if g.aura_ids and attacker is not None and G.aura_flag(g, uid, "cant_be_challenged_by", attacker):
+        return False
     return not _gen_flag(g, uid, "cant_be_challenged")
 
 
@@ -202,7 +221,8 @@ def can_ready(g, uid):
                 return False
     if (c.mods or not c.d.handwritten) and _gen_flag(g, uid, "cant_ready"):
         return False
-    if c.def_id == "10-173" and len(g.players[c.owner].hand) >= 3:   # Goliath: STONE BY DAY
+    if c.def_id == "10-173" and len(g.players[c.owner].hand) >= 3 and not (
+            g.aura_ids and G.aura_flag(g, uid, "no_stone")):   # Goliath: STONE BY DAY
         return False
     return True
 
@@ -222,6 +242,14 @@ def prevent_damage(g, uid):
     c = g.c(uid)
     if c.def_id == "11-195" and g.active != c.owner and "extra_layers" not in c.used:  # Lilo - Bundled Up
         c.used.add("extra_layers")
+        return True
+    if c.tmp.get("shield"):          # 'the next time they would be dealt damage, they take no damage'
+        c.tmp["shield"] = 0
+        return True
+    if c.mods and any(m[0] == "shield" for m in c.mods):
+        c.mods = [m for m in c.mods if m[0] != "shield"]
+        return True
+    if g.aura_ids and G.aura_flag(g, uid, "no_damage"):
         return True
     return False
 
@@ -541,6 +569,8 @@ def support(g, uid):
     if pick is not None:
         t = g.c(pick)
         t.tmp["str"] = t.tmp.get("str", 0) + strength(g, uid)
+        if g.ev_ids:
+            G.emit(g, "support", {"prev": [pick], "player": p})
 
 
 def after_song(g, uid):
