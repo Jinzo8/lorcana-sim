@@ -175,6 +175,11 @@ def advise(state, ai=None, plan_steps=12, seed=1):
     if phase == "mulligan":
         cfg.setdefault("mull", "model" if state.get("opp_deck") else "model-blind")
     pol = LookaheadPolicy(seed, **cfg)
+    od = state.get("opp_deck")
+    if isinstance(od, str) and od in DECKS:
+        pol.deck_prior = {od: 1.0}   # opponent's deck from settings (or guessed): rollouts refill their hidden cards from it
+    else:
+        pol.feat.add("peek_deck")    # unknown deck: keep the stand-ins build_game made rather than guess a meta list
     other = GreedyPolicy(seed + 1)
     pols = [pol, other] if me == 0 else [other, pol]
     g, refs, unknown = build_game(state, pols, seed=seed)
