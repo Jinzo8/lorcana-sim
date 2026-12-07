@@ -619,18 +619,18 @@ def activated_abilities(g, p):
     acts = []
     pl = g.players[p]
     for u in g.chars(p):
-        c = g.c(u)
+        c = g.cards[u]
         if c.def_id in ("12-11", "9-21") and not c.exerted and g.is_dry(u):  # Hamm / Pluto: next char -1
             acts.append(("ability", u, "loose_change"))
         if c.def_id == "11-191" and "good_aim" not in c.used and pl.hand:  # Angel 624: GOOD AIM
             acts.append(("ability", u, "good_aim"))
     ink = g.ink_available(p)
     for u in pl.play:
-        c = g.c(u)
+        c = g.cards[u]
         if c.def_id == "9-134" and not c.exerted and ink >= 2:   # Medallion Weights (items need no drying)
             # only worth it on a character that can still challenge this turn
             for t in g.chars(p):
-                tc = g.c(t)
+                tc = g.cards[t]
                 if not tc.exerted and g.is_dry(t) and not tc.d.cant_challenge and g.challenge_targets(t):
                     acts.append(("ability", u, "discipline_and_strength", t))
     return acts

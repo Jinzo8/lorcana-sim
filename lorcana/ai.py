@@ -7,6 +7,7 @@ action until ending the turn scores highest. Choices inside effects use simple r
 import random
 
 from .engine import WIN_LORE, GameOver, Game
+from .abilities import challenge_damage
 
 
 # --------------------------------------------------------------- evaluation
@@ -111,6 +112,21 @@ def attackers(g, o):
 def threatened(g, u, atk=None):
     """Can an opposing character kill this exerted character on their next turn?
     atk: attackers(g, opponent) if the caller already has it (same answer, faster)."""
+def _attackers(g, o):
+    """Opposing characters that could challenge next turn, as (uid, evasive-or-alert, damage dealt).
+    Computed once per evaluation instead of once per exerted defender."""
+    out = []
+    for a in g.chars(o):
+        ac = g.cr(a)
+        if ac.d.cant_challenge:
+            continue
+        out.append((a, g.has_evasive(a) or ac.d.alert, challenge_damage(g, a) + ac.d.challenger))
+    return out
+
+
+def threatened(g, u, remaining=None, attackers=None):
+    """Can an opposing character kill this exerted character on their next turn?
+    remaining / attackers: precomputed by evaluate (same answer, less work)."""
     c = g.cr(u)
     if not c.exerted:
         return False
@@ -118,6 +134,12 @@ def threatened(g, u, atk=None):
         return False
     o = g.opp(c.owner)
     remaining = g.willpower(u) - c.damage
+    if remaining is None:
+        remaining = g.willpower(u) - c.damage
+    if attackers is None:
+        attackers = _attackers(g, g.opp(c.owner))
+    if not attackers:
+        return False
     # resist granted only during owner's turn (e.g. Lead Detective) does not apply on opponent's turn
     base_resist = c.d.resist + (2 if c.def_id == "11-191" and not g.players[c.owner].hand else 0)
     guards = []
@@ -137,6 +159,13 @@ def threatened(g, u, atk=None):
         if guards and reach:
             continue
         if dmg >= need:
+    evasive = g.has_evasive(u)
+    for a, reach, dmg in attackers:
+        if evasive and not reach:
+            continue
+        if guards and any(not g.has_evasive(b) or reach for b in guards):
+            continue
+        if dmg - base_resist >= remaining:
             return True
     return False
 
@@ -174,8 +203,15 @@ def evaluate(g, p, mover=None):
         return l * W["lore_lin"] + (l ** 2) * W["lore_sq"]
 
     s = lore_score(me.lore) - lore_score(op.lore)
-    # lore-race clock (guides: count turns to 20 for both players)
-    t_me, t_op = turns_to_win(g, p), turns_to_win(g, o)
+    # per-character numbers used several times below: computed once here
+    mine, theirs = g.chars(p), g.chars(o)
+    lv_me = [g.lore_value(u) for u in mine]
+    lv_op = [g.lore_value(u) for u in theirs]
+    # lore-race clock (guides: count turns to 20 for both players): same as turns_to_win()
+    need = max(0, WIN_LORE - me.lore)
+    t_me = 0 if need == 0 else need / (sum(lv_me) + W["race_future"])
+    need = max(0, WIN_LORE - op.lore)
+    t_op = 0 if need == 0 else need / (sum(lv_op) + W["race_future"])
     cap = W["race_cap"]
     s += W["race"] * max(-cap, min(cap, t_op - t_me))
     ahead = t_me < t_op - 1
@@ -204,9 +240,44 @@ def evaluate(g, p, mover=None):
         if threat:
             v *= W["opp_threat"]
         c = g.cr(u)
+    k_lore = W["c_lore"] + W["lore_h"] * h
+    c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
+    cards = g.cards
+    if not we_move:
+        atk = None
+        threat_mult = W["threat_ahead"] if ahead else W["threat_behind"]
+        for u, lv in zip(mine, lv_me):
+            c = cards[u]
+            d = c.d
+            remaining = g.willpower(u) - c.damage
+            v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+            if c.exerted:
+                if atk is None:
+                    atk = _attackers(g, o)
+                if threatened(g, u, remaining, atk):
+                    v *= threat_mult
+            s += v
+    else:
+        for u, lv in zip(mine, lv_me):
+            c = cards[u]
+            d = c.d
+            s += k_lore * lv + c_str * d.strength + c_wp * max(0, g.willpower(u) - c.damage) + c_cost * d.cost
+    opp_threat = W.get("opp_threat", 0) if we_move else 0
+    opp_mult, shield = W["opp_mult"], W["shield"]
+    atk = None
+    for u, lv in zip(theirs, lv_op):
+        c = cards[u]
+        d = c.d
+        remaining = g.willpower(u) - c.damage
+        v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+        if opp_threat and c.exerted:
+            if atk is None:
+                atk = _attackers(g, p)
+            if threatened(g, u, remaining, atk):
+                v *= opp_threat
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
-            v += W["shield"]
-        s -= W["opp_mult"] * v
+            v += shield
+        s -= opp_mult * v
     # locations (lore every turn) and items: valued from their printed numbers
     for q, sign in ((p, 1.0), (o, -W["opp_mult"])):
         for u in g.players[q].play:
@@ -840,6 +911,28 @@ class _QuickPolicy(GreedyPolicy):
         # about 4% of all sim time went to seeding these (one per look-ahead move)
         return _QuickPolicy._RNG
 
+    """Opponent stand-in during one-ply lookahead: never asked for actions.
+    Built hundreds of thousands of times per game, so it skips GreedyPolicy.__init__ (seeding a Random
+    from os.urandom and copying the weights). It never uses its rng, and its weights and features are
+    the defaults, which are shared read-only."""
+    _proto = None
+
+    def __new__(cls, *args, **kw):
+        if cls is not _QuickPolicy or args or kw:
+            return super().__new__(cls)
+        proto = cls._proto
+        if proto is None:
+            proto = cls._proto = object.__new__(cls)
+            GreedyPolicy.__init__(proto)
+        q = object.__new__(cls)
+        q.__dict__.update(proto.__dict__)
+        q._fresh = True
+        return q
+
+    def __init__(self, *args, **kw):
+        if self.__dict__.pop("_fresh", False):
+            return
+        GreedyPolicy.__init__(self, *args, **kw)
     def choose_action(self, g, p, actions):
         return ("end",)
 
@@ -990,9 +1083,9 @@ class LookaheadPolicy(GreedyPolicy):
     name = "lookahead"
 
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
-                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull="model",
+                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull="duels",
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
-                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0,
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, feat=()):
         super().__init__(seed, w, feat)
@@ -1013,11 +1106,12 @@ class LookaheadPolicy(GreedyPolicy):
         self.stop_cont = stop_cont
         self.turn_aware = turn_aware
         self.mull_table = mull_table
+        self.mull_lam = mull_lam   # weight of players' keep rates in mull="blend"
         self.mull_cut = mull_cut
         self.mull_rollouts = mull_rollouts
         self.mull_turns = mull_turns
         self.ink_search = ink_search
-        self.mull = mull   # "model" (learned, default) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
+        self.mull = mull   # "duels" (real players, duels.ink; default) | "blend" (learned model + duels.ink panel prior) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
         self.extra_turns = extra_turns
         self.top_k = top_k
         self.samples = samples
@@ -1152,6 +1246,11 @@ class LookaheadPolicy(GreedyPolicy):
             return []
         if self.mull in ("model", "model-blind"):
             return model_mulligan(self, g, p, hand, blind=(self.mull == "model-blind"))
+        if self.mull == "duels":
+            return duels_mulligan(self, g, p, hand)
+        if self.mull in ("blend", "blend-blind"):
+            # learned hand model + mull_lam * players' keep log-odds (duels.ink panel, data/duels_panel.json)
+            return model_mulligan(self, g, p, hand, blind=(self.mull == "blend-blind"), lam=self.mull_lam)
         if self.mull == "learned":
             # opening-hand win-rate differences measured in keep-7 games for this matchup
             # (analyze_openers.py): bottom cards that clearly lose when in the opener
@@ -1234,18 +1333,44 @@ def known_opp_deck(policy, min_p=0.9):
     return name if prior[name] >= min_p else None
 
 
-def model_mulligan(policy, g, p, hand, blind=False):
+def model_mulligan(policy, g, p, hand, blind=False, lam=0.0):
     """Per-deck opening-hand model with a per-matchup version (fit on keep-7 games, mulligan/fit.py).
     Game 1: the general model for our deck. Games 2-3: the model for the matchup we saw.
-    Decks without a model fall back to the checklist."""
+    lam > 0 ("blend"): add lam * players' keep log-odds from the duels.ink panel to each option's score.
+    Decks without a model fall back to the checklist (with lam: overridden by players' keep rates)."""
     from . import mulligan as M
     me = g.players[p]
     deck = M.deck_key([g.c(u).def_id for u in me.deck + hand])
     if deck is None or deck not in M.load_models():
-        return GreedyPolicy.mulligan(policy, g, p, hand)
+        back = GreedyPolicy.mulligan(policy, g, p, hand) or []
+        prior = M.duels_prior(deck) if (lam and deck) else {}
+        if prior:
+            back, seen = set(back), {}
+            for u in sorted(hand, key=lambda u: g.c(u).d.cost):
+                c = g.c(u).def_id
+                k = seen[c] = seen.get(c, 0) + 1
+                if c in prior:
+                    (back.add if prior[c][min(k - 1, 2)] < 0 else back.discard)(u)
+            back = [u for u in hand if u in back]
+        return back
     opp = None if blind else known_opp_deck(policy)
     ids = [g.c(u).def_id for u in hand]
-    back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp, rng=policy.rng)
+    back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp,
+                              rng=policy.rng, lam=lam)
+    return [hand[i] for i in back]
+
+
+def duels_mulligan(policy, g, p, hand):
+    """Keep what real duels.ink players keep with this deck (lorcana/duels_mulligan.py), on the play or
+    on the draw. Decks without duels.ink data fall back to the learned model."""
+    from . import duels_mulligan as DM
+    me = g.players[p]
+    deck = DM.deck_key([g.c(u).def_id for u in me.deck + hand])
+    back = DM.choose_bottom([g.c(u).def_id for u in hand], deck, g.first == p) if deck else None
+    if back is None:   # no full duels.ink data for this deck: the archetype panel's ~15 cards
+        back = DM.panel_bottom([g.c(u).def_id for u in hand], [g.c(u).def_id for u in me.deck + hand])
+    if back is None:
+        return model_mulligan(policy, g, p, hand)
     return [hand[i] for i in back]
 
 
