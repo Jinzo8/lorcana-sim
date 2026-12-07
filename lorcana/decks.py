@@ -56,11 +56,21 @@ EMERALD_RUBY_WORLDS = (
     ["11-100"] * 4 + ["14-133"] * 4
 )
 
+# DLC London Main Event 1 (Nov 13, 2026, 1,633 players) #4 TT_Cav0, Emerald/Amethyst Retro Evolution Device
+# (IHT_Pivox won Ink Hearts Constructed Saga V.2, Nov 28, with nearly the same 60)
+EMERALD_AMETHYST_RED = (
+    ["12-62"] * 4 + ["13-85"] * 4 + ["10-45"] * 2 + ["12-79"] * 1 + ["13-81"] * 4 + ["13-59"] * 4 +
+    ["10-56"] * 4 + ["12-60"] * 3 + ["11-44"] * 2 + ["12-91"] * 1 + ["12-82"] * 4 + ["9-73"] * 4 +
+    ["13-102"] * 3 + ["10-97"] * 4 + ["14-95"] * 3 + ["14-60"] * 3 + ["14-65"] * 2 + ["10-66"] * 4 +
+    ["11-100"] * 4
+)
+
 DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMBER_STEEL_WORLDS,
          "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS,
          "detectives-worlds": DETECTIVES_WORLDS,
          "princess-aggro-worlds": PRINCESS_AGGRO_WORLDS,
-         "emerald-ruby-worlds": EMERALD_RUBY_WORLDS}
+         "emerald-ruby-worlds": EMERALD_RUBY_WORLDS,
+         "emerald-amethyst-red": EMERALD_AMETHYST_RED}
 
 
 def validate(deck):

@@ -14,7 +14,8 @@ from lorcana.cards import CARDS
 SHORT = {"porfiry": "Porfiry", "porfiry-v1": "Porfiry v1", "amber-steel-worlds": "Amber/Steel (W#6)",
          "lilo-stitch-songs": "Lilo&Stitch Songs", "circle-of-life-worlds": "Circle of Life (W#1)",
          "detectives-worlds": "Detectives (W#4)",
-         "princess-aggro-worlds": "Princess Aggro (W#3)", "emerald-ruby-worlds": "Emerald/Ruby (W#6)"}
+         "princess-aggro-worlds": "Princess Aggro (W#3)", "emerald-ruby-worlds": "Emerald/Ruby (W#6)",
+         "emerald-amethyst-red": "Emerald/Amethyst RED (London #4)"}
 
 
 def ci(k, n):

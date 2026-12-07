@@ -17,7 +17,7 @@ from lorcana.engine import Game, GameOver
 from lorcana.learned import NAMES, features
 
 POOL = ["porfiry", "porfiry-v1", "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds",
-        "princess-aggro-worlds", "emerald-ruby-worlds"]
+        "princess-aggro-worlds", "emerald-ruby-worlds", "emerald-amethyst-red"]
 LA = {"all_challenges": True, "top_k": 6, "samples": 4, "feat": "all"}
 
 
