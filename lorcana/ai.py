@@ -12,7 +12,7 @@ from .engine import WIN_LORE, GameOver
 # --------------------------------------------------------------- evaluation
 # Evaluation weights. Defaults tuned by self-play; a policy can carry its own set (see GreedyPolicy.w).
 DEFAULT_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "threat_behind": 0.45,
-             "hand": 0.8, "shield": 0.0, "ink": 0.7}
+             "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5}
 W = dict(DEFAULT_W)
 
 
@@ -30,6 +30,20 @@ def char_value_static(d):
     if d.song:
         return 2.4 + 0.3 * d.cost   # songs are usually played for free by a singer
     return 1.0 + 0.3 * d.cost
+
+
+# Cards a deck is built around: keep them out of the inkwell (guides: "don't ink key removal or
+# combo pieces you'll need"). Bonus is added to the card's keep value when choosing what to ink.
+KEY_CARDS = {
+    "9-26": 5.0,    # Circle of Life: reanimates Prince Phillip / Milo for free
+    "10-97": 3.5,   # Malicious, Mean, and Scary: damages every opposing character (Phillip / Wither set-up)
+    "13-101": 2.0,  # To Wither a Flower
+    "9-73": 2.5,    # Prince Phillip: banishes every damaged opposing character
+    "10-197": 2.0,  # He Hurled His Thunderbolt
+    "2-201": 1.5, "9-P3-8": 1.5,   # Strength of a Raging Fire
+    "2-31": 1.5,    # World's Greatest Criminal Mind
+    "13-15": 1.0, "14-206": 1.0,   # Gaston / Judy Always Vigilant: banish a 5+ strength character
+}
 
 
 def card_value_in_hand(g, u):
@@ -73,7 +87,10 @@ def turns_to_win(g, p):
     return need / rate
 
 
-def evaluate(g, p):
+def evaluate(g, p, mover=None):
+    """Score the position for p. mover: the player who acts next with freshly readied characters
+    (None = the opponent of p, i.e. we are mid-turn and our exerted characters face their reply).
+    Exerted characters of the player who does NOT move next are the ones at risk."""
     if g.ended:
         if g.winner == p:
             return 1e6
@@ -92,13 +109,16 @@ def evaluate(g, p):
     s += W["race"] * max(-4.0, min(4.0, t_op - t_me))
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
+    we_move = mover == p
     for u in g.chars(p):
         v = char_value(g, u, h)
-        if threatened(g, u):
+        if not we_move and threatened(g, u):
             v *= W["threat_ahead"] if ahead else W["threat_behind"]
         s += v
     for u in g.chars(o):
         v = char_value(g, u, h)
+        if we_move and W.get("opp_threat", 0) and threatened(g, u):
+            v *= W["opp_threat"]
         c = g.c(u)
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
             v += W["shield"]
@@ -197,7 +217,16 @@ class GreedyPolicy:
         D = lambda u: g.c(u).d
         # stop inking late when the hand has nothing that needs more ink
         max_cost = max((D(u).cost for u in hand), default=0)
-        if ink_now >= 7 or (ink_now >= 5 and max_cost <= ink_now and len(hand) <= 3):
+        stop_early = (ink_now >= W.get("ink_soft", 5) and max_cost <= ink_now and len(hand) <= W.get("ink_hand", 3)
+                      and not W.get("ink_to7", 0))
+        cap = W.get("ink_cap", 7)
+        if W.get("ink_big", 0):
+            # keep inking toward a big card we hold (e.g. a 9-cost Prince Phillip) as long as the hand
+            # still has something else to ink
+            big = [D(u).cost for u in hand if not D(u).song and D(u).cost > ink_now]
+            if big and len(hand) >= 2:
+                cap = max(cap, min(max(big), 9))
+        if ink_now >= cap or stop_early:
             rest = [a for a in actions if a[0] != "ink"]
             if rest:
                 return self.choose_action(g, p, rest)
@@ -222,6 +251,8 @@ class GreedyPolicy:
             v -= 0.8 * (dup - 1)
             if d.cost > ink_now + 4:
                 v -= 1.5
+            if W.get("key_keep", 0):
+                v += W["key_keep"] * KEY_CARDS.get(d.id, 0.0) / max(1, dup)
             return v
 
         return min(inks, key=lambda a: keep_value(a[1]))
@@ -406,8 +437,13 @@ class LookaheadPolicy(GreedyPolicy):
     name = "lookahead"
 
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
-                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None):
+                 crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None,
+                 turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0):
         super().__init__(seed, w)
+        self.combos = combos
+        self.combo_margin = combo_margin
+        self.stop_cont = stop_cont
+        self.turn_aware = turn_aware
         self.ink_search = ink_search
         self.mull = mull
         self.extra_turns = extra_turns
@@ -436,6 +472,15 @@ class LookaheadPolicy(GreedyPolicy):
             # challenges often pay off only later (popping a shield, removing a quester), which
             # the one-step ranking misses: always look ahead on them
             top += [a for _, _, a in scored[self.top_k:] if a[0] == "challenge"]
+        if self.combos:
+            # set-up plays (a song that damages everything, discarding a big character before
+            # Circle of Life, ...) look poor one step deep: also rank each play by its best follow-up
+            # play this turn, and always look ahead on those that unlock a much better second play
+            base = {id(a): sc for sc, _, a in scored}
+            for a in scored[self.top_k:]:
+                a = a[2]
+                if a[0] in ("play", "sing", "shift", "ability") and self.two_step(g, p, a) > base[id(a)] + self.combo_margin:
+                    top.append(a)
         if ("end",) in actions:
             top.append(("end",))
         if len(top) == 1:
@@ -444,6 +489,12 @@ class LookaheadPolicy(GreedyPolicy):
         totals = {}
         for k, a in enumerate(top):
             totals[k] = [self.rollout(g, p, a, seeds[s] if self.crn else None) for s in range(self.samples)]
+            if self.stop_cont and a[0] != "end":
+                # the greedy continuation often throws the turn away (e.g. questing everything into a
+                # board that kills it): also try "do this, then end the turn" and keep the better plan
+                alt = [self.rollout(g, p, a, seeds[s] if self.crn else None, cont=False) for s in range(self.samples)]
+                if sum(alt) > sum(totals[k]):
+                    totals[k] = alt
         mean = lambda k: sum(totals[k]) / len(totals[k])
         order = sorted(totals, key=mean, reverse=True)
         if self.adaptive and len(order) > 1 and mean(order[0]) - mean(order[1]) < self.close:
@@ -452,6 +503,27 @@ class LookaheadPolicy(GreedyPolicy):
                               for s in range(self.samples, self.samples + self.adaptive)]
             order = sorted(order[:2], key=mean, reverse=True) + order[2:]
         return top[order[0]]
+
+    def two_step(self, g, p, a):
+        """Best one-step evaluation after action a followed by one more play this turn."""
+        h = g.clone()
+        h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
+        prev = self.simulating
+        self.simulating = True
+        try:
+            h.do(a)
+        except GameOver:
+            self.simulating = prev
+            return evaluate(h, p)
+        finally:
+            self.simulating = prev
+        best = evaluate(h, p)
+        if h.ended:
+            return best
+        for b in h.legal_actions():
+            if b[0] in ("play", "sing", "shift"):
+                best = max(best, self.score_action(h, p, b))
+        return best
 
     def search_ink(self, g, p, inks, actions):
         """Pick the ink card by simulation: ink it, finish the turn greedily, let the opponent reply."""
@@ -486,7 +558,7 @@ class LookaheadPolicy(GreedyPolicy):
             return [u for u in hand if not D(u).inkable or D(u).cost >= 5]
         return super().mulligan(g, p, hand)
 
-    def rollout(self, g, p, a, seed=None):
+    def rollout(self, g, p, a, seed=None, cont=True):
         rng = random.Random(seed) if seed is not None else self.rng
         h = g.clone()
         determinize(h, p, rng)
@@ -498,7 +570,7 @@ class LookaheadPolicy(GreedyPolicy):
         try:
             if a[0] != "end":
                 h.do(a)
-                while True:
+                while cont:
                     acts = h.legal_actions()
                     nxt = greedy.choose_action(h, p, acts)
                     if nxt[0] == "end":
@@ -516,4 +588,4 @@ class LookaheadPolicy(GreedyPolicy):
             for u in h.chars(p):
                 if h.can_ready(u):
                     h.c(u).exerted = False
-        return evaluate(h, p)
+        return evaluate(h, p, mover=h.active if self.turn_aware else None)
