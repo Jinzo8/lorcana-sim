@@ -36,3 +36,9 @@ Also added to `KEY_CARDS` (kept out of the inkwell when `combo_ink` is on): Don 
 See `results/combo14/`. Measured with `h2h_all.py` (paired duplicate format, all pool deck pairings).
 Only the pool decks' set 14 cards matter for the number: Judy Always Vigilant / Day Camp Instructor
 (Porfiry), Clawhauser (Amber/Steel), Don Karnage (Circle of Life).
+
+**Result (2026-12-07, 400 games):** Optimus + `combo14` vs Optimus = **49.8% ± 1.8** (paired). Neutral: in most
+pairings both AIs made identical choices (50.0% ± 0.0), because the existing look-ahead already tries the
+cheap character before Judy in its rollouts, and the pool decks hold few set 14 combo cards. So `combo14`
+stays **off by default**; turn it on with `{"kw": {"feat": ["combo14"]}}`. It should matter more once the
+pool has set 14 decks built around these lines (Emerald/Steel, Princess Aggro, Detectives with Air Drop).
