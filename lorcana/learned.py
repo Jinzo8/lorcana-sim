@@ -14,20 +14,26 @@ _MODEL = None
 
 
 def _side(g, p):
-    from .ai import threatened   # late import (ai imports this module)
+    """p's half of the features, as a list in FEATURES order."""
+    from .ai import attackers, threatened   # late import (ai imports this module)
     pl = g.players[p]
     chars = g.chars(p)
     lore_board = 0; strength = 0; will = 0; ready = 0; at_risk = 0; evasive = 0; guard = 0; big = 0
+    atk = None   # opposing challengers, computed once on the first exerted character
+    cr = g.cr
     for u in chars:
-        c = g.cr(u)
+        c = cr(u)
         lv = g.lore_value(u)
         lore_board += lv
         strength += g.strength(u)
         will += max(0, g.willpower(u) - c.damage)
         if not c.exerted:
             ready += 1
-        elif threatened(g, u):
-            at_risk += lv + 0.25 * c.d.cost
+        else:
+            if atk is None:
+                atk = attackers(g, g.opp(p))
+            if threatened(g, u, atk):
+                at_risk += lv + 0.25 * c.d.cost
         if g.has_evasive(u):
             evasive += lv
         if g.has_bodyguard(u):
@@ -36,24 +42,22 @@ def _side(g, p):
             big += 1
     need = max(0, WIN_LORE - pl.lore)
     clock = min(10.0, need / (lore_board + 0.6)) if need else 0.0
-    return {
-        "lore": pl.lore, "near_win": max(0, pl.lore - 14), "board_lore": lore_board, "chars": len(chars),
-        "strength": strength, "will": will, "ready": ready, "at_risk": at_risk, "evasive_lore": evasive,
-        "bodyguards": guard, "big": big, "hand": len(pl.hand), "ink": min(len(pl.inkwell), 7),
-        "ink_over7": max(0, len(pl.inkwell) - 7), "clock": clock, "deck_low": max(0, 5 - len(pl.deck)),
-    }
+    n_ink = len(pl.inkwell)
+    return [pl.lore, max(0, pl.lore - 14), lore_board, len(chars), strength, will, ready, at_risk, evasive,
+            guard, big, len(pl.hand), min(n_ink, 7), max(0, n_ink - 7), clock, max(0, 5 - len(pl.deck))]
 
 
 FEATURES = ["lore", "near_win", "board_lore", "chars", "strength", "will", "ready", "at_risk", "evasive_lore",
             "bodyguards", "big", "hand", "ink", "ink_over7", "clock", "deck_low"]
+_CLOCK = FEATURES.index("clock")
 
 
 def features(g, p):
     """Me-minus-opponent differences, plus who acts next and a race-clock gap term."""
     a, b = _side(g, p), _side(g, g.opp(p))
-    f = [a[k] - b[k] for k in FEATURES]
+    f = [x - y for x, y in zip(a, b)]
     me_to_move = 1.0 if g.active == p else -1.0
-    gap = max(-4.0, min(4.0, b["clock"] - a["clock"]))
+    gap = max(-4.0, min(4.0, b[_CLOCK] - a[_CLOCK]))
     f += [me_to_move, gap, me_to_move * gap]
     return f
 

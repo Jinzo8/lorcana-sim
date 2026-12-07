@@ -91,31 +91,52 @@ def card_value_in_hand(g, u):
     return 0.6 + 0.1 * d.cost
 
 
-def threatened(g, u):
-    """Can an opposing character kill this exerted character on their next turn?"""
-    from .abilities import challenge_damage
+def attackers(g, o):
+    """Challenge profile of o's characters for threatened(): (can hit evasive, damage it deals).
+    Depends only on o's board, so callers that test many targets can compute it once."""
+    from .abilities import strength, willpower
+    chars = g.chars(o)
+    # same as abilities.challenge_damage(g, a), with its Dale - Ready for His Shot board scan done once
+    dale = any(g.cr(u).def_id == "12-22" for u in chars)
+    out = []
+    for a in chars:
+        ac = g.cr(a)
+        if ac.d.cant_challenge:
+            continue
+        dmg = max(0, willpower(g, a)) if dale else strength(g, a)
+        out.append((g.has_evasive(a) or ac.d.alert, dmg + ac.d.challenger))
+    return out
+
+
+def threatened(g, u, atk=None):
+    """Can an opposing character kill this exerted character on their next turn?
+    atk: attackers(g, opponent) if the caller already has it (same answer, faster)."""
     c = g.cr(u)
     if not c.exerted:
+        return False
+    if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
         return False
     o = g.opp(c.owner)
     remaining = g.willpower(u) - c.damage
     # resist granted only during owner's turn (e.g. Lead Detective) does not apply on opponent's turn
     base_resist = c.d.resist + (2 if c.def_id == "11-191" and not g.players[c.owner].hand else 0)
-    if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
-        return False
     guards = []
     if W.get("bg_aware", 0) and not c.d.bodyguard:
         # an opposing character that challenges must pick an exerted Bodyguard if it can
         guards = [b for b in g.chars(c.owner) if b != u and g.cr(b).exerted and g.cr(b).d.bodyguard]
-    for a in g.chars(o):
-        ac = g.cr(a)
-        if ac.d.cant_challenge:
+    if guards and any(not g.has_evasive(b) for b in guards):
+        return False          # every challenger has to go into a non-evasive Bodyguard
+    # left: no guards, or only evasive guards (which block every challenger that can reach evasive)
+    evasive = g.has_evasive(u)
+    if atk is None:
+        atk = attackers(g, o)
+    need = remaining + base_resist
+    for reach, dmg in atk:
+        if evasive and not reach:
             continue
-        if g.has_evasive(u) and not (g.has_evasive(a) or ac.d.alert):
+        if guards and reach:
             continue
-        if guards and any(not g.has_evasive(b) or g.has_evasive(a) or ac.d.alert for b in guards):
-            continue
-        if challenge_damage(g, a) + ac.d.challenger - base_resist >= remaining:
+        if dmg >= need:
             return True
     return False
 
@@ -160,14 +181,27 @@ def evaluate(g, p, mover=None):
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
     we_move = mover == p
+    atk_o = atk_p = None     # attackers() of each side, computed once on first need
     for u in g.chars(p):
         v = char_value(g, u, h)
-        if not we_move and threatened(g, u):
+        if not we_move and g.cr(u).exerted:
+            if atk_o is None:
+                atk_o = attackers(g, o)
+            threat = threatened(g, u, atk_o)
+        else:
+            threat = False
+        if threat:
             v *= W["threat_ahead"] if ahead else W["threat_behind"]
         s += v
     for u in g.chars(o):
         v = char_value(g, u, h)
-        if we_move and W.get("opp_threat", 0) and threatened(g, u):
+        if we_move and W.get("opp_threat", 0) and g.cr(u).exerted:
+            if atk_p is None:
+                atk_p = attackers(g, p)
+            threat = threatened(g, u, atk_p)
+        else:
+            threat = False
+        if threat:
             v *= W["opp_threat"]
         c = g.cr(u)
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
@@ -280,11 +314,14 @@ class GreedyPolicy:
         off = {f[3:] for f in feat if f.startswith("no_")}
         self.feat = (feat | set(self.DEFAULT_ON)) - off
         self.feat |= {"no_" + f for f in off}   # keep the switches so rollout policies inherit them
-        self.rng = random.Random(seed)
+        self.rng = self._make_rng(seed)
         self.simulating = False
         self.simulating_support = False
         self.w = dict(DEFAULT_W, **(w or {}))
         self.deck_prior = None   # P(opponent deck) from earlier games of a Bo3 (match.py sets it)
+
+    def _make_rng(self, seed):
+        return random.Random(seed)
 
     def _with_w(self, fn, *args):
         old = dict(W)
@@ -796,6 +833,13 @@ GreedyPolicy._best_replayed_song = _best_replayed_song
 
 class _QuickPolicy(GreedyPolicy):
     """Opponent stand-in during one-ply lookahead: never asked for actions."""
+    _RNG = random.Random(0)
+
+    def _make_rng(self, seed):
+        # never draws random numbers, and a fresh unseeded Random() reads the OS entropy pool:
+        # about 4% of all sim time went to seeding these (one per look-ahead move)
+        return _QuickPolicy._RNG
+
     def choose_action(self, g, p, actions):
         return ("end",)
 
