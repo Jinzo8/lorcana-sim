@@ -46,3 +46,13 @@ as a no-skill baseline. About 120 paired games per skill:
 2. Then re-test deeper search and thinking harder on top of it.
 3. Keep matchup-aware mulligans and hand reading: cheap, and they lean positive.
 4. Run skill tests as long head-to-head runs (1,000+ games per skill); short runs can't see 2-5 point effects.
+
+## Learned position scoring (2026-12-07)
+- `train_eval.py` logged 636k end-of-turn positions from 20,000 fast (greedy) games across all decks and fitted a
+  logistic win-probability model (`lorcana/learned.py`, weights in `lorcana/eval_weights.json`).
+  On held-out games it calls the eventual winner 75.9% of the time vs 71.5% for the hand-written formula
+  (93% vs 86% late in games). Biggest factors: lore on board, whose turn it is, lore, the race-clock gap.
+- Plugged into the AI with `w={"learned": 1}`. A/B, 200 paired games across all 5 decks vs every other deck:
+  **+9.5 ± 7.2 win points** over the current formula, positive for every deck (Porfiry +5, Amber/Steel +15,
+  Lilo & Stitch +8, Circle of Life +2, Detectives +18). First AI change to clear noise. About 1.4× slower per game.
+- Next: refit on positions from look-ahead games (and from the new AI itself), then retest deeper lookahead on top.

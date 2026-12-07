@@ -22,6 +22,7 @@ ARMS = {
     "two_turns_ahead": {"extra_turns": 2},                        # also plays out our next turn + their reply
     "hand_reading": {"feat": ALL + ["read_hand"]},
     "matchup_mulligan": {"feat": ALL + ["mull_matchup"]},
+    "learned_eval": {"w": {"learned": 1}},
 }
 DECKS_ALL = ["porfiry", "amber-steel-worlds", "lilo-stitch-songs", "circle-of-life-worlds", "detectives-worlds"]
 OPP_KW = {"circle-of-life-worlds": {"w": {"race": 5.5}}}

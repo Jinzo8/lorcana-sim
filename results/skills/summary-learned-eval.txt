@@ -1,0 +1,3 @@
+400 games
+learned_eval       n= 200 skill win 54.5%  vs baseline +9.5 pts ±7.2
+    porfiry +5  amber-stee +15  lilo-stitc +8  circle-of- +2  detectives +18

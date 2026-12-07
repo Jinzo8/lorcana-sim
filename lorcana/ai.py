@@ -94,6 +94,9 @@ def turns_to_win(g, p):
 
 
 def evaluate(g, p):
+    if W.get("learned"):   # learned win-probability model (lorcana/learned.py), enabled with w={"learned": 1}
+        from .learned import evaluate_learned
+        return evaluate_learned(g, p)
     if g.ended:
         if g.winner == p:
             return 1e6
