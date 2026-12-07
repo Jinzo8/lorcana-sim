@@ -1,0 +1,3 @@
+# Only needed for the optional tools: the simulator, AI and advisor run on the standard library.
+numpy>=1.24   # tune_cma.py, mulligan/fit.py
+cma>=3.3      # tune_cma.py (CMA-ES self-play weight tuning)

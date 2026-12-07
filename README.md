@@ -5,6 +5,9 @@ thousands of Bo1 Core games between two decklists and measuring win rates.
 
 ## Quick start (Python 3.10+, no dependencies)
 
+The simulator, AI and advisor need only the standard library. For the weight tuner (`tune_cma.py`) and
+refitting the mulligan model (`mulligan/fit.py`), install the extras: `pip install -r requirements.txt`.
+
 ```
 python run.py --games 20 --deck-a porfiry --deck-b amber-steel-worlds --log      # quick look + one game log
 python batch.py --deck-a porfiry --deck-b amber-steel-worlds --games 1000 \
