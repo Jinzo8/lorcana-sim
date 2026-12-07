@@ -170,6 +170,14 @@ def evaluate(g, p, mover=None):
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
             v += W["shield"]
         s -= W["opp_mult"] * v
+    # locations (lore every turn) and items: valued from their printed numbers
+    for q, sign in ((p, 1.0), (o, -W["opp_mult"])):
+        for u in g.players[q].play:
+            d = g.cr(u).d
+            if d.type == "location":
+                s += sign * (W["c_lore"] * g.lore_value(u) + 0.15 * (g.willpower(u) - g.cr(u).damage) + 0.2 * d.cost)
+            elif d.type == "item":
+                s += sign * (0.5 + 0.25 * d.cost)
     s += W["hand"] * len(me.hand) - W["hand"] * len(op.hand)
     s += W["ink_drop"] * (me.ink_drops - op.ink_drops)
     s += W["ink"] * min(len(me.inkwell), 7) + W["ink_over7"] * max(0, len(me.inkwell) - 7)
@@ -253,6 +261,7 @@ class GreedyPolicy:
         self.feat |= {"no_" + f for f in off}   # keep the switches so rollout policies inherit them
         self.rng = random.Random(seed)
         self.simulating = False
+        self.simulating_support = False
         self.w = dict(DEFAULT_W, **(w or {}))
 
     def _with_w(self, fn, *args):
@@ -519,8 +528,13 @@ class GreedyPolicy:
             return max(options, key=val)
         if kind == "support":
             amount = info.get("amount", 0)
+            setup = self._support_for_removal(g, p, options, amount)
+            if setup is not None:
+                return setup
             best = None
             for u in options:
+                if g.c(u).owner != p:
+                    continue
                 c = g.c(u)
                 if c.exerted or not g.is_dry(u) or c.d.cant_challenge:
                     continue
@@ -562,7 +576,126 @@ class GreedyPolicy:
         if kind == "pump_alien":
             ready = [u for u in options if not g.c(u).exerted]
             return ready[0] if ready else None
-        return options[0] if options else None
+        return self._choose_generic(g, p, kind, options, info)
+
+    def _choose_generic(self, g, p, kind, options, info):
+        """Choices asked by abilities parsed from card text (generic.py)."""
+        o = g.opp(p)
+        may = info.get("may", True)
+        if kind in ("may_effect", "may_pay", "may_discard_for"):
+            return True
+        if kind == "choose_mode":
+            # try each mode on a copy of the game and keep the best one
+            from . import generic
+            best, best_v = options[0], -1e18
+            for i in options:
+                h = g.clone()
+                h.policies = [self if q == p else _QuickPolicy() for q in range(2)]
+                prev = self.simulating
+                self.simulating = True
+                try:
+                    generic.run_effects(h, info["src"], p, info["modes"][i], {"prev": []})
+                except GameOver:
+                    pass
+                finally:
+                    self.simulating = prev
+                v = evaluate(h, p)
+                if v > best_v:
+                    best, best_v = i, v
+            return best
+        if not options:
+            return None
+        val = lambda u: (char_value(g, u) if g.cr(u).d.type == "character" else 1.0 + 0.4 * g.cr(u).d.cost)
+        if kind in ("debuff", "banish_target"):
+            theirs = [u for u in options if g.cr(u).owner == o]
+            if theirs:
+                return max(theirs, key=val)
+            return None if may else min(options, key=val)
+        if kind == "buff":
+            mine = [u for u in options if g.cr(u).owner == p]
+            if mine:
+                ready = [u for u in mine if not g.cr(u).exerted] or mine
+                return max(ready, key=val)
+            return None if may else min(options, key=val)
+        if kind == "ready_target":
+            mine = [u for u in options if g.cr(u).owner == p and g.cr(u).exerted]
+            if mine:
+                return max(mine, key=lambda u: g.lore_value(u))
+            return None if may else options[0]
+        if kind in ("banish_own", "exert_own"):
+            return min(options, key=val)
+        if kind == "scry_top":
+            return max(options, key=lambda u: card_value_in_hand(g, u) + 0.1 * g.cr(u).d.lore)
+        if kind in ("play_free",):
+            return max(options, key=lambda u: g.cr(u).d.cost)
+        if kind == "ink_from_hand":
+            return min(options, key=lambda u: g.cr(u).d.cost)
+        return options[0]
+
+
+    def _support_for_removal(self, g, p, options, amount):
+        """An opposing character to give Support's strength to, so that a "banish a character with
+        5+ strength" effect we can still play this turn removes it; None if there is no such line."""
+        if "no_opp_support" in self.feat or self.simulating_support or amount <= 0:
+            return None
+        o = g.opp(p)
+        hand = g.players[p].hand
+        if not any(g.c(u).def_id in STRENGTH_REMOVAL for u in hand):
+            return None
+        # a removal effect would already take the best of these, so a target must be worth more
+        already = max((char_value(g, u) for u in g.chars(o) if g.strength(u) >= STRENGTH_REMOVAL_MIN),
+                      default=-1e9)
+        cands = [u for u in options if g.c(u).owner == o
+                 and g.strength(u) < STRENGTH_REMOVAL_MIN <= g.strength(u) + amount
+                 and char_value(g, u) > already]
+        for t in sorted(cands, key=lambda u: -char_value(g, u)):
+            h = g.clone()
+            h.c(t).tmp["str"] = h.c(t).tmp.get("str", 0) + amount
+            if self._can_banish_this_turn(h, p, t):
+                return t
+        return None
+
+    def _can_banish_this_turn(self, h, p, t, depth=3):
+        """Short search over our remaining plays this turn (ink a card, a cheap character to switch
+        on 'if you've played 2+ characters', the removal card itself): can we banish t?"""
+        h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
+        prev, prev_s = self.simulating, self.simulating_support
+        self.simulating = self.simulating_support = True
+        try:
+            return self._banish_dfs(h, p, t, depth)
+        finally:
+            self.simulating, self.simulating_support = prev, prev_s
+
+    def _banish_dfs(self, h, p, t, depth):
+        if depth == 0 or h.ended:
+            return False
+        acts, inked = [], False
+        for a in h.legal_actions():
+            if a[0] == "ink":
+                if not inked and h.c(a[1]).def_id not in STRENGTH_REMOVAL:
+                    acts.append(a)
+                    inked = True   # which card we ink doesn't matter here
+            elif a[0] in ("play", "shift", "sing"):
+                d = h.c(a[1]).d
+                if d.id in STRENGTH_REMOVAL or (d.type == "character" and d.cost <= 3):
+                    acts.append(a)
+        for a in acts:
+            k = h.clone()
+            k.policies = h.policies
+            try:
+                k.do(a)
+            except GameOver:
+                return False
+            if t not in k.chars(k.opp(p)):
+                return True
+            if self._banish_dfs(k, p, t, depth - 1):
+                return True
+        return False
+
+
+# cards whose effect banishes a chosen character with this much strength or more
+STRENGTH_REMOVAL = {"13-15", "14-206", "2-31"}   # Gaston, Judy Always Vigilant, World's Greatest Criminal Mind
+STRENGTH_REMOVAL_MIN = 5
 
 
 def _sim_pick(self, g, p, options, apply):
