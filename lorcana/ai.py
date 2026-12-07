@@ -948,7 +948,7 @@ class LookaheadPolicy(GreedyPolicy):
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull="model",
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
-                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0,
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.03,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, feat=()):
         super().__init__(seed, w, feat)
@@ -969,6 +969,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.stop_cont = stop_cont
         self.turn_aware = turn_aware
         self.mull_table = mull_table
+        self.mull_lam = mull_lam   # weight of the duels.ink human keep-rate prior in mull="duels"
         self.mull_cut = mull_cut
         self.mull_rollouts = mull_rollouts
         self.mull_turns = mull_turns
@@ -1108,6 +1109,9 @@ class LookaheadPolicy(GreedyPolicy):
             return []
         if self.mull in ("model", "model-blind"):
             return model_mulligan(self, g, p, hand, blind=(self.mull == "model-blind"))
+        if self.mull in ("duels", "duels-blind"):
+            # learned model + real players' keep rates from duels.ink (lorcana/duels_mulligan.json)
+            return model_mulligan(self, g, p, hand, blind=(self.mull == "duels-blind"), lam=self.mull_lam)
         if self.mull == "learned":
             # opening-hand win-rate differences measured in keep-7 games for this matchup
             # (analyze_openers.py): bottom cards that clearly lose when in the opener
@@ -1190,7 +1194,7 @@ def known_opp_deck(policy, min_p=0.9):
     return name if prior[name] >= min_p else None
 
 
-def model_mulligan(policy, g, p, hand, blind=False):
+def model_mulligan(policy, g, p, hand, blind=False, lam=0.0):
     """Per-deck opening-hand model with a per-matchup version (fit on keep-7 games, mulligan/fit.py).
     Game 1: the general model for our deck. Games 2-3: the model for the matchup we saw.
     Decks without a model fall back to the checklist."""
@@ -1198,10 +1202,23 @@ def model_mulligan(policy, g, p, hand, blind=False):
     me = g.players[p]
     deck = M.deck_key([g.c(u).def_id for u in me.deck + hand])
     if deck is None or deck not in M.load_models():
-        return GreedyPolicy.mulligan(policy, g, p, hand)
+        back = GreedyPolicy.mulligan(policy, g, p, hand) or []
+        prior = M.duels_prior(deck) if (lam and deck) else {}
+        if prior:
+            # no learned model for this deck: checklist, but follow real players on the cards we have
+            # keep rates for (lorcana/duels_mulligan.json)
+            back, seen = set(back), {}
+            for u in sorted(hand, key=lambda u: g.c(u).d.cost):
+                row = prior.get(g.c(u).def_id)
+                k = seen[g.c(u).def_id] = seen.get(g.c(u).def_id, 0) + 1
+                if row:
+                    (back.add if row[min(k - 1, 2)] < 0 else back.discard)(u)
+            back = [u for u in hand if u in back]
+        return back
     opp = None if blind else known_opp_deck(policy)
     ids = [g.c(u).def_id for u in hand]
-    back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp, rng=policy.rng)
+    back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp, rng=policy.rng,
+                             lam=lam)
     return [hand[i] for i in back]
 
 

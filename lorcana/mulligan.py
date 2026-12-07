@@ -17,7 +17,50 @@ from collections import Counter
 from .cards import CARDS
 
 WEIGHTS_PATH = os.path.join(os.path.dirname(__file__), "mulligan_weights.json")
+DUELS_PATH = os.path.join(os.path.dirname(__file__), "duels_mulligan.json")
 _MODELS = None
+_DUELS = None
+
+
+def _logit(p):
+    p = min(0.98, max(0.02, p))
+    return math.log(p / (1 - p))
+
+
+def duels_prior(deck, delta_w=0.1):
+    """{def_id: [logit keep 1st copy, logit keep 2nd, logit keep 3rd+]} for the cards real players'
+    keep rates are known for (lorcana/duels_mulligan.json, read from the public duels.ink archetype
+    pages). delta_w: logit shift per win-rate point that keeping the card is worth on duels.ink."""
+    global _DUELS
+    if _DUELS is None:
+        with open(DUELS_PATH) as f:
+            _DUELS = json.load(f)
+    arch = _DUELS["deck_map"].get(deck)
+    if arch is None:
+        return {}
+    by_name = {}
+    for k, d in CARDS.items():
+        by_name.setdefault(d.name + (" - " + d.version if d.version else ""), []).append(k)
+    out = {}
+    for name, st in _DUELS["archetypes"][arch]["cards"].items():
+        p1 = st.get("keep1", st.get("keep"))
+        # second copy: chance it is kept given the first one is (both-kept rate / one-copy keep rate)
+        p2 = st["keep2"] / max(p1, 0.05) if "keep2" in st else 0.3 * p1
+        shift = delta_w * st.get("delta", 0.0)
+        row = [_logit(p1) + shift, _logit(min(p2, 0.95)) + shift, _logit(0.3 * min(p2, 0.95)) + shift]
+        for k in by_name.get(name, ()):
+            out[k] = row
+    return out
+
+
+def prior_score(kept_ids, prior):
+    """Sum of keep log-odds for the kept cards that have a human keep rate."""
+    s = 0.0
+    for c, k in Counter(kept_ids).items():
+        row = prior.get(c)
+        if row:
+            s += sum(row[min(j, 2)] for j in range(k))
+    return s
 
 
 def deck_key(def_ids):
@@ -98,8 +141,9 @@ class HandModel:
         return _sig(self.b + sum(a * b for a, b in zip(self.w, x)))
 
 
-def _score_bottoms(hand_ids, library_ids, first, deck, opp, samples, rng):
-    """(model, keep-7 win prob, [(avg win prob, bottomed indices)] for every non-empty subset)."""
+def _score_bottoms(hand_ids, library_ids, first, deck, opp, samples, rng, lam=0.0):
+    """(model, keep-7 win prob, [(avg win prob, bottomed indices)] for every non-empty subset).
+    lam > 0 adds lam * (keep log-odds of real duels.ink players) for each kept card with known stats."""
     rng = rng or random.Random()
     model = HandModel(deck, opp)
     n = len(hand_ids)
@@ -117,18 +161,21 @@ def _score_bottoms(hand_ids, library_ids, first, deck, opp, samples, rng):
             cache[k] = model.win_prob(list(k), first)
         return cache[k]
 
-    keep_v = prob(hand_ids)
+    prior = duels_prior(deck) if lam else {}
+    pri = (lambda kept: lam * prior_score(kept, prior)) if prior else (lambda kept: 0.0)
+    keep_v = prob(hand_ids) + pri(hand_ids)
     scored = []
     for mask in range(1, 1 << n):
         back = [i for i in range(n) if mask >> i & 1]
         kept = [hand_ids[i] for i in range(n) if not mask >> i & 1]
-        scored.append((sum(prob(kept + lib[:len(back)]) for lib in libs) / samples, back))
+        scored.append((sum(prob(kept + lib[:len(back)]) for lib in libs) / samples + pri(kept), back))
     return model, keep_v, scored
 
 
-def choose_bottom(hand_ids, library_ids, first, deck, opp=None, samples=48, rng=None, margin=0.003):
-    """Indices into hand_ids to bottom. library_ids: the cards left in the deck (order unknown)."""
-    _, keep_v, scored = _score_bottoms(hand_ids, library_ids, first, deck, opp, samples, rng)
+def choose_bottom(hand_ids, library_ids, first, deck, opp=None, samples=48, rng=None, margin=0.003, lam=0.0):
+    """Indices into hand_ids to bottom. library_ids: the cards left in the deck (order unknown).
+    lam: weight of the duels.ink human keep-rate prior (0 = model only)."""
+    _, keep_v, scored = _score_bottoms(hand_ids, library_ids, first, deck, opp, samples, rng, lam)
     best, best_v = [], keep_v
     for v, back in scored:
         if v > best_v:

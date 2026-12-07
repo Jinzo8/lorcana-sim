@@ -22,6 +22,11 @@ How it plays (determinized flat Monte Carlo search with UCB1 at the root):
   action really resolves, every choice it asks is answered with the option that did best in search.
 - Mulligan: a few candidate hands (keep all, or bottom every card costing at least k) are each played
   out to the end of the game from the same shuffles, and the best-scoring one is kept.
+  With mull_prior > 0 (default 0.03) it also uses real players' keep rates from duels.ink
+  (lorcana/duels_mulligan.json, read here with its own code, not ai.py's or mulligan.py's): the archetype
+  is the one whose listed cards overlap its own decklist most; "bottom what players usually bottom"
+  joins the candidates, and each candidate's playout score gets mull_prior * (keep log-odds of the
+  kept cards players have stats for). This is the one place Megatron looks at card names.
 
 The playout policy only knows the rules: ink a card if it hasn't, then pick a random legal action, with
 weights by action type (questing and playing cards are likelier than ending the turn), and challenges
@@ -38,14 +43,44 @@ z (2.0), eps (0.03), ink_frac (0.4). prune=False, ink_frac=1.0 is the first vers
 Tuning (60-game screens vs Optimus, every deck pairing): full random playouts 8%; horizon 4 22%;
 + quest-heavy playouts and board lore 32%; 250 playouts instead of 100 37%.
 """
+import json
 import math
+import os
 import random
+from collections import Counter
 
 from .engine import GameOver
 
 PLAYOUT_W = {"ink": 30.0, "play": 8.0, "shift": 8.0, "sing": 6.0, "quest": 15.0, "challenge": 3.0,
              "move": 1.5, "boost": 2.0, "end": 0.5}
 OTHER_W = 2.0   # activated abilities and anything else
+
+
+_DUELS = None
+
+
+def duels_keep_logodds(deck_ids, cards):
+    """{def_id: [keep log-odds of the 1st, 2nd, 3rd+ copy]} from duels.ink players' keep rates for the
+    archetype whose listed cards best overlap this decklist ({} if fewer than 5 cards match).
+    cards: def_id -> card definition (name, version)."""
+    global _DUELS
+    if _DUELS is None:
+        with open(os.path.join(os.path.dirname(__file__), "duels_mulligan.json")) as f:
+            _DUELS = json.load(f)["archetypes"]
+    full = {c: cards[c].name + (" - " + cards[c].version if cards[c].version else "") for c in set(deck_ids)}
+    names = set(full.values())
+    arch = max(_DUELS.values(), key=lambda a: len(names & set(a["cards"])))
+    if len(names & set(arch["cards"])) < 5:
+        return {}
+    lo = lambda q: math.log(min(.98, max(.02, q)) / (1 - min(.98, max(.02, q))))
+    out = {}
+    for c, n in full.items():
+        st = arch["cards"].get(n)
+        if st:
+            p1 = st.get("keep1", st.get("keep"))
+            p2 = min(.95, st["keep2"] / max(p1, .05)) if "keep2" in st else .3 * p1
+            out[c] = [lo(p1), lo(p2), lo(.3 * p2)]
+    return out
 
 
 def _key(x):
@@ -167,7 +202,9 @@ class MCTSPolicy:
     name = "mcts"
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
-                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, **_ignored):
+                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4,
+                 mull_prior=0.03, **_ignored):
+        self.mull_prior = mull_prior
         self.prune, self.prune_min, self.z, self.eps, self.ink_frac = prune, prune_min, z, eps, ink_frac
         self.smart, self.board = smart, board
         self.rng = random.Random(seed)
@@ -300,10 +337,32 @@ class MCTSPolicy:
             back = [u for u in hand if g.cr(u).d.cost >= k]
             if len(back) <= 4 and back not in cands:
                 cands.append(back)
+        lo = {}
+        if self.mull_prior:
+            pl0 = g.players[p]
+            lo = duels_keep_logodds([g.cr(u).def_id for u in pl0.deck + hand], {g.cr(u).def_id: g.cr(u).d
+                                                                                  for u in pl0.deck + hand})
+        if lo:
+            # "what players do": bottom each card (each extra copy counted on its own) they usually bottom
+            seen, human = Counter(), []
+            for u in sorted(hand, key=lambda u: g.cr(u).d.cost):
+                c = g.cr(u).def_id
+                seen[c] += 1
+                if c in lo and lo[c][min(seen[c] - 1, 2)] < 0:
+                    human.append(u)
+            for extra in [[]] + [[u for u in hand if g.cr(u).d.cost >= k and u not in human] for k in costs]:
+                back = human + extra
+                if back and len(back) <= 6 and back not in cands:
+                    cands.append(back)
+
+        def bonus(back):
+            kept = Counter(g.cr(u).def_id for u in hand if u not in back)
+            return self.mull_prior * sum(sum(lo[c][min(j, 2)] for j in range(k)) for c, k in kept.items()
+                                         if c in lo)
         if len(cands) == 1:
             return []
         seeds = [self.rng.random() for _ in range(self.mull_iters)]
-        best, best_v = [], -1.0
+        best, best_v = [], -1e9
         for back in cands:
             v = 0.0
             for s in seeds:
@@ -322,6 +381,7 @@ class MCTSPolicy:
                 rehide(h, p, rng)
                 v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart), self.horizon, self.board)
             self.stats["playouts"] += len(seeds)
+            v = v / len(seeds) + (bonus(back) if lo else 0.0)
             if v > best_v:
                 best, best_v = back, v
         return best
