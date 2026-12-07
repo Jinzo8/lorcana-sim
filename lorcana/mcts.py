@@ -11,7 +11,11 @@ How it plays (determinized flat Monte Carlo search with UCB1 at the root):
   root action, then lets a light random playout policy play on for `horizon` more turns (both
   players). The playout scores 1 for a win, 0 for a loss, 0.5 for a draw; if the game hasn't ended,
   0.5 + 0.5 * tanh(lead / 6), where lead = lore lead + board * (lore your characters in play can
-  quest for, minus theirs). Both numbers come straight from the rules engine. UCB1 spreads the playout budget over root actions,
+  quest for, minus theirs). Both numbers come straight from the rules engine.
+- Smarter budget use: the k-th playout of every move shares one seed (same re-dealt cards, same
+  playout dice), so moves are compared on the same luck. Every 8 playouts, a move that is clearly worse
+  than the leader, or no more than `eps` better at z standard errors, is dropped, and the search stops
+  when one move is left. Choosing only which card to ink gets `ink_frac` of the budget. UCB1 spreads the playout budget over root actions,
   and the action with the most playouts is played.
 - Choices inside effects (targets, "may" effects, discards, modes): the playouts of each root action
   make these choices at random and remember which option led to which result, so when the chosen
@@ -27,7 +31,9 @@ It never looks at card text or card names.
 Options (all optional): iters (playouts per decision, default 250), c (UCB1 exploration, 0.7),
 horizon (turns a playout runs past the current one, default 4; None = play to the end of the game),
 board (weight of board lore in the score, 1.0), mull_iters (playouts per mulligan candidate, 24),
-weights (playout weights per action type), smart (challenge arithmetic in playouts, True).
+weights (playout weights per action type), smart (challenge arithmetic in playouts, True),
+prune (drop settled moves early, True), prune_min (shared playouts before a move can be dropped, 12),
+z (2.0), eps (0.03), ink_frac (0.4). prune=False, ink_frac=1.0 is the first version.
 
 Tuning (60-game screens vs Optimus, every deck pairing): full random playouts 8%; horizon 4 22%;
 + quest-heavy playouts and board lore 32%; 250 playouts instead of 100 37%.
@@ -161,7 +167,8 @@ class MCTSPolicy:
     name = "mcts"
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
-                 smart=True, board=1.0, **_ignored):
+                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, **_ignored):
+        self.prune, self.prune_min, self.z, self.eps, self.ink_frac = prune, prune_min, z, eps, ink_frac
         self.smart, self.board = smart, board
         self.rng = random.Random(seed)
         self.iters, self.c, self.horizon = iters, c, horizon
@@ -181,28 +188,64 @@ class MCTSPolicy:
         tot = [0.0] * n_a
         cnt = [0] * n_a
         choice_stats = [dict() for _ in range(n_a)]
-        budget = max(self.iters, 2 * n_a)
-        for it in range(budget):
-            if it < n_a:
-                i = it
+        budget = self.iters
+        if self.ink_frac < 1.0 and all(a[0] in ("ink", "end") for a in actions):
+            budget = int(budget * self.ink_frac)   # only choosing which card to ink (or none)
+        budget = max(budget, 2 * n_a)
+        active = list(range(n_a))
+        res = [[] for _ in range(n_a)]
+        # common random numbers: the k-th playout of every move uses the same seed (same re-dealt hidden
+        # cards, same playout dice), so moves are compared on the same luck and differences show sooner
+        seeds = []
+        used = 0
+        while used < budget:
+            if used < n_a:
+                i = used
             else:
-                logn = math.log(it)
-                i = max(range(n_a), key=lambda j: tot[j] / cnt[j] + self.c * math.sqrt(logn / cnt[j]))
-            r, rec = self._simulate(g, p, actions[i])
+                logn = math.log(used)
+                i = max(active, key=lambda j: tot[j] / cnt[j] + self.c * math.sqrt(logn / cnt[j]))
+            k = cnt[i]
+            while len(seeds) <= k:
+                seeds.append(self.rng.random())
+            r, rec = self._simulate(g, p, actions[i], seeds[k])
+            used += 1
             tot[i] += r
             cnt[i] += 1
+            res[i].append(r)
             cs = choice_stats[i]
             for kind, n, x in rec:
                 s = cs.setdefault((kind, n), {}).setdefault(x, [0.0, 0])
                 s[0] += r
                 s[1] += 1
-        self.stats["playouts"] += budget
-        best = max(range(n_a), key=lambda j: (cnt[j], tot[j]))
+            # pruning (every 8 playouts): drop a move once, on their shared seeds, it is at most `eps`
+            # better than the leader at z standard errors (clearly worse, or as good as makes no
+            # difference, as with questing two identical characters in either order); stop when one move is left, or when no other move could
+            # catch the leader's playout count with the budget that remains
+            if self.prune and used >= n_a and used % 8 == 0:
+                lead = max(active, key=lambda j: tot[j] / cnt[j])
+                keep = [lead]
+                for j in active:
+                    if j == lead:
+                        continue
+                    m = min(cnt[j], cnt[lead])
+                    d = [res[lead][t] - res[j][t] for t in range(m)]
+                    md = sum(d) / m
+                    var = max(sum(x * x for x in d) / m - md * md, 1e-4)
+                    if m < self.prune_min or md - self.z * math.sqrt(var / m) <= -self.eps:
+                        keep.append(j)
+                active = keep
+                if len(active) == 1:
+                    break
+                top = sorted((cnt[j] for j in active), reverse=True)
+                if top[0] - top[1] > budget - used:
+                    break
+        self.stats["playouts"] += used
+        best = max(active, key=lambda j: (cnt[j], tot[j]))
         self.pending = choice_stats[best]
         return actions[best]
 
-    def _simulate(self, g, p, a):
-        rng = random.Random(self.rng.random())
+    def _simulate(self, g, p, a, seed=None):
+        rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
         rehide(h, p, rng)
         pol = PlayoutPolicy(rng, self.pw, self.smart)

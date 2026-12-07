@@ -8,15 +8,15 @@ import re
 
 PLAYBOOK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "playbook.md")
 HEADINGS = {"porfiry": "## Porfiry (", "porfiry-v1": "## Porfiry v1", "amber-steel-worlds": "## Amber/Steel",
-            "lilo-stitch-songs": "## Lilo & Stitch", "circle-of-life-worlds": "## Circle of Life"}
+            "circle-of-life-worlds": "## Circle of Life"}
 # how each deck is named in the playbook's matchup table (row label prefix, column label)
 TABLE = {"porfiry": ("Porfiry", "Porfiry"), "porfiry-v1": ("Porfiry v1", "Porfiry v1"),
-         "amber-steel-worlds": ("Amber/Steel", "Amber/Steel"), "lilo-stitch-songs": ("Lilo & Stitch", "Lilo & Stitch"),
+         "amber-steel-worlds": ("Amber/Steel", "Amber/Steel"),
          "circle-of-life-worlds": ("Circle of Life", "Circle of Life")}
 # words that mark a sentence as being about a given opponent
 MENTION = {"porfiry": ("Porfiry (", "Porfiry,", "Porfiry.", "beats Porfiry", "against Porfiry"),
            "porfiry-v1": ("Porfiry v1",), "amber-steel-worlds": ("Amber/Steel",),
-           "lilo-stitch-songs": ("Lilo & Stitch",), "circle-of-life-worlds": ("Circle of Life",)}
+           "circle-of-life-worlds": ("Circle of Life",)}
 
 def _clean(t):
     t = re.sub(r"\*\*|`", "", t).strip()

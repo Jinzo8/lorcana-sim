@@ -22,7 +22,7 @@ from .thinking import mulligan_thinking, thinking
 DEFAULT_AI = {"top_k": 6, "samples": 6, "all_challenges": True}
 PLAYBOOK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "playbook.md")
 PLAYBOOK_HEADINGS = {"porfiry": "## Porfiry (", "porfiry-v1": "## Porfiry v1", "amber-steel-worlds": "## Amber/Steel",
-                     "lilo-stitch-songs": "## Lilo & Stitch", "circle-of-life-worlds": "## Circle of Life"}
+                     "circle-of-life-worlds": "## Circle of Life"}
 
 
 def describe(g, a):

@@ -24,14 +24,6 @@ AMBER_STEEL_WORLDS = (
     ["12-22"] * 4 + ["10-DIS-6"] * 2 + ["12-26"] * 4 + ["13-31"] * 4 + ["9-P3-8"] * 4
 )
 
-# duels.ink bot deck "Lilo & Stitch Songs" (Amber/Steel): 52.6% over 117,632 games, Core Set 13 BO1
-LILO_STITCH_SONGS = (
-    ["11-2"] + ["13-180"] * 4 + ["11-25"] * 4 + ["11-13"] * 2 + ["11-195"] + ["13-10"] + ["10-19"] * 2 +
-    ["4-25"] * 4 + ["11-29"] * 4 + ["9-174"] + ["13-16"] * 4 + ["11-18"] + ["2-201"] * 4 + ["2-31"] * 3 +
-    ["11-191"] * 4 + ["10-17"] * 4 + ["11-11"] + ["10-197"] * 4 + ["13-15"] + ["13-31"] * 4 + ["11-7"] * 4 +
-    ["10-173"] + ["4-28"]
-)
-
 # Worlds 2026 (Fanfinity, Dec 4) #1 Jacob Frank, Emerald/Amber "Circle of Life" (6-0)
 CIRCLE_OF_LIFE_WORLDS = (
     ["13-85"] * 1 + ["11-25"] * 4 + ["4-25"] * 4 + ["12-79"] * 1 + ["14-89"] * 1 + ["9-75"] * 4 +
@@ -41,7 +33,6 @@ CIRCLE_OF_LIFE_WORLDS = (
 )
 
 DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMBER_STEEL_WORLDS,
-         "lilo-stitch-songs": LILO_STITCH_SONGS,
          "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS}
 
 

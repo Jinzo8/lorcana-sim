@@ -15,7 +15,7 @@ python batch.py --deck-a porfiry --deck-b amber-steel-worlds --games 1000 \
 python tune.py '{"opp_mult":1.3}' --games 3000                                    # test AI weight changes
 ```
 
-Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `lilo-stitch-songs` (see `lorcana/decks.py`).
+Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds` (see `lorcana/decks.py`).
 
 PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not faster in testing
 (`results/pypy-benchmark/`), so plain Python is the recommended way to run.
@@ -126,11 +126,20 @@ python h2h_all.py NEW_OPTIMUS_CONFIG megatron             # test an Optimus chan
 | random playouts to the end of the game, 100 per decision | 8.3% |
 | playouts stop after 4 turns, scored by lore lead | 21.7% |
 | + quest-heavy playouts, board lore in the score | 31.7% |
-| + 250 playouts per decision (default) | 36.7% |
+| + 250 playouts per decision | 36.7% |
+| + shared playout seeds, drop settled moves early, smaller budget for ink-only choices (default) | see below |
 
-Full run, default settings, 240 games: **Megatron 32.9% ± 5.3** (paired). Megatron did best with
-Amber/Steel (60%) and worst with Lilo & Stitch Songs (19%) and Circle of Life (21%), the decks that lean
-most on specific card plans. About 13 minutes on 4 cores. Results: `results/rival/`.
+Full runs, 240 games each, the 4-deck pool (Lilo & Stitch Songs removed 2026-12-07), same seeds:
+
+| Megatron search | Megatron score | Time (4 cores) |
+| --- | --- | --- |
+| first version (`{"prune": false, "ink_frac": 1.0}`) | 43.8% ± 5.9 | 13.0 min |
+| smarter search (default) | 48.3% ± 7.0 | 8.7 min |
+
+The smarter search uses about 40% fewer playouts per move with no loss of strength. Megatron does best
+with Amber/Steel (70%) and worst with Circle of Life (27 to 38%), whose combo plan random playouts rarely
+find. (On the old 5-deck pool, with Lilo & Stitch Songs, the first version scored 32.9% ± 5.3.)
+Results: `results/rival/`.
 
 ## Known gaps
 

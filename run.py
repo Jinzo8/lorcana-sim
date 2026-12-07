@@ -1,6 +1,6 @@
 """Simulate many games between two decks and print statistics.
 
-Usage: python run.py [--games N] [--deck-a porfiry] [--deck-b lilo-stitch-songs] [--seed S] [--log]
+Usage: python run.py [--games N] [--deck-a porfiry] [--deck-b amber-steel-worlds] [--seed S] [--log]
 """
 import argparse
 import statistics
@@ -16,7 +16,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--games", type=int, default=100)
     ap.add_argument("--deck-a", default="porfiry")
-    ap.add_argument("--deck-b", default="lilo-stitch-songs")
+    ap.add_argument("--deck-b", default="amber-steel-worlds")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--ai-a", default="greedy")
     ap.add_argument("--ai-b", default="greedy")
