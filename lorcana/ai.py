@@ -7,6 +7,7 @@ action until ending the turn scores highest. Choices inside effects use simple r
 import random
 
 from .engine import WIN_LORE, GameOver, Game
+from .abilities import challenge_damage
 
 
 # --------------------------------------------------------------- evaluation
@@ -91,31 +92,45 @@ def card_value_in_hand(g, u):
     return 0.6 + 0.1 * d.cost
 
 
-def threatened(g, u):
-    """Can an opposing character kill this exerted character on their next turn?"""
-    from .abilities import challenge_damage
-    c = g.cr(u)
-    if not c.exerted:
-        return False
-    o = g.opp(c.owner)
-    remaining = g.willpower(u) - c.damage
-    # resist granted only during owner's turn (e.g. Lead Detective) does not apply on opponent's turn
-    base_resist = c.d.resist + (2 if c.def_id == "11-191" and not g.players[c.owner].hand else 0)
-    if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
-        return False
-    guards = []
-    if W.get("bg_aware", 0) and not c.d.bodyguard:
-        # an opposing character that challenges must pick an exerted Bodyguard if it can
-        guards = [b for b in g.chars(c.owner) if b != u and g.cr(b).exerted and g.cr(b).d.bodyguard]
+def _attackers(g, o):
+    """Opposing characters that could challenge next turn, as (uid, evasive-or-alert, damage dealt).
+    Computed once per evaluation instead of once per exerted defender."""
+    out = []
     for a in g.chars(o):
         ac = g.cr(a)
         if ac.d.cant_challenge:
             continue
-        if g.has_evasive(u) and not (g.has_evasive(a) or ac.d.alert):
+        out.append((a, g.has_evasive(a) or ac.d.alert, challenge_damage(g, a) + ac.d.challenger))
+    return out
+
+
+def threatened(g, u, remaining=None, attackers=None):
+    """Can an opposing character kill this exerted character on their next turn?
+    remaining / attackers: precomputed by evaluate (same answer, less work)."""
+    c = g.cr(u)
+    if not c.exerted:
+        return False
+    if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
+        return False
+    if remaining is None:
+        remaining = g.willpower(u) - c.damage
+    if attackers is None:
+        attackers = _attackers(g, g.opp(c.owner))
+    if not attackers:
+        return False
+    # resist granted only during owner's turn (e.g. Lead Detective) does not apply on opponent's turn
+    base_resist = c.d.resist + (2 if c.def_id == "11-191" and not g.players[c.owner].hand else 0)
+    guards = []
+    if W.get("bg_aware", 0) and not c.d.bodyguard:
+        # an opposing character that challenges must pick an exerted Bodyguard if it can
+        guards = [b for b in g.chars(c.owner) if b != u and g.cr(b).exerted and g.cr(b).d.bodyguard]
+    evasive = g.has_evasive(u)
+    for a, reach, dmg in attackers:
+        if evasive and not reach:
             continue
-        if guards and any(not g.has_evasive(b) or g.has_evasive(a) or ac.d.alert for b in guards):
+        if guards and any(not g.has_evasive(b) or reach for b in guards):
             continue
-        if challenge_damage(g, a) + ac.d.challenger - base_resist >= remaining:
+        if dmg - base_resist >= remaining:
             return True
     return False
 
@@ -153,26 +168,58 @@ def evaluate(g, p, mover=None):
         return l * W["lore_lin"] + (l ** 2) * W["lore_sq"]
 
     s = lore_score(me.lore) - lore_score(op.lore)
-    # lore-race clock (guides: count turns to 20 for both players)
-    t_me, t_op = turns_to_win(g, p), turns_to_win(g, o)
+    # per-character numbers used several times below: computed once here
+    mine, theirs = g.chars(p), g.chars(o)
+    lv_me = [g.lore_value(u) for u in mine]
+    lv_op = [g.lore_value(u) for u in theirs]
+    # lore-race clock (guides: count turns to 20 for both players): same as turns_to_win()
+    need = max(0, WIN_LORE - me.lore)
+    t_me = 0 if need == 0 else need / (sum(lv_me) + W["race_future"])
+    need = max(0, WIN_LORE - op.lore)
+    t_op = 0 if need == 0 else need / (sum(lv_op) + W["race_future"])
     cap = W["race_cap"]
     s += W["race"] * max(-cap, min(cap, t_op - t_me))
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
     we_move = mover == p
-    for u in g.chars(p):
-        v = char_value(g, u, h)
-        if not we_move and threatened(g, u):
-            v *= W["threat_ahead"] if ahead else W["threat_behind"]
-        s += v
-    for u in g.chars(o):
-        v = char_value(g, u, h)
-        if we_move and W.get("opp_threat", 0) and threatened(g, u):
-            v *= W["opp_threat"]
-        c = g.cr(u)
+    k_lore = W["c_lore"] + W["lore_h"] * h
+    c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
+    cards = g.cards
+    if not we_move:
+        atk = None
+        threat_mult = W["threat_ahead"] if ahead else W["threat_behind"]
+        for u, lv in zip(mine, lv_me):
+            c = cards[u]
+            d = c.d
+            remaining = g.willpower(u) - c.damage
+            v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+            if c.exerted:
+                if atk is None:
+                    atk = _attackers(g, o)
+                if threatened(g, u, remaining, atk):
+                    v *= threat_mult
+            s += v
+    else:
+        for u, lv in zip(mine, lv_me):
+            c = cards[u]
+            d = c.d
+            s += k_lore * lv + c_str * d.strength + c_wp * max(0, g.willpower(u) - c.damage) + c_cost * d.cost
+    opp_threat = W.get("opp_threat", 0) if we_move else 0
+    opp_mult, shield = W["opp_mult"], W["shield"]
+    atk = None
+    for u, lv in zip(theirs, lv_op):
+        c = cards[u]
+        d = c.d
+        remaining = g.willpower(u) - c.damage
+        v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+        if opp_threat and c.exerted:
+            if atk is None:
+                atk = _attackers(g, p)
+            if threatened(g, u, remaining, atk):
+                v *= opp_threat
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
-            v += W["shield"]
-        s -= W["opp_mult"] * v
+            v += shield
+        s -= opp_mult * v
     # locations (lore every turn) and items: valued from their printed numbers
     for q, sign in ((p, 1.0), (o, -W["opp_mult"])):
         for u in g.players[q].play:
@@ -795,7 +842,28 @@ GreedyPolicy._best_replayed_song = _best_replayed_song
 
 
 class _QuickPolicy(GreedyPolicy):
-    """Opponent stand-in during one-ply lookahead: never asked for actions."""
+    """Opponent stand-in during one-ply lookahead: never asked for actions.
+    Built hundreds of thousands of times per game, so it skips GreedyPolicy.__init__ (seeding a Random
+    from os.urandom and copying the weights). It never uses its rng, and its weights and features are
+    the defaults, which are shared read-only."""
+    _proto = None
+
+    def __new__(cls, *args, **kw):
+        if cls is not _QuickPolicy or args or kw:
+            return super().__new__(cls)
+        proto = cls._proto
+        if proto is None:
+            proto = cls._proto = object.__new__(cls)
+            GreedyPolicy.__init__(proto)
+        q = object.__new__(cls)
+        q.__dict__.update(proto.__dict__)
+        q._fresh = True
+        return q
+
+    def __init__(self, *args, **kw):
+        if self.__dict__.pop("_fresh", False):
+            return
+        GreedyPolicy.__init__(self, *args, **kw)
     def choose_action(self, g, p, actions):
         return ("end",)
 

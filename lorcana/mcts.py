@@ -94,9 +94,10 @@ class PlayoutPolicy:
                 return self.rng.choice(inks)
         ws = [w.get(a[0], OTHER_W) for a in actions]
         if self.smart:
+            cache = {}
             for i, a in enumerate(actions):
                 if a[0] == "challenge":
-                    ws[i] *= challenge_factor(g, a[1], a[2])
+                    ws[i] *= challenge_factor(g, a[1], a[2], cache)
         return self.rng.choices(actions, ws)[0]
 
     def choose(self, g, p, kind, options, info):
@@ -113,13 +114,28 @@ class PlayoutPolicy:
         return x
 
 
-def challenge_factor(g, att, dfn):
-    """Rules arithmetic only: does the attacker banish the defender, and does it survive?"""
+def _stats(g, u, attacking, cache):
+    """(strength, resist, willpower left) of u, memoised for one decision (the game doesn't change)."""
+    key = (u, attacking)
+    st = cache.get(key) if cache is not None else None
+    if st is None:
+        st = (g.strength(u, challenging=True) if attacking else g.strength(u), g.resist(u),
+              g.willpower(u) - g.cr(u).damage)
+        if cache is not None:
+            cache[key] = st
+    return st
+
+
+def challenge_factor(g, att, dfn, cache=None):
+    """Rules arithmetic only: does the attacker banish the defender, and does it survive?
+    cache: a dict shared by the challenges of one decision, so each character's numbers are read once."""
     try:
-        hit = max(0, g.strength(att, challenging=True) - g.resist(dfn))
-        back = max(0, g.strength(dfn) - g.resist(att))
-        kills = hit >= g.willpower(dfn) - g.cr(dfn).damage
-        dies = back >= g.willpower(att) - g.cr(att).damage
+        a_str, a_res, a_left = _stats(g, att, True, cache)
+        d_str, d_res, d_left = _stats(g, dfn, False, cache)
+        hit = max(0, a_str - d_res)
+        back = max(0, d_str - a_res)
+        kills = hit >= d_left
+        dies = back >= a_left
     except Exception:
         return 1.0
     if kills and not dies:
