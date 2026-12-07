@@ -98,12 +98,15 @@ def board_lore(g, p):
     return sum(g.lore_value(u) for u in g.chars(p))
 
 
-def turns_to_win(g, p):
-    """Rough lore-race clock: turns until p reaches 20 questing with the current board."""
+def turns_to_win(g, p, burst=0.0):
+    """Rough lore-race clock: turns until p reaches 20 questing with the current board.
+    burst: extra lore per turn expected from hidden cards (pump, ready, reach), per card in hand."""
     need = max(0, WIN_LORE - g.players[p].lore)
     if need == 0:
         return 0
     rate = board_lore(g, p) + 0.6  # +0.6/turn for future plays
+    if burst:
+        rate += burst * min(len(g.players[p].hand), 5)
     return need / rate
 
 
@@ -125,7 +128,7 @@ def evaluate(g, p, mover=None):
 
     s = lore_score(me.lore) - lore_score(op.lore)
     # lore-race clock (guides: count turns to 20 for both players)
-    t_me, t_op = turns_to_win(g, p), turns_to_win(g, o)
+    t_me, t_op = turns_to_win(g, p), turns_to_win(g, o, W.get("burst", 0.0))
     s += W["race"] * max(-4.0, min(4.0, t_op - t_me))
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
@@ -163,6 +166,7 @@ class GreedyPolicy:
                      set(self.ROUND2_FEATURES) if feat == "round2" else set(feat))
         self.rng = random.Random(seed)
         self.simulating = False
+        self.noise = 0.0   # >0: add random noise to move scores (semi-random playout player)
         self.w = dict(DEFAULT_W, **(w or {}))
 
     def _with_w(self, fn, *args):
@@ -222,6 +226,8 @@ class GreedyPolicy:
             if a[0] == "end":
                 continue
             sc = self.score_action(g, p, a)
+            if self.noise:
+                sc += self.rng.gauss(0.0, self.noise)
             if sc > best_score + 1e-6:
                 best, best_score = a, sc
         return best
@@ -480,6 +486,37 @@ class RandomPolicy(GreedyPolicy):
         return self.rng.choice(actions)
 
 
+# --------------------------------------------------------------- dominated-move pruning
+def _char_sig(g, u):
+    c = g.cr(u)
+    return (c.def_id, c.damage, c.exerted, g.willpower(u), g.lore_value(u), tuple(sorted(c.used)))
+
+
+def prune_dominated(g, p, cands):
+    """Drop moves that are clearly no better than another legal move:
+    - quests/challenges by identical characters (same card, damage, state) give the same result,
+      so only one of each is kept (frees look-ahead slots for real alternatives);
+    - challenges where our character is banished and theirs survives with no damage dealt that
+      matters are worse than not challenging, unless our character has an ability (it may trigger)."""
+    from .abilities import challenge_damage
+    seen, out = set(), []
+    for a in cands:
+        if a[0] in ("quest", "challenge"):
+            key = (a[0], _char_sig(g, a[1])) + ((a[2],) if a[0] == "challenge" else ())
+            if key in seen:
+                continue
+            seen.add(key)
+            if a[0] == "challenge":
+                att, tgt = g.cr(a[1]), g.cr(a[2])
+                dealt = challenge_damage(g, a[1]) + att.d.challenger - tgt.d.resist
+                taken = challenge_damage(g, a[2]) - att.d.resist
+                if (dealt <= 0 and taken >= g.willpower(a[1]) - att.damage and not att.d.text
+                        and not tgt.d.text):
+                    continue
+        out.append(a)
+    return out
+
+
 # --------------------------------------------------------------- lookahead search
 def determinize(g, p, rng):
     """Hide information player p can't know: shuffle opponent's hand+deck together and our own deck."""
@@ -513,8 +550,13 @@ class LookaheadPolicy(GreedyPolicy):
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
-                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, feat=()):
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, feat=(),
+                 prune=False, noise_roll=0.0, role=0.0, mull_tables=None):
         super().__init__(seed, w, feat)
+        self.prune = prune            # drop moves that are clearly worse than another legal move
+        self.noise_roll = noise_roll  # semi-random playouts: noise added to the playout player's move scores
+        self.role = role              # per-turn beatdown/control role from the lore clock (0 = off)
+        self.mull_tables = mull_tables
         self.combos = combos
         self.combo_margin = combo_margin
         self.stop_cont = stop_cont
@@ -537,12 +579,31 @@ class LookaheadPolicy(GreedyPolicy):
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
+        if not self.role:
+            return self._choose_main(g, p, actions)
+        # per-turn role (Flores, "Who's the Beatdown?"): if our lore clock is faster we are the
+        # beatdown and value the race more; if slower we are control and value removing their board more
+        t_me, t_op = turns_to_win(g, p), turns_to_win(g, g.opp(p), W.get("burst", 0.0))
+        old = dict(W)
+        if t_me < t_op - 0.5:
+            W["race"] *= 1 + self.role
+        elif t_op < t_me - 0.5:
+            W["opp_mult"] *= 1 + self.role / 4
+            W["race"] *= 1 - self.role / 2
+        try:
+            return self._choose_main(g, p, actions)
+        finally:
+            W.clear(); W.update(old)
+
+    def _choose_main(self, g, p, actions):
         inks = [a for a in actions if a[0] == "ink"]
         if inks:
             if self.ink_search:
                 return self.search_ink(g, p, inks, actions)
             return self.choose_ink(g, p, inks, actions)
         cands = [a for a in actions if a[0] != "end"]
+        if self.prune:
+            cands = prune_dominated(g, p, cands)
         if not cands:
             return ("end",)
         scored = sorted(((self.score_action(g, p, a), i, a) for i, a in enumerate(cands)), reverse=True)
@@ -628,6 +689,17 @@ class LookaheadPolicy(GreedyPolicy):
                                 rollouts=self.mull_rollouts, turns=self.mull_turns)
         if self.mull == "keep7":
             return []
+        if self.mull in ("tables", "tables-known"):
+            # learned opening-hand tables, split by going first/second (build_mull_tables.py):
+            # game 1 (opponent unknown) uses the all-deck table, games 2/3 the table for the known opponent
+            seat = "first" if g.first == p else "second"
+            table = None
+            if self.mull == "tables-known":
+                opp = opponent_deck_name(g, g.opp(p))
+                table = mull_tables()["vs"].get(opp, {}).get(seat)
+            if table is None:
+                table = mull_tables()["general"][seat]
+            return [u for u in hand if table.get(g.c(u).def_id, 0) <= self.mull_cut]
         if self.mull == "learned":
             # opening-hand win-rate differences measured in keep-7 games for this matchup
             # (analyze_openers.py): bottom cards that clearly lose when in the opener
@@ -651,6 +723,7 @@ class LookaheadPolicy(GreedyPolicy):
         determinize(h, p, rng)
         greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
         greedy.simulating = True
+        greedy.noise = self.noise_roll
         h.policies = [greedy, greedy]
         prev = self.simulating
         self.simulating = True
@@ -686,6 +759,28 @@ PORFIRY_VS_AMBER_STEEL_OPENERS = {
     "10-235": -1.3, "10-207": -1.3, "14-14": -4.3, "11-10": -4.9, "10-D23-14": -6.1,
     "14-206": -9.4, "14-16": -9.9,
 }
+
+_MULL_TABLES = None
+
+
+def mull_tables():
+    global _MULL_TABLES
+    if _MULL_TABLES is None:
+        import json, os
+        with open(os.path.join(os.path.dirname(__file__), "mull_tables.json")) as f:
+            _MULL_TABLES = json.load(f)
+    return _MULL_TABLES
+
+
+def opponent_deck_name(g, o):
+    """Name of the known deck player o is playing (games 2/3 of a match), or None."""
+    from .decks import DECKS
+    mine = sorted(c.def_id for c in g.cards.values() if c.owner == o)
+    for name, deck in DECKS.items():
+        if sorted(deck) == mine:
+            return name
+    return None
+
 
 # --------------------------------------------------------------- simulation mulligan
 BLIND_POOL = ["amber-steel-worlds", "lilo-stitch-songs", "porfiry"]   # decks we might face in game 1

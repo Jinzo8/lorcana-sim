@@ -4,7 +4,7 @@ python h2h_all.py NEW OLD --games 200
 Each config: {"ai": "lookahead"|"greedy", "kw": {policy options}, "w": {evaluation weights}}.
 Games come in blocks of 4 on one seed: new AI as P0/P1 x going first/second, so luck mostly cancels.
 """
-import argparse, itertools, json, math, multiprocessing as mp
+import argparse, itertools, json, math, multiprocessing as mp, os
 from collections import defaultdict
 from lorcana.ai import GreedyPolicy, LookaheadPolicy
 from lorcana.decks import DECKS
@@ -41,9 +41,21 @@ def main():
     ap.add_argument("new"); ap.add_argument("old")
     ap.add_argument("--games", type=int, default=200)
     ap.add_argument("--seed", type=int, default=777000)
+    ap.add_argument("--out", default=None, help="save each game as it finishes; a rerun resumes from here")
     A = ap.parse_args()
+    done = {}
+    if A.out and os.path.exists(A.out):
+        for l in open(A.out):
+            d = json.loads(l)
+            done[d["i"]] = (d["score"], d["deck"], tuple(d["pair"]), d["turns"])
+    todo = [i for i in range(A.games) if i not in done]
+    f = open(A.out, "a") if A.out else None
     with mp.Pool() as p:
-        r = p.map(one, range(A.games), chunksize=2)
+        for i, x in zip(todo, p.imap(one, todo, chunksize=2)):
+            done[i] = x
+            if f:
+                f.write(json.dumps({"i": i, "score": x[0], "deck": x[1], "pair": x[2], "turns": x[3]}) + "\n"); f.flush()
+    r = [done[i] for i in range(A.games)]
     sc = sum(x[0] for x in r) / len(r)
     print(f"new {A.new} vs old {A.old}: new scores {100*sc:.1f}% +/- {196*math.sqrt(0.25/len(r)):.1f} over {len(r)} games"
           f", avg {sum(x[3] for x in r)/len(r):.1f} turns", flush=True)
