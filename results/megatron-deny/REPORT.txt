@@ -1,0 +1,26 @@
+== results/megatron-deny/deny-200.jsonl: 200 games
+Megatron (Detectives) win rate 24.5% ± 6.0  [49-151, draws 0]
+avg game length 15.7 turns (both players)
+final lore: Megatron 7.1, Optimus 18.4
+Optimus final lore in Megatron wins 12.9; Megatron lore in losses 2.8
+  lore after turn 6: Megatron 1.1, Optimus 3.4
+  lore after turn 8: Megatron 2.0, Optimus 5.6
+  lore after turn 10: Megatron 2.7, Optimus 9.2
+  lore after turn 12: Megatron 3.6, Optimus 13.0
+Megatron: challenges/game 9.7, quests/game 6.1, challenge share 61%
+Optimus: challenges/game 3.1, quests/game 10.4, challenge share 23%
+characters banished/game: Optimus's 6.1, Megatron's 6.6
+Optimus held to <=15 lore: 18% of games; Optimus won by turn 12 (its 6th turn): 22%
+== results/megatron-deny/baseline-200.jsonl: 200 games
+Megatron (Detectives) win rate 35.5% ± 6.6  [71-129, draws 0]
+avg game length 15.1 turns (both players)
+final lore: Megatron 13.7, Optimus 18.6
+Optimus final lore in Megatron wins 15.7; Megatron lore in losses 10.1
+  lore after turn 6: Megatron 1.7, Optimus 3.7
+  lore after turn 8: Megatron 3.8, Optimus 6.1
+  lore after turn 10: Megatron 5.9, Optimus 9.6
+  lore after turn 12: Megatron 8.4, Optimus 13.5
+Megatron: challenges/game 5.8, quests/game 11.5, challenge share 34%
+Optimus: challenges/game 4.0, quests/game 10.3, challenge share 28%
+characters banished/game: Optimus's 5.1, Megatron's 5.2
+Optimus held to <=15 lore: 16% of games; Optimus won by turn 12 (its 6th turn): 14%
