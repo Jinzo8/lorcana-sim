@@ -70,6 +70,32 @@ Same 100 seeds, old vs new AI: turns that ended with a castable character still 
 
 Deck-by-deck advice for human play, backed by these runs: `docs/playbook.md`.
 
+## Testing AI changes (sharper head-to-head)
+
+`python h2h_all.py NEW OLD --games 400` plays two AI configs across every deck pairing and mirror.
+Games come in blocks of 4 on one seed: both decks get the same shuffles in all 4 games, and each AI plays
+each deck once going first and once going second (duplicate format). Rollout seeds follow the seat, not
+the AI, so two identical configs now play identical games (A/A test: exactly 50.0%). The error bar is
+computed from block scores, so shared card and matchup luck cancels.
+
+| 400 games | Naive error bar (old script) | Paired error bar |
+| --- | --- | --- |
+| Greedy AI, `race` 3 vs 6 | ± 4.9 | ± 2.1 |
+| Look-ahead AI, main's `feat: "round2"` vs none | ± 4.9 | ± 3.3 |
+
+For the look-ahead AI that is about 2.2x fewer games for the same certainty (400 paired games are as sharp
+as ~880 unpaired). Options: `--target 3` stops once the 95% interval is within ±3 points, `--out f.jsonl`
+saves every game, and the report shows the new AI's edge per deck pairing with its own error bar.
+
+## AI upgrade round 4 (2026-12-07): search, opponent model, combo planning (all off by default)
+
+Look-ahead options in `lorcana/ai.py`, each tested over 400 games vs the round 3 AI (old ± 4.9 error bars):
+`opp_model` (sample the opponent's hand from known and likely cards) 48.2%, `winprob: 25` (choose by
+chance to win, fitted in `analysis/calibrate_eval.py`) 51.5%, plus `desperate: 0.3` (look 2 turns further
+when losing) 50.0%, `w: {combo: 0.5}` + `combo_keep` (Circle of Life / Phillip set-up value) 50.2%,
+`plans: 2` (sampled turn plans) 50.0%. Main's `feat: "round2"`: 52.8% (400), 47.2% (800), and 50.0% ± 3.3
+with the paired harness. None adopted. Logs: `results/experiments/`.
+
 ## Known gaps
 
 Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.

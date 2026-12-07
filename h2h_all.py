@@ -73,16 +73,17 @@ def report(r, label):
     for x in r:
         by[x["new_deck"]].append(x["score"])
     print("  by new AI's deck: " + ", ".join(f"{d} {100*sum(v)/len(v):.0f}% ({len(v)})" for d, v in by.items()))
-    # per matchup, from the new AI's side (deck it played vs deck it faced); each matchup's games are whole blocks
-    mu = defaultdict(list)
+    # per deck pairing: the new AI's score over whole blocks, where both AIs played both sides of the pairing,
+    # so deck strength cancels and what is left is the AI difference in that matchup
+    mu = defaultdict(lambda: defaultdict(list))
     for x in r:
-        da, db = x["pair"]
-        opp = db if x["new_deck"] == da and (da != db) else da
-        mu[(x["new_deck"], opp)].append(x["score"])
-    print("  by matchup (new AI's deck vs opponent deck):")
-    for (d, o), v in sorted(mu.items()):
-        print(f"    {d:24s} vs {o:24s} {100*sum(v)/len(v):5.1f}% ({len(v)})")
-
+        mu[tuple(x["pair"])][x["block"]].append(x["score"])
+    print("  by pairing (new AI's edge, both sides played by both AIs):")
+    for pair, blocks in sorted(mu.items()):
+        full = [sum(v) / 4 for v in blocks.values() if len(v) == 4]
+        if full:
+            m, ci = mean_ci(full)
+            print(f"    {pair[0]:22s} vs {pair[1]:22s} {100*m:5.1f}% +/- {100*ci:4.1f} ({4*len(full)} games)")
 
 def main():
     global A
