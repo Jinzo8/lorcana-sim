@@ -12,7 +12,7 @@ python batch.py --deck-a porfiry --deck-b amber-steel-worlds --games 1000 \
 python tune.py '{"opp_mult":1.3}' --games 3000                                    # test AI weight changes
 ```
 
-Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `lilo-stitch-songs` (see `lorcana/decks.py`).
+Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `lilo-stitch-songs` (see `lorcana/decks.py`).
 
 ## Layout
 
@@ -31,6 +31,16 @@ Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `lilo-stitch-songs` (see `
 | Alternating first player | look-ahead, both sides | 1,000 | 27.1% (36% first, 18% second) |
 | Porfiry going second | upgraded for Porfiry only | 5,000 | 25.6% ± 1.2 |
 | Porfiry going second | upgraded for both sides | 2,000 (stopped early) | 23.7% ± 1.9 |
+
+## Results: Porfiry vs Worlds 2026 #1 Emerald/Amber "Circle of Life"
+
+| Run | AI | Games | Porfiry win rate |
+| --- | --- | --- | --- |
+| Alternating first player | look-ahead, both sides (`all_challenges`, `top_k` 6, `samples` 4) | 1,000 | 67.8% ± 2.9 (67.4% first, 68.2% second) |
+
+Saved in `results/porfiry-vs-circle-of-life-1000.jsonl`. The AI plays the Emerald/Amber combo (Malicious, Mean,
+and Scary or To Wither a Flower into Prince Phillip, often reanimated by Circle of Life) far less than a strong
+human would, so treat this number as an upper bound for Porfiry.
 
 ## Known gaps
 
