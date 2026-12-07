@@ -131,6 +131,15 @@ def evaluate(g, p):
 
 
 # --------------------------------------------------------------- policies
+def _opp_speed(g, p):
+    """Read the opponent's deck (its cards are known from the decklist/meta): fast, normal or slow."""
+    o = g.opp(p)
+    pl = g.players[o]
+    cards = pl.hand + pl.deck + pl.play + pl.inkwell + pl.discard
+    avg = sum(g.c(u).d.cost for u in cards) / max(1, len(cards))
+    return "fast" if avg < 2.7 else "slow" if avg >= 3.8 else "normal"
+
+
 class GreedyPolicy:
     name = "greedy"
 
@@ -174,6 +183,18 @@ class GreedyPolicy:
             if D(u).id in seen and D(u).cost >= 4 and not D(u).shift:
                 back.add(u)
             seen.add(D(u).id)
+        if "mull_matchup" in self.feat:
+            speed = _opp_speed(g, p)
+            if speed == "fast":
+                # vs a fast deck: keep cheap sturdy characters, ship every 5+ card
+                for u in hand:
+                    if D(u).cost >= 5:
+                        back.add(u)
+            elif speed == "slow":
+                # vs a slow deck: a second expensive card is fine to keep
+                exp2 = sorted([u for u in hand if D(u).cost >= 5 and D(u).inkable], key=lambda u: D(u).cost)
+                for u in exp2[1:2]:
+                    back.discard(u)
         kept = [u for u in hand if u not in back]
         inkables = [u for u in kept if D(u).inkable]
         early = [u for u in kept if D(u).cost <= 3 and (D(u).type == "character" or "mull_fix" in self.feat)]
@@ -187,6 +208,12 @@ class GreedyPolicy:
                 big.remove(min(big, key=lambda u: D(u).cost))   # keep the cheapest 4+ card
             for u in big:
                 back.add(u)
+        if "mull_matchup" in self.feat and _opp_speed(g, p) == "fast":
+            kept = [u for u in hand if u not in back]
+            if not any(D(u).type == "character" and D(u).cost <= 3 and D(u).willpower >= 3 for u in kept):
+                for u in kept:
+                    if D(u).cost >= 4:
+                        back.add(u)   # no early blocker: dig for one
         return list(back)
 
     # ---- main phase
@@ -450,14 +477,45 @@ class RandomPolicy(GreedyPolicy):
 
 
 # --------------------------------------------------------------- lookahead search
-def determinize(g, p, rng):
-    """Hide information player p can't know: shuffle opponent's hand+deck together and our own deck."""
+def _hand_likelihood(g, o, hand):
+    """How well a guessed hand fits what the opponent did: a character they could have afforded
+    last turn but didn't play is less likely to be in their hand."""
+    ink = g.players[o].unspent
+    w = 1.0
+    for u in hand:
+        d = g.c(u).d
+        if d.type == "character" and d.cost <= ink:
+            w *= 0.35
+    return w
+
+
+def determinize(g, p, rng, read_hand=False):
+    """Hide information player p can't know: shuffle opponent's hand+deck together and our own deck.
+    read_hand: keep cards we've seen go back to their hand, and prefer hands that explain the ink
+    they left unspent last turn (rejection sampling)."""
     o = g.opp(p)
     op = g.players[o]
     n = len(op.hand)
-    pool = op.hand + op.deck
-    rng.shuffle(pool)
-    op.hand, op.deck = pool[:n], pool[n:]
+    if read_hand:
+        known = [u for u in op.hand if u in op.known]
+        pool = [u for u in op.hand + op.deck if u not in op.known]
+        k = n - len(known)
+        best, best_w = None, -1.0
+        for _ in range(20):
+            rng.shuffle(pool)
+            guess = pool[:k]
+            w = _hand_likelihood(g, o, guess)
+            if rng.random() < w:
+                best = list(pool)
+                break
+            if w > best_w:
+                best, best_w = list(pool), w
+        op.hand, op.deck = known + best[:k], best[k:]
+        rng.shuffle(op.deck)
+    else:
+        pool = op.hand + op.deck
+        rng.shuffle(pool)
+        op.hand, op.deck = pool[:n], pool[n:]
     for u in op.hand:
         g.c(u).zone = "hand"
     for u in op.deck:
@@ -509,7 +567,7 @@ class LookaheadPolicy(GreedyPolicy):
 
     def rollout(self, g, p, a):
         h = g.clone()
-        determinize(h, p, self.rng)
+        determinize(h, p, self.rng, read_hand="read_hand" in self.feat)
         greedy = GreedyPolicy(self.rng.random(), self.w, tuple(self.feat))
         greedy.simulating = True
         h.policies = [greedy, greedy]

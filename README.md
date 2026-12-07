@@ -52,6 +52,8 @@ Emerald/Amber combo less often than a strong human would, so treat these numbers
 summarises them. 600 matches so far: Amber/Steel wins 72% of matches; Porfiry 53% overall, 40% of matches vs
 Amber/Steel and 62% vs Circle of Life. Details and caveats: [results/bo3/FINDINGS.md](results/bo3/FINDINGS.md).
 
+Everything learned so far, including the AI skill tests (`skills.py`): [docs/learnings.md](docs/learnings.md).
+
 ![Best-of-3 summary](results/charts/bo3-600-summary.png)
 
 ## Known gaps

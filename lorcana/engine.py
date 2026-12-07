@@ -48,6 +48,8 @@ class PlayerState:
     ink_drops: int = 0       # Mickey Best in Town HOT DOG
     no_actions_until: int = -1  # can't play actions until start of this player's turn (Toulouse)
     discarded_turn: int = 0  # cards put into this player's discard this turn (Milo Thatch)
+    known: frozenset = frozenset()  # cards in hand the opponent has seen (returned from play/discard)
+    unspent: int = 0         # ready ink left at the end of this player's last turn
 
 
 class GameOver(Exception):
@@ -156,6 +158,10 @@ class Game:
             lst = getattr(pl, z)
             if uid in lst:
                 lst.remove(uid)
+        if zone == "hand" and c.zone in ("play", "discard", "under"):
+            pl.known = pl.known | {uid}
+        elif zone != "hand" and uid in pl.known:
+            pl.known = pl.known - {uid}
         c.zone = zone
         if zone in ("deck", "hand", "play", "inkwell", "discard"):
             getattr(pl, zone).append(uid)
@@ -331,6 +337,7 @@ class Game:
         p = self.active
         if not self.players[p].inked and self.players[p].turns_taken <= 6:
             self.players[p].missed_ink += 1
+        self.players[p].unspent = self.ink_available(p)
         end_of_turn(self, p)
         self.state_check()
         if not self.players[p].deck:
