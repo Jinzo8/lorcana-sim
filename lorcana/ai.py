@@ -39,7 +39,7 @@ def is_combo_setup(g, a):
 
 
 def char_value(g, u, h=0.0):
-    c = g.c(u)
+    c = g.cr(u)
     d = c.d
     remaining = max(0, g.willpower(u) - c.damage)
     return (1.6 + W["lore_h"] * h) * g.lore_value(u) + 0.35 * d.strength + 0.3 * remaining + 0.25 * d.cost
@@ -53,14 +53,14 @@ def char_value_static(d):
 
 
 def card_value_in_hand(g, u):
-    d = g.c(u).d
+    d = g.cr(u).d
     return 0.6 + 0.1 * d.cost
 
 
 def threatened(g, u):
     """Can an opposing character kill this exerted character on their next turn?"""
     from .abilities import challenge_damage
-    c = g.c(u)
+    c = g.cr(u)
     if not c.exerted:
         return False
     o = g.opp(c.owner)
@@ -70,7 +70,7 @@ def threatened(g, u):
     if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
         return False
     for a in g.chars(o):
-        ac = g.c(a)
+        ac = g.cr(a)
         if ac.d.cant_challenge:
             continue
         if g.has_evasive(u) and not (g.has_evasive(a) or ac.d.alert):
@@ -119,7 +119,7 @@ def evaluate(g, p):
         s += v
     for u in g.chars(o):
         v = char_value(g, u, h)
-        c = g.c(u)
+        c = g.cr(u)
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
             v += W["shield"]
         s -= W["opp_mult"] * v

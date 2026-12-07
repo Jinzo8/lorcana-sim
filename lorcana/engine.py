@@ -129,6 +129,10 @@ class Game:
         self._owned.add(uid)
         return n
 
+    def cr(self, uid) -> CardInst:
+        """Read-only access: no copy-on-write. Never modify the returned card; use c() for that."""
+        return self.cards[uid]
+
     def opp(self, p):
         return 1 - p
 
@@ -142,7 +146,8 @@ class Game:
         return self.policies[p].choose(self, p, kind, options, info)
 
     def chars(self, p):
-        return [u for u in self.players[p].play if self.c(u).d.type == "character"]
+        cards = self.cards
+        return [u for u in self.players[p].play if cards[u].d.type == "character"]
 
     def all_chars(self):
         return self.chars(0) + self.chars(1)
@@ -261,7 +266,7 @@ class Game:
                 if self.players[p].lore >= WIN_LORE and not self.ended:
                     self.end_game(p)
             for uid in list(self.players[0].play + self.players[1].play):
-                c = self.c(uid)
+                c = self.cards[uid]
                 if c.d.type in ("character", "location") and c.damage >= self.willpower(uid):
                     self.banish(uid)
                     changed = True
