@@ -206,6 +206,8 @@ def can_challenge(g, uid):
 
 
 def can_be_challenged(g, uid, attacker=None):
+    if g.aura_ids and attacker is not None and G.aura_flag(g, uid, "cant_be_challenged_by", attacker):
+        return False
     return not _gen_flag(g, uid, "cant_be_challenged")
 
 

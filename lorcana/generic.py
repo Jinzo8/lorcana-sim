@@ -1028,6 +1028,16 @@ def flag(g, u, name):
     return False
 
 
+def play_ok(g, p, u):
+    """Play restrictions: statics ("play_if", fn(g, u, p)) on the card, ("cant_play" aura flags) of cards in play."""
+    a = abil(g.cr(u).def_id)
+    if a is not None:
+        for st in a.statics:
+            if st[0] == "play_if" and not st[1](g, u, p):
+                return False
+    return not aura_flag(g, u, "cant_play", p)
+
+
 def shift_cost(g, u, base):
     """Shift cost of u in hand: statics ("shift_fn", fn(g, u, base) -> cost or None) on u itself."""
     a = abil(g.cr(u).def_id)

@@ -83,6 +83,12 @@ class PlayerState:
         return q
 
 
+def _also_named(def_id):
+    from .generic import abil
+    a = abil(def_id)
+    return a.flags.get("also_named") if a is not None else None
+
+
 def _shift_any_onto(def_id):
     from .generic import abil
     a = abil(def_id)
@@ -540,11 +546,19 @@ class Game:
                             seen.add(self.c(u).def_id)
                             acts.append(("ink", u))
         seen = set()
-        for u in pl.hand:
+        hand = pl.hand
+        if self.aura_ids and pl.discard and any(self.flag(x, "play_from_discard") for x in pl.play
+                                                if not self.cards[x].d.handwritten):
+            hand = hand + [x for x in pl.discard if self.cards[x].d.type == "character"]
+        for u in hand:
             d = self.c(u).d
             if d.id in seen:
                 continue
             seen.add(d.id)
+            if self.aura_ids and not d.handwritten:
+                from .generic import play_ok
+                if not play_ok(self, p, u):
+                    continue
             if d.type == "character":
                 if not can_play_char(self, p, u):
                     continue
@@ -560,7 +574,7 @@ class Game:
                         td = self.c(t).d
                         if d.shift_any or (d.shift_class and td.has_class(d.shift_class)) or \
                                 td.name in names or any(n in td.name.split(" & ") for n in names) or \
-                                (not td.handwritten and _shift_any_onto(td.id)):
+                                (not td.handwritten and (_shift_any_onto(td.id) or _also_named(td.id) in names)):
                             acts.append(("shift", u, t))
             else:
                 if d.type == "action" and no_actions:
@@ -599,7 +613,8 @@ class Game:
         from .generic import activated_actions
         acts += activated_actions(self, p)
         # Adventurous: must quest each turn if able
-        if not any(a[0] == "quest" and self.c(a[1]).d.adventurous for a in acts):
+        if not any(a[0] == "quest" and (self.c(a[1]).d.adventurous or (self.cards[a[1]].mods and any(
+                m[0] == "must_quest" for m in self.cards[a[1]].mods))) for a in acts):
             acts.append(("end",))
         return acts
 
@@ -654,6 +669,8 @@ class Game:
             if self.cards[t].d.type == "location":
                 if self.has_evasive(t) and not (self.has_evasive(att) or self.has_alert(att)):
                     continue
+                if self.aura_ids and not self.can_be_challenged(t, att):
+                    continue
                 targets.append(t)
         return targets
 
@@ -678,7 +695,10 @@ class Game:
                 if d.cost + cost_modifier(self, p, u) > 0:   # a free play doesn't use up discounts
                     pl.discounts = []
                 self.log(f"plays {d.full_name} for {cost}")
+                from_discard = self.cards[u].zone == "discard"
                 self.enter_play(u)
+                if from_discard and self.cards[u].zone == "play":
+                    self.c(u).exerted = True     # The Horned King - Merciless Master
                 self._paid(p, u, cost)
             else:
                 cost = self.other_cost(p, u)
@@ -728,6 +748,7 @@ class Game:
             if self.ev_ids:
                 from .generic import emit
                 emit(self, "exert", {"prev": [u], "player": p})
+                emit(self, "quest", {"prev": [u], "player": p})
             n = self.lore_value(u)
             self.gain_lore(p, n)
             self.log(f"quests with {self.name(u)} (+{n}, now {pl.lore})")
@@ -878,6 +899,10 @@ class Game:
                 self.gain_lore(a.owner, a.tmp.pop("ch_lore"))
             if a.tmp.get("ch_draw") and not is_loc:
                 self.draw(a.owner, a.tmp["ch_draw"])
+            if a.tmp.get("ch_drain") and not is_loc:     # Hero Work
+                o = self.players[1 - a.owner]
+                o.lore = max(0, o.lore - 1)
+                self.gain_lore(a.owner, 1)
             if self.ev_ids:
                 from .generic import emit
                 emit(self, "challenge", {"prev": [att], "target": dfn, "player": a.owner})
