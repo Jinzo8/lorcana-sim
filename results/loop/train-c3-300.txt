@@ -1,0 +1,92 @@
+{
+ "games": 300,
+ "seconds": 1499,
+ "errors": 0,
+ "draws": 0,
+ "player_turns": 5163,
+ "avg_game_turns": 18.2,
+ "first_player_win": 0.513,
+ "avg_unspent_ink": 0.999,
+ "flags_per_100_turns": {
+  "idle_ready_chars": 14.95,
+  "opp_has_lethal_after_our_turn": 6.14,
+  "no_ink_early": 4.26,
+  "suicide_challenge": 1.38,
+  "bad_trade": 0.27,
+  "paid_for_song_singer_idle": 0.27,
+  "lethal_preventable_by_challenges": 0.25,
+  "zero_damage_challenge": 0.23,
+  "unspent_ink_char": 0.14,
+  "missed_lethal": 0.04
+ },
+ "flags": {
+  "idle_ready_chars": 772,
+  "no_ink_early": 220,
+  "opp_has_lethal_after_our_turn": 317,
+  "bad_trade": 14,
+  "unspent_ink_char": 7,
+  "zero_damage_challenge": 12,
+  "suicide_challenge": 71,
+  "lethal_preventable_by_challenges": 13,
+  "paid_for_song_singer_idle": 14,
+  "missed_lethal": 2
+ },
+ "deck_win_rate": {
+  "amber-steel-worlds": "45/58",
+  "circle-of-life-worlds": "19/58",
+  "detectives-worlds": "32/58",
+  "emerald-amethyst-red": "22/57",
+  "emerald-ruby-worlds": "0/58",
+  "porfiry": "41/63",
+  "porfiry-v1": "38/62",
+  "princess-aggro-worlds": "39/58"
+ }
+}
+  idle_ready_chars:
+      g0 T4 P1: ['Judy Hopps - Helpful Officer'] lore 0-1
+      g0 T5 P0: ['Judy Hopps - Helpful Officer', 'Nick Wilde - Providing Backup'] lore 1-0
+      g0 T8 P1: ['Nick Wilde - Providing Backup', 'Judy Hopps - Day Camp Instructor'] lore 1-2
+      g0 T10 P1: ['Nick Wilde - Providing Backup'] lore 2-6
+  no_ink_early:
+      g0 T9 P0: hand 1, ink 5
+      g0 T10 P1: hand 3, ink 5
+      g0 T13 P0: hand 1, ink 5
+      g3 T14 P1: hand 1, ink 7
+  opp_has_lethal_after_our_turn:
+      g0 T21 P0: opp 13+7
+      g0 T23 P0: opp 19+9
+      g1 T15 P0: opp 17+7
+      g2 T18 P1: opp 19+4
+  bad_trade:
+      g1 T11 P0: Judy Hopps - Always Vigilant (4) for Mike Wazowski - Heroic Climber (2)
+      g8 T13 P0: Gaston - Superior Archer (5) for Max Goof - Rebellious Teen (3)
+      g53 T9 P1: Hades - Looking for a Deal (5) for Mickey Mouse - Best in Town (1)
+      g65 T13 P1: Judy Hopps - Always Vigilant (4) for Judy Hopps - Day Camp Instructor (2)
+  unspent_ink_char:
+      g3 T6 P1: 3 ink left, held ['Priscilla - Efficient Clerk']
+      g104 T22 P1: 7 ink left, held ['Judy Hopps - Always Vigilant', 'Judy Hopps - Lead Detective', 'Pluto - Friendly Pooch', 'Priscilla - Efficient Clerk']
+      g111 T16 P0: 5 ink left, held ['Judy Hopps - Day Camp Instructor', 'Elisa Maza - Hardworking Detective']
+      g215 T17 P1: 7 ink left, held ['Elsa - Exploring the Unknown']
+  zero_damage_challenge:
+      g4 T12 P1: Mike Wazowski - Heroic Climber into Pluto - Friendly Pooch
+      g30 T5 P0: Mike Wazowski - Heroic Climber into Pudge - Controls the Weather
+      g33 T10 P1: Thomas - Wide-Eyed Recruit into Pocahontas - Guiding the Tribe
+      g40 T7 P1: Mike Wazowski - Heroic Climber into Pluto - Friendly Pooch
+  suicide_challenge:
+      g14 T14 P1: Higgins - Undercover Officer into Mike Wazowski - Heroic Climber
+      g19 T14 P1: Mike Wazowski - Heroic Climber into Don Karnage - Debonair Pirate
+      g20 T12 P1: Lyle Tiberius Rourke - Adventurer for Hire into Chernabog - Unnatural Force
+      g30 T10 P1: Grandmother Willow - Ancient Advisor into Chief Powhatan - Protective Leader
+  lethal_preventable_by_challenges:
+      g66 T9 P1: opp 11+9, had 6 killing challenges, acts ['ink', 'quest', 'challenge', 'play', 'play', 'play'], our lore 15
+      g82 T17 P0: opp 16+4, had 9 killing challenges, acts ['play', 'challenge', 'play', 'quest', 'quest', 'challenge'], our lore 14
+      g109 T17 P1: opp 13+7, had 7 killing challenges, acts ['challenge', 'challenge', 'play', 'play', 'play'], our lore 14
+      g122 T11 P1: opp 13+9, had 7 killing challenges, acts ['ink', 'quest', 'play', 'play', 'quest', 'challenge'], our lore 4
+  paid_for_song_singer_idle:
+      g80 T4 P1: paid for Strike a Good Match; Angel - Siren Singer could sing
+      g90 T15 P0: paid for Malicious, Mean, and Scary; Tod - Clever Fox could sing
+      g116 T9 P1: paid for Malicious, Mean, and Scary; Meilin Lee - Losing Control could sing
+      g120 T11 P1: paid for Everyone Knows Juanita; Aladdin & Genie - Mischievous Pals could sing
+  missed_lethal:
+      g142 T24 P0: lore 17 + 7 available from ['Max Goof - Karaoke Star', 'The Leviathan - Guardian of Atlantis']
+      g205 T12 P0: lore 19 + 3 available from ['Mickey Mouse - Expedition Leader']

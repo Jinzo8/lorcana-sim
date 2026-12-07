@@ -207,26 +207,6 @@ def card_value_in_hand(g, u):
     return 0.6 + 0.1 * d.cost
 
 
-def attackers(g, o):
-    """Challenge profile of o's characters for threatened(): (can hit evasive, damage it deals).
-    Depends only on o's board, so callers that test many targets can compute it once."""
-    from .abilities import strength, willpower
-    chars = g.chars(o)
-    # same as abilities.challenge_damage(g, a), with its Dale - Ready for His Shot board scan done once
-    dale = any(g.cr(u).def_id == "12-22" for u in chars)
-    out = []
-    for a in chars:
-        ac = g.cr(a)
-        if ac.d.cant_challenge:
-            continue
-        dmg = max(0, willpower(g, a)) if dale else strength(g, a)
-        out.append((g.has_evasive(a) or ac.d.alert, dmg + ac.d.challenger))
-    return out
-
-
-def threatened(g, u, atk=None):
-    """Can an opposing character kill this exerted character on their next turn?
-    atk: attackers(g, opponent) if the caller already has it (same answer, faster)."""
 def _attackers(g, o):
     """Opposing characters that could challenge next turn, as (uid, evasive-or-alert, damage dealt).
     Computed once per evaluation instead of once per exerted defender."""
@@ -247,8 +227,6 @@ def threatened(g, u, remaining=None, attackers=None):
         return False
     if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
         return False
-    o = g.opp(c.owner)
-    remaining = g.willpower(u) - c.damage
     if remaining is None:
         remaining = g.willpower(u) - c.damage
     if attackers is None:
@@ -261,19 +239,6 @@ def threatened(g, u, remaining=None, attackers=None):
     if W.get("bg_aware", 0) and not c.d.bodyguard:
         # an opposing character that challenges must pick an exerted Bodyguard if it can
         guards = [b for b in g.chars(c.owner) if b != u and g.cr(b).exerted and g.cr(b).d.bodyguard]
-    if guards and any(not g.has_evasive(b) for b in guards):
-        return False          # every challenger has to go into a non-evasive Bodyguard
-    # left: no guards, or only evasive guards (which block every challenger that can reach evasive)
-    evasive = g.has_evasive(u)
-    if atk is None:
-        atk = attackers(g, o)
-    need = remaining + base_resist
-    for reach, dmg in atk:
-        if evasive and not reach:
-            continue
-        if guards and reach:
-            continue
-        if dmg >= need:
     evasive = g.has_evasive(u)
     for a, reach, dmg in attackers:
         if evasive and not reach:
@@ -332,29 +297,6 @@ def evaluate(g, p, mover=None):
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
     we_move = mover == p
-    atk_o = atk_p = None     # attackers() of each side, computed once on first need
-    for u in g.chars(p):
-        v = char_value(g, u, h)
-        if not we_move and g.cr(u).exerted:
-            if atk_o is None:
-                atk_o = attackers(g, o)
-            threat = threatened(g, u, atk_o)
-        else:
-            threat = False
-        if threat:
-            v *= W["threat_ahead"] if ahead else W["threat_behind"]
-        s += v
-    for u in g.chars(o):
-        v = char_value(g, u, h)
-        if we_move and W.get("opp_threat", 0) and g.cr(u).exerted:
-            if atk_p is None:
-                atk_p = attackers(g, p)
-            threat = threatened(g, u, atk_p)
-        else:
-            threat = False
-        if threat:
-            v *= W["opp_threat"]
-        c = g.cr(u)
     k_lore = W["c_lore"] + W["lore_h"] * h
     c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
     cards = g.cards
@@ -410,6 +352,10 @@ def evaluate(g, p, mover=None):
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
                              - stone_by_day_penalty(g, p) + W["opp_mult"] * stone_by_day_penalty(g, o))
+    if W.get("learned_blend"):
+        # add the learned win-chance model (lorcana/learned.py, logit scaled like evaluate_learned) as one more term
+        from .learned import win_logit
+        s += W["learned_blend"] * 10.0 * win_logit(g, p, W.get("learned_file"))
     return s
 
 
@@ -506,14 +452,11 @@ class GreedyPolicy:
         off = {f[3:] for f in feat if f.startswith("no_")}
         self.feat = (feat | set(self.DEFAULT_ON)) - off
         self.feat |= {"no_" + f for f in off}   # keep the switches so rollout policies inherit them
-        self.rng = self._make_rng(seed)
+        self.rng = random.Random(seed)
         self.simulating = False
         self.simulating_support = False
         self.w = dict(DEFAULT_W, **(w or {}))
         self.deck_prior = None   # P(opponent deck) from earlier games of a Bo3 (match.py sets it)
-
-    def _make_rng(self, seed):
-        return random.Random(seed)
 
     def _with_w(self, fn, *args):
         old = dict(W)
@@ -1028,14 +971,6 @@ GreedyPolicy._best_replayed_song = _best_replayed_song
 
 
 class _QuickPolicy(GreedyPolicy):
-    """Opponent stand-in during one-ply lookahead: never asked for actions."""
-    _RNG = random.Random(0)
-
-    def _make_rng(self, seed):
-        # never draws random numbers, and a fresh unseeded Random() reads the OS entropy pool:
-        # about 4% of all sim time went to seeding these (one per look-ahead move)
-        return _QuickPolicy._RNG
-
     """Opponent stand-in during one-ply lookahead: never asked for actions.
     Built hundreds of thousands of times per game, so it skips GreedyPolicy.__init__ (seeding a Random
     from os.urandom and copying the weights). It never uses its rng, and its weights and features are
@@ -1212,8 +1147,10 @@ class LookaheadPolicy(GreedyPolicy):
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
-                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, feat=()):
+                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=0, feat=()):
         super().__init__(seed, w, feat)
+        self.endgame_turns = endgame_turns  # near the end, also play out this many more turns (our next turn, ...)
+        self.all_kinds = tuple(all_kinds)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
         self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model
@@ -1266,6 +1203,10 @@ class LookaheadPolicy(GreedyPolicy):
             # challenges often pay off only later (popping a shield, removing a quester), which
             # the one-step ranking misses: always look ahead on them
             top += [a for _, _, a in scored[self.top_k:] if a[0] == "challenge"]
+        if self.all_kinds:
+            # shifts and songs often look worse one step deep than a plain play (one body instead of two,
+            # a song that taps a singer) but pay off later: always look ahead on them too
+            top += [a for _, _, a in scored[self.top_k:] if a[0] in self.all_kinds and a not in top]
         if self.combos:
             # set-up plays (a song that damages everything, discarding a big character before
             # Circle of Life, ...) look poor one step deep: also rank each play by its best follow-up
@@ -1289,6 +1230,8 @@ class LookaheadPolicy(GreedyPolicy):
         if self.endgame and self._is_endgame(g, p):
             # near the end a turn is won or lost on a few sampled futures: two samples are too noisy
             n_s = max(n_s, self.endgame)
+            # races to 20 are decided a turn later: see whether we (or they) get there next time round
+            self._horizon += self.endgame_turns
         seeds = [self.rng.random() for _ in range(n_s + self.adaptive)]
         totals = {}
         for k, a in enumerate(top):
