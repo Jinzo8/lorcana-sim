@@ -137,6 +137,9 @@ def evaluate(g, p, mover=None):
     """Score the position for p. mover: the player who acts next with freshly readied characters
     (None = the opponent of p, i.e. we are mid-turn and our exerted characters face their reply).
     Exerted characters of the player who does NOT move next are the ones at risk."""
+    if W.get("learned"):   # learned win-probability model (lorcana/learned.py), enabled with w={"learned": 1}
+        from .learned import evaluate_learned
+        return evaluate_learned(g, p)
     if g.ended:
         if g.winner == p:
             return 1e6
@@ -241,6 +244,21 @@ def combo_potential(g, p):
 
 
 # --------------------------------------------------------------- policies
+def _opp_speed(g, p, prior=None):
+    """Fast, normal or slow, from what a real player knows: the opponent's cards seen so far, matched
+    against the known meta decks, plus what earlier games of the match showed (prior).
+    Nothing known yet (game 1 mulligan) -> "normal"."""
+    from .decks import DECKS
+    from .opponent import deck_posterior, seen_cards
+    seen = seen_cards(g, g.opp(p))
+    if not seen and not prior:
+        return "normal"
+    post = deck_posterior(seen, DECKS, prior)
+    from .cards import card as _cdef
+    avg = sum(w * sum(_cdef(c).cost for c in DECKS[k]) / len(DECKS[k]) for k, w in post.items())
+    return "fast" if avg < 2.7 else "slow" if avg >= 3.8 else "normal"
+
+
 class GreedyPolicy:
     name = "greedy"
 
@@ -266,6 +284,7 @@ class GreedyPolicy:
         self.simulating = False
         self.simulating_support = False
         self.w = dict(DEFAULT_W, **(w or {}))
+        self.deck_prior = None   # P(opponent deck) from earlier games of a Bo3 (match.py sets it)
 
     def _with_w(self, fn, *args):
         old = dict(W)
@@ -296,6 +315,18 @@ class GreedyPolicy:
             if D(u).id in seen and D(u).cost >= 4 and not D(u).shift:
                 back.add(u)
             seen.add(D(u).id)
+        if "mull_matchup" in self.feat:
+            speed = _opp_speed(g, p, self.deck_prior)
+            if speed == "fast":
+                # vs a fast deck: keep cheap sturdy characters, ship every 5+ card
+                for u in hand:
+                    if D(u).cost >= 5:
+                        back.add(u)
+            elif speed == "slow":
+                # vs a slow deck: a second expensive card is fine to keep
+                exp2 = sorted([u for u in hand if D(u).cost >= 5 and D(u).inkable], key=lambda u: D(u).cost)
+                for u in exp2[1:2]:
+                    back.discard(u)
         kept = [u for u in hand if u not in back]
         inkables = [u for u in kept if D(u).inkable]
         early = [u for u in kept if D(u).cost <= 3 and (D(u).type == "character" or "mull_fix" in self.feat)]
@@ -309,7 +340,13 @@ class GreedyPolicy:
                 big.remove(min(big, key=lambda u: D(u).cost))   # keep the cheapest 4+ card
             for u in big:
                 back.add(u)
-        return [u for u in hand if u in back]   # hand order: set order varies between Python builds
+        if "mull_matchup" in self.feat and _opp_speed(g, p, self.deck_prior) == "fast":
+            kept = [u for u in hand if u not in back]
+            if not any(D(u).type == "character" and D(u).cost <= 3 and D(u).willpower >= 3 for u in kept):
+                for u in kept:
+                    if D(u).cost >= 4:
+                        back.add(u)   # no early blocker: dig for one
+        return [u for u in hand if u in back]  # hand order: set order differs between Python builds
 
     # ---- main phase
     def choose_action(self, g, p, actions):
@@ -771,14 +808,50 @@ class RandomPolicy(GreedyPolicy):
 
 
 # --------------------------------------------------------------- lookahead search
-def determinize(g, p, rng):
-    """Hide information player p can't know: shuffle opponent's hand+deck together and our own deck."""
+def _hand_likelihood(g, o, hand):
+    """How well a guessed hand fits what the opponent did: a character they could have afforded
+    last turn but didn't play is less likely to be in their hand."""
+    ink = g.players[o].unspent_last
+    w = 1.0
+    for u in hand:
+        d = g.c(u).d
+        if d.type == "character" and d.cost <= ink:
+            w *= 0.35
+    return w
+
+
+def determinize(g, p, rng, read_hand=False, infer_deck=False, prior=None):
+    """Hide information player p can't know: shuffle opponent's hand+deck together and our own deck.
+    read_hand: keep cards we've seen go back to their hand, and prefer hands that explain the ink
+    they left unspent last turn (rejection sampling).
+    infer_deck: don't peek at the opponent's real cards; refill them from the inferred decklist."""
     o = g.opp(p)
     op = g.players[o]
     n = len(op.hand)
-    pool = op.hand + op.deck
-    rng.shuffle(pool)
-    op.hand, op.deck = pool[:n], pool[n:]
+    if infer_deck:
+        from .decks import DECKS
+        from .opponent import infer_hidden
+        infer_hidden(g, p, rng, DECKS, prior)
+    if read_hand:
+        known = [u for u in op.hand if u in op.known_hand]
+        pool = [u for u in op.hand + op.deck if u not in op.known_hand]
+        k = n - len(known)
+        best, best_w = None, -1.0
+        for _ in range(20):
+            rng.shuffle(pool)
+            guess = pool[:k]
+            w = _hand_likelihood(g, o, guess)
+            if rng.random() < w:
+                best = list(pool)
+                break
+            if w > best_w:
+                best, best_w = list(pool), w
+        op.hand, op.deck = known + best[:k], best[k:]
+        rng.shuffle(op.deck)
+    else:
+        pool = op.hand + op.deck
+        rng.shuffle(pool)
+        op.hand, op.deck = pool[:n], pool[n:]
     for u in op.hand:
         g.c(u).zone = "hand"
     for u in op.deck:
@@ -1028,7 +1101,8 @@ class LookaheadPolicy(GreedyPolicy):
 
     def mulligan(self, g, p, hand):
         if self.mull in ("sim", "sim-blind"):
-            return sim_mulligan(self, g, p, hand, blind=(self.mull == "sim-blind"),
+            # a real player doesn't know the opponent's deck at the mulligan: always blind
+            return sim_mulligan(self, g, p, hand, blind=True,
                                 rollouts=self.mull_rollouts, turns=self.mull_turns)
         if self.mull == "keep7":
             return []
@@ -1054,7 +1128,12 @@ class LookaheadPolicy(GreedyPolicy):
     def rollout(self, g, p, a, seed=None, cont=True, noisy=0):
         rng = random.Random(seed) if seed is not None else self.rng
         h = g.clone()
-        (determinize_model if self.opp_model else determinize)(h, p, rng)
+        h.rng = random.Random(rng.random())   # don't replay the real game's future shuffles
+        if self.opp_model:
+            determinize_model(h, p, rng)
+        else:
+            determinize(h, p, rng, read_hand="read_hand" in self.feat, infer_deck="peek_deck" not in self.feat,
+                        prior=self.deck_prior)   # deck tracking is on by default (Hayden 2026-12-07)
         greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
         greedy.simulating = True
         h.policies = [greedy, greedy]
@@ -1100,19 +1179,27 @@ PORFIRY_VS_AMBER_STEEL_OPENERS = {
     "14-206": -9.4, "14-16": -9.9,
 }
 
-# --------------------------------------------------------------- learned mulligan (lorcana/mulligan.py)
+# --------------------------------------------------------------- learned matchup mulligan (lorcana/mulligan.py)
+def known_opp_deck(policy, min_p=0.9):
+    """The opponent's deck if a real player would know it: what earlier games of the match showed
+    (Bo3 games 2-3). None in game 1."""
+    prior = policy.deck_prior
+    if not prior:
+        return None
+    name = max(prior, key=prior.get)
+    return name if prior[name] >= min_p else None
+
+
 def model_mulligan(policy, g, p, hand, blind=False):
-    """Bottom what the per-deck opening-hand model says to; falls back to the checklist for unknown decks."""
+    """Per-deck opening-hand model with a per-matchup version (fit on keep-7 games, mulligan/fit.py).
+    Game 1: the general model for our deck. Games 2-3: the model for the matchup we saw.
+    Decks without a model fall back to the checklist."""
     from . import mulligan as M
-    me, o = g.players[p], g.opp(p)
-    mine = [g.c(u).def_id for u in me.deck + hand]
-    deck = M.deck_key(mine)
+    me = g.players[p]
+    deck = M.deck_key([g.c(u).def_id for u in me.deck + hand])
     if deck is None or deck not in M.load_models():
         return GreedyPolicy.mulligan(policy, g, p, hand)
-    opp = None
-    if not blind:   # games 2-3 of a match: we know what the opponent plays
-        pl = g.players[o]
-        opp = M.deck_key([g.c(u).def_id for u in pl.deck + pl.hand + pl.play])
+    opp = None if blind else known_opp_deck(policy)
     ids = [g.c(u).def_id for u in hand]
     back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp, rng=policy.rng)
     return [hand[i] for i in back]
@@ -1207,7 +1294,11 @@ def sim_mulligan(policy, g, p, hand, blind=False, rollouts=24, turns=3):
     o = g.opp(p)
     actual_opp = [g.c(u).def_id for pl in [g.players[o]] for u in pl.deck + pl.hand + pl.play]
     seeds = [policy.rng.randrange(1 << 30) for _ in range(rollouts)]
-    if blind:
+    if blind and policy.deck_prior:   # Bo3 games 2-3: test hands against the deck(s) we saw
+        rr = random.Random(seeds[0])
+        names, ws = zip(*policy.deck_prior.items())
+        opp_decks = [DECKS[rr.choices(names, ws)[0]] for _ in range(rollouts)]
+    elif blind:
         pool = [d for d in BLIND_POOL]
         opp_decks = [DECKS[pool[i % len(pool)]] for i in range(rollouts)]
     else:

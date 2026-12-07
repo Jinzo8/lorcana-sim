@@ -138,7 +138,7 @@ def test_mulligan_detail_and_thinking():
     assert out["thinking"] and all(t["topic"] and t["text"] for t in out["thinking"])
     main = advise(sample_state(7, 3))
     topics = [t["topic"] for t in main["thinking"]]
-    assert "Lore math" in topics and "Why this move" in topics, topics
+    assert "Lore math" not in topics and "Why this move" in topics, topics
     # explain_bottom makes the same call as choose_bottom with the same random draws
     deck = next(d for d in M.load_models() if d in DECKS)
     lib = list(DECKS[deck])
@@ -171,3 +171,23 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("ok", name)
+
+
+def test_duels_live_socket_card_ids():
+    """The live game socket sends {definitionId, instanceId, ...} with no stats, not replay-style {id, ...}."""
+    from .duels import to_state
+
+    def live(c):
+        return {"definitionId": c["id"], "instanceId": c["instanceId"], "damage": c["damage"],
+                "exerted": c["exerted"], "justPlayed": c["justPlayed"], "appliedEffects": [], "cardsUnder": []}
+    snap = duels_snapshot()
+    for side in ("myPlayer", "opponent"):
+        for z in ("hand", "field", "discard"):
+            if z in snap[side]:
+                snap[side][z] = [live(c) for c in snap[side][z]]
+    st = to_state(snap)
+    me = st["players"][1]
+    assert [c["id"] for c in me["hand"]] == ["14-9", "14-RPH-5", "10-12"]
+    assert [c["id"] for c in me["play"]] == ["14-PD1-13", "10-5"]
+    assert st["players"][0]["play"][0]["id"] == "99-T2" and st["players"][0]["discard"] == ["99-T1"]
+    assert advise(st)["best"]["kind"] in ("ink", "play", "quest", "challenge", "end")

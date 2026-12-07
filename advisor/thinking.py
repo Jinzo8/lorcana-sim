@@ -1,6 +1,6 @@
 """'What I'm thinking': the AI's reasoning behind its suggestion, laid out so a strong player can check it.
 
-thinking(g, me, ...) -> list of {"topic", "text"}: the lore math the AI is working from, why it picked
+thinking(g, me, ...) -> list of {"topic", "text"}: lethal-on-board checks, why it picked
 its move over the runner-up (rollout scores), what its line leaves exposed to the opponent's board,
 the threats it sees, and what it expects from the opponent next turn. Learned deck/matchup knowledge
 lives apart, in matchup.py ('Matchup tips'). Every line is a number or a
@@ -8,7 +8,7 @@ concrete card, not general advice, so a wrong assumption is easy to spot and fla
 """
 from collections import Counter
 
-from lorcana.ai import board_lore, turns_to_win
+from lorcana.ai import board_lore
 from lorcana.decks import DECKS
 
 WIN = 20
@@ -33,22 +33,13 @@ def _can_banish(g, att, dfn):
     return dmg >= g.willpower(dfn) - g.c(dfn).damage
 
 
-def _clock(t):
-    return "now" if t == 0 else f"{t:.1f}"
-
-
-def lore_math(g, me, after=None):
+def lethal_checks(g, me):
+    """Lethal-on-board warnings. The score and race clock themselves are shown above the panel
+    (advise._race), so they aren't repeated here."""
     o = 1 - me
     my, op = g.players[me].lore, g.players[o].lore
     my_rate, op_rate = board_lore(g, me), board_lore(g, o)
-    t_me, t_op = turns_to_win(g, me), turns_to_win(g, o)
-    txt = (f"{my}-{op}. Board lore per turn: me {my_rate}, them {op_rate}. "
-           f"Clock: me {_clock(t_me)} turns, them {_clock(t_op)} (board rate plus expected new plays).")
-    if after is not None:
-        a_my, a_op = after.players[me].lore, after.players[o].lore
-        txt += (f" After the suggested turn: {a_my}-{a_op}, they need {max(0, WIN - a_op)} and their board "
-                f"quests for {board_lore(after, o)}.")
-    tips = [{"topic": "Lore math", "text": txt}]
+    tips = []
     if op_rate > 0 and WIN - op <= op_rate:
         tips.append({"topic": "Lethal check", "text": f"They have lethal on board ({op} + {op_rate}). The line must "
                                                       f"remove questers or win first."})
@@ -135,7 +126,7 @@ def opp_next(g, me, opp_deck):
 
 
 def thinking(g, me, my_deck=None, opp_deck=None, weights=None, my_turn=True, after=None, ranking=None):
-    tips = lore_math(g, me, after if my_turn else None)
+    tips = lethal_checks(g, me)
     if my_turn:
         tips.append(move_choice(ranking))
     tips.append(exposure(g, me, after if my_turn else None))

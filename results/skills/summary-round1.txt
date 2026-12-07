@@ -1,0 +1,9 @@
+596 games
+hand_reading       n= 119 skill win 48.7%  vs baseline +1.7 pts ±8.1
+    porfiry +4  amber-stee +4  lilo-stitc +0  circle-of- -8  detectives +9
+matchup_mulligan   n= 119 skill win 49.6%  vs baseline +2.5 pts ±4.9
+    porfiry +8  amber-stee +0  lilo-stitc -8  circle-of- +0  detectives +13
+think_harder       n= 119 skill win 52.9%  vs baseline +5.0 pts ±8.1
+    porfiry +25  amber-stee -4  lilo-stitc +12  circle-of- -12  detectives +4
+two_turns_ahead    n= 119 skill win 50.4%  vs baseline +2.5 pts ±9.5
+    porfiry +8  amber-stee -21  lilo-stitc +21  circle-of- -17  detectives +22

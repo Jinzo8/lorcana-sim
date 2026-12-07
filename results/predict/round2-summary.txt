@@ -1,0 +1,13 @@
+arm            deck                        n  arm % base %   diff  95% ±
+play_around    ALL                        99   42.4   54.5  -12.1    7.6
+play_around    amber-steel-worlds         20   45.0   75.0  -30.0   20.6
+play_around    circle-of-life-worlds      20   35.0   40.0   -5.0    9.8
+play_around    detectives-worlds          20   60.0   55.0   +5.0   17.3
+play_around    lilo-stitch-songs          20   35.0   50.0  -15.0   16.1
+play_around    porfiry                    19   36.8   52.6  -15.8   16.8
+predict_both   ALL                        99   51.5   54.5   -3.0    7.7
+predict_both   amber-steel-worlds         20   70.0   75.0   -5.0   17.3
+predict_both   circle-of-life-worlds      20   35.0   40.0   -5.0    9.8
+predict_both   detectives-worlds          20   55.0   55.0   +0.0   20.1
+predict_both   lilo-stitch-songs          20   50.0   50.0   +0.0   14.2
+predict_both   porfiry                    19   47.4   52.6   -5.3   23.6

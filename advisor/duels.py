@@ -26,9 +26,19 @@ KEYWORDS = {"bodyguard": "bodyguard", "evasive": "evasive", "rush": "rush", "war
             "support": "support", "reckless": "reckless", "alert": "alert"}
 
 
+def card_id(c):
+    """Card id from a duels.ink card object: replays use "id", the live game socket "definitionId";
+    inkwell and under-card entries may wrap the card as {"card": {...}}."""
+    if isinstance(c, dict) and isinstance(c.get("card"), dict):
+        c = c["card"]
+    if not isinstance(c, dict):
+        return c if isinstance(c, str) else None
+    return c.get("id") or c.get("definitionId")
+
+
 def card_def(c):
     """Stats for a card the sim doesn't implement, from a duels.ink card object."""
-    d = {"name": c.get("fullName") or c.get("name", c.get("id")), "type": c.get("type", "character"),
+    d = {"name": c.get("fullName") or c.get("name") or card_id(c), "type": c.get("type", "character"),
          "cost": c.get("cost") or 0, "inkable": c.get("inkable", True), "strength": c.get("strength") or 0,
          "willpower": c.get("willpower") or 0, "lore": c.get("lore") or 0, "colors": c.get("colors") or ["amber"],
          "classifications": c.get("subtypes") or []}
@@ -64,7 +74,9 @@ def to_state(snap):
     defs = {}
 
     def note(c):
-        cid = c.get("id")
+        cid = card_id(c)
+        if isinstance(c, dict) and isinstance(c.get("card"), dict):
+            c = c["card"]
         if cid and cid not in CARDS and cid not in REPRINTS and cid not in defs:
             defs[cid] = card_def(c)
         return cid
@@ -75,7 +87,7 @@ def to_state(snap):
     def field_card(c):
         return {"id": note(c), "ref": c.get("instanceId"), "exerted": bool(c.get("exerted")),
                 "damage": c.get("damage") or 0, "dry": not c.get("justPlayed", False),
-                "under": [note(u) for u in c.get("cardsUnder") or [] if u.get("id")],
+                "under": [note(u) for u in c.get("cardsUnder") or [] if card_id(u)],
                 # this turn's strength changes, e.g. Support's +N (also on opposing characters)
                 "str_mod": sum(e.get("value") or 0 for e in c.get("appliedEffects") or []
                                if e.get("type") == "strength_modifier")}
@@ -87,7 +99,7 @@ def to_state(snap):
         return {"inkwell_count": len(well), "ink_ready": sum(1 for i in well if not ex(i))}
 
     def discard(p):
-        return [note(c) for c in p.get("discard") or [] if isinstance(c, dict) and c.get("id")]
+        return [note(c) for c in p.get("discard") or [] if card_id(c)]
 
     current = snap.get("currentPlayer")
     inked = bool(snap.get("hasInkedThisTurn"))
@@ -96,7 +108,7 @@ def to_state(snap):
             "hand": [hand_card(c) for c in mp.get("hand") or []],
             "deck_count": mp.get("deckCount", 0),
             "play": [field_card(c) for c in mp.get("field") or [] if c.get("type") in ("character", None)]
-            + [field_card(c) for c in mp.get("items") or [] if c.get("id")],
+            + [field_card(c) for c in mp.get("items") or [] if card_id(c)],
             "discard": discard(mp), **ink(mp)}
     if current == me_id:
         # characters that entered play this turn (a shifted one shows as justPlayed too), for
@@ -108,7 +120,7 @@ def to_state(snap):
     theirs = {"lore": op.get("lore", 0), "inked": inked and current == opp_id, "ink_drops": op.get("inkDrops", 0),
               "hand_count": op.get("handCount", 0), "deck_count": op.get("deckCount", 0),
               "play": [field_card(c) for c in op.get("field") or [] if c.get("type") in ("character", None)]
-            + [field_card(c) for c in op.get("items") or [] if c.get("id")],
+            + [field_card(c) for c in op.get("items") or [] if card_id(c)],
               "discard": discard(op), **ink(op)}
     players = [None, None]
     players[idx[me_id]] = mine

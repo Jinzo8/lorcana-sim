@@ -16,6 +16,7 @@ python tune.py '{"opp_mult":1.3}' --games 3000                                  
 ```
 
 Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds` (see `lorcana/decks.py`).
+Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `lilo-stitch-songs`, `detectives-worlds` (see `lorcana/decks.py`).
 
 PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not faster in testing
 (`results/pypy-benchmark/`), so plain Python is the recommended way to run.
@@ -140,6 +141,15 @@ The smarter search uses about 40% fewer playouts per move with no loss of streng
 with Amber/Steel (70%) and worst with Circle of Life (27 to 38%), whose combo plan random playouts rarely
 find. (On the old 5-deck pool, with Lilo & Stitch Songs, the first version scored 32.9% ± 5.3.)
 Results: `results/rival/`.
+## Best-of-3 matches across all decks
+
+`python match.py --out results/bo3/x.jsonl` plays 100 Bo3 matches (loser goes first), `python analyze_bo3.py`
+summarises them. 600 matches so far: Amber/Steel wins 72% of matches; Porfiry 53% overall, 40% of matches vs
+Amber/Steel and 62% vs Circle of Life. Details and caveats: [results/bo3/FINDINGS.md](results/bo3/FINDINGS.md).
+
+Everything learned so far, including the AI skill tests (`skills.py`): [docs/learnings.md](docs/learnings.md).
+
+![Best-of-3 summary](results/charts/bo3-600-summary.png)
 
 ## Known gaps
 
