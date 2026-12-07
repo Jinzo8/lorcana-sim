@@ -1,8 +1,15 @@
 """Head-to-head of two AI configs across every deck pairing (incl. mirrors), both seats, both play orders.
 
-python h2h_all.py NEW OLD --games 200
+python h2h_all.py NEW OLD --games 800
+python h2h_all.py NEW OLD --target 3 --games 2000     # stop once the 95% interval is within +/-3 points
 Each config: {"ai": "lookahead"|"greedy", "kw": {policy options}, "w": {evaluation weights}}.
-Games come in blocks of 4 on one seed: new AI as P0/P1 x going first/second, so luck mostly cancels.
+
+Variance reduction (common random numbers): games come in blocks of 4 that share one seed, so both decks
+get the exact same shuffles in all 4 games. Within a block each AI plays each deck once going first and
+once going second, so the same shuffled deck and the same opening hand are played by both AIs
+("duplicate" format). Card luck and matchup luck then cancel inside a block, and the error bar is
+computed from block scores (paired) instead of treating games as independent coin flips.
+The naive (unpaired) interval is also printed for comparison.
 """
 import argparse, itertools, json, math, multiprocessing as mp
 from collections import defaultdict
@@ -25,32 +32,88 @@ def one(i):
     block, k = divmod(i, 4)
     da, db = PAIRS[block % len(PAIRS)]
     new_seat, first = k % 2, k // 2
-    pols = [make(new, i * 13 + 1), make(old, i * 13 + 2)]
+    # policy seeds follow the seat and the block, not the AI, so both AIs see the same rollout seeds
+    pols = [make(new, (A.seed + block) * 13 + 1 + new_seat), make(old, (A.seed + block) * 13 + 2 - new_seat)]
     if new_seat == 1:
         pols = pols[::-1]
     g = Game([DECKS[da], DECKS[db]], pols, seed=A.seed + block, first=first)
     w = g.play_game()
     sc = 1.0 if w == new_seat else 0.0 if w is not None else 0.5
     new_deck = da if new_seat == 0 else db
-    return sc, new_deck, (da, db), g.turn
+    return {"i": i, "block": block, "score": sc, "new_deck": new_deck, "pair": [da, db], "turns": g.turn}
+
+
+def mean_ci(xs):
+    """Mean and 95% half-width from the sample standard deviation."""
+    n = len(xs)
+    m = sum(xs) / n
+    if n < 2:
+        return m, float("nan")
+    var = sum((x - m) ** 2 for x in xs) / (n - 1)
+    return m, 1.96 * math.sqrt(var / n)
+
+
+def summarize(r):
+    """Paired estimate: average over complete blocks of 4 games; naive: games as independent flips."""
+    blocks = defaultdict(list)
+    for x in r:
+        blocks[x["block"]].append(x["score"])
+    full = [sum(v) / 4 for v in blocks.values() if len(v) == 4]
+    m, paired = mean_ci(full)
+    naive = 1.96 * math.sqrt(0.25 / len(r))
+    return m, paired, naive, len(full)
+
+
+def report(r, label):
+    m, paired, naive, nb = summarize(r)
+    print(f"new {A.new} vs old {A.old}: new scores {100*m:.1f}% +/- {100*paired:.1f} (paired, {nb} blocks of 4)"
+          f" [naive +/- {100*naive:.1f}] over {len(r)} games, avg {sum(x['turns'] for x in r)/len(r):.1f} turns{label}",
+          flush=True)
+    by = defaultdict(list)
+    for x in r:
+        by[x["new_deck"]].append(x["score"])
+    print("  by new AI's deck: " + ", ".join(f"{d} {100*sum(v)/len(v):.0f}% ({len(v)})" for d, v in by.items()))
+    # per matchup, from the new AI's side (deck it played vs deck it faced); each matchup's games are whole blocks
+    mu = defaultdict(list)
+    for x in r:
+        da, db = x["pair"]
+        opp = db if x["new_deck"] == da and (da != db) else da
+        mu[(x["new_deck"], opp)].append(x["score"])
+    print("  by matchup (new AI's deck vs opponent deck):")
+    for (d, o), v in sorted(mu.items()):
+        print(f"    {d:24s} vs {o:24s} {100*sum(v)/len(v):5.1f}% ({len(v)})")
 
 
 def main():
     global A
     ap = argparse.ArgumentParser()
     ap.add_argument("new"); ap.add_argument("old")
-    ap.add_argument("--games", type=int, default=200)
+    ap.add_argument("--games", type=int, default=200, help="games (max games with --target)")
     ap.add_argument("--seed", type=int, default=777000)
+    ap.add_argument("--target", type=float, default=0.0,
+                    help="stop early once the paired 95%% half-width is at most this many points")
+    ap.add_argument("--chunk", type=int, default=120, help="games per round with --target (multiple of 4)")
+    ap.add_argument("--out", help="write one JSON line per game here")
     A = ap.parse_args()
+    r = []
     with mp.Pool() as p:
-        r = p.map(one, range(A.games), chunksize=2)
-    sc = sum(x[0] for x in r) / len(r)
-    print(f"new {A.new} vs old {A.old}: new scores {100*sc:.1f}% +/- {196*math.sqrt(0.25/len(r)):.1f} over {len(r)} games"
-          f", avg {sum(x[3] for x in r)/len(r):.1f} turns", flush=True)
-    by = defaultdict(list)
-    for s, d, pair, _ in r:
-        by[d].append(s)
-    print("  by new AI's deck: " + ", ".join(f"{d} {100*sum(v)/len(v):.0f}% ({len(v)})" for d, v in by.items()))
+        if A.target:
+            start = 0
+            while start < A.games:
+                n = min(A.chunk, A.games - start)
+                r += p.map(one, range(start, start + n), chunksize=2)
+                start += n
+                m, paired, _, nb = summarize(r)
+                print(f"  ...{len(r)} games: {100*m:.1f}% +/- {100*paired:.1f}", flush=True)
+                if nb >= 10 and 100 * paired <= A.target:
+                    break
+        else:
+            r = p.map(one, range(A.games), chunksize=2)
+    report(r, "")
+    if A.out:
+        with open(A.out, "w") as f:
+            for x in r:
+                f.write(json.dumps(x) + "\n")
 
 
 if __name__ == "__main__":
