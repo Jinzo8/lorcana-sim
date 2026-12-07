@@ -45,7 +45,8 @@ from .engine import GameOver
 
 PLAYOUT_W = {"ink": 30.0, "play": 8.0, "shift": 8.0, "sing": 6.0, "quest": 15.0, "challenge": 3.0,
              "move": 1.5, "boost": 2.0, "end": 0.5}
-OTHER_W = 2.0   # activated abilities and anything else
+OTHER_W = 2.0
+TRADE_UP = 0.0   # set by MCTSPolicy(trade_up=...)   # activated abilities and anything else
 
 
 def _key(x):
@@ -76,8 +77,9 @@ def rehide(g, p, rng):
 class PlayoutPolicy:
     """Fast random policy used inside playouts. Optionally records the choices made while recording is on."""
 
-    def __init__(self, rng, weights=None, smart=True):
+    def __init__(self, rng, weights=None, smart=True, must_ink=0, ink_turns=0):
         self.rng = rng
+        self.must_ink, self.ink_turns = must_ink, ink_turns
         self.smart = smart
         self.w = weights or PLAYOUT_W
         self.record = None        # list of (kind, ordinal, option key) while a root action resolves
@@ -88,9 +90,11 @@ class PlayoutPolicy:
 
     def choose_action(self, g, p, actions):
         w = self.w
-        if not g.players[p].inked:
+        pl = g.players[p]
+        if not pl.inked:
             inks = [a for a in actions if a[0] == "ink"]
-            if inks and self.rng.random() < 0.85:
+            if inks and (pl.turns_taken <= self.ink_turns or len(pl.inkwell) < self.must_ink
+                         or self.rng.random() < 0.85):
                 return self.rng.choice(inks)
         ws = [w.get(a[0], OTHER_W) for a in actions]
         if self.smart:
@@ -125,7 +129,8 @@ def challenge_factor(g, att, dfn):
     if kills and not dies:
         return 5.0
     if kills:
-        return 1.5
+        # a trade: likelier the more the defender cost than the attacker (printed costs)
+        return 1.5 + max(0, g.cr(dfn).d.cost - g.cr(att).d.cost) * TRADE_UP
     return 0.15 if dies else 0.4
 
 
@@ -167,9 +172,12 @@ class MCTSPolicy:
     name = "mcts"
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
-                 smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, **_ignored):
+                 smart=True, board=1.0, must_ink=0, force_ink=0, ink_turns=0, trade_up=0.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, **_ignored):
         self.prune, self.prune_min, self.z, self.eps, self.ink_frac = prune, prune_min, z, eps, ink_frac
-        self.smart, self.board = smart, board
+        self.smart, self.board, self.must_ink, self.force_ink = smart, board, must_ink, force_ink
+        self.ink_turns = ink_turns
+        global TRADE_UP
+        TRADE_UP = trade_up
         self.rng = random.Random(seed)
         self.iters, self.c, self.horizon = iters, c, horizon
         self.mull_iters = mull_iters
@@ -181,6 +189,12 @@ class MCTSPolicy:
     # --------------------------------------------------------------- main phase
     def choose_action(self, g, p, actions):
         self.pending, self._ord = None, {}
+        pl = g.players[p]
+        if not pl.inked and (pl.turns_taken <= self.ink_turns or len(pl.inkwell) < self.force_ink):
+            # always ink on your first `ink_turns` turns: only which card to ink is searched
+            inks = [a for a in actions if a[0] == "ink"]
+            if inks:
+                actions = inks
         if len(actions) == 1:
             return actions[0]
         self.stats["decisions"] += 1
@@ -248,7 +262,7 @@ class MCTSPolicy:
         rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
         rehide(h, p, rng)
-        pol = PlayoutPolicy(rng, self.pw, self.smart)
+        pol = PlayoutPolicy(rng, self.pw, self.smart, self.must_ink, self.ink_turns)
         h.policies = [pol, pol]
         rec = []
         try:
@@ -320,7 +334,7 @@ class MCTSPolicy:
                     pl.hand.append(u)
                     h.c(u).zone = "hand"
                 rehide(h, p, rng)
-                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart), self.horizon, self.board)
+                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, self.must_ink, self.ink_turns), self.horizon, self.board)
             self.stats["playouts"] += len(seeds)
             if v > best_v:
                 best, best_v = back, v
