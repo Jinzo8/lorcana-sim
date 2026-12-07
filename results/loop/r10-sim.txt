@@ -1,0 +1,65 @@
+{
+ "games": 50,
+ "seconds": 219,
+ "errors": 0,
+ "draws": 0,
+ "player_turns": 862,
+ "avg_game_turns": 18.24,
+ "first_player_win": 0.76,
+ "avg_unspent_ink": 0.928,
+ "flags_per_100_turns": {
+  "idle_ready_chars": 13.23,
+  "opp_has_lethal_after_our_turn": 6.38,
+  "no_ink_early": 4.29,
+  "suicide_challenge": 1.28,
+  "bad_trade": 0.23,
+  "lethal_preventable_by_challenges": 0.12,
+  "missed_lethal": 0.12
+ },
+ "flags": {
+  "idle_ready_chars": 114,
+  "opp_has_lethal_after_our_turn": 55,
+  "no_ink_early": 37,
+  "lethal_preventable_by_challenges": 1,
+  "suicide_challenge": 11,
+  "missed_lethal": 1,
+  "bad_trade": 2
+ },
+ "deck_win_rate": {
+  "amber-steel-worlds": "7/10",
+  "circle-of-life-worlds": "6/10",
+  "detectives-worlds": "5/9",
+  "emerald-amethyst-red": "2/9",
+  "emerald-ruby-worlds": "0/9",
+  "porfiry": "7/14",
+  "porfiry-v1": "10/14",
+  "princess-aggro-worlds": "5/9"
+ }
+}
+  idle_ready_chars:
+      g0 T4 P1: ['Higgins - Undercover Officer'] lore 0-1
+      g0 T5 P0: ['Fauna - Good-Natured Fairy'] lore 2-0
+      g0 T6 P1: ['Higgins - Undercover Officer', 'Hamm - Piggy Bank'] lore 0-2
+      g0 T9 P0: ['Fauna - Good-Natured Fairy', 'Nick Wilde - Providing Backup', 'Fauna - Good-Natured Fairy'] lore 7-1
+  no_ink_early:
+      g0 T12 P1: hand 2, ink 5
+      g1 T12 P1: hand 1, ink 5
+      g1 T13 P0: hand 1, ink 7
+      g1 T14 P1: hand 1, ink 5
+  opp_has_lethal_after_our_turn:
+      g0 T17 P0: opp 15+6
+      g0 T19 P0: opp 19+6
+      g1 T18 P1: opp 13+8
+      g1 T20 P1: opp 19+11
+  lethal_preventable_by_challenges:
+      g1 T18 P1: opp 13+8, had 7 killing challenges, acts ['challenge', 'play', 'play', 'quest'], our lore 13
+  suicide_challenge:
+      g4 T9 P0: Judy Hopps - Helpful Officer into Dale - Ready for His Shot
+      g8 T8 P1: Angel - Siren Singer into Elisa Maza - Hardworking Detective
+      g10 T11 P0: Judy Hopps - On the Case into Pocahontas - Peacekeeper
+      g27 T17 P0: Tod - Clever Fox into Milo Thatch - Getting His Hands Dirty
+  missed_lethal:
+      g16 T9 P0: lore 17 + 3 available from ['Lilo & Stitch - Fun-Loving Friends']
+  bad_trade:
+      g40 T16 P0: Gaston - Superior Archer (5) for Nani - Stage Manager (3)
+      g48 T21 P1: Hades - Looking for a Deal (5) for Judy Hopps - On the Case (3)
