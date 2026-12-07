@@ -1,0 +1,13 @@
+== r1
+  porfiry win rate 66.2% +/- 4.6 (95%)  [265-135, draws 0]
+  porfiry going first 62.5%, going second 70.0%
+== ea_r2
+  porfiry win rate 66.8% +/- 4.6 (95%)  [267-133, draws 0]
+  porfiry going first 65.0%, going second 68.5%
+== p_r2
+  porfiry win rate 67.2% +/- 4.6 (95%)  [269-131, draws 0]
+  porfiry going first 65.5%, going second 69.0%
+== both_r2
+  porfiry win rate 66.5% +/- 4.6 (95%)  [266-134, draws 0]
+  porfiry going first 67.0%, going second 66.0%
+DONE

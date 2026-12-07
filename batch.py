@@ -50,10 +50,15 @@ def main():
     jobs = [(a.deck_a, a.deck_b, a.ai_a, a.ai_b, a.seed * 100000 + i, i % 2 if a.first < 0 else a.first, kw_a, kw_b)
             for i in range(a.games)]
     t0 = time.time()
+    if a.out:
+        os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+        partial = open(a.out + ".partial", "w")   # per-game lines as they finish, so a stopped run keeps its data
     with mp.Pool(a.procs) as pool:
         res = []
         for k, r in enumerate(pool.imap(play_one, jobs, chunksize=4)):
             res.append(r)
+            if a.out:
+                partial.write(json.dumps(r) + "\n"); partial.flush()
             if (k + 1) % 250 == 0:
                 print(f"  {k+1} games, {a.deck_a} wins {sum(x['winner'] == 0 for x in res)}", flush=True)
     dt = time.time() - t0
@@ -72,6 +77,8 @@ def main():
     print(f"  missed ink drops (first 6 turns) per game: {sum(r['missed_ink'][0] for r in res)/n:.2f} vs {sum(r['missed_ink'][1] for r in res)/n:.2f}")
     if a.out:
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+        partial.close()
+        os.remove(a.out + ".partial")
         with open(a.out, "w") as f:
             for r in res:
                 f.write(json.dumps({"deck_a": a.deck_a, "deck_b": a.deck_b, "ai_a": a.ai_a, "ai_b": a.ai_b,
