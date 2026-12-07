@@ -1,0 +1,112 @@
+=== OFFICIAL SERIES: 21 games (loser goes first, Megatron first in game 1) ===
+Megatron 5  Optimus 16  draws 0   Megatron win rate  23.8% ±18.2 (n=21)
+  games with megatron first: 16; first player won  25.0% ±21.2 (n=16)
+  games with optimus first: 5; first player won  80.0% ±35.1 (n=5)
+  longest win streaks: {'megatron': 2, 'optimus': 8}   avg turns 17.9
+  games 1-21: Megatron  23.8% ±18.2 (n=21)
+
+=== ALL GAMES, both play orders: 42 games (21 complete pairs) ===
+First player wins  54.8% ±15.1 (n=42)
+  megatron on the play wins  38.1% ±20.8 (n=21); on the draw wins  28.6% ±19.3 (n=21)
+  optimus on the play wins  71.4% ±19.3 (n=21); on the draw wins  61.9% ±20.8 (n=21)
+Megatron overall  33.3% ±14.3 (n=42)
+Pairs (same decks+shuffles, both orders): same winner both ways  52.4% ±21.4 (n=21); the play order decided the game in  28.6% ±19.3 (n=21), the second player won both ways in  19.0% ±16.8 (n=21)
+
+--- Deck win rates (both AIs pooled, mirrors excluded) ---
+  Detectives       68.8% ±22.7 (n=16)   on play  62.5%  on draw  75.0%  play edge -12.5
+  Amber/Steel      66.7% ±37.7 (n=6)   on play  33.3%  on draw 100.0%  play edge -66.7
+  Porfiry v1       64.3% ±25.1 (n=14)   on play  57.1%  on draw  71.4%  play edge -14.3
+  Princess Aggro   60.0% ±30.4 (n=10)   on play  80.0%  on draw  40.0%  play edge +40.0
+  Porfiry          50.0% ±34.6 (n=8)   on play  50.0%  on draw  50.0%  play edge  +0.0
+  Em/Am Red        37.5% ±33.5 (n=8)   on play  75.0%  on draw   0.0%  play edge +75.0
+  Circle of Life   25.0% ±30.0 (n=8)   on play  25.0%  on draw  25.0%  play edge  +0.0
+  Emerald/Ruby     10.0% ±18.6 (n=10)   on play  20.0%  on draw   0.0%  play edge +20.0
+
+--- Matchup matrix: row deck's win rate vs column deck (both AIs, both orders) ---
+                 Detective Amber/Ste Porfiry v Princess    Porfiry Em/Am Red Circle of Emerald/R
+Detectives            nan%       50%       50%        0%       50%      100%      100%      100%
+Amber/Steel            50%      nan%       50%      nan%      nan%      nan%      100%      nan%
+Porfiry v1             50%       50%      nan%       50%      100%      nan%       50%      100%
+Princess Aggro        100%      nan%       50%      nan%       50%       50%      nan%      nan%
+Porfiry                50%      nan%        0%       50%      nan%      nan%      nan%      100%
+Em/Am Red               0%      nan%      nan%       50%      nan%      nan%       50%       50%
+Circle of Life          0%        0%       50%      nan%      nan%       50%      nan%      nan%
+Emerald/Ruby            0%      nan%        0%      nan%        0%       50%      nan%       50%
+
+--- Megatron win rate by its own deck (vs Optimus, all orders) ---
+  Detectives      Megatron with it  50.0% ±34.6 (n=8)   Optimus with it  87.5% ±22.9 (n=8)
+  Amber/Steel     Megatron with it   -     Optimus with it  66.7% ±37.7 (n=6)
+  Porfiry v1      Megatron with it  50.0% ±40.0 (n=6)   Optimus with it  75.0% ±30.0 (n=8)
+  Princess Aggro  Megatron with it  50.0% ±40.0 (n=6)   Optimus with it  75.0% ±42.4 (n=4)
+  Porfiry         Megatron with it   0.0% ± 0.0 (n=2)   Optimus with it  66.7% ±37.7 (n=6)
+  Em/Am Red       Megatron with it  25.0% ±42.4 (n=4)   Optimus with it  50.0% ±49.0 (n=4)
+  Circle of Life  Megatron with it  16.7% ±29.8 (n=6)   Optimus with it  50.0% ±69.3 (n=2)
+  Emerald/Ruby    Megatron with it  20.0% ±24.8 (n=10)   Optimus with it  25.0% ±42.4 (n=4)
+
+=== TEMPO AND THE LORE RACE (all games) ===
+Win chance of the player AHEAD in lore after each round (ties excluded), and the lead needed:
+  after round 2: leader wins  57.7% ±19.0 (n=26)  | by lead 1:55%
+  after round 3: leader wins  60.0% ±16.2 (n=35)  | by lead 
+  after round 4: leader wins  67.6% ±15.1 (n=37)  | by lead 
+  after round 5: leader wins  68.4% ±14.8 (n=38)  | by lead 
+  after round 6: leader wins  69.4% ±15.0 (n=36)  | by lead 
+  after round 7: leader wins  65.7% ±15.7 (n=35)  | by lead 6+:90%
+  after round 8: leader wins  63.3% ±17.2 (n=30)  | by lead 
+
+First to quest:
+  the player who quests first wins  59.5% ±14.8 (n=42); when that's the first player:  58.8% ±16.5 (n=34); when that's the second player:  62.5% ±33.5 (n=8)
+
+Ink spent on cards by end of round N (board development), win chance of the bigger spender:
+  round 2:  64.0% ±18.8 (n=25)
+  round 3:  59.4% ±17.0 (n=32)
+  round 4:  70.0% ±16.4 (n=30)
+  round 5:  76.5% ±14.3 (n=34)
+  round 6:  67.6% ±15.1 (n=37)
+
+Inkwell: missed ink drops in the first 5 own turns (turn index <= 10), win rate:
+  0 missed:  48.4% ±12.4 (n=62)  1 missed:  57.1% ±21.2 (n=21)  2 missed:   0.0% ± 0.0 (n=1)
+  total cards inked over the game -> win rate: 6-7:40% (n=42)
+
+Questing vs challenging (per player per game):
+  quests                                 winner avg 15.14   loser avg  7.55
+  challenges made                        winner avg  4.83   loser avg  3.69
+  characters banished by challenges      winner avg  5.62   loser avg  4.45
+  own characters lost in challenges      winner avg  4.45   loser avg  5.62
+  winning the challenge trade (net banishes) by k -> win rate: 2: 71.4% ±23.7 (n=14)  4+: 72.0% ±17.6 (n=25)
+  megatron: 9.5 quests and 4.2 challenges per game; shifts 0.19, songs sung 0.43
+  optimus: 13.2 quests and 4.3 challenges per game; shifts 0.40, songs sung 0.14
+
+Mulligans (cards sent back) -> win rate:
+  0:   0.0% ± 0.0 (n=2)  1:  26.7% ±22.4 (n=15)  2:  66.7% ±26.7 (n=12)  3:  52.2% ±20.4 (n=23)  4:  59.1% ±20.5 (n=22)  5+:  50.0% ±31.0 (n=10)
+
+Game length vs first-player win rate:
+  
+
+=== CARDS: win-rate lift when a card is played (vs its deck's average), all games ===
+
+Detectives (deck win rate 68.8%, 16 games). Lift when played / when inked:
+    ...
+
+Amber/Steel (deck win rate 66.7%, 6 games). Lift when played / when inked:
+    ...
+
+Porfiry v1 (deck win rate 64.3%, 14 games). Lift when played / when inked:
+    ...
+
+Princess Aggro (deck win rate 60.0%, 10 games). Lift when played / when inked:
+    ...
+
+Porfiry (deck win rate 50.0%, 8 games). Lift when played / when inked:
+    ...
+
+Em/Am Red (deck win rate 37.5%, 8 games). Lift when played / when inked:
+    ...
+
+Circle of Life (deck win rate 25.0%, 8 games). Lift when played / when inked:
+    ...
+
+Emerald/Ruby (deck win rate 21.4%, 14 games). Lift when played / when inked:
+    ...
+
+Early board: number of cards played by the end of own turn 3 -> win rate (all decks):
+  1:   0.0% ± 0.0 (n=5)  2:  42.9% ±25.9 (n=14)  3:  57.6% ±16.9 (n=33)  4:  63.2% ±21.7 (n=19)  5+:  38.5% ±26.4 (n=13)
