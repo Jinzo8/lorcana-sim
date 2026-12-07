@@ -11,8 +11,8 @@ from .engine import WIN_LORE, GameOver
 
 # --------------------------------------------------------------- evaluation
 # Evaluation weights. Defaults tuned by self-play; a policy can carry its own set (see GreedyPolicy.w).
-DEFAULT_W = {"lore_h": 1.0, "race": 4.0, "opp_mult": 1.0, "threat_ahead": 0.65, "threat_behind": 0.45,
-             "hand": 0.55, "shield": 0.0, "ink": 0.7}
+DEFAULT_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "threat_behind": 0.45,
+             "hand": 0.8, "shield": 0.0, "ink": 0.7}
 W = dict(DEFAULT_W)
 
 
@@ -339,7 +339,7 @@ class LookaheadPolicy(GreedyPolicy):
     """
     name = "lookahead"
 
-    def __init__(self, seed=None, top_k=4, samples=2, w=None, all_challenges=True, extra_turns=0,
+    def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=0, close=3.0, ink_search=False, mull=None):
         super().__init__(seed, w)
         self.ink_search = ink_search
