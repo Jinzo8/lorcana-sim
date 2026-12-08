@@ -84,3 +84,12 @@ def test_luisa_throws_her_damage_without_a_damaged_friend():
     act = next(a for a in g.legal_actions() if a[0] == "gen_ability" and a[1] == luisa)
     g.do(act)
     assert g.cards[luisa].damage == 0 and not g.chars(1)
+
+
+def test_hades_opponent_keeps_a_good_character_and_lets_us_draw():
+    # Prince Phillip (6/6/3) is worth far more than 2 cards: its owner keeps it and Hades's player draws 2
+    g = make_game(p0_hand=["10-56"], p1_play=["9-73"])
+    hand = len(g.players[0].hand)
+    g.do(("play", find(g, 0, "10-56", "hand")))
+    assert g.cards[find(g, 1, "9-73")].zone == "play"
+    assert len(g.players[0].hand) == hand - 1 + 2

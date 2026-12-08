@@ -47,8 +47,10 @@ def _hades_deal(g, src, p, ctx):
     if t is None:
         return
     from .ai import char_value
-    # opponent tucks it if it's worth more than 2 of our cards
-    if char_value(g, t) > 2 * 1.2:
+    # the opponent gives up the character only if it is worth less to them than the 2 cards we'd draw
+    # (this was inverted: they bottomed their best characters, 416 of 453 Hades plays in the logs, so
+    # Hades worked as hard removal on Phillip, Buzz, Leviathan)
+    if char_value(g, t) < 2 * 1.2:
         for x in g.cr(t).under:
             g.move(x, "discard")
         g.c(t).under = []

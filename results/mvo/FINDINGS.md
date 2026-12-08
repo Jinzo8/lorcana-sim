@@ -85,3 +85,19 @@ and survives) you can pay 1 and move all of it to an opposing character. Now off
 
 Known simplification, not changed: ink-only activated abilities (I CAN TAKE IT among them) are limited to once a
 turn in `generic.activated_actions` to keep the AI search finite; the card has no such limit.
+
+## Logic check (2026-12-08)
+
+Scanned games 501-1099 for bad decisions and traced suspects to the code.
+
+- **Hades - Looking for a Deal was backwards** (`custom._hades_deal`). "Draw 2 cards unless that character's player
+  puts that card on the bottom of their deck": the opponent bottomed the character when it was worth *more*
+  than 2 cards. So in 416 of 453 Hades plays the opponent gave up its character, including Prince Phillip (16),
+  Buzz Lightyear (14) and The Leviathan (3): Hades worked as hard removal. Now the opponent only gives up a
+  character worth less than the 2 cards (0 of 19 in a 48-game check, so Hades draws 2). This mostly inflated the
+  Retro Evolution Device deck, which runs 4 Hades.
+- Challenges where the attacker dies and the defender lives (59 by Optimus, 81 by Megatron) were mostly games
+  already lost (every line scores as a loss, so the choice is arbitrary; e.g. game 516 T12) or set-ups for a
+  finisher (game 546: Tod into Lyle, then Malicious, Mean, and Scary banishes Lyle). Not changed.
+- Not verified: Aladdin & Genie's SLEIGHT OF HAND draws 1 even when no cards are put on the bottom; whether
+  "if you do" is met by putting 0 cards needs a ruling.
