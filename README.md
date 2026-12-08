@@ -198,10 +198,17 @@ Round log, rejected ideas and all data: [results/loop/LOG.md](results/loop/LOG.m
 (audited sim), `tools/refit_learned.py` (retrain the learned model on the AI's own games). The old AI:
 `results/loop/round0-config.json`.
 
+## Human games (2026-12-08)
+
+`python tools/human_games.py` turns the overlay's live game logs and duels.ink replays into one dataset
+(`data/human/`: a `human-game/v1` record per game and every move with its position) and replays each logged move
+in the sim to find rules and mapping gaps. First run, 24 games: the sim matched duels.ink on 187 of 230 moves.
+Details: [results/human-games/FINDINGS.md](results/human-games/FINDINGS.md), format: `docs/live-game-logs.md`.
+
 ## Known gaps
 
-Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.
-"Bag" triggers resolve immediately.
+"Bag" triggers resolve immediately. (Items, locations and moving work; every Core card is implemented,
+see `docs/card-coverage.md`.)
 
 ## Learned mulligan (default for the look-ahead AI)
 
@@ -338,3 +345,35 @@ Raw games: `results/phase-tests/sprt-searchvalue-vs-optimus.jsonl.partial`.
 
 `h2h_all.py --sprt` now plays games out of order (`imap_unordered`) and still decides on complete blocks in order.
 One very slow game no longer holds up the run, and games finished after it are no longer lost when a run is cut off.
+
+## TCG dynamics: what chess, go and poker don't have (2026-12-08)
+
+From a comparison of Lorcana with chess, go and poker (hidden information, variance, metagame, tempo, bluffing,
+search). Built without new head-to-head runs (Hayden's call). Default on: P1, P2, P3, P4, P9. The rest are opt-in;
+`LookaheadPolicy(tcg=True)` turns them all on, `tcg=False` turns every one off.
+
+| # | What | Where | Default |
+| --- | --- | --- | --- |
+| P1 | Cards inked from hand are public (CR 4.2.1.1: revealed before going face down) and count as seen for deck ID; cards inked by an effect stay hidden (4.2.3.2) | `engine.py` (`revealed_ink`), `opponent.py` | on |
+| P2 | Megatron guesses the opponent's list from what it has seen instead of re-dealing from their real 60 cards | `mcts.py` `rehide` (`peek=True` = old) | on |
+| P3 | Bayesian hand read for both AIs: unspent ink, a turn without inking, keeping all 7 | `opponent.py` `hand_weight` (`opp_model`, Megatron `read`) | on |
+| P4 | Near the end, rank moves by chance to win (`endgame_winprob` 25); in a match, behind = look further and take variance | `ai.py` `match_mode` | on |
+| P5 | Opponent style pool in rollouts (self, racer, control, holder, human), weighted by how the opponent has played | `lorcana/styles.py` (`styles="pool"`) | opt-in |
+| P6 | Information cost of inking: a card that pins down our deck, or a copy of one we hold, is kept back | `ai.py` `info_cost` (`hide_info`) | opt-in |
+| P7 | Best-response reply: the opponent's turn in rollouts searches its top `reply_k` moves | `ai.py` `ReplyPolicy` | opt-in (2-3x slower) |
+| P8 | Metagame: matchup matrix, Nash mix over decks, meta-share prior, off-list ("open world") decks, card-swap deck tuning | `tools/meta.py`, `tools/deck_tune.py`, `opponent.py` | prior on if `data/meta_share.json` exists |
+| P9 | Bo3: the loser of a game chooses play or draw by the going-first edge (`data/play_draw.json`) | `match.py` (`--loser-first` = old) | on |
+| P10 | Tournament rounds: clock in turns, turn 0 + 5 turns, unfinished game = draw (Swiss), match points 3/1/0 | `match.py --swiss` / `--single-elim` | opt-in |
+| P11 | Matchup-aware card values (win points with the card in the first 10 cards), used when picking what to ink | `lorcana/card_values.py`, `tools/card_values.py` (`card_values`) | opt-in |
+| P12 | Human opponent model fitted from the overlay's duels.ink logs; adds a "human" style to P5 | `tools/human_model.py` | needs logs |
+| P13 | League testing: a change vs today's Optimus, round 0 Optimus, Megatron and the style bots | `tools/league.py` | tool |
+| P14 | Multi-turn combo planner: chance to assemble Circle of Life / Malicious lines from the deck that's left | `lorcana/planner.py` (`planner`) | opt-in |
+
+```
+python h2h_all.py '{"kw":{"tcg":true}}' optimus --games 400        # every addition on vs today's defaults
+python tools/league.py '{"ai":"optimus","kw":{"tcg":true}}'          # P13
+python tools/meta.py --games 40                                       # P8/P9: matrix, Nash mix, play/draw table
+python tools/deck_tune.py --deck porfiry --rounds 5                   # P8: card swaps
+python tools/human_model.py                                           # P12, after playing with the overlay
+python match.py --pairs porfiry:amber-steel-worlds --matches 20 --swiss --out results/bo3/swiss.jsonl   # P10
+```

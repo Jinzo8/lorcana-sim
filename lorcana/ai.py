@@ -716,6 +716,23 @@ class GreedyPolicy:
             if rest:
                 return self.choose_action(g, p, rest)
         keep_value = self.keep_values(g, p, hand, ink_now)
+        hide = getattr(self, "hide_info", 0.0)
+        cv = W.get("card_values", 0.0)
+        if (hide or cv or W.get("planner")) and not self.simulating:
+            # P6: inking reveals the card; P11: matchup value of the card; P14: combo pieces we are assembling
+            extra = {}
+            if cv:
+                from .card_values import card_value
+                for a in inks:
+                    extra[a] = extra.get(a, 0.0) + cv * card_value(g, p, g.c(a[1]).def_id, self.deck_prior)
+            if hide:
+                for a in inks:
+                    extra[a] = extra.get(a, 0.0) + hide * info_cost(g, p, a)
+            if W.get("planner"):
+                from .planner import keep_bonus
+                for a in inks:
+                    extra[a] = extra.get(a, 0.0) + W["planner"] * keep_bonus(g, p, a[1])
+            return min(inks, key=lambda a: keep_value(a[1]) + extra.get(a, 0.0))
         return min(inks, key=lambda a: keep_value(a[1]))
 
 
@@ -1167,38 +1184,27 @@ def determinize(g, p, rng, read_hand=False, infer_deck=False, prior=None):
 
 
 
-def hand_weight(g, o, u):
-    """Relative likelihood that unseen card u is in player o's hand, from what o did last turn.
-    A card o could have played with the ink they left unused is less likely to be held (players
-    rarely sit on castable cards), unless it is a reactive card worth holding (removal, songs)."""
-    d = g.c(u).d
-    spare = g.players[o].unspent_last
-    if spare <= 0 or d.cost > spare:
-        return 1.0
-    if d.type == "character":
-        return 0.35
-    return 0.75   # actions/songs are often held on purpose
+from .opponent import hand_weight  # noqa: E402  (Bayesian hand read, shared with Megatron)
 
 
-def determinize_model(g, p, rng):
+def determinize_model(g, p, rng, prior=None, peek=False):
     """Like determinize, but sample the opponent's hand from an opponent model: cards they are known
     to hold (bounced, returned from discard, revealed) stay in hand, and the other hand slots are
-    filled by weighted sampling (hand_weight) from the cards we haven't seen."""
+    filled by weighted sampling (hand_weight) from the cards we haven't seen. Unless peek, the unseen cards
+    are first rewritten from the inferred decklist (lorcana/opponent.py), as in determinize(infer_deck=True)."""
     o = g.opp(p)
     op = g.players[o]
+    if not peek:
+        from .decks import DECKS
+        from .opponent import infer_hidden
+        infer_hidden(g, p, rng, DECKS, prior)
     n = len(op.hand)
     known = [u for u in op.hand if u in op.known_hand]
     pool = [u for u in op.hand + op.deck if u not in op.known_hand]
     k = n - len(known)
-    wts = [hand_weight(g, o, u) for u in pool]
-    hand = []
-    # weighted sampling without replacement (Efraimidis-Spirakis keys)
-    keyed = sorted(range(len(pool)), key=lambda i: -(rng.random() ** (1.0 / wts[i])))
-    pick = set(keyed[:k])
-    hand = known + [pool[i] for i in sorted(pick)]
-    deck = [pool[i] for i in range(len(pool)) if i not in pick]
-    rng.shuffle(deck)
-    op.hand, op.deck = hand, deck
+    from .opponent import weighted_hand
+    hand, deck = weighted_hand(g, o, pool, k, rng)
+    op.hand, op.deck = known + hand, deck
     for u in op.hand:
         g.c(u).zone = "hand"
     for u in op.deck:
@@ -1214,6 +1220,49 @@ def win_prob(e, T=25.0, b=0.6):
     if e <= -1e5:
         return 0.0
     return 1.0 / (1.0 + math.exp(-max(-50.0, min(50.0, e / T + b))))
+
+
+class ReplyPolicy(GreedyPolicy):
+    """P7, the opponent's reply in a rollout: at each main-phase decision, take the k best actions by the
+    one-step score, finish the turn greedily after each, and play the one whose end-of-turn position is best
+    for this player. A small best-response search instead of a single greedy line (about k times slower)."""
+
+    def __init__(self, seed=None, w=None, feat=(), k=3):
+        super().__init__(seed, w, feat)
+        self.k = k
+        self._inner = None
+
+    def _choose_action(self, g, p, actions):
+        inks = [a for a in actions if a[0] == "ink"]
+        if inks or self._inner is not None:
+            return GreedyPolicy._choose_action(self, g, p, actions)
+        cands = [a for a in actions if a[0] != "end"]
+        if not cands:
+            return ("end",)
+        top = sorted(cands, key=lambda a: -self.score_action(g, p, a))[:self.k]
+        best, best_v = ("end",), evaluate(g, p)
+        inner = GreedyPolicy(self.rng.random(), self.w, tuple(self.feat))
+        inner.simulating = True
+        for a in top:
+            h = g.clone()
+            h.rng = random.Random(self.rng.random())
+            h.policies = [inner, inner]
+            self._inner = True
+            try:
+                h.do(a)
+                while not h.ended and h.active == p:
+                    nxt = inner._choose_action(h, p, h.legal_actions())
+                    if nxt[0] == "end":
+                        break
+                    h.do(nxt)
+            except GameOver:
+                pass
+            finally:
+                self._inner = None
+            v = 1e6 if h.winner == p else evaluate(h, p)
+            if v > best_v:
+                best, best_v = a, v
+        return best
 
 
 class NoisyGreedy(GreedyPolicy):
@@ -1285,6 +1334,42 @@ def lethal_defense_challenge(g, p, actions):
     return first
 
 
+def match_mode(ctx):
+    """How a match situation should change risk (P4/P10). ctx: {"my_wins", "opp_wins", "need" (2 for Bo3),
+    "time_left" (turns left in the round, None = no clock), "swiss" (an unfinished game is a draw)}.
+    "behind": losing the match unless this game is won, and won fast if the clock is short -> play for variance;
+    "safe": ahead in games with the round ending (Swiss: an unfinished game keeps the lead) -> avoid risk;
+    "normal" otherwise."""
+    me, op, need = ctx.get("my_wins", 0), ctx.get("opp_wins", 0), ctx.get("need", 2)
+    t = ctx.get("time_left")
+    if t is not None and t <= 6:
+        if me > op and ctx.get("swiss", True):
+            return "safe"
+        if me <= op:
+            return "behind"
+    if op == need - 1 and me < op:
+        return "behind"
+    return "normal"
+
+
+def info_cost(g, p, a):
+    """P6, information cost of an action: inking reveals a card (CR 4.2.1.1). Revealing a card that pins down
+    our deck, or a copy of a card we still hold (key pieces), tells a reading opponent more. In score units."""
+    if a[0] != "ink":
+        return 0.0
+    from .decks import DECKS
+    from .opponent import deck_posterior, seen_cards
+    did = g.c(a[1]).def_id
+    seen = seen_cards(g, p)
+    before = deck_posterior(seen, DECKS)
+    after = deck_posterior(seen + [did], DECKS)
+    import math
+    ent = lambda d: -sum(v * math.log(v) for v in d.values() if v > 1e-12)
+    gain = max(0.0, ent(before) - ent(after))          # nats of deck identity given away
+    held = sum(1 for u in g.players[p].hand if u != a[1] and g.c(u).def_id == did)
+    return 1.5 * gain + 0.5 * held
+
+
 class LookaheadPolicy(GreedyPolicy):
     """For the top-K greedy candidates, play out the rest of our turn and the opponent's whole
     next turn (both greedy, opponent's hidden cards sampled), average over a few samples, and
@@ -1303,12 +1388,47 @@ class LookaheadPolicy(GreedyPolicy):
                  crn=True, ready_eval=False, adaptive=2, close=3.0, ink_search=False, mull="duels-hand", duels_lam=0.5,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
-                 opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
+                 opp_model=True, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
                  beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
-                 clock_int=True, initiative=True, combat=None):
+                 clock_int=True, initiative=True, combat=None, hard=True, endgame_winprob=25.0, match_risk=True,
+                 styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None):
         super().__init__(seed, w, feat)
+        self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
+        # TCG-dynamics additions (doc "Lorcana vs chess, go and poker", 2026-12-08). tcg=True turns on the opt-in ones
+        # with their default strengths, tcg=False turns every one of them off (including the default-on ones).
+        if tcg is not None:
+            if tcg:
+                styles = styles or "pool"
+                reply_k = reply_k or 3
+                hide_info = hide_info or 1.0
+                card_values = True if card_values is None else card_values
+                planner = True
+            else:
+                endgame_winprob, match_risk, styles, reply_k, hide_info, card_values, planner = 0.0, False, None, 0, 0.0, False, False
+        #   endgame_winprob  near the end, rank moves by chance to win (sigmoid(eval/T)) instead of average score (P4)
+        #   match_risk       in a match, look further ahead and play for variance when behind in games or out of time,
+        #                    play safe when ahead and the round is ending (P4/P10; reads self.match_ctx, set by match.py)
+        #   styles           opponent style pool: the rollout opponent is drawn from several play styles, weighted
+        #                    by how well each explains the opponent's moves so far (P5; lorcana/styles.py)
+        #   reply_k          best-response reply: the opponent's next turn in each rollout picks among its top
+        #                    reply_k actions by a one-turn look-ahead instead of one greedy line (P7)
+        #   hide_info        weight of the information cost of inking a card (what it tells the opponent, P6)
+        #   card_values      matchup-aware card values (P11; lorcana/data/card_values.json from tools/card_values.py)
+        #   planner          multi-turn combo planner (P14; lorcana/planner.py)
+        self.endgame_winprob, self.match_risk = endgame_winprob, match_risk
+        self.match_ctx = None
+        self.reply_k, self.hide_info, self.planner = reply_k, hide_info, planner
+        self.styles = None
+        if styles:
+            from .styles import StyleModel
+            self.styles = StyleModel(styles)
+        if card_values:
+            self.w["card_values"] = 1.0 if card_values is True else float(card_values)
+        if planner:
+            self.w["planner"] = 1.0 if planner is True else float(planner)
+        self._wp = 0.0
         self.policy_file = policy_file   # phase 3 policy net: picks the top_k moves to look ahead on instead of the one-step score
         self.beam, self.beam_k, self.beam_depth, self.beam_plans = beam, beam_k, beam_depth, beam_plans   # whole-turn planner (lorcana/planner.py)
         self._plan = None
@@ -1343,7 +1463,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.combat = {"q_risk": 1.0, "chip": 0.5, "clean": 0.5} if combat is None else combat
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
-        self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model
+        self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model (Bayesian hand read; default 2026-12-08)
         self.winprob = winprob              # >0: average win chances (sigmoid(eval/T)) instead of raw scores
         self.plans = plans                  # extra randomized turn plans tried for the best first actions
         self.plan_temp = plan_temp
@@ -1388,6 +1508,12 @@ class LookaheadPolicy(GreedyPolicy):
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
+        if self.hard:
+            # hard rules (lorcana/hardrules.py): take on-board lethal; stop the opponent's lethal with challenges
+            from .hardrules import hard_rule
+            a = hard_rule(g, p, actions, defense=self.lethal_defense)
+            if a is not None:
+                return a
         if self.mtg_ctx:
             self._set_ctx(g, p)
         self._horizon = 0
@@ -1446,10 +1572,23 @@ class LookaheadPolicy(GreedyPolicy):
         # can still win) and, with winprob, it maximises the chance of winning rather than the average
         # score, which favours high-variance lines when behind and safe lines when ahead
         self._horizon = 0
-        if self.desperate and win_prob(evaluate(g, p)) < self.desperate:
+        desperate = self.desperate
+        self._wp = self.winprob
+        safe = False
+        if self.match_risk and self.match_ctx:
+            mode = match_mode(self.match_ctx)
+            if mode == "behind":
+                desperate = max(desperate, 0.35)
+                self._wp = self._wp or self.endgame_winprob or 25.0
+            elif mode == "safe":
+                safe = True
+        if desperate and not safe and win_prob(evaluate(g, p)) < desperate:
             self._horizon = self.desperate_turns
         n_s = self.samples
-        if self.endgame and self._is_endgame(g, p):
+        endgame = self._is_endgame(g, p)
+        if endgame and self.endgame_winprob and not self._wp:
+            self._wp = self.endgame_winprob
+        if self.endgame and endgame:
             # near the end a turn is won or lost on a few sampled futures: two samples are too noisy
             n_s = max(n_s, self.endgame)
             # races to 20 are decided a turn later: see whether we (or they) get there next time round
@@ -1471,8 +1610,16 @@ class LookaheadPolicy(GreedyPolicy):
             from .combat import adjust
             for k, a in enumerate(top):
                 adj = adjust(g, p, a, self.combat)
+                if adj and self._wp:
+                    adj = adj / (4.0 * self._wp)
                 if adj:
                     totals[k] = [x + adj for x in totals[k]]
+        if self.planner:
+            from .planner import plan_bonus
+            for k, a in enumerate(top):
+                b = plan_bonus(g, p, a) * self.w.get("planner", 1.0)
+                if b:
+                    totals[k] = [x + (b / (4.0 * self._wp) if self._wp else b) for x in totals[k]]
         mean = lambda k: sum(totals[k]) / len(totals[k])
         order = sorted(totals, key=mean, reverse=True)
         if self.plans:
@@ -1485,12 +1632,14 @@ class LookaheadPolicy(GreedyPolicy):
                     if sum(alt) > sum(totals[k]):
                         totals[k] = alt
             order = sorted(totals, key=mean, reverse=True)
-        if self.adaptive and len(order) > 1 and mean(order[0]) - mean(order[1]) < self.close:
+        close = self.close / (4.0 * self._wp) if self._wp else self.close   # sigmoid slope at its steepest
+        if self.adaptive and len(order) > 1 and mean(order[0]) - mean(order[1]) < close:
             for k in order[:2]:
                 totals[k] += [self.rollout(g, p, top[k], seeds[s] if self.crn else None)
                               for s in range(n_s, n_s + self.adaptive)]
             order = sorted(order[:2], key=mean, reverse=True) + order[2:]
-        if self.outs and len(order) > 1 and mean(order[0]) <= -9e5:
+        lost = 1e-6 if self._wp else -9e5
+        if self.outs and len(order) > 1 and mean(order[0]) <= lost:
             # every line loses in every sampled future: play to your outs. Keep the opponent below 20 next
             # turn if anything can (their lore + the lore their board can quest for), so we get another draw
             outs = {k: sum(self._outs_score(g, p, top[k], seeds[s] if self.crn else None) for s in range(n_s))
@@ -1613,13 +1762,26 @@ class LookaheadPolicy(GreedyPolicy):
         h = g.clone()
         h.rng = random.Random(rng.random())   # don't replay the real game's future shuffles
         if self.opp_model:
-            determinize_model(h, p, rng)
+            determinize_model(h, p, rng, prior=self.deck_prior, peek="peek_deck" in self.feat)
         else:
             determinize(h, p, rng, read_hand="read_hand" in self.feat, infer_deck="peek_deck" not in self.feat,
                         prior=self.deck_prior)   # deck tracking is on by default (Hayden 2026-12-07)
         greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
         greedy.simulating = True
         h.policies = [greedy, greedy]
+        o = g.opp(p)
+        opp = greedy
+        if self.styles is not None:
+            # P5: the opponent plays one of several styles, drawn by how well each fits what they have done
+            _, sw = self.styles.sample(g, o, rng)
+            if sw:
+                opp = GreedyPolicy(rng.random(), dict(self.w, **sw), tuple(self.feat))
+                opp.simulating = True
+        if self.reply_k:
+            # P7: the opponent's reply searches its own top moves one turn deep (a best response), not one greedy line
+            opp = ReplyPolicy(rng.random(), opp.w, tuple(self.feat), k=self.reply_k)
+            opp.simulating = True
+        h.policies[o] = opp
         mine = greedy
         if noisy:
             mine = NoisyGreedy(rng.random() + noisy, self.w, self.plan_temp, tuple(self.feat))
@@ -1650,7 +1812,7 @@ class LookaheadPolicy(GreedyPolicy):
                 if h.can_ready(u):
                     h.c(u).exerted = False
         v = evaluate(h, p, mover=h.active if self.turn_aware else None)
-        return win_prob(v, self.winprob) if self.winprob else v
+        return win_prob(v, self._wp) if self._wp else v
 
 
 # Porfiry vs Worlds Amber/Steel: win-rate difference (points) with the card in the opening 7,

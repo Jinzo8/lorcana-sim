@@ -1,0 +1,15 @@
+{
+ "_note": "tools/human_model.py: duels.ink opponents' play profile (P12), read by lorcana/styles.py",
+ "games": 25,
+ "turns": 105,
+ "profile": {
+  "quest_share": 0.67,
+  "ink_left": 0.8,
+  "chars": 0.495
+ },
+ "w": {
+  "opp_mult": 1.175,
+  "race": 7.275,
+  "hand": 0.8
+ }
+}

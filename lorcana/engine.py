@@ -64,6 +64,13 @@ class PlayerState:
     # public information for opponent modelling (see ai.OppModel)
     known_hand: set = field(default_factory=set)   # cards in hand the opponent has seen (bounced, returned, revealed)
     unspent_last: int = 0    # ink left unused at the end of this player's last turn
+    # cards put into the inkwell from hand: the rules reveal them first (CR 4.2.1.1), so they are public.
+    # Cards inked by an effect stay hidden (CR 4.2.3.2) and never land here.
+    revealed_ink: set = field(default_factory=set)
+    ink_log: list = field(default_factory=list)     # (turn, def_id, hand size before inking) per ink from hand
+    skipped_ink_last: bool = False   # last turn ended without inking although the hand was not empty
+    mulligan_n: int = -1             # cards put back when altering the opening hand (public count), -1 = not yet
+    turn_stats: list = field(default_factory=list)  # per finished turn: (quests, challenges, characters played, ink left)
     # this-turn counters for card conditions (generic.py)
     played_types: dict = field(default_factory=dict)    # "character"/"action"/"song"/"item"/"location"/"cls:X" -> n
     type_discounts: dict = field(default_factory=dict)  # "item"/"action"/... -> ink off the next one
@@ -80,6 +87,9 @@ class PlayerState:
         q.deck, q.hand, q.play = list(self.deck), list(self.hand), list(self.play)
         q.inkwell, q.discard, q.discounts = list(self.inkwell), list(self.discard), list(self.discounts)
         q.known_hand, q.unspent_last = set(self.known_hand), self.unspent_last
+        q.revealed_ink, q.ink_log = set(self.revealed_ink), list(self.ink_log)
+        q.skipped_ink_last, q.mulligan_n = self.skipped_ink_last, self.mulligan_n
+        q.turn_stats = self.turn_stats   # append-only history: shared between copies, copied on write below
         q.played_types, q.type_discounts = dict(self.played_types), dict(self.type_discounts)
         q.quested_turn, q.challenged_turn = self.quested_turn, self.challenged_turn
         return q
@@ -237,6 +247,8 @@ class Game:
             pl.known_hand.add(uid)      # moved to hand from a public zone: both players know it
         elif zone != "hand":
             pl.known_hand.discard(uid)
+        if c.zone == "inkwell" and zone != "inkwell":
+            pl.revealed_ink.discard(uid)
         for z in ("deck", "hand", "play", "inkwell", "discard"):
             lst = getattr(pl, z)
             if uid in lst:
@@ -472,6 +484,7 @@ class Game:
                 self.draw(p, len(back))
                 self.rng.shuffle(pl.deck)
             self.log(f"P{p} mulligans {len(back)}")
+            pl.mulligan_n = len(back)
             self.opening[p] = {"dealt": [self.c(u).def_id for u in dealt],
                                "bottomed": [self.c(u).def_id for u in back],
                                "kept": [self.c(u).def_id for u in pl.hand]}
@@ -544,6 +557,9 @@ class Game:
         if not self.players[p].inked and self.players[p].turns_taken <= 6:
             self.players[p].missed_ink += 1
         self.players[p].unspent_last = self.ink_available(p)
+        self.players[p].skipped_ink_last = not self.players[p].inked and bool(self.players[p].hand)
+        pl_ = self.players[p]
+        pl_.turn_stats = pl_.turn_stats + [(pl_.quested_turn, pl_.challenged_turn, pl_.chars_played, pl_.unspent_last)]
         end_of_turn(self, p)
         generic = _G
         generic.end_of_turn(self, p)
@@ -758,7 +774,9 @@ class Game:
         if kind == "ink":
             u = act[1]
             self.log(f"inks {self.name(u)}")
+            pl.ink_log.append((self.turn, self.c(u).def_id, len(pl.hand)))
             self.move(u, "inkwell")
+            pl.revealed_ink.add(u)      # revealed to show the inkwell symbol (CR 4.2.1.1)
             pl.inked = True
         elif kind == "play":
             u = act[1]

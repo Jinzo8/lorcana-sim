@@ -1,0 +1,386 @@
+# P0 = Megatron (emerald-ruby-worlds), P1 = Optimus (porfiry), first = megatron
+T0 P0: P0 mulligans 4
+T0 P0: P1 mulligans 3
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Improvise (1i); Retro Evolution Device (3i); Sabotage (3i); The Torn Corner (3i); Max Goof - Karaoke Star (3i); Strike a Good Match (2i); Lyle Tiberius Rourke - Adventurer for Hire (2i)
+T1 P0: inks Strike a Good Match
+T1 P0: plays Improvise for 1
+T1 P0:   Improvise: effect
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 6
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 6, deck 52
+T2 P1:   [board P0] 
+T2 P1:   [hand] Eilonwy - Princess of Llyr (1i); Nick Wilde - Providing Backup (2i); Pluto - Friendly Pooch (1); Nick Wilde - Providing Backup (2i); Judy Hopps - Lead Detective (6i); Higgins - Undercover Officer (1i); Fangmeyer - Icy Officer (5); The Horseman Strikes! (3i)
+T2 P1: inks Eilonwy - Princess of Llyr
+T2 P1: plays Higgins - Undercover Officer for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 4
+T3 P0:   [state P0] lore 0, ink 1, hand 7, deck 51
+T3 P0:   [board P0] 
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T3 P0:   [hand] Retro Evolution Device (3i); Sabotage (3i); The Torn Corner (3i); Max Goof - Karaoke Star (3i); Lyle Tiberius Rourke - Adventurer for Hire (2i); Inner Strength (1i); Malicious, Mean, and Scary (3i)
+T3 P0: inks Inner Strength
+T3 P0: plays Lyle Tiberius Rourke - Adventurer for Hire for 2
+T3 P0:   Lyle Tiberius Rourke - Adventurer for Hire: EYE FOR VALUE
+T3 P0:   P0 discards Sabotage
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 5
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T4 P1:   [state P0] lore 0, ink 2, hand 5, deck 50
+T4 P1:   [board P0] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T4 P1:   [hand] Nick Wilde - Providing Backup (2i); Pluto - Friendly Pooch (1); Nick Wilde - Providing Backup (2i); Judy Hopps - Lead Detective (6i); Fangmeyer - Icy Officer (5); The Horseman Strikes! (3i); Judy Hopps - Day Camp Instructor (2)
+T4 P1: inks The Horseman Strikes!
+T4 P1: quests with Higgins - Undercover Officer (+1, now 1)
+T4 P1: plays Nick Wilde - Providing Backup for 2
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 2
+T5 P0:   [state P0] lore 0, ink 2, hand 6, deck 49
+T5 P0:   [board P0] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T5 P0:   [state P1] lore 1, ink 2, hand 5, deck 51
+T5 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T5 P0:   [hand] Retro Evolution Device (3i); The Torn Corner (3i); Max Goof - Karaoke Star (3i); Malicious, Mean, and Scary (3i); Max Goof - Karaoke Star (3i); Retro Evolution Device (3i)
+T5 P0: inks Retro Evolution Device
+T5 P0: plays Max Goof - Karaoke Star for 3
+T5 P0:   discards Malicious, Mean, and Scary, draws 2
+T5 P0: quests with Lyle Tiberius Rourke - Adventurer for Hire (+1, now 1)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 5
+T6 P1:   [state P1] lore 1, ink 2, hand 6, deck 50
+T6 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T6 P1:   [state P0] lore 1, ink 3, hand 5, deck 47
+T6 P1:   [board P0] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex; Max Goof - Karaoke Star [1/3-0dmg L1]
+T6 P1:   [hand] Pluto - Friendly Pooch (1); Nick Wilde - Providing Backup (2i); Judy Hopps - Lead Detective (6i); Fangmeyer - Icy Officer (5); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4)
+T6 P1: inks Nick Wilde - Providing Backup
+T6 P1: Higgins - Undercover Officer challenges Lyle Tiberius Rourke - Adventurer for Hire: deals 2, takes 2
+T6 P1: Lyle Tiberius Rourke - Adventurer for Hire is banished
+T6 P1: Higgins - Undercover Officer is banished
+T6 P1: plays Pluto - Friendly Pooch for 1
+T6 P1: plays Judy Hopps - Day Camp Instructor for 2
+T6 P1: quests with Nick Wilde - Providing Backup (+1, now 2)
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 1
+T7 P0:   [state P0] lore 1, ink 3, hand 6, deck 46
+T7 P0:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L1]
+T7 P0:   [state P1] lore 2, ink 4, hand 3, deck 49
+T7 P0:   [board P1] Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T7 P0:   [hand] The Torn Corner (3i); Max Goof - Karaoke Star (3i); Retro Evolution Device (3i); Olaf - Snowman of Action (9i); The Torn Corner (3i); Inner Strength (1i)
+T7 P0: inks Retro Evolution Device
+T7 P0: plays Inner Strength for 1
+T7 P0:   Inner Strength: effect
+T7 P0: plays Max Goof - Karaoke Star for 3
+T7 P0:   discards Another Tale to Spin, draws 2
+T7 P0: Max Goof - Karaoke Star challenges Nick Wilde - Providing Backup: deals 2, takes 3
+T7 P0: Max Goof - Karaoke Star is banished
+T7 P0: Nick Wilde - Providing Backup is banished
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 0/4, inked=True, hand 5, inkable in hand 4
+T8 P1:   [state P1] lore 2, ink 4, hand 4, deck 48
+T8 P1:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T8 P1:   [state P0] lore 1, ink 4, hand 5, deck 43
+T8 P1:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L1]
+T8 P1:   [hand] Judy Hopps - Lead Detective (6i); Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4); Judy Hopps - On the Case (3i)
+T8 P1: inks Judy Hopps - On the Case
+T8 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T8 P1: plays Fangmeyer - Icy Officer for 5
+T8 P1:   returns Nick Wilde - Providing Backup to hand
+T8 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 4)
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 2
+T9 P0:   [state P0] lore 1, ink 4, hand 6, deck 42
+T9 P0:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L1]
+T9 P0:   [state P1] lore 4, ink 5, hand 3, deck 48
+T9 P0:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T9 P0:   [hand] The Torn Corner (3i); Olaf - Snowman of Action (9i); The Torn Corner (3i); The Leviathan - Guardian of Atlantis (10); Improvise (1i); Strange Things (4i)
+T9 P0: plays Olaf - Snowman of Action for 4
+T9 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T9 P0: inks Strange Things
+T9 P0: plays Improvise for 1
+T9 P0:   Improvise: effect
+T9 P0: Max Goof - Karaoke Star challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
+T9 P0: Judy Hopps - Day Camp Instructor is banished
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 4, inkable in hand 3
+T10 P1:   [state P1] lore 2, ink 5, hand 4, deck 47
+T10 P1:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T10 P1:   [state P0] lore 1, ink 5, hand 4, deck 41
+T10 P1:   [board P0] Max Goof - Karaoke Star [1/3-2dmg L1]*ex; Olaf - Snowman of Action [4/4-0dmg L2]
+T10 P1:   [hand] Judy Hopps - Lead Detective (6i); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Providing Backup (2i); Eilonwy - Princess of Llyr (1i)
+T10 P1: inks Eilonwy - Princess of Llyr
+T10 P1: plays Nick Wilde - Providing Backup for 2
+T10 P1: plays Nick Wilde - Toy Drive Officer for 4
+T10 P1: Fangmeyer - Icy Officer challenges Max Goof - Karaoke Star: deals 4, takes 1
+T10 P1: Max Goof - Karaoke Star is banished
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 0/6, inked=True, hand 1, inkable in hand 1
+T11 P0:   [state P0] lore 1, ink 5, hand 5, deck 40
+T11 P0:   [board P0] Olaf - Snowman of Action [4/4-0dmg L2]
+T11 P0:   [state P1] lore 3, ink 6, hand 2, deck 46
+T11 P0:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-1dmg L2]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T11 P0:   [hand] The Torn Corner (3i); The Torn Corner (3i); The Leviathan - Guardian of Atlantis (10); Piercing Attack (2i); Roller Bob - Sid's Toy (3i)
+T11 P0: inks Roller Bob - Sid's Toy
+T11 P0: plays Piercing Attack for 2
+T11 P0:   Piercing Attack: Piercing Attack
+T11 P0: Nick Wilde - Providing Backup is banished
+T11 P0: Olaf - Snowman of Action challenges Pluto - Friendly Pooch: deals 4, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0: plays The Torn Corner for 3
+T11 P0: The Torn Corner: Fond Memories
+T11 P0:   The Torn Corner: Fond Memories
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 0/6, inked=True, hand 3, inkable in hand 2
+T12 P1:   [state P1] lore 3, ink 6, hand 3, deck 45
+T12 P1:   [board P1] Fangmeyer - Icy Officer [4/4-1dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T12 P1:   [state P0] lore 1, ink 6, hand 3, deck 39
+T12 P1:   [board P0] Olaf - Snowman of Action [4/4-0dmg L2]*ex; The Torn Corner (item)*ex
+T12 P1:   [hand] Judy Hopps - Lead Detective (6i); Bagheera - Cautious Explorer (3i); Judy Hopps - Uncovering Clues (4i)
+T12 P1: plays Judy Hopps - Lead Detective for 6
+T12 P1: Fangmeyer - Icy Officer challenges Olaf - Snowman of Action: deals 4, takes 2
+T12 P1: Olaf - Snowman of Action is banished
+T12 P1:   [left] ink:Bagheera - Cautious Explorer; ink:Judy Hopps - Uncovering Clues; quest:Nick Wilde - Toy Drive Officer
+T12 P1:   [end] unspent ink 0/6, inked=False, hand 2, inkable in hand 2
+T13 P0:   [state P0] lore 1, ink 6, hand 4, deck 38
+T13 P0:   [board P0] The Torn Corner (item)
+T13 P0:   [state P1] lore 3, ink 6, hand 2, deck 45
+T13 P0:   [board P1] Fangmeyer - Icy Officer [4/4-3dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T13 P0:   [hand] The Torn Corner (3i); The Leviathan - Guardian of Atlantis (10); Tod - Clever Fox (3i); Olaf - Snowman of Action (9i)
+T13 P0: inks Tod - Clever Fox
+T13 P0: The Torn Corner: Fond Memories
+T13 P0:   The Torn Corner: Fond Memories
+T13 P0: plays Olaf - Snowman of Action for 2
+T13 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T13 P0: plays The Torn Corner for 3
+T13 P0: The Torn Corner: Fond Memories
+T13 P0:   The Torn Corner: Fond Memories
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 0/7, inked=True, hand 3, inkable in hand 2
+T14 P1:   [state P1] lore 1, ink 6, hand 3, deck 44
+T14 P1:   [board P1] Fangmeyer - Icy Officer [4/4-3dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T14 P1:   [state P0] lore 1, ink 7, hand 3, deck 36
+T14 P1:   [board P0] The Torn Corner (item)*ex; Olaf - Snowman of Action [4/4-0dmg L2]; The Torn Corner (item)*ex
+T14 P1:   [hand] Bagheera - Cautious Explorer (3i); Judy Hopps - Uncovering Clues (4i); Nick Wilde - Toy Drive Officer (4)
+T14 P1: plays Judy Hopps - Uncovering Clues for 4
+T14 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 2)
+T14 P1: quests with Fangmeyer - Icy Officer (+2, now 4)
+T14 P1: quests with Judy Hopps - Lead Detective (+2, now 6)
+T14 P1:   [left] ink:Bagheera - Cautious Explorer; ink:Judy Hopps - Lead Detective
+T14 P1:   [end] unspent ink 2/6, inked=False, hand 3, inkable in hand 2
+T15 P0:   [state P0] lore 1, ink 7, hand 4, deck 35
+T15 P0:   [board P0] The Torn Corner (item); Olaf - Snowman of Action [4/4-0dmg L2]; The Torn Corner (item)
+T15 P0:   [state P1] lore 6, ink 6, hand 3, deck 43
+T15 P0:   [board P1] Fangmeyer - Icy Officer [4/4-3dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T15 P0:   [hand] The Leviathan - Guardian of Atlantis (10); Lyle Tiberius Rourke - Adventurer for Hire (2i); Malicious, Mean, and Scary (3i); Strike a Good Match (2i)
+T15 P0: Olaf - Snowman of Action challenges Nick Wilde - Toy Drive Officer: deals 4, takes 2
+T15 P0: Nick Wilde - Toy Drive Officer is banished
+T15 P0: inks Strike a Good Match
+T15 P0: plays Malicious, Mean, and Scary for 3
+T15 P0: Fangmeyer - Icy Officer is banished
+T15 P0: The Torn Corner: Fond Memories
+T15 P0:   The Torn Corner: Fond Memories
+T15 P0: plays Lyle Tiberius Rourke - Adventurer for Hire for 2
+T15 P0:   Lyle Tiberius Rourke - Adventurer for Hire: EYE FOR VALUE
+T15 P0:   P0 discards Rivera Family Photo
+T15 P0:   [left] 
+T15 P0:   [end] unspent ink 2/8, inked=True, hand 2, inkable in hand 1
+T15 P0:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T16 P1:   [state P1] lore 5, ink 6, hand 4, deck 42
+T16 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Judy Hopps - Uncovering Clues [3/3-1dmg L1]
+T16 P1:   [state P0] lore 1, ink 8, hand 2, deck 33
+T16 P1:   [board P0] The Torn Corner (item)*ex; Olaf - Snowman of Action [4/4-2dmg L2]*ex; The Torn Corner (item); Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T16 P1:   [hand] Bagheera - Cautious Explorer (3i); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Lead Detective (6i); Judy Hopps - Lead Detective (6i)
+T16 P1: inks Bagheera - Cautious Explorer
+T16 P1: Judy Hopps - Uncovering Clues challenges Olaf - Snowman of Action: deals 3, takes 2
+T16 P1: Olaf - Snowman of Action is banished
+T16 P1: Judy Hopps - Uncovering Clues is banished
+T16 P1: plays Judy Hopps - Lead Detective for 6
+T16 P1: quests with Judy Hopps - Lead Detective (+2, now 7)
+T16 P1:   [left] 
+T16 P1:   [end] unspent ink 1/7, inked=True, hand 2, inkable in hand 1
+T17 P0:   [state P0] lore 1, ink 8, hand 3, deck 32
+T17 P0:   [board P0] The Torn Corner (item); The Torn Corner (item); Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T17 P0:   [state P1] lore 7, ink 7, hand 2, deck 42
+T17 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T17 P0:   [hand] The Leviathan - Guardian of Atlantis (10); Strange Things (4i); The Torn Corner (3i)
+T17 P0: quests with Lyle Tiberius Rourke - Adventurer for Hire (+1, now 2)
+T17 P0: inks The Torn Corner
+T17 P0: The Torn Corner: Fond Memories
+T17 P0:   The Torn Corner: Fond Memories
+T17 P0: The Torn Corner: Fond Memories
+T17 P0:   The Torn Corner: Fond Memories
+T17 P0: plays Strange Things for 4
+T17 P0:   Strange Things: effect
+T17 P0: plays Inner Strength for 1
+T17 P0:   Inner Strength: effect
+T17 P0: plays Piercing Attack for 2
+T17 P0:   Piercing Attack: Piercing Attack
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 0/9, inked=True, hand 3, inkable in hand 2
+T17 P0:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T18 P1:   [state P1] lore 6, ink 7, hand 3, deck 41
+T18 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Judy Hopps - Lead Detective [6/4-2dmg L2]
+T18 P1:   [state P0] lore 2, ink 9, hand 3, deck 28
+T18 P1:   [board P0] The Torn Corner (item)*ex; The Torn Corner (item)*ex; Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex
+T18 P1:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - Lead Detective (6i); Judy Hopps - Helpful Officer (1i)
+T18 P1: plays Nick Wilde - Toy Drive Officer for 4
+T18 P1: Judy Hopps - Lead Detective challenges Lyle Tiberius Rourke - Adventurer for Hire: deals 6, takes 0
+T18 P1: Lyle Tiberius Rourke - Adventurer for Hire is banished
+T18 P1: plays Judy Hopps - Helpful Officer for 1
+T18 P1:   [left] ink:Judy Hopps - Lead Detective
+T18 P1:   [end] unspent ink 2/7, inked=False, hand 1, inkable in hand 1
+T19 P0:   [state P0] lore 2, ink 9, hand 4, deck 27
+T19 P0:   [board P0] The Torn Corner (item); The Torn Corner (item)
+T19 P0:   [state P1] lore 6, ink 7, hand 2, deck 40
+T19 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T19 P0:   [hand] The Leviathan - Guardian of Atlantis (10); Improvise (1i); Max Goof - Karaoke Star (3i); Rivera Family Photo (1i)
+T19 P0: inks Improvise
+T19 P0: plays The Leviathan - Guardian of Atlantis for 10
+T19 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T19 P0:   [left] 
+T19 P0:   [end] unspent ink 0/10, inked=True, hand 2, inkable in hand 2
+T20 P1:   [state P1] lore 6, ink 7, hand 3, deck 39
+T20 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T20 P1:   [state P0] lore 2, ink 10, hand 2, deck 27
+T20 P1:   [board P0] The Torn Corner (item); The Torn Corner (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T20 P1:   [hand] Judy Hopps - Lead Detective (6i); Fangmeyer - Icy Officer (5); Daisy Duck - Ghost Finder (2i)
+T20 P1: plays Fangmeyer - Icy Officer for 5
+T20 P1:   returns Fangmeyer - Icy Officer to hand
+T20 P1: plays Daisy Duck - Ghost Finder for 2
+T20 P1: quests with Judy Hopps - Helpful Officer (+1, now 7)
+T20 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 8)
+T20 P1: quests with Judy Hopps - Lead Detective (+2, now 10)
+T20 P1: quests with Judy Hopps - Lead Detective (+2, now 12)
+T20 P1:   [left] ink:Judy Hopps - Lead Detective
+T20 P1:   [end] unspent ink 0/7, inked=False, hand 2, inkable in hand 1
+T21 P0:   [state P0] lore 2, ink 10, hand 3, deck 26
+T21 P0:   [board P0] The Torn Corner (item); The Torn Corner (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T21 P0:   [state P1] lore 12, ink 7, hand 3, deck 38
+T21 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
+T21 P0:   [hand] Max Goof - Karaoke Star (3i); Rivera Family Photo (1i); Improvise (1i)
+T21 P0: inks Rivera Family Photo
+T21 P0: plays Max Goof - Karaoke Star for 3
+T21 P0: plays Improvise for 1
+T21 P0:   Improvise: effect
+T21 P0: The Leviathan - Guardian of Atlantis challenges Judy Hopps - Lead Detective: deals 10, takes 6
+T21 P0: Judy Hopps - Lead Detective is banished
+T21 P0: The Torn Corner: Fond Memories
+T21 P0:   The Torn Corner: Fond Memories
+T21 P0: The Torn Corner: Fond Memories
+T21 P0:   The Torn Corner: Fond Memories
+T21 P0: plays Roller Bob - Sid's Toy for 3
+T21 P0:   Roller Bob - Sid's Toy: TIME TO MOVE
+T21 P0: plays Olaf - Snowman of Action for 0
+T21 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T21 P0: Roller Bob - Sid's Toy challenges Nick Wilde - Toy Drive Officer: deals 4, takes 2
+T21 P0: Nick Wilde - Toy Drive Officer is banished
+T21 P0:   [left] 
+T21 P0:   [end] unspent ink 2/11, inked=True, hand 1, inkable in hand 1
+T22 P1:   [state P1] lore 10, ink 7, hand 4, deck 37
+T22 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
+T22 P1:   [state P0] lore 2, ink 11, hand 1, deck 25
+T22 P1:   [board P0] The Torn Corner (item)*ex; The Torn Corner (item)*ex; The Leviathan - Guardian of Atlantis [10/10-6dmg L3]*ex; Max Goof - Karaoke Star [1/3-0dmg L1]; Roller Bob - Sid's Toy [4/3-2dmg L1]*ex; Olaf - Snowman of Action [4/4-0dmg L2]
+T22 P1:   [hand] Judy Hopps - Lead Detective (6i); Fangmeyer - Icy Officer (5); Judy Hopps - Always Vigilant (4i); Judy Hopps - Always Vigilant (4i)
+T22 P1: Judy Hopps - Lead Detective challenges Roller Bob - Sid's Toy: deals 6, takes 2
+T22 P1: Roller Bob - Sid's Toy is banished
+T22 P1: Fangmeyer - Icy Officer challenges The Leviathan - Guardian of Atlantis: deals 4, takes 8
+T22 P1: The Leviathan - Guardian of Atlantis is banished
+T22 P1: Fangmeyer - Icy Officer is banished
+T22 P1: plays Fangmeyer - Icy Officer for 5
+T22 P1:   returns Judy Hopps - Lead Detective to hand
+T22 P1: quests with Judy Hopps - Helpful Officer (+1, now 11)
+T22 P1: quests with Daisy Duck - Ghost Finder (+1, now 12)
+T22 P1: shifts Judy Hopps - Always Vigilant onto Judy Hopps - Helpful Officer for 2
+T22 P1: Olaf - Snowman of Action is banished
+T22 P1:   [left] ink:Judy Hopps - Always Vigilant; ink:Judy Hopps - Lead Detective
+T22 P1:   [end] unspent ink 0/7, inked=False, hand 3, inkable in hand 3
+T23 P0:   [state P0] lore 2, ink 11, hand 2, deck 24
+T23 P0:   [board P0] The Torn Corner (item); The Torn Corner (item); Max Goof - Karaoke Star [1/3-0dmg L1]
+T23 P0:   [state P1] lore 12, ink 7, hand 3, deck 37
+T23 P0:   [board P1] Judy Hopps - Lead Detective [6/4-3dmg L2]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T23 P0:   [hand] Prince Phillip - Vanquisher of Foes (9i); Strike a Good Match (2i)
+T23 P0: Max Goof - Karaoke Star challenges Daisy Duck - Ghost Finder: deals 1, takes 2
+T23 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T23 P0: Judy Hopps - Lead Detective is banished
+T23 P0: Daisy Duck - Ghost Finder is banished
+T23 P0: The Torn Corner: Fond Memories
+T23 P0:   The Torn Corner: Fond Memories
+T23 P0: inks Retro Evolution Device
+T23 P0: The Torn Corner: Fond Memories
+T23 P0:   The Torn Corner: Fond Memories
+T23 P0:   [left] 
+T23 P0:   [end] unspent ink 1/12, inked=True, hand 2, inkable in hand 2
+T24 P1:   [state P1] lore 12, ink 7, hand 4, deck 36
+T24 P1:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T24 P1:   [state P0] lore 2, ink 12, hand 2, deck 22
+T24 P1:   [board P0] The Torn Corner (item)*ex; The Torn Corner (item)*ex; Max Goof - Karaoke Star [1/3-2dmg L1]*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T24 P1:   [hand] Judy Hopps - Lead Detective (6i); Judy Hopps - Always Vigilant (4i); Judy Hopps - Lead Detective (6i); The Horseman Strikes! (3i)
+T24 P1: Judy Hopps - Always Vigilant challenges Max Goof - Karaoke Star: deals 4, takes 1
+T24 P1: Max Goof - Karaoke Star is banished
+T24 P1: plays The Horseman Strikes! for 3
+T24 P1: Prince Phillip - Vanquisher of Foes is banished
+T24 P1: quests with Fangmeyer - Icy Officer (+2, now 14)
+T24 P1: shifts Judy Hopps - Lead Detective onto Judy Hopps - Always Vigilant for 4
+T24 P1:   [left] ink:Higgins - Undercover Officer; ink:Judy Hopps - Always Vigilant; ink:Judy Hopps - Lead Detective
+T24 P1:   [end] unspent ink 0/7, inked=False, hand 3, inkable in hand 3
+T25 P0:   [state P0] lore 2, ink 12, hand 3, deck 21
+T25 P0:   [board P0] The Torn Corner (item); The Torn Corner (item)
+T25 P0:   [state P1] lore 14, ink 7, hand 3, deck 35
+T25 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex
+T25 P0:   [hand] Strike a Good Match (2i); Strike a Good Match (2i); Retro Evolution Device (3i)
+T25 P0: The Torn Corner: Fond Memories
+T25 P0:   The Torn Corner: Fond Memories
+T25 P0: The Torn Corner: Fond Memories
+T25 P0:   The Torn Corner: Fond Memories
+T25 P0: inks Malicious, Mean, and Scary
+T25 P0: plays Another Tale to Spin for 2
+T25 P0:   Another Tale to Spin: effect
+T25 P0: plays The Leviathan - Guardian of Atlantis for 10
+T25 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T25 P0:   [left] 
+T25 P0:   [end] unspent ink 0/13, inked=True, hand 3, inkable in hand 3
+T26 P1:   [state P1] lore 14, ink 7, hand 4, deck 34
+T26 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T26 P1:   [state P0] lore 2, ink 13, hand 3, deck 18
+T26 P1:   [board P0] The Torn Corner (item)*ex; The Torn Corner (item)*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T26 P1:   [hand] Judy Hopps - Always Vigilant (4i); Judy Hopps - Lead Detective (6i); Higgins - Undercover Officer (1i); Elisa Maza - Hardworking Detective (4i)
+T26 P1: plays Elisa Maza - Hardworking Detective for 4
+T26 P1:   P0 discards Retro Evolution Device
+T26 P1: plays Judy Hopps - Always Vigilant for 4
+T26 P1: The Leviathan - Guardian of Atlantis is banished
+T26 P1: quests with Fangmeyer - Icy Officer (+2, now 16)
+T26 P1: quests with Judy Hopps - Lead Detective (+2, now 18)
+T26 P1:   [left] ink:Higgins - Undercover Officer; ink:Judy Hopps - Lead Detective
+T26 P1:   [end] unspent ink 0/7, inked=False, hand 2, inkable in hand 2
+T27 P0:   [state P0] lore 2, ink 13, hand 3, deck 17
+T27 P0:   [board P0] The Torn Corner (item); The Torn Corner (item)
+T27 P0:   [state P1] lore 18, ink 7, hand 2, deck 34
+T27 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T27 P0:   [hand] Strike a Good Match (2i); Strike a Good Match (2i); Tod - Clever Fox (3i)
+T27 P0: inks Strike a Good Match
+T27 P0: The Torn Corner: Fond Memories
+T27 P0:   The Torn Corner: Fond Memories
+T27 P0: plays Strike a Good Match for 2
+T27 P0:   discards Prince Phillip - Vanquisher of Foes
+T27 P0: plays The Leviathan - Guardian of Atlantis for 10
+T27 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T27 P0: Judy Hopps - Lead Detective is banished
+T27 P0: Fangmeyer - Icy Officer is banished
+T27 P0: The Torn Corner: Fond Memories
+T27 P0:   The Torn Corner: Fond Memories
+T27 P0:   [left] 
+T27 P0:   [end] unspent ink 0/14, inked=True, hand 3, inkable in hand 3
+T28 P1:   [state P1] lore 18, ink 7, hand 3, deck 33
+T28 P1:   [board P1] Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T28 P1:   [state P0] lore 2, ink 14, hand 3, deck 13
+T28 P1:   [board P0] The Torn Corner (item)*ex; The Torn Corner (item)*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T28 P1:   [hand] Judy Hopps - Lead Detective (6i); Higgins - Undercover Officer (1i); Higgins - Undercover Officer (1i)
+T28 P1: plays Judy Hopps - Lead Detective for 6
+T28 P1: quests with Elisa Maza - Hardworking Detective (+1, now 19)
+T28 P1: quests with Judy Hopps - Always Vigilant (+1, now 20)
+T28 P1: GAME OVER: P1 wins

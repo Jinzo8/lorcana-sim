@@ -1,0 +1,253 @@
+# P0 = Megatron (porfiry), P1 = Optimus (porfiry-v1), first = megatron
+T0 P0: P0 mulligans 4
+T0 P0: P1 mulligans 0
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Higgins - Undercover Officer (1i); Judy Hopps - Uncovering Clues (4i); Eilonwy - Princess of Llyr (1i); The Horseman Strikes! (3i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Helpful Officer (1i)
+T1 P0: inks The Horseman Strikes!
+T1 P0: plays Higgins - Undercover Officer for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 3
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]
+T2 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Hamm - Piggy Bank (2i); Daisy Duck - Ghost Finder (2i); The Horseman Strikes! (3i); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); Judy Hopps - Helpful Officer (1i); Judy Hopps - On the Case (3i)
+T2 P1: inks The Horseman Strikes!
+T2 P1: plays Judy Hopps - Helpful Officer for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 5
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T3 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Uncovering Clues (4i); Eilonwy - Princess of Llyr (1i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Helpful Officer (1i); Judy Hopps - Always Vigilant (4i)
+T3 P0: inks Judy Hopps - Uncovering Clues
+T3 P0: plays Eilonwy - Princess of Llyr for 1
+T3 P0: quests with Higgins - Undercover Officer (+1, now 1)
+T3 P0: plays Judy Hopps - Helpful Officer for 1
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 3, inkable in hand 1
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T4 P1:   [state P0] lore 1, ink 2, hand 3, deck 52
+T4 P1:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Eilonwy - Princess of Llyr [2/1-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T4 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Hamm - Piggy Bank (2i); Daisy Duck - Ghost Finder (2i); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); Judy Hopps - On the Case (3i); The Horseman Strikes! (3i)
+T4 P1: inks The Horseman Strikes!
+T4 P1: plays Daisy Duck - Ghost Finder for 2
+T4 P1:   [left] challenge:Judy Hopps - Helpful Officer; quest:Judy Hopps - Helpful Officer
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 4
+T5 P0:   [state P0] lore 1, ink 2, hand 4, deck 51
+T5 P0:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]; Eilonwy - Princess of Llyr [2/1-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 5, deck 51
+T5 P0:   [board P1] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
+T5 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Always Vigilant (4i); Judy Hopps - Helpful Officer (1i)
+T5 P0: plays Judy Hopps - Helpful Officer for 1
+T5 P0: quests with Higgins - Undercover Officer (+1, now 2)
+T5 P0: quests with Eilonwy - Princess of Llyr (+1, now 3)
+T5 P0: inks Judy Hopps - Always Vigilant
+T5 P0: plays Judy Hopps - Day Camp Instructor for 2
+T5 P0: quests with Judy Hopps - Helpful Officer (+1, now 4)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/4, inked=True, hand 1, inkable in hand 0
+T6 P1:   [state P1] lore 0, ink 2, hand 6, deck 50
+T6 P1:   [board P1] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
+T6 P1:   [state P0] lore 4, ink 4, hand 1, deck 50
+T6 P1:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Eilonwy - Princess of Llyr [2/1-0dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T6 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Hamm - Piggy Bank (2i); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); Judy Hopps - On the Case (3i); Mowgli - Man Cub (2i)
+T6 P1: inks Mowgli - Man Cub
+T6 P1: Daisy Duck - Ghost Finder challenges Higgins - Undercover Officer: deals 2, takes 2
+T6 P1: Higgins - Undercover Officer is banished
+T6 P1: plays Judy Hopps - On the Case for 3
+T6 P1: quests with Judy Hopps - Helpful Officer (+1, now 1)
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 3
+T7 P0:   [state P0] lore 4, ink 4, hand 2, deck 49
+T7 P0:   [board P0] Eilonwy - Princess of Llyr [2/1-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T7 P0:   [state P1] lore 1, ink 3, hand 4, deck 50
+T7 P0:   [board P1] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-2dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]
+T7 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Always Vigilant (4i)
+T7 P0: shifts Judy Hopps - Always Vigilant onto Judy Hopps - Helpful Officer for 2
+T7 P0: Eilonwy - Princess of Llyr challenges Judy Hopps - Helpful Officer: deals 2, takes 2
+T7 P0: Eilonwy - Princess of Llyr is banished
+T7 P0: Judy Hopps - Helpful Officer is banished
+T7 P0: Judy Hopps - Always Vigilant challenges Daisy Duck - Ghost Finder: deals 4, takes 2
+T7 P0: Daisy Duck - Ghost Finder is banished
+T7 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 5)
+T7 P0: plays Judy Hopps - Day Camp Instructor for 2
+T7 P0: quests with Judy Hopps - Helpful Officer (+1, now 6)
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 0/5, inked=False, hand 0, inkable in hand 0
+T8 P1:   [state P1] lore 1, ink 3, hand 5, deck 49
+T8 P1:   [board P1] Judy Hopps - On the Case [4/3-0dmg L1]
+T8 P1:   [state P0] lore 6, ink 5, hand 0, deck 48
+T8 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-2dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T8 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Hamm - Piggy Bank (2i); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); The Horseman Strikes! (3i)
+T8 P1: inks The Horseman Strikes!
+T8 P1: Judy Hopps - On the Case challenges Judy Hopps - Day Camp Instructor: deals 4, takes 2
+T8 P1: Judy Hopps - Day Camp Instructor is banished
+T8 P1: plays Hamm - Piggy Bank for 2
+T8 P1: plays Judy Hopps - Day Camp Instructor for 2
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/5, inked=True, hand 2, inkable in hand 2
+T9 P0:   [state P0] lore 6, ink 5, hand 1, deck 47
+T9 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Always Vigilant [4/4-2dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T9 P0:   [state P1] lore 1, ink 5, hand 2, deck 48
+T9 P0:   [board P1] Judy Hopps - On the Case [4/3-2dmg L1]*ex; Hamm - Piggy Bank [2/3-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T9 P0:   [hand] Judy Hopps - Lead Detective (6i)
+T9 P0: shifts Judy Hopps - Lead Detective onto Judy Hopps - Helpful Officer for 4
+T9 P0: Judy Hopps - Day Camp Instructor challenges Judy Hopps - On the Case: deals 2, takes 2
+T9 P0: Judy Hopps - Day Camp Instructor is banished
+T9 P0: Judy Hopps - On the Case is banished
+T9 P0: quests with Judy Hopps - Lead Detective (+2, now 8)
+T9 P0:   [left] quest:Judy Hopps - Always Vigilant
+T9 P0:   [end] unspent ink 1/5, inked=False, hand 0, inkable in hand 0
+T10 P1:   [state P1] lore 1, ink 5, hand 3, deck 47
+T10 P1:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T10 P1:   [state P0] lore 8, ink 5, hand 0, deck 47
+T10 P1:   [board P0] Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Judy Hopps - Always Vigilant [4/4-2dmg L1]
+T10 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Nick Wilde - Providing Backup (2i); Judy Hopps - Helpful Officer (1i)
+T10 P1: plays Judy Hopps - Uncovering Clues for 4
+T10 P1: plays Judy Hopps - Helpful Officer for 1
+T10 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 2)
+T10 P1: Hamm - Piggy Bank challenges Judy Hopps - Lead Detective: deals 4, takes 6
+T10 P1: Judy Hopps - Lead Detective is banished
+T10 P1: Hamm - Piggy Bank is banished
+T10 P1:   [left] ink:Nick Wilde - Providing Backup
+T10 P1:   [end] unspent ink 0/5, inked=False, hand 2, inkable in hand 1
+T11 P0:   [state P0] lore 8, ink 5, hand 1, deck 46
+T11 P0:   [board P0] Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T11 P0:   [state P1] lore 2, ink 5, hand 2, deck 46
+T11 P0:   [board P1] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T11 P0:   [hand] Judy Hopps - On the Case (3i)
+T11 P0: plays Judy Hopps - On the Case for 3
+T11 P0: Judy Hopps - Always Vigilant challenges Judy Hopps - Day Camp Instructor: deals 4, takes 2
+T11 P0: Judy Hopps - Day Camp Instructor is banished
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 2/5, inked=False, hand 0, inkable in hand 0
+T12 P1:   [state P1] lore 2, ink 5, hand 3, deck 45
+T12 P1:   [board P1] Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T12 P1:   [state P0] lore 8, ink 5, hand 0, deck 46
+T12 P1:   [board P0] Judy Hopps - Always Vigilant [4/4-2dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]
+T12 P1:   [hand] Nick Wilde - Providing Backup (2i); Fangmeyer - Icy Officer (5); Gaston - Superior Archer (5i)
+T12 P1: Judy Hopps - Helpful Officer challenges Judy Hopps - Always Vigilant: deals 2, takes 4
+T12 P1: Judy Hopps - Always Vigilant is banished
+T12 P1: Judy Hopps - Helpful Officer is banished
+T12 P1: plays Fangmeyer - Icy Officer for 5
+T12 P1:   returns Judy Hopps - On the Case to hand
+T12 P1: quests with Judy Hopps - Uncovering Clues (+1, now 3)
+T12 P1: inks Nick Wilde - Providing Backup
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 1/6, inked=True, hand 3, inkable in hand 3
+T13 P0:   [state P0] lore 8, ink 5, hand 1, deck 45
+T13 P0:   [board P0] Judy Hopps - On the Case [4/3-0dmg L1]
+T13 P0:   [state P1] lore 3, ink 6, hand 3, deck 44
+T13 P0:   [board P1] Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T13 P0:   [hand] Judy Hopps - Uncovering Clues (4i)
+T13 P0: plays Judy Hopps - Uncovering Clues for 4
+T13 P0: Judy Hopps - On the Case challenges Judy Hopps - Uncovering Clues: deals 4, takes 3
+T13 P0: Judy Hopps - On the Case is banished
+T13 P0: Judy Hopps - Uncovering Clues is banished
+T13 P0:   [left] ink:Judy Hopps - Lead Detective
+T13 P0:   [end] unspent ink 1/5, inked=False, hand 1, inkable in hand 1
+T14 P1:   [state P1] lore 3, ink 6, hand 4, deck 43
+T14 P1:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]
+T14 P1:   [state P0] lore 8, ink 5, hand 1, deck 44
+T14 P1:   [board P0] Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T14 P1:   [hand] Gaston - Superior Archer (5i); Judy Hopps - On the Case (3i); Judy Hopps - Lead Detective (6i); Fangmeyer - Icy Officer (5)
+T14 P1: inks Judy Hopps - On the Case
+T14 P1: plays Fangmeyer - Icy Officer for 5
+T14 P1:   returns Judy Hopps - Uncovering Clues to hand
+T14 P1: quests with Fangmeyer - Icy Officer (+2, now 5)
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 2/7, inked=True, hand 3, inkable in hand 3
+T15 P0:   [state P0] lore 8, ink 5, hand 2, deck 43
+T15 P0:   [board P0] Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T15 P0:   [state P1] lore 5, ink 7, hand 3, deck 43
+T15 P0:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T15 P0:   [hand] Judy Hopps - Lead Detective (6i); Eilonwy - Princess of Llyr (1i)
+T15 P0: shifts Judy Hopps - Lead Detective onto Judy Hopps - Uncovering Clues for 4
+T15 P0: plays Eilonwy - Princess of Llyr for 1
+T15 P0: Judy Hopps - Lead Detective challenges Fangmeyer - Icy Officer: deals 6, takes 2
+T15 P0: Fangmeyer - Icy Officer is banished
+T15 P0:   [left] 
+T15 P0:   [end] unspent ink 0/5, inked=False, hand 0, inkable in hand 0
+T16 P1:   [state P1] lore 5, ink 7, hand 4, deck 42
+T16 P1:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]
+T16 P1:   [state P0] lore 8, ink 5, hand 0, deck 43
+T16 P1:   [board P0] Judy Hopps - Lead Detective [6/4-2dmg L2]*ex; Eilonwy - Princess of Llyr [2/1-0dmg L1]
+T16 P1:   [hand] Gaston - Superior Archer (5i); Judy Hopps - Lead Detective (6i); Judy Hopps - Uncovering Clues (4i); Nick Wilde - Providing Backup (2i)
+T16 P1: plays Gaston - Superior Archer for 5
+T16 P1: Judy Hopps - Lead Detective is banished
+T16 P1: plays Nick Wilde - Providing Backup for 2
+T16 P1: quests with Fangmeyer - Icy Officer (+2, now 7)
+T16 P1:   [left] ink:Judy Hopps - Lead Detective; ink:Judy Hopps - Uncovering Clues
+T16 P1:   [end] unspent ink 0/7, inked=False, hand 2, inkable in hand 2
+T17 P0:   [state P0] lore 8, ink 5, hand 1, deck 42
+T17 P0:   [board P0] Eilonwy - Princess of Llyr [2/1-0dmg L1]
+T17 P0:   [state P1] lore 7, ink 7, hand 2, deck 42
+T17 P0:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Gaston - Superior Archer [3/4-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T17 P0:   [hand] Fauna - Good-Natured Fairy (1i)
+T17 P0: plays Fauna - Good-Natured Fairy for 1
+T17 P0: quests with Eilonwy - Princess of Llyr (+1, now 9)
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 4/5, inked=False, hand 0, inkable in hand 0
+T18 P1:   [state P1] lore 7, ink 7, hand 3, deck 41
+T18 P1:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]; Gaston - Superior Archer [3/4-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T18 P1:   [state P0] lore 9, ink 5, hand 0, deck 42
+T18 P1:   [board P0] Eilonwy - Princess of Llyr [2/1-0dmg L1]*ex; Fauna - Good-Natured Fairy [2/1-0dmg L1]
+T18 P1:   [hand] Judy Hopps - Lead Detective (6i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - Lead Detective (6i)
+T18 P1: quests with Fangmeyer - Icy Officer (+2, now 9)
+T18 P1: plays Judy Hopps - Lead Detective for 6
+T18 P1: Nick Wilde - Providing Backup challenges Eilonwy - Princess of Llyr: deals 3, takes 0
+T18 P1: Eilonwy - Princess of Llyr is banished
+T18 P1: quests with Gaston - Superior Archer (+1, now 10)
+T18 P1:   [left] ink:Judy Hopps - Lead Detective; ink:Judy Hopps - Uncovering Clues
+T18 P1:   [end] unspent ink 1/7, inked=False, hand 2, inkable in hand 2
+T19 P0:   [state P0] lore 9, ink 5, hand 1, deck 41
+T19 P0:   [board P0] Fauna - Good-Natured Fairy [2/1-0dmg L1]
+T19 P0:   [state P1] lore 10, ink 7, hand 2, deck 41
+T19 P0:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T19 P0:   [hand] Nick Wilde - Toy Drive Officer (4)
+T19 P0: Fauna - Good-Natured Fairy challenges Nick Wilde - Providing Backup: deals 2, takes 3
+T19 P0: Fauna - Good-Natured Fairy is banished
+T19 P0: Nick Wilde - Providing Backup is banished
+T19 P0: plays Nick Wilde - Toy Drive Officer for 4
+T19 P0:   [left] 
+T19 P0:   [end] unspent ink 1/5, inked=False, hand 0, inkable in hand 0
+T20 P1:   [state P1] lore 10, ink 7, hand 3, deck 40
+T20 P1:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]; Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T20 P1:   [state P0] lore 9, ink 5, hand 0, deck 41
+T20 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T20 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Judy Hopps - Lead Detective (6i); Elisa Maza - Hardworking Detective (4i)
+T20 P1: plays Judy Hopps - Uncovering Clues for 4
+T20 P1: quests with Gaston - Superior Archer (+1, now 11)
+T20 P1: quests with Judy Hopps - Lead Detective (+2, now 13)
+T20 P1: quests with Fangmeyer - Icy Officer (+2, now 15)
+T20 P1: plays Judy Hopps - Helpful Officer for 1
+T20 P1:   [left] ink:Elisa Maza - Hardworking Detective; ink:Judy Hopps - Lead Detective
+T20 P1:   [end] unspent ink 2/7, inked=False, hand 2, inkable in hand 2
+T21 P0:   [state P0] lore 9, ink 5, hand 1, deck 40
+T21 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T21 P0:   [state P1] lore 15, ink 7, hand 2, deck 39
+T21 P0:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T21 P0:   [hand] Pluto - Friendly Pooch (1)
+T21 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 10)
+T21 P0: plays Pluto - Friendly Pooch for 1
+T21 P0:   [left] 
+T21 P0:   [end] unspent ink 4/5, inked=False, hand 0, inkable in hand 0
+T22 P1:   [state P1] lore 15, ink 7, hand 3, deck 38
+T22 P1:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]; Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T22 P1:   [state P0] lore 10, ink 5, hand 0, deck 40
+T22 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]
+T22 P1:   [hand] Judy Hopps - Lead Detective (6i); Elisa Maza - Hardworking Detective (4i); Daisy Duck - Ghost Finder (2i)
+T22 P1: Judy Hopps - Lead Detective challenges Nick Wilde - Toy Drive Officer: deals 6, takes 0
+T22 P1: Nick Wilde - Toy Drive Officer is banished
+T22 P1: quests with Fangmeyer - Icy Officer (+2, now 17)
+T22 P1: plays Judy Hopps - Lead Detective for 6
+T22 P1: quests with Judy Hopps - Uncovering Clues (+1, now 18)
+T22 P1: quests with Judy Hopps - Helpful Officer (+1, now 19)
+T22 P1: quests with Gaston - Superior Archer (+1, now 20)
+T22 P1: GAME OVER: P1 wins

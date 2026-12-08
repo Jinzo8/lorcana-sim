@@ -1,0 +1,226 @@
+# P0 = Megatron (porfiry-v1), P1 = Optimus (princess-aggro-worlds), first = megatron
+T0 P0: P0 mulligans 2
+T0 P0: P1 mulligans 3
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Judy Hopps - Uncovering Clues (4i); Judy Hopps - Day Camp Instructor (2); Besties, Assemble! (1i); Judy Hopps - Helpful Officer (1i); Mowgli - Man Cub (2i); Judy Hopps - Lead Detective (6i); Judy Hopps - Uncovering Clues (4i)
+T1 P0: inks Besties, Assemble!
+T1 P0: plays Judy Hopps - Helpful Officer for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 4
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T2 P1:   [hand] Aurora - Holding Court (1i); Pluto - Friendly Pooch (1); Grandmother Willow - Ancient Advisor (2); Aurora - Holding Court (1i); Elinor - Renowned Diplomat (4); Finnick - Tiny Terror (1i); Grandmother Willow - Ancient Advisor (2); Mickey Mouse - Expedition Leader (4i)
+T2 P1: inks Finnick - Tiny Terror
+T2 P1: plays Aurora - Holding Court for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 2
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Aurora - Holding Court [1/2-0dmg L1]
+T3 P0:   [hand] Judy Hopps - Uncovering Clues (4i); Judy Hopps - Day Camp Instructor (2); Mowgli - Man Cub (2i); Judy Hopps - Lead Detective (6i); Judy Hopps - Uncovering Clues (4i); The Horseman Strikes! (3i)
+T3 P0: inks The Horseman Strikes!
+T3 P0: plays Judy Hopps - Day Camp Instructor for 2
+T3 P0:   [left] quest:Judy Hopps - Helpful Officer
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 4, inkable in hand 4
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Aurora - Holding Court [1/2-0dmg L1]
+T4 P1:   [state P0] lore 0, ink 2, hand 4, deck 52
+T4 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T4 P1:   [hand] Pluto - Friendly Pooch (1); Grandmother Willow - Ancient Advisor (2); Aurora - Holding Court (1i); Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Mickey Mouse - Expedition Leader (4i); Mickey Mouse - Best in Town (1i)
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Mickey Mouse - Best in Town for 1
+T4 P1: quests with Aurora - Holding Court (+1, now 1)
+T4 P1:   Aurora - Holding Court: ROYAL WELCOME
+T4 P1: plays Grandmother Willow - Ancient Advisor for 1
+T4 P1: plays Pluto - Friendly Pooch for 0
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 3, inkable in hand 1
+T5 P0:   [state P0] lore 0, ink 2, hand 5, deck 51
+T5 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T5 P0:   [state P1] lore 1, ink 2, hand 3, deck 51
+T5 P0:   [board P1] Aurora - Holding Court [1/2-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T5 P0:   [hand] Judy Hopps - Uncovering Clues (4i); Mowgli - Man Cub (2i); Judy Hopps - Lead Detective (6i); Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5)
+T5 P0: inks Judy Hopps - Uncovering Clues
+T5 P0: Judy Hopps - Day Camp Instructor challenges Aurora - Holding Court: deals 2, takes 1
+T5 P0: Aurora - Holding Court is banished
+T5 P0: plays Mowgli - Man Cub for 2
+T5 P0:   [left] quest:Judy Hopps - Helpful Officer
+T5 P0:   [end] unspent ink 1/3, inked=True, hand 3, inkable in hand 2
+T6 P1:   [state P1] lore 1, ink 2, hand 4, deck 50
+T6 P1:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T6 P1:   [state P0] lore 0, ink 3, hand 3, deck 51
+T6 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]*ex; Mowgli - Man Cub [1/2-0dmg L1]
+T6 P1:   [hand] Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Mickey Mouse - Expedition Leader (4i); Pocahontas - Guiding the Tribe (2i)
+T6 P1: inks Pocahontas - Guiding the Tribe
+T6 P1: Pluto - Friendly Pooch: LOOSE CHANGE
+T6 P1: Grandmother Willow - Ancient Advisor challenges Judy Hopps - Day Camp Instructor: deals 1, takes 2
+T6 P1: Judy Hopps - Day Camp Instructor is banished
+T6 P1: Grandmother Willow - Ancient Advisor is banished
+T6 P1: plays Grandmother Willow - Ancient Advisor for 0
+T6 P1: plays Mickey Mouse - Expedition Leader for 3
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 3)
+T6 P1:   Judy Hopps - Helpful Officer gets -2 strength
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 1, inkable in hand 0
+T7 P0:   [state P0] lore 0, ink 3, hand 4, deck 50
+T7 P0:   [board P0] Judy Hopps - Helpful Officer [0/1-0dmg L1]; Mowgli - Man Cub [1/2-0dmg L1]
+T7 P0:   [state P1] lore 3, ink 3, hand 1, deck 50
+T7 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mickey Mouse - Expedition Leader [2/3-0dmg L2]*ex
+T7 P0:   [hand] Judy Hopps - Lead Detective (6i); Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5); Daisy Duck - Ghost Finder (2i)
+T7 P0: shifts Judy Hopps - Lead Detective onto Judy Hopps - Helpful Officer for 4
+T7 P0: Judy Hopps - Lead Detective challenges Mickey Mouse - Expedition Leader: deals 6, takes 0
+T7 P0: Mickey Mouse - Expedition Leader is banished
+T7 P0: inks Daisy Duck - Ghost Finder
+T7 P0:   [left] challenge:Mowgli - Man Cub; quest:Mowgli - Man Cub
+T7 P0:   [end] unspent ink 1/4, inked=True, hand 2, inkable in hand 1
+T8 P1:   [state P1] lore 3, ink 3, hand 2, deck 49
+T8 P1:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]; Pluto - Friendly Pooch [0/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T8 P1:   [state P0] lore 0, ink 4, hand 2, deck 50
+T8 P1:   [board P0] Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Mowgli - Man Cub [1/2-0dmg L1]
+T8 P1:   [hand] Elinor - Renowned Diplomat (4); Mike Wazowski - Heroic Climber (2)
+T8 P1: plays Elinor - Renowned Diplomat for 3
+T8 P1: Pluto - Friendly Pooch: LOOSE CHANGE
+T8 P1: plays Mike Wazowski - Heroic Climber for 1
+T8 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
+T8 P1: quests with Mickey Mouse - Best in Town (+2, now 6)
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/3, inked=False, hand 1, inkable in hand 0
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [state P0] lore 0, ink 4, hand 3, deck 49
+T9 P0:   [board P0] Judy Hopps - Lead Detective [6/4-1dmg L2]; Mowgli - Man Cub [1/2-0dmg L1]
+T9 P0:   [state P1] lore 7, ink 3, hand 2, deck 47
+T9 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T9 P0:   [hand] Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5); Judy Hopps - Always Vigilant (4i)
+T9 P0: Judy Hopps - Lead Detective challenges Mickey Mouse - Best in Town: deals 6, takes 0
+T9 P0: Mickey Mouse - Best in Town is banished
+T9 P0: quests with Mowgli - Man Cub (+1, now 1)
+T9 P0: inks Judy Hopps - Always Vigilant
+T9 P0: plays Judy Hopps - Uncovering Clues for 4
+T9 P0: plays Judy Hopps - Helpful Officer for 1
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 1/5, inked=True, hand 1, inkable in hand 0
+T10 P1:   [state P1] lore 7, ink 3, hand 3, deck 46
+T10 P1:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T10 P1:   [state P0] lore 1, ink 5, hand 1, deck 48
+T10 P1:   [board P0] Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Mowgli - Man Cub [1/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T10 P1:   [hand] Elinor - Renowned Diplomat (4); Aurora - Holding Court (1i); Mickey Mouse - Best in Town (1i)
+T10 P1: inks Aurora - Holding Court
+T10 P1: Elinor - Renowned Diplomat challenges Mowgli - Man Cub: deals 3, takes 1
+T10 P1: Mowgli - Man Cub is banished
+T10 P1: plays Mickey Mouse - Best in Town for 0
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T10 P1:   P1 takes revealed Nani - Stage Manager
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 9)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 1/4, inked=True, hand 1, inkable in hand 1
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:   [state P0] lore 1, ink 5, hand 2, deck 47
+T11 P0:   [board P0] Judy Hopps - Lead Detective [6/4-2dmg L2]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T11 P0:   [state P1] lore 12, ink 4, hand 3, deck 43
+T11 P0:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-1dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T11 P0:   [hand] Fangmeyer - Icy Officer (5); Hamm - Piggy Bank (2i)
+T11 P0: Judy Hopps - Lead Detective challenges Mike Wazowski - Heroic Climber: deals 6, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T11 P0: Judy Hopps - Uncovering Clues challenges Elinor - Renowned Diplomat: deals 3, takes 1
+T11 P0: Elinor - Renowned Diplomat is banished
+T11 P0: plays Fangmeyer - Icy Officer for 5
+T11 P0:   returns Judy Hopps - Day Camp Instructor to hand
+T11 P0: Judy Hopps - Helpful Officer challenges Grandmother Willow - Ancient Advisor: deals 2, takes 0
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0: inks Hamm - Piggy Bank
+T11 P0: plays Judy Hopps - Day Camp Instructor for 2
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 0/7, inked=True, hand 0, inkable in hand 0
+T12 P1:   [state P1] lore 12, ink 4, hand 4, deck 42
+T12 P1:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T12 P1:   [state P0] lore 1, ink 7, hand 0, deck 46
+T12 P1:   [board P0] Judy Hopps - Lead Detective [6/4-2dmg L2]*ex; Judy Hopps - Uncovering Clues [3/3-1dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T12 P1:   [hand] Nani - Stage Manager (3i); Lionheart - Incumbent Mayor (6i); Mickey Mouse - Expedition Leader (4i); Elinor - Renowned Diplomat (4)
+T12 P1: inks Nani - Stage Manager
+T12 P1: Elinor - Renowned Diplomat challenges Judy Hopps - Uncovering Clues: deals 3, takes 3
+T12 P1: Judy Hopps - Uncovering Clues is banished
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1: quests with Pluto - Friendly Pooch (+1, now 13)
+T12 P1: quests with Mickey Mouse - Best in Town (+2, now 15)
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 2/5, inked=True, hand 2, inkable in hand 2
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1: Judy Hopps - Lead Detective is banished
+T13 P0:   [state P0] lore 1, ink 7, hand 1, deck 45
+T13 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T13 P0:   [state P1] lore 17, ink 5, hand 4, deck 40
+T13 P0:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Elinor - Renowned Diplomat [3/4-3dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T13 P0:   [hand] Nick Wilde - Providing Backup (2i)
+T13 P0: Judy Hopps - Day Camp Instructor challenges Elinor - Renowned Diplomat: deals 2, takes 3
+T13 P0: Judy Hopps - Day Camp Instructor is banished
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: Fangmeyer - Icy Officer challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T13 P0: Mickey Mouse - Best in Town is banished
+T13 P0: Judy Hopps - Helpful Officer challenges Pluto - Friendly Pooch: deals 2, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T13 P0: plays Nick Wilde - Providing Backup for 2
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 6/7, inked=False, hand 0, inkable in hand 0
+T14 P1:   [state P1] lore 17, ink 5, hand 5, deck 39
+T14 P1:   [board P1] Elinor - Renowned Diplomat [3/4-0dmg L1]
+T14 P1:   [state P0] lore 1, ink 7, hand 0, deck 45
+T14 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T14 P1:   [hand] Lionheart - Incumbent Mayor (6i); Mickey Mouse - Expedition Leader (4i); Nani - Stage Manager (3i); Ursula - Deceiver (2i); Ursula - Deceiver (2i)
+T14 P1: inks Ursula - Deceiver
+T14 P1: Elinor - Renowned Diplomat challenges Judy Hopps - Helpful Officer: deals 3, takes 2
+T14 P1: Judy Hopps - Helpful Officer is banished
+T14 P1: plays Lionheart - Incumbent Mayor for 6
+T14 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T14 P1: plays Ursula - Deceiver for 2
+T14 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 0/6, inked=True, hand 2, inkable in hand 2
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:   [state P0] lore 1, ink 7, hand 1, deck 44
+T15 P0:   [board P0] Fangmeyer - Icy Officer [4/4-0dmg L2]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T15 P0:   [state P1] lore 17, ink 6, hand 2, deck 39
+T15 P0:   [board P1] Elinor - Renowned Diplomat [3/4-2dmg L1]*ex; Lionheart - Incumbent Mayor [4/7-0dmg L2]; Ursula - Deceiver [1/3-0dmg L1]
+T15 P0:   [hand] Judy Hopps - Helpful Officer (1i)
+T15 P0: quests with Nick Wilde - Providing Backup (+1, now 2)
+T15 P0: Fangmeyer - Icy Officer challenges Elinor - Renowned Diplomat: deals 7, takes 3
+T15 P0: Elinor - Renowned Diplomat is banished
+T15 P0:   [left] ink:Judy Hopps - Helpful Officer; play:Judy Hopps - Helpful Officer
+T15 P0:   [end] unspent ink 8/7, inked=False, hand 1, inkable in hand 1
+T16 P1:   [state P1] lore 17, ink 6, hand 3, deck 38
+T16 P1:   [board P1] Lionheart - Incumbent Mayor [4/7-0dmg L2]; Ursula - Deceiver [1/3-0dmg L1]
+T16 P1:   [state P0] lore 2, ink 7, hand 1, deck 44
+T16 P1:   [board P0] Fangmeyer - Icy Officer [4/4-3dmg L2]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex
+T16 P1:   [hand] Mickey Mouse - Expedition Leader (4i); Nani - Stage Manager (3i); Thomas - Wide-Eyed Recruit (1i)
+T16 P1: Lionheart - Incumbent Mayor challenges Fangmeyer - Icy Officer: deals 4, takes 4
+T16 P1: Fangmeyer - Icy Officer is banished
+T16 P1: plays Mickey Mouse - Expedition Leader for 4
+T16 P1: plays Thomas - Wide-Eyed Recruit for 1
+T16 P1: quests with Ursula - Deceiver (+1, now 18)
+T16 P1:   [left] ink:Nani - Stage Manager
+T16 P1:   [end] unspent ink 1/6, inked=False, hand 1, inkable in hand 1
+T17 P0:   [state P0] lore 2, ink 7, hand 2, deck 43
+T17 P0:   [board P0] Nick Wilde - Providing Backup [3/2-0dmg L1]
+T17 P0:   [state P1] lore 18, ink 6, hand 1, deck 38
+T17 P0:   [board P1] Lionheart - Incumbent Mayor [4/7-4dmg L2]*ex; Ursula - Deceiver [1/3-0dmg L1]*ex; Mickey Mouse - Expedition Leader [2/3-0dmg L2]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T17 P0:   [hand] Judy Hopps - Helpful Officer (1i); Higgins - Undercover Officer (1i)
+T17 P0: inks Judy Hopps - Helpful Officer
+T17 P0:   [left] challenge:Nick Wilde - Providing Backup; play:Higgins - Undercover Officer; quest:Nick Wilde - Providing Backup
+T17 P0:   [end] unspent ink 9/8, inked=True, hand 1, inkable in hand 1
+T18 P1:   [state P1] lore 18, ink 6, hand 2, deck 37
+T18 P1:   [board P1] Lionheart - Incumbent Mayor [4/7-4dmg L2]; Ursula - Deceiver [1/3-0dmg L1]; Mickey Mouse - Expedition Leader [2/3-0dmg L2]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T18 P1:   [state P0] lore 2, ink 8, hand 1, deck 43
+T18 P1:   [board P0] Nick Wilde - Providing Backup [3/2-0dmg L1]
+T18 P1:   [hand] Nani - Stage Manager (3i); Pocahontas - Peacekeeper (5i)
+T18 P1: quests with Mickey Mouse - Expedition Leader (+2, now 20)
+T18 P1: GAME OVER: P1 wins

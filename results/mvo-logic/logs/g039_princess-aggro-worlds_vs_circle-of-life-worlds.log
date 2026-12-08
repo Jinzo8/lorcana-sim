@@ -1,0 +1,146 @@
+# P0 = Megatron (princess-aggro-worlds), P1 = Optimus (circle-of-life-worlds), first = megatron
+T0 P0: P0 mulligans 2
+T0 P0: P1 mulligans 4
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Aurora - Holding Court (1i); Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Thomas - Wide-Eyed Recruit (1i); Grandmother Willow - Ancient Advisor (2); Nani - Stage Manager (3i); Pocahontas - Guiding the Tribe (2i)
+T1 P0: inks Nani - Stage Manager
+T1 P0: plays Thomas - Wide-Eyed Recruit for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 2
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T2 P1:   [hand] Akood et Emuti (3); Angel - Siren Singer (2i); Tod - Clever Fox (3i); Max Goof - Rebellious Teen (3i); Prince Phillip - Vanquisher of Foes (9i); Meilin Lee - Losing Control (3i); Strike a Good Match (2i); Akood et Emuti (3)
+T2 P1: inks Strike a Good Match
+T2 P1: plays Angel - Siren Singer for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 4
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]
+T3 P0:   [hand] Aurora - Holding Court (1i); Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Pocahontas - Guiding the Tribe (2i); Grandmother Willow - Ancient Advisor (2)
+T3 P0: inks Pocahontas - Guiding the Tribe
+T3 P0: plays Grandmother Willow - Ancient Advisor for 2
+T3 P0: plays Aurora - Holding Court for 0
+T3 P0:   [left] quest:Thomas - Wide-Eyed Recruit
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 3, inkable in hand 0
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Angel - Siren Singer [2/2-0dmg L1]
+T4 P1:   [state P0] lore 0, ink 2, hand 3, deck 52
+T4 P1:   [board P0] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Aurora - Holding Court [1/2-0dmg L1]
+T4 P1:   [hand] Akood et Emuti (3); Tod - Clever Fox (3i); Max Goof - Rebellious Teen (3i); Prince Phillip - Vanquisher of Foes (9i); Meilin Lee - Losing Control (3i); Akood et Emuti (3); Prince Phillip - Vanquisher of Foes (9i)
+T4 P1: sings Akood et Emuti with Angel - Siren Singer
+T4 P1: plays Meilin Lee - Losing Control for 1
+T4 P1: inks Circle of Life
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 1/2, inked=True, hand 6, inkable in hand 4
+T5 P0:   [state P0] lore 0, ink 2, hand 4, deck 51
+T5 P0:   [board P0] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Aurora - Holding Court [1/2-0dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 6, deck 49
+T5 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
+T5 P0:   [hand] Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Ursula - Deceiver (2i)
+T5 P0: plays Grandmother Willow - Ancient Advisor for 1
+T5 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 1)
+T5 P0: quests with Aurora - Holding Court (+1, now 2)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: inks Ursula - Deceiver
+T5 P0: plays Elinor - Renowned Diplomat for 2
+T5 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 1, inkable in hand 0
+T5 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P1:   [state P1] lore 0, ink 2, hand 7, deck 48
+T6 P1:   [board P1] Angel - Siren Singer [2/2-1dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T6 P1:   [state P0] lore 4, ink 3, hand 2, deck 50
+T6 P1:   [board P0] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Aurora - Holding Court [1/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T6 P1:   [hand] Tod - Clever Fox (3i); Max Goof - Rebellious Teen (3i); Prince Phillip - Vanquisher of Foes (9i); Akood et Emuti (3); Prince Phillip - Vanquisher of Foes (9i); Chernabog - Unnatural Force (5); Malicious, Mean, and Scary (3i)
+T6 P1: inks Malicious, Mean, and Scary
+T6 P1: Angel - Siren Singer challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T6 P1: Meilin Lee - Losing Control challenges Aurora - Holding Court: deals 2, takes 1
+T6 P1: Aurora - Holding Court is banished
+T6 P1: plays Max Goof - Rebellious Teen for 3
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 3
+T7 P0:   [state P0] lore 4, ink 3, hand 3, deck 49
+T7 P0:   [board P0] Thomas - Wide-Eyed Recruit [0/4-2dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 5, deck 48
+T7 P0:   [board P1] Angel - Siren Singer [2/2-1dmg L1]*ex; Meilin Lee - Losing Control [2/3-1dmg L1]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]
+T7 P0:   [hand] Elinor - Renowned Diplomat (4); Dale - Ready for His Shot (4i); Lionheart - Incumbent Mayor (6i)
+T7 P0: plays Elinor - Renowned Diplomat for 2
+T7 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 5)
+T7 P0: Elinor - Renowned Diplomat challenges Meilin Lee - Losing Control: deals 3, takes 2
+T7 P0: Meilin Lee - Losing Control is banished
+T7 P0: inks Dale - Ready for His Shot
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T7 P0:   [left] challenge:Grandmother Willow - Ancient Advisor; quest:Grandmother Willow - Ancient Advisor
+T7 P0:   [end] unspent ink 2/4, inked=True, hand 1, inkable in hand 1
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0: Angel - Siren Singer is banished
+T8 P1:   [state P1] lore 0, ink 3, hand 6, deck 47
+T8 P1:   [board P1] Max Goof - Rebellious Teen [2/2-0dmg L1]
+T8 P1:   [state P0] lore 8, ink 4, hand 3, deck 47
+T8 P1:   [board P0] Thomas - Wide-Eyed Recruit [0/4-2dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-2dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T8 P1:   [hand] Tod - Clever Fox (3i); Prince Phillip - Vanquisher of Foes (9i); Akood et Emuti (3); Prince Phillip - Vanquisher of Foes (9i); Chernabog - Unnatural Force (5); Max Goof - Chart Topper (6i)
+T8 P1: inks Tod - Clever Fox
+T8 P1: shifts Max Goof - Chart Topper onto Max Goof - Rebellious Teen for 4
+T8 P1: Max Goof - Chart Topper challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/4, inked=True, hand 4, inkable in hand 2
+T9 P0:   [state P0] lore 8, ink 4, hand 4, deck 46
+T9 P0:   [board P0] Thomas - Wide-Eyed Recruit [0/4-2dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-2dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T9 P0:   [state P1] lore 0, ink 4, hand 4, deck 47
+T9 P0:   [board P1] Max Goof - Chart Topper [4/5-1dmg L2]*ex
+T9 P0:   [hand] Lionheart - Incumbent Mayor (6i); Dale - Ready for His Shot (4i); Mike Wazowski - Heroic Climber (2); Dale - Ready for His Shot (4i)
+T9 P0: inks Dale - Ready for His Shot
+T9 P0: plays Lionheart - Incumbent Mayor for 5
+T9 P0:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T9 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 9)
+T9 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T9 P0: quests with Elinor - Renowned Diplomat (+2, now 12)
+T9 P0: quests with Elinor - Renowned Diplomat (+1, now 13)
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 2, inkable in hand 1
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:   [state P1] lore 0, ink 4, hand 5, deck 46
+T10 P1:   [board P1] Max Goof - Chart Topper [4/5-3dmg L2]
+T10 P1:   [state P0] lore 15, ink 5, hand 4, deck 44
+T10 P1:   [board P0] Thomas - Wide-Eyed Recruit [0/4-2dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-2dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]*ex; Lionheart - Incumbent Mayor [4/7-0dmg L2]*ex
+T10 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Akood et Emuti (3); Prince Phillip - Vanquisher of Foes (9i); Chernabog - Unnatural Force (5); Ursula - Vanessa (2i)
+T10 P1: inks Ursula - Vanessa
+T10 P1: plays Chernabog - Unnatural Force for 5
+T10 P1:   shuffles Lionheart - Incumbent Mayor into P0's deck
+T10 P1:   P0 plays Grandmother Willow - Ancient Advisor from discard for free
+T10 P1: Max Goof - Chart Topper challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T10 P1: Thomas - Wide-Eyed Recruit is banished
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 2
+T11 P0:   [state P0] lore 15, ink 5, hand 5, deck 44
+T11 P0:   [board P0] Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-2dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T11 P0:   [state P1] lore 0, ink 5, hand 3, deck 46
+T11 P0:   [board P1] Max Goof - Chart Topper [4/5-3dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T11 P0:   [hand] Mike Wazowski - Heroic Climber (2); Dale - Ready for His Shot (4i); Grandmother Willow - Ancient Advisor (2); Finnick - Tiny Terror (1i); Ursula - Deceiver (2i)
+T11 P0: inks Dale - Ready for His Shot
+T11 P0: plays Mike Wazowski - Heroic Climber for 0
+T11 P0:   P0 takes revealed Lionheart - Incumbent Mayor
+T11 P0:   P1 takes revealed Angel - Siren Singer
+T11 P0: plays Grandmother Willow - Ancient Advisor for 2
+T11 P0: plays Finnick - Tiny Terror for 0
+T11 P0: plays Ursula - Deceiver for 2
+T11 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T11 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 16)
+T11 P0: quests with Elinor - Renowned Diplomat (+1, now 17)
+T11 P0: quests with Elinor - Renowned Diplomat (+1, now 18)
+T11 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 19)
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 2/6, inked=True, hand 1, inkable in hand 1
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: GAME OVER: P0 wins

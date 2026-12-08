@@ -159,3 +159,32 @@ def context(g, p, prior=None, want=("edge", "wipe", "kill")):
         ctx["kc_me"] = kill_curve(g, p, post=post)     # threat to our characters
         ctx["kc_op"] = my_kill_curve(g, p)            # our threat to theirs
     return ctx
+
+
+# ------------------------------------------------------------------ play or draw (P9)
+_PD_FILE = os.path.join(os.path.dirname(__file__), "data", "play_draw.json")
+_pd_cache = []
+
+# measured going-first edges (win points) when there is no per-matchup table yet (README, 600 Bo3 matches)
+FIRST_EDGE = {"amber-steel-worlds": 22.0, "lilo-stitch-songs": 16.0, "porfiry": 3.0, "circle-of-life-worlds": 1.0}
+
+
+def first_edge(my_deck, opp_deck):
+    """Win points my_deck gains by going first rather than second against opp_deck."""
+    if not _pd_cache:
+        try:
+            with open(_PD_FILE) as f:
+                _pd_cache.append({k: v for k, v in json.load(f).items() if not k.startswith("_")})
+        except (OSError, ValueError):
+            _pd_cache.append({})
+    t = _pd_cache[0]
+    if my_deck in t and opp_deck in t[my_deck]:
+        return t[my_deck][opp_deck]
+    return FIRST_EDGE.get(my_deck, 4.0)
+
+
+def play_or_draw(my_deck, belief):
+    """The choice the loser of a game makes for the next one (tournament rules): "play" or "draw", by the
+    going-first edge averaged over what we believe the opponent plays ({deck: probability})."""
+    edge = sum(w * first_edge(my_deck, d) for d, w in belief.items())
+    return "play" if edge >= 0 else "draw"
