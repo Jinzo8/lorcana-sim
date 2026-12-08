@@ -189,3 +189,30 @@ def test_replay_attack_is_a_challenge():
     a = action_from_duels({"type": "CHALLENGE", "player": 2, "attackerCardId": "1-1", "attackerInstanceId": 5,
                            "defenderCardId": "1-2", "defenderInstanceId": 9})
     assert a["kind"] == "challenge" and a["refs"] == [5, 9] and a["seat"] == 1
+
+
+def test_replay_moves_without_instance_ids_are_checked_by_card_id():
+    """duels.ink API replays name the card but not the instance: the check finds the copy itself."""
+    g = make_game(p0_play=[JUDY, JUDY], p1_play=[POOCH], p0_hand=[POOCH])
+    first = g.players[0].play[0]
+    g.c(first).exerted = True                # only the second Judy can quest
+    second = g.players[0].play[1]
+    before = export_state(g, 0)
+    h = g.clone()
+    h.do(("quest", second))
+    after = export_state(h, 0)
+    quest = {"kind": "quest", "seat": 0, "cards": [JUDY], "refs": [None], "names": ["Judy Hopps"]}
+    assert hg.sim_check(before, quest, after)[0] == "ok"
+    pooch = g.players[0].hand[0]
+    h = g.clone()
+    h.do(next(a for a in h.legal_actions() if a[0] == "play" and a[1] == pooch))
+    play = {"kind": "play", "seat": 0, "cards": [POOCH], "refs": [None], "names": ["Pooch"]}
+    assert hg.sim_check(before, play, export_state(h, 0))[0] == "ok"
+
+
+def test_moves_that_are_not_game_moves_or_name_no_card_are_skipped():
+    g = make_game(p0_play=[JUDY])
+    s = export_state(g, 0)
+    for a in ({"kind": "choose_starting_player", "seat": 0, "cards": [], "refs": []},
+              {"kind": "play", "seat": 0, "cards": [], "refs": []}):
+        assert hg.sim_check(s, a, s)[0] == "skipped"

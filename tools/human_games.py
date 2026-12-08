@@ -23,7 +23,8 @@ and compares lore, boards, inkwells and discards with the position duels.ink sho
              inside an ability, or two moves logged as one)
   illegal    the sim doesn't allow this move here (a rules or mapping bug, or a card the sim doesn't know)
   unmatched  the card or target could not be found in the sim position
-  skipped    not checked (turn ends draw random cards; moves worked out from diffs are not exact)
+  skipped    not checked (turn ends draw random cards; moves worked out from diffs are not exact; moves that
+             name no card, and lobby actions such as choosing who goes first)
 """
 import argparse
 import glob
@@ -44,6 +45,8 @@ GAME_RE = re.compile(r"/(game|spectate)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-
 KINDS = {"ADD_TO_INK": "ink", "PLAY_CARD": "play", "QUEST": "quest", "CHALLENGE": "challenge", "ATTACK": "challenge",
          "END_TURN": "end", "SING": "sing", "SHIFT": "shift", "BOOST": "boost",
          "ACTIVATE_ABILITY": "ability", "MOVE_TO_LOCATION": "move", "MULLIGAN": "mulligan"}
+HAND_MOVES = ("ink", "play", "shift", "sing")
+GAME_MOVES = HAND_MOVES + ("quest", "challenge", "boost", "ability", "move")
 
 
 def short_hash(s):
@@ -382,6 +385,10 @@ def sim_check(before, action, after, seed=0):
     kind = action["kind"]
     if kind in ("end", "mulligan"):
         return "skipped", "turn end / mulligan", []
+    if kind not in GAME_MOVES:
+        return "skipped", "not a game move", []
+    if not action["cards"] or not action["cards"][0]:
+        return "skipped", "the log doesn't name the card", []
     if before.get("phase") not in (None, "main") or before.get("prompt"):
         return "skipped", "position is waiting on a choice", []
     if after.get("prompt"):
@@ -405,34 +412,50 @@ def sim_check(before, action, after, seed=0):
     sim_before = sim_view(g)
     unknown = [c for c in action["cards"] if c and STANDINS.get(canon(c)) == "unknown"]
     rev = {r: u for u, r in refs.items()}
-    uids = []
-    for i, ref in enumerate(action["refs"]):
-        u = rev.get(ref)
-        cid = action["cards"][i] if i < len(action["cards"]) else None
-        if u is None and i == 0 and kind in ("ink", "play", "shift", "sing") and cid:
+    # One set of candidate sim cards per card in the move. A move with instance ids names one card each;
+    # replays from duels.ink's API name only the card id, so every copy of it in the right zone is a
+    # candidate and the copy whose result matches duels.ink is picked below.
+    slots = []
+    for i, cid in enumerate(action["cards"]):
+        ref = action["refs"][i] if i < len(action["refs"]) else None
+        u = rev.get(ref) if ref else None
+        if u is not None:
+            slots.append([u])
+            continue
+        if i == 0 and kind in HAND_MOVES:
+            hand = g.players[seat].hand
+            same = [x for x in hand if x in refs and canon(g.c(x).def_id) == canon(cid)] if cid else []
+            if same:
+                slots.append(same[:1])   # copies in hand are interchangeable
+                continue
+            if not cid:
+                return "unmatched", f"card ({ref}) not found", mapping
             # the card came from a hidden hand: put it in that hand
-            hidden = [x for x in g.players[seat].hand if x not in refs]
+            hidden = [x for x in hand if x not in refs]
             if not hidden:
                 return "unmatched", f"{cid} not in hand and no hidden card to stand in", mapping
             u = hidden[0]
             _set_card(g, u, cid, defs)
-            refs[u] = ref
-        if u is None and cid:
-            zone = g.players[seat].play if i == 0 else g.players[1 - seat].play + g.players[seat].play
-            cands = [x for x in zone if canon(g.c(x).def_id) == canon(cid)]
-            u = cands[0] if cands else None
-        if u is None:
+            refs[u] = ref or f"replay:{u}"
+            slots.append([u])
+            continue
+        zone = g.players[seat].play if i == 0 else g.players[1 - seat].play + g.players[seat].play
+        same = [x for x in zone if cid and canon(g.c(x).def_id) == canon(cid)]
+        if not same:
+            if i > 0 and kind not in ("challenge", "move"):
+                continue          # a target or singer the check doesn't need
             return "unmatched", f"card {cid} ({ref}) not found", mapping
-        uids.append(u)
+        slots.append(same)
+    uids = [sl[0] for sl in slots]
     legal = g.legal_actions()
     want = {"ink": ("ink",), "play": ("play", "shift", "sing"), "shift": ("shift",), "sing": ("sing",),
             "quest": ("quest",), "challenge": ("challenge",), "boost": ("boost",),
             "ability": ("ability", "gen_ability"), "move": ("move",)}.get(kind, (kind,))
     cands = []
     for a in legal:
-        if a[0] not in want or not uids or a[1] != uids[0]:
+        if a[0] not in want or not slots or a[1] not in slots[0]:
             continue
-        if kind in ("challenge", "move") and (len(a) < 3 or a[2] != uids[1]):
+        if kind in ("challenge", "move") and (len(a) < 3 or len(slots) < 2 or a[2] not in slots[1]):
             continue
         cands.append(a)
     if kind == "ink" and not cands and uids:
@@ -440,14 +463,14 @@ def sim_check(before, action, after, seed=0):
         same = [a for a in legal if a[0] == "ink" and canon(g.c(a[1]).def_id) == canon(g.c(uids[0]).def_id)]
         cands = same
     if not cands:
-        why = sorted({a[0] for a in legal if uids and len(a) > 1 and a[1] == uids[0]})
+        why = sorted({a[0] for a in legal if slots and len(a) > 1 and a[1] in slots[0]})
         unknown += [c for c in action["cards"] if c and STANDINS.get(canon(c)) == "unknown"]
         if unknown:
             return "unknown_card", f"{kind} {action['cards']} not legal; the sim has no stats for {sorted(set(unknown))}", mapping
         return "illegal", f"{kind} {action['cards']} not legal (sim allows {why or 'nothing'} with this card)", mapping
     # play vs shift vs sing: pick the one that matches what duels.ink shows afterwards
     best, best_diffs = None, None
-    for a in cands[:6]:
+    for a in cands[:12]:
         h = g.clone()
         try:
             h.do(a)
@@ -627,11 +650,11 @@ def build_replay_game(path, sim=True):
             a["refs"] = [r.get("instanceId") for r in refs]
         d = {"game_id": gid, "i": len(decisions), "turn": sb.get("turn"), "seat": a["seat"],
              "focus": a["seat"] == sb.get("me"), "state": sb, "action": a}
-        if sim and all(a["refs"]):
+        if sim:
             a2 = dict(a, source="duels")
             d["sim_check"], d["sim_detail"], d["sim_mapping"] = sim_check(sb, a2, sa, seed=len(decisions))
         else:
-            d["sim_check"], d["sim_detail"] = "skipped", "no card instance ids in this replay"
+            d["sim_check"], d["sim_detail"] = "skipped", "sim check off"
         decisions.append(d)
     if last is not None:
         for p, dct in enumerate(seen_cards(last)):

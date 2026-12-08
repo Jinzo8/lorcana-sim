@@ -22,3 +22,30 @@ on spectate pages: duels.ink player id 1/2). The importer maps both to seats. On
 
 **Next.** Download replays (own and top players' games) into `data/replays/` and rerun; fix the capture gaps in the
 overlay (log every move on spectate pages, one result per game); chase the illegal and banish-gap moves above.
+
+## Set 14 replays checked by card id (2026-12-08)
+
+Replays from duels.ink's API name the card in each move but not its instance id, so until now the importer
+skipped the sim check on them. The check now finds the card by id (any copy in hand; every copy on the board,
+keeping the one whose result matches duels.ink). Moves that name no card, and lobby actions (choose who goes
+first, AFK pings), are skipped instead of counted as illegal.
+
+Same 1,015 Set 14 replays (`--queue S14`, 83,181 moves), before and after:
+
+| | Checked | ok | diverged | illegal | unknown card | unmatched |
+| --- | --- | --- | --- | --- | --- | --- |
+| before | 921 | 0 | 0 | 659 | 0 | 262 |
+| after | 53,926 | 45,822 (85%) | 5,705 | 1,406 | 298 | 695 |
+
+By move: ink 99.7% ok, quest 94.8%, challenge 72.5%, play 75.9%, ability 65.8%, boost 73.2%. Still skipped:
+turn ends and mulligans (19,893), moves whose choice was still open in the next snapshot (6,705), moves that name
+no card (1,710), lobby actions (947).
+
+Where to look next (each a candidate rules or mapping gap):
+- Illegal: challenges by Demona - Imperious Spellcaster (143) and Scourge of the Wyvern Clan (59), Roller Bob (38);
+  plays of Marie - Caught in the Act (114), Angel - Siren Singer (91), Cinderella - Dream Come True (61),
+  Aurora - Holding Court (38), Elinor (34), Don Karnage (33); Hyperia City Express ability (39).
+- Diverged: Merlin's Shop and Smithy (419), Rivera Family Photo ability (384), Strength of a Raging Fire (259),
+  Strike a Good Match (200), Tod - Clever Fox (190), Hades - Looking for a Deal (147).
+- Unmatched: 432 of 695 are challenges on Merlin's Shop and Smithy (14-68), a location the check doesn't find
+  as a target.
