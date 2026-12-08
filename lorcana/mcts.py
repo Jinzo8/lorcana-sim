@@ -107,9 +107,10 @@ def rehide(g, p, rng):
 class PlayoutPolicy:
     """Fast random policy used inside playouts. Optionally records the choices made while recording is on."""
 
-    def __init__(self, rng, weights=None, smart=True, seat_w=None, sane=True, ink_cap=None, quest_lore=False):
+    def __init__(self, rng, weights=None, smart=True, seat_w=None, sane=True, ink_cap=None, quest_lore=False, kill_boost=1.0):
         self.rng = rng
         self.sane = sane
+        self.kill_boost = kill_boost    # extra weight on challenges that banish the defender and survive
         self.ink_cap = ink_cap          # inkwell size after which playouts ink only now and then
         self.quest_lore = quest_lore    # quest weight scales with the lore the quest gains (0-lore quests rare)
         self.smart = smart
@@ -140,7 +141,8 @@ class PlayoutPolicy:
             cache = {}
             for i, a in enumerate(actions):
                 if a[0] == "challenge":
-                    ws[i] *= challenge_factor(g, a[1], a[2], cache, self.smart == "dmg")
+                    f = challenge_factor(g, a[1], a[2], cache, self.smart == "dmg")
+                    ws[i] *= f * self.kill_boost if f >= 5.0 else f
         return self.rng.choices(actions, ws)[0]
 
     def choose(self, g, p, kind, options, info):
@@ -242,7 +244,8 @@ class MCTSPolicy:
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
-                 hand_cap=3, zero_quest=False, skip_waste=True, **_ignored):
+                 hand_cap=3, zero_quest=False, skip_waste=True, kill_boost=3.0, **_ignored):
+        self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
         self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
         # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
         # hand_w=0, zero_quest=True; new vs old 54.5% +/- 3.6 over 400 paired games): ink_cap (playouts ink rarely past this inkwell size),
@@ -343,7 +346,7 @@ class MCTSPolicy:
         rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
         rehide(h, p, rng)
-        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore)
+        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost)
         h.policies = [pol, pol]
         rec = []
         try:
@@ -455,7 +458,7 @@ class MCTSPolicy:
                     pl.hand.append(u)
                     h.c(u).zone = "hand"
                 rehide(h, p, rng)
-                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore),
+                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost),
                              self.horizon, self.board, self.deny)
             self.stats["playouts"] += len(seeds)
             if v > best_v:
