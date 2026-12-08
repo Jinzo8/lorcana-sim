@@ -283,7 +283,7 @@ Outputs: `results/phase-tests/`.
 | Whole-turn planner: beam search over this turn's action sequences, plans judged by rollouts, plan reused while the game goes as expected | `lorcana/planner.py`, `LookaheadPolicy(beam=6)` | Position bank: regret 0.97 vs Optimus 0.68 (worse by 0.29 ± 0.17). Not head-to-head tested. |
 | Sequential-halving root for Megatron (the Gumbel AlphaZero root, without a prior) | `MCTSPolicy(root="halving")`, optional `prior` / `prior_file` | 150 playouts vs default Megatron: 47.5% ± 4.4 after 244 paired games, leaning worse (stopped before SPRT decided) |
 | Metagame: matchup matrix, Nash deck mix, best deck vs an expected field | `analysis/metagame.py` | From the 600 Bo3 matches: Amber/Steel 65.9% vs an even field, the Nash mix is 100% Amber/Steel |
-| Value net: numpy MLP over the learned model's features + race clocks + a learned weight per (zone, card) | `lorcana/encode.py`, `lorcana/nets.py`, `lorcana/value_net.json`, `w: {value_blend}` | Held-out games: calls the winner **85.2%** vs 77.1% for the current logistic model (log loss 0.321 vs 0.475). Playing with it instead of the logistic model: **45.8% ± 4.6, SPRT rejected** after 144 games. Bank: no difference. |
+| Value net: numpy MLP over the learned model's features + race clocks + a learned weight per (zone, card) | `lorcana/encode.py`, `lorcana/nets.py`, `lorcana/value_net_cards.json`, `w: {value_blend}` | Held-out games: calls the winner **85.2%** vs 77.1% for the current logistic model (log loss 0.321 vs 0.475). Playing with it instead of the logistic model: **45.8% ± 4.6, SPRT rejected** after 144 games. Bank: no difference. |
 | Policy net: linear softmax over legal moves (kind, card, target, greedy gain) | `lorcana/policy_net.json`, `LookaheadPolicy(policy_file=...)`; rules-only version for Megatron | Matches Optimus's move 61% of the time, below greedy's own pick (71%). Not used. |
 | Data and training | `tools/gen_data.py` (resumable), `tools/train_nets.py` | 20,000 greedy games (2.5M positions, every 8th used) + 240 Optimus games (13k decisions) |
 | Expert iteration loop: self-play with the champion, retrain both nets, SPRT gate, add winners to the league | `tools/expert_iter.py` | Built, not run yet (each generation is hours of compute) |
@@ -298,3 +298,17 @@ deck search, a faster engine core, league games (the tool works; a full run is ~
 Note for cloud runs: background jobs stop when the session goes idle, so long runs here are resumable:
 `h2h_all.py --sprt ... --out f.jsonl` continues from `f.jsonl.partial`, and the bank build and data generation skip
 finished parts.
+
+## Combat upgrades (2026-12-08, default for both AIs)
+
+From a study of 2,057 challenges in the series logs (`analysis/combat_logs.py`): questers got challenged off the
+board the next turn 21-28% of the time, 70% of damaged-but-alive defenders died within 3 turns, and the player
+with more clean kills won 69% of games (more trades: 48%).
+
+- `lorcana/sanity.py` (both AIs): never quest for 0 lore; never challenge when the attacker dies and the defender takes no damage.
+- `lorcana/combat.py` (Optimus, soft bonuses on the look-ahead scores, never bans): a charge for questing into a
+  counter-attack (waived when the quest puts us on lethal), part credit for damage dealt, a bonus for clean kills
+  over trades (doubled when the kill stops a quester that would win the opponent the game). 54.2% ± 2.4 vs without (400 paired).
+  Off: `{"kw": {"combat": {}}}`.
+- Megatron playouts take clean kills 3x more often (`kill_boost`), so its search sees exposed questers get punished. 53.8% ± 5.1 (240).
+- Rules: a challenger must pick any challengeable Bodyguard (also ready ones, when it can challenge ready characters).

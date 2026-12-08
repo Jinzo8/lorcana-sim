@@ -1,0 +1,75 @@
+{
+ "_note": "edge = deck's win rate in long games (turns >= 75% quantile of the pairing) minus in shorter games; positive = has inevitability (play control), negative = the beatdown. tools/role_table.py, greedy self-play, 400 games per pairing.",
+ "porfiry": {
+  "porfiry-v1": -0.095,
+  "amber-steel-worlds": 0.476,
+  "circle-of-life-worlds": -0.183,
+  "detectives-worlds": -0.2,
+  "princess-aggro-worlds": 0.429,
+  "emerald-ruby-worlds": -0.025,
+  "emerald-amethyst-red": -0.145
+ },
+ "porfiry-v1": {
+  "porfiry": 0.095,
+  "amber-steel-worlds": 0.427,
+  "circle-of-life-worlds": -0.014,
+  "detectives-worlds": 0.033,
+  "princess-aggro-worlds": 0.526,
+  "emerald-ruby-worlds": -0.009,
+  "emerald-amethyst-red": -0.024
+ },
+ "amber-steel-worlds": {
+  "porfiry": -0.476,
+  "porfiry-v1": -0.427,
+  "circle-of-life-worlds": -0.229,
+  "detectives-worlds": -0.086,
+  "princess-aggro-worlds": 0.005,
+  "emerald-ruby-worlds": -0.028,
+  "emerald-amethyst-red": -0.181
+ },
+ "circle-of-life-worlds": {
+  "porfiry": 0.183,
+  "porfiry-v1": 0.014,
+  "amber-steel-worlds": 0.229,
+  "detectives-worlds": 0.16,
+  "princess-aggro-worlds": 0.456,
+  "emerald-ruby-worlds": -0.266,
+  "emerald-amethyst-red": -0.018
+ },
+ "detectives-worlds": {
+  "porfiry": 0.2,
+  "porfiry-v1": -0.033,
+  "amber-steel-worlds": 0.086,
+  "circle-of-life-worlds": -0.16,
+  "princess-aggro-worlds": 0.304,
+  "emerald-ruby-worlds": -0.035,
+  "emerald-amethyst-red": -0.282
+ },
+ "princess-aggro-worlds": {
+  "porfiry": -0.429,
+  "porfiry-v1": -0.526,
+  "amber-steel-worlds": -0.005,
+  "circle-of-life-worlds": -0.456,
+  "detectives-worlds": -0.304,
+  "emerald-ruby-worlds": -0.017,
+  "emerald-amethyst-red": -0.393
+ },
+ "emerald-ruby-worlds": {
+  "porfiry": 0.025,
+  "porfiry-v1": 0.009,
+  "amber-steel-worlds": 0.028,
+  "circle-of-life-worlds": 0.266,
+  "detectives-worlds": 0.035,
+  "princess-aggro-worlds": 0.017,
+  "emerald-amethyst-red": 0.007
+ },
+ "emerald-amethyst-red": {
+  "porfiry": 0.145,
+  "porfiry-v1": 0.024,
+  "amber-steel-worlds": 0.181,
+  "circle-of-life-worlds": 0.018,
+  "detectives-worlds": 0.282,
+  "princess-aggro-worlds": 0.393,
+  "emerald-ruby-worlds": -0.007
+ }
+}

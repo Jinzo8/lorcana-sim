@@ -35,6 +35,8 @@ weights (playout weights per action type), smart (challenge arithmetic in playou
 damage the rules engine deals, so Dale - Ready for His Shot counts),
 prune (drop settled moves early, True), prune_min (shared playouts before a move can be dropped, 12),
 z (2.0), eps (0.03), ink_frac (0.4). prune=False, ink_frac=1.0 is the first version.
+value (True): True or a weights path to blend the value network (lorcana/valuenet.py) into the score of
+unfinished playouts, vmix (0.5) its share; None = the original lore formula only.
 
 Tuning (60-game screens vs Optimus, every deck pairing): full random playouts 8%; horizon 4 22%;
 + quest-heavy playouts and board lore 32%; 250 playouts instead of 100 37%.
@@ -107,9 +109,10 @@ def rehide(g, p, rng):
 class PlayoutPolicy:
     """Fast random policy used inside playouts. Optionally records the choices made while recording is on."""
 
-    def __init__(self, rng, weights=None, smart=True, seat_w=None, sane=True, ink_cap=None, quest_lore=False):
+    def __init__(self, rng, weights=None, smart=True, seat_w=None, sane=True, ink_cap=None, quest_lore=False, kill_boost=1.0):
         self.rng = rng
         self.sane = sane
+        self.kill_boost = kill_boost    # extra weight on challenges that banish the defender and survive
         self.ink_cap = ink_cap          # inkwell size after which playouts ink only now and then
         self.quest_lore = quest_lore    # quest weight scales with the lore the quest gains (0-lore quests rare)
         self.smart = smart
@@ -140,7 +143,8 @@ class PlayoutPolicy:
             cache = {}
             for i, a in enumerate(actions):
                 if a[0] == "challenge":
-                    ws[i] *= challenge_factor(g, a[1], a[2], cache, self.smart == "dmg")
+                    f = challenge_factor(g, a[1], a[2], cache, self.smart == "dmg")
+                    ws[i] *= f * self.kill_boost if f >= 5.0 else f
         return self.rng.choices(actions, ws)[0]
 
     def choose(self, g, p, kind, options, info):
@@ -196,10 +200,14 @@ def challenge_factor(g, att, dfn, cache=None, dmg=False):
 
 
 HAND = {"w": 0.0, "cap": 3}   # set per search by MCTSPolicy (cards in hand, capped, count toward the score)
+# tempo early, cards late (MTG strategy, lorcana/strategy.py): ink counts up to `cap`, and cards in hand count
+# `early` times as much while the inkwell is below `cap`; w=0 = off. Set per search by MCTSPolicy.
+INK = {"w": 0.0, "cap": 5, "early": 1.0}
 
 
-def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
-    """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1]."""
+def playout(h, p, pol, horizon=None, board=0.0, deny=1.0, value=None):
+    """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1].
+    value: (net, mix) to blend the value network's win chance into the score of an unfinished game."""
     h.policies = [pol, pol]
     start = h.turn
     try:
@@ -209,11 +217,13 @@ def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
             h.take_turn()
     except GameOver:
         pass
-    return score(h, p, board, deny)
+    return score(h, p, board, deny, value)
 
 
-def score(h, p, board=0.0, deny=1.0):
-    """deny: weight of the opponent's lore (and board lore) against p's own; above 1 = keep their lore low."""
+def score(h, p, board=0.0, deny=1.0, value=None):
+    """deny: weight of the opponent's lore (and board lore) against p's own; above 1 = keep their lore low.
+    value: (net, mix): mix of the value network's win chance (lorcana/valuenet.py) blended with the lore formula
+    (AlphaGo mixed its value network and its playout results half and half)."""
     if h.ended:
         return 0.5 if h.winner is None else (1.0 if h.winner == p else 0.0)
     lead = h.players[p].lore - deny * h.players[1 - p].lore
@@ -221,8 +231,20 @@ def score(h, p, board=0.0, deny=1.0):
         lead += board * (board_lore(h, p) - deny * board_lore(h, 1 - p))
     if HAND["w"]:
         c = HAND["cap"]
-        lead += HAND["w"] * (min(len(h.players[p].hand), c) - min(len(h.players[1 - p].hand), c))
-    return 0.5 + 0.5 * math.tanh(lead / 6.0)
+        if INK["w"]:
+            ic, e = INK["cap"], INK["early"]
+            hm = [HAND["w"] * (e if len(h.players[q].inkwell) < ic else 1.0) for q in (p, 1 - p)]
+            lead += hm[0] * min(len(h.players[p].hand), c) - hm[1] * min(len(h.players[1 - p].hand), c)
+        else:
+            lead += HAND["w"] * (min(len(h.players[p].hand), c) - min(len(h.players[1 - p].hand), c))
+    if INK["w"]:
+        ic = INK["cap"]
+        lead += INK["w"] * (min(len(h.players[p].inkwell), ic) - min(len(h.players[1 - p].inkwell), ic))
+    s = 0.5 + 0.5 * math.tanh(lead / 6.0)
+    if value is not None:
+        net, mix = value
+        s = (1.0 - mix) * s + mix * net(h, p)
+    return s
 
 
 def board_lore(h, q):
@@ -242,7 +264,22 @@ class MCTSPolicy:
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
-                 hand_cap=3, zero_quest=False, skip_waste=True, root="ucb", prior=None, gumbel_m=16, prior_file=None, **_ignored):
+                 hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
+                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5,
+                 root="ucb", prior=None, gumbel_m=16, prior_file=None, **_ignored):
+        self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
+        # MTG-strategy ideas (doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False turns all three off:
+        #   role   Who's the beatdown: deny = 1 + role_k * (matchup inevitability edge, lorcana/strategy.py), so
+        #          with inevitability it weighs the opponent's lore more (control), as the beatdown less (race).
+        #          Uses the opponent's seen cards matched to the known meta lists, as a real player would.
+        #   stage  tempo early, cards late: ink up to 5 counts (ink_w each) and cards in hand count hand_early
+        #          as much while ink is below 5
+        #   outs   when every move loses in nearly every playout, pick the one whose playouts survive longest
+        # all on by default (Hayden 2026-12-08, before measurement); mtg=False = Megatron without them
+        if mtg is not None:
+            role = stage = outs = mtg
+        self.role, self.role_k, self.stage, self.ink_w, self.hand_early, self.outs = role, role_k, stage, ink_w, hand_early, outs
+        self.deck_prior = None
         # root: "ucb" (UCB1 with pruning, the default) or "halving" (sequential halving, as in Gumbel AlphaZero:
         # rounds of equal playouts on shared seeds, the worse half dropped each round). prior: optional
         # function (g, p, actions) -> logits; with it, "halving" first keeps gumbel_m moves sampled by
@@ -265,6 +302,16 @@ class MCTSPolicy:
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
         self.deny = deny
+        # value network (lorcana/valuenet.py): value=True (default, lorcana/value_net.json) or a weights path;
+        # vmix is its share of the score at the end of a playout. value=None/False = the lore formula only (the
+        # original Megatron), also used when numpy isn't installed
+        self.value = None
+        if value:
+            try:
+                from . import valuenet
+                self.value = (valuenet.get(None if value is True else value), vmix)
+            except ImportError:
+                self.value = None
         self.sane = choices == "sane"   # "raw": the first version (coin-flip effect choices, see default_options)
         self.my_w = dict(PLAYOUT_W, **my_weights) if my_weights else None
         self.root_bonus = root_bonus or {}
@@ -289,6 +336,13 @@ class MCTSPolicy:
         if len(actions) == 1:
             return actions[0]
         HAND["w"], HAND["cap"] = self.hand_w, self.hand_cap
+        INK["w"], INK["early"] = (self.ink_w, self.hand_early) if self.stage else (0.0, 1.0)
+        deny = self.deny
+        if self.role:
+            from .strategy import role_edge
+            deny = max(0.6, min(1.6, self.deny * (1.0 + self.role_k * role_edge(g, p, self.deck_prior))))
+        self._deny = deny
+        surv = [0.0] * len(actions)
         self.stats["decisions"] += 1
         n_a = len(actions)
         tot = [0.0] * n_a
@@ -316,6 +370,7 @@ class MCTSPolicy:
             while len(seeds) <= k:
                 seeds.append(self.rng.random())
             r, rec = self._simulate(g, p, actions[i], seeds[k])
+            surv[i] += self._len
             r += self.root_bonus.get(actions[i][0], 0.0)
             used += 1
             tot[i] += r
@@ -350,6 +405,10 @@ class MCTSPolicy:
                     break
         self.stats["playouts"] += used
         best = max(active, key=lambda j: (cnt[j], tot[j]))
+        if self.outs and max(tot[j] / cnt[j] for j in range(n_a)) < 0.03:
+            # play to your outs: every move loses almost always; the one whose playouts last longest gives
+            # the most draws to find a way back
+            best = max(range(n_a), key=lambda j: (surv[j] / cnt[j], tot[j] / cnt[j]))
         self.pending = choice_stats[best]
         return actions[best]
 
@@ -395,9 +454,12 @@ class MCTSPolicy:
         rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
         rehide(h, p, rng)
-        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore)
+        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost)
         h.policies = [pol, pol]
         rec = []
+        self._len = 0
+        t0 = h.turn
+        deny = getattr(self, "_deny", self.deny)
         try:
             if a[0] == "end":
                 h.end_turn()
@@ -413,10 +475,13 @@ class MCTSPolicy:
                     h.do(nxt)
                 h.end_turn()
         except GameOver:
-            return score(h, p, self.board, self.deny), rec
+            self._len = h.turn - t0
+            return score(h, p, self.board, deny), rec
         finally:
             pol.record = None
-        return playout(h, p, pol, self.horizon, self.board, self.deny), rec
+        r = playout(h, p, pol, self.horizon, self.board, deny, self.value)
+        self._len = h.turn - t0 if h.ended else self.horizon + 2
+        return r, rec
 
     # --------------------------------------------------------------- choices inside effects
     def choose(self, g, p, kind, options, info):
@@ -507,8 +572,8 @@ class MCTSPolicy:
                     pl.hand.append(u)
                     h.c(u).zone = "hand"
                 rehide(h, p, rng)
-                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore),
-                             self.horizon, self.board, self.deny)
+                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost),
+                             self.horizon, self.board, self.deny, self.value)
             self.stats["playouts"] += len(seeds)
             if v > best_v:
                 best, best_v = back, v

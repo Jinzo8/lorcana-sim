@@ -1,6 +1,6 @@
 """Train the phase 3 nets on tools/gen_data.py output.
 
-    python tools/train_nets.py value  data/greedy data/optimus --out lorcana/value_net.json
+    python tools/train_nets.py value  data/greedy data/optimus --out lorcana/value_net_cards.json
     python tools/train_nets.py policy data/optimus --out lorcana/policy_net.json
     python tools/train_nets.py policy data/optimus --no-gain --out lorcana/policy_net_rules.json   # for Megatron
 

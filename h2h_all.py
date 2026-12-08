@@ -26,6 +26,12 @@ AIS = {"greedy": GreedyPolicy, "lookahead": LookaheadPolicy, "mcts": MCTSPolicy}
 AIS["optimus"], AIS["megatron"] = LookaheadPolicy, MCTSPolicy
 ALIASES = {"optimus": {"ai": "optimus"}, "megatron": {"ai": "megatron"}}
 A = None
+
+
+def _init(args):
+    """Pool initializer: on Windows (spawn) workers re-import this module, so A must be passed in."""
+    global A
+    A = args
 NAMES = list(DECKS)
 PAIRS = list(itertools.combinations(NAMES, 2)) + [(n, n) for n in NAMES]
 
@@ -166,7 +172,7 @@ def main():
     if A.only:
         PAIRS[:] = [x for x in PAIRS if A.only in x]
     r = []
-    with mp.Pool() as p:
+    with mp.Pool(initializer=_init, initargs=(A,)) as p:
         if A.sprt:
             p0, p1 = (0.5 + float(x) / 100 for x in A.sprt.split(","))
             lo, hi = sprt_bounds(A.alpha, A.beta)
