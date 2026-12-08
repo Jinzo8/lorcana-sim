@@ -1154,6 +1154,53 @@ class NoisyGreedy(GreedyPolicy):
         return sc[-1][1]
 
 
+def lethal_defense_challenge(g, p, actions):
+    """If the opponent can quest to 20 next turn with the characters already in play, and we can't win this
+    turn by questing, return the first challenge of the plan that banishes the most of their lore, when that
+    plan brings them below 20. One killing challenge per attacker; targets with a damage shield are skipped.
+    The look-ahead rarely finds these lines itself: after one challenge every sampled future is still a loss,
+    so all moves look equally lost and it develops instead (seen in the post-merge 50-game sim)."""
+    o = g.opp(p)
+    opot = sum(g.lore_value(u) for u in g.chars(o))
+    olore = g.players[o].lore
+    if olore + opot < WIN_LORE:
+        return None
+    mine = sum(g.lore_value(u) for u in g.chars(p) if not g.cr(u).exerted and g.is_dry(u))
+    if g.players[p].lore + mine >= WIN_LORE:
+        return None            # we win first: let the normal search find it
+    kills = {}
+    for a in actions:
+        if a[0] != "challenge":
+            continue
+        t = a[2]
+        c = g.cr(t)
+        if g.lore_value(t) <= 0 or c.tmp.get("shield") or (c.def_id == "11-195" and "extra_layers" not in c.used):
+            continue
+        dmg = max(0, challenge_damage(g, a[1], challenging=True) - g.resist(t))
+        if dmg >= g.willpower(t) - c.damage:
+            kills.setdefault(a[1], []).append((t, a))
+    if not kills:
+        return None
+    att = list(kills)
+
+    def best(i, used):
+        if i == len(att):
+            return 0, None
+        r = best(i + 1, used)
+        for t, a in kills[att[i]]:
+            if t not in used:
+                v, _ = best(i + 1, used | {t})
+                v += g.lore_value(t)
+                if v > r[0]:
+                    r = (v, a)
+        return r
+
+    removed, first = best(0, frozenset())
+    if first is None or olore + opot - removed >= WIN_LORE:
+        return None
+    return first
+
+
 class LookaheadPolicy(GreedyPolicy):
     """For the top-K greedy candidates, play out the rest of our turn and the opponent's whole
     next turn (both greedy, opponent's hidden cards sampled), average over a few samples, and
@@ -1173,10 +1220,11 @@ class LookaheadPolicy(GreedyPolicy):
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
-                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, feat=()):
+                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=False, feat=()):
         super().__init__(seed, w, feat)
         self.endgame_turns = endgame_turns  # near the end, also play out this many more turns (our next turn, ...)
-        self.all_kinds = tuple(all_kinds)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
+        self.all_kinds = tuple(all_kinds)
+        self.lethal_defense = lethal_defense   # opponent can quest to 20 next turn: challenge them below it first   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
         self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model
@@ -1223,6 +1271,10 @@ class LookaheadPolicy(GreedyPolicy):
         cands = [a for a in actions if a[0] != "end"]
         if not cands:
             return ("end",)
+        if self.lethal_defense:
+            a = lethal_defense_challenge(g, p, cands)
+            if a is not None:
+                return a
         scored = sorted(((self.score_action(g, p, a), i, a) for i, a in enumerate(cands)), reverse=True)
         top = [a for _, _, a in scored[:self.top_k]]
         if self.all_challenges:
