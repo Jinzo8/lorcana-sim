@@ -107,9 +107,11 @@ def rehide(g, p, rng):
 class PlayoutPolicy:
     """Fast random policy used inside playouts. Optionally records the choices made while recording is on."""
 
-    def __init__(self, rng, weights=None, smart=True, seat_w=None, sane=True):
+    def __init__(self, rng, weights=None, smart=True, seat_w=None, sane=True, ink_cap=None, quest_lore=False):
         self.rng = rng
         self.sane = sane
+        self.ink_cap = ink_cap          # inkwell size after which playouts ink only now and then
+        self.quest_lore = quest_lore    # quest weight scales with the lore the quest gains (0-lore quests rare)
         self.smart = smart
         self.w = weights or PLAYOUT_W
         self.seat_w = seat_w or {}   # {player: weights} overrides for one seat (e.g. the searcher's deny style)
@@ -123,9 +125,17 @@ class PlayoutPolicy:
         w = self.seat_w.get(p, self.w)
         if not g.players[p].inked:
             inks = [a for a in actions if a[0] == "ink"]
-            if inks and self.rng.random() < 0.85:
+            pr = 0.85 if self.ink_cap is None or len(g.players[p].inkwell) < self.ink_cap else 0.25
+            if inks and self.rng.random() < pr:
                 return self.rng.choice(inks)
         ws = [w.get(a[0], OTHER_W) for a in actions]
+        if self.quest_lore:
+            for i, a in enumerate(actions):
+                if a[0] == "quest":
+                    try:
+                        ws[i] *= max(0.05, float(g.lore_value(a[1])))
+                    except Exception:
+                        pass
         if self.smart:
             cache = {}
             for i, a in enumerate(actions):
@@ -185,6 +195,9 @@ def challenge_factor(g, att, dfn, cache=None, dmg=False):
     return 0.15 if dies else 0.4
 
 
+HAND = {"w": 0.0, "cap": 3}   # set per search by MCTSPolicy (cards in hand, capped, count toward the score)
+
+
 def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
     """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1]."""
     h.policies = [pol, pol]
@@ -206,6 +219,9 @@ def score(h, p, board=0.0, deny=1.0):
     lead = h.players[p].lore - deny * h.players[1 - p].lore
     if board:
         lead += board * (board_lore(h, p) - deny * board_lore(h, 1 - p))
+    if HAND["w"]:
+        c = HAND["cap"]
+        lead += HAND["w"] * (min(len(h.players[p].hand), c) - min(len(h.players[1 - p].hand), c))
     return 0.5 + 0.5 * math.tanh(lead / 6.0)
 
 
@@ -225,7 +241,14 @@ class MCTSPolicy:
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
-                 deny=1.0, my_weights=None, root_bonus=None, choices="sane", **_ignored):
+                 deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
+                 hand_cap=3, zero_quest=False, skip_waste=True, **_ignored):
+        self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
+        # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
+        # hand_w=0, zero_quest=True; new vs old 54.5% +/- 3.6 over 400 paired games): ink_cap (playouts ink rarely past this inkwell size),
+        # quest_lore (playout quest weight x lore gained), hand_w/hand_cap (cards in hand count in the score),
+        # zero_quest=False drops quest actions worth 0 lore at the root (e.g. into Don Karnage)
+        self.ink_cap, self.quest_lore, self.hand_w, self.hand_cap, self.zero_quest = ink_cap, quest_lore, hand_w, hand_cap, zero_quest
         # "deny lore" style: deny > 1 weighs the opponent's lore more than its own; my_weights changes only
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
@@ -247,8 +270,13 @@ class MCTSPolicy:
     # --------------------------------------------------------------- main phase
     def choose_action(self, g, p, actions):
         self.pending, self._ord = None, {}
+        if len(actions) > 1 and (not self.zero_quest or self.skip_waste):
+            from .sanity import prune, zero_quest, wasted_challenge
+            actions = [a for a in actions if not (not self.zero_quest and zero_quest(g, a))
+                       and not (self.skip_waste and wasted_challenge(g, p, a))] or actions
         if len(actions) == 1:
             return actions[0]
+        HAND["w"], HAND["cap"] = self.hand_w, self.hand_cap
         self.stats["decisions"] += 1
         n_a = len(actions)
         tot = [0.0] * n_a
@@ -315,7 +343,7 @@ class MCTSPolicy:
         rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
         rehide(h, p, rng)
-        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane)
+        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore)
         h.policies = [pol, pol]
         rec = []
         try:
@@ -427,7 +455,7 @@ class MCTSPolicy:
                     pl.hand.append(u)
                     h.c(u).zone = "hand"
                 rehide(h, p, rng)
-                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane),
+                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore),
                              self.horizon, self.board, self.deny)
             self.stats["playouts"] += len(seeds)
             if v > best_v:

@@ -163,7 +163,7 @@ def _tough_it_out(g, s, p, ctx):
 
 # 12-186 Lord Dingwall - Bullheaded
 def _fightin_talk(g, s, p, ctx):
-    ready_ = [u for u in g.chars(p) if u != s and not g.cr(u).exerted and g.is_dry(u)]
+    ready_ = [u for u in g.chars(p) if u != s and not g.cr(u).exerted and g.can_challenge_now(u)]
     if ready_ and g.chars(g.opp(p)) and _enter_exerted_for(g, s, p, lambda: True):
         t = max(ready_, key=lambda u: g.strength(u))
         tmp(g, t, "kw:challenger", 3)

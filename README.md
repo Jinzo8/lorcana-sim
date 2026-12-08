@@ -219,3 +219,20 @@ The AI's position evaluation weights live in `lorcana/eval_weights.json` (keys m
 tunes them by CMA-ES self-play (`--resume` continues a stopped run). Test a weight file with
 `python h2h_all.py '{"w":"path.json"}' '{"w":"base"}' --games 800`. First result: no gain over the
 hand-picked weights for the lookahead AI (50.4% ±3.5); see `results/tuning/RESULTS.md`.
+
+## Megatron fixes from the 3,000-game series review (2026-12-08, now default)
+
+The series (`tools/series3000.py`, `results/series3000/`, `results/series-v2/`) showed Megatron inking more cards
+than Optimus (7.1 vs 5.9 a game), questing later, and questing for 0 lore into Don Karnage. Four fixes, all rules-only:
+cards in hand (up to 3) count in the playout score (`hand_w` 0.7), playouts ink rarely past 6 ink (`ink_cap`),
+playout quests are weighted by the lore they gain (`quest_lore`), and 0-lore quests are dropped at the root (`zero_quest=False`).
+
+| Test (paired, every deck pairing) | Score |
+| --- | --- |
+| New Megatron vs old Megatron | 54.5% ± 3.6 (400 games) |
+| Hand value alone vs old Megatron | 53.8% ± 5.3 (240) |
+| New Megatron vs Optimus | 46.7% ± 6.0 (240) |
+| Old Megatron vs Optimus, same seeds | 42.5% ± 5.1 (240) |
+
+Old Megatron: `{"ai":"megatron","kw":{"ink_cap":null,"quest_lore":false,"hand_w":0,"zero_quest":true}}`. Results: `results/megatron-fix/`.
+Per-turn lessons script (hand, board, board lore, ink snapshots): `python analysis/timeline_lessons.py results/series-v2`.
