@@ -1,0 +1,1605 @@
+"""AI players.
+
+GreedyPolicy: for every decision in the main phase it tries each legal action on a
+copy of the game, scores the result with a heuristic evaluation, and takes the best
+action until ending the turn scores highest. Choices inside effects use simple rules.
+"""
+import random
+
+from .engine import WIN_LORE, GameOver, Game
+from .abilities import challenge_damage
+
+
+# --------------------------------------------------------------- evaluation
+# Evaluation weights live in eval_weights.json (tuned by self-play, see tune_spsa.py) so other AI work
+# can read and extend them without touching this file. A policy can carry its own set (GreedyPolicy.w).
+import json as _json
+import os as _os
+
+WEIGHTS_FILE = _os.path.join(_os.path.dirname(__file__), "eval_weights.json")
+# PR #2 hand-picked values; used for any key the JSON file does not set.
+BASE_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "threat_behind": 0.45,
+          "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5,
+          "lore_lin": 3.0, "lore_sq": 0.08, "race_cap": 4.0, "race_future": 0.6,
+          "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15, "combo": 0.0,
+          "combo14": 1.0, "retro": 0.0, "retro_keep": 0.0}
+
+
+def load_weights(path=WEIGHTS_FILE):
+    w = dict(BASE_W)
+    if path and _os.path.exists(path):
+        with open(path) as f:
+            w.update({k: v for k, v in _json.load(f).items() if not k.startswith("_")})
+    return w
+
+
+DEFAULT_W = load_weights()
+W = dict(DEFAULT_W)
+
+
+# Circle of Life (Emerald/Amber) combo pieces
+MMS, WITHER, CIRCLE, PHILLIP, CHART_TOPPER = "10-97", "13-101", "9-26", "9-73", "9-77"
+COMBO_SETUP = {MMS, WITHER, CIRCLE}
+COMBO_PAYOFF = {WITHER, CIRCLE, PHILLIP, MMS}
+
+
+def _act_card(g, a):
+    if a[0] in ("play", "sing", "shift"):
+        return g.c(a[1]).def_id
+    return None
+
+
+def is_combo_setup(g, a):
+    """Actions whose payoff usually comes from the next action this turn:
+    Malicious, Mean, and Scary (damage everything) -> To Wither a Flower / Prince Phillip,
+    To Wither a Flower -> Prince Phillip, Circle of Life -> reanimated Phillip,
+    Max Goof Chart Topper quest -> replayed song from discard."""
+    if _act_card(g, a) in COMBO_SETUP:
+        return True
+    return a[0] == "quest" and g.c(a[1]).def_id == CHART_TOPPER
+
+
+# --------------------------------------------------------------- set 14 (Hyperia City) combos
+# Two-play lines from the set 14 meta whose set-up play looks poor on its own, so the one-step ranking
+# misses it. combo14_payoff(set-up) returns a test for the payoff actions; the AI then scores the set-up
+# by its best payoff this turn. Cards by full name (alt-art ids share it). Sources: docs/set14-combos.md.
+AFTER_CHAR = {"Judy Hopps - Always Vigilant", "Judy Hopps - Day Camp Instructor", "Clawhauser - Safety Officer",
+              "Nick Wilde - Toy Drive Officer"}       # need another character played this turn
+RAGING_FIRE = "Strength of a Raging Fire"              # damage = number of your characters
+PINGERS = {"Don Karnage - Debonair Pirate", "Berlioz - Tiny Rascal", "Pirate Plane", "Malicious, Mean, and Scary",
+           "Horace - Clumsy Clod"}
+DAMAGED_PAYOFF = {"Prince Phillip - Vanquisher of Foes", "To Wither a Flower", "Horace - Clumsy Clod", "Air Drop",
+                  "Mim's Malice", "Shere Khan - Fearsome Tiger"}
+FINISHERS = {"Air Drop", "Horace - Clumsy Clod", "Berlioz - Tiny Rascal", "Pirate Plane", "Mim's Malice",
+             "Jousting Match", "Angel - Experiment 624"}   # finish a character a challenge left damaged
+REDUCERS = {"Pluto - Friendly Pooch", "Grandmother Willow - Ancient Advisor", "Aurora - Holding Court"}
+DROP_MAKERS = {"Shere Khan - Opportunistic Tycoon", "Merlin - Ink Drop Tinkerer", "Baymax - Lab Assistant",
+               "Fred - Awesome Boss", "Meilin Lee - Ecstatic Fan", "Mickey Mouse - Best in Town"}
+DROP_PAYOFF = {"Jousting Match", "Wasabi - Future Thinker", "Madam Mim - Resourceful Trickster",
+               "Madam Mim - Bauble Chaser", "Sir Kay - Determined to Win", "Wasabi - Called into Battle"}
+MILLERS = {"Rivera Family Photo", "Héctor Rivera - Street Musician", "Though I Have to Say Goodbye"}
+DISCARD10 = {"Dante - Loyal Alebrije", "Dante - Strange and Endearing", "Pepita - Imelda's Right Hand",
+             "Everyone Knows Juanita", "Rivera Family Photo"}
+SONG_PAYOFF = {"Aurora - Delightful Musician"}           # returns a song (cost <= 3) played this turn
+SONG_SINGERS = {"Miguel Rivera - Street Musician", "Héctor Rivera - Gone to Pieces", "Powerline - Megastar",
+                "Meilin Lee - Ecstatic Fan"}            # in play: want a song played / in discard
+GARGOYLE_ENABLERS = {"Demona - Imperious Spellcaster", "Goliath - Transformed Warrior",
+                     "Demona - Scourge of the Wyvern Clan", "Shere Khan - Khan Industries CEO"}
+
+
+def _nm(g, u):
+    return g.c(u).d.full_name
+
+
+def _act_name(g, a):
+    """Full name of the card an action uses (played, sung, shifted, activated, questing or challenging)."""
+    if a[0] in ("play", "sing", "shift", "ability", "gen_ability", "quest", "challenge") and len(a) > 1:
+        return _nm(g, a[1])
+    return None
+
+
+def combo14_payoff(g, p, a):
+    """If `a` sets up a set 14 combo that a card we hold or have in play can cash in this turn, return a
+    test (h, b) -> bool for the payoff actions; otherwise None."""
+    name = _act_name(g, a)
+    if name is None:
+        return None
+    pl = g.players[p]
+    d = g.c(a[1]).d
+    hand = {_nm(g, u) for u in pl.hand if u != a[1]}
+    board = {_nm(g, u) for u in pl.play}
+    is_play = a[0] in ("play", "shift")
+    tests = []
+    is_ = lambda names: (lambda h, b: _act_name(h, b) in names and b[0] in ("play", "shift", "sing"))
+    # 1. any character first, then a "played another character this turn" card (Judy, Clawhauser, Nick)
+    if is_play and d.type == "character" and name not in AFTER_CHAR and pl.chars_played == 0 and hand & AFTER_CHAR:
+        tests.append(is_(AFTER_CHAR))
+    # 2. go wide, then Strength of a Raging Fire (damage = number of your characters)
+    if is_play and d.type == "character" and RAGING_FIRE in hand:
+        tests.append(is_({RAGING_FIRE}))
+    # 3. damage everything / ping, then the "damaged" payoffs or a challenge into the softened character
+    if is_play and name in PINGERS or a[0] == "sing" and name in PINGERS:
+        tests.append(lambda h, b: _act_name(h, b) in DAMAGED_PAYOFF and b[0] != "challenge" or b[0] == "challenge")
+    # 4. challenge first, then finish the survivor (Air Drop, Horace, Berlioz, Jousting Match, ...)
+    if a[0] == "challenge" and hand & FINISHERS:
+        tests.append(is_(FINISHERS))
+    # 5. Don Karnage - Khan's Courier, then shift Don Karnage - Debonair Pirate onto it for 4
+    if is_play and name == "Don Karnage - Khan's Courier" and "Don Karnage - Debonair Pirate" in hand:
+        tests.append(lambda h, b: b[0] == "shift" and _act_name(h, b) == "Don Karnage - Debonair Pirate")
+    # 6. cost reducers (Pluto, Grandmother Willow, Aurora quest), then a bigger character (Elinor turn 3)
+    if name in REDUCERS and (a[0] in ("ability", "gen_ability") or is_play or a[0] == "quest"):
+        tests.append(lambda h, b: b[0] in ("play", "shift") and h.c(b[1]).d.type == "character" and h.c(b[1]).d.cost >= 2)
+    # 7. songs: a cheap song, then Aurora returns it; any song with Miguel / Héctor / Powerline / Meilin out,
+    #    then quest or sing again
+    if d.song and (a[0] == "sing" or is_play):
+        if d.cost <= 3 and hand & SONG_PAYOFF:
+            tests.append(is_(SONG_PAYOFF))
+        if board & SONG_SINGERS:
+            tests.append(lambda h, b: b[0] in ("quest", "sing") or _act_name(h, b) in DROP_PAYOFF)
+    # 8. Max Goof - Karaoke Star discards a song, then Max Goof - Chart Topper quests and replays it
+    if is_play and name == "Max Goof - Karaoke Star" and "Max Goof - Chart Topper" in board:
+        tests.append(lambda h, b: b[0] == "quest" and _act_name(h, b) == "Max Goof - Chart Topper")
+    # 9. ink drop makers, then the cards that want a drop removed / held
+    if name in DROP_MAKERS and is_play and hand & DROP_PAYOFF:
+        tests.append(is_(DROP_PAYOFF))
+    # 10. Coco discard: mill toward 10 cards, then the 10+ discard payoffs
+    if name in MILLERS and len(pl.discard) >= 6 and (hand | board) & DISCARD10:
+        tests.append(lambda h, b: _act_name(h, b) in DISCARD10)
+    # 11. Gargoyles / CEO: give Rush+Evasive, exert their board, or let a character hit ready ones -> challenge
+    if name in GARGOYLE_ENABLERS:
+        tests.append(lambda h, b: b[0] in ("challenge", "quest"))
+    if not tests:
+        return None
+    return lambda h, b: any(t(h, b) for t in tests)
+
+
+def toulouse_lock_value(g, p):
+    """Toulouse - Rough and Tumble: opponents can't play actions until our next turn. Worth more the more
+    actions the opponent has shown (public discard), e.g. Circle of Life's Malicious / Wither / Circle."""
+    o = g.opp(p)
+    if g.players[o].no_actions_until != p:
+        return 0.0
+    seen = sum(1 for u in g.players[o].discard if g.c(u).d.type == "action")
+    return min(4, seen) * 0.5
+
+
+def stone_by_day_penalty(g, p):
+    """Gargoyles with Stone by Day can't ready while their owner holds 3+ cards."""
+    if len(g.players[p].hand) < 3 or any(_nm(g, u) == "Angela - Night Warrior" for u in g.chars(p)):
+        return 0.0
+    return sum(0.5 * char_value(g, u) for u in g.chars(p)
+               if g.cr(u).exerted and "STONE BY DAY" in g.c(u).d.text.upper())
+
+
+def char_value(g, u, h=0.0):
+    c = g.cr(u)
+    d = c.d
+    remaining = max(0, g.willpower(u) - c.damage)
+    return ((W["c_lore"] + W["lore_h"] * h) * g.lore_value(u) + W["c_str"] * d.strength
+            + W["c_wp"] * remaining + W["c_cost"] * d.cost)
+
+
+RETRO_DEVICE = "11-100"
+
+
+def retro_potential(g, p):
+    """Retro Evolution Device in play (ready next turn): the best upgrade it could make from our board and
+    hand (banish a character, play one costing up to 2 more for free, e.g. Olaf -> Leviathan,
+    Milo -> Phillip), so the look-ahead sees why the device and the upgrade targets are worth holding."""
+    pl = g.players[p]
+    if not any(g.cr(u).def_id == RETRO_DEVICE for u in pl.play):
+        return 0.0
+    hand = [g.cr(h).d for h in pl.hand if g.cr(h).d.type == "character"]
+    best = 0.0
+    for u in g.chars(p):
+        cap = g.cr(u).d.cost + 2
+        lost = char_value(g, u)
+        for d in hand:
+            if d.cost <= cap:
+                best = max(best, char_value_static(d) - lost)
+    return min(best, 6.0)
+
+
+def char_value_static(d):
+    """Value of a card definition independent of board state (for hand decisions)."""
+    if d.type == "character":
+        return 1.6 * d.lore + 0.35 * d.strength + 0.35 * d.willpower + 0.2 * d.cost
+    return 1.0 + 0.3 * d.cost
+
+
+# Cards a deck is built around: keep them out of the inkwell (guides: "don't ink key removal or
+# combo pieces you'll need"). Bonus is added to the card's keep value when choosing what to ink.
+KEY_CARDS = {
+    "9-26": 5.0,    # Circle of Life: reanimates Prince Phillip / Milo for free
+    "10-97": 3.5,   # Malicious, Mean, and Scary: damages every opposing character (Phillip / Wither set-up)
+    "13-101": 2.0,  # To Wither a Flower
+    "9-73": 2.5,    # Prince Phillip: banishes every damaged opposing character
+    "10-197": 2.0,  # He Hurled His Thunderbolt
+    "2-201": 1.5, "9-P3-8": 1.5,   # Strength of a Raging Fire
+    "2-31": 1.5,    # World's Greatest Criminal Mind
+    "13-15": 1.0, "14-206": 1.0,   # Gaston / Judy Always Vigilant: banish a 5+ strength character
+    "14-88": 2.0,   # Don Karnage Debonair Pirate: 1 damage to every opposing character (Phillip / Wither set-up)
+    "14-94": 1.0,   # Air Drop: 5 damage to a damaged character
+}
+
+
+def card_value_in_hand(g, u):
+    d = g.cr(u).d
+    return 0.6 + 0.1 * d.cost
+
+
+def _attackers(g, o):
+    """Opposing characters that could challenge next turn, as (uid, evasive-or-alert, damage dealt).
+    Computed once per evaluation instead of once per exerted defender."""
+    out = []
+    for a in g.chars(o):
+        ac = g.cr(a)
+        if ac.d.cant_challenge:
+            continue
+        out.append((a, g.has_evasive(a) or ac.d.alert, challenge_damage(g, a) + ac.d.challenger))
+    return out
+
+
+def threatened(g, u, remaining=None, attackers=None):
+    """Can an opposing character kill this exerted character on their next turn?
+    remaining / attackers: precomputed by evaluate (same answer, less work)."""
+    c = g.cr(u)
+    if not c.exerted:
+        return False
+    if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
+        return False
+    if remaining is None:
+        remaining = g.willpower(u) - c.damage
+    if attackers is None:
+        attackers = _attackers(g, g.opp(c.owner))
+    if not attackers:
+        return False
+    # resist granted only during owner's turn (e.g. Lead Detective) does not apply on opponent's turn
+    base_resist = c.d.resist + (2 if c.def_id == "11-191" and not g.players[c.owner].hand else 0)
+    guards = []
+    if W.get("bg_aware", 0) and not c.d.bodyguard:
+        # an opposing character that challenges must pick an exerted Bodyguard if it can
+        guards = [b for b in g.chars(c.owner) if b != u and g.cr(b).exerted and g.cr(b).d.bodyguard]
+    evasive = g.has_evasive(u)
+    for a, reach, dmg in attackers:
+        if evasive and not reach:
+            continue
+        if guards and any(not g.has_evasive(b) or reach for b in guards):
+            continue
+        if dmg - base_resist >= remaining:
+            return True
+    return False
+
+
+def board_lore(g, p):
+    return sum(g.lore_value(u) for u in g.chars(p))
+
+
+def turns_to_win(g, p):
+    """Rough lore-race clock: turns until p reaches 20 questing with the current board."""
+    need = max(0, WIN_LORE - g.players[p].lore)
+    if need == 0:
+        return 0
+    rate = board_lore(g, p) + W["race_future"]  # lore/turn expected from future plays
+    return need / rate
+
+
+def evaluate(g, p, mover=None):
+    """Score the position for p. mover: the player who acts next with freshly readied characters
+    (None = the opponent of p, i.e. we are mid-turn and our exerted characters face their reply).
+    Exerted characters of the player who does NOT move next are the ones at risk."""
+    if W.get("learned"):   # learned win-probability model (lorcana/learned.py), enabled with w={"learned": 1}
+        from .learned import evaluate_learned
+        return evaluate_learned(g, p)
+    if g.ended:
+        if g.winner == p:
+            return 1e6
+        if g.winner is None:
+            return 0
+        return -1e6
+    o = g.opp(p)
+    me, op = g.players[p], g.players[o]
+
+    def lore_score(l):
+        return l * W["lore_lin"] + (l ** 2) * W["lore_sq"]
+
+    s = lore_score(me.lore) - lore_score(op.lore)
+    # per-character numbers used several times below: computed once here
+    mine, theirs = g.chars(p), g.chars(o)
+    lv_me = [g.lore_value(u) for u in mine]
+    lv_op = [g.lore_value(u) for u in theirs]
+    # lore-race clock (guides: count turns to 20 for both players): same as turns_to_win()
+    need = max(0, WIN_LORE - me.lore)
+    t_me = 0 if need == 0 else need / (sum(lv_me) + W["race_future"])
+    need = max(0, WIN_LORE - op.lore)
+    t_op = 0 if need == 0 else need / (sum(lv_op) + W["race_future"])
+    cap = W["race_cap"]
+    s += W["race"] * max(-cap, min(cap, t_op - t_me))
+    ahead = t_me < t_op - 1
+    h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
+    we_move = mover == p
+    k_lore = W["c_lore"] + W["lore_h"] * h
+    c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
+    cards = g.cards
+    if not we_move:
+        atk = None
+        threat_mult = W["threat_ahead"] if ahead else W["threat_behind"]
+        for u, lv in zip(mine, lv_me):
+            c = cards[u]
+            d = c.d
+            remaining = g.willpower(u) - c.damage
+            v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+            if c.exerted:
+                if atk is None:
+                    atk = _attackers(g, o)
+                if threatened(g, u, remaining, atk):
+                    v *= threat_mult
+            s += v
+    else:
+        for u, lv in zip(mine, lv_me):
+            c = cards[u]
+            d = c.d
+            s += k_lore * lv + c_str * d.strength + c_wp * max(0, g.willpower(u) - c.damage) + c_cost * d.cost
+    opp_threat = W.get("opp_threat", 0) if we_move else 0
+    opp_mult, shield = W["opp_mult"], W["shield"]
+    atk = None
+    for u, lv in zip(theirs, lv_op):
+        c = cards[u]
+        d = c.d
+        remaining = g.willpower(u) - c.damage
+        v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+        if opp_threat and c.exerted:
+            if atk is None:
+                atk = _attackers(g, p)
+            if threatened(g, u, remaining, atk):
+                v *= opp_threat
+        if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
+            v += shield
+        s -= opp_mult * v
+    # locations (lore every turn) and items: valued from their printed numbers
+    for q, sign in ((p, 1.0), (o, -W["opp_mult"])):
+        for u in g.players[q].play:
+            d = g.cr(u).d
+            if d.type == "location":
+                s += sign * (W["c_lore"] * g.lore_value(u) + 0.15 * (g.willpower(u) - g.cr(u).damage) + 0.2 * d.cost)
+            elif d.type == "item":
+                s += sign * (0.5 + 0.25 * d.cost)
+    s += W["hand"] * len(me.hand) - W["hand"] * len(op.hand)
+    s += W["ink_drop"] * (me.ink_drops - op.ink_drops)
+    s += W["ink"] * min(len(me.inkwell), 7) + W["ink_over7"] * max(0, len(me.inkwell) - 7)
+    s -= W["ink"] * min(len(op.inkwell), 7) + W["ink_over7"] * max(0, len(op.inkwell) - 7)
+    if W.get("combo"):
+        s += W["combo"] * combo_potential(g, p)
+    if W.get("retro"):
+        s += W["retro"] * retro_potential(g, p)
+    if W.get("combo14"):
+        s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
+                             - stone_by_day_penalty(g, p) + W["opp_mult"] * stone_by_day_penalty(g, o))
+    if W.get("learned_blend"):
+        # add the learned win-chance model (lorcana/learned.py, logit scaled like evaluate_learned) as one more term
+        from .learned import win_logit
+        s += W["learned_blend"] * 10.0 * win_logit(g, p, W.get("learned_file"))
+    return s
+
+
+# --------------------------------------------------------------- combo planning
+# Multi-turn combos the evaluation should "see coming": a combo's value is what it would destroy if it
+# went off next turn, times how close we are to having every piece. Only our own cards are used
+# (the opponent's hand is hidden), so this never peeks.
+CIRCLE, PHILLIP, MALICIOUS, WITHER, KARNAGE = "9-26", "9-73", "10-97", "13-101", "14-88"
+
+
+def _next_turn_ink(g, p):
+    pl = g.players[p]
+    return len(pl.inkwell) + (0 if pl.inked and g.active == p else 1 if any(g.c(u).d.inkable for u in pl.hand) else 0)
+
+
+def combo_potential(g, p):
+    """Circle of Life / Prince Phillip wipe: Phillip entering play banishes every damaged opposing
+    character. Pieces: Phillip reachable (in discard + Circle of Life to sing/cast, or in hand with 9 ink,
+    or shift 6 onto a Phillip in play) and a damaged opposing board (already damaged, or Malicious, Mean,
+    and Scary / Don Karnage to damage everything first)."""
+    pl = g.players[p]
+    o = g.opp(p)
+    opp = g.chars(o)
+    if not opp:
+        return 0.0
+    hand_ids = [g.c(u).def_id for u in pl.hand]
+    if CIRCLE not in hand_ids and PHILLIP not in hand_ids:
+        return 0.0
+    ink = _next_turn_ink(g, p)
+    phillip_disc = any(g.c(u).def_id == PHILLIP for u in pl.discard)
+    sing_power = sum(g.c(u).d.cost for u in g.chars(p))
+    reach = 0.0
+    if CIRCLE in hand_ids and (ink >= 8 or sing_power >= 8):
+        if phillip_disc:
+            reach = 1.0
+        elif PHILLIP in hand_ids:
+            reach = 0.35   # still has to discard it (Tod, Strike a Good Match, Milo)
+    if PHILLIP in hand_ids:
+        if ink >= 9:
+            reach = max(reach, 0.9)
+        elif ink >= 6 and any(g.c(u).def_id == PHILLIP for u in g.chars(p)):
+            reach = max(reach, 0.9)
+        elif ink >= 7:
+            reach = max(reach, 0.3)
+    if not reach:
+        return 0.0
+    spread = MALICIOUS in hand_ids or KARNAGE in hand_ids
+    payoff = 0.0
+    for u in opp:
+        if g.c(u).damage > 0:
+            payoff += char_value(g, u)
+        elif spread:
+            payoff += 0.5 * char_value(g, u)
+    return reach * payoff
+
+
+# --------------------------------------------------------------- policies
+def _opp_speed(g, p, prior=None):
+    """Fast, normal or slow, from what a real player knows: the opponent's cards seen so far, matched
+    against the known meta decks, plus what earlier games of the match showed (prior).
+    Nothing known yet (game 1 mulligan) -> "normal"."""
+    from .decks import DECKS
+    from .opponent import deck_posterior, seen_cards
+    seen = seen_cards(g, g.opp(p))
+    if not seen and not prior:
+        return "normal"
+    post = deck_posterior(seen, DECKS, prior)
+    from .cards import card as _cdef
+    avg = sum(w * sum(_cdef(c).cost for c in DECKS[k]) / len(DECKS[k]) for k, w in post.items())
+    return "fast" if avg < 2.7 else "slow" if avg >= 3.8 else "normal"
+
+
+class GreedyPolicy:
+    name = "greedy"
+
+    # Optional AI upgrades (see README "AI features"); empty = original AI.
+    ALL_FEATURES = ("song_ink", "circle_discard", "combo", "combo_ink")
+    # combo14: look one play past the set-up half of the set 14 (Hyperia City) combos (combo14_payoff)
+    ROUND2_FEATURES = ALL_FEATURES + ("ink_more", "mull_fix")
+
+    # Fixes that are on unless switched off with "no_<name>" (each tested head-to-head vs the old play):
+    #   ink_far  value cards in hand by how soon they can be cast when choosing what to ink, so the AI
+    #            stops inking its only early play while holding 6-9 cost cards it can't cast for turns
+    #   choice_v2  discard (Tod, Strike a Good Match, Milo, Angel 624) the card we least want to keep, and
+    #            pitch Phillip/Milo when Circle of Life is in hand; pick Circle of Life's reanimation target
+    #            by simulating each one instead of by printed stats
+    #   combo14  set 14 (Hyperia City) combos: score a set-up play by its best payoff play this turn
+    #            (combo14_payoff), plus Toulouse's action lock and Stone by Day in the evaluation
+    DEFAULT_ON = ("ink_far", "choice_v2", "combo14")
+
+    def __init__(self, seed=None, w=None, feat=()):
+        feat = (set(self.ALL_FEATURES) if feat == "all" else
+                set(self.ROUND2_FEATURES) if feat == "round2" else set(feat))
+        off = {f[3:] for f in feat if f.startswith("no_")}
+        self.feat = (feat | set(self.DEFAULT_ON)) - off
+        self.feat |= {"no_" + f for f in off}   # keep the switches so rollout policies inherit them
+        self.rng = random.Random(seed)
+        self.simulating = False
+        self.simulating_support = False
+        self.w = dict(DEFAULT_W, **(w or {}))
+        self.deck_prior = None   # P(opponent deck) from earlier games of a Bo3 (match.py sets it)
+
+    def _with_w(self, fn, *args):
+        old = dict(W)
+        W.clear(); W.update(self.w)
+        try:
+            return fn(*args)
+        finally:
+            W.clear(); W.update(old)
+
+    # ---- mulligan (guides: can I ink every turn? do I have a play by turn 3?)
+    def mulligan(self, g, p, hand):
+        on_play = (g.first == p)
+        D = lambda u: g.c(u).d
+        back = set()
+        # more than 2 uninkables: bottom the most expensive extras
+        unink = sorted([u for u in hand if not D(u).inkable], key=lambda u: D(u).cost)
+        for u in unink[2:]:
+            back.add(u)
+        # expensive cards: keep at most one 5+ (the cheapest); on the play none if no early plays
+        exp = sorted([u for u in hand if D(u).cost >= 5 and u not in back], key=lambda u: D(u).cost)
+        for u in exp[1:]:
+            back.add(u)
+        # duplicate copies of 4+ cost cards are excess
+        seen = set()
+        for u in sorted(hand, key=lambda u: D(u).cost):
+            if u in back:
+                continue
+            if D(u).id in seen and D(u).cost >= 4 and not D(u).shift:
+                back.add(u)
+            seen.add(D(u).id)
+        if "mull_matchup" in self.feat:
+            speed = _opp_speed(g, p, self.deck_prior)
+            if speed == "fast":
+                # vs a fast deck: keep cheap sturdy characters, ship every 5+ card
+                for u in hand:
+                    if D(u).cost >= 5:
+                        back.add(u)
+            elif speed == "slow":
+                # vs a slow deck: a second expensive card is fine to keep
+                exp2 = sorted([u for u in hand if D(u).cost >= 5 and D(u).inkable], key=lambda u: D(u).cost)
+                for u in exp2[1:2]:
+                    back.discard(u)
+        kept = [u for u in hand if u not in back]
+        inkables = [u for u in kept if D(u).inkable]
+        early = [u for u in kept if D(u).cost <= 3 and (D(u).type == "character" or "mull_fix" in self.feat)]
+        if len(inkables) < 3:
+            for u in kept:
+                if not D(u).inkable and D(u).cost >= 2:
+                    back.add(u)
+        if not early or (on_play and len(early) < 2 and not any(D(u).cost <= 2 for u in early)):
+            big = [u for u in kept if D(u).cost >= 4]
+            if "mull_fix" in self.feat and big:
+                big.remove(min(big, key=lambda u: D(u).cost))   # keep the cheapest 4+ card
+            for u in big:
+                back.add(u)
+        if "mull_matchup" in self.feat and _opp_speed(g, p, self.deck_prior) == "fast":
+            kept = [u for u in hand if u not in back]
+            if not any(D(u).type == "character" and D(u).cost <= 3 and D(u).willpower >= 3 for u in kept):
+                for u in kept:
+                    if D(u).cost >= 4:
+                        back.add(u)   # no early blocker: dig for one
+        return [u for u in hand if u in back]  # hand order: set order differs between Python builds
+
+    # ---- main phase
+    def choose_action(self, g, p, actions):
+        return self._with_w(self._choose_action, g, p, actions)
+
+    def _choose_action(self, g, p, actions):
+        inks = [a for a in actions if a[0] == "ink"]
+        if inks:
+            return self.choose_ink(g, p, inks, actions)
+        best, best_score = ("end",), evaluate(g, p)
+        for a in actions:
+            if a[0] == "end":
+                continue
+            sc = self.score_action(g, p, a)
+            if sc > best_score + 1e-6:
+                best, best_score = a, sc
+        return best
+
+    def score_action(self, g, p, a):
+        sc = self._score_single(g, p, a)
+        if "combo" in self.feat and is_combo_setup(g, a):
+            sc = max(sc, self._score_combo(g, p, a))
+        if "combo14" in self.feat:
+            pay = combo14_payoff(g, p, a)
+            if pay is not None:
+                sc = max(sc, self._score_combo(g, p, a, pay))
+        return sc
+
+    def _score_combo(self, g, p, a, payoff=None):
+        """Best score of `a` followed by one combo payoff action this turn."""
+        h = g.clone()
+        h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
+        prev = self.simulating
+        self.simulating = True
+        try:
+            try:
+                h.do(a)
+            except GameOver:
+                return evaluate(h, p)
+            best = -1e18
+            for b in h.legal_actions():
+                if not (payoff(h, b) if payoff else _act_card(h, b) in COMBO_PAYOFF):
+                    continue
+                k = h.clone()
+                k.policies = h.policies
+                try:
+                    k.do(b)
+                except GameOver:
+                    pass
+                best = max(best, evaluate(k, p))
+            return best
+        finally:
+            self.simulating = prev
+
+    def _score_single(self, g, p, a):
+        h = g.clone()
+        h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
+        prev = self.simulating
+        self.simulating = True
+        try:
+            h.do(a)
+        except GameOver:
+            pass
+        finally:
+            self.simulating = prev
+        return evaluate(h, p)
+
+    def choose_ink(self, g, p, inks, actions):
+        hand = g.players[p].hand
+        ink_now = len(g.players[p].inkwell)
+        D = lambda u: g.c(u).d
+        # stop inking late when the hand has nothing that needs more ink
+        max_cost = max((D(u).cost for u in hand), default=0)
+        stop_early = (ink_now >= W.get("ink_soft", 5) and max_cost <= ink_now and len(hand) <= W.get("ink_hand", 3)
+                      and not W.get("ink_to7", 0))
+        cap = W.get("ink_cap", 7)
+        if W.get("ink_big", 0):
+            # keep inking toward a big card we hold (e.g. a 9-cost Prince Phillip) as long as the hand
+            # still has something else to ink
+            big = [D(u).cost for u in hand if not D(u).song and D(u).cost > ink_now]
+            if big and len(hand) >= 2:
+                cap = max(cap, min(max(big), 9))
+        if "ink_more" in self.feat and max_cost > ink_now and len(hand) >= 2:
+            stop_early = False   # keep inking toward an expensive card in hand (Phillip 9, Circle of Life 8)
+            cap = max(cap, min(max_cost, 9))
+        if ink_now >= cap or stop_early:
+            rest = [a for a in actions if a[0] != "ink"]
+            if rest:
+                return self.choose_action(g, p, rest)
+        keep_value = self.keep_values(g, p, hand, ink_now)
+        return min(inks, key=lambda a: keep_value(a[1]))
+
+
+    def keep_values(self, g, p, hand, ink_now):
+        """How much we want to keep each card in hand (lowest = best to ink or discard)."""
+        D = lambda u: g.c(u).d
+        # plan a curve for the next turns: for ink levels ink_now+1 .. ink_now+4, the best card
+        # that costs exactly that (or shift into what we have) is "needed"
+        needed = set()
+        for t in range(1, 5):
+            level = ink_now + t
+            cands = [u for u in hand if u not in needed and (D(u).cost == level or
+                     (D(u).shift and D(u).shift == level))]
+            if cands:
+                needed.add(max(cands, key=lambda u: char_value_static(D(u))))
+
+        def keep_value(u):
+            d = D(u)
+            v = char_value_static(d)
+            if d.song and "song_ink" in self.feat:
+                v = 2.4 + 0.3 * d.cost   # songs are usually played for free by a singer
+            if u in needed:
+                v += 4
+            if d.evasive or d.bodyguard:
+                v += 1.0
+            if "ink_far" in self.feat:
+                # a card we can't cast for several turns is worth less than a play for this turn or the next
+                # (songs are often sung for free, so only count their ink cost for big songs)
+                ink_after = ink_now + 1
+                if not (d.song and d.cost <= 4):
+                    v -= W.get("ink_far", 0.8) * min(6, max(0, d.cost - ink_after - 1))
+                dup = sum(1 for h in hand if D(h).id == d.id)
+                v -= 0.6 * (dup - 1)
+            ids = {D(h).id for h in hand if h != u}
+            if d.id == RETRO_DEVICE and W.get("retro_keep", 0):
+                # the Retro Evolution Device decks' engine: keep one out of the inkwell
+                v += W["retro_keep"] / max(1, sum(1 for h in hand if D(h).id == d.id))
+            if "combo_ink" not in self.feat:
+                return v
+            if d.id in (PHILLIP, CIRCLE):
+                v += 4.0
+            if d.id == MMS:
+                v += 3.0 if (ids & {WITHER, PHILLIP, CIRCLE}) else 2.0
+            if d.id == WITHER and (ids & {MMS}):
+                v += 1.5
+            dup = sum(1 for h in hand if D(h).id == d.id)
+            v -= 0.8 * (dup - 1)
+            if d.cost > ink_now + 4:
+                v -= 1.5
+            if W.get("combo_keep", 0) and d.id in (CIRCLE, PHILLIP, MALICIOUS):
+                v += W["combo_keep"] / max(1, dup)
+            if W.get("key_keep", 0):
+                v += W["key_keep"] * KEY_CARDS.get(d.id, 0.0) / max(1, dup)
+            return v
+
+        return keep_value
+
+    # ---- choices inside effects
+    def choose(self, g, p, kind, options, info):
+        return self._with_w(self._choose, g, p, kind, options, info)
+
+    def _choose(self, g, p, kind, options, info):
+        o = g.opp(p)
+        may = info.get("may", True)
+        if kind in ("may_draw", "may_ink_top"):
+            return True
+        if kind == "bodyguard_exert":
+            if not W.get("bg_aware", 0):
+                return False
+            # a character played this turn can't quest anyway: enter exerted (so opposing challenges must
+            # go into it) whenever it survives any challenge they can make
+            u = info.get("uid")
+            g.c(u).exerted = True
+            safe = not threatened(g, u)
+            g.c(u).exerted = False
+            return safe
+        if kind == "may_take_revealed":
+            return True
+        if kind == "enter_exerted":
+            # enter exerted only if nothing on their side can kill it
+            u = info.get("uid")
+            g.c(u).exerted = True
+            safe = not threatened(g, u)
+            g.c(u).exerted = False
+            return safe
+        if kind == "debuff_strength":
+            return max(options, key=lambda u: (not g.c(u).exerted, g.strength(u)))
+        if kind == "banish":
+            theirs = [u for u in options if g.c(u).owner == o]
+            if theirs:
+                return max(theirs, key=lambda u: char_value(g, u))
+            return None if may else min(options, key=lambda u: char_value(g, u))
+        if kind == "damage":
+            amt = info.get("amount", 0)
+            theirs = [u for u in options if g.c(u).owner == o]
+            if theirs:
+                kills = [u for u in theirs if amt - g.resist(u) >= g.willpower(u) - g.c(u).damage]
+                pool = kills or theirs
+                return max(pool, key=lambda u: char_value(g, u))
+            return max(options, key=lambda u: g.willpower(u) - g.c(u).damage)
+        if kind == "heal":
+            mine = [u for u in options if g.c(u).owner == p]
+            if mine:
+                return max(mine, key=lambda u: g.c(u).damage)
+            return min(options, key=lambda u: g.c(u).damage)
+        if kind == "discard_from_opponent":
+            return max(options, key=lambda u: g.c(u).d.cost)
+        if kind == "discard_own" and "choice_v2" in self.feat:
+            hand = g.players[p].hand
+            kv = self.keep_values(g, p, list(hand), len(g.players[p].inkwell))
+            circle = any(g.c(u).def_id == CIRCLE for u in hand)
+
+            def disc_val(u):
+                d = g.c(u).d
+                v = kv(u)
+                if circle and d.type == "character" and d.cost >= 7 and d.id != CIRCLE:
+                    v -= 8.0   # a free Circle of Life target
+                return v
+            return min(options, key=disc_val)
+        if kind == "discard_own":
+            # with Circle of Life in hand, a big character in the discard is a free reanimation target
+            hand = g.players[p].hand
+            if "circle_discard" in self.feat and any(g.c(u).def_id == "9-26" for u in hand):
+                big = [u for u in options if g.c(u).d.type == "character" and g.c(u).d.cost >= 7]
+                if big:
+                    return max(big, key=lambda u: g.c(u).d.cost)
+            return min(options, key=lambda u: (g.c(u).d.cost if g.c(u).d.inkable else g.c(u).d.cost - 2))
+        if kind == "keep_card":
+            return max(options, key=lambda u: g.c(u).d.cost)
+        if kind in ("return_to_hand", "look_take"):
+            ink = len(g.players[p].inkwell)
+
+            def val(u):
+                d = g.c(u).d
+                return d.cost + d.lore * 2 - (3 if d.cost > ink + 2 else 0)
+            return max(options, key=val)
+        if kind == "support":
+            amount = info.get("amount", 0)
+            setup = self._support_for_removal(g, p, options, amount)
+            if setup is not None:
+                return setup
+            best = None
+            for u in options:
+                if g.c(u).owner != p:
+                    continue
+                c = g.c(u)
+                if c.exerted or not g.is_dry(u) or c.d.cant_challenge:
+                    continue
+                for t in g.challenge_targets(u):
+                    need = g.willpower(t) - g.c(t).damage + g.resist(t)
+                    have = g.strength(u, challenging=True)
+                    if have < need <= have + amount:
+                        return u
+            return best
+        if kind == "discard_song_draw2":
+            return min(options, key=lambda u: g.c(u).d.cost)
+        if kind == "return_song":
+            opp_chars = g.chars(o)
+            def song_val(u):
+                d = g.c(u).d
+                if d.id == "10-97":   # Malicious, Mean, and Scary
+                    return 1 + 2 * sum(1 for x in opp_chars if g.willpower(x) - g.c(x).damage <= 1) + 0.5 * len(opp_chars)
+                return 1 + 0.1 * d.cost
+            return max(options, key=song_val)
+        if kind == "play_from_discard" and "choice_v2" in self.feat and not self.simulating:
+            return self._sim_pick(g, p, options, lambda h, u: h.enter_play(u))
+        if kind == "play_from_discard":
+            return max(options, key=lambda u: char_value_static(g.c(u).d))
+        if kind == "bounce":
+            theirs = [u for u in options if g.c(u).owner == o]
+            if not theirs:
+                return None
+            best = max(theirs, key=lambda u: char_value(g, u) + 0.3 * g.c(u).d.cost + 0.5 * len(g.c(u).under))
+            return best if (char_value(g, best) + 0.3 * g.c(best).d.cost) >= 3.0 else None
+        if kind == "shuffle_away":
+            # they get to play their best character from discard for free afterwards
+            back = [u for u in g.players[o].discard if g.c(u).d.type == "character"]
+            back_v = max((char_value_static(g.c(u).d) for u in back), default=0.0)
+            best = max(options, key=lambda u: char_value(g, u) + 0.3 * g.c(u).d.cost + 0.5 * len(g.c(u).under))
+            v = char_value(g, best) + 0.3 * g.c(best).d.cost + 0.5 * len(g.c(best).under)
+            return best if v > back_v + 1.0 else None
+        if kind == "song_from_discard":
+            return self._best_replayed_song(g, p, options)
+        if kind == "pump_alien":
+            ready = [u for u in options if not g.c(u).exerted]
+            return ready[0] if ready else None
+        return self._choose_generic(g, p, kind, options, info)
+
+    def _choose_generic(self, g, p, kind, options, info):
+        """Choices asked by abilities parsed from card text (generic.py)."""
+        o = g.opp(p)
+        may = info.get("may", True)
+        if kind in ("may_effect", "may_pay", "may_discard_for"):
+            return True
+        if kind == "choose_mode":
+            # try each mode on a copy of the game and keep the best one
+            from . import generic
+            best, best_v = options[0], -1e18
+            for i in options:
+                h = g.clone()
+                h.policies = [self if q == p else _QuickPolicy() for q in range(2)]
+                prev = self.simulating
+                self.simulating = True
+                try:
+                    generic.run_effects(h, info["src"], p, info["modes"][i], {"prev": []})
+                except GameOver:
+                    pass
+                finally:
+                    self.simulating = prev
+                v = evaluate(h, p)
+                if v > best_v:
+                    best, best_v = i, v
+            return best
+        if not options:
+            return None
+        val = lambda u: (char_value(g, u) if g.cr(u).d.type == "character" else 1.0 + 0.4 * g.cr(u).d.cost)
+        if kind in ("debuff", "banish_target"):
+            theirs = [u for u in options if g.cr(u).owner == o]
+            if theirs:
+                return max(theirs, key=val)
+            return None if may else min(options, key=val)
+        if kind == "buff":
+            mine = [u for u in options if g.cr(u).owner == p]
+            if mine:
+                ready = [u for u in mine if not g.cr(u).exerted] or mine
+                return max(ready, key=val)
+            return None if may else min(options, key=val)
+        if kind == "ready_target":
+            mine = [u for u in options if g.cr(u).owner == p and g.cr(u).exerted]
+            if mine:
+                return max(mine, key=lambda u: g.lore_value(u))
+            return None if may else options[0]
+        if kind in ("banish_own", "exert_own"):
+            return min(options, key=val)
+        if kind == "scry_top":
+            return max(options, key=lambda u: card_value_in_hand(g, u) + 0.1 * g.cr(u).d.lore)
+        if kind in ("play_free",):
+            return max(options, key=lambda u: g.cr(u).d.cost)
+        if kind == "ink_from_hand":
+            return min(options, key=lambda u: g.cr(u).d.cost)
+        return options[0]
+
+
+    def _support_for_removal(self, g, p, options, amount):
+        """An opposing character to give Support's strength to, so that a "banish a character with
+        5+ strength" effect we can still play this turn removes it; None if there is no such line."""
+        if "no_opp_support" in self.feat or self.simulating_support or amount <= 0:
+            return None
+        o = g.opp(p)
+        hand = g.players[p].hand
+        if not any(g.c(u).def_id in STRENGTH_REMOVAL for u in hand):
+            return None
+        # a removal effect would already take the best of these, so a target must be worth more
+        already = max((char_value(g, u) for u in g.chars(o) if g.strength(u) >= STRENGTH_REMOVAL_MIN),
+                      default=-1e9)
+        cands = [u for u in options if g.c(u).owner == o
+                 and g.strength(u) < STRENGTH_REMOVAL_MIN <= g.strength(u) + amount
+                 and char_value(g, u) > already]
+        for t in sorted(cands, key=lambda u: -char_value(g, u)):
+            h = g.clone()
+            h.c(t).tmp["str"] = h.c(t).tmp.get("str", 0) + amount
+            if self._can_banish_this_turn(h, p, t):
+                return t
+        return None
+
+    def _can_banish_this_turn(self, h, p, t, depth=3):
+        """Short search over our remaining plays this turn (ink a card, a cheap character to switch
+        on 'if you've played 2+ characters', the removal card itself): can we banish t?"""
+        h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
+        prev, prev_s = self.simulating, self.simulating_support
+        self.simulating = self.simulating_support = True
+        try:
+            return self._banish_dfs(h, p, t, depth)
+        finally:
+            self.simulating, self.simulating_support = prev, prev_s
+
+    def _banish_dfs(self, h, p, t, depth):
+        if depth == 0 or h.ended:
+            return False
+        acts, inked = [], False
+        for a in h.legal_actions():
+            if a[0] == "ink":
+                if not inked and h.c(a[1]).def_id not in STRENGTH_REMOVAL:
+                    acts.append(a)
+                    inked = True   # which card we ink doesn't matter here
+            elif a[0] in ("play", "shift", "sing"):
+                d = h.c(a[1]).d
+                if d.id in STRENGTH_REMOVAL or (d.type == "character" and d.cost <= 3):
+                    acts.append(a)
+        for a in acts:
+            k = h.clone()
+            k.policies = h.policies
+            try:
+                k.do(a)
+            except GameOver:
+                return False
+            if t not in k.chars(k.opp(p)):
+                return True
+            if self._banish_dfs(k, p, t, depth - 1):
+                return True
+        return False
+
+
+# cards whose effect banishes a chosen character with this much strength or more
+STRENGTH_REMOVAL = {"13-15", "14-206", "2-31"}   # Gaston, Judy Always Vigilant, World's Greatest Criminal Mind
+STRENGTH_REMOVAL_MIN = 5
+
+
+def _sim_pick(self, g, p, options, apply):
+    """Pick the option whose result evaluates best for p (one clone per distinct card)."""
+    best, best_v, seen = options[0], -1e18, set()
+    for u in options:
+        if g.c(u).def_id in seen:
+            continue
+        seen.add(g.c(u).def_id)
+        h = g.clone()
+        h.policies = [_QuickPolicy(), _QuickPolicy()]
+        for pol in h.policies:
+            pol.simulating = True
+        try:
+            apply(h, u)
+            h.state_check()
+        except GameOver:
+            pass
+        v = evaluate(h, p)
+        if v > best_v:
+            best, best_v = u, v
+    return best
+
+
+GreedyPolicy._sim_pick = _sim_pick
+
+
+def _sim_song(g, p, u):
+    from .abilities import replay_song_from_discard
+    h = g.clone()
+    h.policies = [_QuickPolicy(), _QuickPolicy()]
+    for pol in h.policies:
+        pol.simulating = True
+    try:
+        replay_song_from_discard(h, p, u)
+        h.state_check()
+    except GameOver:
+        pass
+    return evaluate(h, p)
+
+
+def _best_replayed_song(self, g, p, options):
+    base = evaluate(g, p)
+    best, best_v = None, base + 0.3
+    seen = set()
+    for u in options:
+        if g.c(u).def_id in seen:
+            continue
+        seen.add(g.c(u).def_id)
+        v = _sim_song(g, p, u)
+        if v > best_v:
+            best, best_v = u, v
+    return best
+
+
+GreedyPolicy._best_replayed_song = _best_replayed_song
+
+
+class _QuickPolicy(GreedyPolicy):
+    """Opponent stand-in during one-ply lookahead: never asked for actions.
+    Built hundreds of thousands of times per game, so it skips GreedyPolicy.__init__ (seeding a Random
+    from os.urandom and copying the weights). It never uses its rng, and its weights and features are
+    the defaults, which are shared read-only."""
+    _proto = None
+
+    def __new__(cls, *args, **kw):
+        if cls is not _QuickPolicy or args or kw:
+            return super().__new__(cls)
+        proto = cls._proto
+        if proto is None:
+            proto = cls._proto = object.__new__(cls)
+            GreedyPolicy.__init__(proto)
+        q = object.__new__(cls)
+        q.__dict__.update(proto.__dict__)
+        q._fresh = True
+        return q
+
+    def __init__(self, *args, **kw):
+        if self.__dict__.pop("_fresh", False):
+            return
+        GreedyPolicy.__init__(self, *args, **kw)
+    def choose_action(self, g, p, actions):
+        return ("end",)
+
+
+class RandomPolicy(GreedyPolicy):
+    name = "random"
+
+    def choose_action(self, g, p, actions):
+        return self.rng.choice(actions)
+
+
+# --------------------------------------------------------------- lookahead search
+def _hand_likelihood(g, o, hand):
+    """How well a guessed hand fits what the opponent did: a character they could have afforded
+    last turn but didn't play is less likely to be in their hand."""
+    ink = g.players[o].unspent_last
+    w = 1.0
+    for u in hand:
+        d = g.c(u).d
+        if d.type == "character" and d.cost <= ink:
+            w *= 0.35
+    return w
+
+
+def determinize(g, p, rng, read_hand=False, infer_deck=False, prior=None):
+    """Hide information player p can't know: shuffle opponent's hand+deck together and our own deck.
+    read_hand: keep cards we've seen go back to their hand, and prefer hands that explain the ink
+    they left unspent last turn (rejection sampling).
+    infer_deck: don't peek at the opponent's real cards; refill them from the inferred decklist."""
+    o = g.opp(p)
+    op = g.players[o]
+    n = len(op.hand)
+    if infer_deck:
+        from .decks import DECKS
+        from .opponent import infer_hidden
+        infer_hidden(g, p, rng, DECKS, prior)
+    if read_hand:
+        known = [u for u in op.hand if u in op.known_hand]
+        pool = [u for u in op.hand + op.deck if u not in op.known_hand]
+        k = n - len(known)
+        best, best_w = None, -1.0
+        for _ in range(20):
+            rng.shuffle(pool)
+            guess = pool[:k]
+            w = _hand_likelihood(g, o, guess)
+            if rng.random() < w:
+                best = list(pool)
+                break
+            if w > best_w:
+                best, best_w = list(pool), w
+        op.hand, op.deck = known + best[:k], best[k:]
+        rng.shuffle(op.deck)
+    else:
+        pool = op.hand + op.deck
+        rng.shuffle(pool)
+        op.hand, op.deck = pool[:n], pool[n:]
+    for u in op.hand:
+        g.c(u).zone = "hand"
+    for u in op.deck:
+        g.c(u).zone = "deck"
+    rng.shuffle(g.players[p].deck)
+
+
+
+def hand_weight(g, o, u):
+    """Relative likelihood that unseen card u is in player o's hand, from what o did last turn.
+    A card o could have played with the ink they left unused is less likely to be held (players
+    rarely sit on castable cards), unless it is a reactive card worth holding (removal, songs)."""
+    d = g.c(u).d
+    spare = g.players[o].unspent_last
+    if spare <= 0 or d.cost > spare:
+        return 1.0
+    if d.type == "character":
+        return 0.35
+    return 0.75   # actions/songs are often held on purpose
+
+
+def determinize_model(g, p, rng):
+    """Like determinize, but sample the opponent's hand from an opponent model: cards they are known
+    to hold (bounced, returned from discard, revealed) stay in hand, and the other hand slots are
+    filled by weighted sampling (hand_weight) from the cards we haven't seen."""
+    o = g.opp(p)
+    op = g.players[o]
+    n = len(op.hand)
+    known = [u for u in op.hand if u in op.known_hand]
+    pool = [u for u in op.hand + op.deck if u not in op.known_hand]
+    k = n - len(known)
+    wts = [hand_weight(g, o, u) for u in pool]
+    hand = []
+    # weighted sampling without replacement (Efraimidis-Spirakis keys)
+    keyed = sorted(range(len(pool)), key=lambda i: -(rng.random() ** (1.0 / wts[i])))
+    pick = set(keyed[:k])
+    hand = known + [pool[i] for i in sorted(pick)]
+    deck = [pool[i] for i in range(len(pool)) if i not in pick]
+    rng.shuffle(deck)
+    op.hand, op.deck = hand, deck
+    for u in op.hand:
+        g.c(u).zone = "hand"
+    for u in op.deck:
+        g.c(u).zone = "deck"
+    rng.shuffle(g.players[p].deck)
+
+
+def win_prob(e, T=25.0, b=0.6):
+    """Evaluation -> chance to win, fitted on 7,000 self-play positions (analysis/calibrate_eval.py)."""
+    import math
+    if e >= 1e5:
+        return 1.0
+    if e <= -1e5:
+        return 0.0
+    return 1.0 / (1.0 + math.exp(-max(-50.0, min(50.0, e / T + b))))
+
+
+class NoisyGreedy(GreedyPolicy):
+    """Greedy with softmax noise over the one-step scores: used to sample alternative turn plans."""
+    def __init__(self, seed=None, w=None, temp=3.0, feat=()):
+        super().__init__(seed, w, feat)
+        self.temp = temp
+
+    def _choose_action(self, g, p, actions):
+        import math
+        inks = [a for a in actions if a[0] == "ink"]
+        if inks:
+            return self.choose_ink(g, p, inks, actions)
+        sc = [(evaluate(g, p) if a[0] == "end" else self.score_action(g, p, a), a) for a in actions]
+        top = max(x for x, _ in sc)
+        ws = [math.exp(max(-30.0, (x - top) / self.temp)) for x, _ in sc]
+        r = self.rng.random() * sum(ws)
+        for wgt, (_, a) in zip(ws, sc):
+            r -= wgt
+            if r <= 0:
+                return a
+        return sc[-1][1]
+
+
+class LookaheadPolicy(GreedyPolicy):
+    """For the top-K greedy candidates, play out the rest of our turn and the opponent's whole
+    next turn (both greedy, opponent's hidden cards sampled), average over a few samples, and
+    pick the action whose resulting position is best for us after the opponent has replied.
+
+    Options (each tested head-to-head before becoming a default):
+      all_challenges  always look ahead on every challenge, not just the top-K by one-step score
+      crn             compare candidates on the same sampled opponent hands (common random numbers)
+      ready_eval      judge the position at the start of our next turn (our characters readied)
+      adaptive        when the best two candidates are close, add extra samples to separate them
+      extra_turns     keep playing greedily for N more turns before judging
+    """
+    name = "lookahead"
+
+    def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
+                 crn=True, ready_eval=False, adaptive=2, close=3.0, ink_search=False, mull="duels-hand", duels_lam=0.5,
+                 turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
+                 opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
+                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, feat=()):
+        super().__init__(seed, w, feat)
+        self.endgame_turns = endgame_turns  # near the end, also play out this many more turns (our next turn, ...)
+        self.all_kinds = tuple(all_kinds)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
+        self.endgame = endgame              # samples per candidate once either player is near 20 lore
+        self.endgame_lore = endgame_lore
+        self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model
+        self.winprob = winprob              # >0: average win chances (sigmoid(eval/T)) instead of raw scores
+        self.plans = plans                  # extra randomized turn plans tried for the best first actions
+        self.plan_temp = plan_temp
+        self.plan_top = plan_top
+        self.desperate = desperate          # when our win chance is below this, look further ahead ...
+        self.desperate_turns = desperate_turns   # ... this many extra turns (our next turn + their reply)
+        if combo_keep:                      # keep combo pieces (Circle of Life, Phillip, Malicious) out of the inkwell
+            self.w.setdefault("combo_keep", 3.0 if combo_keep is True else float(combo_keep))
+        self._horizon = 0
+        self.combos = combos
+        self.combo_margin = combo_margin
+        self.stop_cont = stop_cont
+        self.turn_aware = turn_aware
+        self.mull_table = mull_table
+        self.mull_lam = mull_lam   # weight of players' keep rates in mull="blend"
+        self.mull_cut = mull_cut
+        self.mull_rollouts = mull_rollouts
+        self.mull_turns = mull_turns
+        self.ink_search = ink_search
+        self.duels_lam = duels_lam   # weight of duels.ink card preferences in the "duels-hand" mulligan
+        self.mull = mull   # "duels-hand" (default: whole hands, learned model + duels.ink) | "duels" (per card) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
+        self.mull = mull   # "duels" (real players, duels.ink; default) | "blend" (learned model + duels.ink panel prior) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
+        self.extra_turns = extra_turns
+        self.top_k = top_k
+        self.samples = samples
+        self.all_challenges = all_challenges
+        self.crn = crn
+        self.ready_eval = ready_eval
+        self.adaptive = adaptive
+        self.close = close
+
+    def _choose_action(self, g, p, actions):
+        if self.simulating:
+            return GreedyPolicy._choose_action(self, g, p, actions)
+        self._horizon = 0
+        inks = [a for a in actions if a[0] == "ink"]
+        if inks:
+            if self.ink_search:
+                return self.search_ink(g, p, inks, actions)
+            return self.choose_ink(g, p, inks, actions)
+        cands = [a for a in actions if a[0] != "end"]
+        if not cands:
+            return ("end",)
+        scored = sorted(((self.score_action(g, p, a), i, a) for i, a in enumerate(cands)), reverse=True)
+        top = [a for _, _, a in scored[:self.top_k]]
+        if self.all_challenges:
+            # challenges often pay off only later (popping a shield, removing a quester), which
+            # the one-step ranking misses: always look ahead on them
+            top += [a for _, _, a in scored[self.top_k:] if a[0] == "challenge"]
+        if self.all_kinds:
+            # shifts and songs often look worse one step deep than a plain play (one body instead of two,
+            # a song that taps a singer) but pay off later: always look ahead on them too
+            top += [a for _, _, a in scored[self.top_k:] if a[0] in self.all_kinds and a not in top]
+        if self.combos:
+            # set-up plays (a song that damages everything, discarding a big character before
+            # Circle of Life, ...) look poor one step deep: also rank each play by its best follow-up
+            # play this turn, and always look ahead on those that unlock a much better second play
+            base = {id(a): sc for sc, _, a in scored}
+            for a in scored[self.top_k:]:
+                a = a[2]
+                if a[0] in ("play", "sing", "shift", "ability") and self.two_step(g, p, a) > base[id(a)] + self.combo_margin:
+                    top.append(a)
+        if ("end",) in actions:
+            top.append(("end",))
+        if len(top) == 1:
+            return top[0]
+        # losing: look further ahead so the search can see its outs (a combo next turn, a lore race it
+        # can still win) and, with winprob, it maximises the chance of winning rather than the average
+        # score, which favours high-variance lines when behind and safe lines when ahead
+        self._horizon = 0
+        if self.desperate and win_prob(evaluate(g, p)) < self.desperate:
+            self._horizon = self.desperate_turns
+        n_s = self.samples
+        if self.endgame and self._is_endgame(g, p):
+            # near the end a turn is won or lost on a few sampled futures: two samples are too noisy
+            n_s = max(n_s, self.endgame)
+            # races to 20 are decided a turn later: see whether we (or they) get there next time round
+            self._horizon += self.endgame_turns
+        seeds = [self.rng.random() for _ in range(n_s + self.adaptive)]
+        totals = {}
+        for k, a in enumerate(top):
+            totals[k] = [self.rollout(g, p, a, seeds[s] if self.crn else None) for s in range(n_s)]
+            if self.stop_cont and a[0] != "end":
+                # the greedy continuation often throws the turn away (e.g. questing everything into a
+                # board that kills it): also try "do this, then end the turn" and keep the better plan
+                alt = [self.rollout(g, p, a, seeds[s] if self.crn else None, cont=False) for s in range(n_s)]
+                if sum(alt) > sum(totals[k]):
+                    totals[k] = alt
+        mean = lambda k: sum(totals[k]) / len(totals[k])
+        order = sorted(totals, key=mean, reverse=True)
+        if self.plans:
+            # plan search: for the best few first actions, sample other ways to finish the turn
+            # (softmax over one-step scores) and keep each action's best plan
+            for k in [k for k in order if top[k][0] != "end"][:self.plan_top]:
+                for j in range(self.plans):
+                    alt = [self.rollout(g, p, top[k], seeds[s] if self.crn else None, noisy=j + 1)
+                           for s in range(n_s)]
+                    if sum(alt) > sum(totals[k]):
+                        totals[k] = alt
+            order = sorted(totals, key=mean, reverse=True)
+        if self.adaptive and len(order) > 1 and mean(order[0]) - mean(order[1]) < self.close:
+            for k in order[:2]:
+                totals[k] += [self.rollout(g, p, top[k], seeds[s] if self.crn else None)
+                              for s in range(n_s, n_s + self.adaptive)]
+            order = sorted(order[:2], key=mean, reverse=True) + order[2:]
+        return top[order[0]]
+
+    def _is_endgame(self, g, p):
+        for q in (p, g.opp(p)):
+            pl = g.players[q]
+            if pl.lore >= self.endgame_lore or pl.lore + sum(g.lore_value(u) for u in g.chars(q)) >= 20:
+                return True
+        return False
+
+    def two_step(self, g, p, a):
+        """Best one-step evaluation after action a followed by one more play this turn."""
+        h = g.clone()
+        h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
+        prev = self.simulating
+        self.simulating = True
+        try:
+            h.do(a)
+        except GameOver:
+            self.simulating = prev
+            return evaluate(h, p)
+        finally:
+            self.simulating = prev
+        best = evaluate(h, p)
+        if h.ended:
+            return best
+        for b in h.legal_actions():
+            if b[0] in ("play", "sing", "shift"):
+                best = max(best, self.score_action(h, p, b))
+        return best
+
+    def search_ink(self, g, p, inks, actions):
+        """Pick the ink card by simulation: ink it, finish the turn greedily, let the opponent reply."""
+        heur = self.choose_ink(g, p, inks, actions)
+        if heur[0] != "ink":
+            return heur   # heuristic says don't ink this turn
+        # candidates: the heuristic pick plus the 3 cheapest-to-lose alternatives
+        hand_vals = sorted(inks, key=lambda a: char_value_static(g.c(a[1]).d))
+        cands = [heur] + [a for a in hand_vals if a != heur][:3]
+        if len(cands) == 1:
+            return heur
+        seeds = [self.rng.random() for _ in range(self.samples)]
+        best, best_v = heur, -1e18
+        for a in cands:
+            v = sum(self.rollout(g, p, a, s) for s in seeds) / len(seeds)
+            if v > best_v + (0 if a is not heur else -1e-9):
+                best, best_v = a, v
+        return best
+
+    def mulligan(self, g, p, hand):
+        if self.mull in ("sim", "sim-blind"):
+            # a real player doesn't know the opponent's deck at the mulligan: always blind
+            return sim_mulligan(self, g, p, hand, blind=True,
+                                rollouts=self.mull_rollouts, turns=self.mull_turns)
+        if self.mull == "keep7":
+            return []
+        if self.mull in ("model", "model-blind"):
+            return model_mulligan(self, g, p, hand, blind=(self.mull == "model-blind"))
+        if self.mull == "duels":
+            return duels_mulligan(self, g, p, hand)
+        if self.mull == "duels-hand":
+            return duels_hand_mulligan(self, g, p, hand)
+        if self.mull in ("blend", "blend-blind"):
+            # learned hand model + mull_lam * players' keep log-odds (duels.ink panel, data/duels_panel.json)
+            return model_mulligan(self, g, p, hand, blind=(self.mull == "blend-blind"), lam=self.mull_lam)
+        if self.mull == "learned":
+            # opening-hand win-rate differences measured in keep-7 games for this matchup
+            # (analyze_openers.py): bottom cards that clearly lose when in the opener
+            table = self.mull_table or PORFIRY_VS_AMBER_STEEL_OPENERS
+            return [u for u in hand if table.get(g.c(u).def_id, 0) <= self.mull_cut]
+        if self.mull == "light":
+            D = lambda u: g.c(u).d
+            unink = sorted([u for u in hand if not D(u).inkable], key=lambda u: -D(u).cost)
+            back = unink[:max(0, len(unink) - 2)]
+            exp = sorted([u for u in hand if D(u).cost >= 5 and u not in back], key=lambda u: -D(u).cost)
+            back += exp[:max(0, len(exp) - 1)]
+            return back
+        if self.mull == "hard":
+            D = lambda u: g.c(u).d
+            return [u for u in hand if not D(u).inkable or D(u).cost >= 5]
+        return super().mulligan(g, p, hand)
+
+    def rollout(self, g, p, a, seed=None, cont=True, noisy=0):
+        rng = random.Random(seed) if seed is not None else self.rng
+        h = g.clone()
+        h.rng = random.Random(rng.random())   # don't replay the real game's future shuffles
+        if self.opp_model:
+            determinize_model(h, p, rng)
+        else:
+            determinize(h, p, rng, read_hand="read_hand" in self.feat, infer_deck="peek_deck" not in self.feat,
+                        prior=self.deck_prior)   # deck tracking is on by default (Hayden 2026-12-07)
+        greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
+        greedy.simulating = True
+        h.policies = [greedy, greedy]
+        mine = greedy
+        if noisy:
+            mine = NoisyGreedy(rng.random() + noisy, self.w, self.plan_temp, tuple(self.feat))
+            mine.simulating = True
+            h.policies[p] = mine
+        prev = self.simulating
+        self.simulating = True
+        try:
+            if a[0] != "end":
+                h.do(a)
+                while cont:
+                    acts = h.legal_actions()
+                    nxt = mine.choose_action(h, p, acts)
+                    if nxt[0] == "end":
+                        break
+                    h.do(nxt)
+            h.end_turn()
+            h.policies[p] = greedy
+            h.take_turn()   # opponent's full turn
+            for _ in range(self.extra_turns + self._horizon):
+                h.take_turn()
+        except GameOver:
+            pass
+        finally:
+            self.simulating = prev
+        if self.ready_eval and not h.ended and h.active == p:
+            for u in h.chars(p):
+                if h.can_ready(u):
+                    h.c(u).exerted = False
+        v = evaluate(h, p, mover=h.active if self.turn_aware else None)
+        return win_prob(v, self.winprob) if self.winprob else v
+
+
+# Porfiry vs Worlds Amber/Steel: win-rate difference (points) with the card in the opening 7,
+# from 1,420 keep-7 games (results/mulligan-keep7-porfiry-vs-amber-steel.jsonl)
+PORFIRY_VS_AMBER_STEEL_OPENERS = {
+    "14-PD1-13": 11.2, "10-12": 10.4, "14-RPH-5": 10.2, "14-9": 9.1, "10-5": 3.3, "10-137": 1.4,
+    "9-21": 0.8, "13-15": 0.5, "12-11": 0.3, "10-7": 0.2, "10-217": -0.6, "12-140": -1.0,
+    "10-235": -1.3, "10-207": -1.3, "14-14": -4.3, "11-10": -4.9, "10-D23-14": -6.1,
+    "14-206": -9.4, "14-16": -9.9,
+}
+
+# --------------------------------------------------------------- learned matchup mulligan (lorcana/mulligan.py)
+def known_opp_deck(policy, min_p=0.9):
+    """The opponent's deck if a real player would know it: what earlier games of the match showed
+    (Bo3 games 2-3). None in game 1."""
+    prior = policy.deck_prior
+    if not prior:
+        return None
+    name = max(prior, key=prior.get)
+    return name if prior[name] >= min_p else None
+
+
+def model_mulligan(policy, g, p, hand, blind=False, lam=0.0):
+    """Per-deck opening-hand model with a per-matchup version (fit on keep-7 games, mulligan/fit.py).
+    Game 1: the general model for our deck. Games 2-3: the model for the matchup we saw.
+    lam > 0 ("blend"): add lam * players' keep log-odds from the duels.ink panel to each option's score.
+    Decks without a model fall back to the checklist (with lam: overridden by players' keep rates)."""
+    from . import mulligan as M
+    me = g.players[p]
+    deck = M.deck_key([g.c(u).def_id for u in me.deck + hand])
+    if deck is None or deck not in M.load_models():
+        back = GreedyPolicy.mulligan(policy, g, p, hand) or []
+        prior = M.duels_prior(deck) if (lam and deck) else {}
+        if prior:
+            back, seen = set(back), {}
+            for u in sorted(hand, key=lambda u: g.c(u).d.cost):
+                c = g.c(u).def_id
+                k = seen[c] = seen.get(c, 0) + 1
+                if c in prior:
+                    (back.add if prior[c][min(k - 1, 2)] < 0 else back.discard)(u)
+            back = [u for u in hand if u in back]
+        return back
+    opp = None if blind else known_opp_deck(policy)
+    ids = [g.c(u).def_id for u in hand]
+    back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp,
+                              rng=policy.rng, lam=lam)
+    return [hand[i] for i in back]
+
+
+def duels_mulligan(policy, g, p, hand):
+    """Keep what real duels.ink players keep with this deck (lorcana/duels_mulligan.py), on the play or
+    on the draw. Decks without duels.ink data fall back to the learned model."""
+    from . import duels_mulligan as DM
+    me = g.players[p]
+    deck = DM.deck_key([g.c(u).def_id for u in me.deck + hand])
+    back = DM.choose_bottom([g.c(u).def_id for u in hand], deck, g.first == p) if deck else None
+    if back is None:   # no full duels.ink data for this deck: the archetype panel's ~15 cards
+        back = DM.panel_bottom([g.c(u).def_id for u in hand], [g.c(u).def_id for u in me.deck + hand])
+    if back is None:
+        return model_mulligan(policy, g, p, hand)
+    return [hand[i] for i in back]
+
+
+def duels_hand_mulligan(policy, g, p, hand, lam=None):
+    """Whole-hand mulligan: the learned hand model (shape, curve, ink) plus duels.ink players' card
+    preferences, scored over every way to bottom part of the hand (lorcana/duels_mulligan.py)."""
+    from . import duels_mulligan as DM
+    from . import mulligan as M
+    me = g.players[p]
+    all_ids = [g.c(u).def_id for u in me.deck + hand]
+    deck = DM.deck_key(all_ids)
+    back = None
+    if deck:
+        back = DM.choose_bottom_hand([g.c(u).def_id for u in hand], [g.c(u).def_id for u in me.deck],
+                                     g.first == p, deck, model_deck=M.deck_key(all_ids),
+                                     lam=policy.duels_lam if lam is None else lam, rng=policy.rng)
+    if back is None:   # no full duels.ink data (Princess Aggro, Leviathan, Retro Device): the archetype panel
+        pv = DM.panel_values(all_ids)
+        if pv is not None:
+            back = DM.choose_bottom_hand([g.c(u).def_id for u in hand], [g.c(u).def_id for u in me.deck],
+                                         g.first == p, None, model_deck=M.deck_key(all_ids),
+                                         lam=policy.duels_lam if lam is None else lam, rng=policy.rng, values=pv)
+    if back is None:
+        return model_mulligan(policy, g, p, hand)
+    return [hand[i] for i in back]
+
+
+# --------------------------------------------------------------- simulation mulligan
+BLIND_POOL = ["amber-steel-worlds", "porfiry"]   # decks we might face in game 1
+
+
+def mulligan_candidates(g, p, hand, heuristic):
+    """Sensible ways to mulligan this hand, as lists of uids to bottom."""
+    D = lambda u: g.c(u).d
+    cands = [[], list(heuristic)]
+    unink = [u for u in hand if not D(u).inkable]
+    big = [u for u in hand if D(u).cost >= 5]
+    cands += [unink, big, list(dict.fromkeys(unink + big))]
+    # "game plan" keep: the best card at each cost 1-4 (a curve), any shift card whose base is kept
+    # and the base for a kept shift card, plus a second 1- or 2-drop; bottom the rest
+    keep = []
+    for cost in (1, 2, 3, 4):
+        at = sorted([u for u in hand if D(u).cost == cost], key=lambda u: -char_value_static(D(u)))
+        keep += at[:1]
+    cheap = [u for u in hand if D(u).cost <= 2 and u not in keep]
+    keep += cheap[:1]
+    names = {D(u).name for u in keep}
+    for u in hand:
+        if u not in keep and D(u).shift is not None and (D(u).shift_names or (D(u).name,))[0] in names:
+            keep.append(u)
+    for u in list(keep):
+        if D(u).shift is not None:
+            base = [v for v in hand if v not in keep and D(v).name in (D(u).shift_names or (D(u).name,))]
+            keep += base[:1]
+    cands.append([u for u in hand if u not in keep])
+    # single swaps: bottom only the most expensive card / only the worst uninkable
+    if hand:
+        cands.append([max(hand, key=lambda u: D(u).cost)])
+    if unink:
+        cands.append([max(unink, key=lambda u: D(u).cost)])
+    out, seen = [], set()
+    for c in cands:
+        key = tuple(sorted(c))
+        if key not in seen and len(c) <= 7:
+            seen.add(key)
+            out.append(c)
+    return out
+
+
+def _mull_rollout(g, p, keep_ids, bottom_ids, opp_deck, seed, turns):
+    """Play the first `turns` rounds from a hand of keep_ids (+ replacements), greedy on both sides."""
+    from .decks import DECKS  # noqa: F401  (decks are lists of ids)
+    o = g.opp(p)
+    my_deck = [g.c(u).def_id for u in g.players[p].deck + g.players[p].hand]
+    decks = [None, None]
+    decks[p], decks[o] = my_deck, opp_deck
+    pol = GreedyPolicy(seed)
+    pol.simulating = True
+    h = Game(decks, [pol, pol], seed=seed, first=g.first)
+    me = h.players[p]
+    # move the kept cards into hand, bottomed ones to the bottom, then draw replacements
+    pool = list(me.deck)
+    hand = []
+    for cid in keep_ids:
+        u = next(x for x in pool if h.c(x).def_id == cid)
+        pool.remove(u); hand.append(u)
+    bottom = []
+    for cid in bottom_ids:
+        u = next(x for x in pool if h.c(x).def_id == cid)
+        pool.remove(u); bottom.append(u)
+    me.deck = pool + bottom
+    for u in hand:
+        h.c(u).zone = "hand"
+    me.hand = hand
+    h.draw(p, len(bottom_ids))
+    h.draw(o, 7)
+    back = pol.mulligan(h, o, list(h.players[o].hand)) or []
+    for u in back:
+        h.players[o].hand.remove(u); h.c(u).zone = "deck"; h.players[o].deck.append(u)
+    h.draw(o, len(back))
+    try:
+        for _ in range(2 * turns):
+            h.take_turn()
+    except GameOver:
+        pass
+    return evaluate(h, p)
+
+
+def sim_mulligan(policy, g, p, hand, blind=False, rollouts=24, turns=3):
+    from .decks import DECKS
+    from .engine import Game as _G  # noqa: F401
+    heuristic = GreedyPolicy.mulligan(policy, g, p, hand) or []
+    cands = mulligan_candidates(g, p, hand, heuristic)
+    o = g.opp(p)
+    actual_opp = [g.c(u).def_id for pl in [g.players[o]] for u in pl.deck + pl.hand + pl.play]
+    seeds = [policy.rng.randrange(1 << 30) for _ in range(rollouts)]
+    if blind and policy.deck_prior:   # Bo3 games 2-3: test hands against the deck(s) we saw
+        rr = random.Random(seeds[0])
+        names, ws = zip(*policy.deck_prior.items())
+        opp_decks = [DECKS[rr.choices(names, ws)[0]] for _ in range(rollouts)]
+    elif blind:
+        pool = [d for d in BLIND_POOL]
+        opp_decks = [DECKS[pool[i % len(pool)]] for i in range(rollouts)]
+    else:
+        opp_decks = [actual_opp] * rollouts
+    best, best_v = heuristic, -1e18
+    for c in cands:
+        keep_ids = [g.c(u).def_id for u in hand if u not in c]
+        bottom_ids = [g.c(u).def_id for u in c]
+        v = sum(_mull_rollout(g, p, keep_ids, bottom_ids, opp_decks[i], seeds[i], turns)
+                for i in range(rollouts)) / rollouts
+        if v > best_v:
+            best, best_v = c, v
+    return list(best)
