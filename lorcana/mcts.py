@@ -264,7 +264,7 @@ class MCTSPolicy:
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
-                 hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
+                 hand_cap=3, zero_quest=False, skip_waste=True, take_win=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
                  hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, **_ignored):
         self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
         # MTG-strategy ideas (doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False turns all three off:
@@ -279,6 +279,7 @@ class MCTSPolicy:
             role = stage = outs = mtg
         self.role, self.role_k, self.stage, self.ink_w, self.hand_early, self.outs = role, role_k, stage, ink_w, hand_early, outs
         self.deck_prior = None
+        self.take_win = take_win      # on-board lethal: quest for the win (lorcana/sanity.py take_win)
         self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
         # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
         # hand_w=0, zero_quest=True; new vs old 54.5% +/- 3.6 over 400 paired games): ink_cap (playouts ink rarely past this inkwell size),
@@ -320,6 +321,11 @@ class MCTSPolicy:
             from .sanity import prune, zero_quest, wasted_challenge
             actions = [a for a in actions if not (not self.zero_quest and zero_quest(g, a))
                        and not (self.skip_waste and wasted_challenge(g, p, a))] or actions
+        if self.take_win:
+            from .sanity import take_win
+            a = take_win(g, p, actions)
+            if a is not None:
+                return a
         if len(actions) == 1:
             return actions[0]
         HAND["w"], HAND["cap"] = self.hand_w, self.hand_cap

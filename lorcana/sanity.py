@@ -1,6 +1,9 @@
 """Rules-only filters for moves that can never help (shared by both AIs; no card text, no weights).
 
 - A quest worth 0 lore (e.g. a damaged character while Don Karnage is exerted): it only exerts the character.
+- On-board lethal: when lore + the lore of every character that can quest now reaches 20, quest (biggest first).
+  Search scores "win now" and "win next turn" the same (both are a won game in the playouts), so without this
+  both AIs sometimes challenge or develop instead and hand the opponent extra turns (deep Bo3 study, 2026-12-08).
 - A challenge where the attacker is banished and the defender takes no damage and stays in play, and
   nothing else changes for the attacker's side (hand, inkwell, lore, ink drops): a pure loss.
 """
@@ -46,6 +49,18 @@ def wasted_challenge(g, p, a):
                 and (len(q.hand), len(q.inkwell), q.lore, q.ink_drops) == before[:4])
     except Exception:
         return False
+
+
+def take_win(g, p, actions):
+    """The quest to make now if questing everything that can quest reaches 20 lore this turn, else None."""
+    from .engine import WIN_LORE
+    try:
+        qs = [(g.lore_value(a[1]), a) for a in actions if a[0] == "quest"]
+        if qs and g.players[p].lore + sum(v for v, _ in qs) >= WIN_LORE:
+            return max(qs, key=lambda x: x[0])[1]
+    except Exception:
+        pass
+    return None
 
 
 def prune(g, p, actions, challenges=True):

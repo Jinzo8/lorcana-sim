@@ -611,6 +611,11 @@ class GreedyPolicy:
             # never quest for 0 lore; outside search, never lose a character in a challenge for nothing
             from .sanity import prune
             actions = prune(g, p, actions, challenges=not self.simulating)
+        if not self.simulating and "no_take_win" not in self.feat:
+            from .sanity import take_win
+            a = take_win(g, p, actions)
+            if a is not None:
+                return a
         return self._with_w(self._choose_action, g, p, actions)
 
     def _choose_action(self, g, p, actions):
