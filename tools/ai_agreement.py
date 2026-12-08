@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from human_games import canon, queue_ok  # noqa: E402
 
 GROUP = {"play": "play", "shift": "play", "sing": "play", "ability": "ability", "gen_ability": "ability"}
-SKIP_KINDS = {"mulligan", "boost"}
+SKIP_KINDS = {"mulligan", "boost", "choose_starting_player"}   # pregame choices aren't judged
 
 
 def group(kind):
