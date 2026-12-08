@@ -250,3 +250,19 @@ with more clean kills won 69% of games (more trades: 48%).
   Off: `{"kw": {"combat": {}}}`.
 - Megatron playouts take clean kills 3x more often (`kill_boost`), so its search sees exposed questers get punished. 53.8% ± 5.1 (240).
 - Rules: a challenger must pick any challengeable Bodyguard (also ready ones, when it can challenge ready characters).
+
+## AlphaZero-style self-play loop (2026-12-08)
+
+`lorcana/ismcts.py` is Megatron with a real search tree over its own turn (ISMCTS; `ismcts` in `h2h_all.py`).
+`tools/alphazero.py` makes it improve itself: each generation, the current best ISMCTS plays itself, every
+decision is logged with the search's visit counts and the winner, a value net and a policy net
+(`lorcana/policynet.py`, used as PUCT move priors) are trained on the last 3 generations of games, and the
+new nets must beat the current best in paired games (`--accept`, default 52%) to replace it. Then it repeats.
+
+```
+python tools/alphazero.py --gens 10 --bench 120       # run folder az/ (resumes if stopped); LOG.md has one line per generation
+python tools/alphazero.py --gens 1 --games 8 --gate 8 --iters 30 --out az-smoke   # 1-minute smoke test
+```
+
+First ISMCTS screens vs Megatron (288 paired games each): 4-turn playout leaf 51.0% ± 4.6, 1-turn 44.4%, value
+net alone 31.9% (`results/ismcts/FINDINGS.md`). The loop's job is to make the value net good enough to lean on.

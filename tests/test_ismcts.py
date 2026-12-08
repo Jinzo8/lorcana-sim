@@ -44,3 +44,36 @@ def test_ismcts_shares_no_code_with_optimus():
         elif isinstance(node, ast.Import):
             imports.update(a.name for a in node.names)
     assert not any("ai" == m.split(".")[-1] or m.startswith("advisor") for m in imports), imports
+
+
+def test_selfplay_records_and_policy_prior(tmp_path):
+    """record=True logs visit shares; a policy net file turns on PUCT (tools/alphazero.py trains these)."""
+    import json
+    import numpy as np
+    from lorcana.policynet import N_ACT
+    from lorcana.valuenet import NAMES
+    pols = [ISMCTSPolicy(1, iters=12, mull_iters=2, record=True), ISMCTSPolicy(2, iters=12, mull_iters=2, record=True)]
+    g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], pols, seed=6, first=0)
+    g.play_game()
+    rows = pols[0].data + pols[1].data
+    assert rows and all(len(r["a"][0]) == N_ACT and abs(sum(r["pi"]) - 1) < 0.01 for r in rows)
+    rng = np.random.default_rng(0)
+    n = len(NAMES) + N_ACT
+    net = {"mean": [0.0] * len(NAMES), "std": [1.0] * len(NAMES),
+           "layers": [[rng.normal(0, 0.1, (n, 8)).tolist(), [0.0] * 8], [rng.normal(0, 0.1, (8, 1)).tolist(), [0.0]]]}
+    path = tmp_path / "policy.json"
+    path.write_text(json.dumps(net))
+    pols = [ISMCTSPolicy(1, iters=12, mull_iters=2, prior=str(path)), ISMCTSPolicy(2, iters=12, mull_iters=2)]
+    g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], pols, seed=7, first=0)
+    g.play_game()
+    assert g.ended and pols[0].pnet is not None
+
+
+def test_group_softmax():
+    import importlib.util, pathlib
+    import numpy as np
+    spec = importlib.util.spec_from_file_location("az", pathlib.Path(__file__).resolve().parent.parent / "tools" / "alphazero.py")
+    az = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(az)
+    p = az.group_softmax(np.array([0.0, 1.0, 5.0, 2.0, 2.0, 2.0]), np.array([0, 2, 3]))
+    assert np.allclose([p[:2].sum(), p[2], p[3:].sum()], 1.0) and np.allclose(p[3:], 1 / 3)

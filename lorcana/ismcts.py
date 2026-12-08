@@ -33,9 +33,10 @@ from .mcts import HAND, INK, MCTSPolicy, PlayoutPolicy, playout, rehide, score
 
 
 class Node:
-    __slots__ = ("n", "w", "avail", "kids")
+    __slots__ = ("n", "w", "avail", "kids", "prior")
 
     def __init__(self):
+        self.prior = None  # action -> policy net probability (PUCT), filled on first visit
         self.n = 0        # visits
         self.w = 0.0      # total score
         self.avail = 0    # iterations in which this action was legal at its parent
@@ -45,9 +46,20 @@ class Node:
 class ISMCTSPolicy(MCTSPolicy):
     name = "ismcts"
 
-    def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, vmix=0.5, max_depth=12, **kw):
+    def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, vmix=0.5, max_depth=12, prior=None,
+                 cpuct=1.0, fpu=0.05, record=False, temp_turns=0, **kw):
         super().__init__(seed, w=w, iters=iters, c=c, horizon=horizon, vmix=vmix, **kw)
         self.max_depth = max_depth
+        # policy net (lorcana/policynet.py): a weights path turns UCB1 into PUCT with the net's move priors
+        self.pnet = None
+        if prior:
+            from . import policynet
+            self.pnet = policynet.get(prior)
+        self.cpuct, self.fpu = cpuct, fpu
+        # self-play (tools/alphazero.py): record=True keeps every searched decision in self.data
+        # (position features, action features, root visit shares); temp_turns: up to this game turn the
+        # move is drawn in proportion to visits instead of the most visited, for varied training games
+        self.record, self.temp_turns, self.data = record, temp_turns, []
         self.stats["nodes"] = 0
         self.stats["depth"] = 0
 
@@ -77,6 +89,18 @@ class ISMCTSPolicy(MCTSPolicy):
             self._iterate(g, p, root, allowed, choice_stats)
         self.stats["playouts"] += budget
         best = max((a for a in actions if a in root.kids), key=lambda a: (root.kids[a].n, root.kids[a].w))
+        if self.record:
+            from .policynet import action_features
+            from .valuenet import features
+            vis = [root.kids[a].n if a in root.kids else 0 for a in actions]
+            tot = float(sum(vis)) or 1.0
+            self.data.append({"p": p, "t": g.turn, "f": [round(x, 3) for x in features(g, p)],
+                              "fo": [round(x, 3) for x in features(g, 1 - p)],
+                              "a": [[round(x, 3) for x in action_features(g, p, a)] for a in actions],
+                              "pi": [round(x / tot, 4) for x in vis]})
+        if self.temp_turns and g.turn <= self.temp_turns:
+            vis = [root.kids[a].n if a in root.kids else 0 for a in actions]
+            best = self.rng.choices(actions, vis)[0]
         self.pending = choice_stats.get(best, {})
         return best
 
@@ -114,7 +138,28 @@ class ISMCTSPolicy(MCTSPolicy):
                     if ch is not None:
                         ch.avail += 1
                 untried = [a for a in acts if a not in node.kids]
-                if untried:
+                if self.pnet is not None:
+                    if node.prior is None or any(a not in node.prior for a in acts):
+                        try:
+                            node.prior = dict(zip(acts, self.pnet.probs(h, p, acts)))
+                        except Exception:
+                            node.prior = {a: 1.0 / len(acts) for a in acts}
+                    pri = node.prior
+                    sq = math.sqrt(max(node.n, 1))
+                    q0 = (node.w / node.n - self.fpu) if node.n else 0.5
+                    def puct(a):
+                        ch = node.kids.get(a)
+                        if ch is None:
+                            return q0 + self.cpuct * pri.get(a, 0.0) * sq
+                        return ch.w / ch.n + self.cpuct * pri.get(a, 0.0) * sq / (1 + ch.n)
+                    a = max(acts, key=puct)
+                    ch = node.kids.get(a)
+                    expanded = ch is None
+                    if expanded:
+                        ch = node.kids[a] = Node()
+                        ch.avail = 1
+                        self.stats["nodes"] += 1
+                elif untried:
                     a = rng.choice(untried)
                     ch = node.kids[a] = Node()
                     ch.avail = 1
