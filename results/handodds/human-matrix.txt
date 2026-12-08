@@ -1,0 +1,31 @@
+Row deck's win rate vs column deck. Human = duels.ink Bo1 (archetype level).
+deck                    vs                               human  pilot-matrix-greedy.js         keep7-all.jsonl
+porfiry                 amber-steel-worlds         41.3 ±1.1            30.7 ±5                 35.2 ±5      
+porfiry                 circle-of-life-worlds      50.2 ±0.7            82.3 ±4                 65.7 ±5      
+porfiry                 princess-aggro-worlds      31.7 ±1.0            47.3 ±6                             -
+porfiry                 emerald-ruby-worlds        64.7 ±1.0            99.7 ±1                             -
+porfiry                 emerald-amethyst-red       57.4 ±1.0            77.3 ±5                             -
+porfiry-v1              amber-steel-worlds         41.3 ±1.1            13.0 ±4                 30.3 ±5      
+porfiry-v1              circle-of-life-worlds      50.2 ±0.7            82.7 ±4                 67.0 ±5      
+porfiry-v1              princess-aggro-worlds      31.7 ±1.0            30.0 ±5                             -
+porfiry-v1              emerald-ruby-worlds        64.7 ±1.0           100.0 ±1                             -
+porfiry-v1              emerald-amethyst-red       57.4 ±1.0            79.0 ±5                             -
+detectives-worlds       amber-steel-worlds         41.3 ±1.1            20.7 ±5                             -
+detectives-worlds       circle-of-life-worlds      50.2 ±0.7            88.0 ±4                             -
+detectives-worlds       princess-aggro-worlds      31.7 ±1.0            33.3 ±5                             -
+detectives-worlds       emerald-ruby-worlds        64.7 ±1.0            99.7 ±1                             -
+detectives-worlds       emerald-amethyst-red       57.4 ±1.0            75.0 ±5                             -
+amber-steel-worlds      circle-of-life-worlds      53.5 ±1.2            93.7 ±3                 78.0 ±5      
+amber-steel-worlds      princess-aggro-worlds      51.3 ±1.8            57.0 ±6                             -
+amber-steel-worlds      emerald-ruby-worlds        59.9 ±1.7           100.0 ±1                             -
+amber-steel-worlds      emerald-amethyst-red       61.9 ±1.7            90.3 ±3                             -
+circle-of-life-worlds   princess-aggro-worlds      50.6 ±1.1            11.0 ±4                             -
+circle-of-life-worlds   emerald-ruby-worlds        47.2 ±1.1            90.7 ±3                             -
+circle-of-life-worlds   emerald-amethyst-red       47.7 ±1.1            27.3 ±5                             -
+princess-aggro-worlds   emerald-ruby-worlds        55.6 ±1.7            99.7 ±1                             -
+princess-aggro-worlds   emerald-amethyst-red       57.2 ±1.7            78.7 ±5                             -
+emerald-ruby-worlds     emerald-amethyst-red       39.0 ±1.6             2.7 ±2                             -
+
+pilot-matrix-greedy.jsonl: 25 matchups, correlation with human r = +0.76, mean gap 26.6 pts, sim spread (sd) 35.7 pts vs human 10.0
+
+keep7-all.jsonl: 5 matchups, correlation with human r = +1.00, mean gap 14.7 pts, sim spread (sd) 19.6 pts vs human 5.7
