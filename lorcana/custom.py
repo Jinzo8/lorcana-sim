@@ -53,19 +53,42 @@ def _tuck(g, t):
     g.put_bottom(o, [t])
 
 
+def _clock(g, q, minus=0):
+    """Turns for q to reach 20 questing with the current board (less `minus` lore a turn)."""
+    need = max(0, 20 - g.players[q].lore)
+    if need == 0:
+        return 0.0
+    rate = sum(g.lore_value(u) for u in g.chars(q)) - minus + 0.6     # + expected lore from future plays
+    return need / max(rate, 0.6)
+
+
 def hades_owner_tucks(g, p, t):
-    """The opponent's choice for WHAT D'YA SAY?: put t on the bottom, or let p draw 2. It's nuanced: both
-    sides are counted in cards.
-    - The character: its board value (lore, stats, damage left) at about 2 char_value points a card, halved
-      if it is exerted and can be banished on p's turn anyway, so e.g. a used-up Tod or Elsa is worth
-      about 1.7 cards, Mickey Mouse - Best in Town 2.3, Aladdin & Genie 3.2, Prince Phillip 5.5.
-    - The 2 cards: worth 1.5x to a deck that runs on drawing (Emerald/Amethyst Retro: players often deny
-      it the draw), and more again when p's hand is nearly empty.
-    The old rule was inverted (opponents bottomed their best characters, 416 of 453 Hades plays)."""
+    """The opponent's choice for WHAT D'YA SAY?: put t on the bottom, or let p draw 2. How strong players
+    decide (Hayden): can I still win without this character, and how likely is it to be removed some other
+    way, against how long I need to win. Both sides are counted in cards.
+    - Race: if the owner wins the lore race with t but not without it, t is worth keeping (+3 cards); if
+      the owner wins soon even without t (2 turns or less, still ahead), the 2 cards come too late to
+      matter, so t goes.
+    - The character: its board value (about 2 char_value points a card: Tod/Elsa with their ETB used about
+      1.7 cards, Mickey Best in Town 2.3, Aladdin & Genie 3.2, Prince Phillip 5.5), halved if it is exerted
+      and can be banished on p's turn anyway, else 8% less per turn the owner still needs (more turns, more
+      chances it gets removed some other way).
+    - The 2 cards: 1.5x to a deck that has shown it draws a lot (players often deny Emerald/Amethyst
+      Retro the draw), and more when p's hand is nearly empty.
+    (The old rule was inverted: opponents bottomed their best characters, 416 of 453 Hades plays.)"""
     from .ai import char_value, threatened
+    o = g.cr(t).owner
+    lv = g.lore_value(t)
+    t_with, t_without, t_p = _clock(g, o), _clock(g, o, lv), _clock(g, p)
+    if t_without <= min(2.0, t_p):
+        return True                        # wins soon without it: deny the cards
     worth = char_value(g, t) / 2.0
     if g.cr(t).exerted and threatened(g, t):
-        worth *= 0.5
+        worth *= 0.5                       # likely banished on their turn anyway
+    else:
+        worth *= 1 - 0.08 * min(t_with, 6.0)   # the longer we need, the likelier it's removed some other way
+    if t_with <= t_p < t_without:
+        worth += 3.0                       # the race is won with it and lost without it
     cards = 2.0
     if hades_draw_reliant(g, p):
         cards *= 1.5

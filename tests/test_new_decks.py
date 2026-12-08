@@ -88,11 +88,15 @@ def test_luisa_throws_her_damage_without_a_damaged_friend():
 
 def test_hades_choice_weighs_the_character_against_the_draw():
     from lorcana.custom import hades_owner_tucks
-    def tucks(target, reliant=False):
-        g = make_game(p0_hand=["10-56", "10-56", "10-56"], p1_play=[target, "13-85"])
+
+    def tucks(target, reliant=False, lore=(0, 0), p0_play=()):
+        g = make_game(p0_play=p0_play, p0_hand=["10-56", "10-56", "10-56"], p1_play=[target, "13-85"])
+        g.players[0].lore, g.players[1].lore = lore
         if reliant:
             _to_discard(g, 0, "14-60", 2)                      # Everyone Knows Juanita x2: a deck that draws
         return hades_owner_tucks(g, 0, find(g, 1, target))
     assert not tucks("9-73") and not tucks("9-73", True)      # Prince Phillip: keep it, let them draw
     assert tucks("13-81")                                      # Tod (ETB used): worth less than 2 cards
-    assert not tucks("14-23") and tucks("14-23", True)         # Mickey Best in Town: deny a draw deck only
+    assert tucks("9-73", lore=(0, 19))                         # wins next turn without Phillip: deny the draw
+    # close race (they have Mickey Best in Town, 10 lore; we have 12): with Tod we win it, without him we don't
+    assert not tucks("13-81", lore=(10, 12), p0_play=["14-23"])

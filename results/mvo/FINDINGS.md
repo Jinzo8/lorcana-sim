@@ -94,11 +94,13 @@ Scanned games 501-1099 for bad decisions and traced suspects to the code.
   puts that card on the bottom of their deck": the opponent bottomed the character when it was worth *more*
   than 2 cards, so in 416 of 453 Hades plays the opponent gave up its character, including Prince Phillip (16),
   Buzz Lightyear (14) and The Leviathan (3). The choice is nuanced (Hayden: players often deny the Retro deck
-  the draw, since it runs on cards in hand), so `hades_owner_tucks` now weighs both sides in cards: the
-  character's board value (halved if it is exerted and can be banished anyway) against the 2 cards, worth
-  1.5x to a deck that has shown it draws a lot and more when that player's hand is nearly empty. In a 48-game
-  check the opponent bottomed 25 of 34 (mostly Taran, Aladdin & Genie, Aladdin, threatened characters) and
-  kept the big threats.
+  the draw, since it runs on cards in hand). `hades_owner_tucks` now follows how strong players decide: can I
+  still win without this character, and how likely is it to be removed some other way, against how long I
+  need to win. It keeps the character when the lore race is won with it and lost without it; bottoms it when
+  the owner wins within 2 turns even without it; otherwise compares the character's board value (halved if
+  exerted and banishable anyway, else 8% less per turn the owner still needs) with the 2 cards (1.5x vs a deck
+  that has shown it draws a lot, more when that player's hand is nearly empty). In a 48-game check the
+  opponent bottomed 27 of 29, mostly Taran, Hades, Aladdin & Genie, Tod.
 - Challenges where the attacker dies and the defender lives (59 by Optimus, 81 by Megatron) were mostly games
   already lost (every line scores as a loss, so the choice is arbitrary; e.g. game 516 T12) or set-ups for a
   finisher (game 546: Tod into Lyle, then Malicious, Mean, and Scary banishes Lyle). Not changed.
