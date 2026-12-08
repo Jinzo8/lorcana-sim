@@ -44,6 +44,44 @@ def sample_mulligan_snapshot(seed=3, deck="porfiry"):
             "opponent": dict(side, handCount=7, deckCount=53), "pendingPrompts": []}
 
 
+def sample_board_snapshot(turn=9, seed=5, decks=("circle-of-life-worlds", "emerald-ruby-worlds")):
+    """A duels.ink-style snapshot in the middle of a sim game, from the active player's seat, for
+    trying the hover info on /demo. Our remaining deck order is included, like duels.ink sends it."""
+    from lorcana.cards import CARDS
+    g = Game([DECKS[decks[0]], DECKS[decks[1]]], [GreedyPolicy(seed), GreedyPolicy(seed + 1)], seed=seed, first=0)
+    g.setup()
+    while g.turn < turn - 1 and not g.ended:
+        g.take_turn()
+    g.begin_turn()
+    me = g.active
+
+    def card(u, **extra):
+        c = g.c(u)
+        d = CARDS[c.def_id]
+        return dict({"id": c.def_id, "instanceId": f"c{u}", "fullName": d.full_name, "type": d.type, "cost": d.cost,
+                     "inkable": d.inkable, "lore": d.lore, "imageUrl": f"/demo-card/{c.def_id}.svg"}, **extra)
+
+    def side(p, mine):
+        pl = g.players[p]
+        field = [card(u, exerted=g.c(u).exerted, damage=g.c(u).damage, justPlayed=g.c(u).entered_turn >= g.turn)
+                 for u in pl.play]
+        out = {"lore": pl.lore, "inkDrops": 0, "deckCount": len(pl.deck),
+               "field": [c for c in field if c["type"] == "character"],
+               "items": [c for c in field if c["type"] != "character"],
+               "inkwell": [{"hidden": True, "exerted": g.c(u).exerted} for u in pl.inkwell],
+               "discard": [card(u) for u in pl.discard]}
+        if mine:
+            out["hand"] = [card(u) for u in pl.hand]
+            out["deckOrder"] = [g.c(u).def_id for u in pl.deck]
+        else:
+            out["handCount"] = len(pl.hand)
+        return out
+
+    return {"id": f"demo-board-{seed}", "viewingAs": me + 1, "currentPlayer": me + 1, "firstPlayer": 1,
+            "turnNumber": (g.turn + 1) // 2, "status": "playing", "hasInkedThisTurn": False,
+            "myPlayer": side(me, True), "opponent": side(1 - me, False), "pendingPrompts": []}
+
+
 def demo_card_svg(cid):
     """A plain stand-in card picture for the test page: the card's cost and name."""
     from html import escape

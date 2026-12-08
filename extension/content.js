@@ -7,10 +7,11 @@
   const tracker = new A.Tracker();
   const frames = [];          // capture buffer (for mapping duels.ink's format)
   const MAX_FRAMES = 20000;
-  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, badges: true };
+  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, badges: true, hover: true };
   let flagOpen = false, flagNote = "", flagMsg = "";
   let lastState = null, lastKey = "", lastAdviceKey = "", gameId = null, busy = false, advice = null, error = "";
   let decks = [];
+  let facts = null, factsTimer = null;
 
   const api = (path, body) => new Promise((res) => {
     try {
@@ -79,6 +80,7 @@
     }
     if (!ended) loggedResult = false;
     render();
+    if (s.duels) { clearTimeout(factsTimer); factsTimer = setTimeout(requestFacts, 250); }
     const mine = s.phase === "mulligan" || (s.phase !== "wait" && s.phase !== "finished" && s.active === s.me && !(s._meta && s._meta.prompt));
     if (settings.auto && mine) requestAdvice();
   }
@@ -105,9 +107,19 @@
   }
   let pending = false, adviceFor = "", adviceStale = false;
 
+  // counting-only facts (deck, discard, lethal, ink) for the hover info and warnings: cheap, so asked on every change
+  async function requestFacts() {
+    if (!lastState || !lastState.duels) return;
+    const body = { duels: slim(lastState.duels) };
+    if (settings.myDeck) body.my_deck = settings.myDeck;
+    if (settings.oppDeck) body.opp_deck = settings.oppDeck;
+    const r = await api("/facts", body);
+    if (r.ok) { facts = r.data; render(); }
+  }
+
   function downloadCapture() {
     const blob = new Blob([JSON.stringify({ url: location.href, captured: new Date().toISOString(),
-      userAgent: navigator.userAgent, frames, lastState }, null, 0)], { type: "application/json" });
+      userAgent: navigator.userAgent, frames, lastState, dom: domOutline() }, null, 0)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "duels-ink-capture-" + Date.now() + ".json";
@@ -207,6 +219,162 @@
 </style>${html}`;
   }
 
+
+  // ---------------------------------------------------------------- hover info
+  // Hovering a card, a deck or a discard pile on the page shows a small note by the mouse with
+  // counts from the advice server's /facts (advisor/facts.py). The hovered thing is recognised from
+  // the page itself: a card by its instanceId in a data attribute or by its picture, a pile by
+  // "deck" / "discard" in its class, id, label or title. Whose it is comes from the game data when
+  // the card is only on one side, else from words like "opponent" around it, else from the half of
+  // the screen it sits in (the opponent's side is the top half).
+  let tipHost, tipShadow, hoverEl = null, hoverRaf = 0, lastMouse = { x: 0, y: 0 };
+
+  function cardIndex() {
+    const d = lastState && lastState.duels;
+    const byRef = new Map(), byPic = new Map();
+    if (!d) return { byRef, byPic };
+    const add = (c, owner) => {
+      if (c && typeof c.card === "object" && c.card) c = c.card;
+      if (!c || typeof c !== "object") return;
+      const id = c.id || c.definitionId;
+      if (!id) return;
+      if (c.instanceId != null) byRef.set(String(c.instanceId), { id, owner });
+      for (const u of [c.imageUrl, c.imageSmallUrl]) {
+        const k = u && picKey(u);
+        if (!k) continue;
+        const e = byPic.get(k) || { id, owners: new Set() };
+        e.owners.add(owner); byPic.set(k, e);
+      }
+      for (const u of c.cardsUnder || []) add(u, owner);
+    };
+    for (const [p, owner] of [[d.myPlayer || {}, "me"], [d.opponent || {}, "opp"]]) {
+      for (const z of ["hand", "field", "items", "discard", "inkwell"]) for (const c of p[z] || []) add(c, owner);
+    }
+    return { byRef, byPic };
+  }
+
+  const attrText = (el) => {
+    if (!el.getAttribute) return "";
+    let t = `${el.id || ""} ${typeof el.className === "string" ? el.className : ""} ${el.getAttribute("aria-label") || ""} ${el.getAttribute("title") || ""} ${el.getAttribute("alt") || ""}`;
+    for (const a of el.attributes || []) if (a.name.startsWith("data-")) t += ` ${a.name} ${String(a.value).slice(0, 60)}`;
+    return t.toLowerCase();
+  };
+  function ownerNear(el) {
+    for (let e = el, i = 0; e && i < 10; e = e.parentElement, i++) {
+      const t = attrText(e);
+      if (/\b(opponent|opp|enemy|rival|top-player|player-?2-?side)\b|opponent/.test(t)) return "opp";
+      if (/\b(my|self|me|own|bottom-player)\b|myplayer|my-/.test(t)) return "me";
+    }
+    const r = el.getBoundingClientRect();
+    return r.top + r.height / 2 < innerHeight / 2 ? "opp" : "me";
+  }
+
+  function identify(target) {
+    const { byRef, byPic } = cardIndex();
+    for (let el = target, i = 0; el && el.nodeType === 1 && i < 8; el = el.parentElement, i++) {
+      if (el === host || el === badgeHost || el === tipHost) return null;
+      for (const a of el.attributes || []) {
+        if ((a.name.startsWith("data-") || a.name === "id") && byRef.has(a.value)) return { kind: "card", el, ...byRef.get(a.value) };
+      }
+      const pics = [];
+      if (el.tagName === "IMG") pics.push(el.currentSrc || el.src);
+      if (i < 3) {
+        const bg = getComputedStyle(el).backgroundImage;
+        const m = bg && bg.match(/url\(["']?([^"')]+)/);
+        if (m) pics.push(m[1]);
+      }
+      for (const u of pics) {
+        const e = byPic.get(picKey(u));
+        if (e) return { kind: "card", el, id: e.id, owner: e.owners.size === 1 ? [...e.owners][0] : ownerNear(el) };
+      }
+      const t = attrText(el);
+      if (/discard/.test(t)) return { kind: "discard", el, owner: ownerNear(el) };
+      if (/(^|[^a-z])(deck|library|draw-?pile)([^a-z]|$)/.test(t) && !/deck-?(builder|list|name|select)/.test(t)) return { kind: "deck", el, owner: ownerNear(el) };
+    }
+    return null;
+  }
+
+  const pct = (p) => (p == null ? "?" : `${Math.round(p * 100)}%`);
+  // estimates are expected values: shown rounded, "under 1" rather than "~0"
+  const num = (n, exact) => (n == null ? "?" : exact ? String(n) : n > 0 && n < 0.5 ? "under 1" : `~${Math.round(n)}`);
+
+  function tipHtml(h) {
+    if (!facts) return "";
+    const side = facts[h.owner];
+    if (!side) return "";
+    const whose = h.owner === "me" ? "Your" : "Opponent's";
+    if (h.kind === "card") {
+      const c = side.cards && side.cards[h.id];
+      const exact = h.owner === "me" && side.deck && side.deck.exact;
+      const est = exact ? "" : ` <span class="est">estimate${h.owner === "opp" && facts.opp_deck ? ", from " + esc(facts.opp_deck) : ""}</span>`;
+      if (!c) return `<div class="t">${whose} card</div><div>No deck list for this side yet${h.owner === "opp" ? " (pick or wait for their deck guess)" : ""}.</div>`;
+      return `<div class="t">${esc(c.name)} <span class="muted">${h.owner === "me" ? "yours" : "opponent's"}</span></div>`
+        + `<div>Copies left in deck: <b>${num(c.in_deck, exact)}</b>${c.in_deck == null ? "" : est}</div>`
+        + `<div>Chance the next draw is one: <b>${pct(c.p_draw)}</b></div>`
+        + `<div>In ${h.owner === "me" ? "your" : "their"} discard: <b>${c.in_discard ?? 0}</b></div>`;
+    }
+    if (h.kind === "deck") {
+      const d = side.deck || {};
+      const est = d.exact ? "" : ` <span class="est">estimate${h.owner === "opp" && facts.opp_deck ? ", from " + esc(facts.opp_deck) : ""}</span>`;
+      if (d.inkable == null) return `<div class="t">${whose} deck · ${d.count ?? "?"} cards</div><div>No deck list for this side yet.</div>`;
+      return `<div class="t">${whose} deck · ${d.count} cards${est}</div>`
+        + `<div>Inkable <b>${num(d.inkable, d.exact)}</b> · uninkable <b>${num(d.uninkable, d.exact)}</b></div>`
+        + `<div>Chance the next draw is inkable: <b>${pct(d.p_inkable)}</b></div>`
+        + (d.songs != null ? `<div>Songs left: <b>${num(d.songs, d.exact)}</b> <span class="muted">(of ${d.list_songs} in the list)</span></div>` : "");
+    }
+    if (h.kind === "discard") {
+      const d = side.discard || { count: 0, types: {} };
+      const t = d.types || {};
+      return `<div class="t">${whose} discard · ${d.count} cards</div>`
+        + `<div>Characters <b>${t.character || 0}</b> · actions <b>${t.action || 0}</b> · items <b>${t.item || 0}</b> · locations <b>${t.location || 0}</b></div>`;
+    }
+    return "";
+  }
+
+  function showTip() {
+    hoverRaf = 0;
+    const html = settings.hover && hoverEl ? tipHtml(hoverEl) : "";
+    if (!html) { if (tipHost) tipHost.style.display = "none"; return; }
+    if (!tipHost) {
+      tipHost = document.createElement("div");
+      tipHost.id = "lorcana-advisor-tip";
+      tipShadow = tipHost.attachShadow({ mode: "open" });
+    }
+    if (tipHost.parentNode !== hostParent()) hostParent().appendChild(tipHost);
+    const x = Math.min(lastMouse.x + 16, innerWidth - 300), y = Math.min(lastMouse.y + 16, innerHeight - 120);
+    tipHost.style.cssText = `position:fixed;left:${x}px;top:${y}px;pointer-events:none;z-index:2147483647;display:block`;
+    tipShadow.innerHTML = `<style>
+  .tip{font:13px/1.4 system-ui,sans-serif;color:#eee;background:rgba(20,22,35,.96);border:1px solid #556;border-radius:8px;
+       padding:6px 9px;max-width:280px;box-shadow:0 4px 16px rgba(0,0,0,.55)}
+  .t{font-weight:700;color:#ffe082;margin-bottom:2px} b{color:#fff} .muted{color:#99a;font-weight:400;font-size:11px}
+  .est{color:#ffcc80;font-size:11px;font-weight:400}
+</style><div class="tip">${html}</div>`;
+  }
+
+  document.addEventListener("mousemove", (e) => {
+    lastMouse = { x: e.clientX, y: e.clientY };
+    if (!settings.hover || !lastState || !lastState.duels) { hoverEl = null; if (tipHost) tipHost.style.display = "none"; return; }
+    if (!hoverRaf) hoverRaf = requestAnimationFrame(() => { hoverEl = identify(e.target); showTip(); });
+  }, true);
+  document.addEventListener("mouseleave", () => { hoverEl = null; showTip(); });
+
+  // a slim outline of the page's card-like elements, saved with a capture, to fix hover/badge matching
+  function domOutline() {
+    const out = [];
+    const rect = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); };
+    for (const el of document.querySelectorAll("body *")) {
+      if (out.length >= 600) break;
+      if (el === host || el === badgeHost || el === tipHost) continue;
+      const t = attrText(el);
+      const isImg = el.tagName === "IMG";
+      if (!isImg && !/card|deck|discard|ink|hand|play|field|zone|pile|opponent|player/.test(t)) continue;
+      const r = rect(el);
+      if (r[2] < 8 || r[3] < 8) continue;
+      out.push({ tag: el.tagName.toLowerCase(), attrs: t.slice(0, 300), src: isImg ? picKey(el.currentSrc || el.src) : undefined, rect: r });
+    }
+    return out;
+  }
+
   // ---------------------------------------------------------------- UI
   let host, shadow, renderTimer;
   const renderSoon = () => { clearTimeout(renderTimer); renderTimer = setTimeout(render, 500); };
@@ -263,6 +431,12 @@
           : s._meta && s._meta.prompt ? "<b>finish your choice</b>" : s.active === s.me ? "<b>your turn</b>" : "opponent's turn"}`
       : frames.length ? `Watching traffic (${frames.length} frames), no game state recognised yet` : "Waiting for a game…";
     let body = "";
+    const tools = s && s.duels && facts && facts.tools;
+    if (tools) {
+      if (tools.my_lethal) body += `<div class="lethal mine">You have lethal: ${esc(tools.my_lethal.lore)} lore + ${esc(tools.my_lethal.can_quest)} from questing = ${esc(tools.my_lethal.total)}.</div>`;
+      if (tools.opp_lethal) body += `<div class="lethal">Opponent lethal next turn: ${esc(tools.opp_lethal.lore)} lore + ${esc(tools.opp_lethal.can_quest)} from questing = ${esc(tools.opp_lethal.total)}.</div>`;
+      if (tools.not_inked) body += `<div class="inkwarn">You haven't inked this turn.</div>`;
+    }
     if (busy) body += `<div class="muted">Thinking…</div>`;
     if (error) body += `<div class="err">${esc(error)}</div>`;
     if (s && s._meta && s._meta.prompt) body += `<div class="note">Finish the choice on screen first.</div>`;
@@ -304,6 +478,11 @@
       if (advice.opp_deck_guess) body += `<div class="muted">Opponent looks like: ${esc(advice.opp_deck_guess)}</div>`;
       body += `<div class="muted">${esc(advice.ms ?? "")} ms</div>`;
     }
+    const ex = tools && tools.expect;
+    if (ex && ex.cards && ex.cards.length) {
+      body += `<details class="expect" ${settings.expect === false ? "" : "open"} id="expectBox"><summary>Cards to expect next turn <span class="muted">(estimate: ${esc(ex.ink)} ink, ${esc(ex.hand)} cards in hand, from ${esc(ex.deck)})</span></summary><table>${ex.cards.map((c) =>
+        `<tr><td>${pct(c.p_in_hand)}</td><td>${esc(c.name)} <span class="muted">${esc(c.cost)} ink</span></td></tr>`).join("")}</table><div class="muted">Chance they hold at least one now, among cards they can afford next turn.</div></details>`;
+    }
     const active = shadow.activeElement;
     const hadFocus = active && active.id === "flagNote";
     const caret = hadFocus ? active.selectionStart : 0;
@@ -329,6 +508,9 @@
   table{font-size:12px;border-collapse:collapse} td{padding:1px 4px;vertical-align:top} td:first-child{color:#99a;text-align:right}
   .row{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap} select,button.b{background:#33395a;color:#eee;border:1px solid #556;border-radius:5px;padding:2px 6px;font-size:12px}
   button.b{cursor:pointer} label{font-size:12px;color:#ccd}
+  .lethal{background:#b71c1c;color:#fff;font-weight:700;border-radius:6px;padding:4px 8px;margin:6px 0} .lethal.mine{background:#2e7d32}
+  .inkwarn{background:#6d4c00;color:#ffe082;font-weight:700;border-radius:6px;padding:4px 8px;margin:6px 0}
+  .expect{margin-top:6px;border-left:3px solid #ffb74d;padding:2px 8px;background:rgba(255,183,77,.08)} .expect summary{font-weight:700;color:#ffe0b2;cursor:pointer}
 </style>
 <div class="box">
   <div class="hdr"><span>Lorcana advisor</span><span><button id="smaller" title="Smaller text">A−</button><button id="bigger" title="Bigger text">A+</button><button id="col">${settings.collapsed ? "▸" : "▾"}</button></span></div>
@@ -346,6 +528,7 @@
       <div class="row"><label>My deck <select id="myDeck">${deckOptions(settings.myDeck)}</select></label></div>
       <div class="row"><label>Opponent <select id="oppDeck">${deckOptions(settings.oppDeck)}</select></label></div>
       <div class="row"><label><input type="checkbox" id="badges" ${settings.badges ? "checked" : ""}> Keep / put back badges on the cards in my mulligan</label></div>
+      <div class="row"><label><input type="checkbox" id="hover" ${settings.hover ? "checked" : ""}> Hover info on cards, decks and discard piles</label></div>
       <div class="row"><label>I am player <select id="me">${["auto", "0", "1"].map((v) => `<option ${String(settings.me) === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>
       <div class="row"><button class="b" id="cap">Save capture (${frames.length} frames)</button></div>
       <div class="muted">Advisory only: you make every move yourself.</div>
@@ -380,8 +563,11 @@
     }
     $("go").onclick = () => requestAdvice(true);
     $("auto").onchange = (e) => { settings.auto = e.target.checked; saveSettings(); };
-    $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); };
-    $("oppDeck").onchange = (e) => { settings.oppDeck = e.target.value; saveSettings(); requestAdvice(true); };
+    $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); requestFacts(); };
+    $("oppDeck").onchange = (e) => { settings.oppDeck = e.target.value; saveSettings(); requestAdvice(true); requestFacts(); };
+    $("hover").onchange = (e) => { settings.hover = e.target.checked; saveSettings(); showTip(); };
+    const eb = $("expectBox");
+    if (eb) eb.ontoggle = () => { if (settings.expect !== eb.open) { settings.expect = eb.open; saveSettings(); } };
     $("badges").onchange = (e) => { settings.badges = e.target.checked; saveSettings(); updateBadges(); };
     $("me").onchange = (e) => { settings.me = e.target.value; saveSettings(); requestAdvice(true); };
     $("cap").onclick = downloadCapture;

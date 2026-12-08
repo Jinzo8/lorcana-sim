@@ -30,6 +30,19 @@ Open a game on duels.ink. The overlay (top right, drag it by its title) shows:
   next-best mulligan choices with their estimated win chance. The same call is also shown as a green
   **Keep** or red **Put back** badge on each card of your hand on the page, with the win-chance change
   from putting back only that card (turn off under Settings; try it with the third button on /demo);
+- **Hover info**: hover a card, a deck or a discard pile on the page for counts that are hard to keep
+  track of (from `advisor/facts.py`, counting only):
+  - a card: copies left in its owner's deck, the chance the next draw is one, and copies in its owner's discard;
+  - a deck: inkable vs uninkable cards left and the chance the next draw is inkable, plus songs left when
+    that deck's original list has more than 7 songs;
+  - a discard pile: how many characters, actions, items and locations are in it.
+  Your deck is exact (duels.ink sends its order). The opponent's is an estimate from their deck list
+  (picked in Settings or guessed from the cards seen) and is labelled as one. Turn it off under Settings;
+  try it with the "Mid-game board" button on /demo;
+- **Warnings** at the top of the panel: you have lethal this turn, the opponent has lethal next turn
+  (their lore plus what their characters can quest for), and you haven't inked yet this turn;
+- **Cards to expect next turn**: the opponent's cards they could afford next turn, with the chance
+  they already hold one (an estimate from their deck list);
 - **What I'm thinking**: the AI's live reasoning for this position (lethal-on-board checks, rollout scores of its
   pick vs the runner-up, what its line leaves exposed, their questers, what they may play next);
 - **Matchup tips**: what the sims already learned about your deck and this matchup (from
@@ -53,8 +66,9 @@ sends it to the local server, which maps it into the sim in `advisor/duels.py`. 
 mapping only needs a server restart, not a new extension.
 
 If duels.ink's live socket turns out to wrap things differently from its replays, the generic
-reader in `adapter.js` is the fallback. If the overlay says "no game state recognised", click
-**Save capture** after a few turns and share the file (it holds the raw frames; no passwords).
+reader in `adapter.js` is the fallback. If the overlay says "no game state recognised", or the
+badges or hover info don't find the cards, click **Save capture** after a few turns and share the file
+(it holds the raw frames and an outline of the page's card elements; no passwords).
 
 What the overlay handles: your mulligan (the learned per-deck mulligan model), every main-phase
 decision, "finish the choice on screen" while duels.ink waits on a target or trigger choice, and

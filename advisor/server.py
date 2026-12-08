@@ -10,8 +10,11 @@ GET  /decks    known decklists
 GET  /health   "ok"
 GET  /demo     a test page that feeds a sample position to the extension's overlay
 GET  /demo-mulligan.json?seed=&deck=   a duels.ink-style mulligan snapshot for /demo (card pictures at /demo-card/<id>.svg)
+GET  /demo-board.json?seed=   a duels.ink-style mid-game snapshot for trying the hover info on /demo
 GET  /review   upload a duels.ink .replay.gz and see the AI's moves next to yours
 POST /review   body: .replay.gz bytes -> {"markdown": review}
+POST /facts    body: {"duels": <snapshot>, "my_deck"?, "opp_deck"?} -> deck/discard counts and warnings
+               for the overlay's hover info (advisor/facts.py; counting only, no AI)
 POST /advise also takes {"duels": <raw duels.ink snapshot>, "my_deck"?, "opp_deck"?}
 Only listens on localhost. No dependencies beyond the standard library.
 """
@@ -118,6 +121,10 @@ class Handler(BaseHTTPRequestHandler):
             from .demo import sample_mulligan_snapshot
             q = parse_qs(urlparse(self.path).query)
             return self._send(200, sample_mulligan_snapshot(int((q.get("seed") or ["3"])[0]), (q.get("deck") or ["porfiry"])[0]))
+        if self.path.startswith("/demo-board.json"):
+            from .demo import sample_board_snapshot
+            q = parse_qs(urlparse(self.path).query)
+            return self._send(200, sample_board_snapshot(seed=int((q.get("seed") or ["5"])[0])))
         if self.path.startswith("/demo-card/"):
             from .demo import demo_card_svg
             cid = os.path.basename(urlparse(self.path).path)[:-4] if self.path.endswith(".svg") else ""
@@ -131,7 +138,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"error": "not found"})
 
     def do_POST(self):
-        if self.path not in ("/advise", "/log", "/review", "/flag"):
+        if self.path not in ("/advise", "/log", "/review", "/flag", "/facts"):
             return self._send(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length", 0))
@@ -142,6 +149,11 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/flag":
                 save_flag(body)
                 return self._send(200, {"ok": True})
+            if self.path == "/facts":
+                from .facts import facts
+                if not isinstance(body.get("duels"), dict):
+                    return self._send(400, {"error": "needs a duels.ink snapshot"})
+                return self._send(200, facts(body["duels"], body.get("my_deck"), body.get("opp_deck")))
             if self.path == "/log":
                 gid = body.pop("game_id", None)
                 if isinstance(body.get("duels"), dict):
