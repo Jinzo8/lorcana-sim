@@ -14,7 +14,7 @@ once going second, so the same shuffled deck and the same opening hand are playe
 computed from block scores (paired) instead of treating games as independent coin flips.
 The naive (unpaired) interval is also printed for comparison.
 """
-import argparse, itertools, json, math, multiprocessing as mp
+import argparse, itertools, json, math, multiprocessing as mp, os
 from collections import defaultdict
 from lorcana.ai import BASE_W, GreedyPolicy, LookaheadPolicy, load_weights
 from lorcana.decks import DECKS
@@ -173,7 +173,22 @@ def main():
             step = A.sprt_step or max(len(PAIRS), 10)
             blocks, verdict = defaultdict(list), None
             done = []   # complete block scores, in block order (games arrive in order with imap)
-            for x in p.imap(one, range(A.games), chunksize=2):
+            # resumable: with --out, finished games are saved as they arrive and skipped on the next run
+            prior = []
+            if A.out and os.path.exists(A.out + ".partial"):
+                with open(A.out + ".partial") as f:
+                    prior = [json.loads(x) for x in f if x.strip()]
+                print(f"  resuming after {len(prior)} saved games", flush=True)
+            part = open(A.out + ".partial", "a") if A.out else None
+
+            def stream():
+                yield from prior
+                for x in p.imap(one, range(len(prior), A.games), chunksize=2):
+                    if part:
+                        part.write(json.dumps(x) + "\n")
+                        part.flush()
+                    yield x
+            for x in stream():
                 r.append(x)
                 blocks[x["block"]].append(x["score"])
                 if len(blocks[x["block"]]) < 4:
@@ -213,6 +228,8 @@ def main():
         with open(A.out, "w") as f:
             for x in r:
                 f.write(json.dumps(x) + "\n")
+        if os.path.exists(A.out + ".partial"):
+            os.remove(A.out + ".partial")
 
 
 if __name__ == "__main__":

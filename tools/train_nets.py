@@ -24,11 +24,15 @@ def parts(dirs):
     return out
 
 
+EVERY = 1
+
+
 def load(files, key):
     rows = []
     for path in files:
         with gzip.open(path) as f:
-            rows += pickle.load(f)[key]
+            x = pickle.load(f)[key]
+        rows += x[::EVERY] if key == "value" else x
     return rows
 
 
@@ -56,7 +60,10 @@ def main():
     ap.add_argument("--hold", type=float, default=0.1)
     ap.add_argument("--no-gain", action="store_true", help="policy: no greedy-score input (rules-only, for Megatron)")
     ap.add_argument("--max", type=int, default=0, help="use at most this many training rows")
+    ap.add_argument("--every", type=int, default=1, help="value: keep every n-th position (neighbours are near copies)")
     A = ap.parse_args()
+    global EVERY
+    EVERY = A.every
     if A.what == "value":
         tr, te = split(A.dirs, "value", A.hold)
         if A.max:
