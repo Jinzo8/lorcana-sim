@@ -7,6 +7,8 @@ Every game is played across a random deck pairing. Saved per chunk of games (dat
 existing parts are skipped, so a stopped run resumes):
 - value rows: (dense, card bag, result) for both players at the end of every turn and at every logged
   decision, where result is 1 if that player went on to win, 0 if they lost, 0.5 for a draw;
+- search rows: (dense, card bag, result, search value) at every decision the look-ahead searched, where search
+  value is its best candidate's rollout score as a chance to win (a search-backed label for the value net);
 - policy rows (main-phase decisions with 2+ moves, not inking): (dense, one row per legal move with its kind,
   card, challenged card and one-step greedy score gain, index of the move the AI chose).
 """
@@ -41,6 +43,7 @@ def make_logger(base):
             super().__init__(*a, **k)
             self.log_pos = []   # (turn, dense, sparse)
             self.log_pol = []   # (dense, rows, chosen)
+            self.log_search = []   # (dense, sparse, search value) where the look-ahead searched
 
         def choose_action(self, g, p, actions):
             if self.simulating:
@@ -49,9 +52,12 @@ def make_logger(base):
             if len(acts) > 1 and "no_sanity" not in self.feat:
                 from lorcana.sanity import prune
                 acts = prune(g, p, acts, challenges=True)
+            self.last_value = None
             choice = self._with_w(self._choose_action, g, p, acts)
             d, s = E.encode(g, p)
             self.log_pos.append((d, s))
+            if getattr(self, "last_value", None) is not None:
+                self.log_search.append((d, s, self.last_value))
             if len(acts) >= 2 and not any(a[0] == "ink" for a in acts) and choice in acts:
                 self.log_pol.append((d, action_rows(self, g, p, acts), acts.index(choice)))
             return choice
@@ -78,30 +84,32 @@ def one(i):
     except Exception:
         pass
     if not g.ended:
-        return [], []
+        return [], [], []
     w = g.winner
     res = lambda p: 0.5 if w is None else 1.0 if w == p else 0.0
     val = [(d, s, res(p)) for p, d, s in ends]
-    pol = []
+    pol, srch = [], []
     for p, pl in enumerate(pols):
         val += [(d, s, res(p)) for d, s in pl.log_pos]
         pol += [(d, rows, c, res(p)) for d, rows, c in pl.log_pol]
-    return val, pol
+        srch += [(d, s, res(p), sv) for d, s, sv in pl.log_search]
+    return val, pol, srch
 
 
 def part(k):
     path = os.path.join(A.out, f"part{k:04d}.pkl.gz")
     if os.path.exists(path):
         return k, None
-    val, pol = [], []
+    val, pol, srch = [], [], []
     for i in range(k * A.chunk, min(A.games, (k + 1) * A.chunk)):
-        v, p = one(i)
+        v, p, sr = one(i)
         val += v
         pol += p
+        srch += sr
     with gzip.open(path + ".tmp", "wb") as f:
-        pickle.dump({"value": val, "policy": pol, "ai": A.ai}, f)
+        pickle.dump({"value": val, "policy": pol, "search": srch, "ai": A.ai}, f)
     os.replace(path + ".tmp", path)
-    return k, (len(val), len(pol))
+    return k, (len(val), len(pol), len(srch))
 
 
 def load(dirs):
@@ -133,7 +141,7 @@ def main():
     n = (A.games + A.chunk - 1) // A.chunk
     with mp.Pool(A.procs or None) as pool:
         for k, r in pool.imap_unordered(part, range(n)):
-            print(f"  part {k}: " + ("already done" if r is None else f"{r[0]} positions, {r[1]} decisions"), flush=True)
+            print(f"  part {k}: " + ("already done" if r is None else f"{r[0]} positions, {r[1]} decisions, {r[2]} searched"), flush=True)
 
 
 if __name__ == "__main__":
