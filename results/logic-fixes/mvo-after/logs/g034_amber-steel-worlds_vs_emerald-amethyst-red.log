@@ -1,0 +1,183 @@
+# P0 = Megatron (amber-steel-worlds), P1 = Optimus (emerald-amethyst-red), first = optimus
+T0 P1: P1 mulligans 2
+T0 P1: P0 mulligans 4
+T1 P1:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P1:   [board P1] 
+T1 P1:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P1:   [board P0] 
+T1 P1:   [hand] Retro Evolution Device (3i); Above the Crowd (5i); Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Aladdin & Genie - Mischievous Pals (5i); Aladdin - Doing His Part (2i); Creative Inspiration (7i)
+T1 P1: inks Creative Inspiration
+T1 P1:   [left] 
+T1 P1:   [end] unspent ink 1/1, inked=True, hand 6, inkable in hand 6
+T2 P0:   [state P0] lore 0, ink 0, hand 8, deck 52
+T2 P0:   [board P0] 
+T2 P0:   [state P1] lore 0, ink 1, hand 6, deck 53
+T2 P0:   [board P1] 
+T2 P0:   [hand] Pudge - Controls the Weather (2i); Lilo - Snow Artist (1i); Thomas - Wide-Eyed Recruit (1i); Chief Powhatan - Protective Leader (4i); Stitch - Protector of Frogs (1i); Mickey Mouse - Expedition Leader (4i); Toulouse - Rough and Tumble (2i); Mike Wazowski - Heroic Climber (2)
+T2 P0: inks Toulouse - Rough and Tumble
+T2 P0: plays Lilo - Snow Artist for 1
+T2 P0: plays Pudge - Controls the Weather for 0
+T2 P0:   [left] 
+T2 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 4
+T3 P1:   [state P1] lore 0, ink 1, hand 7, deck 52
+T3 P1:   [board P1] 
+T3 P1:   [state P0] lore 0, ink 1, hand 5, deck 52
+T3 P1:   [board P0] Lilo - Snow Artist [1/2-0dmg L1]; Pudge - Controls the Weather [1/3-0dmg L1]
+T3 P1:   [hand] Retro Evolution Device (3i); Above the Crowd (5i); Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Aladdin & Genie - Mischievous Pals (5i); Aladdin - Doing His Part (2i); Junior Woodchuck Guidebook (2i)
+T3 P1: inks Above the Crowd
+T3 P1: plays Aladdin - Doing His Part for 2
+T3 P1:   [left] 
+T3 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 5
+T4 P0:   [state P0] lore 0, ink 1, hand 6, deck 51
+T4 P0:   [board P0] Lilo - Snow Artist [1/2-0dmg L1]; Pudge - Controls the Weather [1/3-0dmg L1]
+T4 P0:   [state P1] lore 0, ink 2, hand 5, deck 52
+T4 P0:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]
+T4 P0:   [hand] Thomas - Wide-Eyed Recruit (1i); Chief Powhatan - Protective Leader (4i); Stitch - Protector of Frogs (1i); Mickey Mouse - Expedition Leader (4i); Mike Wazowski - Heroic Climber (2); Toulouse - Rough and Tumble (2i)
+T4 P0: plays Stitch - Protector of Frogs for 1
+T4 P0: inks Toulouse - Rough and Tumble
+T4 P0: quests with Lilo - Snow Artist (+2, now 2)
+T4 P0: plays Thomas - Wide-Eyed Recruit for 1
+T4 P0: quests with Pudge - Controls the Weather (+1, now 3)
+T4 P0:   [left] 
+T4 P0:   [end] unspent ink 0/2, inked=True, hand 3, inkable in hand 2
+T5 P1:   [state P1] lore 0, ink 2, hand 6, deck 51
+T5 P1:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]
+T5 P1:   [state P0] lore 3, ink 2, hand 3, deck 51
+T5 P1:   [board P0] Lilo - Snow Artist [1/2-0dmg L2]*ex; Pudge - Controls the Weather [1/3-0dmg L1]*ex; Stitch - Protector of Frogs [1/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T5 P1:   [hand] Retro Evolution Device (3i); Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Aladdin & Genie - Mischievous Pals (5i); Junior Woodchuck Guidebook (2i); Retro Evolution Device (3i)
+T5 P1: inks Retro Evolution Device
+T5 P1: Aladdin - Doing His Part challenges Lilo - Snow Artist: deals 3, takes 1
+T5 P1: Lilo - Snow Artist is banished
+T5 P1: shifts Aladdin & Genie - Mischievous Pals onto Aladdin - Doing His Part for 3
+T5 P1:   Aladdin & Genie - Mischievous Pals: SLEIGHT OF HAND
+T5 P1:   [left] 
+T5 P1:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 4
+T6 P0:   [state P0] lore 3, ink 2, hand 4, deck 50
+T6 P0:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]; Stitch - Protector of Frogs [1/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T6 P0:   [state P1] lore 0, ink 3, hand 5, deck 50
+T6 P0:   [board P1] Aladdin & Genie - Mischievous Pals [3/3-1dmg L2]*ex
+T6 P0:   [hand] Chief Powhatan - Protective Leader (4i); Mickey Mouse - Expedition Leader (4i); Mike Wazowski - Heroic Climber (2); Dale - Ready for His Shot (4i)
+T6 P0: quests with Pudge - Controls the Weather (+1, now 4)
+T6 P0: plays Mike Wazowski - Heroic Climber for 2
+T6 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T6 P0: inks Mickey Mouse - Expedition Leader
+T6 P0: plays Mickey Mouse - Best in Town for 1
+T6 P0: quests with Stitch - Protector of Frogs (+1, now 5)
+T6 P0:   [left] challenge:Thomas - Wide-Eyed Recruit; quest:Thomas - Wide-Eyed Recruit
+T6 P0:   [end] unspent ink 0/3, inked=True, hand 2, inkable in hand 2
+T7 P1:   [state P1] lore 0, ink 3, hand 6, deck 49
+T7 P1:   [board P1] Aladdin & Genie - Mischievous Pals [3/3-1dmg L2]
+T7 P1:   [state P0] lore 5, ink 3, hand 2, deck 49
+T7 P1:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]*ex; Stitch - Protector of Frogs [1/3-0dmg L1]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T7 P1:   [hand] Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Junior Woodchuck Guidebook (2i); Retro Evolution Device (3i); Taran - Magically Armed (5); Above the Crowd (5i)
+T7 P1: plays Junior Woodchuck Guidebook for 2
+T7 P1: inks Retro Evolution Device
+T7 P1: sings Above the Crowd with Aladdin & Genie - Mischievous Pals
+T7 P1:   Above the Crowd: effect
+T7 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T7 P1: Junior Woodchuck Guidebook is banished
+T7 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T7 P1:   [left] 
+T7 P1:   [end] unspent ink 1/4, inked=True, hand 5, inkable in hand 3
+T8 P0:   [state P0] lore 5, ink 3, hand 3, deck 49
+T8 P0:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]; Stitch - Protector of Frogs [1/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T8 P0:   [state P1] lore 0, ink 4, hand 5, deck 47
+T8 P0:   [board P1] Aladdin & Genie - Mischievous Pals [3/3-1dmg L2]*ex
+T8 P0:   [hand] Chief Powhatan - Protective Leader (4i); Dale - Ready for His Shot (4i); Clawhauser - Safety Officer (3i)
+T8 P0: inks Chief Powhatan - Protective Leader
+T8 P0: quests with Stitch - Protector of Frogs (+1, now 6)
+T8 P0: plays Dale - Ready for His Shot for 4
+T8 P0: quests with Pudge - Controls the Weather (+1, now 7)
+T8 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 8)
+T8 P0: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T8 P0:   P0 takes revealed Nani - Stage Manager
+T8 P0:   P1 takes revealed Lenny - Toy Binoculars
+T8 P0:   [left] 
+T8 P0:   [end] unspent ink 0/4, inked=True, hand 2, inkable in hand 2
+T9 P1:   [state P1] lore 0, ink 4, hand 7, deck 45
+T9 P1:   [board P1] Aladdin & Genie - Mischievous Pals [3/3-1dmg L2]
+T9 P1:   [state P0] lore 9, ink 4, hand 2, deck 48
+T9 P1:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]*ex; Stitch - Protector of Frogs [1/3-0dmg L1]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Dale - Ready for His Shot [0/4-0dmg L2]
+T9 P1:   [hand] Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Taran - Magically Armed (5); Everyone Knows Juanita (5); Aladdin - Doing His Part (2i); Lenny - Toy Binoculars (3i); Aladdin & Genie - Mischievous Pals (5i)
+T9 P1: sings Everyone Knows Juanita with Aladdin & Genie - Mischievous Pals
+T9 P1:   Everyone Knows Juanita: effect
+T9 P1: inks Retro Evolution Device
+T9 P1: plays Aladdin - Doing His Part for 2
+T9 P1: plays Luisa Madrigal - Pushing Through for 1
+T9 P1:   [left] 
+T9 P1:   [end] unspent ink 2/5, inked=True, hand 5, inkable in hand 4
+T10 P0:   [state P0] lore 9, ink 4, hand 3, deck 47
+T10 P0:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]; Stitch - Protector of Frogs [1/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Dale - Ready for His Shot [0/4-0dmg L2]
+T10 P0:   [state P1] lore 0, ink 5, hand 5, deck 43
+T10 P0:   [board P1] Aladdin & Genie - Mischievous Pals [3/3-1dmg L2]*ex; Aladdin - Doing His Part [3/2-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T10 P0:   [hand] Clawhauser - Safety Officer (3i); Nani - Stage Manager (3i); Thomas - Wide-Eyed Recruit (1i)
+T10 P0: inks Clawhauser - Safety Officer
+T10 P0: plays Nani - Stage Manager for 3
+T10 P0: plays Thomas - Wide-Eyed Recruit for 1
+T10 P0: plays Thomas - Wide-Eyed Recruit for 1
+T10 P0: quests with Pudge - Controls the Weather (+1, now 10)
+T10 P0: quests with Stitch - Protector of Frogs (+1, now 11)
+T10 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 12)
+T10 P0: quests with Mike Wazowski - Heroic Climber (+1, now 13)
+T10 P0:   P0 takes revealed Stitch - Protector of Frogs
+T10 P0:   [left] challenge:Dale - Ready for His Shot; quest:Dale - Ready for His Shot
+T10 P0:   [end] unspent ink 0/5, inked=True, hand 1, inkable in hand 1
+T11 P1:   [state P1] lore 0, ink 5, hand 6, deck 42
+T11 P1:   [board P1] Aladdin & Genie - Mischievous Pals [3/3-1dmg L2]; Aladdin - Doing His Part [3/2-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T11 P1:   [state P0] lore 13, ink 5, hand 1, deck 45
+T11 P1:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]*ex; Stitch - Protector of Frogs [1/3-0dmg L1]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Dale - Ready for His Shot [0/4-0dmg L2]; Nani - Stage Manager [3/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T11 P1:   [hand] Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Taran - Magically Armed (5); Lenny - Toy Binoculars (3i); Aladdin & Genie - Mischievous Pals (5i); Piercing Attack (2i)
+T11 P1: inks Piercing Attack
+T11 P1: Aladdin - Doing His Part challenges Pudge - Controls the Weather: deals 3, takes 3
+T11 P1: Pudge - Controls the Weather is banished
+T11 P1: Aladdin - Doing His Part is banished
+T11 P1: plays Taran - Magically Armed for 5
+T11 P1:   Taran - Magically Armed: WEAKEN THE CAULDRON
+T11 P1: Aladdin & Genie - Mischievous Pals challenges Stitch - Protector of Frogs: deals 3, takes 3
+T11 P1: Stitch - Protector of Frogs is banished
+T11 P1: Aladdin & Genie - Mischievous Pals is banished
+T11 P1: Taran - Magically Armed challenges Thomas - Wide-Eyed Recruit: deals 5, takes 4
+T11 P1: Thomas - Wide-Eyed Recruit is banished
+T11 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T11 P1:   [left] 
+T11 P1:   [end] unspent ink 1/6, inked=True, hand 4, inkable in hand 4
+T12 P0:   [state P0] lore 13, ink 5, hand 2, deck 46
+T12 P0:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Dale - Ready for His Shot [0/4-0dmg L2]; Nani - Stage Manager [3/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T12 P0:   [state P1] lore 1, ink 6, hand 4, deck 42
+T12 P0:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Taran - Magically Armed [5/5-4dmg L1]*ex
+T12 P0:   [hand] Stitch - Protector of Frogs (1i); Lilo - Bundled Up (2)
+T12 P0: inks Stitch - Protector of Frogs
+T12 P0: plays Lilo - Bundled Up for 2
+T12 P0: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T12 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T12 P0:   P1 takes revealed Elsa - Exploring the Unknown
+T12 P0: plays Mike Wazowski - Heroic Climber for 2
+T12 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T12 P0:   P1 takes revealed Tod - Clever Fox
+T12 P0: quests with Dale - Ready for His Shot (+2, now 16)
+T12 P0: quests with Nani - Stage Manager (+1, now 17)
+T12 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 18)
+T12 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 19)
+T12 P0:   [left] 
+T12 P0:   [end] unspent ink 2/6, inked=True, hand 1, inkable in hand 1
+T13 P1:   [state P1] lore 1, ink 6, hand 7, deck 39
+T13 P1:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Taran - Magically Armed [5/5-4dmg L1]
+T13 P1:   [state P0] lore 19, ink 6, hand 1, deck 44
+T13 P1:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Dale - Ready for His Shot [0/4-0dmg L2]*ex; Nani - Stage Manager [3/3-0dmg L1]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Lilo - Bundled Up [1/2-0dmg L2]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T13 P1:   [hand] Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Lenny - Toy Binoculars (3i); Aladdin & Genie - Mischievous Pals (5i); Elsa - Exploring the Unknown (3i); Tod - Clever Fox (3i); Prince Phillip - Vanquisher of Foes (9i)
+T13 P1: inks Lenny - Toy Binoculars
+T13 P1: Taran - Magically Armed challenges Dale - Ready for His Shot: deals 5, takes 4
+T13 P1: Dale - Ready for His Shot is banished
+T13 P1: Taran - Magically Armed is banished
+T13 P1: Luisa Madrigal - Pushing Through challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T13 P1: plays Aladdin & Genie - Mischievous Pals for 5
+T13 P1:   Aladdin & Genie - Mischievous Pals: SLEIGHT OF HAND
+T13 P1:   [left] 
+T13 P1:   [end] unspent ink 2/7, inked=True, hand 6, inkable in hand 6
+T14 P0:   [state P0] lore 19, ink 6, hand 2, deck 43
+T14 P0:   [board P0] Mike Wazowski - Heroic Climber [0/4-2dmg L1]; Nani - Stage Manager [3/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T14 P0:   [state P1] lore 1, ink 7, hand 6, deck 38
+T14 P0:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
+T14 P0:   [hand] Mickey Mouse - Amber Champion (4i); Strength of a Raging Fire (3i)
+T14 P0: quests with Lilo - Bundled Up (+2, now 21)
+T14 P0: GAME OVER: P0 wins

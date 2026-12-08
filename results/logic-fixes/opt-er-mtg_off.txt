@@ -1,0 +1,11 @@
+Optimus {"kw": {"mtg": false}} vs Optimus: Optimus scores 47.5% +/- 3.6 (paired, 30 blocks of 4) [naive +/- 8.9] over 120 games, avg 17.6 turns
+  by Optimus's deck: porfiry 75% (8), emerald-ruby-worlds 9% (66), porfiry-v1 100% (8), amber-steel-worlds 100% (8), circle-of-life-worlds 88% (8), detectives-worlds 100% (8), princess-aggro-worlds 100% (8), emerald-amethyst-red 100% (6)
+  by pairing (Optimus's edge, both sides played by both AIs):
+    amber-steel-worlds     vs emerald-ruby-worlds     50.0% +/-  0.0 (16 games)
+    circle-of-life-worlds  vs emerald-ruby-worlds     43.8% +/- 12.2 (16 games)
+    detectives-worlds      vs emerald-ruby-worlds     50.0% +/-  0.0 (16 games)
+    emerald-ruby-worlds    vs emerald-amethyst-red    50.0% +/-  0.0 (12 games)
+    emerald-ruby-worlds    vs emerald-ruby-worlds     41.7% +/- 16.3 (12 games)
+    porfiry                vs emerald-ruby-worlds     37.5% +/- 14.1 (16 games)
+    porfiry-v1             vs emerald-ruby-worlds     50.0% +/-  0.0 (16 games)
+    princess-aggro-worlds  vs emerald-ruby-worlds     56.2% +/- 12.2 (16 games)

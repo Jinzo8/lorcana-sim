@@ -1,0 +1,293 @@
+# P0 = Megatron (amber-steel-worlds), P1 = Optimus (emerald-ruby-worlds), first = megatron
+T0 P0: P0 mulligans 4
+T0 P0: P1 mulligans 4
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Lilo & Stitch - Fun-Loving Friends (5i); Mike Wazowski - Heroic Climber (2); Mickey Mouse - Best in Town (1i); Stitch - Protector of Frogs (1i); Stitch - Protector of Frogs (1i); Toulouse - Rough and Tumble (2i); Mike Wazowski - Heroic Climber (2)
+T1 P0: inks Toulouse - Rough and Tumble
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 3
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T2 P1:   [hand] Strike a Good Match (2i); Strike a Good Match (2i); Olaf - Snowman of Action (9i); The Torn Corner (3i); Retro Evolution Device (3i); Inner Strength (1i); Inner Strength (1i); Prince Phillip - Vanquisher of Foes (9i)
+T2 P1: inks Retro Evolution Device
+T2 P1: plays Inner Strength for 1
+T2 P1:   Inner Strength: effect
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 7, inkable in hand 7
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T3 P0:   [state P1] lore 0, ink 1, hand 7, deck 51
+T3 P0:   [board P1] 
+T3 P0:   [hand] Lilo & Stitch - Fun-Loving Friends (5i); Mike Wazowski - Heroic Climber (2); Stitch - Protector of Frogs (1i); Stitch - Protector of Frogs (1i); Mike Wazowski - Heroic Climber (2); Strength of a Raging Fire (3i)
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Mike Wazowski - Heroic Climber for 2
+T3 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T3 P0:   P1 takes revealed Lyle Tiberius Rourke - Adventurer for Hire
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 3
+T4 P1:   [state P1] lore 0, ink 1, hand 9, deck 49
+T4 P1:   [board P1] 
+T4 P1:   [state P0] lore 2, ink 2, hand 5, deck 51
+T4 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T4 P1:   [hand] Strike a Good Match (2i); Strike a Good Match (2i); Olaf - Snowman of Action (9i); The Torn Corner (3i); Inner Strength (1i); Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i); Lyle Tiberius Rourke - Adventurer for Hire (2i); Strike a Good Match (2i)
+T4 P1: plays Inner Strength for 1
+T4 P1:   Inner Strength: effect
+T4 P1: inks Strike a Good Match
+T4 P1: plays Lyle Tiberius Rourke - Adventurer for Hire for 2
+T4 P1:   Lyle Tiberius Rourke - Adventurer for Hire: EYE FOR VALUE
+T4 P1:   P1 discards Strike a Good Match
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 7, inkable in hand 7
+T4 P1:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T5 P0:   [state P0] lore 1, ink 2, hand 6, deck 50
+T5 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 7, deck 47
+T5 P0:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T5 P0:   [hand] Lilo & Stitch - Fun-Loving Friends (5i); Stitch - Protector of Frogs (1i); Stitch - Protector of Frogs (1i); Mike Wazowski - Heroic Climber (2); Mike Wazowski - Heroic Climber (2); Stitch - Protector of Frogs (1i)
+T5 P0: inks Stitch - Protector of Frogs
+T5 P0: quests with Mike Wazowski - Heroic Climber (+1, now 2)
+T5 P0:   P0 takes revealed Toulouse - Rough and Tumble
+T5 P0:   P1 takes revealed The Leviathan - Guardian of Atlantis
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T5 P0: plays Stitch - Protector of Frogs for 1
+T5 P0: plays Stitch - Protector of Frogs for 1
+T5 P0: plays Mike Wazowski - Heroic Climber for 2
+T5 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 3
+T6 P1:   [state P1] lore 0, ink 2, hand 9, deck 45
+T6 P1:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T6 P1:   [state P0] lore 4, ink 3, hand 4, deck 48
+T6 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Stitch - Protector of Frogs [1/3-0dmg L1]; Stitch - Protector of Frogs [1/3-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T6 P1:   [hand] Olaf - Snowman of Action (9i); The Torn Corner (3i); Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i); Strike a Good Match (2i); Inner Strength (1i); Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Tod - Clever Fox (3i)
+T6 P1: plays Inner Strength for 1
+T6 P1:   Inner Strength: effect
+T6 P1: sings Strike a Good Match with Lyle Tiberius Rourke - Adventurer for Hire
+T6 P1:   discards Improvise
+T6 P1: plays Another Tale to Spin for 2
+T6 P1:   Another Tale to Spin: effect
+T6 P1: inks The Torn Corner
+T6 P1: plays Olaf - Snowman of Action for 2
+T6 P1:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 7, inkable in hand 6
+T6 P1:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T7 P0:   [state P0] lore 1, ink 3, hand 5, deck 47
+T7 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Stitch - Protector of Frogs [1/3-0dmg L1]; Stitch - Protector of Frogs [1/3-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 7, deck 41
+T7 P0:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex; Olaf - Snowman of Action [4/4-0dmg L2]
+T7 P0:   [hand] Lilo & Stitch - Fun-Loving Friends (5i); Mike Wazowski - Heroic Climber (2); Toulouse - Rough and Tumble (2i); Mickey Mouse - Amber Champion (4i); Thomas - Wide-Eyed Recruit (1i)
+T7 P0: inks Mickey Mouse - Amber Champion
+T7 P0: shifts Lilo & Stitch - Fun-Loving Friends onto Stitch - Protector of Frogs for 3
+T7 P0: Lilo & Stitch - Fun-Loving Friends challenges Lyle Tiberius Rourke - Adventurer for Hire: deals 3, takes 1
+T7 P0: Lyle Tiberius Rourke - Adventurer for Hire is banished
+T7 P0: plays Toulouse - Rough and Tumble for 2
+T7 P0: quests with Mike Wazowski - Heroic Climber (+1, now 2)
+T7 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T7 P0: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T7 P0:   P0 takes revealed Lilo - Snow Artist
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T7 P0: plays Mickey Mouse - Best in Town for 1
+T7 P0: quests with Stitch - Protector of Frogs (+1, now 6)
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 2
+T8 P1:   [state P1] lore 0, ink 3, hand 8, deck 40
+T8 P1:   [board P1] Olaf - Snowman of Action [4/4-0dmg L2]
+T8 P1:   [state P0] lore 6, ink 4, hand 3, deck 45
+T8 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Stitch - Protector of Frogs [1/3-0dmg L1]*ex; Lilo & Stitch - Fun-Loving Friends [3/5-1dmg L3]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Toulouse - Rough and Tumble [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T8 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i); Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Tod - Clever Fox (3i); Max Goof - Karaoke Star (3i); Olaf - Snowman of Action (9i); Strange Things (4i)
+T8 P1: inks Tod - Clever Fox
+T8 P1: plays Max Goof - Karaoke Star for 3
+T8 P1:   discards Strange Things, draws 2
+T8 P1: Olaf - Snowman of Action challenges Stitch - Protector of Frogs: deals 4, takes 1
+T8 P1: Stitch - Protector of Frogs is banished
+T8 P1: plays Olaf - Snowman of Action for 1
+T8 P1:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 1/4, inked=True, hand 6, inkable in hand 5
+T9 P0:   [state P0] lore 4, ink 4, hand 4, deck 44
+T9 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Lilo & Stitch - Fun-Loving Friends [3/5-1dmg L3]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Toulouse - Rough and Tumble [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T9 P0:   [state P1] lore 0, ink 4, hand 6, deck 38
+T9 P0:   [board P1] Olaf - Snowman of Action [4/4-1dmg L2]*ex; Max Goof - Karaoke Star [1/3-0dmg L1]; Olaf - Snowman of Action [4/4-0dmg L2]
+T9 P0:   [hand] Mike Wazowski - Heroic Climber (2); Thomas - Wide-Eyed Recruit (1i); Lilo - Snow Artist (1i); Stitch - Protector of Frogs (1i)
+T9 P0: plays Thomas - Wide-Eyed Recruit for 1
+T9 P0: Lilo & Stitch - Fun-Loving Friends challenges Olaf - Snowman of Action: deals 3, takes 3
+T9 P0: Olaf - Snowman of Action is banished
+T9 P0: plays Mike Wazowski - Heroic Climber for 2
+T9 P0:   P0 takes revealed Nani - Stage Manager
+T9 P0: inks Nani - Stage Manager
+T9 P0: plays Lilo - Snow Artist for 1
+T9 P0: plays Stitch - Protector of Frogs for 1
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 6)
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T9 P0:   P0 takes revealed Lilo & Stitch - Fun-Loving Friends
+T9 P0:   P1 takes revealed The Leviathan - Guardian of Atlantis
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 9)
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 10)
+T9 P0:   P0 takes revealed Lilo - Snow Artist
+T9 P0: plays Lilo - Snow Artist for 1
+T9 P0: quests with Toulouse - Rough and Tumble (+1, now 11)
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 1, inkable in hand 1
+T10 P1:   [state P1] lore 0, ink 4, hand 8, deck 36
+T10 P1:   [board P1] Max Goof - Karaoke Star [1/3-0dmg L1]; Olaf - Snowman of Action [4/4-0dmg L2]
+T10 P1:   [state P0] lore 11, ink 5, hand 1, deck 41
+T10 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Lilo & Stitch - Fun-Loving Friends [3/5-4dmg L3]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Toulouse - Rough and Tumble [1/2-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Lilo - Snow Artist [1/2-0dmg L2]; Stitch - Protector of Frogs [1/3-0dmg L1]; Lilo - Snow Artist [1/2-0dmg L2]
+T10 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Tod - Clever Fox (3i); Tod - Clever Fox (3i); Strange Things (4i); The Leviathan - Guardian of Atlantis (10); Improvise (1i)
+T10 P1: inks Improvise
+T10 P1: Olaf - Snowman of Action challenges Lilo & Stitch - Fun-Loving Friends: deals 3, takes 3
+T10 P1: Lilo & Stitch - Fun-Loving Friends is banished
+T10 P1: Max Goof - Karaoke Star challenges Toulouse - Rough and Tumble: deals 1, takes 1
+T10 P1: plays Strange Things for 4
+T10 P1:   Strange Things: effect
+T10 P1: plays Retro Evolution Device for 3
+T10 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T10 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T10 P1: Olaf - Snowman of Action is banished
+T10 P1:   P1 plays The Leviathan - Guardian of Atlantis for free
+T10 P1:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T10 P1: Mickey Mouse - Best in Town is banished
+T10 P1: Mickey Mouse - Best in Town is banished
+T10 P1: Lilo - Snow Artist is banished
+T10 P1: Lilo - Snow Artist is banished
+T10 P1: Mike Wazowski - Heroic Climber is banished
+T10 P1: Mike Wazowski - Heroic Climber is banished
+T10 P1: Mike Wazowski - Heroic Climber is banished
+T10 P1: Stitch - Protector of Frogs is banished
+T10 P1: Thomas - Wide-Eyed Recruit is banished
+T10 P1: Toulouse - Rough and Tumble is banished
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 0/5, inked=True, hand 5, inkable in hand 4
+T11 P0:   [state P0] lore 11, ink 5, hand 2, deck 40
+T11 P0:   [board P0] 
+T11 P0:   [state P1] lore 0, ink 5, hand 5, deck 35
+T11 P0:   [board P1] Max Goof - Karaoke Star [1/3-1dmg L4]*ex; Retro Evolution Device (item)*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T11 P0:   [hand] Lilo & Stitch - Fun-Loving Friends (5i); Lilo - Bundled Up (2)
+T11 P0: plays Lilo & Stitch - Fun-Loving Friends for 5
+T11 P0: plays Lilo - Bundled Up for 2
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 0/5, inked=False, hand 0, inkable in hand 0
+T12 P1:   [state P1] lore 0, ink 5, hand 6, deck 34
+T12 P1:   [board P1] Max Goof - Karaoke Star [1/3-1dmg L4]; Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T12 P1:   [state P0] lore 11, ink 5, hand 0, deck 40
+T12 P1:   [board P0] Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]; Lilo - Bundled Up [1/2-0dmg L2]
+T12 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i); Tod - Clever Fox (3i); The Leviathan - Guardian of Atlantis (10); Tod - Clever Fox (3i)
+T12 P1: inks Tod - Clever Fox
+T12 P1: quests with The Leviathan - Guardian of Atlantis (+3, now 3)
+T12 P1: plays Tod - Clever Fox for 3
+T12 P1:   discards Piercing Attack
+T12 P1: plays Tod - Clever Fox for 3
+T12 P1:   discards Piercing Attack
+T12 P1: quests with Max Goof - Karaoke Star (+4, now 7)
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 0/6, inked=True, hand 5, inkable in hand 4
+T13 P0:   [state P0] lore 11, ink 5, hand 1, deck 39
+T13 P0:   [board P0] Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]; Lilo - Bundled Up [1/2-0dmg L2]
+T13 P0:   [state P1] lore 7, ink 6, hand 5, deck 30
+T13 P0:   [board P1] Max Goof - Karaoke Star [1/3-1dmg L4]*ex; Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T13 P0:   [hand] Chief Powhatan - Protective Leader (4i)
+T13 P0: plays Chief Powhatan - Protective Leader for 4
+T13 P0: Lilo & Stitch - Fun-Loving Friends challenges Max Goof - Karaoke Star: deals 3, takes 0
+T13 P0: Max Goof - Karaoke Star is banished
+T13 P0: quests with Lilo - Bundled Up (+2, now 13)
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 1/5, inked=False, hand 0, inkable in hand 0
+T14 P1:   [state P1] lore 7, ink 6, hand 6, deck 29
+T14 P1:   [board P1] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T14 P1:   [state P0] lore 13, ink 5, hand 0, deck 39
+T14 P1:   [board P0] Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]*ex; Lilo - Bundled Up [1/2-0dmg L2]*ex; Chief Powhatan - Protective Leader [5/5-0dmg L1]
+T14 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Roller Bob - Sid's Toy (3i); Malicious, Mean, and Scary (3i); Olaf - Snowman of Action (9i)
+T14 P1: inks Malicious, Mean, and Scary
+T14 P1: Tod - Clever Fox challenges Lilo - Bundled Up: deals 0, takes 1
+T14 P1: The Leviathan - Guardian of Atlantis challenges Lilo & Stitch - Fun-Loving Friends: deals 9, takes 3
+T14 P1: Lilo & Stitch - Fun-Loving Friends is banished
+T14 P1: plays Olaf - Snowman of Action for 0
+T14 P1:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T14 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T14 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T14 P1: Olaf - Snowman of Action is banished
+T14 P1:   P1 plays The Leviathan - Guardian of Atlantis for free
+T14 P1:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T14 P1: plays Roller Bob - Sid's Toy for 3
+T14 P1:   Roller Bob - Sid's Toy: TIME TO MOVE
+T14 P1: Roller Bob - Sid's Toy challenges Lilo - Bundled Up: deals 4, takes 1
+T14 P1: Lilo - Bundled Up is banished
+T14 P1: quests with Tod - Clever Fox (+1, now 8)
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 3/7, inked=True, hand 2, inkable in hand 2
+T15 P0:   [state P0] lore 11, ink 5, hand 1, deck 38
+T15 P0:   [board P0] Chief Powhatan - Protective Leader [5/5-0dmg L1]
+T15 P0:   [state P1] lore 8, ink 7, hand 2, deck 31
+T15 P0:   [board P1] Retro Evolution Device (item)*ex; The Leviathan - Guardian of Atlantis [10/10-3dmg L3]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Tod - Clever Fox [1/2-1dmg L1]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; Roller Bob - Sid's Toy [4/3-1dmg L1]*ex
+T15 P0:   [hand] Nani - Stage Manager (3i)
+T15 P0: plays Nani - Stage Manager for 3
+T15 P0: plays Lilo - Snow Artist for 1
+T15 P0: quests with Chief Powhatan - Protective Leader (+1, now 12)
+T15 P0:   [left] 
+T15 P0:   [end] unspent ink 1/5, inked=False, hand 0, inkable in hand 0
+T16 P1:   [state P1] lore 8, ink 7, hand 3, deck 30
+T16 P1:   [board P1] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-3dmg L3]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-1dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; Roller Bob - Sid's Toy [4/3-1dmg L1]
+T16 P1:   [state P0] lore 12, ink 5, hand 0, deck 37
+T16 P1:   [board P0] Chief Powhatan - Protective Leader [5/5-0dmg L1]*ex; Nani - Stage Manager [3/3-0dmg L1]; Lilo - Snow Artist [1/2-0dmg L1]
+T16 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10)
+T16 P1: Tod - Clever Fox challenges Chief Powhatan - Protective Leader: deals 1, takes 5
+T16 P1: Tod - Clever Fox is banished
+T16 P1: The Leviathan - Guardian of Atlantis challenges Chief Powhatan - Protective Leader: deals 10, takes 5
+T16 P1: Chief Powhatan - Protective Leader is banished
+T16 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T16 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T16 P1: The Leviathan - Guardian of Atlantis is banished
+T16 P1:   P1 plays The Leviathan - Guardian of Atlantis for free
+T16 P1:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T16 P1: Nani - Stage Manager is banished
+T16 P1: Lilo - Snow Artist is banished
+T16 P1: quests with The Leviathan - Guardian of Atlantis (+3, now 11)
+T16 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; quest:Roller Bob - Sid's Toy; quest:Tod - Clever Fox
+T16 P1:   [end] unspent ink 6/7, inked=False, hand 2, inkable in hand 2
+T17 P0:   [state P0] lore 12, ink 5, hand 1, deck 36
+T17 P0:   [board P0] 
+T17 P0:   [state P1] lore 11, ink 7, hand 2, deck 30
+T17 P0:   [board P1] Retro Evolution Device (item)*ex; Tod - Clever Fox [1/2-0dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex; Roller Bob - Sid's Toy [4/3-1dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T17 P0:   [hand] Lilo - Bundled Up (2)
+T17 P0: plays Lilo - Bundled Up for 2
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 3/5, inked=False, hand 0, inkable in hand 0
+T18 P1:   [state P1] lore 11, ink 7, hand 3, deck 29
+T18 P1:   [board P1] Retro Evolution Device (item); Tod - Clever Fox [1/2-0dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; Roller Bob - Sid's Toy [4/3-1dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T18 P1:   [state P0] lore 12, ink 5, hand 0, deck 36
+T18 P1:   [board P0] Lilo - Bundled Up [1/2-0dmg L2]
+T18 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Malicious, Mean, and Scary (3i)
+T18 P1: quests with The Leviathan - Guardian of Atlantis (+3, now 14)
+T18 P1: quests with The Leviathan - Guardian of Atlantis (+3, now 17)
+T18 P1: quests with Roller Bob - Sid's Toy (+1, now 18)
+T18 P1: quests with Tod - Clever Fox (+1, now 19)
+T18 P1: plays Malicious, Mean, and Scary for 3
+T18 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T18 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T18 P1: The Leviathan - Guardian of Atlantis is banished
+T18 P1:   P1 plays Prince Phillip - Vanquisher of Foes for free
+T18 P1: Lilo - Bundled Up is banished
+T18 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T18 P1:   [end] unspent ink 3/7, inked=False, hand 1, inkable in hand 1
+T19 P0:   [state P0] lore 12, ink 5, hand 1, deck 35
+T19 P0:   [board P0] 
+T19 P0:   [state P1] lore 19, ink 7, hand 1, deck 29
+T19 P0:   [board P1] Retro Evolution Device (item)*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Roller Bob - Sid's Toy [4/3-1dmg L1]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T19 P0:   [hand] Mickey Mouse - Expedition Leader (4i)
+T19 P0: inks Mickey Mouse - Expedition Leader
+T19 P0:   [left] 
+T19 P0:   [end] unspent ink 6/6, inked=True, hand 0, inkable in hand 0
+T20 P1:   [state P1] lore 19, ink 7, hand 2, deck 28
+T20 P1:   [board P1] Retro Evolution Device (item); Tod - Clever Fox [1/2-0dmg L1]; Roller Bob - Sid's Toy [4/3-1dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T20 P1:   [state P0] lore 12, ink 6, hand 0, deck 35
+T20 P1:   [board P0] 
+T20 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Improvise (1i)
+T20 P1: quests with The Leviathan - Guardian of Atlantis (+3, now 22)
+T20 P1: GAME OVER: P1 wins
