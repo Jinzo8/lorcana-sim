@@ -1149,38 +1149,27 @@ def determinize(g, p, rng, read_hand=False, infer_deck=False, prior=None):
 
 
 
-def hand_weight(g, o, u):
-    """Relative likelihood that unseen card u is in player o's hand, from what o did last turn.
-    A card o could have played with the ink they left unused is less likely to be held (players
-    rarely sit on castable cards), unless it is a reactive card worth holding (removal, songs)."""
-    d = g.c(u).d
-    spare = g.players[o].unspent_last
-    if spare <= 0 or d.cost > spare:
-        return 1.0
-    if d.type == "character":
-        return 0.35
-    return 0.75   # actions/songs are often held on purpose
+from .opponent import hand_weight  # noqa: E402  (Bayesian hand read, shared with Megatron)
 
 
-def determinize_model(g, p, rng):
+def determinize_model(g, p, rng, prior=None, peek=False):
     """Like determinize, but sample the opponent's hand from an opponent model: cards they are known
     to hold (bounced, returned from discard, revealed) stay in hand, and the other hand slots are
-    filled by weighted sampling (hand_weight) from the cards we haven't seen."""
+    filled by weighted sampling (hand_weight) from the cards we haven't seen. Unless peek, the unseen cards
+    are first rewritten from the inferred decklist (lorcana/opponent.py), as in determinize(infer_deck=True)."""
     o = g.opp(p)
     op = g.players[o]
+    if not peek:
+        from .decks import DECKS
+        from .opponent import infer_hidden
+        infer_hidden(g, p, rng, DECKS, prior)
     n = len(op.hand)
     known = [u for u in op.hand if u in op.known_hand]
     pool = [u for u in op.hand + op.deck if u not in op.known_hand]
     k = n - len(known)
-    wts = [hand_weight(g, o, u) for u in pool]
-    hand = []
-    # weighted sampling without replacement (Efraimidis-Spirakis keys)
-    keyed = sorted(range(len(pool)), key=lambda i: -(rng.random() ** (1.0 / wts[i])))
-    pick = set(keyed[:k])
-    hand = known + [pool[i] for i in sorted(pick)]
-    deck = [pool[i] for i in range(len(pool)) if i not in pick]
-    rng.shuffle(deck)
-    op.hand, op.deck = hand, deck
+    from .opponent import weighted_hand
+    hand, deck = weighted_hand(g, o, pool, k, rng)
+    op.hand, op.deck = known + hand, deck
     for u in op.hand:
         g.c(u).zone = "hand"
     for u in op.deck:
@@ -1285,7 +1274,7 @@ class LookaheadPolicy(GreedyPolicy):
                  crn=True, ready_eval=False, adaptive=2, close=3.0, ink_search=False, mull="duels-hand", duels_lam=0.5,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
-                 opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
+                 opp_model=True, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None):
@@ -1320,7 +1309,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.combat = {"q_risk": 1.0, "chip": 0.5, "clean": 0.5} if combat is None else combat
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
-        self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model
+        self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model (Bayesian hand read; default 2026-12-08)
         self.winprob = winprob              # >0: average win chances (sigmoid(eval/T)) instead of raw scores
         self.plans = plans                  # extra randomized turn plans tried for the best first actions
         self.plan_temp = plan_temp
@@ -1576,7 +1565,7 @@ class LookaheadPolicy(GreedyPolicy):
         h = g.clone()
         h.rng = random.Random(rng.random())   # don't replay the real game's future shuffles
         if self.opp_model:
-            determinize_model(h, p, rng)
+            determinize_model(h, p, rng, prior=self.deck_prior, peek="peek_deck" in self.feat)
         else:
             determinize(h, p, rng, read_hand="read_hand" in self.feat, infer_deck="peek_deck" not in self.feat,
                         prior=self.deck_prior)   # deck tracking is on by default (Hayden 2026-12-07)

@@ -136,3 +136,37 @@ def update_prior(g, p, decks, prior=None):
     """After a game of a match: what p now believes about the opponent's deck, for the next game
     (a real player remembers the cards they saw)."""
     return deck_posterior(seen_cards(g, g.opp(p)), decks, prior)
+
+
+# ------------------------------------------------------------------ hand reading
+def hand_weight(g, o, u):
+    """Relative likelihood that unseen card u is in player o's hand, from public signals of o's last turns
+    (a Bayesian hand read: each signal is a likelihood ratio, multiplied together).
+    - unspent ink: a card o could have played with the ink left unused is less likely held (players
+      rarely sit on castable characters), unless it is a reactive card worth holding (actions, songs)
+    - no ink last turn with cards in hand (early game): o probably held nothing inkable
+    - kept all 7 at the mulligan: early on, the hand likely has cheap plays and ink (a hand they liked)
+    """
+    d = g.c(u).d
+    op = g.players[o]
+    w = 1.0
+    spare = op.unspent_last
+    if spare > 0 and d.cost <= spare:
+        w *= 0.35 if d.type == "character" else 0.75
+    if op.skipped_ink_last and op.turns_taken <= 6 and d.inkable:
+        w *= 0.25
+    if op.mulligan_n == 0 and op.turns_taken <= 2:
+        w *= 1.25 if (d.inkable and d.cost <= 3) else 0.9
+    return w
+
+
+def weighted_hand(g, o, pool, k, rng):
+    """Split pool (o's unseen cards) into a guessed hand of k cards and a shuffled deck, each card drawn
+    into the hand with probability proportional to hand_weight (Efraimidis-Spirakis keys)."""
+    wts = [hand_weight(g, o, u) for u in pool]
+    keyed = sorted(range(len(pool)), key=lambda i: -(rng.random() ** (1.0 / wts[i])))
+    pick = set(keyed[:k])
+    hand = [pool[i] for i in sorted(pick)]
+    deck = [pool[i] for i in range(len(pool)) if i not in pick]
+    rng.shuffle(deck)
+    return hand, deck
