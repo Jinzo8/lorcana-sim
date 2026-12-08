@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lorcana Move Advisor (duels.ink)",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Reads your live duels.ink game and shows the lorcana-sim AI's suggested move. Advisory only: it never clicks or plays for you.",
   "permissions": ["storage"],
   "host_permissions": ["http://127.0.0.1:8765/*"],
