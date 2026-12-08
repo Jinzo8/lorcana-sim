@@ -77,3 +77,23 @@ python -m handodds.report hands results/handodds/x.jsonl
 python -m handodds.sim matrix --games 300 --out results/handodds/m.jsonl [--ai optimus]
 python -m handodds.report matrix results/handodds/m.jsonl
 ```
+
+## Check against human data (duels.ink opener stats) — `human-check.txt`
+
+`python -m handodds.human_check <pilot file>` lines up each card's sim effect (hand win rate with the card minus
+without) with duels.ink's human numbers for the closest archetype (win rate when kept minus when tossed, and keep rate).
+
+- Agreement is weak but positive: rank correlation with human kept-minus-tossed +0.29 (Porfiry) and +0.24 (Amber/Steel);
+  with human keep rate +0.44 and +0.30. The 60-hand pilot measures each card to about ±5 points, so some of the gap is noise.
+- Both agree that cheap early plays are good keeps (Judy Hopps - Day Camp Instructor, Higgins, Eilonwy, Mickey - Best in Town,
+  Lilo - Snow Artist) and that pricey 4-6 drops are weak keeps.
+- Disagreements worth a look, since each points at the AI rather than the card:
+  - Lilo - Bundled Up (Amber/Steel): sim +24 points, humans -1. She ignores the first damage on the opponent's turn,
+    and the greedy opponent probably keeps challenging into her.
+  - Hamm - Piggy Bank (Porfiry): sim -11, humans keep it 77% (+1). The AI likely misuses its "exert: next character costs 1 less".
+  - Pudge - Controls the Weather (Amber/Steel): humans +10, sim -3. Free with a Lilo in play; the AI may not set that up.
+- Caveats: humans pick what they keep (selection bias), face the whole meta rather than one opponent,
+  and duels.ink "Detectives"/"Rockstar Aggro" are close to, not the same as, our lists.
+
+Use for calibration later: shrink the sim's per-card and matchup numbers toward the human ones, and treat big gaps
+(like the three above) as AI bugs to fix before trusting the sim on those cards.
