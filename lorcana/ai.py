@@ -327,8 +327,12 @@ def evaluate(g, p, mover=None):
     # lore-race clock (guides: count turns to 20 for both players): same as turns_to_win()
     need = max(0, WIN_LORE - me.lore)
     t_me = 0 if need == 0 else need / (sum(lv_me) + W["race_future"])
+    if W.get("clock_int") and t_me:   # lore mapping: count whole turns to 20, not fractions
+        t_me = -(-t_me // 1)
     need = max(0, WIN_LORE - op.lore)
     t_op = 0 if need == 0 else need / (sum(lv_op) + W["race_future"])
+    if W.get("clock_int") and t_op:
+        t_op = -(-t_op // 1)
     cap = W["race_cap"]
     s += w_race * max(-cap, min(cap, t_op - t_me))
     ahead = t_me < t_op - 1
@@ -368,6 +372,19 @@ def evaluate(g, p, mover=None):
             s += v
             if my_vals is not None:
                 my_vals.append(v)
+    if W.get("initiative"):
+        # initiative: a quester nothing on the other side can banish in one challenge forces them to react
+        iw = W["initiative"] * k_lore
+        for q, sign in ((p, 1.0), (o, -opp_mult)):
+            atk_q = _attackers(g, g.opp(q))
+            for u in g.chars(q):
+                lv = g.lore_value(u)
+                if not lv:
+                    continue
+                rem = g.willpower(u) - cards[u].damage + cards[u].d.resist
+                ev = g.has_evasive(u)
+                if all(dmg < rem or (ev and not reach) for _, reach, dmg in atk_q):
+                    s += sign * iw * lv
     if my_vals and len(my_vals) > W.get("wipe_keep", 3):
         # playing around a board wipe: characters beyond the first few add little lore but are lost too
         my_vals.sort(reverse=True)
@@ -1219,7 +1236,8 @@ class LookaheadPolicy(GreedyPolicy):
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, feat=(),
-                 role=False, stage=False, wipe=False, hwm=False, ink_late=False, outs=False, mtg=False):
+                 role=False, stage=False, wipe=False, hwm=False, ink_late=False, outs=False, mtg=False,
+                 clock_int=False, initiative=0.0):
         super().__init__(seed, w, feat)
         # MTG-strategy ideas (lorcana/strategy.py, doc "MTG strategy ideas for the Lorcana AIs"); mtg=True = all
         #   role      Who's the beatdown: shift weights toward control or racing by matchup inevitability
@@ -1234,6 +1252,12 @@ class LookaheadPolicy(GreedyPolicy):
         self.ink_late, self.outs = ink_late, outs
         if stage:
             self.w["stage"] = 1
+        #   clock_int   lore mapping (Pokemon prize mapping): the race clock counts whole turns to 20
+        #   initiative  weight of the bonus for questers the other side can't banish in one challenge (0.15)
+        if clock_int:
+            self.w["clock_int"] = 1
+        if initiative:
+            self.w["initiative"] = 0.15 if initiative is True else float(initiative)
         self._ctx_key = None
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
