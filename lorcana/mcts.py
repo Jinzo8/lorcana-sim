@@ -277,8 +277,7 @@ class MCTSPolicy:
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
-                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, **_ignored):
-                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5,
+                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True,
                  root="ucb", prior=None, gumbel_m=16, prior_file=None, **_ignored):
         self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
         # MTG-strategy ideas (doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False turns all three off:
