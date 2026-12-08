@@ -87,7 +87,9 @@ def rows_for_game(path):
         else:
             cap = d.get("_sim")
             if not cap:
-                st[f"skipped: {d.get('sim_check')}"] += 1
+                det = str(d.get("sim_detail") or "")
+                det = det if d.get("sim_check") == "skipped" else det.split(" ")[0]
+                st[f"skipped: {d.get('sim_check')} ({kind}: {det[:70]})"] += 1
                 continue
         g, p, legal, a = cap["game"], cap["seat"], cap["legal"], cap["action"]
         try:
