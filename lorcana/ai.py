@@ -246,7 +246,8 @@ def threatened(g, u, remaining=None, attackers=None):
     c = g.cr(u)
     if not c.exerted:
         return False
-    if c.def_id == "11-195":   # Lilo Bundled Up ignores the first damage on opponent's turn
+    lilo = c.def_id == "11-195"   # Lilo Bundled Up ignores the first damage on opponent's turn
+    if lilo and not W.get("lilo_threat"):
         return False
     if remaining is None:
         remaining = g.willpower(u) - c.damage
@@ -254,6 +255,10 @@ def threatened(g, u, remaining=None, attackers=None):
         attackers = _attackers(g, g.opp(c.owner))
     if not attackers:
         return False
+    if lilo:
+        # one attacker pops the shield (any damage), a second one has to finish her
+        hits = [dmg - c.d.resist for a, reach, dmg in attackers if dmg - c.d.resist > 0]
+        return len(hits) >= 2 and max(hits) >= remaining
     # resist granted only during owner's turn (e.g. Lead Detective) does not apply on opponent's turn
     base_resist = c.d.resist + (2 if c.def_id == "11-191" and not g.players[c.owner].hand else 0)
     guards = []
@@ -321,6 +326,10 @@ def evaluate(g, p, mover=None):
     k_lore = W["c_lore"] + W["lore_h"] * h
     c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
     cards = g.cards
+    # eff_str: with Dale - Ready for His Shot in play a side's characters deal their willpower in challenges,
+    # so value them by that instead of printed strength
+    dale = (W.get("eff_str") and any(cards[u].def_id == "12-22" for u in mine),
+            W.get("eff_str") and any(cards[u].def_id == "12-22" for u in theirs))
     if not we_move:
         atk = None
         threat_mult = W["threat_ahead"] if ahead else W["threat_behind"]
@@ -328,7 +337,7 @@ def evaluate(g, p, mover=None):
             c = cards[u]
             d = c.d
             remaining = g.willpower(u) - c.damage
-            v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+            v = k_lore * lv + c_str * (g.willpower(u) if dale[0] else d.strength) + c_wp * max(0, remaining) + c_cost * d.cost
             if c.exerted:
                 if atk is None:
                     atk = _attackers(g, o)
@@ -339,7 +348,7 @@ def evaluate(g, p, mover=None):
         for u, lv in zip(mine, lv_me):
             c = cards[u]
             d = c.d
-            s += k_lore * lv + c_str * d.strength + c_wp * max(0, g.willpower(u) - c.damage) + c_cost * d.cost
+            s += k_lore * lv + c_str * (g.willpower(u) if dale[0] else d.strength) + c_wp * max(0, g.willpower(u) - c.damage) + c_cost * d.cost
     opp_threat = W.get("opp_threat", 0) if we_move else 0
     opp_mult, shield = W["opp_mult"], W["shield"]
     atk = None
@@ -347,7 +356,7 @@ def evaluate(g, p, mover=None):
         c = cards[u]
         d = c.d
         remaining = g.willpower(u) - c.damage
-        v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+        v = k_lore * lv + c_str * (g.willpower(u) if dale[1] else d.strength) + c_wp * max(0, remaining) + c_cost * d.cost
         if opp_threat and c.exerted:
             if atk is None:
                 atk = _attackers(g, p)
@@ -364,8 +373,9 @@ def evaluate(g, p, mover=None):
                 s += sign * (W["c_lore"] * g.lore_value(u) + 0.15 * (g.willpower(u) - g.cr(u).damage) + 0.2 * d.cost)
             elif d.type == "item":
                 s += sign * (0.5 + 0.25 * d.cost)
-    s += W["hand"] * len(me.hand) - W["hand"] * len(op.hand)
-    s += W["ink_drop"] * (me.ink_drops - op.ink_drops)
+    om = W.get("opp_res", 1.0)   # >1: the opponent's extra cards and ink drops (Mike Wazowski, Mickey's HOT DOG) count more
+    s += W["hand"] * len(me.hand) - om * W["hand"] * len(op.hand)
+    s += W["ink_drop"] * (me.ink_drops - om * op.ink_drops)
     s += W["ink"] * min(len(me.inkwell), 7) + W["ink_over7"] * max(0, len(me.inkwell) - 7)
     s -= W["ink"] * min(len(op.inkwell), 7) + W["ink_over7"] * max(0, len(op.inkwell) - 7)
     if W.get("combo"):
@@ -641,6 +651,7 @@ class GreedyPolicy:
         # plan a curve for the next turns: for ink levels ink_now+1 .. ink_now+4, the best card
         # that costs exactly that (or shift into what we have) is "needed"
         needed = set()
+        dead = _dead_vs_opponent(g, p) if W.get("dead_ink") else set()
         for t in range(1, 5):
             level = ink_now + t
             cands = [u for u in hand if u not in needed and (D(u).cost == level or
@@ -657,6 +668,8 @@ class GreedyPolicy:
                 v += 4
             if d.evasive or d.bodyguard:
                 v += 1.0
+            if d.id in dead:
+                v -= W["dead_ink"]   # its effect has nothing to hit against this opponent: a body, and good ink
             if "ink_far" in self.feat:
                 # a card we can't cast for several turns is worth less than a play for this turn or the next
                 # (songs are often sung for free, so only count their ink cost for big songs)
@@ -1152,6 +1165,26 @@ class NoisyGreedy(GreedyPolicy):
             if r <= 0:
                 return a
         return sc[-1][1]
+
+
+
+DISCARD_NONCHAR = {"10-19", "14-16"}      # Mowgli - Man Cub, Elisa Maza: opponent discards a non-character card
+STRENGTH5_REMOVAL = {"13-15", "14-206"}   # Gaston, Judy Always Vigilant: banish a character with 5+ strength
+
+
+def _dead_vs_opponent(g, p, min_seen=6):
+    """Card ids whose on-play effect looks dead against this opponent, judged only from cards they have shown
+    (in play or discard): no non-character card among 6+ shown cards, or no character with 5+ printed strength."""
+    o = g.players[g.opp(p)]
+    shown = [g.cr(u).d for u in o.play + o.discard]
+    if len(shown) < min_seen:
+        return set()
+    dead = set()
+    if all(d.type == "character" for d in shown):
+        dead |= DISCARD_NONCHAR
+    if not any(d.type == "character" and d.strength >= 5 for d in shown):
+        dead |= STRENGTH5_REMOVAL
+    return dead
 
 
 class LookaheadPolicy(GreedyPolicy):

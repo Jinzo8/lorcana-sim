@@ -185,7 +185,7 @@ def challenge_factor(g, att, dfn, cache=None, dmg=False):
     return 0.15 if dies else 0.4
 
 
-def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
+def playout(h, p, pol, horizon=None, board=0.0, deny=1.0, res=None):
     """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1]."""
     h.policies = [pol, pol]
     start = h.turn
@@ -196,16 +196,22 @@ def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
             h.take_turn()
     except GameOver:
         pass
-    return score(h, p, board, deny)
+    return score(h, p, board, deny, res)
 
 
-def score(h, p, board=0.0, deny=1.0):
-    """deny: weight of the opponent's lore (and board lore) against p's own; above 1 = keep their lore low."""
+def score(h, p, board=0.0, deny=1.0, res=None):
+    """deny: weight of the opponent's lore (and board lore) against p's own; above 1 = keep their lore low.
+    res: (hand, ink) weights, in lore per card: cards in hand and ink (inkwell up to 7, plus ink drops) count
+    toward the lead, so card draw and ramp aren't invisible when a playout stops before they are used."""
     if h.ended:
         return 0.5 if h.winner is None else (1.0 if h.winner == p else 0.0)
     lead = h.players[p].lore - deny * h.players[1 - p].lore
     if board:
         lead += board * (board_lore(h, p) - deny * board_lore(h, 1 - p))
+    if res:
+        a, b = h.players[p], h.players[1 - p]
+        lead += res[0] * (len(a.hand) - len(b.hand))
+        lead += res[1] * (min(len(a.inkwell), 7) + a.ink_drops - min(len(b.inkwell), 7) - b.ink_drops)
     return 0.5 + 0.5 * math.tanh(lead / 6.0)
 
 
@@ -225,11 +231,12 @@ class MCTSPolicy:
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
-                 deny=1.0, my_weights=None, root_bonus=None, choices="sane", **_ignored):
+                 deny=1.0, my_weights=None, root_bonus=None, choices="sane", hand=0.0, ink=0.0, **_ignored):
         # "deny lore" style: deny > 1 weighs the opponent's lore more than its own; my_weights changes only
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
         self.deny = deny
+        self.res = (hand, ink) if hand or ink else None   # score weights for cards in hand and ink (see score)
         self.sane = choices == "sane"   # "raw": the first version (coin-flip effect choices, see default_options)
         self.my_w = dict(PLAYOUT_W, **my_weights) if my_weights else None
         self.root_bonus = root_bonus or {}
@@ -333,10 +340,10 @@ class MCTSPolicy:
                     h.do(nxt)
                 h.end_turn()
         except GameOver:
-            return score(h, p, self.board, self.deny), rec
+            return score(h, p, self.board, self.deny, self.res), rec
         finally:
             pol.record = None
-        return playout(h, p, pol, self.horizon, self.board, self.deny), rec
+        return playout(h, p, pol, self.horizon, self.board, self.deny, self.res), rec
 
     # --------------------------------------------------------------- choices inside effects
     def choose(self, g, p, kind, options, info):
