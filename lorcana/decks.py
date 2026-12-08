@@ -65,6 +65,18 @@ EMERALD_AMETHYST_RED = (
     ["11-100"] * 4
 )
 
+# Portugal Open - Final Stage (Dec 5, 2026) #3 [KTT] Octavio Almeida, Emerald/Ruby Leviathan (lorcanahunter.com, the
+# latest top-cut list of the "Emerald / Ruby - Set 14" archetype on 2026-12-08). Closer to the archetype's core
+# than the Worlds list above: 4 Lyle, 4 Max Goof, 4 Rivera Family Photo, 3 To Wither a Flower, no Hercules / Roller
+# Bob / Stegmutt / Sabotage / Piercing Attack. Kept out of DECKS so the standard 8-deck benchmarks don't change.
+EMERALD_RUBY_PORTUGAL = (
+    ["12-87"] * 4 + ["14-89"] * 4 + ["13-81"] * 4 + ["11-122"] * 4 + ["9-73"] * 3 + ["12-125"] * 4 +
+    ["14-96"] * 3 + ["11-94"] * 4 + ["10-97"] * 4 + ["12-95"] * 3 + ["13-101"] * 3 + ["9-96"] * 4 +
+    ["12-129"] * 4 + ["14-132"] * 4 + ["11-100"] * 4 + ["14-133"] * 4
+)
+
+EXTRA_DECKS = {"emerald-ruby-portugal": EMERALD_RUBY_PORTUGAL}
+
 DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMBER_STEEL_WORLDS,
          "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS,
          "detectives-worlds": DETECTIVES_WORLDS,

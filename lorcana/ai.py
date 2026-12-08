@@ -440,6 +440,11 @@ def evaluate(g, p, mover=None):
         s += W["combo"] * combo_potential(g, p)
     if W.get("retro"):
         s += W["retro"] * retro_potential(g, p)
+    if W.get("er_plan") and W.get("er_seat") in (p, o):
+        # Emerald/Ruby Leviathan plan: the discard pile is the engine's fuel (lorcana/leviathan.py)
+        from .leviathan import fuel
+        seat = W["er_seat"]
+        s += (1.0 if seat == p else -opp_mult) * W["er_plan"] * fuel(g, seat)
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
                              - stone_by_day_penalty(g, p) + opp_mult * stone_by_day_penalty(g, o))
@@ -770,6 +775,10 @@ class GreedyPolicy:
             if d.id == RETRO_DEVICE and W.get("retro_keep", 0):
                 # the Retro Evolution Device decks' engine: keep one out of the inkwell
                 v += W["retro_keep"] / max(1, sum(1 for h in hand if D(h).id == d.id))
+            if W.get("er_plan") and W.get("er_seat") == p:
+                # Emerald/Ruby Leviathan plan (lorcana/leviathan.py): keep the engine and combo pieces
+                from .leviathan import keep_bonus
+                v += W["er_plan"] * keep_bonus(g, p, u, hand)
             if "combo_ink" not in self.feat:
                 return v
             if d.id in (PHILLIP, CIRCLE):
@@ -850,6 +859,9 @@ class GreedyPolicy:
                 v = kv(u)
                 if circle and d.type == "character" and d.cost >= 7 and d.id != CIRCLE:
                     v -= 8.0   # a free Circle of Life target
+                if W.get("er_plan") and W.get("er_seat") == p:
+                    from .leviathan import discard_bonus
+                    v += W["er_plan"] * discard_bonus(g, p, u)   # actions / songs fuel Olaf
                 return v
             return min(options, key=disc_val)
         if kind == "discard_own":
@@ -1408,8 +1420,13 @@ class LookaheadPolicy(GreedyPolicy):
                  endgame_budget=48, beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
-                 styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True):
+                 styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
+                 er_plan=True):
         super().__init__(seed, w, feat)
+        # Emerald/Ruby Leviathan game plan (lorcana/leviathan.py, 2026-12-08): combo-turn search, keep values for
+        # the engine pieces, discard fuel in the evaluation. Only acts when our own deck runs Olaf + Retro Device +
+        # Leviathan; er_plan=False turns it off.
+        self.er_plan = er_plan
         self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
         # TCG-dynamics additions (doc "Lorcana vs chess, go and poker", 2026-12-08). tcg=True turns on the opt-in ones
         # with their default strengths, tcg=False turns every one of them off (including the default-on ones).
@@ -1525,6 +1542,19 @@ class LookaheadPolicy(GreedyPolicy):
         self.w["_ctx"] = {p: context(g, p, self.deck_prior, self.mtg_ctx)}
         W["_ctx"] = self.w["_ctx"]
 
+    def _er_step(self, g, p, actions):
+        """Emerald/Ruby Leviathan plan: turn it on for this game if our deck runs the engine, then look for a
+        board-wipe line this turn (lorcana/leviathan.py)."""
+        from .leviathan import is_leviathan_deck, combo_turn
+        if not is_leviathan_deck(g, p):   # cheap (our ~60 cards), so checked every real decision
+            self.w.pop("er_plan", None)
+            self.w.pop("er_seat", None)
+            W.pop("er_plan", None)
+            return None
+        self.w["er_plan"], self.w["er_seat"] = float(self.er_plan), p
+        W["er_plan"], W["er_seat"] = self.w["er_plan"], p
+        return combo_turn(self, g, p, actions)
+
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
@@ -1532,6 +1562,10 @@ class LookaheadPolicy(GreedyPolicy):
             # hard rules (lorcana/hardrules.py): take on-board lethal; stop the opponent's lethal with challenges
             from .hardrules import hard_rule
             a = hard_rule(g, p, actions, defense=self.lethal_defense)
+            if a is not None:
+                return a
+        if self.er_plan:
+            a = self._er_step(g, p, actions)
             if a is not None:
                 return a
         if self.mtg_ctx:
