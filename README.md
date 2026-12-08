@@ -17,6 +17,7 @@ python tune.py '{"opp_mult":1.3}' --games 3000                                  
 
 Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds` (see `lorcana/decks.py`).
 Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `lilo-stitch-songs`, `detectives-worlds` (see `lorcana/decks.py`).
+Newest: `princess-aggro-worlds`, `emerald-ruby-worlds`, `emerald-amethyst-red`. Megatron vs Optimus on them, 1,000 logged games and the bugs found: [results/mvo/FINDINGS.md](results/mvo/FINDINGS.md).
 
 PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not faster in testing
 (`results/pypy-benchmark/`), so plain Python is the recommended way to run.

@@ -330,6 +330,11 @@ class MCTSPolicy:
             deck = DM.deck_key([g.cr(u).def_id for u in me.deck + hand])
             idx = DM.choose_bottom_hand([g.cr(u).def_id for u in hand], [g.cr(u).def_id for u in me.deck],
                                         g.first == p, deck, lam=1.0, rng=self.rng) if deck else None
+            if idx is None:   # no full duels.ink data for this deck: the public archetype panel's card values
+                pv = DM.panel_values([g.cr(u).def_id for u in me.deck + hand])
+                if pv is not None:
+                    idx = DM.choose_bottom_hand([g.cr(u).def_id for u in hand], [g.cr(u).def_id for u in me.deck],
+                                                g.first == p, None, lam=1.0, rng=self.rng, values=pv)
             if idx is not None:
                 return [hand[i] for i in idx]
         if self.mull in ("duels", "duels+playouts"):

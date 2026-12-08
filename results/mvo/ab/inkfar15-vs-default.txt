@@ -1,0 +1,9 @@
+Optimus {"w": {"ink_far": 1.5}} vs Optimus: Optimus scores 48.8% +/- 3.2 (paired, 60 blocks of 4) [naive +/- 6.3] over 240 games, avg 17.5 turns
+  by Optimus's deck: princess-aggro-worlds 64% (80), emerald-ruby-worlds 29% (80), emerald-amethyst-red 54% (80)
+  by pairing (Optimus's edge, both sides played by both AIs):
+    emerald-amethyst-red   vs emerald-amethyst-red    47.5% +/-  8.8 (40 games)
+    emerald-ruby-worlds    vs emerald-amethyst-red    47.5% +/-  4.9 (40 games)
+    emerald-ruby-worlds    vs emerald-ruby-worlds     55.0% +/- 12.2 (40 games)
+    princess-aggro-worlds  vs emerald-amethyst-red    47.5% +/-  8.8 (40 games)
+    princess-aggro-worlds  vs emerald-ruby-worlds     50.0% +/-  0.0 (40 games)
+    princess-aggro-worlds  vs princess-aggro-worlds   45.0% +/-  6.5 (40 games)

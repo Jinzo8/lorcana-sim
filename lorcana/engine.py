@@ -59,6 +59,7 @@ class PlayerState:
     missed_ink: int = 0      # turns (within first 6) without inking
     ink_drops: int = 0       # Mickey Best in Town HOT DOG
     no_actions_until: int = -1  # can't play actions until start of this player's turn (Toulouse)
+    no_challenges_until: int = -1  # no character can challenge until start of this player's turn (Pocahontas)
     discarded_turn: int = 0  # cards put into this player's discard this turn (Milo Thatch)
     # public information for opponent modelling (see ai.OppModel)
     known_hand: set = field(default_factory=set)   # cards in hand the opponent has seen (bounced, returned, revealed)
@@ -75,6 +76,7 @@ class PlayerState:
         q.idx, q.lore, q.chars_played, q.inked = self.idx, self.lore, self.chars_played, self.inked
         q.turns_taken, q.missed_ink, q.ink_drops = self.turns_taken, self.missed_ink, self.ink_drops
         q.no_actions_until, q.discarded_turn = self.no_actions_until, self.discarded_turn
+        q.no_challenges_until = self.no_challenges_until
         q.deck, q.hand, q.play = list(self.deck), list(self.hand), list(self.play)
         q.inkwell, q.discard, q.discounts = list(self.inkwell), list(self.discard), list(self.discounts)
         q.known_hand, q.unspent_last = set(self.known_hand), self.unspent_last
@@ -517,6 +519,8 @@ class Game:
         for q in self.players:
             if q.no_actions_until == p:
                 q.no_actions_until = -1
+            if q.no_challenges_until == p:
+                q.no_challenges_until = -1
         start_of_turn(self, p)
         # locations: gain their lore at the start of your turn
         for u in pl.play:

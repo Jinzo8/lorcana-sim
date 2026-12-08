@@ -55,6 +55,9 @@ def make(cfg, seed):
 
 
 def one(i):
+    if A.decks:
+        names = A.decks.split(",")
+        PAIRS[:] = list(itertools.combinations(names, 2)) + [(n, n) for n in names]
     if A.only:
         PAIRS[:] = [x for x in PAIRS if A.only in x]
     new, old = config(A.new), config(A.old)
@@ -125,7 +128,11 @@ def main():
     ap.add_argument("--chunk", type=int, default=120, help="games per round with --target (multiple of 4)")
     ap.add_argument("--out", help="write one JSON line per game here")
     ap.add_argument("--only", help="only deck pairings that include this deck")
+    ap.add_argument("--decks", help="comma-separated deck pool (default: every deck)")
     A = ap.parse_args()
+    if A.decks:
+        names = A.decks.split(",")
+        PAIRS[:] = list(itertools.combinations(names, 2)) + [(n, n) for n in names]
     if A.only:
         PAIRS[:] = [x for x in PAIRS if A.only in x]
     r = []

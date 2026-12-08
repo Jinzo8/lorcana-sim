@@ -1086,6 +1086,10 @@ def cost_mod(g, p, uid):
                 where, typ, cls = st[2]
                 pl = g.players[p]
                 pool = pl.discard if where == "discard" else pl.play
+                if cls in ("action", "item", "character", "location"):
+                    # "each action card" / "each item card": parsed as class of a "card" (Olaf, Stegmutt).
+                    # As a class it never matched, so Olaf always cost 9 and Stegmutt 8.
+                    typ, cls = cls, None
                 cnt = sum(1 for u in pool if _type_ok(g.cr(u).d, typ) and (cls is None or g.cr(u).d.has_class(cls)))
                 n -= st[1] * cnt
     return n

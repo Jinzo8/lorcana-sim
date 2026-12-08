@@ -94,6 +94,8 @@ def parse_target(s):
     elif q == "one of your":
         spec["scope"] = "chosen"
         spec["side"] = "own"
+    elif q == "" and re.match(r"(?:characters|items|locations)\b", m.group("type")):
+        spec["scope"] = "each"       # bare plural: "characters can't challenge" means all of them
     elif q in ("a", "an", ""):
         spec["scope"] = "chosen"     # "Banish a character" - the controller picks
     else:

@@ -204,6 +204,8 @@ def can_quest(g, uid):
 
 
 def can_challenge(g, uid):
+    if g.players[0].no_challenges_until != -1 or g.players[1].no_challenges_until != -1:
+        return False      # Pocahontas - Peacekeeper: "characters can't challenge" (all, including new ones)
     return not _gen_flag(g, uid, "cant_challenge")
 
 
