@@ -97,3 +97,25 @@ without) with duels.ink's human numbers for the closest archetype (win rate when
 
 Use for calibration later: shrink the sim's per-card and matchup numbers toward the human ones, and treat big gaps
 (like the three above) as AI bugs to fix before trusting the sim on those cards.
+
+## Human matchup win rates (duels.ink) vs the sim — `human-matrix.txt`
+
+New data: `lorcana/data/duels_matchups.json` (refresh with `tools/duels_matchups.js` in the duels.ink console).
+Each of our 8 decks is matched to the closest duels.ink archetype by decklist. Porfiry, Porfiry v1 and Detectives
+all land on "Detectives" with low similarity (~0.5), so they share one set of human numbers. The other decks match well (0.73-0.92).
+Human numbers come from 3,000 to 19,000 Bo1 games per matchup (±1-2 pts).
+
+- **Direction mostly right, size badly inflated.** Greedy sim vs human: r = +0.76 over 25 matchups, but the sim's matchups
+  spread about 3.5x wider than human ones (sd 36 vs 10 pts from 50%). Optimus keep-7 data (5 matchups) does the same: sd 20 vs 6.
+  Real Bo1 matchups sit between about 32% and 65%; the sim produces 10-90% results.
+- A first calibration: human log-odds ≈ 0.15-0.2 x sim log-odds (greedy k = 0.14, Optimus k = 0.19, Emerald/Ruby left out).
+  So a 75% sim matchup means roughly 54-55% in human play.
+- **Where the sim is wrong in direction**, so a calibration factor won't fix it:
+  - Circle of Life vs Princess Aggro: human 51%, sim 11%.
+  - Porfiry/Detectives vs Circle of Life: human 50%, sim 82-88% (Optimus: 66%).
+  - Emerald/Ruby: human 35-61% depending on matchup, sim 0-9%. This deck is broken in the sim.
+  - Circle of Life vs Emerald/Amethyst: human 48%, sim 27%.
+- Play/draw: in human play, going first wins 51-60% of games depending on colours (duels.ink). In the sim, Porfiry vs Amber/Steel is 44% on the play and 13% on the draw, a far bigger gap.
+
+Takeaway: use human matchup numbers as the matchup anchors. Use the sim for *relative* comparisons within a matchup
+(which hand, which line), after fixing the decks whose direction is wrong.
