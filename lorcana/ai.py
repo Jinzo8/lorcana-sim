@@ -88,7 +88,7 @@ GARGOYLE_ENABLERS = {"Demona - Imperious Spellcaster", "Goliath - Transformed Wa
 
 
 def _nm(g, u):
-    return g.c(u).d.full_name
+    return g.cr(u).d.full_name   # read-only: cr() skips the copy-on-write copy
 
 
 def _act_name(g, a):
@@ -321,17 +321,21 @@ def evaluate(g, p, mover=None):
     k_lore = W["c_lore"] + W["lore_h"] * h
     c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
     cards = g.cards
+    # numbers the learned model's features need again (learned_blend): computed once, shared through `cache`
+    wps = {}
+    atks = {}
     if not we_move:
         atk = None
         threat_mult = W["threat_ahead"] if ahead else W["threat_behind"]
         for u, lv in zip(mine, lv_me):
             c = cards[u]
             d = c.d
-            remaining = g.willpower(u) - c.damage
+            wp = wps[u] = g.willpower(u)
+            remaining = wp - c.damage
             v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
             if c.exerted:
                 if atk is None:
-                    atk = _attackers(g, o)
+                    atk = atks[o] = _attackers(g, o)
                 if threatened(g, u, remaining, atk):
                     v *= threat_mult
             s += v
@@ -339,18 +343,20 @@ def evaluate(g, p, mover=None):
         for u, lv in zip(mine, lv_me):
             c = cards[u]
             d = c.d
-            s += k_lore * lv + c_str * d.strength + c_wp * max(0, g.willpower(u) - c.damage) + c_cost * d.cost
+            wp = wps[u] = g.willpower(u)
+            s += k_lore * lv + c_str * d.strength + c_wp * max(0, wp - c.damage) + c_cost * d.cost
     opp_threat = W.get("opp_threat", 0) if we_move else 0
     opp_mult, shield = W["opp_mult"], W["shield"]
     atk = None
     for u, lv in zip(theirs, lv_op):
         c = cards[u]
         d = c.d
-        remaining = g.willpower(u) - c.damage
+        wp = wps[u] = g.willpower(u)
+        remaining = wp - c.damage
         v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
         if opp_threat and c.exerted:
             if atk is None:
-                atk = _attackers(g, p)
+                atk = atks[p] = _attackers(g, p)
             if threatened(g, u, remaining, atk):
                 v *= opp_threat
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
@@ -378,7 +384,10 @@ def evaluate(g, p, mover=None):
     if W.get("learned_blend"):
         # add the learned win-chance model (lorcana/learned.py, logit scaled like evaluate_learned) as one more term
         from .learned import win_logit
-        s += W["learned_blend"] * 10.0 * win_logit(g, p, W.get("learned_file"))
+        lvs = dict(zip(mine, lv_me))
+        lvs.update(zip(theirs, lv_op))
+        s += W["learned_blend"] * 10.0 * win_logit(g, p, W.get("learned_file"),
+                                                   cache={"lv": lvs, "wp": wps, "atk": atks})
     return s
 
 
