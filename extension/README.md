@@ -36,11 +36,16 @@ Open a game on duels.ink. The overlay (top right, drag it by its title) shows:
   - a deck: inkable vs uninkable cards left and the chance the next draw is inkable, plus songs left when
     that deck's original list has more than 7 songs;
   - a discard pile: how many characters, actions, items and locations are in it.
+  - the opponent's inkwell: every card they've been seen inking this game. duels.ink shows a card face up
+    the turn it's inked; the overlay remembers it after it turns face down (this also sharpens the
+    opponent's deck estimates).
   Your deck is exact (duels.ink sends its order). The opponent's is an estimate from their deck list
   (picked in Settings or guessed from the cards seen) and is labelled as one. Turn it off under Settings;
   try it with the "Mid-game board" button on /demo;
 - **Warnings** at the top of the panel: you have lethal this turn, the opponent has lethal next turn
   (their lore plus what their characters can quest for), and you haven't inked yet this turn;
+- **Opponent's mulligan**: how many cards they put back, shown until both players have taken a turn
+  (read from duels.ink's game log entries);
 - **Cards to expect next turn**: the opponent's cards they could afford next turn, with the chance
   they already hold one (an estimate from their deck list);
 - **What I'm thinking**: the AI's live reasoning for this position (lethal-on-board checks, rollout scores of its

@@ -7,12 +7,14 @@
   const tracker = new A.Tracker();
   const frames = [];          // capture buffer (for mapping duels.ink's format)
   const MAX_FRAMES = 20000;
-  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, spectate: false };
-  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, badges: true, hover: true };
+  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, spectate: false, badges: true, hover: true };
   let flagOpen = false, flagNote = "", flagMsg = "";
   let lastState = null, lastKey = "", lastAdviceKey = "", gameId = null, busy = false, advice = null, error = "";
   let decks = [];
   let facts = null, factsTimer = null;
+  // remembered for this game: cards the opponent was seen inking (they turn face down a turn later),
+  // and how many cards the opponent put back in their mulligan (read from the game's log entries)
+  let oppInk = new Map(), oppMull = null, logSeen = new Set();
 
   const api = (path, body) => new Promise((res) => {
     try {
@@ -35,6 +37,7 @@
 
   function onFrame(f) {
     frames.push(f);
+    try { for (const m of A.decodeFrame(f)) scanLogs(m, 0); } catch (e) { /* not a log-carrying frame */ }
     if (frames.length > MAX_FRAMES) frames.splice(0, frames.length - MAX_FRAMES);
     if (f.dir !== "in" && f.dir !== "http") { render(); return; }
     let s = null;
@@ -62,12 +65,15 @@
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: wire(prev) });
       gameId = sid;
       advice = null;
+      oppInk = new Map(); oppMull = null; logSeen = new Set();
       api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: !!settings.spectate });
     } else if (!sid && (!gameId || (prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn))))) {
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: prev });
       gameId = newGameId();
+      oppInk = new Map(); oppMull = null; logSeen = new Set();
       api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: !!settings.spectate });
     }
+    if (s.duels) rememberOppInk(s.duels);
     const key = JSON.stringify(s.duels ? slim(s.duels) : s);
     if (key === lastKey) return;
     lastKey = key;
@@ -87,6 +93,42 @@
     if (settings.auto && mine && !settings.spectate) requestAdvice();
   }
   let loggedResult = false;
+
+
+  // ---------------------------------------------------------------- remembered opponent info
+  function rememberOppInk(d) {
+    (d.opponent && d.opponent.inkwell || []).forEach((c, i) => {
+      if (!c || typeof c.card !== "object" || !c.card) return;
+      const id = c.card.id || c.card.definitionId;
+      if (!id) return;
+      const ref = c.card.instanceId != null ? String(c.card.instanceId) : `t${d.turnNumber}-${i}`;
+      oppInk.set(ref, { id, ref });
+    });
+  }
+  // duels.ink game log entries look like {type: "MULLIGAN" | "CARD_INKED", player, message, cardRefs}
+  function scanLogs(v, depth) {
+    if (!v || typeof v !== "object" || depth > 6) return;
+    if (Array.isArray(v)) { for (const x of v) scanLogs(x, depth + 1); return; }
+    const t = v.type || v.actionType;
+    if ((t === "MULLIGAN" || t === "CARD_INKED") && v.player != null) {
+      const key = JSON.stringify([t, v.player, v.message, v.turn ?? v.turnNumber, v.cardRefs, v.timestamp ?? v.time ?? v.id]);
+      const meId = tracker.duels && tracker.duels.viewingAs;
+      if (!logSeen.has(key) && meId != null && v.player !== meId) {
+        logSeen.add(key);
+        const refs = Array.isArray(v.cardRefs) ? v.cardRefs : [];
+        if (t === "MULLIGAN") {
+          const m = String(v.message || "").match(/(\d+)/);
+          oppMull = refs.length ? refs.length : m ? Number(m[1]) : /kept|keep/i.test(v.message || "") ? 0 : oppMull;
+        } else {
+          for (const r of refs) {
+            const id = r && (r.id || r.definitionId || r.cardId);
+            if (id) oppInk.set(r.instanceId != null ? String(r.instanceId) : "log" + logSeen.size, { id, ref: r.instanceId });
+          }
+        }
+      }
+    }
+    for (const k in v) if (v[k] && typeof v[k] === "object") scanLogs(v[k], depth + 1);
+  }
 
   // ---------------------------------------------------------------- advice
   async function requestAdvice(force) {
@@ -112,7 +154,7 @@
   // counting-only facts (deck, discard, lethal, ink) for the hover info and warnings: cheap, so asked on every change
   async function requestFacts() {
     if (!lastState || !lastState.duels) return;
-    const body = { duels: slim(lastState.duels) };
+    const body = { duels: slim(lastState.duels), opp_inked: [...oppInk.values()] };
     if (settings.myDeck) body.my_deck = settings.myDeck;
     if (settings.oppDeck) body.opp_deck = settings.oppDeck;
     const r = await api("/facts", body);
@@ -291,6 +333,7 @@
       }
       const t = attrText(el);
       if (/discard/.test(t)) return { kind: "discard", el, owner: ownerNear(el) };
+      if (/ink-?well|ink_well|(^|[^a-z.])inks?([^a-z.]|$)|ink-?(pile|zone|area|row)/.test(t)) return { kind: "inkwell", el, owner: ownerNear(el) };
       if (/(^|[^a-z])(deck|library|draw-?pile)([^a-z]|$)/.test(t) && !/deck-?(builder|list|name|select)/.test(t)) return { kind: "deck", el, owner: ownerNear(el) };
     }
     return null;
@@ -323,6 +366,14 @@
         + `<div>Inkable <b>${num(d.inkable, d.exact)}</b> · uninkable <b>${num(d.uninkable, d.exact)}</b></div>`
         + `<div>Chance the next draw is inkable: <b>${pct(d.p_inkable)}</b></div>`
         + (d.songs != null ? `<div>Songs left: <b>${num(d.songs, d.exact)}</b> <span class="muted">(of ${d.list_songs} in the list)</span></div>` : "");
+    }
+    if (h.kind === "inkwell") {
+      if (h.owner !== "opp") return "";
+      const w = side.inkwell || { count: 0, known: 0, cards: [] };
+      return `<div class="t">Opponent's inkwell · ${w.count} cards</div>`
+        + (w.known ? `<div>Seen going in this game (${w.known} of ${w.count}):</div>`
+          + w.cards.map((c) => `<div>${esc(c.name)}${c.count > 1 ? ` <b>×${c.count}</b>` : ""}</div>`).join("")
+          : `<div>No inked cards seen yet this game.</div>`);
     }
     if (h.kind === "discard") {
       const d = side.discard || { count: 0, types: {} };
@@ -439,6 +490,9 @@
       if (tools.opp_lethal) body += `<div class="lethal">Opponent lethal next turn: ${esc(tools.opp_lethal.lore)} lore + ${esc(tools.opp_lethal.can_quest)} from questing = ${esc(tools.opp_lethal.total)}.</div>`;
       if (tools.not_inked) body += `<div class="inkwarn">You haven't inked this turn.</div>`;
     }
+    // the opponent's mulligan, until both players have taken their first turn
+    if (s && s.duels && oppMull != null && (s.phase === "mulligan" || s.phase === "wait" || (facts && facts.sim_turn > 0 && facts.sim_turn <= 2)))
+      body += `<div class="mullnote">Opponent put back ${oppMull} card${oppMull === 1 ? "" : "s"} in their mulligan.</div>`;
     if (busy) body += `<div class="muted">Thinking…</div>`;
     if (error) body += `<div class="err">${esc(error)}</div>`;
     if (s && s._meta && s._meta.prompt) body += `<div class="note">Finish the choice on screen first.</div>`;
@@ -511,6 +565,7 @@
   .row{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap} select,button.b{background:#33395a;color:#eee;border:1px solid #556;border-radius:5px;padding:2px 6px;font-size:12px}
   button.b{cursor:pointer} label{font-size:12px;color:#ccd}
   .lethal{background:#b71c1c;color:#fff;font-weight:700;border-radius:6px;padding:4px 8px;margin:6px 0} .lethal.mine{background:#2e7d32}
+  .mullnote{color:#b3e5fc;font-weight:600;margin:4px 0}
   .inkwarn{background:#6d4c00;color:#ffe082;font-weight:700;border-radius:6px;padding:4px 8px;margin:6px 0}
   .expect{margin-top:6px;border-left:3px solid #ffb74d;padding:2px 8px;background:rgba(255,183,77,.08)} .expect summary{font-weight:700;color:#ffe0b2;cursor:pointer}
 </style>

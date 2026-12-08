@@ -15,7 +15,9 @@ Shape:
     discard: {count, types: {character, action, item, location}}
     cards:   {card id: {name, in_deck, p_draw, in_discard}}   (keyed by the snapshot's ids too)
   }
+    opp also has inkwell: {count, known, cards: [{name, count}]}: the cards seen going into their inkwell
   tools: {my_lethal, opp_lethal, not_inked, expect}
+  sim_turn: 1 and 2 are each player's first turn (0 before play starts)
 """
 from collections import Counter
 from math import comb
@@ -23,7 +25,7 @@ from math import comb
 from lorcana.cards import CARDS, REPRINTS
 from lorcana.decks import DECKS
 
-from .duels import card_def, card_id
+from .duels import card_def, card_id, sim_turn
 
 TYPES = ("character", "action", "item", "location")
 SONG_THRESHOLD = 7      # show songs left only when the original list has more than this many
@@ -64,15 +66,24 @@ def _ids(defs, cards):
     return [cid for cid in (defs.note(c) for c in cards or []) if cid]
 
 
-def _seen_zones(defs, p):
-    """Ids of every card of this player that is face up: play, items, discard, face-up ink, cards under."""
+def _seen_zones(defs, p, inked=None):
+    """Ids of every card of this player that is face up: play, items, discard, face-up ink, cards under.
+    `inked`: ids of every card this player was seen inking this game (remembered by the extension after
+    they turn face down); used instead of the inkwell's face-up cards when given."""
     seen = []
     for c in (p.get("field") or []) + (p.get("items") or []):
         seen += _ids(defs, [c])
         seen += _ids(defs, c.get("cardsUnder") or [])
     seen += _ids(defs, p.get("discard"))
-    seen += _ids(defs, [i for i in p.get("inkwell") or [] if isinstance(i, dict) and isinstance(i.get("card"), dict)])
+    if inked is not None:
+        seen += [cid for cid in inked if cid]
+    else:
+        seen += _face_up_ink(defs, p)
     return seen
+
+
+def _face_up_ink(defs, p):
+    return _ids(defs, [i for i in p.get("inkwell") or [] if isinstance(i, dict) and isinstance(i.get("card"), dict)])
 
 
 def _hidden_ink(p):
@@ -134,7 +145,8 @@ def _quest_lore(defs, c):
     return v if isinstance(v, (int, float)) else defs.get(card_id(c))["lore"]
 
 
-def facts(snap, my_deck=None, opp_deck=None):
+def facts(snap, my_deck=None, opp_deck=None, opp_inked=None):
+    """opp_inked: [{"id", "ref"?}] every card the opponent was seen inking this game (see the extension)."""
     defs = Defs()
     me_id = snap.get("viewingAs") or 1
     mp, op = snap.get("myPlayer") or {}, snap.get("opponent") or {}
@@ -163,7 +175,18 @@ def facts(snap, my_deck=None, opp_deck=None):
     me["discard"] = _discard(defs, mp)
 
     # ---- opponent: estimate from their (guessed) list
-    opp_seen = _seen_zones(defs, op)
+    # cards seen going into their inkwell: the extension's memory plus any face up right now, once each by ref
+    inked = {}
+    for i, c in enumerate(opp_inked or []):
+        if isinstance(c, dict) and c.get("id"):
+            inked[str(c.get("ref") or f"x{i}")] = c["id"]
+    for c in op.get("inkwell") or []:
+        if isinstance(c, dict) and isinstance(c.get("card"), dict):
+            cid = defs.note(c)
+            ref = c["card"].get("instanceId")
+            if cid and (ref is None or str(ref) not in inked):
+                inked[str(ref) if ref is not None else f"now{len(inked)}"] = cid
+    opp_seen = _seen_zones(defs, op, list(inked.values()))
     if opp_deck not in DECKS:
         from .advise import guess_opp_deck
         opp_deck = guess_opp_deck([canon(c) for c in opp_seen]) or guess_opp_deck(opp_seen)
@@ -174,6 +197,9 @@ def facts(snap, my_deck=None, opp_deck=None):
     pool = max(opp_deck_count + hand_count + _hidden_ink(op), sum(unseen.values()))
     opp = _side(defs, [], opp_deck_count, pool, unseen, opp_list, False, _ids(defs, op.get("discard")), opp_seen)
     opp["discard"] = _discard(defs, op)
+    names = Counter(defs.get(c)["name"] for c in inked.values())
+    opp["inkwell"] = {"count": len(op.get("inkwell") or []), "known": sum(names.values()),
+                      "cards": [{"name": n, "count": k} for n, k in sorted(names.items(), key=lambda x: (-x[1], x[0]))]}
 
     # snapshot ids (old printings) point at the same entry as their canonical id
     for side, ids in ((me, hand + my_seen + order), (opp, opp_seen)):
@@ -208,4 +234,5 @@ def facts(snap, my_deck=None, opp_deck=None):
         expect = {"ink": ink_next, "hand": hand_count, "deck": opp_deck, "cards": rows[:6]}
 
     return {"me": me, "opp": opp, "opp_deck": opp_deck, "my_deck": my_deck if my_list else None,
+            "sim_turn": sim_turn(snap) if snap.get("status") == "playing" else 0,
             "tools": {"my_lethal": my_lethal, "opp_lethal": opp_lethal, "not_inked": not_inked, "expect": expect}}
