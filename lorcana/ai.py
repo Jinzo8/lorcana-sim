@@ -304,6 +304,22 @@ def evaluate(g, p, mover=None):
         return l * W["lore_lin"] + (l ** 2) * W["lore_sq"]
 
     s = lore_score(me.lore) - lore_score(op.lore)
+    # MTG-strategy context for p (lorcana/strategy.py), set once per decision by LookaheadPolicy; None = off
+    cx = W.get("_ctx")
+    cx = cx.get(p) if cx else None
+    opp_mult, w_hand, w_race = W["opp_mult"], W["hand"], W["race"]
+    if cx and "edge" in cx:
+        # Who's the beatdown? With inevitability (edge > 0) weigh their board and our cards more and the
+        # race less (play control); as the beatdown (edge < 0) the reverse (race)
+        e = cx["edge"]
+        opp_mult *= 1.0 + W.get("role_opp", 0.3) * e
+        w_hand *= 1.0 + W.get("role_hand", 0.5) * e
+        w_race *= 1.0 - W.get("role_race", 0.4) * e
+    kc_me = cx.get("kc_me") if cx else None
+    kc_op = cx.get("kc_op") if cx else None
+    hwm = W.get("hwm", 0.3)
+    wipe_p = cx.get("wipe_p", 0.0) if cx else 0.0
+    my_vals = [] if wipe_p > 0.05 else None
     # per-character numbers used several times below: computed once here
     mine, theirs = g.chars(p), g.chars(o)
     lv_me = [g.lore_value(u) for u in mine]
@@ -311,10 +327,14 @@ def evaluate(g, p, mover=None):
     # lore-race clock (guides: count turns to 20 for both players): same as turns_to_win()
     need = max(0, WIN_LORE - me.lore)
     t_me = 0 if need == 0 else need / (sum(lv_me) + W["race_future"])
+    if W.get("clock_int") and t_me:   # lore mapping: count whole turns to 20, not fractions
+        t_me = -(-t_me // 1)
     need = max(0, WIN_LORE - op.lore)
     t_op = 0 if need == 0 else need / (sum(lv_op) + W["race_future"])
+    if W.get("clock_int") and t_op:
+        t_op = -(-t_op // 1)
     cap = W["race_cap"]
-    s += W["race"] * max(-cap, min(cap, t_op - t_me))
+    s += w_race * max(-cap, min(cap, t_op - t_me))
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
     we_move = mover == p
@@ -328,26 +348,58 @@ def evaluate(g, p, mover=None):
             c = cards[u]
             d = c.d
             remaining = g.willpower(u) - c.damage
-            v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+            kl = k_lore * lv
+            if kc_me:   # high-water mark: lore from a character most of their deck can banish is less certain
+                kl *= 1.0 - hwm * kc_me[min(max(remaining, 0), len(kc_me) - 1)]
+            v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
             if c.exerted:
                 if atk is None:
                     atk = _attackers(g, o)
                 if threatened(g, u, remaining, atk):
                     v *= threat_mult
             s += v
+            if my_vals is not None:
+                my_vals.append(v)
     else:
         for u, lv in zip(mine, lv_me):
             c = cards[u]
             d = c.d
-            s += k_lore * lv + c_str * d.strength + c_wp * max(0, g.willpower(u) - c.damage) + c_cost * d.cost
+            remaining = g.willpower(u) - c.damage
+            kl = k_lore * lv
+            if kc_me:
+                kl *= 1.0 - hwm * kc_me[min(max(remaining, 0), len(kc_me) - 1)]
+            v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+            s += v
+            if my_vals is not None:
+                my_vals.append(v)
+    if W.get("initiative"):
+        # initiative: a quester nothing on the other side can banish in one challenge forces them to react
+        iw = W["initiative"] * k_lore
+        for q, sign in ((p, 1.0), (o, -opp_mult)):
+            atk_q = _attackers(g, g.opp(q))
+            for u in g.chars(q):
+                lv = g.lore_value(u)
+                if not lv:
+                    continue
+                rem = g.willpower(u) - cards[u].damage + cards[u].d.resist
+                ev = g.has_evasive(u)
+                if all(dmg < rem or (ev and not reach) for _, reach, dmg in atk_q):
+                    s += sign * iw * lv
+    if my_vals and len(my_vals) > W.get("wipe_keep", 3):
+        # playing around a board wipe: characters beyond the first few add little lore but are lost too
+        my_vals.sort(reverse=True)
+        s -= W.get("wipe", 0.5) * wipe_p * sum(my_vals[int(W.get("wipe_keep", 3)):])
     opp_threat = W.get("opp_threat", 0) if we_move else 0
-    opp_mult, shield = W["opp_mult"], W["shield"]
+    shield = W["shield"]
     atk = None
     for u, lv in zip(theirs, lv_op):
         c = cards[u]
         d = c.d
         remaining = g.willpower(u) - c.damage
-        v = k_lore * lv + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+        kl = k_lore * lv
+        if kc_op:
+            kl *= 1.0 - hwm * kc_op[min(max(remaining, 0), len(kc_op) - 1)]
+        v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
         if opp_threat and c.exerted:
             if atk is None:
                 atk = _attackers(g, p)
@@ -357,24 +409,34 @@ def evaluate(g, p, mover=None):
             v += shield
         s -= opp_mult * v
     # locations (lore every turn) and items: valued from their printed numbers
-    for q, sign in ((p, 1.0), (o, -W["opp_mult"])):
+    for q, sign in ((p, 1.0), (o, -opp_mult)):
         for u in g.players[q].play:
             d = g.cr(u).d
             if d.type == "location":
                 s += sign * (W["c_lore"] * g.lore_value(u) + 0.15 * (g.willpower(u) - g.cr(u).damage) + 0.2 * d.cost)
             elif d.type == "item":
                 s += sign * (0.5 + 0.25 * d.cost)
-    s += W["hand"] * len(me.hand) - W["hand"] * len(op.hand)
     s += W["ink_drop"] * (me.ink_drops - op.ink_drops)
-    s += W["ink"] * min(len(me.inkwell), 7) + W["ink_over7"] * max(0, len(me.inkwell) - 7)
-    s -= W["ink"] * min(len(op.inkwell), 7) + W["ink_over7"] * max(0, len(op.inkwell) - 7)
+    if W.get("stage"):
+        # tempo early, cards late: ink is worth a lot up to `stage_ink` (5) and little after; cards in hand
+        # are worth less while ink is still short and more once everything is castable
+        si, ie, il = W.get("stage_ink", 5), W.get("ink_early", 1.0), W.get("ink_late", 0.15)
+        he, hl = W.get("hand_early", 0.6), W.get("hand_late", 1.2)
+        for q, sign, wh in ((me, 1.0, w_hand), (op, -1.0, W["hand"])):
+            n = len(q.inkwell)
+            s += sign * (ie * min(n, si) + il * max(0, n - si))
+            s += sign * wh * (he if n < si else hl) * len(q.hand)
+    else:
+        s += w_hand * len(me.hand) - W["hand"] * len(op.hand)
+        s += W["ink"] * min(len(me.inkwell), 7) + W["ink_over7"] * max(0, len(me.inkwell) - 7)
+        s -= W["ink"] * min(len(op.inkwell), 7) + W["ink_over7"] * max(0, len(op.inkwell) - 7)
     if W.get("combo"):
         s += W["combo"] * combo_potential(g, p)
     if W.get("retro"):
         s += W["retro"] * retro_potential(g, p)
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
-                             - stone_by_day_penalty(g, p) + W["opp_mult"] * stone_by_day_penalty(g, o))
+                             - stone_by_day_penalty(g, p) + opp_mult * stone_by_day_penalty(g, o))
     if W.get("learned_blend"):
         # add the learned win-chance model (lorcana/learned.py, logit scaled like evaluate_learned) as one more term
         from .learned import win_logit
@@ -1224,11 +1286,38 @@ class LookaheadPolicy(GreedyPolicy):
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
-                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=()):
+                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
+                 role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
+                 clock_int=True, initiative=True, combat=None):
         super().__init__(seed, w, feat)
+        # MTG-strategy ideas (lorcana/strategy.py, doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False = all off
+        #   role      Who's the beatdown: shift weights toward control or racing by matchup inevitability
+        #   stage     tempo early, cards late: ink worth a lot up to 5, cards in hand worth more after
+        #   wipe      don't overextend into a board wipe the opponent may hold
+        #   hwm       high-water mark: discount lore from characters the opponent's deck can banish in one hit
+        #   ink_late  play card draw before inking, so the ink is picked from a bigger hand
+        #   outs      when every line loses, keep the opponent under 20 for one more turn (play to your outs)
+        # all on by default (Hayden 2026-12-08, before measurement); mtg=False = the AI without any of them
+        if mtg is not None:
+            role = stage = wipe = hwm = ink_late = outs = clock_int = mtg
+            initiative = initiative if mtg else 0.0
+        self.mtg_ctx = tuple(k for k, on in (("edge", role), ("wipe", wipe), ("kill", hwm)) if on)
+        self.ink_late, self.outs = ink_late, outs
+        if stage:
+            self.w["stage"] = 1
+        #   clock_int   lore mapping (Pokemon prize mapping): the race clock counts whole turns to 20
+        #   initiative  weight of the bonus for questers the other side can't banish in one challenge (0.15)
+        if clock_int:
+            self.w["clock_int"] = 1
+        if initiative:
+            self.w["initiative"] = 0.15 if initiative is True else float(initiative)
+        self._ctx_key = None
         self.endgame_turns = endgame_turns  # near the end, also play out this many more turns (our next turn, ...)
         self.all_kinds = tuple(all_kinds)
         self.lethal_defense = lethal_defense   # opponent can quest to 20 next turn: challenge them below it first (default on, 2026-12-08)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
+        # lorcana/combat.py soft combat preferences (default since 2026-12-08: 54.2% +/- 2.4 vs without, 400
+        # paired games); combat={} turns them off
+        self.combat = {"q_risk": 1.0, "chip": 0.5, "clean": 0.5} if combat is None else combat
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
         self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model
@@ -1263,11 +1352,31 @@ class LookaheadPolicy(GreedyPolicy):
         self.adaptive = adaptive
         self.close = close
 
+    def _set_ctx(self, g, p):
+        """Compute the strategy context once per turn (and when new opposing cards are seen)."""
+        from .strategy import context, seen_cards
+        key = (id(g.players[p]), g.turn, len(seen_cards(g, g.opp(p))), len(g.players[g.opp(p)].hand))
+        if key == self._ctx_key:
+            return
+        self._ctx_key = key
+        self.w["_ctx"] = {p: context(g, p, self.deck_prior, self.mtg_ctx)}
+        W["_ctx"] = self.w["_ctx"]
+
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
+        if self.mtg_ctx:
+            self._set_ctx(g, p)
         self._horizon = 0
         inks = [a for a in actions if a[0] == "ink"]
+        if inks and self.ink_late:
+            # sequencing: card draw first, then ink from the bigger hand (ink stays available all turn)
+            from .strategy import is_draw
+            draws = [a for a in actions if a[0] in ("play", "sing") and is_draw(g.c(a[1]).def_id)]
+            if draws:
+                best = self._choose_action(g, p, [a for a in actions if a[0] != "ink"])
+                if best in draws:
+                    return best
         if inks:
             if self.ink_search:
                 return self.search_ink(g, p, inks, actions)
@@ -1324,6 +1433,12 @@ class LookaheadPolicy(GreedyPolicy):
                 alt = [self.rollout(g, p, a, seeds[s] if self.crn else None, cont=False) for s in range(n_s)]
                 if sum(alt) > sum(totals[k]):
                     totals[k] = alt
+        if self.combat:
+            from .combat import adjust
+            for k, a in enumerate(top):
+                adj = adjust(g, p, a, self.combat)
+                if adj:
+                    totals[k] = [x + adj for x in totals[k]]
         mean = lambda k: sum(totals[k]) / len(totals[k])
         order = sorted(totals, key=mean, reverse=True)
         if self.plans:
@@ -1341,7 +1456,41 @@ class LookaheadPolicy(GreedyPolicy):
                 totals[k] += [self.rollout(g, p, top[k], seeds[s] if self.crn else None)
                               for s in range(n_s, n_s + self.adaptive)]
             order = sorted(order[:2], key=mean, reverse=True) + order[2:]
+        if self.outs and len(order) > 1 and mean(order[0]) <= -9e5:
+            # every line loses in every sampled future: play to your outs. Keep the opponent below 20 next
+            # turn if anything can (their lore + the lore their board can quest for), so we get another draw
+            outs = {k: sum(self._outs_score(g, p, top[k], seeds[s] if self.crn else None) for s in range(n_s))
+                    for k in order}
+            return top[max(order, key=lambda k: outs[k])]
         return top[order[0]]
+
+    def _outs_score(self, g, p, a, seed):
+        """After our turn with `a`: how far the opponent is from reaching 20 on their next turn (higher is
+        better for us), then our own lore and board lore as the tie-break."""
+        rng = random.Random(seed) if seed is not None else self.rng
+        h = g.clone()
+        h.rng = random.Random(rng.random())
+        determinize(h, p, rng, infer_deck=True, prior=self.deck_prior)
+        greedy = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
+        greedy.simulating = True
+        h.policies = [greedy, greedy]
+        o = g.opp(p)
+        prev = self.simulating
+        self.simulating = True
+        try:
+            if a[0] != "end":
+                h.do(a)
+                while True:
+                    nxt = greedy.choose_action(h, p, h.legal_actions())
+                    if nxt[0] == "end":
+                        break
+                    h.do(nxt)
+        except GameOver:
+            return 1e3 if h.winner == p else -1e3
+        finally:
+            self.simulating = prev
+        reach = h.players[o].lore + board_lore(h, o)
+        return 10.0 * min(0, WIN_LORE - 1 - reach) + 0.1 * (h.players[p].lore + board_lore(h, p))
 
     def _is_endgame(self, g, p):
         for q in (p, g.opp(p)):

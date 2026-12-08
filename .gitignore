@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 data/live-games/
 data/flagged/
+data/value/
 results/series3000/logs/
 results/series3000/features.jsonl
 results/series3000/run.out

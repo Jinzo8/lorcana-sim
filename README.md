@@ -236,3 +236,17 @@ playout quests are weighted by the lore they gain (`quest_lore`), and 0-lore que
 
 Old Megatron: `{"ai":"megatron","kw":{"ink_cap":null,"quest_lore":false,"hand_w":0,"zero_quest":true}}`. Results: `results/megatron-fix/`.
 Per-turn lessons script (hand, board, board lore, ink snapshots): `python analysis/timeline_lessons.py results/series-v2`.
+
+## Combat upgrades (2026-12-08, default for both AIs)
+
+From a study of 2,057 challenges in the series logs (`analysis/combat_logs.py`): questers got challenged off the
+board the next turn 21-28% of the time, 70% of damaged-but-alive defenders died within 3 turns, and the player
+with more clean kills won 69% of games (more trades: 48%).
+
+- `lorcana/sanity.py` (both AIs): never quest for 0 lore; never challenge when the attacker dies and the defender takes no damage.
+- `lorcana/combat.py` (Optimus, soft bonuses on the look-ahead scores, never bans): a charge for questing into a
+  counter-attack (waived when the quest puts us on lethal), part credit for damage dealt, a bonus for clean kills
+  over trades (doubled when the kill stops a quester that would win the opponent the game). 54.2% ± 2.4 vs without (400 paired).
+  Off: `{"kw": {"combat": {}}}`.
+- Megatron playouts take clean kills 3x more often (`kill_boost`), so its search sees exposed questers get punished. 53.8% ± 5.1 (240).
+- Rules: a challenger must pick any challengeable Bodyguard (also ready ones, when it can challenge ready characters).

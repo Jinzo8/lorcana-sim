@@ -736,7 +736,7 @@ class Game:
             if not self.can_be_challenged(t, att):
                 continue
             targets.append(t)
-        guards = [t for t in targets if self.has_bodyguard(t) and self.cards[t].exerted]
+        guards = [t for t in targets if self.has_bodyguard(t)]   # a challenger must pick a Bodyguard if able
         if guards:
             targets = guards
         # locations can always be challenged (Bodyguard only protects characters)
