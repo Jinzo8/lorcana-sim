@@ -35,7 +35,7 @@ import numpy as np  # noqa: E402
 
 from lorcana.decks import DECKS  # noqa: E402
 from lorcana.engine import Game, GameOver  # noqa: E402
-from lorcana.ismcts import ISMCTSPolicy  # noqa: E402
+from lorcana.ismcts import ISMCTSPolicy, _is_cards_net  # noqa: E402
 
 A = None   # worker settings (passed through the Pool initializer, so Windows spawn works)
 
@@ -55,13 +55,13 @@ def agent_kw(best, args):
 
 # ------------------------------------------------------------------ 1. self-play
 def play_one(i):
-    kw, seed0, temp = A
+    kw, seed0, temp, rec = A
     seed = seed0 * 1000003 + i
     rng = random.Random(seed)
     names = list(DECKS)
     da, db = rng.choice(names), rng.choice(names)
-    pols = [ISMCTSPolicy(seed * 3 + 1, record=True, temp_turns=temp, **kw),
-            ISMCTSPolicy(seed * 3 + 2, record=True, temp_turns=temp, **kw)]
+    pols = [ISMCTSPolicy(seed * 3 + 1, record=rec, temp_turns=temp, **kw),
+            ISMCTSPolicy(seed * 3 + 2, record=rec, temp_turns=temp, **kw)]
     g = Game([DECKS[da], DECKS[db]], pols, seed=seed, first=i % 2)
     g.play_game()
     if g.winner is None:
@@ -75,10 +75,10 @@ def play_one(i):
     return out
 
 
-def selfplay(path, n, kw, seed, temp, procs):
+def selfplay(path, n, kw, seed, temp, procs, rec=True):
     t = time.time()
     rows = 0
-    with mp.Pool(procs, initializer=_init, initargs=((kw, seed, temp),)) as pool, open(path, "w") as fh:
+    with mp.Pool(procs, initializer=_init, initargs=((kw, seed, temp, rec),)) as pool, open(path, "w") as fh:
         for k, recs in enumerate(pool.imap_unordered(play_one, range(n), chunksize=1)):
             for r in recs:
                 fh.write(json.dumps(r) + "\n")
@@ -194,6 +194,74 @@ def train_value(rows, base_path, out_path, args):
     return before, after
 
 
+def load_human_value(dirs, hold=0.1):
+    """Value rows (dense, sparse, result) from tools/human_data.py parts: (train, held out), the last `hold` of the
+    parts held out (tools/train_nets.py's split, so the same games are held out there)."""
+    import gzip
+    import pickle
+    tr, te = [], []
+    for d in dirs:
+        fs = sorted(os.path.join(d, n) for n in os.listdir(d) if n.endswith(".pkl.gz"))
+        k = max(1, int(len(fs) * hold)) if len(fs) > 1 else 0
+        for i, f in enumerate(fs):
+            with gzip.open(f) as fh:
+                rows = pickle.load(fh)["value"]
+            (te if i >= len(fs) - k else tr).extend(rows)
+    return tr, te
+
+
+_HUMAN = None
+
+
+def train_value_cards(rows, base_path, out_path, args):
+    """Card-level value net (lorcana/nets.py): fine-tune the current best on self-play positions (both sides of
+    every logged decision) plus the human games in --human. Held out: a tenth of the self-play games and the
+    human held-out parts; the best epoch by held-out log loss is kept (the starting net counts as epoch 0)."""
+    global _HUMAN
+    from lorcana.nets import ValueNet
+    net = ValueNet.from_json(json.load(open(base_path)))
+    tr, te = split_games([r for r in rows if "vd" in r], args.seed)
+
+    def side_rows(rs):
+        return [(r["vd"], r["vs"], float(r["y"])) for r in rs] + [(r["vdo"], r["vso"], 1.0 - r["y"]) for r in rs]
+
+    trv, tev = side_rows(tr), side_rows(te)
+    if args.human and _HUMAN is None:
+        _HUMAN = load_human_value(args.human)
+        print(f"  human games: {len(_HUMAN[0])} training positions, {len(_HUMAN[1])} held out", flush=True)
+    htr, hte = _HUMAN if args.human else ([], [])
+    if args.human_max and len(htr) > args.human_max:
+        htr = random.Random(args.seed).sample(htr, args.human_max)
+    train = trv + htr
+    random.Random(args.seed).shuffle(train)
+
+    def cols(rs):
+        return [d for d, _, _ in rs], [sp for _, sp, _ in rs], [y for _, _, y in rs]
+
+    val = cols(tev + hte)
+    sp_val, h_val = cols(tev), cols(hte) if hte else None
+
+    def report(tag):
+        a = (net.log_loss(*sp_val), net.accuracy(*sp_val))
+        b = (net.log_loss(*h_val), net.accuracy(*h_val)) if h_val else (float("nan"), float("nan"))
+        print(f"  value net {tag}: self-play held-out {a[0]:.4f} / {100*a[1]:.1f}%, human held-out "
+              f"{b[0]:.4f} / {100*b[1]:.1f}%", flush=True)
+        return a, b
+
+    before = report("before")
+    start = net.log_loss(*val)
+    keep = {k: np.array(getattr(net, k), dtype=float, copy=True) for k in ("Wd", "Ws", "b1", "w2", "b2", "wlin")}
+    net.fit(*cols(train), epochs=args.epochs, lr=args.vlr, val=val, keep_norm=True, seed=args.seed,
+            log=lambda m: print("  " + m, flush=True))
+    if net.log_loss(*val) > start:   # no epoch beat the starting net: keep it
+        for k, x in keep.items():
+            setattr(net, k, float(x) if k == "b2" else x)
+    after = report("after")
+    from lorcana import encode as E
+    E.save_json(out_path, net.to_json())
+    return (before[0][0], before[0][1]), (after[0][0], after[0][1])
+
+
 def policy_arrays(rows, mean, std):
     X, T, G = [], [], []
     for k, r in enumerate(rows):
@@ -223,7 +291,11 @@ def train_policy(rows, base_path, value_base, out_path, args):
         mean, std = np.array(base["mean"]), np.array(base["std"])
         L = [[np.array(W), np.array(b)] for W, b in base["layers"]]
     else:
-        mean, std = np.array(vb["mean"]), np.array(vb["std"])
+        if len(vb["mean"]) == len(rows[0]["f"]):
+            mean, std = np.array(vb["mean"]), np.array(vb["std"])
+        else:   # the value net uses other inputs (a card-level net): standardise on this data
+            F = np.array([r["f"] for r in rows], float)
+            mean, std = F.mean(0), F.std(0) + 1e-6
         L = None
     tr, te = split_games(rows, args.seed)
     X, T, G = policy_arrays(tr, mean, std)
@@ -293,7 +365,8 @@ def main():
     ap.add_argument("--out", default="az", help="run folder (default az/)")
     ap.add_argument("--gens", type=int, default=10, help="generations to run (in total, counting earlier ones)")
     ap.add_argument("--games", type=int, default=400, help="self-play games per generation")
-    ap.add_argument("--gate", type=int, default=240, help="paired gate games, candidate vs best (multiple of 4)")
+    ap.add_argument("--gate", type=int, default=400, help="paired gate games, candidate vs best (multiple of 4; run 1 used 240, "
+                    "whose ±5 error bar let a no-better version through about 1 time in 4)")
     ap.add_argument("--accept", type=float, default=0.52, help="candidate must score at least this vs best")
     ap.add_argument("--window", type=int, default=3, help="train on the last N generations of self-play")
     ap.add_argument("--iters", type=int, default=250, help="ISMCTS iterations per decision")
@@ -309,6 +382,12 @@ def main():
     ap.add_argument("--l2", type=float, default=1e-5)
     ap.add_argument("--phidden", type=int, default=64, help="policy net hidden units")
     ap.add_argument("--bench", type=int, default=0, help="after each accepted generation, play this many games vs Megatron")
+    ap.add_argument("--start-value", help="value net to start from (default lorcana/value_net.json). A lorcana/nets.py "
+                    "card-level net (e.g. trained on human games) switches the loop to card-level value training")
+    ap.add_argument("--start-prior", help="policy net to start from (lorcana/policynet.py format; default none)")
+    ap.add_argument("--human", nargs="*", default=[], help="tools/human_data.py folders: human positions added to "
+                    "every card-level value net training (and its held-out check)")
+    ap.add_argument("--human-max", type=int, default=0, help="at most this many human training positions per generation")
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
@@ -319,7 +398,9 @@ def main():
         state = json.load(open(sp))
         print(f"resuming {out} at generation {state['gen']}", flush=True)
     else:
-        state = {"gen": 0, "best": {"value": os.path.join(ROOT, "lorcana", "value_net.json"), "prior": None, "gen": 0},
+        state = {"gen": 0, "best": {"value": os.path.abspath(args.start_value) if args.start_value else
+                                    os.path.join(ROOT, "lorcana", "value_net.json"),
+                                    "prior": os.path.abspath(args.start_prior) if args.start_prior else None, "gen": 0},
                  "history": []}
         open(os.path.join(out, "LOG.md"), "w").write(
             "| gen | decisions | value log loss (before -> after) | policy CE / top-1 (before -> after) | "
@@ -332,11 +413,16 @@ def main():
         bkw = agent_kw(best, args)
         t0 = time.time()
         print(f"=== generation {gen}: best = gen {best['gen']} ===", flush=True)
-        n = selfplay(os.path.join(gd, "selfplay.jsonl"), args.games, bkw, args.seed * 100 + gen, args.temp, args.procs)
+        cards = _is_cards_net(best["value"])
+        n = selfplay(os.path.join(gd, "selfplay.jsonl"), args.games, bkw, args.seed * 100 + gen, args.temp, args.procs,
+                     rec="cards" if cards else True)
         paths = [os.path.join(out, f"gen_{k}", "selfplay.jsonl") for k in range(max(1, gen - args.window + 1), gen + 1)]
         rows = load_rows(paths)
         print(f"  training on {len(rows)} decisions from {len(paths)} generation(s)", flush=True)
-        vb, va = train_value(rows, best["value"], os.path.join(gd, "value.json"), args)
+        if cards:
+            vb, va = train_value_cards(rows, best["value"], os.path.join(gd, "value.json"), args)
+        else:
+            vb, va = train_value(rows, best["value"], os.path.join(gd, "value.json"), args)
         print(f"  value net held-out log loss {vb[0]:.4f} -> {va[0]:.4f} (acc {100*vb[1]:.1f}% -> {100*va[1]:.1f}%)", flush=True)
         pb, pa = train_policy(rows, best.get("prior"), best["value"], os.path.join(gd, "policy.json"), args)
         print(f"  policy net held-out CE {pb[0]:.3f} -> {pa[0]:.3f}, top-1 agreement {100*pb[1]:.1f}% -> {100*pa[1]:.1f}%", flush=True)

@@ -48,3 +48,24 @@ Before the loop, ISMCTS scored 51.0% ± 4.6 vs Megatron (`results/ismcts/FINDING
 5. **A sharper gate.** 400 paired games, or a sequential test that stops early when the answer is clear, and keep
    a new version only when its lower bound clears 50%.
 6. **Benchmark generation 4 vs Megatron and Optimus** (its Megatron run crashed), so run 2 has a fixed yardstick.
+
+## Human-trained nets (2026-12-08)
+
+`tools/human_data.py` turned 3,696 duels.ink replays on Hayden's PC into 114k value positions and 98k policy
+decisions (the replay owner's moves that the sim reproduces). Trained with `tools/train_nets.py` (card-level nets):
+value net held-out human games 0.613 log loss / 66.1% (the existing card net 0.814 / 62.8%); policy net (rules-only,
+linear) 42% top-1 / 75% top-3 on non-turn-end moves (random ≈ 19%).
+
+Game tests, ISMCTS, 240 paired games each:
+
+| Setup | Opponent | Score |
+|---|---|---|
+| Human value + human policy | gen 4 | 34.6% ± 5.3 |
+| Human value + gen 4 policy | gen 4 | 50.8% ± 5.2 |
+| Gen 4 value + human policy | gen 4 | 33.8% ± 5.8 |
+| Human value + human policy | Megatron | 38.3% ± 5.6 |
+| Gen 4 (both nets) | Megatron | **57.9% ± 5.5** |
+
+The human value net is as good as generation 4's; the human policy net, used as search priors, costs about 16 points.
+Run 2 starts from the human value net and generation 4's policy net, and keeps the human positions in every value
+training (`--human`), with a 400-game gate.

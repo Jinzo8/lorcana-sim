@@ -145,10 +145,16 @@ class ISMCTSPolicy(MCTSPolicy):
             from .valuenet import features
             vis = [root.kids[a].n if a in root.kids else 0 for a in actions]
             tot = float(sum(vis)) or 1.0
-            self.data.append({"p": p, "t": g.turn, "f": [round(x, 3) for x in features(g, p)],
+            row = {"p": p, "t": g.turn, "f": [round(x, 3) for x in features(g, p)],
                               "fo": [round(x, 3) for x in features(g, 1 - p)],
                               "a": [[round(x, 3) for x in action_features(g, p, a)] for a in actions],
-                              "pi": [round(x / tot, 4) for x in vis]})
+                              "pi": [round(x / tot, 4) for x in vis]}
+            if self.record == "cards":   # also the card-level encoding (lorcana/encode.py) of both sides
+                from . import encode as E
+                d, sp = E.encode(g, p)
+                do, spo = E.encode(g, 1 - p)
+                row.update(vd=[round(x, 4) for x in d], vs=list(sp), vdo=[round(x, 4) for x in do], vso=list(spo))
+            self.data.append(row)
         if self.temp_turns and g.turn <= self.temp_turns:
             vis = [root.kids[a].n if a in root.kids else 0 for a in actions]
             best = self.rng.choices(actions, vis)[0]

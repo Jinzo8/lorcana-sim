@@ -352,6 +352,10 @@ python tools/alphazero.py --gens 10 --bench 120       # run folder az/ (resumes 
 python tools/alphazero.py --gens 1 --games 8 --gate 8 --iters 30 --out az-smoke   # 1-minute smoke test
 ```
 
+Run 2 setup (card-level value net + human games): `python tools/alphazero.py --out az2 --start-value human-nets/value.json
+--start-prior az/gen_4/policy.json --human human-nets/data --vlr 5e-4 --bench 120` (`tools/human_data.py` makes
+`human-nets/data` from duels.ink replays). Run 1 results and the human-net tests: `results/az-run1/FINDINGS.md`.
+
 First ISMCTS screens vs Megatron (288 paired games each): 4-turn playout leaf 51.0% ± 4.6, 1-turn 44.4%, value
 net alone 31.9% (`results/ismcts/FINDINGS.md`). The loop's job is to make the value net good enough to lean on.
 ## TCG dynamics: what chess, go and poker don't have (2026-12-08)

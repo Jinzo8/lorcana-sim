@@ -63,10 +63,13 @@ class ValueNet:
         H = np.tanh(self.b1 + X @ self.Wd + S @ self.Ws)
         return H, H @ self.w2 + self.b2 + X @ self.wlin
 
-    def fit(self, dense_rows, sparse_rows, y, epochs=8, lr=3e-3, batch=256, l2=1e-4, val=None, log=print, seed=0):
+    def fit(self, dense_rows, sparse_rows, y, epochs=8, lr=3e-3, batch=256, l2=1e-4, val=None, log=print, seed=0,
+            keep_norm=False):
+        """keep_norm: fine-tune a trained net (keep its input standardisation instead of refitting it)."""
         X = np.asarray(dense_rows, dtype=float)
-        self.mean = X.mean(axis=0)
-        self.std = X.std(axis=0) + 1e-6
+        if not keep_norm:
+            self.mean = X.mean(axis=0)
+            self.std = X.std(axis=0) + 1e-6
         X = (X - self.mean) / self.std
         y = np.asarray(y, dtype=float)
         n = len(y)
