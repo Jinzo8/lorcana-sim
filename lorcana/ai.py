@@ -381,6 +381,10 @@ def evaluate(g, p, mover=None):
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
                              - stone_by_day_penalty(g, p) + W["opp_mult"] * stone_by_day_penalty(g, o))
+    if W.get("value_blend"):
+        # phase 3 value net (lorcana/nets.py, trained by tools/train_nets.py), added like the learned model
+        from .nets import load as load_net
+        s += W["value_blend"] * 10.0 * load_net(_net_path(W.get("value_file", "value_net.json"))).logit(g, p)
     if W.get("learned_blend"):
         # add the learned win-chance model (lorcana/learned.py, logit scaled like evaluate_learned) as one more term
         from .learned import win_logit
@@ -389,6 +393,11 @@ def evaluate(g, p, mover=None):
         s += W["learned_blend"] * 10.0 * win_logit(g, p, W.get("learned_file"),
                                                    cache={"lv": lvs, "wp": wps, "atk": atks})
     return s
+
+
+def _net_path(name):
+    """A net file name: absolute, relative to the working directory, or next to this module (lorcana/)."""
+    return name if _os.path.isabs(name) or _os.path.exists(name) else _os.path.join(_os.path.dirname(__file__), name)
 
 
 # --------------------------------------------------------------- combo planning
@@ -1233,8 +1242,13 @@ class LookaheadPolicy(GreedyPolicy):
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
-                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=()):
+                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True,
+                 beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None, feat=()):
         super().__init__(seed, w, feat)
+        self.policy_file = policy_file   # phase 3 policy net: picks the top_k moves to look ahead on instead of the one-step score
+        self.beam, self.beam_k, self.beam_depth, self.beam_plans = beam, beam_k, beam_depth, beam_plans   # whole-turn planner (lorcana/planner.py)
+        self._plan = None
+        self.plan_stats = {"searched": 0, "reused": 0}
         self.endgame_turns = endgame_turns  # near the end, also play out this many more turns (our next turn, ...)
         self.all_kinds = tuple(all_kinds)
         self.lethal_defense = lethal_defense   # opponent can quest to 20 next turn: challenge them below it first (default on, 2026-12-08)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
@@ -1289,6 +1303,14 @@ class LookaheadPolicy(GreedyPolicy):
             if a is not None:
                 return a
         scored = sorted(((self.score_action(g, p, a), i, a) for i, a in enumerate(cands)), reverse=True)
+        if self.policy_file:
+            from .nets import load as load_net
+            net = load_net(_net_path(self.policy_file))
+            base = evaluate(g, p)
+            acts = [a for _, _, a in scored]
+            z = net.scores(g, p, acts, [sc - base for sc, _, _ in scored])
+            pri = sorted(range(len(acts)), key=lambda j: -z[j])
+            scored = [scored[j] for j in pri]   # same entries, ranked by the policy net
         top = [a for _, _, a in scored[:self.top_k]]
         if self.all_challenges:
             # challenges often pay off only later (popping a shield, removing a quester), which
@@ -1324,6 +1346,9 @@ class LookaheadPolicy(GreedyPolicy):
             # races to 20 are decided a turn later: see whether we (or they) get there next time round
             self._horizon += self.endgame_turns
         seeds = [self.rng.random() for _ in range(n_s + self.adaptive)]
+        if self.beam:
+            from .planner import choose as plan_choose
+            return plan_choose(self, g, p, actions, n_s, seeds)
         totals = {}
         for k, a in enumerate(top):
             totals[k] = [self.rollout(g, p, a, seeds[s] if self.crn else None) for s in range(n_s)]

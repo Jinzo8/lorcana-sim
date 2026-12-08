@@ -242,7 +242,19 @@ class MCTSPolicy:
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
-                 hand_cap=3, zero_quest=False, skip_waste=True, **_ignored):
+                 hand_cap=3, zero_quest=False, skip_waste=True, root="ucb", prior=None, gumbel_m=16, prior_file=None, **_ignored):
+        # root: "ucb" (UCB1 with pruning, the default) or "halving" (sequential halving, as in Gumbel AlphaZero:
+        # rounds of equal playouts on shared seeds, the worse half dropped each round). prior: optional
+        # function (g, p, actions) -> logits; with it, "halving" first keeps gumbel_m moves sampled by
+        # prior + Gumbel noise (phase 3 plugs the policy net in here; without it every move is kept)
+        self.root, self.prior, self.gumbel_m = root, prior, gumbel_m
+        if prior_file:
+            # opt-in only: a policy net trained on Optimus's games (lorcana/nets.py) makes Megatron less independent
+            from .nets import load as load_net
+            import os as _os
+            path = prior_file if _os.path.exists(prior_file) else _os.path.join(_os.path.dirname(__file__), prior_file)
+            net = load_net(path)
+            self.prior = lambda g, p, acts: list(net.scores(g, p, acts, [0.0] * len(acts)))
         self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
         # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
         # hand_w=0, zero_quest=True; new vs old 54.5% +/- 3.6 over 400 paired games): ink_cap (playouts ink rarely past this inkwell size),
@@ -292,6 +304,8 @@ class MCTSPolicy:
         # cards, same playout dice), so moves are compared on the same luck and differences show sooner
         seeds = []
         used = 0
+        if self.root == "halving":
+            return self._halving(g, p, actions, budget, tot, cnt, choice_stats, seeds)
         while used < budget:
             if used < n_a:
                 i = used
@@ -336,6 +350,44 @@ class MCTSPolicy:
                     break
         self.stats["playouts"] += used
         best = max(active, key=lambda j: (cnt[j], tot[j]))
+        self.pending = choice_stats[best]
+        return actions[best]
+
+    def _halving(self, g, p, actions, budget, tot, cnt, choice_stats, seeds):
+        """Sequential halving over root moves with common random numbers (Karnin et al. 2013; the root of
+        Gumbel AlphaZero, Danihelka et al. 2022). Every surviving move gets the same playouts each round, on the
+        same seeds; the better half by mean survives; the best of the last round is played."""
+        n_a = len(actions)
+        alive = list(range(n_a))
+        if self.prior is not None and n_a > self.gumbel_m:
+            logits = self.prior(g, p, actions)
+            noisy = [lg - math.log(-math.log(self.rng.random() or 1e-12)) for lg in logits]
+            alive = sorted(alive, key=lambda i: -noisy[i])[:self.gumbel_m]
+        rounds = max(1, math.ceil(math.log2(len(alive))))
+        used = 0
+        while True:
+            per = max(1, budget // (len(alive) * rounds))
+            for i in alive:
+                for _ in range(per):
+                    k = cnt[i]
+                    while len(seeds) <= k:
+                        seeds.append(self.rng.random())
+                    r, rec = self._simulate(g, p, actions[i], seeds[k])
+                    r += self.root_bonus.get(actions[i][0], 0.0)
+                    used += 1
+                    tot[i] += r
+                    cnt[i] += 1
+                    cs = choice_stats[i]
+                    for kind, n, x in rec:
+                        st = cs.setdefault((kind, n), {}).setdefault(x, [0.0, 0])
+                        st[0] += r
+                        st[1] += 1
+            alive.sort(key=lambda i: -tot[i] / cnt[i])
+            if len(alive) <= 2 or used >= budget:
+                break
+            alive = alive[:max(2, (len(alive) + 1) // 2)]
+        self.stats["playouts"] += used
+        best = alive[0]
         self.pending = choice_stats[best]
         return actions[best]
 

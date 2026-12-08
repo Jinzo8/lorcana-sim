@@ -8,3 +8,6 @@ results/series3000/run.out
 results/series-v2/logs/
 results/series-v2/features.jsonl
 results/series-v2/run.out
+data/nets/
+results/bank/*.parts/
+results/expert/gen*/data/

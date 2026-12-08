@@ -1,7 +1,7 @@
 """Position test bank: a fixed set of real decisions, each candidate move labelled by a deep, slow search,
 so an AI change can be screened in minutes before any head-to-head.
 
-    python tools/position_bank.py build --games 60 --out results/bank/bank.pkl.gz        # once (slow)
+    python tools/position_bank.py build --games 60 --out results/bank/bank.pkl.gz        # once (slow; resumes if stopped)
     python tools/position_bank.py score optimus --bank results/bank/bank.pkl.gz          # one AI
     python tools/position_bank.py score NEW OLD --bank results/bank/bank.pkl.gz          # paired comparison
 
@@ -105,9 +105,31 @@ def build_one(i):
     return out
 
 
+def part_path(i):
+    return os.path.join(A.out + ".parts", f"game{i:04d}.pkl.gz")
+
+
+def build_part(i):
+    """Label one game and save it at once, so a stopped build resumes where it left off."""
+    pos = build_one(i)
+    tmp = part_path(i) + ".tmp"
+    with gzip.open(tmp, "wb") as f:
+        pickle.dump(pos, f)
+    os.replace(tmp, part_path(i))
+    return i, len(pos)
+
+
 def build():
+    os.makedirs(A.out + ".parts", exist_ok=True)
+    todo = [i for i in range(A.games) if not os.path.exists(part_path(i))]
+    print(f"{A.games - len(todo)} of {A.games} games already labelled; labelling {len(todo)}", flush=True)
     with mp.Pool(A.procs or None) as pool:
-        bank = [x for xs in pool.imap_unordered(build_one, range(A.games)) for x in xs]
+        for n, (i, k) in enumerate(pool.imap_unordered(build_part, todo), 1):
+            print(f"  game {i}: {k} positions ({n}/{len(todo)})", flush=True)
+    bank = []
+    for i in range(A.games):
+        with gzip.open(part_path(i), "rb") as f:
+            bank += pickle.load(f)
     bank.sort(key=lambda x: (x["game"], x["turn"]))
     os.makedirs(os.path.dirname(A.out) or ".", exist_ok=True)
     with gzip.open(A.out, "wb") as f:
