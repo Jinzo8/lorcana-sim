@@ -1,0 +1,30 @@
+Matches: 200, games: 480, draws: 0
+Megatron match wins: 60.0% ± 6.8 (120/200)
+Megatron game wins:  55.6% ± 4.4 (267/480)
+Scores (Megatron-Optimus): {'2-0': 67, '0-2': 53, '2-1': 53, '1-2': 27}
+Went to game 3: 40.0% ± 6.8 (80/200)
+Game-1 winner won match: 85.5% ± 4.9 (171/200)
+First player won game: 50.4% ± 4.5 (242/480)
+  megatron on the play: 56.3% ± 6.4 (129/229)
+  optimus on the play: 45.0% ± 6.2 (113/251)
+Mirror matches, Megatron: 71.0% ± 16.0 (22/31)
+Avg turns per game: 18.5  avg secs per game: 26.0
+Deck-outs: 0
+
+By AI's deck (match wins of the AI holding it):
+  amber-steel-worlds       Megatron 75.0% ± 16.0 (21/28)         Optimus 66.7% ± 21.8 (12/18)
+  circle-of-life-worlds    Megatron 60.0% ± 17.5 (18/30)         Optimus 21.7% ± 16.9 (5/23)
+  detectives-worlds        Megatron 78.6% ± 15.2 (22/28)         Optimus 43.5% ± 20.3 (10/23)
+  emerald-amethyst-red     Megatron 58.6% ± 17.9 (17/29)         Optimus 41.2% ± 16.5 (14/34)
+  emerald-ruby-worlds      Megatron 4.3% ± 8.3 (1/23)            Optimus 0.0% ± 0.0 (0/28)
+  porfiry                  Megatron 72.4% ± 16.3 (21/29)         Optimus 58.6% ± 17.9 (17/29)
+  princess-aggro-worlds    Megatron 60.6% ± 16.7 (20/33)         Optimus 48.9% ± 14.6 (22/45)
+
+Deck vs deck, match wins (non-mirror, either AI):
+  amber-steel-worlds       73.8% ± 13.3 (31/42)
+  porfiry                  69.6% ± 13.3 (32/46)
+  detectives-worlds        65.9% ± 14.5 (27/41)
+  princess-aggro-worlds    54.5% ± 12.0 (36/66)
+  emerald-amethyst-red     49.0% ± 14.0 (24/49)
+  circle-of-life-worlds    42.2% ± 14.4 (19/45)
+  emerald-ruby-worlds      0.0% ± 0.0 (0/49)
