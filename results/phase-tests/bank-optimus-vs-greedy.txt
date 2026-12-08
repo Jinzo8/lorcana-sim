@@ -1,0 +1,5 @@
+Optimus: regret 0.68 +/- 0.21 win-% points per decision, picks the teacher's move 80%, loses >5 points 4.0% of decisions (646 positions)
+greedy: regret 1.09 +/- 0.27 win-% points per decision, picks the teacher's move 73%, loses >5 points 6.7% of decisions (646 positions)
+paired: first minus second regret -0.41 +/- 0.20 points -> first is better
+  by deck played: amber-steel-worlds -0.22 (103), circle-of-life-worlds -0.11 (81), detectives-worlds -0.06 (89), emerald-amethyst-red -0.36 (51), emerald-ruby-worlds +0.19 (33), porfiry -0.61 (115), porfiry-v1 -0.88 (119), princess-aggro-worlds -0.69 (55)
+DONE rc=0

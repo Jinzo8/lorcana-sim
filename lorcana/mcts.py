@@ -89,16 +89,28 @@ def _key(x):
         return repr(x)
 
 
-def rehide(g, p, rng):
+def rehide(g, p, rng, peek=False, prior=None, read=True):
     """Re-deal the information player p cannot see: the opponent's hand (cards p has seen go back to the
-    same hand) and both decks' order."""
+    same hand) and both decks' order. Unless peek, the opponent's unseen cards are first rewritten as a draw
+    from the decklist p infers from what it has seen (lorcana/opponent.py, the rules engine's public zones
+    only), so Megatron no longer knows the opponent's real 60 cards."""
     o = 1 - p
     op = g.players[o]
+    if not peek:
+        from .decks import DECKS
+        from .opponent import infer_hidden
+        infer_hidden(g, p, rng, DECKS, prior)
     known = [u for u in op.hand if u in op.known_hand]
     pool = [u for u in op.hand if u not in op.known_hand] + op.deck
-    rng.shuffle(pool)
     k = len(op.hand) - len(known)
-    op.hand, op.deck = known + pool[:k], pool[k:]
+    if read:
+        # Bayesian hand read from public signals (unspent ink, skipped ink, mulligan count): opponent.py, rules-only
+        from .opponent import weighted_hand
+        hand, deck = weighted_hand(g, o, pool, k, rng)
+        op.hand, op.deck = known + hand, deck
+    else:
+        rng.shuffle(pool)
+        op.hand, op.deck = known + pool[:k], pool[k:]
     for u in op.hand:
         g.c(u).zone = "hand"
     for u in op.deck:
@@ -301,6 +313,8 @@ class MCTSPolicy:
         #               characters can't finish the defender this turn
         self.end_guard, self.dev_stop, self.quest_risk, self.futile = end_guard, dev_stop, quest_risk, futile
         self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
+                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True,
+                 root="ucb", prior=None, gumbel_m=16, prior_file=None, **_ignored):
         self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
         # MTG-strategy ideas (doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False turns all three off:
         #   role   Who's the beatdown: deny = 1 + role_k * (matchup inevitability edge, lorcana/strategy.py), so
@@ -314,6 +328,20 @@ class MCTSPolicy:
             role = stage = outs = mtg
         self.role, self.role_k, self.stage, self.ink_w, self.hand_early, self.outs = role, role_k, stage, ink_w, hand_early, outs
         self.deck_prior = None
+        self.read = read   # Bayesian hand read when re-dealing the opponent's hand (lorcana/opponent.py hand_weight)
+        self.peek = peek   # True = the old Megatron, which re-dealt hidden cards from the opponent's real decklist
+        # root: "ucb" (UCB1 with pruning, the default) or "halving" (sequential halving, as in Gumbel AlphaZero:
+        # rounds of equal playouts on shared seeds, the worse half dropped each round). prior: optional
+        # function (g, p, actions) -> logits; with it, "halving" first keeps gumbel_m moves sampled by
+        # prior + Gumbel noise (phase 3 plugs the policy net in here; without it every move is kept)
+        self.root, self.prior, self.gumbel_m = root, prior, gumbel_m
+        if prior_file:
+            # opt-in only: a policy net trained on Optimus's games (lorcana/nets.py) makes Megatron less independent
+            from .nets import load as load_net
+            import os as _os
+            path = prior_file if _os.path.exists(prior_file) else _os.path.join(_os.path.dirname(__file__), prior_file)
+            net = load_net(path)
+            self.prior = lambda g, p, acts: list(net.scores(g, p, acts, [0.0] * len(acts)))
         self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
         # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
         # hand_w=0, zero_quest=True; new vs old 54.5% +/- 3.6 over 400 paired games): ink_cap (playouts ink rarely past this inkwell size),
@@ -393,6 +421,8 @@ class MCTSPolicy:
         seeds = []
         used = 0
         qrisk = {}
+        if self.root == "halving":
+            return self._halving(g, p, actions, budget, tot, cnt, choice_stats, seeds)
         while used < budget:
             if used < n_a:
                 i = used
@@ -452,9 +482,48 @@ class MCTSPolicy:
         return actions[best]
 
     def _simulate(self, g, p, a, seed=None, stop=False):
+    def _halving(self, g, p, actions, budget, tot, cnt, choice_stats, seeds):
+        """Sequential halving over root moves with common random numbers (Karnin et al. 2013; the root of
+        Gumbel AlphaZero, Danihelka et al. 2022). Every surviving move gets the same playouts each round, on the
+        same seeds; the better half by mean survives; the best of the last round is played."""
+        n_a = len(actions)
+        alive = list(range(n_a))
+        if self.prior is not None and n_a > self.gumbel_m:
+            logits = self.prior(g, p, actions)
+            noisy = [lg - math.log(-math.log(self.rng.random() or 1e-12)) for lg in logits]
+            alive = sorted(alive, key=lambda i: -noisy[i])[:self.gumbel_m]
+        rounds = max(1, math.ceil(math.log2(len(alive))))
+        used = 0
+        while True:
+            per = max(1, budget // (len(alive) * rounds))
+            for i in alive:
+                for _ in range(per):
+                    k = cnt[i]
+                    while len(seeds) <= k:
+                        seeds.append(self.rng.random())
+                    r, rec = self._simulate(g, p, actions[i], seeds[k])
+                    r += self.root_bonus.get(actions[i][0], 0.0)
+                    used += 1
+                    tot[i] += r
+                    cnt[i] += 1
+                    cs = choice_stats[i]
+                    for kind, n, x in rec:
+                        st = cs.setdefault((kind, n), {}).setdefault(x, [0.0, 0])
+                        st[0] += r
+                        st[1] += 1
+            alive.sort(key=lambda i: -tot[i] / cnt[i])
+            if len(alive) <= 2 or used >= budget:
+                break
+            alive = alive[:max(2, (len(alive) + 1) // 2)]
+        self.stats["playouts"] += used
+        best = alive[0]
+        self.pending = choice_stats[best]
+        return actions[best]
+
+    def _simulate(self, g, p, a, seed=None):
         rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
-        rehide(h, p, rng)
+        rehide(h, p, rng, self.peek, self.deck_prior, self.read)
         pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost)
         h.policies = [pol, pol]
         rec = []
@@ -572,7 +641,7 @@ class MCTSPolicy:
                     u = pl.deck.pop(0)
                     pl.hand.append(u)
                     h.c(u).zone = "hand"
-                rehide(h, p, rng)
+                rehide(h, p, rng, self.peek, self.deck_prior, self.read)
                 v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost),
                              self.horizon, self.board, self.deny, self.value)
             self.stats["playouts"] += len(seeds)
