@@ -323,7 +323,7 @@ with more clean kills won 69% of games (more trades: 48%).
 ## TCG dynamics: what chess, go and poker don't have (2026-12-08)
 
 From a comparison of Lorcana with chess, go and poker (hidden information, variance, metagame, tempo, bluffing,
-search). Built without new head-to-head runs (Hayden's call). Default on: P1, P2, P3, P4, P9. The rest are opt-in;
+search). Built without new head-to-head runs (Hayden's call). Speed: `tcg=True` costs about 1.4x the default AI per decision (`tools/decision_bench.py`; it was 2.2x before the reply search was limited to close calls). Default on: P1, P2, P3, P4, P9. The rest are opt-in;
 `LookaheadPolicy(tcg=True)` turns them all on, `tcg=False` turns every one off.
 
 | # | What | Where | Default |
@@ -334,7 +334,7 @@ search). Built without new head-to-head runs (Hayden's call). Default on: P1, P2
 | P4 | Near the end, rank moves by chance to win (`endgame_winprob` 25); in a match, behind = look further and take variance | `ai.py` `match_mode` | on |
 | P5 | Opponent style pool in rollouts (self, racer, control, holder, human), weighted by how the opponent has played | `lorcana/styles.py` (`styles="pool"`) | opt-in |
 | P6 | Information cost of inking: a card that pins down our deck, or a copy of one we hold, is kept back | `ai.py` `info_cost` (`hide_info`) | opt-in |
-| P7 | Best-response reply: the opponent's turn in rollouts searches its top `reply_k` moves | `ai.py` `ReplyPolicy` | opt-in (2-3x slower) |
+| P7 | Best-response reply: on close calls (at most one per turn) the rollout opponent searches its top `reply_k` moves a few actions deep | `ai.py` `ReplyPolicy` (`reply_opts`) | opt-in |
 | P8 | Metagame: matchup matrix, Nash mix over decks, meta-share prior, off-list ("open world") decks, card-swap deck tuning | `tools/meta.py`, `tools/deck_tune.py`, `opponent.py` | prior on if `data/meta_share.json` exists |
 | P9 | Bo3: the loser of a game chooses play or draw by the going-first edge (`data/play_draw.json`) | `match.py` (`--loser-first` = old) | on |
 | P10 | Tournament rounds: clock in turns, turn 0 + 5 turns, unfinished game = draw (Swiss), match points 3/1/0 | `match.py --swiss` / `--single-elim` | opt-in |
