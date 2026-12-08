@@ -619,7 +619,9 @@ def build_replay_game(path, sim=True, capture=False):
         t = f.get("actionType") or ""
         if f.get("seq") in undone or t.startswith(("FREE_UNDO", "UNDO", "RESPOND_TO_PROMPT", "GAME_FINISH", "CONCEDE")):
             continue
-        raw = f.get("action") if isinstance(f.get("action"), dict) else dict(f, type=t)
+        # current replays keep the move in "takenAction" (older ones in "action"); copy so setdefault below
+        # doesn't change the frame
+        raw = next((dict(f[k]) for k in ("action", "takenAction") if isinstance(f.get(k), dict)), None) or dict(f, type=t)
         raw.setdefault("player", f.get("player"))
         a = action_from_duels(raw)
         a["source"] = "replay"
