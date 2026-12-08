@@ -1,0 +1,37 @@
+porfiry vs amber-steel-worlds (greedy AI): 60 kept hands x ~100 replays
+average win rate 28.7% (on the play 44.1%, on the draw 13.2%)
+spread of per-hand win rates: observed sd 9.1 pts, of which replay noise 4.4; true hand-to-hand sd ~7.9 pts
+share of game-outcome variance explained by which hand was kept: 3.1% (play/draw alone: 11.7%)
+hand quality range (shrunk): worst 7%, 10th pct 16%, median 30%, 90th pct 35%, best 40%
+
+correlation of hand features with the hand's win rate (r; |r|>0.25 is notable at 60 hands):
+  cards      r = +0.00
+  inkable    r = +0.09
+  cost<=2    r = +0.61
+  cost3      r = +0.04
+  cost5+     r = -0.09
+  avg cost   r = -0.61
+  win rate by inkables in the kept hand: 4: 23% (n=5), 5: 28% (n=20), 6: 31% (n=28), 7: 25% (n=7)
+
+cards most linked with winning / losing hands (avg hand win rate with minus without):
+   +7.8 pts  Judy Hopps - Day Camp Instructor (2,x)  (in 23 hands)
+   +5.6 pts  Higgins - Undercover Officer (1)  (in 23 hands)
+   +5.1 pts  Eilonwy - Princess of Llyr (1)  (in 27 hands)
+   +4.0 pts  Judy Hopps - Helpful Officer (1)  (in 28 hands)
+   +3.1 pts  Nick Wilde - Providing Backup (2)  (in 26 hands)
+  ...
+   -1.7 pts  Judy Hopps - Uncovering Clues (4)  (in 27 hands)
+   -6.9 pts  Elisa Maza - Hardworking Detective (4)  (in 17 hands)
+   -7.8 pts  Judy Hopps - Always Vigilant (4)  (in 25 hands)
+   -8.7 pts  Nick Wilde - Toy Drive Officer (4,x)  (in 19 hands)
+  -10.8 pts  Hamm - Piggy Bank (2)  (in 8 hands)
+
+best kept hands:
+  45% (play 60%, draw 30%): Higgins - Undercover Officer (1); Fauna - Good-Natured Fairy (1); Nick Wilde - Providing Backup (2); Judy Hopps - Day Camp Instructor (2,x); Judy Hopps - Day Camp Instructor (2,x); Bagheera - Cautious Explorer (3); Gaston - Superior Archer (5)
+  45% (play 62%, draw 28%): Judy Hopps - Helpful Officer (1); Higgins - Undercover Officer (1); Eilonwy - Princess of Llyr (1); Judy Hopps - Day Camp Instructor (2,x); Daisy Duck - Ghost Finder (2); Judy Hopps - On the Case (3); Judy Hopps - Lead Detective (6)
+  43% (play 58%, draw 28%): Eilonwy - Princess of Llyr (1); Eilonwy - Princess of Llyr (1); Eilonwy - Princess of Llyr (1); Judy Hopps - Day Camp Instructor (2,x); Judy Hopps - On the Case (3); Judy Hopps - Uncovering Clues (4); Judy Hopps - Lead Detective (6)
+
+worst kept hands:
+  5% (play 6%, draw 4%): Eilonwy - Princess of Llyr (1); Bagheera - Cautious Explorer (3); Nick Wilde - Toy Drive Officer (4,x); Elisa Maza - Hardworking Detective (4); Judy Hopps - Always Vigilant (4); Nick Wilde - Toy Drive Officer (4,x); Fangmeyer - Icy Officer (5,x)
+  9% (play 16%, draw 2%): Hamm - Piggy Bank (2); Judy Hopps - Always Vigilant (4); Nick Wilde - Toy Drive Officer (4,x); Judy Hopps - Always Vigilant (4); Judy Hopps - Uncovering Clues (4); Elisa Maza - Hardworking Detective (4); Judy Hopps - Lead Detective (6)
+  10% (play 12%, draw 8%): Eilonwy - Princess of Llyr (1); Eilonwy - Princess of Llyr (1); The Horseman Strikes! (3); Judy Hopps - Always Vigilant (4); Elisa Maza - Hardworking Detective (4); Judy Hopps - Always Vigilant (4); Judy Hopps - Always Vigilant (4)
