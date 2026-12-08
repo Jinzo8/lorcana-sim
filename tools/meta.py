@@ -111,8 +111,16 @@ def main():
                   open(args.out, "w"), indent=1)
         print("wrote", args.out)
         if not args.no_play_draw:
-            pd = dict(edge, _note=f"tools/meta.py --games {args.games} --ai {args.ai}: win points from going "
-                                  f"first vs second, per deck and opposing deck (P9)")
+            # per-pairing edges from a few dozen games are noisy (+/- 15 points at 40 games): shrink each toward
+            # the deck's average edge over all opponents, n / (n + 80) with n = games per seat
+            k = args.games / (args.games + 80.0)
+            shrunk = {}
+            for a in edge:
+                mean = sum(edge[a].values()) / max(1, len(edge[a]))
+                shrunk[a] = {b: round(k * v + (1 - k) * mean, 1) for b, v in edge[a].items()}
+            pd = dict(shrunk, _note=f"tools/meta.py --games {args.games} --ai {args.ai}: win points from going "
+                                    f"first vs second, per deck and opposing deck, shrunk toward the deck's "
+                                    f"average (P9)")
             path = os.path.join(ROOT, "lorcana", "data", "play_draw.json")
             json.dump(pd, open(path, "w"), indent=1, sort_keys=True)
             print("wrote", path)
