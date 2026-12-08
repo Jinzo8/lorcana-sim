@@ -38,22 +38,30 @@ def would_be_threatened(g, u):
 
 
 def ai_quests(pol, g, p, u):
-    """Does the AI's one-step evaluation prefer questing with u to leaving it ready?"""
-    from lorcana.ai import evaluate
-
-    def f():
-        return pol.score_action(g, p, ("quest", u)) > evaluate(g, p) + 1e-6
-    return pol._with_w(f)
+    """Given only "quest with u" or "end the turn", does the AI quest?"""
+    h = g.clone()
+    h.policies = g.policies
+    return pol.choose_action(h, p, [("quest", u), ("end",)])[0] == "quest"
 
 
-def examine(d, w=None, seed=1):
+def make_policy(name, seed, w=None):
+    from lorcana.ai import GreedyPolicy, LookaheadPolicy
+    if name == "greedy":
+        return GreedyPolicy(seed, w=w)
+    from advisor.advise import DEFAULT_AI
+    pol = LookaheadPolicy(seed, **dict(DEFAULT_AI, w=w))
+    pol.feat.add("peek_deck")
+    return pol
+
+
+def examine(d, w=None, seed=1, policy="greedy"):
     """[(card, lore, threatened, human_quested, ai_quests, ahead)] for one end/quest decision."""
     from advisor.state import build_game
     from lorcana.ai import GreedyPolicy
     from lorcana.engine import GameOver
     seat = d["seat"]
     state = dict(d["state"], me=seat)
-    pol = GreedyPolicy(seed, w=w)
+    pol = make_policy(policy, seed, w)
     pols = [pol, GreedyPolicy(seed + 1)] if seat == 0 else [GreedyPolicy(seed + 1), pol]
     try:
         g, _, _ = build_game(state, pols, seed=seed)
@@ -93,8 +101,8 @@ def _name(cid):
 def report(rows, n_dec, args):
     pct = lambda a, b: f"{100 * a / b:.0f}%" if b else "-"
     L = ["# Holding characters back: humans vs our AI", "",
-         f"{len(rows)} questable characters in {n_dec} S14 turn ends and quests"
-         + (f"; AI weights {args.w}" if args.w else "") + ".",
+         f"{len(rows)} questable characters in {n_dec} S14 turn ends and quests; {args.policy} AI"
+         + (f", weights {args.w}" if args.w else "") + ".",
          "", "| Would be threatened if exerted | Characters | Humans quest | AI quests | Humans hold, AI quests | Humans quest, AI holds |",
          "| --- | --- | --- | --- | --- | --- |"]
     for t in (True, False):
@@ -130,6 +138,7 @@ def main():
     ap.add_argument("--queue", default="S14")
     ap.add_argument("--limit", type=int, default=3000, help="turn-end / quest decisions to examine (random sample)")
     ap.add_argument("--w", default=None, help="AI weight overrides as JSON")
+    ap.add_argument("--policy", choices=("greedy", "lookahead"), default="greedy")
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
     keep = set()
@@ -154,7 +163,7 @@ def main():
     w = json.loads(args.w) if args.w else None
     rows = []
     for i, d in enumerate(sample):
-        rows += examine(d, w, seed=args.seed + i)
+        rows += examine(d, w, seed=args.seed + i, policy=args.policy)
         if (i + 1) % 250 == 0:
             print(f"  {i + 1}/{len(sample)}", file=sys.stderr)
     md = report(rows, len(sample), args)

@@ -18,3 +18,5 @@ def test_examine_a_quest_and_a_turn_end(tmp_path):
     end = dict(d, action={"kind": "end", "cards": []})
     rows = hb.examine(end)
     assert [r[0] for r in rows] == ["14-206"] and rows[0][3] is False
+    rows = hb.examine(end, policy="lookahead")
+    assert [r[0] for r in rows] == ["14-206"] and isinstance(rows[0][4], bool)
