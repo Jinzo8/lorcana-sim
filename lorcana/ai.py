@@ -1405,7 +1405,7 @@ class LookaheadPolicy(GreedyPolicy):
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=True, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
-                 beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
+                 endgame_budget=48, beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True):
@@ -1472,6 +1472,10 @@ class LookaheadPolicy(GreedyPolicy):
             self.w["initiative"] = 0.15 if initiative is True else float(initiative)
         self._ctx_key = None
         self.endgame_turns = endgame_turns  # near the end, also play out this many more turns (our next turn, ...)
+        # most endgame rollouts per decision (candidates x samples). A full board near 20 lore gave 30-50
+        # candidates x 6 samples x 2 plans of deeper rollouts: one turn took 4 minutes (100-game sim, game 34).
+        # Over budget: fewer samples (not below `samples`), then only the best-scored extra challenges. None = no cap.
+        self.endgame_budget = endgame_budget
         self.all_kinds = tuple(all_kinds)
         self.lethal_defense = lethal_defense   # opponent can quest to 20 next turn: challenge them below it first (default on, 2026-12-08)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
         # lorcana/combat.py soft combat preferences (default since 2026-12-08: 54.2% +/- 2.4 vs without, 400
@@ -1611,6 +1615,16 @@ class LookaheadPolicy(GreedyPolicy):
             n_s = max(n_s, self.endgame)
             # races to 20 are decided a turn later: see whether we (or they) get there next time round
             self._horizon += self.endgame_turns
+            if self.endgame_budget and len(top) * n_s > self.endgame_budget:
+                n_s = max(self.samples, self.endgame_budget // len(top))
+                limit = max(self.top_k + 1, self.endgame_budget // n_s)
+                if len(top) > limit:
+                    # keep the top_k, any non-challenge extras and "end"; drop the lowest-scored extra challenges
+                    extra = top[self.top_k:]
+                    keep_extra = [a for a in extra if a[0] != "challenge"]
+                    room = max(0, limit - self.top_k - len(keep_extra))
+                    chal = [a for a in extra if a[0] == "challenge"][:room]
+                    top = top[:self.top_k] + [a for a in extra if a in chal or a in keep_extra]
         seeds = [self.rng.random() for _ in range(n_s + self.adaptive)]
         if self.beam:
             from .planner import choose as plan_choose

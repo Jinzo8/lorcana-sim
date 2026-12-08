@@ -198,6 +198,18 @@ Round log, rejected ideas and all data: [results/loop/LOG.md](results/loop/LOG.m
 (audited sim), `tools/refit_learned.py` (retrain the learned model on the AI's own games). The old AI:
 `results/loop/round0-config.json`.
 
+## 100-game sim and fixes (2026-12-08)
+
+100 Megatron vs Optimus games on all 21 pairings of the 7 current decks, every action checked by
+`tools/rules_audit.py`: no crashes, no rules violations, Megatron 54%. Findings: `results/sim100-2026-12-08/FINDINGS.md`.
+Fixes (200 paired games each, `results/sim100-fixes/SUMMARY.md`):
+
+- Optimus inks past 7 toward a big card in hand (`ink_big` 1 in `eval_weights.json`): **52.5% ± 2.5** vs without.
+- Optimus endgame look-ahead capped at 48 rollouts per decision (`endgame_budget`): a 4.5-minute turn now takes
+  35 s, 49.0% ± 1.4 vs no cap. `endgame_budget=None` removes it.
+- Both AIs skip challenges by a 0-strength attacker that do nothing (`lorcana/sanity.py`).
+- Megatron discard defaults (`choices: "cheap"` / `"notmax"`) lost 46.0% and 46.5%, so they stay off.
+
 ## Human games (2026-12-08)
 
 `python tools/human_games.py` turns the overlay's live game logs and duels.ink replays into one dataset
