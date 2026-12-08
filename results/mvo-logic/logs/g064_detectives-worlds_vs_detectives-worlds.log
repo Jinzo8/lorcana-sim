@@ -1,0 +1,306 @@
+# P0 = Megatron (detectives-worlds), P1 = Optimus (detectives-worlds), first = megatron
+T0 P0: P0 mulligans 3
+T0 P0: P1 mulligans 4
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i); Priscilla - Efficient Clerk (3i); Darkwing Duck - Drake Mallard (2i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - Day Camp Instructor (2); Dale - Ready for His Shot (4i)
+T1 P0: inks Dale - Ready for His Shot
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 1/1, inked=True, hand 6, inkable in hand 5
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 6, deck 53
+T2 P1:   [board P0] 
+T2 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Priscilla - Efficient Clerk (3i); Higgins - Undercover Officer (1i); Elisa Maza - Hardworking Detective (4i); Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i)
+T2 P1: inks Judy Hopps - Uncovering Clues
+T2 P1: plays Higgins - Undercover Officer for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 4
+T3 P0:   [state P0] lore 0, ink 1, hand 7, deck 52
+T3 P0:   [board P0] 
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T3 P0:   [hand] Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i); Priscilla - Efficient Clerk (3i); Darkwing Duck - Drake Mallard (2i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - Day Camp Instructor (2); Mowgli - Man Cub (2i)
+T3 P0: inks Mowgli - Man Cub
+T3 P0: plays Judy Hopps - Day Camp Instructor for 2
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 5
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T4 P1:   [state P0] lore 0, ink 2, hand 5, deck 52
+T4 P1:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T4 P1:   [hand] Priscilla - Efficient Clerk (3i); Elisa Maza - Hardworking Detective (4i); Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); Higgins - Undercover Officer (1i)
+T4 P1: inks Higgins - Undercover Officer
+T4 P1: plays Judy Hopps - Day Camp Instructor for 2
+T4 P1:   [left] quest:Higgins - Undercover Officer
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 4
+T5 P0:   [state P0] lore 0, ink 2, hand 6, deck 51
+T5 P0:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 5, deck 51
+T5 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T5 P0:   [hand] Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i); Priscilla - Efficient Clerk (3i); Darkwing Duck - Drake Mallard (2i); Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5)
+T5 P0: inks Judy Hopps - Uncovering Clues
+T5 P0: plays Priscilla - Efficient Clerk for 3
+T5 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 1)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 3
+T6 P1:   [state P1] lore 0, ink 2, hand 6, deck 50
+T6 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T6 P1:   [state P0] lore 1, ink 3, hand 4, deck 51
+T6 P1:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex
+T6 P1:   [hand] Priscilla - Efficient Clerk (3i); Elisa Maza - Hardworking Detective (4i); Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5); Nick Wilde - Providing Backup (2i); Nick Wilde - Providing Backup (2i)
+T6 P1: inks Nick Wilde - Providing Backup
+T6 P1: Higgins - Undercover Officer challenges Priscilla - Efficient Clerk: deals 2, takes 0
+T6 P1: Judy Hopps - Day Camp Instructor challenges Priscilla - Efficient Clerk: deals 2, takes 0
+T6 P1: Priscilla - Efficient Clerk is banished
+T6 P1: plays Priscilla - Efficient Clerk for 3
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 3
+T7 P0:   [state P0] lore 1, ink 3, hand 5, deck 50
+T7 P0:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 4, deck 50
+T7 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex
+T7 P0:   [hand] Priscilla - Efficient Clerk (3i); Darkwing Duck - Drake Mallard (2i); Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5); Nick Wilde - Providing Backup (2i)
+T7 P0: plays Darkwing Duck - Drake Mallard for 2
+T7 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 2)
+T7 P0: inks Priscilla - Efficient Clerk
+T7 P0: plays Nick Wilde - Providing Backup for 2
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 0/4, inked=True, hand 2, inkable in hand 1
+T8 P1:   [state P1] lore 0, ink 3, hand 5, deck 49
+T8 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]
+T8 P1:   [state P0] lore 2, ink 4, hand 2, deck 50
+T8 P1:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Darkwing Duck - Drake Mallard [4/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T8 P1:   [hand] Elisa Maza - Hardworking Detective (4i); Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5); Nick Wilde - Providing Backup (2i); Belle - Snowfield Strategist (4i)
+T8 P1: inks Nick Wilde - Providing Backup
+T8 P1: plays Belle - Snowfield Strategist for 4
+T8 P1: Higgins - Undercover Officer challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
+T8 P1: Judy Hopps - Day Camp Instructor is banished
+T8 P1: Higgins - Undercover Officer is banished
+T8 P1:   Belle - Snowfield Strategist: WINTER STOCKPILE
+T8 P1:   [left] quest:Judy Hopps - Day Camp Instructor; quest:Priscilla - Efficient Clerk
+T8 P1:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 2
+T9 P0:   [state P0] lore 2, ink 4, hand 3, deck 49
+T9 P0:   [board P0] Darkwing Duck - Drake Mallard [4/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T9 P0:   [state P1] lore 0, ink 5, hand 3, deck 49
+T9 P0:   [board P1] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]; Belle - Snowfield Strategist [2/3-0dmg L2]
+T9 P0:   [hand] Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5); Judy Hopps - Always Vigilant (4i)
+T9 P0: inks Judy Hopps - Always Vigilant
+T9 P0: plays Judy Hopps - Uncovering Clues for 4
+T9 P0: quests with Nick Wilde - Providing Backup (+1, now 3)
+T9 P0: quests with Darkwing Duck - Drake Mallard (+1, now 4)
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 1/5, inked=True, hand 2, inkable in hand 1
+T10 P1:   [state P1] lore 0, ink 5, hand 4, deck 48
+T10 P1:   [board P1] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]; Belle - Snowfield Strategist [2/3-0dmg L2]
+T10 P1:   [state P0] lore 4, ink 5, hand 2, deck 48
+T10 P1:   [board P0] Darkwing Duck - Drake Mallard [4/1-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T10 P1:   [hand] Elisa Maza - Hardworking Detective (4i); Judy Hopps - Uncovering Clues (4i); Fangmeyer - Icy Officer (5); Judy Hopps - Uncovering Clues (4i)
+T10 P1: inks Judy Hopps - Uncovering Clues
+T10 P1: Judy Hopps - Day Camp Instructor challenges Nick Wilde - Providing Backup: deals 2, takes 3
+T10 P1: Nick Wilde - Providing Backup is banished
+T10 P1: Judy Hopps - Day Camp Instructor is banished
+T10 P1:   Belle - Snowfield Strategist: WINTER STOCKPILE
+T10 P1: plays Fangmeyer - Icy Officer for 5
+T10 P1: Belle - Snowfield Strategist challenges Darkwing Duck - Drake Mallard: deals 2, takes 4
+T10 P1: Darkwing Duck - Drake Mallard is banished
+T10 P1: Belle - Snowfield Strategist is banished
+T10 P1: quests with Priscilla - Efficient Clerk (+2, now 2)
+T10 P1:   Priscilla - Efficient Clerk: Filing System
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 1/8, inked=True, hand 3, inkable in hand 3
+T11 P0:   [state P0] lore 4, ink 5, hand 3, deck 47
+T11 P0:   [board P0] Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T11 P0:   [state P1] lore 2, ink 8, hand 3, deck 46
+T11 P0:   [board P1] Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T11 P0:   [hand] Fangmeyer - Icy Officer (5); Judy Hopps - Uncovering Clues (4i); Priscilla - Efficient Clerk (3i)
+T11 P0: inks Priscilla - Efficient Clerk
+T11 P0: quests with Judy Hopps - Uncovering Clues (+1, now 5)
+T11 P0: plays Fangmeyer - Icy Officer for 5
+T11 P0:   returns Darkwing Duck - Drake Mallard to hand
+T11 P0: plays Judy Hopps - Helpful Officer for 1
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 0/6, inked=True, hand 2, inkable in hand 2
+T12 P1:   [state P1] lore 2, ink 8, hand 4, deck 45
+T12 P1:   [board P1] Priscilla - Efficient Clerk [0/4-0dmg L2]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T12 P1:   [state P0] lore 5, ink 6, hand 2, deck 46
+T12 P1:   [board P0] Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T12 P1:   [hand] Elisa Maza - Hardworking Detective (4i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - Lead Detective (6i); Pluto - Friendly Pooch (1)
+T12 P1: plays Pluto - Friendly Pooch for 1
+T12 P1: plays Judy Hopps - Uncovering Clues for 4
+T12 P1: quests with Fangmeyer - Icy Officer (+2, now 4)
+T12 P1: shifts Judy Hopps - Always Vigilant onto Judy Hopps - Uncovering Clues for 2
+T12 P1:   [left] challenge:Priscilla - Efficient Clerk; ink:Elisa Maza - Hardworking Detective; ink:Judy Hopps - Lead Detective; quest:Priscilla - Efficient Clerk
+T12 P1:   [end] unspent ink 1/8, inked=False, hand 2, inkable in hand 2
+T13 P0:   [state P0] lore 5, ink 6, hand 3, deck 45
+T13 P0:   [board P0] Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T13 P0:   [state P1] lore 4, ink 8, hand 2, deck 44
+T13 P0:   [board P1] Priscilla - Efficient Clerk [0/4-0dmg L2]; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T13 P0:   [hand] Judy Hopps - Uncovering Clues (4i); Darkwing Duck - Drake Mallard (2i); Judy Hopps - Helpful Officer (1i)
+T13 P0: quests with Fangmeyer - Icy Officer (+2, now 7)
+T13 P0: plays Judy Hopps - Uncovering Clues for 4
+T13 P0: quests with Judy Hopps - Uncovering Clues (+1, now 8)
+T13 P0: inks Nick Wilde - Providing Backup
+T13 P0: plays Darkwing Duck - Drake Mallard for 2
+T13 P0: plays Judy Hopps - Helpful Officer for 1
+T13 P0: quests with Judy Hopps - Helpful Officer (+1, now 9)
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 0/7, inked=True, hand 1, inkable in hand 1
+T14 P1:   [state P1] lore 4, ink 8, hand 3, deck 43
+T14 P1:   [board P1] Priscilla - Efficient Clerk [0/4-0dmg L2]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T14 P1:   [state P0] lore 9, ink 7, hand 1, deck 43
+T14 P1:   [board P0] Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Darkwing Duck - Drake Mallard [4/1-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T14 P1:   [hand] Elisa Maza - Hardworking Detective (4i); Judy Hopps - Lead Detective (6i); Priscilla - Efficient Clerk (3i)
+T14 P1: plays Judy Hopps - Lead Detective for 6
+T14 P1: Fangmeyer - Icy Officer challenges Judy Hopps - Helpful Officer: deals 4, takes 0
+T14 P1: Judy Hopps - Helpful Officer is banished
+T14 P1: Judy Hopps - Always Vigilant challenges Fangmeyer - Icy Officer: deals 4, takes 2
+T14 P1: Fangmeyer - Icy Officer is banished
+T14 P1: Pluto - Friendly Pooch: LOOSE CHANGE
+T14 P1: plays Priscilla - Efficient Clerk for 2
+T14 P1: quests with Priscilla - Efficient Clerk (+2, now 6)
+T14 P1:   Priscilla - Efficient Clerk: Filing System
+T14 P1:   [left] ink:Elisa Maza - Hardworking Detective
+T14 P1:   [end] unspent ink 0/9, inked=False, hand 2, inkable in hand 2
+T15 P0:   [state P0] lore 9, ink 7, hand 2, deck 42
+T15 P0:   [board P0] Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Darkwing Duck - Drake Mallard [4/1-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T15 P0:   [state P1] lore 6, ink 9, hand 2, deck 41
+T15 P0:   [board P1] Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-2dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex
+T15 P0:   [hand] Darkwing Duck - Drake Mallard (2i); Nick Wilde - Toy Drive Officer (4)
+T15 P0: quests with Judy Hopps - Uncovering Clues (+1, now 10)
+T15 P0: Darkwing Duck - Drake Mallard challenges Priscilla - Efficient Clerk: deals 4, takes 0
+T15 P0: Priscilla - Efficient Clerk is banished
+T15 P0: quests with Judy Hopps - Uncovering Clues (+1, now 11)
+T15 P0: Judy Hopps - Helpful Officer challenges Judy Hopps - Always Vigilant: deals 2, takes 4
+T15 P0: Judy Hopps - Helpful Officer is banished
+T15 P0: Judy Hopps - Always Vigilant is banished
+T15 P0: plays Darkwing Duck - Drake Mallard for 2
+T15 P0: inks Nick Wilde - Providing Backup
+T15 P0: plays Nick Wilde - Toy Drive Officer for 4
+T15 P0:   [left] play:Nick Wilde - Providing Backup
+T15 P0:   [end] unspent ink 2/8, inked=True, hand 1, inkable in hand 1
+T16 P1:   [state P1] lore 6, ink 9, hand 3, deck 40
+T16 P1:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Priscilla - Efficient Clerk [0/4-0dmg L2]
+T16 P1:   [state P0] lore 11, ink 8, hand 2, deck 39
+T16 P1:   [board P0] Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Darkwing Duck - Drake Mallard [4/1-0dmg L1]*ex; Darkwing Duck - Drake Mallard [4/1-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T16 P1:   [hand] Elisa Maza - Hardworking Detective (4i); Elisa Maza - Hardworking Detective (4i); Dale - Ready for His Shot (4i)
+T16 P1: Judy Hopps - Lead Detective challenges Judy Hopps - Uncovering Clues: deals 6, takes 1
+T16 P1: Judy Hopps - Uncovering Clues is banished
+T16 P1: Fangmeyer - Icy Officer challenges Darkwing Duck - Drake Mallard: deals 4, takes 2
+T16 P1: Darkwing Duck - Drake Mallard is banished
+T16 P1: plays Dale - Ready for His Shot for 4
+T16 P1: Priscilla - Efficient Clerk challenges Judy Hopps - Uncovering Clues: deals 4, takes 3
+T16 P1: Judy Hopps - Uncovering Clues is banished
+T16 P1: plays Elisa Maza - Hardworking Detective for 4
+T16 P1: quests with Pluto - Friendly Pooch (+1, now 7)
+T16 P1:   [left] ink:Elisa Maza - Hardworking Detective
+T16 P1:   [end] unspent ink 1/9, inked=False, hand 1, inkable in hand 1
+T17 P0:   [state P0] lore 11, ink 8, hand 3, deck 38
+T17 P0:   [board P0] Darkwing Duck - Drake Mallard [4/1-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T17 P0:   [state P1] lore 7, ink 9, hand 1, deck 40
+T17 P0:   [board P1] Fangmeyer - Icy Officer [4/4-2dmg L2]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Priscilla - Efficient Clerk [0/4-3dmg L2]*ex; Dale - Ready for His Shot [0/4-0dmg L2]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]
+T17 P0:   [hand] Nick Wilde - Providing Backup (2i); Judy Hopps - Always Vigilant (4i); Judy Hopps - Uncovering Clues (4i)
+T17 P0: Darkwing Duck - Drake Mallard challenges Priscilla - Efficient Clerk: deals 4, takes 4
+T17 P0: Darkwing Duck - Drake Mallard is banished
+T17 P0: Priscilla - Efficient Clerk is banished
+T17 P0: plays Judy Hopps - Uncovering Clues for 4
+T17 P0: plays Judy Hopps - Always Vigilant for 4
+T17 P0: Judy Hopps - Lead Detective is banished
+T17 P0: inks Elisa Maza - Hardworking Detective
+T17 P0: Nick Wilde - Toy Drive Officer challenges Pluto - Friendly Pooch: deals 2, takes 2
+T17 P0: Pluto - Friendly Pooch is banished
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 1/9, inked=True, hand 1, inkable in hand 1
+T18 P1:   [state P1] lore 7, ink 9, hand 2, deck 39
+T18 P1:   [board P1] Fangmeyer - Icy Officer [4/4-2dmg L2]; Dale - Ready for His Shot [0/4-0dmg L2]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]
+T18 P1:   [state P0] lore 11, ink 9, hand 2, deck 36
+T18 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-2dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T18 P1:   [hand] Elisa Maza - Hardworking Detective (4i); Priscilla - Efficient Clerk (3i)
+T18 P1: Elisa Maza - Hardworking Detective challenges Nick Wilde - Toy Drive Officer: deals 4, takes 2
+T18 P1: Nick Wilde - Toy Drive Officer is banished
+T18 P1: plays Elisa Maza - Hardworking Detective for 4
+T18 P1: plays Priscilla - Efficient Clerk for 3
+T18 P1: quests with Dale - Ready for His Shot (+2, now 9)
+T18 P1: quests with Fangmeyer - Icy Officer (+2, now 11)
+T18 P1:   [left] 
+T18 P1:   [end] unspent ink 2/9, inked=False, hand 0, inkable in hand 0
+T19 P0:   [state P0] lore 11, ink 9, hand 3, deck 35
+T19 P0:   [board P0] Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T19 P0:   [state P1] lore 11, ink 9, hand 0, deck 39
+T19 P0:   [board P1] Fangmeyer - Icy Officer [4/4-2dmg L2]*ex; Dale - Ready for His Shot [0/4-0dmg L2]*ex; Elisa Maza - Hardworking Detective [3/4-2dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex
+T19 P0:   [hand] Nick Wilde - Providing Backup (2i); Nick Wilde - Toy Drive Officer (4); Priscilla - Efficient Clerk (3i)
+T19 P0: Judy Hopps - Always Vigilant challenges Dale - Ready for His Shot: deals 4, takes 4
+T19 P0: Judy Hopps - Always Vigilant is banished
+T19 P0: Dale - Ready for His Shot is banished
+T19 P0: Judy Hopps - Uncovering Clues challenges Fangmeyer - Icy Officer: deals 3, takes 4
+T19 P0: Judy Hopps - Uncovering Clues is banished
+T19 P0: Fangmeyer - Icy Officer is banished
+T19 P0: inks Nick Wilde - Providing Backup
+T19 P0: plays Nick Wilde - Toy Drive Officer for 4
+T19 P0: plays Priscilla - Efficient Clerk for 3
+T19 P0:   [left] 
+T19 P0:   [end] unspent ink 3/10, inked=True, hand 0, inkable in hand 0
+T20 P1:   [state P1] lore 11, ink 9, hand 1, deck 38
+T20 P1:   [board P1] Elisa Maza - Hardworking Detective [3/4-2dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]
+T20 P1:   [state P0] lore 11, ink 10, hand 1, deck 34
+T20 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex
+T20 P1:   [hand] Elisa Maza - Hardworking Detective (4i)
+T20 P1: Elisa Maza - Hardworking Detective challenges Priscilla - Efficient Clerk: deals 3, takes 0
+T20 P1: plays Elisa Maza - Hardworking Detective for 4
+T20 P1: Elisa Maza - Hardworking Detective challenges Priscilla - Efficient Clerk: deals 3, takes 0
+T20 P1: Priscilla - Efficient Clerk is banished
+T20 P1: quests with Priscilla - Efficient Clerk (+2, now 13)
+T20 P1:   Priscilla - Efficient Clerk: Filing System
+T20 P1: plays Judy Hopps - Always Vigilant for 4
+T20 P1:   [left] 
+T20 P1:   [end] unspent ink 1/10, inked=False, hand 0, inkable in hand 0
+T21 P0:   [state P0] lore 11, ink 10, hand 2, deck 33
+T21 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T21 P0:   [state P1] lore 13, ink 10, hand 0, deck 36
+T21 P0:   [board P1] Elisa Maza - Hardworking Detective [3/4-2dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T21 P0:   [hand] Higgins - Undercover Officer (1i); Judy Hopps - Lead Detective (6i)
+T21 P0: plays Judy Hopps - Lead Detective for 6
+T21 P0:   [left] challenge:Nick Wilde - Toy Drive Officer; ink:Higgins - Undercover Officer; play:Higgins - Undercover Officer; quest:Nick Wilde - Toy Drive Officer
+T21 P0:   [end] unspent ink 4/10, inked=False, hand 1, inkable in hand 1
+T22 P1:   [state P1] lore 13, ink 10, hand 1, deck 35
+T22 P1:   [board P1] Elisa Maza - Hardworking Detective [3/4-2dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T22 P1:   [state P0] lore 11, ink 10, hand 1, deck 33
+T22 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T22 P1:   [hand] Nick Wilde - Providing Backup (2i)
+T22 P1: quests with Priscilla - Efficient Clerk (+2, now 15)
+T22 P1:   Priscilla - Efficient Clerk: Filing System
+T22 P1: plays Judy Hopps - Helpful Officer for 1
+T22 P1: plays Nick Wilde - Providing Backup for 2
+T22 P1: quests with Elisa Maza - Hardworking Detective (+1, now 16)
+T22 P1: quests with Elisa Maza - Hardworking Detective (+1, now 17)
+T22 P1: quests with Elisa Maza - Hardworking Detective (+1, now 18)
+T22 P1: quests with Judy Hopps - Always Vigilant (+1, now 19)
+T22 P1:   [left] 
+T22 P1:   [end] unspent ink 7/11, inked=False, hand 0, inkable in hand 0
+T23 P0:   [state P0] lore 11, ink 10, hand 2, deck 32
+T23 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T23 P0:   [state P1] lore 19, ink 11, hand 0, deck 33
+T23 P0:   [board P1] Elisa Maza - Hardworking Detective [3/4-0dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T23 P0:   [hand] Higgins - Undercover Officer (1i); Nick Wilde - Toy Drive Officer (4)
+T23 P0: inks Higgins - Undercover Officer
+T23 P0: plays Nick Wilde - Toy Drive Officer for 4
+T23 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 12)
+T23 P0: quests with Judy Hopps - Lead Detective (+2, now 14)
+T23 P0:   [left] 
+T23 P0:   [end] unspent ink 7/11, inked=True, hand 0, inkable in hand 0
+T24 P1:   [state P1] lore 19, ink 11, hand 1, deck 32
+T24 P1:   [board P1] Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T24 P1:   [state P0] lore 14, ink 11, hand 0, deck 32
+T24 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T24 P1:   [hand] Judy Hopps - Always Vigilant (4i)
+T24 P1: Judy Hopps - Always Vigilant challenges Nick Wilde - Toy Drive Officer: deals 4, takes 2
+T24 P1: Nick Wilde - Toy Drive Officer is banished
+T24 P1: Nick Wilde - Providing Backup challenges Judy Hopps - Lead Detective: deals 3, takes 6
+T24 P1: Nick Wilde - Providing Backup is banished
+T24 P1: Judy Hopps - Helpful Officer challenges Judy Hopps - Lead Detective: deals 2, takes 6
+T24 P1: Judy Hopps - Lead Detective is banished
+T24 P1: Judy Hopps - Helpful Officer is banished
+T24 P1: quests with Elisa Maza - Hardworking Detective (+1, now 20)
+T24 P1: GAME OVER: P1 wins
