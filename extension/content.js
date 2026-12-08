@@ -177,7 +177,7 @@
       if (c[g.gameId] && c[g.gameId].tab !== tabId) { nextTimer = setTimeout(go, 1000); return; }
       location.href = "/spectate/" + g.gameId;
     }, 3000 + Math.random() * 2000);   // spread tabs that finish together
-    nextNote = "Auto-watch: opening the next top game…";
+    nextNote = onSpectatePage ? "Auto-watch: opening the next top game…" : "Auto-watch: picking a live game…";
     render();
   }
 
@@ -728,6 +728,12 @@
     $("badges").onchange = (e) => { settings.badges = e.target.checked; saveSettings(); updateBadges(); };
     $("me").onchange = (e) => { settings.me = e.target.value; saveSettings(); requestAdvice(true); };
     $("cap").onclick = downloadCapture;
+  }
+
+  // https://duels.ink/?autowatch : a starting tab for Auto-watch. It turns Auto-watch on and opens the best live game
+  // no other tab is watching; open it in several tabs to watch several games. The plain home page is left alone.
+  if (location.pathname === "/" && new URLSearchParams(location.search).has("autowatch")) {
+    setTimeout(() => { settings.autoWatch = true; saveSettings(); scheduleNextGame(); }, 1500);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render, { once: true });

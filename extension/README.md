@@ -94,7 +94,11 @@ the end, about 4 seconds after the result (before duels.ink's own 10-second "nex
 qualifies it looks again every 30 seconds; duels.ink's own countdown may move you first. Leave a tab open on a
 spectate page with the advice server running and it keeps collecting games.
 
-**Several games at once:** open a few spectate tabs (different games) with Auto-watch on. Each tab claims the game
+**Start without picking games:** open `https://duels.ink/?autowatch`. The tab turns Auto-watch on and opens the
+best live game (at or above min rating) that no other tab is watching. Open it in several tabs to watch several
+games; the plain home page never navigates by itself.
+
+**Several games at once:** open a few spectate tabs (different games), or several `?autowatch` tabs, with Auto-watch on. Each tab claims the game
 it shows (shared through the extension's storage, renewed every minute, dropped 5 minutes after the tab closes or
 moves on), and a tab looking for its next game skips games another tab holds, so tabs never pile onto the same
 game. Every game has its own log file. duels.ink limits how many games one account may spectate
