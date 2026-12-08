@@ -105,6 +105,11 @@ game. Every game has its own log file. duels.ink limits how many games one accou
 (`SPECTATE_LIMIT_REACHED`); start with 3 tabs. Turn the dataset into training data
 with `python tools/human_games.py`.
 
+**Background tabs:** watched tabs keep running while they are not in front. On spectate pages and the `?autowatch`
+tab the overlay tells the page it is always visible and keeps its animation frames running on a timer while the
+tab is hidden (your own games are left alone). If Chrome's Memory Saver is on, add `duels.ink` under
+Settings > Performance > "Always keep these sites active", or Chrome may unload watched tabs.
+
 ## Replay review
 
 Open http://127.0.0.1:8765/review (with the server running) and pick a `.replay.gz` downloaded

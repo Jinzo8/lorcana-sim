@@ -55,4 +55,38 @@
     } catch (e) {}
     return res;
   };
+
+  // Auto-watch runs games in background tabs. Chrome pauses hidden tabs (no animation frames, slow timers) and pages
+  // may stop updating when they see they are hidden, so a watched game only moved while its tab was in front.
+  // On spectate pages and the ?autowatch start tab, the page is told it is always visible, and animation
+  // frames fall back to a timer while the tab is really hidden. Your own games are left alone.
+  const watching = () => location.pathname.startsWith("/spectate/") ||
+    (location.pathname === "/" && new URLSearchParams(location.search).has("autowatch"));
+  try {
+    const hiddenGet = Object.getOwnPropertyDescriptor(Document.prototype, "hidden").get;
+    const stateGet = Object.getOwnPropertyDescriptor(Document.prototype, "visibilityState").get;
+    const reallyHidden = () => hiddenGet.call(document);
+    Object.defineProperty(Document.prototype, "hidden", { configurable: true,
+      get() { return watching() ? false : hiddenGet.call(this); } });
+    Object.defineProperty(Document.prototype, "visibilityState", { configurable: true,
+      get() { return watching() ? "visible" : stateGet.call(this); } });
+    const hasFocus = Document.prototype.hasFocus;
+    Document.prototype.hasFocus = function () { return watching() || hasFocus.call(this); };
+    for (const t of ["visibilitychange", "webkitvisibilitychange", "blur", "pagehide", "freeze"]) {
+      window.addEventListener(t, (e) => { if (watching() && (t !== "blur" || e.target === window)) e.stopImmediatePropagation(); }, true);
+      document.addEventListener(t, (e) => { if (watching()) e.stopImmediatePropagation(); }, true);
+    }
+    const nativeRaf = window.requestAnimationFrame.bind(window), nativeCaf = window.cancelAnimationFrame.bind(window);
+    const timed = new Map();
+    let nextId = -1;
+    window.requestAnimationFrame = function (cb) {
+      if (!(watching() && reallyHidden())) return nativeRaf(cb);
+      const id = nextId--;
+      timed.set(id, setTimeout(() => { timed.delete(id); cb(performance.now()); }, 100));
+      return id;
+    };
+    window.cancelAnimationFrame = function (id) {
+      if (timed.has(id)) { clearTimeout(timed.get(id)); timed.delete(id); } else nativeCaf(id);
+    };
+  } catch (e) {}
 })();
