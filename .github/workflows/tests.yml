@@ -1,0 +1,23 @@
+# Runs on every pull request and every push to main, so a merge that breaks the code shows a red X on the PR
+# before it is merged, not when the next sim crashes. About a minute.
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pytest numpy
+      # every Python file must at least load: catches merge leftovers like duplicated parameter lines
+      - name: Compile every file
+        run: python -m compileall -q -x '(^|/)(\.git|node_modules)/' .
+      - name: Conflict markers
+        run: "! git grep -nE '^(<<<<<<<|>>>>>>>) ' -- '*.py' '*.json' '*.md'"
+      - name: Test suite
+        run: python -m pytest -q tests
