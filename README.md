@@ -312,3 +312,29 @@ with more clean kills won 69% of games (more trades: 48%).
   Off: `{"kw": {"combat": {}}}`.
 - Megatron playouts take clean kills 3x more often (`kill_boost`), so its search sees exposed questers get punished. 53.8% ± 5.1 (240).
 - Rules: a challenger must pick any challengeable Bodyguard (also ready ones, when it can challenge ready characters).
+
+## Value net on search labels (2026-12-08): still no gain
+
+The first value net learned from the results of mostly greedy games, and it played worse. This round labels positions
+with Optimus's own search instead. At each decision, Optimus records its best candidate's rollout score as a chance to
+win (`LookaheadPolicy.last_value`), and `tools/gen_data.py` saves it next to the game result.
+
+The training data is 240 Optimus self-play games on current main (15k searched positions) plus the 20,000 greedy
+games. Label = 0.5 × result + 0.5 × search value. Command: `tools/train_nets.py value data/nets/greedy --every 8
+--search-dirs data/nets/optimus-search --search 0.5 --search-weight 4`. The net is `lorcana/value_net_search.json`.
+
+| Test | Result |
+| --- | --- |
+| Held-out games: picks the eventual winner | 85.4% (current logistic model: 77.4%); log loss 0.317 vs 0.466 |
+| Optimus using it in place of the logistic model (`{"w":{"value_blend":0.5,"learned_blend":0,"value_file":"value_net_search.json"}}`) vs current Optimus | **48.2% ± 3.9** over 224 paired games (56 blocks), LLR -2.46 (the reject line is -2.94). No gain at the +3 level; stopped early to save compute |
+
+Better prediction still doesn't turn into better moves. Two likely reasons:
+
+- The net's scale against the hand-written score. A blend of 0.5 on a sharper logit may swamp the formula's tactical terms.
+- Too few searched positions: 15k, next to 290k greedy ones.
+
+The cheap next step is a small `value_blend` sweep (0.2, 0.3) on the position bank, then an SPRT on the best setting.
+Raw games: `results/phase-tests/sprt-searchvalue-vs-optimus.jsonl.partial`.
+
+`h2h_all.py --sprt` now plays games out of order (`imap_unordered`) and still decides on complete blocks in order.
+One very slow game no longer holds up the run, and games finished after it are no longer lost when a run is cut off.
