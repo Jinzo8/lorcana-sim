@@ -137,3 +137,14 @@ def test_match_loser_chooses():
     match.LOSER_FIRST = True
     assert match.choose_first(1, ("porfiry", "amber-steel-worlds"), [None, None]) == 1
     match.LOSER_FIRST = False
+
+
+def test_human_model_reads_a_turn_from_one_snapshot():
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    import human_model
+    ch = lambda ref, ex=False, dmg=0: {"id": "14-9", "ref": ref, "exerted": ex, "damage": dmg}
+    start = {"players": [{"lore": 0, "play": [ch("a")]}, {"lore": 3, "play": [ch("x"), ch("y")]}]}
+    end = {"players": [{"lore": 0, "play": [ch("a", dmg=2)]}, {"lore": 5, "play": [ch("x", True), ch("y", True)], "ink_ready": 1}]}
+    q, c, n, left = human_model.turn_stats(start, end, 1, 0)
+    assert (q, c, n, left) == (1, 1, 0, 1)

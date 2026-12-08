@@ -73,3 +73,7 @@ Every game the overlay sees is logged by the server to `data/live-games/<game>.j
 snapshots as the game goes, every piece of advice with the position it was given for, and the
 result when the page reports one. See `docs/live-game-logs.md`. Commit or upload these files to
 let the sim learn from real games.
+
+## Spectator mode (data only)
+
+"Settings & capture" -> **Spectating (log only)**: when watching someone else's game, the overlay logs both players for the human-opponent model and never asks for advice. See `docs/live-game-logs.md`.
