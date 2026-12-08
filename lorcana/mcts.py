@@ -34,6 +34,8 @@ board (weight of board lore in the score, 1.0), mull_iters (playouts per mulliga
 weights (playout weights per action type), smart (challenge arithmetic in playouts, True),
 prune (drop settled moves early, True), prune_min (shared playouts before a move can be dropped, 12),
 z (2.0), eps (0.03), ink_frac (0.4). prune=False, ink_frac=1.0 is the first version.
+value (None): True or a weights path to blend the value network (lorcana/valuenet.py) into the score of
+unfinished playouts, vmix (0.5) its share.
 
 Tuning (60-game screens vs Optimus, every deck pairing): full random playouts 8%; horizon 4 22%;
 + quest-heavy playouts and board lore 32%; 250 playouts instead of 100 37%.
@@ -146,8 +148,9 @@ def challenge_factor(g, att, dfn, cache=None):
     return 0.15 if dies else 0.4
 
 
-def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
-    """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1]."""
+def playout(h, p, pol, horizon=None, board=0.0, deny=1.0, value=None):
+    """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1].
+    value: (net, mix) to blend the value network's win chance into the score of an unfinished game."""
     h.policies = [pol, pol]
     start = h.turn
     try:
@@ -157,17 +160,23 @@ def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
             h.take_turn()
     except GameOver:
         pass
-    return score(h, p, board, deny)
+    return score(h, p, board, deny, value)
 
 
-def score(h, p, board=0.0, deny=1.0):
-    """deny: weight of the opponent's lore (and board lore) against p's own; above 1 = keep their lore low."""
+def score(h, p, board=0.0, deny=1.0, value=None):
+    """deny: weight of the opponent's lore (and board lore) against p's own; above 1 = keep their lore low.
+    value: (net, mix): mix of the value network's win chance (lorcana/valuenet.py) blended with the lore formula
+    (AlphaGo mixed its value network and its playout results half and half)."""
     if h.ended:
         return 0.5 if h.winner is None else (1.0 if h.winner == p else 0.0)
     lead = h.players[p].lore - deny * h.players[1 - p].lore
     if board:
         lead += board * (board_lore(h, p) - deny * board_lore(h, 1 - p))
-    return 0.5 + 0.5 * math.tanh(lead / 6.0)
+    s = 0.5 + 0.5 * math.tanh(lead / 6.0)
+    if value is not None:
+        net, mix = value
+        s = (1.0 - mix) * s + mix * net(h, p)
+    return s
 
 
 def board_lore(h, q):
@@ -186,11 +195,17 @@ class MCTSPolicy:
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
-                 deny=1.0, my_weights=None, root_bonus=None, **_ignored):
+                 deny=1.0, my_weights=None, root_bonus=None, value=None, vmix=0.5, **_ignored):
         # "deny lore" style: deny > 1 weighs the opponent's lore more than its own; my_weights changes only
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
         self.deny = deny
+        # value network (lorcana/valuenet.py): value=True (lorcana/value_net.json) or a weights path; vmix is
+        # its share of the score at the end of a playout. None = the lore formula only (the original Megatron)
+        self.value = None
+        if value:
+            from . import valuenet
+            self.value = (valuenet.get(None if value is True else value), vmix)
         self.my_w = dict(PLAYOUT_W, **my_weights) if my_weights else None
         self.root_bonus = root_bonus or {}
         self.mull = mull   # "duels-hand" (default) | "duels" (real players' keeps, per card) | "playouts" | "duels+playouts" (adds that hand as a candidate)
@@ -296,7 +311,7 @@ class MCTSPolicy:
             return score(h, p, self.board, self.deny), rec
         finally:
             pol.record = None
-        return playout(h, p, pol, self.horizon, self.board, self.deny), rec
+        return playout(h, p, pol, self.horizon, self.board, self.deny, self.value), rec
 
     # --------------------------------------------------------------- choices inside effects
     def choose(self, g, p, kind, options, info):
@@ -378,7 +393,7 @@ class MCTSPolicy:
                     h.c(u).zone = "hand"
                 rehide(h, p, rng)
                 v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None),
-                             self.horizon, self.board, self.deny)
+                             self.horizon, self.board, self.deny, self.value)
             self.stats["playouts"] += len(seeds)
             if v > best_v:
                 best, best_v = back, v
