@@ -161,3 +161,23 @@ def test_undone_move_is_dropped(tmp_path):
     _, decisions = _build(path)
     assert [d["action"]["kind"] for d in decisions] == ["quest"]
     assert decisions[0]["sim_check"] == "ok"
+
+
+def test_history_queue_and_apply():
+    from tools.human_games import history_queue, apply_history, queue_ok
+    assert history_queue({"season_name": "Core BO1 - Set 14", "queue_id": "core-bo1", "match_format": "bo1"}) == "S14-BO1"
+    assert history_queue({"season_name": "Core BO3 - Set 14", "queue_id": "core-bo3", "match_format": "bo3"}) == "S14-BO3"
+    assert history_queue({"queue_id": "quick-play-core-set14"}) == "S14-QP"
+    assert history_queue({"season_name": "Infinity BO1 - Set 14", "queue_id": "infinity-bo1"}) == "infinity-bo1"
+    # queue_name says Set 14 even for older seasons: only season_name counts
+    assert history_queue({"season_name": "Core BO1 - Set 13", "queue_name": "Core Set 14 BO1", "queue_id": "core-bo1"}) == "core-bo1"
+    assert queue_ok("S14-QP", "s14") and not queue_ok("core-bo1", "S14") and not queue_ok(None, "S14") and queue_ok(None, "")
+    rec = {"first": 0, "players": [{"seat": 0, "focus": True, "me": True}, {"seat": 1, "focus": False, "me": False}]}
+    h = {"season_name": "Core BO1 - Set 14", "queue_id": "core-bo1", "match_format": "bo1", "your_player": 2,
+         "went_first": False, "mmr_before": 1707, "opp_mmr_before": 1651, "your_deck_colors": "Amber/Emerald",
+         "opp_deck_colors": "Amber/Amethyst", "your_decklist": [{"cardId": "10-231", "count": 4}], "ranked": True}
+    apply_history(rec, h)
+    assert rec["queue"] == "S14-BO1" and rec["first"] == 0 and rec["average_elo"] == 1679
+    assert rec["players"][1]["me"] and not rec["players"][0]["me"]
+    assert rec["players"][1]["rating"] == 1707 and rec["players"][0]["colors"] == "Amber/Amethyst"
+    assert rec["players"][1]["decklist"] == {"10-231": 4}

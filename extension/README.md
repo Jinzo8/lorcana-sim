@@ -100,7 +100,8 @@ games; the plain home page never navigates by itself.
 
 **Format:** Auto-watch only picks games whose duels.ink queue starts with the "format" box (default `S14`, Core
 Set 14: S14-BO1 / S14-BO3). Clear the box to watch any format. To build the dataset from S14 games only, run
-`python tools/human_games.py --queue S14`.
+`python tools/human_games.py --queue S14`. Downloaded replays (`data/replays/**`) get their format, first
+player and ratings from `match-history.json` there; S14 includes ranked BO1/BO3 and Core + Set 14 quick play (S14-QP).
 
 **Several games at once:** open a few spectate tabs (different games), or several `?autowatch` tabs, with Auto-watch on. Each tab claims the game
 it shows (shared through the extension's storage, renewed every minute, dropped 5 minutes after the tab closes or
