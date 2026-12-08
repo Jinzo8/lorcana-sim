@@ -217,6 +217,13 @@ Fixes (200 paired games each, `results/sim100-fixes/SUMMARY.md`):
 in the sim to find rules and mapping gaps. First run, 24 games: the sim matched duels.ink on 187 of 230 moves.
 Details: [results/human-games/FINDINGS.md](results/human-games/FINDINGS.md), format: `docs/live-game-logs.md`.
 
+## Deep macro study: 1,000 Bo3 matches, Megatron vs Optimus (2026-12-08)
+
+`python tools/deep_bo3.py --matches 1000 --out results/deep-bo3` (fresh random decks every match, loser goes first, full
+logs plus per-turn snapshots), `python analysis/deep_macro.py results/deep-bo3` for the report. Megatron 52.9% ± 3.1 of
+matches. Found that Optimus skipped on-board lethal in 23% of such turns (main now fixes this for both AIs with
+`lorcana/hardrules.py`, found independently in the logic review), plus lore-tempo, card-value and inking lessons: [results/deep-bo3/FINDINGS.md](results/deep-bo3/FINDINGS.md).
+
 ## Known gaps
 
 "Bag" triggers resolve immediately. (Items, locations and moving work; every Core card is implemented,
