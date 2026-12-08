@@ -198,10 +198,17 @@ Round log, rejected ideas and all data: [results/loop/LOG.md](results/loop/LOG.m
 (audited sim), `tools/refit_learned.py` (retrain the learned model on the AI's own games). The old AI:
 `results/loop/round0-config.json`.
 
+## Human games (2026-12-08)
+
+`python tools/human_games.py` turns the overlay's live game logs and duels.ink replays into one dataset
+(`data/human/`: a `human-game/v1` record per game and every move with its position) and replays each logged move
+in the sim to find rules and mapping gaps. First run, 24 games: the sim matched duels.ink on 187 of 230 moves.
+Details: [results/human-games/FINDINGS.md](results/human-games/FINDINGS.md), format: `docs/live-game-logs.md`.
+
 ## Known gaps
 
-Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.
-"Bag" triggers resolve immediately.
+"Bag" triggers resolve immediately. (Items, locations and moving work; every Core card is implemented,
+see `docs/card-coverage.md`.)
 
 ## Learned mulligan (default for the look-ahead AI)
 
@@ -237,6 +244,68 @@ playout quests are weighted by the lore they gain (`quest_lore`), and 0-lore que
 Old Megatron: `{"ai":"megatron","kw":{"ink_cap":null,"quest_lore":false,"hand_w":0,"zero_quest":true}}`. Results: `results/megatron-fix/`.
 Per-turn lessons script (hand, board, board lore, ink snapshots): `python analysis/timeline_lessons.py results/series-v2`.
 
+## Phase 1 testing tools (2026-12-08): decide faster, test wider
+
+From the AI improvement plan (research doc: https://claude.ai/artifact/9vaDXDBx5MwBek2uxuPGb9). Three tools that
+make each AI experiment cheaper and harder to fool, plus a small speed-up.
+
+**Sequential test (SPRT) in `h2h_all.py`.** `python h2h_all.py NEW OLD --sprt 0,3 --games 3000` plays paired blocks
+and stops as soon as the evidence picks between "NEW scores 50%" (no gain) and "NEW scores 53%" (+3 points), with 5%
+error rates (`--alpha`, `--beta`). It checks once per full rotation of deck pairings (36 blocks = 144 games with 8
+decks), so every decision rests on the same matchup mix. Simulated on blocks with the look-ahead AI's measured spread
+(`tools/sprt_check.py`):
+
+| True edge of NEW | Accepted | Average games | Fixed-size test with the same error rates |
+| --- | --- | --- | --- |
+| -1 point | 0.5% | 559 | 1,360 |
+| 0 | 3.2% | 841 | 1,360 |
+| +1.5 | 41% | 1,366 | 1,360 |
+| +3 | 94% | 880 | 1,360 |
+| +5 | 99.8% | 435 | 1,360 |
+
+**Position test bank (`tools/position_bank.py`).** Real decisions from Optimus self-play, each candidate move labelled
+by a deep search (12 re-dealt hands, one extra turn) as a chance to win. `score NEW OLD` has both AIs pick a move in
+every saved position and reports regret (win-% points lost per decision vs the teacher's best move), with a paired
+comparison. A screen in minutes before a head-to-head; it rewards thinking like Optimus, so confirm gains with `--sprt`.
+First bank: `results/bank/bank.pkl.gz`, 646 positions from 48 games across every deck (teacher: 8 re-dealt hands, one
+extra turn). Optimus loses 0.68 ± 0.21 win-% points per decision and picks the teacher's move 80% of the time; greedy
+loses 1.09 ± 0.27 and matches 73%. Paired: Optimus better by 0.41 ± 0.20, so the bank separates a known gap.
+
+**League (`tools/league.py`).** A pool of AI versions (current Optimus, round 0 Optimus, current and pre-fix Megatron,
+greedy), paired games between every pair, and one Bradley-Terry rating each (Elo scale, greedy = 0, bootstrap
+intervals over blocks). `add NAME CONFIG` then `play --player NAME` rates a new version against everything.
+Games: `results/league/games.jsonl`.
+
+**Faster evaluation.** `evaluate()` now hands the lore values, willpower and attacker lists it already computed to the
+learned model's features instead of computing them again. Same games, move for move (checked on 4 seeded
+games), about 9% less time per Optimus game (6 games: 84.8 s vs 93.4 s).
+
+## Phases 2 to 4 (2026-12-08): built, measured, all off by default
+
+Every option below is in the code and tested; none beat the current AI yet, so the defaults are unchanged.
+Outputs: `results/phase-tests/`.
+
+| Piece | Where | Result |
+| --- | --- | --- |
+| Whole-turn planner: beam search over this turn's action sequences, plans judged by rollouts, plan reused while the game goes as expected | `lorcana/planner.py`, `LookaheadPolicy(beam=6)` | Position bank: regret 0.97 vs Optimus 0.68 (worse by 0.29 ± 0.17). Not head-to-head tested. |
+| Sequential-halving root for Megatron (the Gumbel AlphaZero root, without a prior) | `MCTSPolicy(root="halving")`, optional `prior` / `prior_file` | 150 playouts vs default Megatron: 47.5% ± 4.4 after 244 paired games, leaning worse (stopped before SPRT decided) |
+| Metagame: matchup matrix, Nash deck mix, best deck vs an expected field | `analysis/metagame.py` | From the 600 Bo3 matches: Amber/Steel 65.9% vs an even field, the Nash mix is 100% Amber/Steel |
+| Value net: numpy MLP over the learned model's features + race clocks + a learned weight per (zone, card) | `lorcana/encode.py`, `lorcana/nets.py`, `lorcana/value_net_cards.json`, `w: {value_blend}` | Held-out games: calls the winner **85.2%** vs 77.1% for the current logistic model (log loss 0.321 vs 0.475). Playing with it instead of the logistic model: **45.8% ± 4.6, SPRT rejected** after 144 games. Bank: no difference. |
+| Policy net: linear softmax over legal moves (kind, card, target, greedy gain) | `lorcana/policy_net.json`, `LookaheadPolicy(policy_file=...)`; rules-only version for Megatron | Matches Optimus's move 61% of the time, below greedy's own pick (71%). Not used. |
+| Data and training | `tools/gen_data.py` (resumable), `tools/train_nets.py` | 20,000 greedy games (2.5M positions, every 8th used) + 240 Optimus games (13k decisions) |
+| Expert iteration loop: self-play with the champion, retrain both nets, SPRT gate, add winners to the league | `tools/expert_iter.py` | Built, not run yet (each generation is hours of compute) |
+
+What this says: the value net is the round 5 lesson again, much stronger. It predicts the winner far better and
+still plays worse, because it learns from final results of mostly greedy games: it judges positions the way they
+turn out under greedy play, not under good play. The next step is search-backed targets (label positions with
+deep-search values, as the position bank does, and include the positions search compares but doesn't choose),
+then run `tools/expert_iter.py`. Not done yet: hand reading by policy likelihood (needs a better policy net), ISMCTS,
+deck search, a faster engine core, league games (the tool works; a full run is ~2 CPU-hours).
+
+Note for cloud runs: background jobs stop when the session goes idle, so long runs here are resumable:
+`h2h_all.py --sprt ... --out f.jsonl` continues from `f.jsonl.partial`, and the bank build and data generation skip
+finished parts.
+
 ## Combat upgrades (2026-12-08, default for both AIs)
 
 From a study of 2,057 challenges in the series logs (`analysis/combat_logs.py`): questers got challenged off the
@@ -250,3 +319,35 @@ with more clean kills won 69% of games (more trades: 48%).
   Off: `{"kw": {"combat": {}}}`.
 - Megatron playouts take clean kills 3x more often (`kill_boost`), so its search sees exposed questers get punished. 53.8% ± 5.1 (240).
 - Rules: a challenger must pick any challengeable Bodyguard (also ready ones, when it can challenge ready characters).
+
+## TCG dynamics: what chess, go and poker don't have (2026-12-08)
+
+From a comparison of Lorcana with chess, go and poker (hidden information, variance, metagame, tempo, bluffing,
+search). Built without new head-to-head runs (Hayden's call). Default on: P1, P2, P3, P4, P9. The rest are opt-in;
+`LookaheadPolicy(tcg=True)` turns them all on, `tcg=False` turns every one off.
+
+| # | What | Where | Default |
+| --- | --- | --- | --- |
+| P1 | Cards inked from hand are public (CR 4.2.1.1: revealed before going face down) and count as seen for deck ID; cards inked by an effect stay hidden (4.2.3.2) | `engine.py` (`revealed_ink`), `opponent.py` | on |
+| P2 | Megatron guesses the opponent's list from what it has seen instead of re-dealing from their real 60 cards | `mcts.py` `rehide` (`peek=True` = old) | on |
+| P3 | Bayesian hand read for both AIs: unspent ink, a turn without inking, keeping all 7 | `opponent.py` `hand_weight` (`opp_model`, Megatron `read`) | on |
+| P4 | Near the end, rank moves by chance to win (`endgame_winprob` 25); in a match, behind = look further and take variance | `ai.py` `match_mode` | on |
+| P5 | Opponent style pool in rollouts (self, racer, control, holder, human), weighted by how the opponent has played | `lorcana/styles.py` (`styles="pool"`) | opt-in |
+| P6 | Information cost of inking: a card that pins down our deck, or a copy of one we hold, is kept back | `ai.py` `info_cost` (`hide_info`) | opt-in |
+| P7 | Best-response reply: the opponent's turn in rollouts searches its top `reply_k` moves | `ai.py` `ReplyPolicy` | opt-in (2-3x slower) |
+| P8 | Metagame: matchup matrix, Nash mix over decks, meta-share prior, off-list ("open world") decks, card-swap deck tuning | `tools/meta.py`, `tools/deck_tune.py`, `opponent.py` | prior on if `data/meta_share.json` exists |
+| P9 | Bo3: the loser of a game chooses play or draw by the going-first edge (`data/play_draw.json`) | `match.py` (`--loser-first` = old) | on |
+| P10 | Tournament rounds: clock in turns, turn 0 + 5 turns, unfinished game = draw (Swiss), match points 3/1/0 | `match.py --swiss` / `--single-elim` | opt-in |
+| P11 | Matchup-aware card values (win points with the card in the first 10 cards), used when picking what to ink | `lorcana/card_values.py`, `tools/card_values.py` (`card_values`) | opt-in |
+| P12 | Human opponent model fitted from the overlay's duels.ink logs; adds a "human" style to P5 | `tools/human_model.py` | needs logs |
+| P13 | League testing: a change vs today's Optimus, round 0 Optimus, Megatron and the style bots | `tools/league.py` | tool |
+| P14 | Multi-turn combo planner: chance to assemble Circle of Life / Malicious lines from the deck that's left | `lorcana/planner.py` (`planner`) | opt-in |
+
+```
+python h2h_all.py '{"kw":{"tcg":true}}' optimus --games 400        # every addition on vs today's defaults
+python tools/league.py '{"ai":"optimus","kw":{"tcg":true}}'          # P13
+python tools/meta.py --games 40                                       # P8/P9: matrix, Nash mix, play/draw table
+python tools/deck_tune.py --deck porfiry --rounds 5                   # P8: card swaps
+python tools/human_model.py                                           # P12, after playing with the overlay
+python match.py --pairs porfiry:amber-steel-worlds --matches 20 --swiss --out results/bo3/swiss.jsonl   # P10
+```
