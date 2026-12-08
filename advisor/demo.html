@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Lorcana advisor test page</title>
-<style>body{font:14px system-ui;background:#111;color:#ddd;padding:20px} button{margin:4px}</style></head>
+<style>body{font:14px system-ui;background:#111;color:#ddd;padding:20px} button{margin:4px}
+  #hand{display:flex;gap:10px;margin:40px 0 20px;flex-wrap:wrap} #hand img{width:150px;height:210px}
+  .zone{display:flex;gap:8px;align-items:center;margin:8px 0} .zone img{width:90px;height:126px}
+  .pile{width:90px;height:126px;border:2px dashed #667;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#aab;font-size:12px;text-align:center}
+  .side{padding:8px;border:1px solid #333;border-radius:8px;margin:8px 0}</style></head>
 <body>
 <h2>Lorcana advisor test page</h2>
 <p>With the extension loaded and <code>python -m advisor.server</code> running, the overlay should appear
 top-right. The buttons feed it a sample position from a sim game.</p>
 <button id="frame">Send as a made-up game frame (tests the generic reader)</button>
 <button id="direct">Send in the advisor's own format</button>
+<button id="mull">Mulligan with card pictures (tests the on-card badges)</button>
+<button id="board">Mid-game board with card pictures (tests the hover info)</button>
+<div id="hand"></div>
+<div id="board-area"></div>
 <pre id="out"></pre>
 <script>
 async function sample() { return (await fetch("/demo-state.json")).json(); }
@@ -30,6 +38,33 @@ document.getElementById("frame").onclick = async () => {
 document.getElementById("direct").onclick = async () => {
   const s = await sample();
   window.postMessage({ __lorcanaAdvisorState: s }, "*");
+};
+// A duels.ink-style snapshot at your mulligan, sent the way the live socket would, with the hand drawn
+// on this page like a game board, so the overlay can put its Keep / Put back badges on the cards.
+let mullSeed = 3, boardSeed = 5;
+// A mid-game snapshot from a sim game, drawn as a simple board (opponent on top, you below) with
+// deck and discard piles, so hovering cards and piles shows the overlay's hover info.
+document.getElementById("board").onclick = async () => {
+  const snap = await (await fetch("/demo-board.json?seed=" + boardSeed++)).json();
+  const img = (c) => `<img src="${c.imageUrl}" alt="">`;
+  const side = (p, who, hand) => `<div class="side ${who}-side">
+    <div class="zone"><div class="pile deck" title="${who} deck">Deck<br>${p.deckCount}</div>
+      <div class="pile discard" title="${who} discard">Discard<br>${(p.discard || []).length}</div>
+      ${(p.field || []).concat(p.items || []).map(img).join("")}</div>
+    ${hand ? `<div class="zone">${hand.map(img).join("")}</div>` : `<div class="zone muted">${p.handCount} cards in hand</div>`}</div>`;
+  document.getElementById("hand").innerHTML = "";
+  document.getElementById("board-area").innerHTML = side(snap.opponent, "opponent", null) + side(snap.myPlayer, "my", snap.myPlayer.hand);
+  const text = JSON.stringify(["gameState", snap]);
+  document.getElementById("out").textContent = text.slice(0, 2000);
+  window.postMessage({ __lorcanaAdvisorFrame: { dir: "in", url: "wss://demo", t: Date.now(), text } }, "*");
+};
+document.getElementById("mull").onclick = async () => {
+  const snap = await (await fetch("/demo-mulligan.json?seed=" + mullSeed++)).json();
+  document.getElementById("hand").innerHTML = snap.myPlayer.hand.map((c) =>
+    `<img src="${c.imageUrl}" alt="">`).join("");
+  const text = JSON.stringify(["gameState", snap]);
+  document.getElementById("out").textContent = text.slice(0, 2000);
+  window.postMessage({ __lorcanaAdvisorFrame: { dir: "in", url: "wss://demo", t: Date.now(), text } }, "*");
 };
 </script>
 </body></html>

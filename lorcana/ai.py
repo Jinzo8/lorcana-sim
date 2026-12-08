@@ -88,7 +88,7 @@ GARGOYLE_ENABLERS = {"Demona - Imperious Spellcaster", "Goliath - Transformed Wa
 
 
 def _nm(g, u):
-    return g.c(u).d.full_name
+    return g.cr(u).d.full_name   # read-only: cr() skips the copy-on-write copy
 
 
 def _act_name(g, a):
@@ -341,20 +341,24 @@ def evaluate(g, p, mover=None):
     k_lore = W["c_lore"] + W["lore_h"] * h
     c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
     cards = g.cards
+    # numbers the learned model's features need again (learned_blend): computed once, shared through `cache`
+    wps = {}
+    atks = {}
     if not we_move:
         atk = None
         threat_mult = W["threat_ahead"] if ahead else W["threat_behind"]
         for u, lv in zip(mine, lv_me):
             c = cards[u]
             d = c.d
-            remaining = g.willpower(u) - c.damage
+            wp = wps[u] = g.willpower(u)
+            remaining = wp - c.damage
             kl = k_lore * lv
             if kc_me:   # high-water mark: lore from a character most of their deck can banish is less certain
                 kl *= 1.0 - hwm * kc_me[min(max(remaining, 0), len(kc_me) - 1)]
             v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
             if c.exerted:
                 if atk is None:
-                    atk = _attackers(g, o)
+                    atk = atks[o] = _attackers(g, o)
                 if threatened(g, u, remaining, atk):
                     v *= threat_mult
             s += v
@@ -364,7 +368,8 @@ def evaluate(g, p, mover=None):
         for u, lv in zip(mine, lv_me):
             c = cards[u]
             d = c.d
-            remaining = g.willpower(u) - c.damage
+            wp = wps[u] = g.willpower(u)
+            remaining = wp - c.damage
             kl = k_lore * lv
             if kc_me:
                 kl *= 1.0 - hwm * kc_me[min(max(remaining, 0), len(kc_me) - 1)]
@@ -395,14 +400,15 @@ def evaluate(g, p, mover=None):
     for u, lv in zip(theirs, lv_op):
         c = cards[u]
         d = c.d
-        remaining = g.willpower(u) - c.damage
+        wp = wps[u] = g.willpower(u)
+        remaining = wp - c.damage
         kl = k_lore * lv
         if kc_op:
             kl *= 1.0 - hwm * kc_op[min(max(remaining, 0), len(kc_op) - 1)]
         v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
         if opp_threat and c.exerted:
             if atk is None:
-                atk = _attackers(g, p)
+                atk = atks[p] = _attackers(g, p)
             if threatened(g, u, remaining, atk):
                 v *= opp_threat
         if c.def_id == "11-195" and "extra_layers" not in c.used:   # Lilo Bundled Up shield still up
@@ -437,11 +443,23 @@ def evaluate(g, p, mover=None):
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
                              - stone_by_day_penalty(g, p) + opp_mult * stone_by_day_penalty(g, o))
+    if W.get("value_blend"):
+        # phase 3 value net with card features (lorcana/nets.py, tools/train_nets.py), added like the learned model
+        from .nets import load as load_net
+        s += W["value_blend"] * 10.0 * load_net(_net_path(W.get("value_file", "value_net_cards.json"))).logit(g, p)
     if W.get("learned_blend"):
         # add the learned win-chance model (lorcana/learned.py, logit scaled like evaluate_learned) as one more term
         from .learned import win_logit
-        s += W["learned_blend"] * 10.0 * win_logit(g, p, W.get("learned_file"))
+        lvs = dict(zip(mine, lv_me))
+        lvs.update(zip(theirs, lv_op))
+        s += W["learned_blend"] * 10.0 * win_logit(g, p, W.get("learned_file"),
+                                                   cache={"lv": lvs, "wp": wps, "atk": atks})
     return s
+
+
+def _net_path(name):
+    """A net file name: absolute, relative to the working directory, or next to this module (lorcana/)."""
+    return name if _os.path.isabs(name) or _os.path.exists(name) else _os.path.join(_os.path.dirname(__file__), name)
 
 
 # --------------------------------------------------------------- combo planning
@@ -1287,9 +1305,14 @@ class LookaheadPolicy(GreedyPolicy):
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
+                 beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None):
         super().__init__(seed, w, feat)
+        self.policy_file = policy_file   # phase 3 policy net: picks the top_k moves to look ahead on instead of the one-step score
+        self.beam, self.beam_k, self.beam_depth, self.beam_plans = beam, beam_k, beam_depth, beam_plans   # whole-turn planner (lorcana/planner.py)
+        self._plan = None
+        self.plan_stats = {"searched": 0, "reused": 0}
         # MTG-strategy ideas (lorcana/strategy.py, doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False = all off
         #   role      Who's the beatdown: shift weights toward control or racing by matchup inevitability
         #   stage     tempo early, cards late: ink worth a lot up to 5, cards in hand worth more after
@@ -1389,6 +1412,14 @@ class LookaheadPolicy(GreedyPolicy):
             if a is not None:
                 return a
         scored = sorted(((self.score_action(g, p, a), i, a) for i, a in enumerate(cands)), reverse=True)
+        if self.policy_file:
+            from .nets import load as load_net
+            net = load_net(_net_path(self.policy_file))
+            base = evaluate(g, p)
+            acts = [a for _, _, a in scored]
+            z = net.scores(g, p, acts, [sc - base for sc, _, _ in scored])
+            pri = sorted(range(len(acts)), key=lambda j: -z[j])
+            scored = [scored[j] for j in pri]   # same entries, ranked by the policy net
         top = [a for _, _, a in scored[:self.top_k]]
         if self.all_challenges:
             # challenges often pay off only later (popping a shield, removing a quester), which
@@ -1424,6 +1455,9 @@ class LookaheadPolicy(GreedyPolicy):
             # races to 20 are decided a turn later: see whether we (or they) get there next time round
             self._horizon += self.endgame_turns
         seeds = [self.rng.random() for _ in range(n_s + self.adaptive)]
+        if self.beam:
+            from .planner import choose as plan_choose
+            return plan_choose(self, g, p, actions, n_s, seeds)
         totals = {}
         for k, a in enumerate(top):
             totals[k] = [self.rollout(g, p, a, seeds[s] if self.crn else None) for s in range(n_s)]

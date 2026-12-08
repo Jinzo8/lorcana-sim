@@ -244,6 +244,68 @@ playout quests are weighted by the lore they gain (`quest_lore`), and 0-lore que
 Old Megatron: `{"ai":"megatron","kw":{"ink_cap":null,"quest_lore":false,"hand_w":0,"zero_quest":true}}`. Results: `results/megatron-fix/`.
 Per-turn lessons script (hand, board, board lore, ink snapshots): `python analysis/timeline_lessons.py results/series-v2`.
 
+## Phase 1 testing tools (2026-12-08): decide faster, test wider
+
+From the AI improvement plan (research doc: https://claude.ai/artifact/9vaDXDBx5MwBek2uxuPGb9). Three tools that
+make each AI experiment cheaper and harder to fool, plus a small speed-up.
+
+**Sequential test (SPRT) in `h2h_all.py`.** `python h2h_all.py NEW OLD --sprt 0,3 --games 3000` plays paired blocks
+and stops as soon as the evidence picks between "NEW scores 50%" (no gain) and "NEW scores 53%" (+3 points), with 5%
+error rates (`--alpha`, `--beta`). It checks once per full rotation of deck pairings (36 blocks = 144 games with 8
+decks), so every decision rests on the same matchup mix. Simulated on blocks with the look-ahead AI's measured spread
+(`tools/sprt_check.py`):
+
+| True edge of NEW | Accepted | Average games | Fixed-size test with the same error rates |
+| --- | --- | --- | --- |
+| -1 point | 0.5% | 559 | 1,360 |
+| 0 | 3.2% | 841 | 1,360 |
+| +1.5 | 41% | 1,366 | 1,360 |
+| +3 | 94% | 880 | 1,360 |
+| +5 | 99.8% | 435 | 1,360 |
+
+**Position test bank (`tools/position_bank.py`).** Real decisions from Optimus self-play, each candidate move labelled
+by a deep search (12 re-dealt hands, one extra turn) as a chance to win. `score NEW OLD` has both AIs pick a move in
+every saved position and reports regret (win-% points lost per decision vs the teacher's best move), with a paired
+comparison. A screen in minutes before a head-to-head; it rewards thinking like Optimus, so confirm gains with `--sprt`.
+First bank: `results/bank/bank.pkl.gz`, 646 positions from 48 games across every deck (teacher: 8 re-dealt hands, one
+extra turn). Optimus loses 0.68 ± 0.21 win-% points per decision and picks the teacher's move 80% of the time; greedy
+loses 1.09 ± 0.27 and matches 73%. Paired: Optimus better by 0.41 ± 0.20, so the bank separates a known gap.
+
+**League (`tools/league.py`).** A pool of AI versions (current Optimus, round 0 Optimus, current and pre-fix Megatron,
+greedy), paired games between every pair, and one Bradley-Terry rating each (Elo scale, greedy = 0, bootstrap
+intervals over blocks). `add NAME CONFIG` then `play --player NAME` rates a new version against everything.
+Games: `results/league/games.jsonl`.
+
+**Faster evaluation.** `evaluate()` now hands the lore values, willpower and attacker lists it already computed to the
+learned model's features instead of computing them again. Same games, move for move (checked on 4 seeded
+games), about 9% less time per Optimus game (6 games: 84.8 s vs 93.4 s).
+
+## Phases 2 to 4 (2026-12-08): built, measured, all off by default
+
+Every option below is in the code and tested; none beat the current AI yet, so the defaults are unchanged.
+Outputs: `results/phase-tests/`.
+
+| Piece | Where | Result |
+| --- | --- | --- |
+| Whole-turn planner: beam search over this turn's action sequences, plans judged by rollouts, plan reused while the game goes as expected | `lorcana/planner.py`, `LookaheadPolicy(beam=6)` | Position bank: regret 0.97 vs Optimus 0.68 (worse by 0.29 ± 0.17). Not head-to-head tested. |
+| Sequential-halving root for Megatron (the Gumbel AlphaZero root, without a prior) | `MCTSPolicy(root="halving")`, optional `prior` / `prior_file` | 150 playouts vs default Megatron: 47.5% ± 4.4 after 244 paired games, leaning worse (stopped before SPRT decided) |
+| Metagame: matchup matrix, Nash deck mix, best deck vs an expected field | `analysis/metagame.py` | From the 600 Bo3 matches: Amber/Steel 65.9% vs an even field, the Nash mix is 100% Amber/Steel |
+| Value net: numpy MLP over the learned model's features + race clocks + a learned weight per (zone, card) | `lorcana/encode.py`, `lorcana/nets.py`, `lorcana/value_net_cards.json`, `w: {value_blend}` | Held-out games: calls the winner **85.2%** vs 77.1% for the current logistic model (log loss 0.321 vs 0.475). Playing with it instead of the logistic model: **45.8% ± 4.6, SPRT rejected** after 144 games. Bank: no difference. |
+| Policy net: linear softmax over legal moves (kind, card, target, greedy gain) | `lorcana/policy_net.json`, `LookaheadPolicy(policy_file=...)`; rules-only version for Megatron | Matches Optimus's move 61% of the time, below greedy's own pick (71%). Not used. |
+| Data and training | `tools/gen_data.py` (resumable), `tools/train_nets.py` | 20,000 greedy games (2.5M positions, every 8th used) + 240 Optimus games (13k decisions) |
+| Expert iteration loop: self-play with the champion, retrain both nets, SPRT gate, add winners to the league | `tools/expert_iter.py` | Built, not run yet (each generation is hours of compute) |
+
+What this says: the value net is the round 5 lesson again, much stronger. It predicts the winner far better and
+still plays worse, because it learns from final results of mostly greedy games: it judges positions the way they
+turn out under greedy play, not under good play. The next step is search-backed targets (label positions with
+deep-search values, as the position bank does, and include the positions search compares but doesn't choose),
+then run `tools/expert_iter.py`. Not done yet: hand reading by policy likelihood (needs a better policy net), ISMCTS,
+deck search, a faster engine core, league games (the tool works; a full run is ~2 CPU-hours).
+
+Note for cloud runs: background jobs stop when the session goes idle, so long runs here are resumable:
+`h2h_all.py --sprt ... --out f.jsonl` continues from `f.jsonl.partial`, and the bank build and data generation skip
+finished parts.
+
 ## Combat upgrades (2026-12-08, default for both AIs)
 
 From a study of 2,057 challenges in the series logs (`analysis/combat_logs.py`): questers got challenged off the
