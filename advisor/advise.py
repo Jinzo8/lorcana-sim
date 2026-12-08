@@ -195,7 +195,7 @@ def advise(state, ai=None, plan_steps=12, seed=1):
         out["best"] = {"kind": "mulligan",
                        "text": ("Keep all 7" if not back else
                                 f"Put back {len(back)}: " + ", ".join(g.name(u) for u in back))}
-        out["mulligan_detail"] = _mulligan_detail(g, me, hand, back, info)
+        out["mulligan_detail"] = _mulligan_detail(g, me, hand, back, info, refs)
         out["thinking"] = mulligan_thinking(g, me, [g.c(u).def_id for u in hand], my_deck, state.get("opp_deck"), info)
         out["matchup_tips"] = matchup_tips(my_deck, state.get("opp_deck"), "mulligan", (info or {}).get("weights"), g, me)
         out["ms"] = int((time.time() - t0) * 1000)
@@ -326,8 +326,10 @@ def _card_reason(d, keep, delta, weight, first):
     return "; ".join(bits)
 
 
-def _mulligan_detail(g, me, hand, back, info):
-    """Per-card keep/put-back with reasons, and the next-best mulligan choices with win chances."""
+def _mulligan_detail(g, me, hand, back, info, refs=None):
+    """Per-card keep/put-back with reasons, and the next-best mulligan choices with win chances.
+    Each card carries the page's instance id ("ref"), so the overlay can badge that card on screen,
+    and "delta": the win-chance change (percentage points) from putting back only that card."""
     first = g.first == me
     weights = (info or {}).get("weights") or {}
     solo = (info or {}).get("solo")
@@ -335,8 +337,10 @@ def _mulligan_detail(g, me, hand, back, info):
     for i, u in enumerate(hand):
         c = g.c(u)
         keep = u not in back
-        cards.append({"id": c.def_id, "name": g.name(u), "keep": keep,
-                      "reason": _card_reason(c.d, keep, solo[i] if solo else None, weights.get(c.def_id), first)})
+        delta = solo[i] if solo else None
+        cards.append({"id": c.def_id, "name": g.name(u), "keep": keep, "ref": (refs or {}).get(u),
+                      "delta": None if delta is None else round(delta * 100, 1),
+                      "reason": _card_reason(c.d, keep, delta, weights.get(c.def_id), first)})
     out = {"cards": cards, "going_first": first, "source": "learned model" if info else "simple rule"}
     if info:
         out["keep_all_pct"] = round(info["keep_prob"] * 100, 1)

@@ -27,7 +27,9 @@ Open a game on duels.ink. The overlay (top right, drag it by its title) shows:
 - "Other options" with the score of each alternative;
 - a warning when the game has cards the sim doesn't know yet (they're played as plain stand-ins);
 - during your mulligan, a keep / put back call for every card with the numbers behind it, and the
-  next-best mulligan choices with their estimated win chance;
+  next-best mulligan choices with their estimated win chance. The same call is also shown as a green
+  **Keep** or red **Put back** badge on each card of your hand on the page, with the win-chance change
+  from putting back only that card (turn off under Settings; try it with the third button on /demo);
 - **What I'm thinking**: the AI's live reasoning for this position (lethal-on-board checks, rollout scores of its
   pick vs the runner-up, what its line leaves exposed, their questers, what they may play next);
 - **Matchup tips**: what the sims already learned about your deck and this matchup (from

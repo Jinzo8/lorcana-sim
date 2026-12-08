@@ -7,7 +7,7 @@
   const tracker = new A.Tracker();
   const frames = [];          // capture buffer (for mapping duels.ink's format)
   const MAX_FRAMES = 20000;
-  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true };
+  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, badges: true };
   let flagOpen = false, flagNote = "", flagMsg = "";
   let lastState = null, lastKey = "", lastAdviceKey = "", gameId = null, busy = false, advice = null, error = "";
   let decks = [];
@@ -114,6 +114,99 @@
     document.documentElement.appendChild(a); a.click(); a.remove();
   }
 
+
+  // ---------------------------------------------------------------- mulligan badges
+  // During your mulligan, a Keep / Put back badge sits on each card of your hand on the page itself.
+  // duels.ink's page layout is not documented, so each hand card (by its instanceId from the game
+  // data) is found on screen by, in order: an element carrying the instanceId in a data attribute,
+  // an <img> showing that card's picture (or with the card's name as alt text), or an element whose
+  // inline style uses the picture. Copies of the same card are matched left to right. The badges
+  // layer ignores the mouse, so it never gets in the way of clicking the cards.
+  let badgeHost, badgeShadow, badgeTimer, badgeHtml = "", badgeFound = null;
+
+  const picKey = (u) => {
+    try { return new URL(u, location.href).pathname.split("/").filter(Boolean).slice(-2).join("/").toLowerCase(); }
+    catch (e) { return ""; }
+  };
+  const onScreen = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width >= 24 && r.height >= 24 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth ? r : null;
+  };
+
+  function badgeCards() {
+    const md = advice && advice.mulligan_detail;
+    if (!settings.badges || !md || !md.cards || !lastState || lastState.phase !== "mulligan") return null;
+    return md.cards;
+  }
+
+  function findCardOnPage(card, used) {
+    const hand = (lastState && lastState.duels && lastState.duels.myPlayer && lastState.duels.myPlayer.hand) || [];
+    const hc = hand.find((h) => h && card.ref != null && h.instanceId === card.ref) || {};
+    let found = [];
+    if (card.ref != null) {
+      for (const a of ["data-instance-id", "data-instanceid", "data-card-instance-id", "data-card-id", "data-id", "id"]) {
+        try { found.push(...document.querySelectorAll(`[${a}="${CSS.escape(String(card.ref))}"]`)); } catch (e) { /* bad selector */ }
+      }
+    }
+    const pics = [hc.imageUrl, hc.imageSmallUrl].filter(Boolean).map(picKey).filter(Boolean);
+    const names = [hc.fullName, hc.name, card.name].filter(Boolean).map((n) => String(n).toLowerCase());
+    if (!found.length) {
+      for (const img of document.images) {
+        const k = picKey(img.currentSrc || img.src);
+        if ((k && pics.includes(k)) || (img.alt && names.includes(img.alt.toLowerCase()))) found.push(img);
+      }
+    }
+    if (!found.length) {
+      for (const k of pics) {
+        try { found.push(...document.querySelectorAll(`[style*="${CSS.escape(k)}"]`)); } catch (e) { /* bad selector */ }
+      }
+    }
+    found = found.filter((el) => !used.has(el)).map((el) => [el, onScreen(el)]).filter((x) => x[1]);
+    found.sort((a, b) => a[1].left - b[1].left);
+    if (!found.length) return null;
+    used.add(found[0][0]);
+    return found[0][1];
+  }
+
+  function updateBadges() {
+    const cards = badgeCards();
+    if (!cards) {
+      badgeFound = null;
+      if (badgeTimer) { clearInterval(badgeTimer); badgeTimer = null; }
+      if (badgeHost) { badgeHost.remove(); badgeHost = null; badgeHtml = ""; }
+      return;
+    }
+    if (!badgeHost) {
+      badgeHost = document.createElement("div");
+      badgeHost.id = "lorcana-advisor-badges";
+      badgeHost.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147483646;";
+      badgeShadow = badgeHost.attachShadow({ mode: "open" });
+    }
+    if (badgeHost.parentNode !== hostParent()) hostParent().appendChild(badgeHost);
+    if (!badgeTimer) badgeTimer = setInterval(updateBadges, 300);   // follow the cards as the page moves them
+    const used = new Set();
+    let html = "", n = 0;
+    const dim = busy || adviceStale ? " stale" : "";
+    for (const c of cards) {
+      const r = findCardOnPage(c, used);
+      if (!r) continue;
+      n++;
+      const fs = Math.max(10, Math.min(16, r.width / 9));
+      const delta = c.delta == null ? "" : `<small>put back: ${c.delta > 0 ? "+" : ""}${Number(c.delta).toFixed(1)}%</small>`;
+      html += `<div class="b ${c.keep ? "keep" : "back"}${dim}" style="left:${Math.round(r.left + r.width / 2)}px;top:${Math.round(r.top + 6)}px;font-size:${fs.toFixed(1)}px">`
+        + `${c.keep ? "Keep" : "Put back"}${delta}</div>`;
+    }
+    if (badgeFound !== n) { badgeFound = n; renderSoon(); }
+    if (html === badgeHtml) return;
+    badgeHtml = html;
+    badgeShadow.innerHTML = `<style>
+  .b{position:fixed;transform:translateX(-50%);font:700 1em/1.15 system-ui,sans-serif;color:#fff;padding:.25em .6em;border-radius:999px;
+     text-align:center;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.85)}
+  .b small{display:block;font-weight:600;font-size:.72em;opacity:.9}
+  .keep{background:#2e7d32} .back{background:#c62828} .stale{opacity:.45}
+</style>${html}`;
+  }
+
   // ---------------------------------------------------------------- UI
   let host, shadow, renderTimer;
   const renderSoon = () => { clearTimeout(renderTimer); renderTimer = setTimeout(render, 500); };
@@ -122,7 +215,10 @@
   // In fullscreen only the fullscreen element (and its children) is drawn, so the panel has to
   // live inside it; otherwise it sits on <html> so page re-renders of <body> can't remove it.
   const hostParent = () => document.fullscreenElement || document.documentElement;
-  document.addEventListener("fullscreenchange", () => { if (host) hostParent().appendChild(host); });
+  document.addEventListener("fullscreenchange", () => {
+    if (host) hostParent().appendChild(host);
+    if (badgeHost) hostParent().appendChild(badgeHost);
+  });
 
   function ensureHost() {
     if (host && host.isConnected) { if (host.parentNode !== hostParent()) hostParent().appendChild(host); return true; }
@@ -177,6 +273,8 @@
       body += `<div class="best${stale}">${esc(advice.best?.text)}</div>`;
       const md = advice.mulligan_detail;
       if (md && md.cards) {
+        if (settings.badges && s && s.phase === "mulligan" && badgeFound === 0)
+          body += `<div class="muted">Couldn't find your cards on the page to badge them, so the calls are only listed here.</div>`;
         body += `<div class="lbl">Card by card (${md.going_first ? "you go first" : "you go second"})</div><table class="mull">${md.cards.map((c) =>
           `<tr><td class="${c.keep ? "keep" : "back"}">${c.keep ? "Keep" : "Put back"}</td><td><b>${esc(c.name)}</b><div class="why">${esc(c.reason)}</div></td></tr>`).join("")}</table>`;
         if (md.options && md.options.length) {
@@ -247,6 +345,7 @@
     <details><summary class="muted">Settings &amp; capture</summary>
       <div class="row"><label>My deck <select id="myDeck">${deckOptions(settings.myDeck)}</select></label></div>
       <div class="row"><label>Opponent <select id="oppDeck">${deckOptions(settings.oppDeck)}</select></label></div>
+      <div class="row"><label><input type="checkbox" id="badges" ${settings.badges ? "checked" : ""}> Keep / put back badges on the cards in my mulligan</label></div>
       <div class="row"><label>I am player <select id="me">${["auto", "0", "1"].map((v) => `<option ${String(settings.me) === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>
       <div class="row"><button class="b" id="cap">Save capture (${frames.length} frames)</button></div>
       <div class="muted">Advisory only: you make every move yourself.</div>
@@ -255,6 +354,7 @@
 </div>`;
     const $ = (id) => shadow.getElementById(id);
     shadow.querySelector(".box").scrollTop = scrollTop;
+    updateBadges();
     $("col").onclick = () => { settings.collapsed = !settings.collapsed; saveSettings(); render(); };
     const zoomBy = (d) => { settings.scale = Math.min(2, Math.max(0.8, Math.round(((settings.scale || 1) + d) * 100) / 100)); saveSettings(); render(); };
     $("smaller").onclick = () => zoomBy(-0.1);
@@ -282,6 +382,7 @@
     $("auto").onchange = (e) => { settings.auto = e.target.checked; saveSettings(); };
     $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); };
     $("oppDeck").onchange = (e) => { settings.oppDeck = e.target.value; saveSettings(); requestAdvice(true); };
+    $("badges").onchange = (e) => { settings.badges = e.target.checked; saveSettings(); updateBadges(); };
     $("me").onchange = (e) => { settings.me = e.target.value; saveSettings(); requestAdvice(true); };
     $("cap").onclick = downloadCapture;
   }

@@ -9,6 +9,7 @@ POST /flag     body: {"game_id", "note", "advice", "duels" or "state"} -> a "thi
 GET  /decks    known decklists
 GET  /health   "ok"
 GET  /demo     a test page that feeds a sample position to the extension's overlay
+GET  /demo-mulligan.json?seed=&deck=   a duels.ink-style mulligan snapshot for /demo (card pictures at /demo-card/<id>.svg)
 GET  /review   upload a duels.ink .replay.gz and see the AI's moves next to yours
 POST /review   body: .replay.gz bytes -> {"markdown": review}
 POST /advise also takes {"duels": <raw duels.ink snapshot>, "my_deck"?, "opp_deck"?}
@@ -22,6 +23,7 @@ import threading
 import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
 
 from lorcana.decks import DECKS
 
@@ -112,6 +114,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/demo-state.json":
             from .demo import sample_state
             return self._send(200, sample_state())
+        if self.path.startswith("/demo-mulligan.json"):
+            from .demo import sample_mulligan_snapshot
+            q = parse_qs(urlparse(self.path).query)
+            return self._send(200, sample_mulligan_snapshot(int((q.get("seed") or ["3"])[0]), (q.get("deck") or ["porfiry"])[0]))
+        if self.path.startswith("/demo-card/"):
+            from .demo import demo_card_svg
+            cid = os.path.basename(urlparse(self.path).path)[:-4] if self.path.endswith(".svg") else ""
+            return self._send(200, demo_card_svg(cid), "image/svg+xml")
         if self.path.startswith("/review"):
             with open(os.path.join(HERE, "review.html"), "rb") as f:
                 return self._send(200, f.read(), "text/html; charset=utf-8")
