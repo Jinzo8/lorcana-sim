@@ -59,7 +59,7 @@ class Probe(LookaheadPolicy):
 def one(i):
     block, k = divmod(i, 2)
     da, db = PAIRS[block % len(PAIRS)]
-    pols = [Probe(seed=i * 3 + 1), Probe(seed=i * 3 + 2)]
+    pols = [Probe(seed=i * 3 + 1, w=json.loads(A.w), **json.loads(A.kw)), Probe(seed=i * 3 + 2, w=json.loads(A.w), **json.loads(A.kw))]
     g = Game([DECKS[da], DECKS[db]], pols, seed=A.seed + block, first=k)
     g.deck_names = [da, db]
     g.play_game()
@@ -74,6 +74,8 @@ if __name__ == "__main__":
     ap.add_argument("--samples", type=int, default=6)
     ap.add_argument("--extra", type=int, default=1)
     ap.add_argument("--out", default="/tmp/teacher.jsonl")
+    ap.add_argument("--kw", default="{}", help="LookaheadPolicy options of the AI being checked")
+    ap.add_argument("--w", default="{}", help="evaluation weight overrides of the AI being checked")
     A = ap.parse_args()
     with mp.Pool() as p:
         recs = [r for rs in p.map(one, range(A.games), chunksize=1) for r in rs]

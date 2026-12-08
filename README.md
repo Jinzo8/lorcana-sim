@@ -142,6 +142,15 @@ The smarter search uses about 40% fewer playouts per move with no loss of streng
 with Amber/Steel (70%) and worst with Circle of Life (27 to 38%), whose combo plan random playouts rarely
 find. (On the old 5-deck pool, with Lilo & Stitch Songs, the first version scored 32.9% ± 5.3.)
 Results: `results/rival/`.
+## Megatron vs Optimus, 3,000 games (2026-12-07)
+
+Amber/Steel vs Detectives, the AIs swap decks every game, the loser goes first, Megatron first in game 1
+(`tools/mega_vs_opt.py`, 4 chains of 750). Megatron **47.7%** (45.9 to 49.5). With the same deck and play
+order, Optimus wins about 6 points more in every spot (Amber/Steel on the play 90.3% vs 84.5%; on the draw
+66.2% vs 60.1%). Amber/Steel beats Detectives 87% on the play and 64% on the draw. The first player won 79%,
+mostly because the loser takes Amber/Steel and goes first. No rules bugs found (`tools/log_audit.py` over all
+3,000 logs). Details: `results/mega-vs-opt-3000/FINDINGS.md`.
+
 ## Mulligans from duels.ink players (2026-12-07, the default for both AIs)
 
 `lorcana/data/duels_openers.json` holds duels.ink's opening-hand stats (Core Set 14 BO1, all time) for our
@@ -177,6 +186,17 @@ Amber/Steel and 62% vs Circle of Life. Details and caveats: [results/bo3/FINDING
 Everything learned so far, including the AI skill tests (`skills.py`): [docs/learnings.md](docs/learnings.md).
 
 ![Best-of-3 summary](results/charts/bo3-600-summary.png)
+
+## Sim-and-improve loop (2026-12-07): 10 rounds, +7 points
+
+Ten rounds of "sim 50 games, read the misplays, change one thing, test it against the previous AI over 200
+paired games". Three changes stuck and are now the default: look one more turn ahead near the end of a game
+(`endgame_turns: 1`), two extra samples when the best two moves are close (`adaptive: 2`), and the learned
+win-chance model added to the hand-written score at half weight (`learned_blend: 0.5` in `eval_weights.json`).
+Final AI vs the round 0 AI on fresh deals: **57.0% ± 3.1** over 400 paired games. About 1.5-2x slower per game.
+Round log, rejected ideas and all data: [results/loop/LOG.md](results/loop/LOG.md). Tools: `tools/loop_sim.py`
+(audited sim), `tools/refit_learned.py` (retrain the learned model on the AI's own games). The old AI:
+`results/loop/round0-config.json`.
 
 ## Known gaps
 

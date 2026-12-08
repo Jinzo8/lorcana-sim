@@ -56,3 +56,10 @@ as a no-skill baseline. About 120 paired games per skill:
   **+9.5 ± 7.2 win points** over the current formula, positive for every deck (Porfiry +5, Amber/Steel +15,
   Lilo & Stitch +8, Circle of Life +2, Detectives +18). First AI change to clear noise. About 1.4× slower per game.
 - Next: refit on positions from look-ahead games (and from the new AI itself), then retest deeper lookahead on top.
+
+## Sim-and-improve loop (2026-12-07, results/loop/LOG.md)
+- Blending the learned model into the formula at 0.5 gained +5 points; replacing the formula with it (1.0 or alone)
+  or blending at 0.3 lost. Use the learned model as one more opinion, not the only one.
+- Retraining the learned model on the AI's own games predicted better (log loss 0.461 -> 0.450) but played worse.
+- Search-budget tweaks (more samples, earlier endgame, more endgame samples, ink by simulation) are all within noise.
+- Final AI vs round 0 on fresh deals: 57.0% +/- 3.1 over 400 paired games.

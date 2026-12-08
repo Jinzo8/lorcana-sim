@@ -1,0 +1,386 @@
+{"gap": 0.0, "chose": "play Higgins - Undercover Officer", "best": "play Higgins - Undercover Officer", "kinds": "play->play", "turn": 1, "deck": "porfiry", "lore": [0, 0]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 3, "deck": "porfiry", "lore": [0, 0]}
+{"gap": 3.00601478030827, "chose": "play Judy Hopps - Day Camp Instructor", "best": "quest Nick Wilde - Providing Backup", "kinds": "play->quest", "turn": 5, "deck": "porfiry", "lore": [2, 1]}
+{"gap": 0.6763750862663827, "chose": "challenge Nick Wilde - Providing Backup -> Higgins - Undercover Officer", "best": "quest Nick Wilde - Providing Backup", "kinds": "challenge->quest", "turn": 5, "deck": "porfiry", "lore": [2, 1]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 7, "deck": "porfiry", "lore": [2, 1]}
+{"gap": 14.26908252576731, "chose": "end", "best": "quest Higgins - Undercover Officer", "kinds": "end->quest", "turn": 7, "deck": "porfiry", "lore": [3, 1]}
+{"gap": 0.0, "chose": "challenge Higgins - Undercover Officer -> Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "challenge->quest", "turn": 11, "deck": "porfiry", "lore": [4, 4]}
+{"gap": 8.08107056590752, "chose": "play Judy Hopps - On the Case", "best": "challenge Nick Wilde - Providing Backup -> Judy Hopps - Uncovering Clues", "kinds": "play->challenge", "turn": 15, "deck": "porfiry", "lore": [8, 7]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Toy Drive Officer", "best": "quest Nick Wilde - Toy Drive Officer", "kinds": "quest->quest", "turn": 21, "deck": "porfiry", "lore": [10, 16]}
+{"gap": 9.11436589778981, "chose": "quest Higgins - Undercover Officer", "best": "play Hamm - Piggy Bank", "kinds": "quest->play", "turn": 4, "deck": "porfiry-v1", "lore": [0, 1]}
+{"gap": 10.870966957760437, "chose": "play Higgins - Undercover Officer", "best": "play Hamm - Piggy Bank", "kinds": "play->play", "turn": 6, "deck": "porfiry-v1", "lore": [1, 2]}
+{"gap": 4.297729468599034, "chose": "play Fangmeyer - Icy Officer", "best": "challenge Judy Hopps - Day Camp Instructor -> Higgins - Undercover Officer", "kinds": "play->challenge", "turn": 8, "deck": "porfiry-v1", "lore": [1, 3]}
+{"gap": 0.0, "chose": "play Judy Hopps - Uncovering Clues", "best": "play Judy Hopps - Uncovering Clues", "kinds": "play->play", "turn": 10, "deck": "porfiry-v1", "lore": [2, 4]}
+{"gap": 1.4192631804588274, "chose": "challenge Fangmeyer - Icy Officer -> Higgins - Undercover Officer", "best": "quest Fangmeyer - Icy Officer", "kinds": "challenge->quest", "turn": 12, "deck": "porfiry-v1", "lore": [4, 8]}
+{"gap": 0.0, "chose": "play Nick Wilde - Providing Backup", "best": "play Elisa Maza - Hardworking Detective", "kinds": "play->play", "turn": 20, "deck": "porfiry-v1", "lore": [13, 10]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Always Vigilant -> Nick Wilde - Providing Backup", "best": "play Elisa Maza - Hardworking Detective", "kinds": "challenge->play", "turn": 20, "deck": "porfiry-v1", "lore": [15, 10]}
+{"gap": 0.0, "chose": "quest Gaston - Superior Archer", "best": "play Elisa Maza - Hardworking Detective", "kinds": "quest->play", "turn": 20, "deck": "porfiry-v1", "lore": [15, 10]}
+{"gap": 0.0, "chose": "play Judy Hopps - Always Vigilant", "best": "play Elisa Maza - Hardworking Detective", "kinds": "play->play", "turn": 20, "deck": "porfiry-v1", "lore": [16, 10]}
+{"gap": 0.0, "chose": "play Judy Hopps - Always Vigilant", "best": "play Elisa Maza - Hardworking Detective", "kinds": "play->play", "turn": 20, "deck": "porfiry-v1", "lore": [16, 10]}
+{"gap": 0.0, "chose": "play Daisy Duck - Ghost Finder", "best": "play Daisy Duck - Ghost Finder", "kinds": "play->play", "turn": 20, "deck": "porfiry-v1", "lore": [16, 10]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Elisa Maza - Hardworking Detective", "kinds": "play->play", "turn": 22, "deck": "porfiry-v1", "lore": [18, 11]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Elisa Maza - Hardworking Detective", "kinds": "play->play", "turn": 22, "deck": "porfiry-v1", "lore": [18, 11]}
+{"gap": 0.0, "chose": "quest Gaston - Superior Archer", "best": "play Nick Wilde - Providing Backup", "kinds": "quest->play", "turn": 22, "deck": "porfiry-v1", "lore": [18, 11]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 4, "deck": "porfiry", "lore": [0, 1]}
+{"gap": 8.54385203765639, "chose": "end", "best": "quest Higgins - Undercover Officer", "kinds": "end->quest", "turn": 6, "deck": "porfiry", "lore": [1, 2]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 8, "deck": "porfiry", "lore": [1, 4]}
+{"gap": 0.0, "chose": "quest Judy Hopps - On the Case", "best": "quest Judy Hopps - On the Case", "kinds": "quest->quest", "turn": 8, "deck": "porfiry", "lore": [3, 4]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 12, "deck": "porfiry", "lore": [6, 5]}
+{"gap": 0.8219001610305909, "chose": "challenge Judy Hopps - Always Vigilant -> Nick Wilde - Toy Drive Officer", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "challenge->play", "turn": 14, "deck": "porfiry", "lore": [9, 6]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 14, "deck": "porfiry", "lore": [9, 6]}
+{"gap": 0.7883333333333411, "chose": "challenge Judy Hopps - Day Camp Instructor -> Nick Wilde - Toy Drive Officer", "best": "challenge Judy Hopps - Always Vigilant -> Nick Wilde - Toy Drive Officer", "kinds": "challenge->challenge", "turn": 16, "deck": "porfiry", "lore": [10, 6]}
+{"gap": 0.0, "chose": "challenge Elisa Maza - Hardworking Detective -> Judy Hopps - Lead Detective", "best": "challenge Elisa Maza - Hardworking Detective -> Judy Hopps - Lead Detective", "kinds": "challenge->challenge", "turn": 20, "deck": "porfiry", "lore": [13, 6]}
+{"gap": 0.0, "chose": "play The Horseman Strikes!", "best": "play The Horseman Strikes!", "kinds": "play->play", "turn": 22, "deck": "porfiry", "lore": [13, 8]}
+{"gap": 0.0, "chose": "shift Judy Hopps - Lead Detective", "best": "shift Judy Hopps - Lead Detective", "kinds": "shift->shift", "turn": 22, "deck": "porfiry", "lore": [13, 8]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Fangmeyer - Icy Officer", "kinds": "play->play", "turn": 26, "deck": "porfiry", "lore": [15, 16]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 5, "deck": "porfiry-v1", "lore": [1, 1]}
+{"gap": 18.864089248110986, "chose": "end", "best": "quest Higgins - Undercover Officer", "kinds": "end->quest", "turn": 7, "deck": "porfiry-v1", "lore": [4, 1]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 9, "deck": "porfiry-v1", "lore": [4, 4]}
+{"gap": 0.0, "chose": "challenge Nick Wilde - Toy Drive Officer -> Nick Wilde - Providing Backup", "best": "challenge Nick Wilde - Toy Drive Officer -> Nick Wilde - Providing Backup", "kinds": "challenge->challenge", "turn": 15, "deck": "porfiry-v1", "lore": [6, 10]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Judy Hopps - Lead Detective", "kinds": "play->play", "turn": 19, "deck": "porfiry-v1", "lore": [6, 13]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Lead Detective -> Nick Wilde - Providing Backup", "best": "challenge Judy Hopps - Lead Detective -> Nick Wilde - Providing Backup", "kinds": "challenge->challenge", "turn": 19, "deck": "porfiry-v1", "lore": [6, 13]}
+{"gap": 0.0, "chose": "play The Horseman Strikes!", "best": "play The Horseman Strikes!", "kinds": "play->play", "turn": 21, "deck": "porfiry-v1", "lore": [6, 13]}
+{"gap": 0.0, "chose": "play Gaston - Superior Archer", "best": "play Gaston - Superior Archer", "kinds": "play->play", "turn": 25, "deck": "porfiry-v1", "lore": [11, 15]}
+{"gap": 0.0, "chose": "challenge Elisa Maza - Hardworking Detective -> Judy Hopps - Uncovering Clues", "best": "play Daisy Duck - Ghost Finder", "kinds": "challenge->play", "turn": 27, "deck": "porfiry-v1", "lore": [18, 16]}
+{"gap": 0.0, "chose": "quest Gaston - Superior Archer", "best": "play Daisy Duck - Ghost Finder", "kinds": "quest->play", "turn": 27, "deck": "porfiry-v1", "lore": [19, 16]}
+{"gap": 0.0, "chose": "quest Eilonwy - Princess of Llyr", "best": "quest Eilonwy - Princess of Llyr", "kinds": "quest->quest", "turn": 3, "deck": "porfiry", "lore": [0, 0]}
+{"gap": 0.0, "chose": "play Bagheera - Cautious Explorer", "best": "play Bagheera - Cautious Explorer", "kinds": "play->play", "turn": 5, "deck": "porfiry", "lore": [1, 2]}
+{"gap": 0.0, "chose": "challenge Bagheera - Cautious Explorer -> Pudge - Controls the Weather", "best": "challenge Bagheera - Cautious Explorer -> Pudge - Controls the Weather", "kinds": "challenge->challenge", "turn": 7, "deck": "porfiry", "lore": [2, 2]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 7, "deck": "porfiry", "lore": [2, 2]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Day Camp Instructor", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "quest->play", "turn": 15, "deck": "porfiry", "lore": [7, 12]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Lead Detective", "best": "play Fauna - Good-Natured Fairy", "kinds": "quest->play", "turn": 19, "deck": "porfiry", "lore": [17, 13]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Toy Drive Officer", "best": "play Fauna - Good-Natured Fairy", "kinds": "quest->play", "turn": 19, "deck": "porfiry", "lore": [19, 13]}
+{"gap": 0.0, "chose": "play Lilo - Bundled Up", "best": "play Lilo - Bundled Up", "kinds": "play->play", "turn": 4, "deck": "amber-steel-worlds", "lore": [0, 1]}
+{"gap": 0.0, "chose": "shift Lilo & Stitch - Fun-Loving Friends", "best": "shift Lilo & Stitch - Fun-Loving Friends", "kinds": "shift->shift", "turn": 6, "deck": "amber-steel-worlds", "lore": [2, 2]}
+{"gap": 0.0, "chose": "challenge Pudge - Controls the Weather -> Eilonwy - Princess of Llyr", "best": "challenge Pudge - Controls the Weather -> Eilonwy - Princess of Llyr", "kinds": "challenge->challenge", "turn": 6, "deck": "amber-steel-worlds", "lore": [2, 2]}
+{"gap": 0.0, "chose": "play Grandmother Willow - Ancient Advisor", "best": "play Grandmother Willow - Ancient Advisor", "kinds": "play->play", "turn": 10, "deck": "amber-steel-worlds", "lore": [4, 2]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 14, "deck": "amber-steel-worlds", "lore": [12, 3]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 14, "deck": "amber-steel-worlds", "lore": [12, 3]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 16, "deck": "amber-steel-worlds", "lore": [12, 9]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 16, "deck": "amber-steel-worlds", "lore": [12, 9]}
+{"gap": 0.0, "chose": "play Lilo & Stitch - Fun-Loving Friends", "best": "play Strength of a Raging Fire", "kinds": "play->play", "turn": 18, "deck": "amber-steel-worlds", "lore": [12, 17]}
+{"gap": 0.0, "chose": "play Judy Hopps - Uncovering Clues", "best": "play Gaston - Superior Archer", "kinds": "play->play", "turn": 10, "deck": "porfiry", "lore": [2, 16]}
+{"gap": 0.0, "chose": "quest Lilo - Bundled Up", "best": "play Dale - Ready for His Shot", "kinds": "quest->play", "turn": 5, "deck": "amber-steel-worlds", "lore": [2, 0]}
+{"gap": 0.0, "chose": "quest Dale - Ready for His Shot", "best": "quest Dale - Ready for His Shot", "kinds": "quest->quest", "turn": 7, "deck": "amber-steel-worlds", "lore": [11, 0]}
+{"gap": 0.0, "chose": "play Pluto - Friendly Pooch", "best": "play Pluto - Friendly Pooch", "kinds": "play->play", "turn": 3, "deck": "porfiry", "lore": [1, 0]}
+{"gap": 8.76028428093646, "chose": "challenge Higgins - Undercover Officer -> Angel - Siren Singer", "best": "end", "kinds": "challenge->end", "turn": 5, "deck": "porfiry", "lore": [1, 0]}
+{"gap": 0.0, "chose": "play Judy Hopps - Always Vigilant", "best": "play Judy Hopps - Always Vigilant", "kinds": "play->play", "turn": 11, "deck": "porfiry", "lore": [6, 1]}
+{"gap": 4.090996067137365, "chose": "end", "best": "quest Nick Wilde - Providing Backup", "kinds": "end->quest", "turn": 11, "deck": "porfiry", "lore": [6, 1]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 13, "deck": "porfiry", "lore": [6, 2]}
+{"gap": 0.0, "chose": "quest Eilonwy - Princess of Llyr", "best": "quest Eilonwy - Princess of Llyr", "kinds": "quest->quest", "turn": 15, "deck": "porfiry", "lore": [7, 2]}
+{"gap": 10.62785963671201, "chose": "quest Judy Hopps - Always Vigilant", "best": "end", "kinds": "quest->end", "turn": 17, "deck": "porfiry", "lore": [9, 2]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Always Vigilant", "best": "quest Judy Hopps - Always Vigilant", "kinds": "quest->quest", "turn": 19, "deck": "porfiry", "lore": [10, 5]}
+{"gap": 0.6296251042280044, "chose": "quest Judy Hopps - Lead Detective", "best": "challenge Judy Hopps - Lead Detective -> Milo Thatch - Getting His Hands Dirty", "kinds": "quest->challenge", "turn": 21, "deck": "porfiry", "lore": [11, 6]}
+{"gap": 0.0, "chose": "play Bagheera - Cautious Explorer", "best": "play Bagheera - Cautious Explorer", "kinds": "play->play", "turn": 25, "deck": "porfiry", "lore": [13, 12]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 25, "deck": "porfiry", "lore": [13, 12]}
+{"gap": 0.0, "chose": "play Angel - Siren Singer", "best": "play Angel - Siren Singer", "kinds": "play->play", "turn": 2, "deck": "circle-of-life-worlds", "lore": [0, 0]}
+{"gap": 0.0, "chose": "play Meilin Lee - Losing Control", "best": "play Meilin Lee - Losing Control", "kinds": "play->play", "turn": 6, "deck": "circle-of-life-worlds", "lore": [0, 1]}
+{"gap": 0.0, "chose": "challenge Angel - Siren Singer -> Pluto - Friendly Pooch", "best": "challenge Angel - Siren Singer -> Pluto - Friendly Pooch", "kinds": "challenge->challenge", "turn": 6, "deck": "circle-of-life-worlds", "lore": [0, 1]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 6, "deck": "circle-of-life-worlds", "lore": [0, 1]}
+{"gap": 17.604851820884427, "chose": "quest Ursula - Vanessa", "best": "end", "kinds": "quest->end", "turn": 8, "deck": "circle-of-life-worlds", "lore": [0, 3]}
+{"gap": 29.001139291465382, "chose": "quest Ursula - Vanessa", "best": "sing Akood et Emuti", "kinds": "quest->sing", "turn": 12, "deck": "circle-of-life-worlds", "lore": [1, 6]}
+{"gap": 0.0, "chose": "play Strike a Good Match", "best": "play Strike a Good Match", "kinds": "play->play", "turn": 12, "deck": "circle-of-life-worlds", "lore": [2, 6]}
+{"gap": 0.0, "chose": "play Max Goof - Chart Topper", "best": "play Max Goof - Chart Topper", "kinds": "play->play", "turn": 16, "deck": "circle-of-life-worlds", "lore": [2, 8]}
+{"gap": 0.0, "chose": "play Angel - Siren Singer", "best": "play Angel - Siren Singer", "kinds": "play->play", "turn": 18, "deck": "circle-of-life-worlds", "lore": [5, 10]}
+{"gap": 0.0, "chose": "challenge Milo Thatch - Getting His Hands Dirty -> Judy Hopps - Always Vigilant", "best": "challenge Milo Thatch - Getting His Hands Dirty -> Judy Hopps - Always Vigilant", "kinds": "challenge->challenge", "turn": 20, "deck": "circle-of-life-worlds", "lore": [5, 11]}
+{"gap": 36.07444757727653, "chose": "play Milo Thatch - Getting His Hands Dirty", "best": "sing Malicious, Mean, and Scary", "kinds": "play->sing", "turn": 24, "deck": "circle-of-life-worlds", "lore": [9, 13]}
+{"gap": 0.0, "chose": "quest Max Goof - Karaoke Star", "best": "quest Max Goof - Karaoke Star", "kinds": "quest->quest", "turn": 24, "deck": "circle-of-life-worlds", "lore": [11, 13]}
+{"gap": 0.0, "chose": "quest Milo Thatch - Getting His Hands Dirty", "best": "quest Max Goof - Chart Topper", "kinds": "quest->quest", "turn": 26, "deck": "circle-of-life-worlds", "lore": [12, 13]}
+{"gap": 0.0, "chose": "quest Ursula - Vanessa", "best": "sing To Wither a Flower", "kinds": "quest->sing", "turn": 26, "deck": "circle-of-life-worlds", "lore": [17, 13]}
+{"gap": 0.0, "chose": "quest Aladdin - Doing His Part", "best": "quest Aladdin - Doing His Part", "kinds": "quest->quest", "turn": 26, "deck": "circle-of-life-worlds", "lore": [18, 13]}
+{"gap": 6.119810020896967, "chose": "end", "best": "quest Higgins - Undercover Officer", "kinds": "end->quest", "turn": 6, "deck": "porfiry", "lore": [2, 0]}
+{"gap": 4.850128635983893, "chose": "shift Judy Hopps - Always Vigilant", "best": "play Hamm - Piggy Bank", "kinds": "shift->play", "turn": 8, "deck": "porfiry", "lore": [5, 0]}
+{"gap": 0.0, "chose": "play Gaston - Superior Archer", "best": "play Gaston - Superior Archer", "kinds": "play->play", "turn": 10, "deck": "porfiry", "lore": [7, 0]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 10, "deck": "porfiry", "lore": [8, 0]}
+{"gap": 0.0, "chose": "quest Gaston - Superior Archer", "best": "play Hamm - Piggy Bank", "kinds": "quest->play", "turn": 12, "deck": "porfiry", "lore": [10, 0]}
+{"gap": 0.0, "chose": "play Judy Hopps - On the Case", "best": "play Hamm - Piggy Bank", "kinds": "play->play", "turn": 12, "deck": "porfiry", "lore": [14, 0]}
+{"gap": 0.0, "chose": "quest Pluto - Friendly Pooch", "best": "play Judy Hopps - Always Vigilant", "kinds": "quest->play", "turn": 14, "deck": "porfiry", "lore": [14, 0]}
+{"gap": 0.0, "chose": "quest Pluto - Friendly Pooch", "best": "play Judy Hopps - Always Vigilant", "kinds": "quest->play", "turn": 14, "deck": "porfiry", "lore": [14, 0]}
+{"gap": 0.0, "chose": "play Fangmeyer - Icy Officer", "best": "play Judy Hopps - Always Vigilant", "kinds": "play->play", "turn": 14, "deck": "porfiry", "lore": [15, 0]}
+{"gap": 0.0, "chose": "quest Hamm - Piggy Bank", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 14, "deck": "porfiry", "lore": [16, 0]}
+{"gap": 0.0, "chose": "quest Gaston - Superior Archer", "best": "quest Gaston - Superior Archer", "kinds": "quest->quest", "turn": 14, "deck": "porfiry", "lore": [19, 0]}
+{"gap": 1.3698915416306718, "chose": "end", "best": "quest Meilin Lee - Losing Control", "kinds": "end->quest", "turn": 7, "deck": "circle-of-life-worlds", "lore": [0, 2]}
+{"gap": 0.0, "chose": "play Bagheera - Cautious Explorer", "best": "play Bagheera - Cautious Explorer", "kinds": "play->play", "turn": 5, "deck": "porfiry", "lore": [2, 0]}
+{"gap": 0.0, "chose": "quest Eilonwy - Princess of Llyr", "best": "quest Eilonwy - Princess of Llyr", "kinds": "quest->quest", "turn": 7, "deck": "porfiry", "lore": [4, 1]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Helpful Officer -> Judy Hopps - Always Vigilant", "best": "challenge Judy Hopps - Helpful Officer -> Judy Hopps - Always Vigilant", "kinds": "challenge->challenge", "turn": 7, "deck": "porfiry", "lore": [5, 1]}
+{"gap": 0.0, "chose": "quest Eilonwy - Princess of Llyr", "best": "quest Eilonwy - Princess of Llyr", "kinds": "quest->quest", "turn": 9, "deck": "porfiry", "lore": [8, 1]}
+{"gap": 0.0, "chose": "quest Bagheera - Cautious Explorer", "best": "quest Bagheera - Cautious Explorer", "kinds": "quest->quest", "turn": 9, "deck": "porfiry", "lore": [9, 1]}
+{"gap": 183.29916666666668, "chose": "challenge Eilonwy - Princess of Llyr -> Judy Hopps - Lead Detective", "best": "challenge Bagheera - Cautious Explorer -> Judy Hopps - Lead Detective", "kinds": "challenge->challenge", "turn": 11, "deck": "porfiry", "lore": [10, 1]}
+{"gap": 0.4716666666666498, "chose": "quest Judy Hopps - Uncovering Clues", "best": "ability Pluto - Friendly Pooch", "kinds": "quest->ability", "turn": 11, "deck": "porfiry", "lore": [11, 1]}
+{"gap": 0.0, "chose": "quest Pluto - Friendly Pooch", "best": "quest Pluto - Friendly Pooch", "kinds": "quest->quest", "turn": 11, "deck": "porfiry", "lore": [12, 1]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 11, "deck": "porfiry", "lore": [13, 1]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 11, "deck": "porfiry", "lore": [13, 1]}
+{"gap": 0.0, "chose": "quest Pluto - Friendly Pooch", "best": "play Judy Hopps - Lead Detective", "kinds": "quest->play", "turn": 13, "deck": "porfiry", "lore": [14, 1]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Judy Hopps - Lead Detective", "kinds": "play->play", "turn": 13, "deck": "porfiry", "lore": [15, 1]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Day Camp Instructor", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 13, "deck": "porfiry", "lore": [16, 1]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Lead Detective -> Fangmeyer - Icy Officer", "best": "challenge Judy Hopps - Lead Detective -> Fangmeyer - Icy Officer", "kinds": "challenge->challenge", "turn": 10, "deck": "detectives-worlds", "lore": [1, 10]}
+{"gap": 0.0, "chose": "play Gaston - Superior Archer", "best": "play Priscilla - Efficient Clerk", "kinds": "play->play", "turn": 14, "deck": "detectives-worlds", "lore": [1, 18]}
+{"gap": 0.0, "chose": "quest Priscilla - Efficient Clerk", "best": "quest Priscilla - Efficient Clerk", "kinds": "quest->quest", "turn": 14, "deck": "detectives-worlds", "lore": [1, 18]}
+{"gap": 0.0, "chose": "quest Priscilla - Efficient Clerk", "best": "quest Priscilla - Efficient Clerk", "kinds": "quest->quest", "turn": 14, "deck": "detectives-worlds", "lore": [1, 18]}
+{"gap": 5.983777273451187, "chose": "play Eilonwy - Princess of Llyr", "best": "play Daisy Duck - Ghost Finder", "kinds": "play->play", "turn": 4, "deck": "porfiry", "lore": [0, 1]}
+{"gap": 1.476607589270631, "chose": "quest Bagheera - Cautious Explorer", "best": "end", "kinds": "quest->end", "turn": 8, "deck": "porfiry", "lore": [0, 2]}
+{"gap": 0.0, "chose": "play Gaston - Superior Archer", "best": "play Gaston - Superior Archer", "kinds": "play->play", "turn": 12, "deck": "porfiry", "lore": [4, 5]}
+{"gap": 2.239017335853333, "chose": "play Judy Hopps - Day Camp Instructor", "best": "challenge Judy Hopps - Lead Detective -> Judy Hopps - Lead Detective", "kinds": "play->challenge", "turn": 18, "deck": "porfiry", "lore": [7, 11]}
+{"gap": 0.0, "chose": "play Judy Hopps - Uncovering Clues", "best": "play Judy Hopps - Uncovering Clues", "kinds": "play->play", "turn": 20, "deck": "porfiry", "lore": [7, 14]}
+{"gap": 0.0, "chose": "play Judy Hopps - Uncovering Clues", "best": "play Judy Hopps - Uncovering Clues", "kinds": "play->play", "turn": 20, "deck": "porfiry", "lore": [7, 14]}
+{"gap": 0.0, "chose": "play Nick Wilde - Providing Backup", "best": "play Nick Wilde - Providing Backup", "kinds": "play->play", "turn": 20, "deck": "porfiry", "lore": [7, 14]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 3, "deck": "detectives-worlds", "lore": [1, 0]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Day Camp Instructor", "best": "quest Judy Hopps - Day Camp Instructor", "kinds": "quest->quest", "turn": 5, "deck": "detectives-worlds", "lore": [1, 0]}
+{"gap": 0.0, "chose": "challenge Fangmeyer - Icy Officer -> Eilonwy - Princess of Llyr", "best": "shift Judy Hopps - Always Vigilant", "kinds": "challenge->shift", "turn": 13, "deck": "detectives-worlds", "lore": [5, 5]}
+{"gap": 0.0, "chose": "shift Judy Hopps - Always Vigilant", "best": "shift Judy Hopps - Always Vigilant", "kinds": "shift->shift", "turn": 13, "deck": "detectives-worlds", "lore": [5, 5]}
+{"gap": 1.864724168231504, "chose": "play Judy Hopps - Lead Detective", "best": "play Judy Hopps - On the Case", "kinds": "play->play", "turn": 15, "deck": "detectives-worlds", "lore": [5, 7]}
+{"gap": 0.0, "chose": "challenge Fangmeyer - Icy Officer -> Judy Hopps - Always Vigilant", "best": "quest Fangmeyer - Icy Officer", "kinds": "challenge->quest", "turn": 15, "deck": "detectives-worlds", "lore": [5, 7]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Lead Detective", "best": "quest Judy Hopps - Lead Detective", "kinds": "quest->quest", "turn": 17, "deck": "detectives-worlds", "lore": [7, 7]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Lead Detective", "best": "quest Judy Hopps - Lead Detective", "kinds": "quest->quest", "turn": 17, "deck": "detectives-worlds", "lore": [7, 7]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Lead Detective", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "quest->play", "turn": 21, "deck": "detectives-worlds", "lore": [16, 8]}
+{"gap": 0.0, "chose": "play Nick Wilde - Providing Backup", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "play->play", "turn": 21, "deck": "detectives-worlds", "lore": [18, 8]}
+{"gap": 0.0, "chose": "play Dale - Ready for His Shot", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "play->play", "turn": 21, "deck": "detectives-worlds", "lore": [18, 8]}
+{"gap": 0.0, "chose": "play Dale - Ready for His Shot", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "play->play", "turn": 21, "deck": "detectives-worlds", "lore": [18, 8]}
+{"gap": 0.0, "chose": "quest Dale - Ready for His Shot", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "quest->play", "turn": 23, "deck": "detectives-worlds", "lore": [19, 10]}
+{"gap": 0.0, "chose": "play Nick Wilde - Providing Backup", "best": "play Daisy Duck - Ghost Finder", "kinds": "play->play", "turn": 5, "deck": "porfiry", "lore": [2, 2]}
+{"gap": 0.0, "chose": "play Judy Hopps - Always Vigilant", "best": "play Judy Hopps - Always Vigilant", "kinds": "play->play", "turn": 9, "deck": "porfiry", "lore": [3, 2]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 9, "deck": "porfiry", "lore": [5, 2]}
+{"gap": 0.0, "chose": "play The Horseman Strikes!", "best": "play The Horseman Strikes!", "kinds": "play->play", "turn": 11, "deck": "porfiry", "lore": [5, 2]}
+{"gap": 3.686091167803692, "chose": "quest Judy Hopps - Always Vigilant", "best": "play Fangmeyer - Icy Officer", "kinds": "quest->play", "turn": 13, "deck": "porfiry", "lore": [6, 6]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 15, "deck": "porfiry", "lore": [7, 11]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 15, "deck": "porfiry", "lore": [7, 11]}
+{"gap": 0.0, "chose": "play Fangmeyer - Icy Officer", "best": "play The Horseman Strikes!", "kinds": "play->play", "turn": 17, "deck": "porfiry", "lore": [10, 15]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 17, "deck": "porfiry", "lore": [10, 15]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Always Vigilant", "best": "quest Judy Hopps - Always Vigilant", "kinds": "quest->quest", "turn": 17, "deck": "porfiry", "lore": [11, 15]}
+{"gap": 0.0, "chose": "quest Elinor - Renowned Diplomat", "best": "quest Elinor - Renowned Diplomat", "kinds": "quest->quest", "turn": 12, "deck": "princess-aggro-worlds", "lore": [5, 6]}
+{"gap": 225.13358357105915, "chose": "challenge Lionheart - Incumbent Mayor -> Judy Hopps - Always Vigilant", "best": "quest Elinor - Renowned Diplomat", "kinds": "challenge->quest", "turn": 14, "deck": "princess-aggro-worlds", "lore": [6, 7]}
+{"gap": 0.0, "chose": "quest Lionheart - Incumbent Mayor", "best": "play Mickey Mouse - Best in Town", "kinds": "quest->play", "turn": 16, "deck": "princess-aggro-worlds", "lore": [13, 10]}
+{"gap": 0.0, "chose": "play Mickey Mouse - Best in Town", "best": "play Mickey Mouse - Best in Town", "kinds": "play->play", "turn": 16, "deck": "princess-aggro-worlds", "lore": [15, 10]}
+{"gap": 0.0, "chose": "play Mickey Mouse - Best in Town", "best": "play Mickey Mouse - Best in Town", "kinds": "play->play", "turn": 16, "deck": "princess-aggro-worlds", "lore": [15, 10]}
+{"gap": 0.0, "chose": "play Higgins - Undercover Officer", "best": "play Higgins - Undercover Officer", "kinds": "play->play", "turn": 2, "deck": "porfiry", "lore": [0, 0]}
+{"gap": 0.0, "chose": "play Higgins - Undercover Officer", "best": "play Higgins - Undercover Officer", "kinds": "play->play", "turn": 4, "deck": "porfiry", "lore": [0, 2]}
+{"gap": 0.0, "chose": "play Daisy Duck - Ghost Finder", "best": "play Daisy Duck - Ghost Finder", "kinds": "play->play", "turn": 6, "deck": "porfiry", "lore": [0, 5]}
+{"gap": 0.0, "chose": "challenge Nick Wilde - Providing Backup -> Ursula - Deceiver", "best": "play Eilonwy - Princess of Llyr", "kinds": "challenge->play", "turn": 6, "deck": "porfiry", "lore": [0, 5]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 6, "deck": "porfiry", "lore": [0, 5]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 8, "deck": "porfiry", "lore": [4, 7]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 12, "deck": "porfiry", "lore": [12, 10]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 12, "deck": "porfiry", "lore": [12, 10]}
+{"gap": 0.0, "chose": "quest Daisy Duck - Ghost Finder", "best": "quest Daisy Duck - Ghost Finder", "kinds": "quest->quest", "turn": 12, "deck": "porfiry", "lore": [13, 10]}
+{"gap": 0.0, "chose": "quest Daisy Duck - Ghost Finder", "best": "quest Daisy Duck - Ghost Finder", "kinds": "quest->quest", "turn": 12, "deck": "porfiry", "lore": [13, 10]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 11, "deck": "princess-aggro-worlds", "lore": [10, 8]}
+{"gap": 0.0, "chose": "play Higgins - Undercover Officer", "best": "play Higgins - Undercover Officer", "kinds": "play->play", "turn": 1, "deck": "porfiry", "lore": [0, 0]}
+{"gap": 0.0, "chose": "play Judy Hopps - Helpful Officer", "best": "play Judy Hopps - Helpful Officer", "kinds": "play->play", "turn": 3, "deck": "porfiry", "lore": [0, 0]}
+{"gap": 1.3000724637681031, "chose": "quest Judy Hopps - Helpful Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 5, "deck": "porfiry", "lore": [1, 0]}
+{"gap": 0.0, "chose": "quest Pluto - Friendly Pooch", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "quest->play", "turn": 9, "deck": "porfiry", "lore": [9, 1]}
+{"gap": 0.0, "chose": "play Nick Wilde - Toy Drive Officer", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "play->play", "turn": 9, "deck": "porfiry", "lore": [10, 1]}
+{"gap": 0.0, "chose": "challenge Higgins - Undercover Officer -> Tod - Clever Fox", "best": "challenge Higgins - Undercover Officer -> Tod - Clever Fox", "kinds": "challenge->challenge", "turn": 11, "deck": "porfiry", "lore": [12, 2]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Lead Detective", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "quest->play", "turn": 13, "deck": "porfiry", "lore": [12, 2]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Toy Drive Officer", "best": "quest Nick Wilde - Toy Drive Officer", "kinds": "quest->quest", "turn": 13, "deck": "porfiry", "lore": [15, 2]}
+{"gap": 0.0, "chose": "quest Gaston - Superior Archer", "best": "quest Nick Wilde - Toy Drive Officer", "kinds": "quest->quest", "turn": 15, "deck": "porfiry", "lore": [18, 2]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 2, "deck": "emerald-ruby-worlds", "lore": [0, 0]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 8, "deck": "emerald-ruby-worlds", "lore": [1, 7]}
+{"gap": 0.0, "chose": "quest Tod - Clever Fox", "best": "quest Tod - Clever Fox", "kinds": "quest->quest", "turn": 10, "deck": "emerald-ruby-worlds", "lore": [1, 10]}
+{"gap": 0.0, "chose": "quest Eilonwy - Princess of Llyr", "best": "quest Eilonwy - Princess of Llyr", "kinds": "quest->quest", "turn": 6, "deck": "porfiry", "lore": [3, 0]}
+{"gap": 0.0, "chose": "play Nick Wilde - Toy Drive Officer", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "play->play", "turn": 8, "deck": "porfiry", "lore": [4, 0]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "play Elisa Maza - Hardworking Detective", "kinds": "quest->play", "turn": 14, "deck": "porfiry", "lore": [11, 2]}
+{"gap": 0.0, "chose": "quest Gaston - Superior Archer", "best": "play Elisa Maza - Hardworking Detective", "kinds": "quest->play", "turn": 14, "deck": "porfiry", "lore": [12, 2]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Toy Drive Officer", "best": "play Elisa Maza - Hardworking Detective", "kinds": "quest->play", "turn": 14, "deck": "porfiry", "lore": [13, 2]}
+{"gap": 0.0, "chose": "quest Elisa Maza - Hardworking Detective", "best": "play Judy Hopps - On the Case", "kinds": "quest->play", "turn": 16, "deck": "porfiry", "lore": [16, 2]}
+{"gap": 0.0, "chose": "gen_ability The Torn Corner", "best": "play Inner Strength", "kinds": "gen_ability->play", "turn": 15, "deck": "emerald-ruby-worlds", "lore": [2, 14]}
+{"gap": 0.0, "chose": "play Inner Strength", "best": "play Inner Strength", "kinds": "play->play", "turn": 15, "deck": "emerald-ruby-worlds", "lore": [2, 14]}
+{"gap": 0.0, "chose": "challenge Nick Wilde - Providing Backup -> Luisa Madrigal - Pushing Through", "best": "play Elisa Maza - Hardworking Detective", "kinds": "challenge->play", "turn": 7, "deck": "porfiry", "lore": [1, 2]}
+{"gap": 6.131443381180219, "chose": "quest Pluto - Friendly Pooch", "best": "play Judy Hopps - Always Vigilant", "kinds": "quest->play", "turn": 9, "deck": "porfiry", "lore": [2, 2]}
+{"gap": 1.352040043290046, "chose": "play Judy Hopps - On the Case", "best": "play Judy Hopps - Always Vigilant", "kinds": "play->play", "turn": 9, "deck": "porfiry", "lore": [3, 2]}
+{"gap": 2.116067193675889, "chose": "play Judy Hopps - On the Case", "best": "play Judy Hopps - Always Vigilant", "kinds": "play->play", "turn": 9, "deck": "porfiry", "lore": [3, 2]}
+{"gap": 0.0, "chose": "play Fangmeyer - Icy Officer", "best": "play Fangmeyer - Icy Officer", "kinds": "play->play", "turn": 11, "deck": "porfiry", "lore": [8, 2]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 11, "deck": "porfiry", "lore": [9, 2]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 13, "deck": "porfiry", "lore": [18, 2]}
+{"gap": 0.0, "chose": "quest Judy Hopps - On the Case", "best": "play Fangmeyer - Icy Officer", "kinds": "quest->play", "turn": 15, "deck": "porfiry", "lore": [19, 2]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 4, "deck": "emerald-amethyst-red", "lore": [0, 0]}
+{"gap": 0.0, "chose": "end", "best": "play Taran - Magically Armed", "kinds": "end->play", "turn": 12, "deck": "emerald-amethyst-red", "lore": [2, 13]}
+{"gap": 14.143207450761796, "chose": "play Nick Wilde - Providing Backup", "best": "play Daisy Duck - Ghost Finder", "kinds": "play->play", "turn": 4, "deck": "porfiry", "lore": [0, 1]}
+{"gap": 0.0, "chose": "play Daisy Duck - Ghost Finder", "best": "play Pluto - Friendly Pooch", "kinds": "play->play", "turn": 6, "deck": "porfiry", "lore": [0, 1]}
+{"gap": 0.0, "chose": "play Pluto - Friendly Pooch", "best": "play Pluto - Friendly Pooch", "kinds": "play->play", "turn": 6, "deck": "porfiry", "lore": [0, 1]}
+{"gap": 12.649054232804232, "chose": "end", "best": "quest Higgins - Undercover Officer", "kinds": "end->quest", "turn": 6, "deck": "porfiry", "lore": [1, 1]}
+{"gap": 0.0, "chose": "play Elisa Maza - Hardworking Detective", "best": "play Elisa Maza - Hardworking Detective", "kinds": "play->play", "turn": 8, "deck": "porfiry", "lore": [1, 1]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 8, "deck": "porfiry", "lore": [2, 1]}
+{"gap": 0.0, "chose": "challenge Elisa Maza - Hardworking Detective -> Aladdin - Doing His Part", "best": "challenge Elisa Maza - Hardworking Detective -> Aladdin - Doing His Part", "kinds": "challenge->challenge", "turn": 10, "deck": "porfiry", "lore": [4, 1]}
+{"gap": 0.0, "chose": "quest Daisy Duck - Ghost Finder", "best": "challenge Higgins - Undercover Officer -> Taran - Magically Armed", "kinds": "quest->challenge", "turn": 12, "deck": "porfiry", "lore": [4, 1]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 12, "deck": "porfiry", "lore": [6, 1]}
+{"gap": 0.0, "chose": "quest Daisy Duck - Ghost Finder", "best": "quest Daisy Duck - Ghost Finder", "kinds": "quest->quest", "turn": 14, "deck": "porfiry", "lore": [6, 5]}
+{"gap": 0.0, "chose": "quest Daisy Duck - Ghost Finder", "best": "quest Daisy Duck - Ghost Finder", "kinds": "quest->quest", "turn": 14, "deck": "porfiry", "lore": [6, 5]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Judy Hopps - Lead Detective", "kinds": "play->play", "turn": 16, "deck": "porfiry", "lore": [7, 6]}
+{"gap": 0.14901069976299475, "chose": "end", "best": "challenge Higgins - Undercover Officer -> Hades - Looking for a Deal", "kinds": "end->challenge", "turn": 16, "deck": "porfiry", "lore": [7, 6]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Lead Detective -> Hades - Looking for a Deal", "best": "challenge Judy Hopps - Lead Detective -> Hades - Looking for a Deal", "kinds": "challenge->challenge", "turn": 18, "deck": "porfiry", "lore": [7, 9]}
+{"gap": 0.0, "chose": "shift Judy Hopps - Always Vigilant", "best": "shift Judy Hopps - Always Vigilant", "kinds": "shift->shift", "turn": 18, "deck": "porfiry", "lore": [7, 9]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Always Vigilant", "best": "quest Judy Hopps - Always Vigilant", "kinds": "quest->quest", "turn": 20, "deck": "porfiry", "lore": [9, 9]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Toy Drive Officer", "best": "play Judy Hopps - Always Vigilant", "kinds": "quest->play", "turn": 24, "deck": "porfiry", "lore": [13, 9]}
+{"gap": 0.0, "chose": "shift Judy Hopps - Always Vigilant", "best": "play Judy Hopps - Always Vigilant", "kinds": "shift->play", "turn": 24, "deck": "porfiry", "lore": [14, 9]}
+{"gap": 0.0, "chose": "shift Judy Hopps - Always Vigilant", "best": "shift Judy Hopps - Always Vigilant", "kinds": "shift->shift", "turn": 24, "deck": "porfiry", "lore": [14, 9]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Always Vigilant", "best": "quest Judy Hopps - Always Vigilant", "kinds": "quest->quest", "turn": 24, "deck": "porfiry", "lore": [14, 9]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Always Vigilant", "best": "quest Judy Hopps - Always Vigilant", "kinds": "quest->quest", "turn": 24, "deck": "porfiry", "lore": [16, 9]}
+{"gap": 0.0, "chose": "play Luisa Madrigal - Pushing Through", "best": "play Luisa Madrigal - Pushing Through", "kinds": "play->play", "turn": 3, "deck": "emerald-amethyst-red", "lore": [0, 0]}
+{"gap": 0.0, "chose": "play Aladdin - Doing His Part", "best": "play Aladdin - Doing His Part", "kinds": "play->play", "turn": 7, "deck": "emerald-amethyst-red", "lore": [1, 1]}
+{"gap": 3.3232815734989622, "chose": "challenge Aladdin - Doing His Part -> Pluto - Friendly Pooch", "best": "quest Luisa Madrigal - Pushing Through", "kinds": "challenge->quest", "turn": 9, "deck": "emerald-amethyst-red", "lore": [1, 4]}
+{"gap": 5.9688983560722715, "chose": "end", "best": "challenge Luisa Madrigal - Pushing Through -> Nick Wilde - Providing Backup", "kinds": "end->challenge", "turn": 9, "deck": "emerald-amethyst-red", "lore": [1, 4]}
+{"gap": 16.34167173406304, "chose": "challenge Taran - Magically Armed -> Elisa Maza - Hardworking Detective", "best": "sing Everyone Knows Juanita", "kinds": "challenge->sing", "turn": 11, "deck": "emerald-amethyst-red", "lore": [1, 4]}
+{"gap": 9.119465061032031, "chose": "quest Luisa Madrigal - Pushing Through", "best": "sing Everyone Knows Juanita", "kinds": "quest->sing", "turn": 13, "deck": "emerald-amethyst-red", "lore": [4, 6]}
+{"gap": 16.927585090030735, "chose": "shift Luisa Madrigal - Confident Climber", "best": "challenge Taran - Magically Armed -> Nick Wilde - Providing Backup", "kinds": "shift->challenge", "turn": 15, "deck": "emerald-amethyst-red", "lore": [5, 7]}
+{"gap": 0.0, "chose": "challenge Hades - Looking for a Deal -> Daisy Duck - Ghost Finder", "best": "play Retro Evolution Device", "kinds": "challenge->play", "turn": 15, "deck": "emerald-amethyst-red", "lore": [5, 7]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 17, "deck": "emerald-amethyst-red", "lore": [9, 7]}
+{"gap": 7.23634526906266, "chose": "end", "best": "challenge Taran - Magically Armed -> Judy Hopps - Lead Detective", "kinds": "end->challenge", "turn": 19, "deck": "emerald-amethyst-red", "lore": [9, 7]}
+{"gap": 0.0, "chose": "play Elsa - Exploring the Unknown", "best": "play Elsa - Exploring the Unknown", "kinds": "play->play", "turn": 21, "deck": "emerald-amethyst-red", "lore": [9, 10]}
+{"gap": 0.0, "chose": "challenge Elsa - Exploring the Unknown -> Fauna - Good-Natured Fairy", "best": "challenge Elsa - Exploring the Unknown -> Fauna - Good-Natured Fairy", "kinds": "challenge->challenge", "turn": 23, "deck": "emerald-amethyst-red", "lore": [9, 13]}
+{"gap": 1.2553105590062188, "chose": "play Aladdin & Genie - Mischievous Pals", "best": "gen_ability Retro Evolution Device", "kinds": "play->gen_ability", "turn": 23, "deck": "emerald-amethyst-red", "lore": [9, 13]}
+{"gap": 0.0, "chose": "gen_ability Retro Evolution Device", "best": "quest Tod - Clever Fox", "kinds": "gen_ability->quest", "turn": 25, "deck": "emerald-amethyst-red", "lore": [9, 17]}
+{"gap": 0.016666666666667496, "chose": "play Besties, Assemble!", "best": "end", "kinds": "play->end", "turn": 1, "deck": "porfiry-v1", "lore": [0, 0]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 3, "deck": "porfiry-v1", "lore": [0, 0]}
+{"gap": 0.0, "chose": "quest Judy Hopps - On the Case", "best": "quest Judy Hopps - On the Case", "kinds": "quest->quest", "turn": 7, "deck": "porfiry-v1", "lore": [1, 2]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Uncovering Clues -> Lilo & Stitch - Fun-Loving Friends", "best": "challenge Judy Hopps - Uncovering Clues -> Lilo & Stitch - Fun-Loving Friends", "kinds": "challenge->challenge", "turn": 9, "deck": "porfiry-v1", "lore": [2, 4]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 4, "deck": "amber-steel-worlds", "lore": [0, 0]}
+{"gap": 0.0, "chose": "quest Lilo - Bundled Up", "best": "quest Lilo - Bundled Up", "kinds": "quest->quest", "turn": 8, "deck": "amber-steel-worlds", "lore": [2, 2]}
+{"gap": 0.0, "chose": "play Mike Wazowski - Heroic Climber", "best": "play Mike Wazowski - Heroic Climber", "kinds": "play->play", "turn": 10, "deck": "amber-steel-worlds", "lore": [8, 2]}
+{"gap": 5.143029254337378, "chose": "play Nani - Stage Manager", "best": "play Mike Wazowski - Heroic Climber", "kinds": "play->play", "turn": 10, "deck": "amber-steel-worlds", "lore": [8, 2]}
+{"gap": 1.0050861912819684, "chose": "challenge Higgins - Undercover Officer -> Mike Wazowski - Heroic Climber", "best": "play Judy Hopps - Uncovering Clues", "kinds": "challenge->play", "turn": 8, "deck": "porfiry-v1", "lore": [2, 6]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - On the Case -> Lilo - Bundled Up", "best": "challenge Judy Hopps - On the Case -> Lilo - Bundled Up", "kinds": "challenge->challenge", "turn": 10, "deck": "porfiry-v1", "lore": [3, 10]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "quest Judy Hopps - On the Case", "kinds": "quest->quest", "turn": 12, "deck": "porfiry-v1", "lore": [3, 14]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "play Judy Hopps - Uncovering Clues", "kinds": "quest->play", "turn": 14, "deck": "porfiry-v1", "lore": [5, 18]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "play Judy Hopps - Uncovering Clues", "kinds": "quest->play", "turn": 14, "deck": "porfiry-v1", "lore": [5, 18]}
+{"gap": 0.0, "chose": "play Judy Hopps - Uncovering Clues", "best": "play Judy Hopps - Uncovering Clues", "kinds": "play->play", "turn": 14, "deck": "porfiry-v1", "lore": [7, 18]}
+{"gap": 0.0, "chose": "play Mowgli - Man Cub", "best": "play Besties, Assemble!", "kinds": "play->play", "turn": 14, "deck": "porfiry-v1", "lore": [8, 18]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Day Camp Instructor", "best": "play Besties, Assemble!", "kinds": "quest->play", "turn": 14, "deck": "porfiry-v1", "lore": [8, 18]}
+{"gap": 0.0, "chose": "play Besties, Assemble!", "best": "play Besties, Assemble!", "kinds": "play->play", "turn": 14, "deck": "porfiry-v1", "lore": [9, 18]}
+{"gap": 0.0, "chose": "quest Lilo - Bundled Up", "best": "quest Stitch - Protector of Frogs", "kinds": "quest->quest", "turn": 5, "deck": "amber-steel-worlds", "lore": [1, 1]}
+{"gap": 0.0, "chose": "quest Lilo - Bundled Up", "best": "quest Lilo - Bundled Up", "kinds": "quest->quest", "turn": 9, "deck": "amber-steel-worlds", "lore": [6, 3]}
+{"gap": 40.69296537399799, "chose": "challenge Grandmother Willow - Ancient Advisor -> Judy Hopps - Uncovering Clues", "best": "play Thomas - Wide-Eyed Recruit", "kinds": "challenge->play", "turn": 11, "deck": "amber-steel-worlds", "lore": [10, 3]}
+{"gap": 0.0, "chose": "quest Thomas - Wide-Eyed Recruit", "best": "play Mickey Mouse - Best in Town", "kinds": "quest->play", "turn": 13, "deck": "amber-steel-worlds", "lore": [17, 5]}
+{"gap": 0.0, "chose": "play Higgins - Undercover Officer", "best": "play Higgins - Undercover Officer", "kinds": "play->play", "turn": 1, "deck": "porfiry-v1", "lore": [0, 0]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 3, "deck": "porfiry-v1", "lore": [0, 0]}
+{"gap": 3.045227146042361, "chose": "play Judy Hopps - Day Camp Instructor", "best": "challenge Higgins - Undercover Officer -> Angel - Siren Singer", "kinds": "play->challenge", "turn": 5, "deck": "porfiry-v1", "lore": [1, 0]}
+{"gap": 6.181389198563107, "chose": "play Judy Hopps - Uncovering Clues", "best": "quest Judy Hopps - Day Camp Instructor", "kinds": "play->quest", "turn": 9, "deck": "porfiry-v1", "lore": [2, 1]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Judy Hopps - Lead Detective", "kinds": "play->play", "turn": 11, "deck": "porfiry-v1", "lore": [3, 2]}
+{"gap": 6.219049232930814, "chose": "challenge Judy Hopps - Lead Detective -> Ursula - Vanessa", "best": "quest Judy Hopps - Lead Detective", "kinds": "challenge->quest", "turn": 13, "deck": "porfiry-v1", "lore": [3, 3]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Lead Detective -> Ursula - Vanessa", "best": "quest Judy Hopps - Uncovering Clues", "kinds": "challenge->quest", "turn": 13, "deck": "porfiry-v1", "lore": [3, 3]}
+{"gap": 0.0, "chose": "play Hamm - Piggy Bank", "best": "play Hamm - Piggy Bank", "kinds": "play->play", "turn": 17, "deck": "porfiry-v1", "lore": [11, 6]}
+{"gap": 0.0, "chose": "play Fangmeyer - Icy Officer", "best": "play Judy Hopps - On the Case", "kinds": "play->play", "turn": 19, "deck": "porfiry-v1", "lore": [17, 6]}
+{"gap": 0.0, "chose": "quest Daisy Duck - Ghost Finder", "best": "play Higgins - Undercover Officer", "kinds": "quest->play", "turn": 19, "deck": "porfiry-v1", "lore": [19, 6]}
+{"gap": 0.0, "chose": "challenge Ursula - Vanessa -> Higgins - Undercover Officer", "best": "challenge Ursula - Vanessa -> Higgins - Undercover Officer", "kinds": "challenge->challenge", "turn": 6, "deck": "circle-of-life-worlds", "lore": [0, 2]}
+{"gap": 1.9038043478260889, "chose": "play Max Goof - Rebellious Teen", "best": "play Max Goof - Karaoke Star", "kinds": "play->play", "turn": 6, "deck": "circle-of-life-worlds", "lore": [0, 2]}
+{"gap": 0.0, "chose": "play Tod - Clever Fox", "best": "play Tod - Clever Fox", "kinds": "play->play", "turn": 12, "deck": "circle-of-life-worlds", "lore": [2, 3]}
+{"gap": 0.47094342251952526, "chose": "end", "best": "quest Higgins - Undercover Officer", "kinds": "end->quest", "turn": 6, "deck": "porfiry-v1", "lore": [2, 0]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 8, "deck": "porfiry-v1", "lore": [2, 0]}
+{"gap": 0.0, "chose": "end", "best": "end", "kinds": "end->end", "turn": 10, "deck": "porfiry-v1", "lore": [6, 2]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 12, "deck": "porfiry-v1", "lore": [7, 3]}
+{"gap": 0.4757204646993003, "chose": "quest Judy Hopps - Day Camp Instructor", "best": "challenge Judy Hopps - Day Camp Instructor -> Meilin Lee - Losing Control", "kinds": "quest->challenge", "turn": 12, "deck": "porfiry-v1", "lore": [7, 3]}
+{"gap": 14.173996329757196, "chose": "play Judy Hopps - Lead Detective", "best": "shift Judy Hopps - Lead Detective", "kinds": "play->shift", "turn": 14, "deck": "porfiry-v1", "lore": [8, 9]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Lead Detective -> Don Karnage - Debonair Pirate", "best": "challenge Judy Hopps - Lead Detective -> Don Karnage - Debonair Pirate", "kinds": "challenge->challenge", "turn": 16, "deck": "porfiry-v1", "lore": [9, 13]}
+{"gap": 3.0948662690341813, "chose": "challenge Judy Hopps - Uncovering Clues -> Don Karnage - Debonair Pirate", "best": "quest Judy Hopps - Uncovering Clues", "kinds": "challenge->quest", "turn": 16, "deck": "porfiry-v1", "lore": [9, 13]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Uncovering Clues -> Don Karnage - Debonair Pirate", "best": "challenge Judy Hopps - Uncovering Clues -> Don Karnage - Debonair Pirate", "kinds": "challenge->challenge", "turn": 16, "deck": "porfiry-v1", "lore": [9, 13]}
+{"gap": 4.048381749829119, "chose": "challenge Judy Hopps - Day Camp Instructor -> Don Karnage - Debonair Pirate", "best": "play Judy Hopps - Uncovering Clues", "kinds": "challenge->play", "turn": 16, "deck": "porfiry-v1", "lore": [9, 13]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Uncovering Clues -> Max Goof - Chart Topper", "best": "challenge Judy Hopps - Uncovering Clues -> Max Goof - Chart Topper", "kinds": "challenge->challenge", "turn": 18, "deck": "porfiry-v1", "lore": [9, 15]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Judy Hopps - Lead Detective", "kinds": "play->play", "turn": 20, "deck": "porfiry-v1", "lore": [11, 17]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Judy Hopps - Lead Detective", "kinds": "play->play", "turn": 20, "deck": "porfiry-v1", "lore": [11, 17]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - On the Case -> Meilin Lee - Losing Control", "best": "quest Judy Hopps - On the Case", "kinds": "challenge->quest", "turn": 20, "deck": "porfiry-v1", "lore": [11, 17]}
+{"gap": 0.0, "chose": "quest Hamm - Piggy Bank", "best": "play Besties, Assemble!", "kinds": "quest->play", "turn": 22, "deck": "porfiry-v1", "lore": [15, 19]}
+{"gap": 0.0, "chose": "quest Judy Hopps - On the Case", "best": "play Besties, Assemble!", "kinds": "quest->play", "turn": 22, "deck": "porfiry-v1", "lore": [16, 19]}
+{"gap": 0.0, "chose": "quest Judy Hopps - On the Case", "best": "play Besties, Assemble!", "kinds": "quest->play", "turn": 22, "deck": "porfiry-v1", "lore": [16, 19]}
+{"gap": 1.0108653846153857, "chose": "challenge Meilin Lee - Losing Control -> Judy Hopps - Day Camp Instructor", "best": "challenge Meilin Lee - Losing Control -> Higgins - Undercover Officer", "kinds": "challenge->challenge", "turn": 9, "deck": "circle-of-life-worlds", "lore": [1, 5]}
+{"gap": 0.0, "chose": "play Don Karnage - Debonair Pirate", "best": "play Don Karnage - Debonair Pirate", "kinds": "play->play", "turn": 11, "deck": "circle-of-life-worlds", "lore": [2, 6]}
+{"gap": 0.0, "chose": "quest Meilin Lee - Losing Control", "best": "quest Meilin Lee - Losing Control", "kinds": "quest->quest", "turn": 11, "deck": "circle-of-life-worlds", "lore": [2, 6]}
+{"gap": 0.0, "chose": "quest Chernabog - Unnatural Force", "best": "quest Chernabog - Unnatural Force", "kinds": "quest->quest", "turn": 13, "deck": "circle-of-life-worlds", "lore": [5, 8]}
+{"gap": 0.04355832888515465, "chose": "quest Meilin Lee - Losing Control", "best": "end", "kinds": "quest->end", "turn": 13, "deck": "circle-of-life-worlds", "lore": [8, 8]}
+{"gap": 0.0, "chose": "challenge Chernabog - Unnatural Force -> Fangmeyer - Icy Officer", "best": "challenge Chernabog - Unnatural Force -> Fangmeyer - Icy Officer", "kinds": "challenge->challenge", "turn": 15, "deck": "circle-of-life-worlds", "lore": [9, 9]}
+{"gap": 0.0, "chose": "challenge Chernabog - Unnatural Force -> Fangmeyer - Icy Officer", "best": "challenge Chernabog - Unnatural Force -> Fangmeyer - Icy Officer", "kinds": "challenge->challenge", "turn": 15, "deck": "circle-of-life-worlds", "lore": [9, 9]}
+{"gap": 2.307788271669864, "chose": "quest Max Goof - Chart Topper", "best": "play Tod - Clever Fox", "kinds": "quest->play", "turn": 17, "deck": "circle-of-life-worlds", "lore": [13, 9]}
+{"gap": 0.0, "chose": "quest Tod - Clever Fox", "best": "quest Tod - Clever Fox", "kinds": "quest->quest", "turn": 19, "deck": "circle-of-life-worlds", "lore": [15, 9]}
+{"gap": 0.0, "chose": "play Malicious, Mean, and Scary", "best": "play Malicious, Mean, and Scary", "kinds": "play->play", "turn": 21, "deck": "circle-of-life-worlds", "lore": [19, 11]}
+{"gap": 0.0, "chose": "play Malicious, Mean, and Scary", "best": "play Malicious, Mean, and Scary", "kinds": "play->play", "turn": 21, "deck": "circle-of-life-worlds", "lore": [19, 11]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 9, "deck": "porfiry-v1", "lore": [4, 1]}
+{"gap": 3.8453886693017125, "chose": "challenge Judy Hopps - On the Case -> Belle - Snowfield Strategist", "best": "play The Horseman Strikes!", "kinds": "challenge->play", "turn": 11, "deck": "porfiry-v1", "lore": [5, 4]}
+{"gap": 2.7483055147021176, "chose": "quest Nick Wilde - Providing Backup", "best": "play The Horseman Strikes!", "kinds": "quest->play", "turn": 11, "deck": "porfiry-v1", "lore": [8, 4]}
+{"gap": 1.4682672178867904, "chose": "challenge Judy Hopps - On the Case -> Priscilla - Efficient Clerk", "best": "quest Nick Wilde - Providing Backup", "kinds": "challenge->quest", "turn": 13, "deck": "porfiry-v1", "lore": [9, 7]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 13, "deck": "porfiry-v1", "lore": [9, 7]}
+{"gap": 0.0, "chose": "challenge Nick Wilde - Providing Backup -> Fangmeyer - Icy Officer", "best": "challenge Nick Wilde - Providing Backup -> Fangmeyer - Icy Officer", "kinds": "challenge->challenge", "turn": 13, "deck": "porfiry-v1", "lore": [11, 7]}
+{"gap": 193.5316666666667, "chose": "challenge Judy Hopps - Always Vigilant -> Judy Hopps - Always Vigilant", "best": "quest Fangmeyer - Icy Officer", "kinds": "challenge->quest", "turn": 17, "deck": "porfiry-v1", "lore": [13, 7]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "quest->play", "turn": 19, "deck": "porfiry-v1", "lore": [15, 7]}
+{"gap": 0.0, "chose": "play Fangmeyer - Icy Officer", "best": "play Fangmeyer - Icy Officer", "kinds": "play->play", "turn": 10, "deck": "detectives-worlds", "lore": [1, 5]}
+{"gap": 2.9050729068588694, "chose": "end", "best": "quest Judy Hopps - Day Camp Instructor", "kinds": "end->quest", "turn": 10, "deck": "detectives-worlds", "lore": [4, 5]}
+{"gap": 2.6854456654456627, "chose": "play Priscilla - Efficient Clerk", "best": "challenge Fangmeyer - Icy Officer -> Nick Wilde - Providing Backup", "kinds": "play->challenge", "turn": 12, "deck": "detectives-worlds", "lore": [4, 9]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Day Camp Instructor", "best": "quest Judy Hopps - Day Camp Instructor", "kinds": "quest->quest", "turn": 12, "deck": "detectives-worlds", "lore": [6, 9]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Always Vigilant -> Nick Wilde - Providing Backup", "best": "challenge Judy Hopps - Always Vigilant -> Nick Wilde - Providing Backup", "kinds": "challenge->challenge", "turn": 14, "deck": "detectives-worlds", "lore": [7, 11]}
+{"gap": 0.044999999999987494, "chose": "challenge Judy Hopps - Always Vigilant -> Judy Hopps - Uncovering Clues", "best": "play Judy Hopps - Lead Detective", "kinds": "challenge->play", "turn": 16, "deck": "detectives-worlds", "lore": [7, 13]}
+{"gap": 0.0, "chose": "quest Nick Wilde - Providing Backup", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 6, "deck": "porfiry-v1", "lore": [0, 3]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 8, "deck": "porfiry-v1", "lore": [1, 6]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - On the Case -> Priscilla - Efficient Clerk", "best": "challenge Judy Hopps - On the Case -> Priscilla - Efficient Clerk", "kinds": "challenge->challenge", "turn": 8, "deck": "porfiry-v1", "lore": [1, 6]}
+{"gap": 0.0, "chose": "challenge Hamm - Piggy Bank -> Priscilla - Efficient Clerk", "best": "challenge Hamm - Piggy Bank -> Priscilla - Efficient Clerk", "kinds": "challenge->challenge", "turn": 10, "deck": "porfiry-v1", "lore": [2, 9]}
+{"gap": 0.0, "chose": "play Higgins - Undercover Officer", "best": "play Higgins - Undercover Officer", "kinds": "play->play", "turn": 16, "deck": "porfiry-v1", "lore": [4, 11]}
+{"gap": 0.0, "chose": "play Higgins - Undercover Officer", "best": "play Higgins - Undercover Officer", "kinds": "play->play", "turn": 16, "deck": "porfiry-v1", "lore": [4, 11]}
+{"gap": 0.0, "chose": "challenge Nick Wilde - Toy Drive Officer -> Gaston - Superior Archer", "best": "challenge Judy Hopps - On the Case -> Judy Hopps - On the Case", "kinds": "challenge->challenge", "turn": 16, "deck": "porfiry-v1", "lore": [4, 11]}
+{"gap": 2.443752578847292, "chose": "play Besties, Assemble!", "best": "play The Horseman Strikes!", "kinds": "play->play", "turn": 18, "deck": "porfiry-v1", "lore": [4, 12]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Judy Hopps - On the Case", "kinds": "quest->quest", "turn": 18, "deck": "porfiry-v1", "lore": [6, 12]}
+{"gap": 2.3502651978784215, "chose": "quest Judy Hopps - Lead Detective", "best": "play Elisa Maza - Hardworking Detective", "kinds": "quest->play", "turn": 20, "deck": "porfiry-v1", "lore": [8, 13]}
+{"gap": 0.0, "chose": "play Judy Hopps - Uncovering Clues", "best": "play Judy Hopps - Uncovering Clues", "kinds": "play->play", "turn": 20, "deck": "porfiry-v1", "lore": [10, 13]}
+{"gap": 0.0, "chose": "quest Judy Hopps - On the Case", "best": "quest Judy Hopps - On the Case", "kinds": "quest->quest", "turn": 20, "deck": "porfiry-v1", "lore": [11, 13]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 22, "deck": "porfiry-v1", "lore": [15, 14]}
+{"gap": 0.0, "chose": "challenge Higgins - Undercover Officer -> Judy Hopps - Always Vigilant", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "challenge->play", "turn": 24, "deck": "porfiry-v1", "lore": [15, 14]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Day Camp Instructor", "best": "quest Nick Wilde - Toy Drive Officer", "kinds": "quest->quest", "turn": 24, "deck": "porfiry-v1", "lore": [17, 14]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Always Vigilant", "best": "play Nick Wilde - Toy Drive Officer", "kinds": "quest->play", "turn": 26, "deck": "porfiry-v1", "lore": [19, 15]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Helpful Officer", "best": "quest Judy Hopps - Helpful Officer", "kinds": "quest->quest", "turn": 3, "deck": "detectives-worlds", "lore": [0, 0]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Day Camp Instructor -> Judy Hopps - Day Camp Instructor", "best": "challenge Judy Hopps - Day Camp Instructor -> Judy Hopps - Day Camp Instructor", "kinds": "challenge->challenge", "turn": 11, "deck": "detectives-worlds", "lore": [9, 2]}
+{"gap": 0.0, "chose": "play Pluto - Friendly Pooch", "best": "play Pluto - Friendly Pooch", "kinds": "play->play", "turn": 15, "deck": "detectives-worlds", "lore": [9, 4]}
+{"gap": 0.0, "chose": "play Nick Wilde - Providing Backup", "best": "play Nick Wilde - Providing Backup", "kinds": "play->play", "turn": 15, "deck": "detectives-worlds", "lore": [9, 4]}
+{"gap": 0.0, "chose": "play Judy Hopps - Helpful Officer", "best": "play Judy Hopps - Helpful Officer", "kinds": "play->play", "turn": 17, "deck": "detectives-worlds", "lore": [11, 4]}
+{"gap": 0.0, "chose": "quest Pluto - Friendly Pooch", "best": "quest Pluto - Friendly Pooch", "kinds": "quest->quest", "turn": 17, "deck": "detectives-worlds", "lore": [11, 4]}
+{"gap": 0.17703711680734813, "chose": "end", "best": "quest Nick Wilde - Providing Backup", "kinds": "end->quest", "turn": 19, "deck": "detectives-worlds", "lore": [13, 8]}
+{"gap": 0.0, "chose": "play Besties, Assemble!", "best": "play Besties, Assemble!", "kinds": "play->play", "turn": 23, "deck": "detectives-worlds", "lore": [14, 15]}
+{"gap": 0.0, "chose": "play Fangmeyer - Icy Officer", "best": "play Elisa Maza - Hardworking Detective", "kinds": "play->play", "turn": 25, "deck": "detectives-worlds", "lore": [14, 19]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Uncovering Clues", "best": "quest Judy Hopps - Uncovering Clues", "kinds": "quest->quest", "turn": 25, "deck": "detectives-worlds", "lore": [14, 19]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 9, "deck": "porfiry-v1", "lore": [3, 2]}
+{"gap": 0.0, "chose": "play Judy Hopps - Lead Detective", "best": "play Judy Hopps - Lead Detective", "kinds": "play->play", "turn": 11, "deck": "porfiry-v1", "lore": [6, 3]}
+{"gap": 0.0, "chose": "challenge Higgins - Undercover Officer -> Lionheart - Incumbent Mayor", "best": "challenge Higgins - Undercover Officer -> Lionheart - Incumbent Mayor", "kinds": "challenge->challenge", "turn": 11, "deck": "porfiry-v1", "lore": [6, 3]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Lead Detective", "best": "play Judy Hopps - Uncovering Clues", "kinds": "quest->play", "turn": 13, "deck": "porfiry-v1", "lore": [6, 4]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Uncovering Clues", "best": "play Higgins - Undercover Officer", "kinds": "quest->play", "turn": 15, "deck": "porfiry-v1", "lore": [10, 5]}
+{"gap": 0.0, "chose": "play Higgins - Undercover Officer", "best": "play Higgins - Undercover Officer", "kinds": "play->play", "turn": 15, "deck": "porfiry-v1", "lore": [11, 5]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "play Judy Hopps - Always Vigilant", "kinds": "quest->play", "turn": 17, "deck": "porfiry-v1", "lore": [11, 6]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Lead Detective", "best": "play Judy Hopps - Always Vigilant", "kinds": "quest->play", "turn": 17, "deck": "porfiry-v1", "lore": [13, 6]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "quest Higgins - Undercover Officer", "kinds": "quest->quest", "turn": 17, "deck": "porfiry-v1", "lore": [15, 6]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "play Mowgli - Man Cub", "kinds": "quest->play", "turn": 19, "deck": "porfiry-v1", "lore": [16, 8]}
+{"gap": 0.10473006462136425, "chose": "ability Pluto - Friendly Pooch", "best": "end", "kinds": "ability->end", "turn": 6, "deck": "princess-aggro-worlds", "lore": [2, 2]}
+{"gap": 0.0, "chose": "play Lionheart - Incumbent Mayor", "best": "play Lionheart - Incumbent Mayor", "kinds": "play->play", "turn": 8, "deck": "princess-aggro-worlds", "lore": [2, 3]}
+{"gap": 0.0, "chose": "play Nani - Stage Manager", "best": "play Nani - Stage Manager", "kinds": "play->play", "turn": 14, "deck": "princess-aggro-worlds", "lore": [4, 8]}
+{"gap": 0.0, "chose": "quest Nani - Stage Manager", "best": "quest Nani - Stage Manager", "kinds": "quest->quest", "turn": 18, "deck": "princess-aggro-worlds", "lore": [7, 16]}
+{"gap": 8.00114229972926, "chose": "end", "best": "challenge Higgins - Undercover Officer -> Thomas - Wide-Eyed Recruit", "kinds": "end->challenge", "turn": 4, "deck": "porfiry-v1", "lore": [0, 1]}
+{"gap": 0.0, "chose": "play Nick Wilde - Providing Backup", "best": "play Nick Wilde - Providing Backup", "kinds": "play->play", "turn": 6, "deck": "porfiry-v1", "lore": [0, 4]}
+{"gap": 0.0, "chose": "challenge Higgins - Undercover Officer -> Thomas - Wide-Eyed Recruit", "best": "quest Higgins - Undercover Officer", "kinds": "challenge->quest", "turn": 6, "deck": "porfiry-v1", "lore": [0, 4]}
+{"gap": 1.6277179691653316, "chose": "challenge Fangmeyer - Icy Officer -> Grandmother Willow - Ancient Advisor", "best": "challenge Fangmeyer - Icy Officer -> Pluto - Friendly Pooch", "kinds": "challenge->challenge", "turn": 12, "deck": "porfiry-v1", "lore": [4, 8]}
+{"gap": 0.0, "chose": "challenge Nick Wilde - Providing Backup -> Mickey Mouse - Expedition Leader", "best": "challenge Nick Wilde - Providing Backup -> Mickey Mouse - Expedition Leader", "kinds": "challenge->challenge", "turn": 12, "deck": "porfiry-v1", "lore": [4, 8]}
+{"gap": 0.0, "chose": "challenge Fangmeyer - Icy Officer -> Pluto - Friendly Pooch", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "challenge->play", "turn": 14, "deck": "porfiry-v1", "lore": [4, 9]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 14, "deck": "porfiry-v1", "lore": [4, 9]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "play Hamm - Piggy Bank", "kinds": "quest->play", "turn": 16, "deck": "porfiry-v1", "lore": [4, 11]}
+{"gap": 0.0, "chose": "quest Higgins - Undercover Officer", "best": "play Hamm - Piggy Bank", "kinds": "quest->play", "turn": 16, "deck": "porfiry-v1", "lore": [6, 11]}
+{"gap": 0.0, "chose": "play Hamm - Piggy Bank", "best": "play Hamm - Piggy Bank", "kinds": "play->play", "turn": 16, "deck": "porfiry-v1", "lore": [9, 11]}
+{"gap": 0.0, "chose": "quest Hamm - Piggy Bank", "best": "quest Nick Wilde - Providing Backup", "kinds": "quest->quest", "turn": 18, "deck": "porfiry-v1", "lore": [13, 13]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Lead Detective -> Pocahontas - Peacekeeper", "best": "play Gaston - Superior Archer", "kinds": "challenge->play", "turn": 20, "deck": "porfiry-v1", "lore": [15, 15]}
+{"gap": 0.0, "chose": "challenge Judy Hopps - Lead Detective -> Pocahontas - Peacekeeper", "best": "play Gaston - Superior Archer", "kinds": "challenge->play", "turn": 20, "deck": "porfiry-v1", "lore": [15, 15]}
+{"gap": 3.3381491093447764, "chose": "play Mickey Mouse - Expedition Leader", "best": "play Grandmother Willow - Ancient Advisor", "kinds": "play->play", "turn": 7, "deck": "princess-aggro-worlds", "lore": [4, 1]}
+{"gap": 0.0, "chose": "play Grandmother Willow - Ancient Advisor", "best": "play Grandmother Willow - Ancient Advisor", "kinds": "play->play", "turn": 9, "deck": "princess-aggro-worlds", "lore": [4, 3]}
+{"gap": 0.0, "chose": "play Mickey Mouse - Best in Town", "best": "play Mickey Mouse - Best in Town", "kinds": "play->play", "turn": 13, "deck": "princess-aggro-worlds", "lore": [8, 4]}
+{"gap": 0.0, "chose": "quest Pluto - Friendly Pooch", "best": "quest Pluto - Friendly Pooch", "kinds": "quest->quest", "turn": 13, "deck": "princess-aggro-worlds", "lore": [8, 4]}
+{"gap": 0.0, "chose": "quest Pocahontas - Peacekeeper", "best": "play Aladdin - Doing His Part", "kinds": "quest->play", "turn": 19, "deck": "princess-aggro-worlds", "lore": [13, 15]}
+{"gap": 0.0, "chose": "play Judy Hopps - Helpful Officer", "best": "play Judy Hopps - Helpful Officer", "kinds": "play->play", "turn": 1, "deck": "porfiry-v1", "lore": [0, 0]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Helpful Officer", "best": "quest Judy Hopps - Helpful Officer", "kinds": "quest->quest", "turn": 3, "deck": "porfiry-v1", "lore": [0, 0]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Helpful Officer", "best": "quest Judy Hopps - Helpful Officer", "kinds": "quest->quest", "turn": 5, "deck": "porfiry-v1", "lore": [1, 0]}
+{"gap": 0.0, "chose": "play Daisy Duck - Ghost Finder", "best": "play Daisy Duck - Ghost Finder", "kinds": "play->play", "turn": 5, "deck": "porfiry-v1", "lore": [2, 0]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 5, "deck": "porfiry-v1", "lore": [2, 0]}
+{"gap": 0.0, "chose": "play Fangmeyer - Icy Officer", "best": "play Fangmeyer - Icy Officer", "kinds": "play->play", "turn": 9, "deck": "porfiry-v1", "lore": [7, 1]}
+{"gap": 0.0, "chose": "play Fangmeyer - Icy Officer", "best": "play Fangmeyer - Icy Officer", "kinds": "play->play", "turn": 11, "deck": "porfiry-v1", "lore": [15, 2]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "play Besties, Assemble!", "kinds": "quest->play", "turn": 13, "deck": "porfiry-v1", "lore": [17, 3]}
+{"gap": 0.0, "chose": "play Max Goof - Karaoke Star", "best": "play Max Goof - Karaoke Star", "kinds": "play->play", "turn": 6, "deck": "emerald-ruby-worlds", "lore": [0, 2]}
+{"gap": 0.0, "chose": "challenge Lyle Tiberius Rourke - Adventurer for Hire -> Judy Hopps - Day Camp Instructor", "best": "challenge Lyle Tiberius Rourke - Adventurer for Hire -> Judy Hopps - Day Camp Instructor", "kinds": "challenge->challenge", "turn": 10, "deck": "emerald-ruby-worlds", "lore": [1, 11]}
+{"gap": 0.0, "chose": "quest Max Goof - Karaoke Star", "best": "quest Max Goof - Karaoke Star", "kinds": "quest->quest", "turn": 10, "deck": "emerald-ruby-worlds", "lore": [1, 11]}
+{"gap": 0.0, "chose": "play Daisy Duck - Ghost Finder", "best": "play Daisy Duck - Ghost Finder", "kinds": "play->play", "turn": 4, "deck": "porfiry-v1", "lore": [1, 0]}
+{"gap": 0.0, "chose": "play Judy Hopps - Day Camp Instructor", "best": "play Judy Hopps - Day Camp Instructor", "kinds": "play->play", "turn": 6, "deck": "porfiry-v1", "lore": [2, 0]}
+{"gap": 0.0, "chose": "challenge Daisy Duck - Ghost Finder -> Lyle Tiberius Rourke - Adventurer for Hire", "best": "challenge Daisy Duck - Ghost Finder -> Lyle Tiberius Rourke - Adventurer for Hire", "kinds": "challenge->challenge", "turn": 8, "deck": "porfiry-v1", "lore": [2, 1]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Lead Detective", "best": "quest Judy Hopps - Lead Detective", "kinds": "quest->quest", "turn": 8, "deck": "porfiry-v1", "lore": [2, 1]}
+{"gap": 0.0, "chose": "quest Judy Hopps - Lead Detective", "best": "play Elisa Maza - Hardworking Detective", "kinds": "quest->play", "turn": 12, "deck": "porfiry-v1", "lore": [9, 1]}
+{"gap": 0.0, "chose": "quest Daisy Duck - Ghost Finder", "best": "play Elisa Maza - Hardworking Detective", "kinds": "quest->play", "turn": 12, "deck": "porfiry-v1", "lore": [11, 1]}
+{"gap": 0.0, "chose": "quest Fangmeyer - Icy Officer", "best": "play Judy Hopps - Always Vigilant", "kinds": "quest->play", "turn": 14, "deck": "porfiry-v1", "lore": [12, 1]}
+{"gap": 0.0, "chose": "quest Elisa Maza - Hardworking Detective", "best": "play Judy Hopps - Always Vigilant", "kinds": "quest->play", "turn": 14, "deck": "porfiry-v1", "lore": [16, 1]}
+{"gap": 0.0, "chose": "quest Elisa Maza - Hardworking Detective", "best": "play Judy Hopps - Always Vigilant", "kinds": "quest->play", "turn": 14, "deck": "porfiry-v1", "lore": [16, 1]}
+{"gap": 0.0, "chose": "play Judy Hopps - Always Vigilant", "best": "play Judy Hopps - Always Vigilant", "kinds": "play->play", "turn": 14, "deck": "porfiry-v1", "lore": [18, 1]}
+{"gap": 0.0, "chose": "play Retro Evolution Device", "best": "play Retro Evolution Device", "kinds": "play->play", "turn": 15, "deck": "emerald-ruby-worlds", "lore": [1, 18]}

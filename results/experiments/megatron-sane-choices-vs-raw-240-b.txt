@@ -1,0 +1,6 @@
+Megatron vs Megatron {"kw": {"choices": "raw"}}: Megatron scores 56.2% +/- 4.5 (paired, 60 blocks of 4) [naive +/- 6.3] over 240 games, avg 15.2 turns
+  by Megatron's deck: amber-steel-worlds 67% (120), detectives-worlds 46% (120)
+  by pairing (Megatron's edge, both sides played by both AIs):
+    amber-steel-worlds     vs amber-steel-worlds      58.8% +/-  6.4 (80 games)
+    amber-steel-worlds     vs detectives-worlds       51.2% +/-  8.3 (80 games)
+    detectives-worlds      vs detectives-worlds       58.8% +/-  8.2 (80 games)

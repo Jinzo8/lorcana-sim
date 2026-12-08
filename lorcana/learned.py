@@ -65,18 +65,31 @@ def features(g, p):
 NAMES = [f"d_{k}" for k in FEATURES] + ["to_move", "clock_gap", "to_move_x_gap"]
 
 
+_MODELS = {}
+
+
 def load(path=WEIGHTS_PATH):
     global _MODEL
     with open(path) as fh:
         m = json.load(fh)
-    _MODEL = (m["bias"], m["w"], m.get("mean"), m.get("std"))
-    return _MODEL
+    model = (m["bias"], m["w"], m.get("mean"), m.get("std"))
+    if path == WEIGHTS_PATH:
+        _MODEL = model
+    _MODELS[path] = model
+    return model
 
 
-def win_logit(g, p):
-    if _MODEL is None:
-        load()
-    bias, w, mean, std = _MODEL
+def win_logit(g, p, path=None):
+    """Learned win-chance logit for p. path: another weights file (e.g. a refit), cached after first use."""
+    if path:
+        model = _MODELS.get(path)
+        if model is None:
+            # a bare file name is looked up next to this module (lorcana/)
+            model = _MODELS[path] = load(path if os.path.isabs(path) or os.path.exists(path)
+                                         else os.path.join(os.path.dirname(__file__), path))
+    else:
+        model = _MODEL or load()
+    bias, w, mean, std = model
     f = features(g, p)
     if mean:
         f = [(x - m) / s for x, m, s in zip(f, mean, std)]

@@ -26,3 +26,25 @@ Game logs: `logs/gameNNN.log.gz`.
 - Mulligans look heavy: on average Optimus bottoms 3.2 cards and Megatron 3.7; Megatron bottomed 6 or 7 in 19 games.
   Real players rarely do that, so both AIs may be throwing away playable hands.
 - First half of the seeds 48/100, second half 39/100: within noise (z about 1.3).
+
+# Run 2 (same setup, fresh seeds 20261407..20261606)
+
+`python tools/det_vs_as.py --games 200 --seed 20261407 --out results/detectives-vs-amber-steel/run2/optimus-det-first-vs-megatron-as-200-run2.jsonl`
+Compare: `python tools/det_vs_as_report.py <run1.jsonl> <run2.jsonl>`
+
+| | Run 1 | Run 2 |
+| --- | --- | --- |
+| Optimus wins | 87/200 = 43.5% (36.8 to 50.4) | 79/200 = 39.5% (33.0 to 46.4) |
+| Ended by 20 lore / correct turn parity | 200 / yes | 200 / yes |
+| Avg turns, Optimus wins / Megatron wins | 15.9 / 14.1 | 16.3 / 13.6 |
+| Megatron ahead after turn 8; Optimus comebacks | 176; 73 | 167; 60 |
+| Challenges (Opt / Meg) | 1,017 / 787 | 971 / 817 |
+| Avg cards bottomed (Opt / Meg); Megatron 6+ | 3.19 / 3.73; 19 | 3.21 / 3.44; 12 |
+| Optimus win rate when it bottomed 1-2 / 3-4 / 5+ | 56% / 42% / 23% | 40% / 38% / 48% |
+
+- The 4-point drop is noise: z = -0.81 (p about 0.42). Pooled over 400 games: **166/400 = 41.5% (95% 36.8 to 46.4)**,
+  which now excludes 50%, so Amber/Steel-Megatron is favoured in this setup.
+- The run 1 link between mulligan size and win rate did not replicate (5+ bottomed went from 23% to 48%, n about 25 each).
+  It was noise and should not be used to judge the mulligan.
+- Stable across both runs: Megatron leads early and wins faster; Optimus challenges more and wins by coming back;
+  both AIs bottom more than 3 cards on average.

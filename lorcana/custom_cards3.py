@@ -305,6 +305,14 @@ def _i_can_take_it(g, s, p, ctx):
             g.put_damage(t, n)
 
 
+def _i_can_take_it_can(g, u):
+    # useful when another of ours is damaged, or when Luisa already has 3+ damage (moving "up to 1" can be 0,
+    # then all of hers goes to an opposing character), e.g. right after she challenges and survives
+    p = g.cr(u).owner
+    return (any(g.cr(x).damage for x in g.chars(p) if x != u)
+            or (g.cr(u).damage >= 3 and bool(g.chars(g.opp(p)))))
+
+
 # 12-63 Super Relocation Program
 def _super_relocation(g, s, p, ctx):
     opts = g.chars(p)
@@ -591,7 +599,7 @@ CARDS3 = {
                                       and g.cr(u).d.type == "character" and not named(g.cr(u).d, "Mor'du"))},
     "12-58": {"THAT'S ENOUGH": on("ev:heal", _thats_enough, "THAT'S ENOUGH")},
     "12-60": {"I CAN TAKE IT": act(_i_can_take_it, "I CAN TAKE IT", ink=1,
-                                   can=lambda g, u: any(g.cr(x).damage for x in g.chars(g.cr(u).owner) if x != u))},
+                                   can=_i_can_take_it_can)},
     "12-61": {"RECORD TIME": A(("static",), [("flag", "quest_fresh", None)], "RECORD TIME")},
     "12-63": {"Return chosen character of yours to your hand. If": on("action", _super_relocation, "Super Relocation Program")},
     "12-67": {"MEND THE BOND": act(_mend_the_bond, "MEND THE BOND", exert=True, banish_self=True,

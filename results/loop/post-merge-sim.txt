@@ -1,0 +1,75 @@
+{
+ "games": 50,
+ "seconds": 285,
+ "errors": 0,
+ "draws": 0,
+ "player_turns": 856,
+ "avg_game_turns": 18.12,
+ "first_player_win": 0.48,
+ "avg_unspent_ink": 1.071,
+ "flags_per_100_turns": {
+  "idle_ready_chars": 15.54,
+  "opp_has_lethal_after_our_turn": 6.54,
+  "no_ink_early": 3.62,
+  "suicide_challenge": 1.17,
+  "bad_trade": 0.47,
+  "unspent_ink_char": 0.35,
+  "lethal_preventable_by_challenges": 0.35,
+  "paid_for_song_singer_idle": 0.12
+ },
+ "flags": {
+  "idle_ready_chars": 133,
+  "opp_has_lethal_after_our_turn": 56,
+  "no_ink_early": 31,
+  "suicide_challenge": 10,
+  "bad_trade": 4,
+  "unspent_ink_char": 3,
+  "paid_for_song_singer_idle": 1,
+  "lethal_preventable_by_challenges": 3
+ },
+ "deck_win_rate": {
+  "amber-steel-worlds": "8/10",
+  "circle-of-life-worlds": "2/10",
+  "detectives-worlds": "6/9",
+  "emerald-amethyst-red": "4/9",
+  "emerald-ruby-worlds": "2/9",
+  "porfiry": "7/14",
+  "porfiry-v1": "8/14",
+  "princess-aggro-worlds": "5/9"
+ }
+}
+  idle_ready_chars:
+      g0 T4 P1: ['Higgins - Undercover Officer'] lore 0-1
+      g0 T5 P0: ['Higgins - Undercover Officer', 'Pluto - Friendly Pooch'] lore 1-0
+      g0 T6 P1: ['Higgins - Undercover Officer', 'Daisy Duck - Ghost Finder'] lore 0-1
+      g0 T7 P0: ['Higgins - Undercover Officer', 'Pluto - Friendly Pooch', 'Bagheera - Cautious Explorer'] lore 1-0
+  no_ink_early:
+      g0 T14 P1: hand 2, ink 6
+      g1 T12 P1: hand 2, ink 5
+      g3 T11 P0: hand 1, ink 5
+      g3 T14 P1: hand 2, ink 7
+  opp_has_lethal_after_our_turn:
+      g0 T25 P0: opp 19+6
+      g1 T13 P0: opp 13+8
+      g2 T20 P1: opp 17+3
+      g3 T19 P0: opp 14+6
+  bad_trade:
+      g2 T8 P1: Max Goof - Rebellious Teen (3) for Higgins - Undercover Officer (1)
+      g39 T11 P1: Gaston - Superior Archer (5) for Bagheera - Cautious Explorer (3)
+      g42 T21 P1: Taran - Magically Armed (5) for Bagheera - Cautious Explorer (3)
+      g49 T9 P1: Meilin Lee - Losing Control (3) for Thomas - Wide-Eyed Recruit (1)
+  suicide_challenge:
+      g2 T15 P0: Higgins - Undercover Officer into Don Karnage - Debonair Pirate
+      g8 T17 P0: Nick Wilde - Providing Backup into Don Karnage - Debonair Pirate
+      g12 T8 P1: Aladdin - Doing His Part into Judy Hopps - Lead Detective
+      g21 T12 P1: Aladdin - Doing His Part into Chernabog - Unnatural Force
+  unspent_ink_char:
+      g16 T8 P1: 2 ink left, held ['Hercules - Young Rescuer']
+      g19 T15 P0: 4 ink left, held ['Ursula - Vanessa']
+      g27 T23 P0: 5 ink left, held ['Stegmutt - Clumsy Dinosaur']
+  paid_for_song_singer_idle:
+      g27 T16 P1: paid for Everyone Knows Juanita; Milo Thatch - Getting His Hands Dirty could sing
+  lethal_preventable_by_challenges:
+      g30 T12 P1: opp 15+7, had 8 killing challenges, acts ['quest', 'play', 'quest'], our lore 11
+      g37 T12 P0: opp 15+8, had 7 killing challenges, acts ['ink', 'play', 'play', 'play', 'quest', 'quest', 'quest'], our lore 7
+      g48 T15 P1: opp 15+5, had 2 killing challenges, acts ['play', 'quest', 'quest', 'quest'], our lore 7

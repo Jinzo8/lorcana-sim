@@ -73,3 +73,14 @@ def test_princess_aggro_is_not_mulliganed_as_amber_steel():
         assert DM.deck_key([canon(c) for c in DECKS[name]]) is not None
     for name in ("princess-aggro-worlds", "emerald-ruby-worlds", "emerald-amethyst-red"):
         assert DM.panel_values([canon(c) for c in DECKS[name]])
+
+
+def test_luisa_throws_her_damage_without_a_damaged_friend():
+    # Luisa Madrigal - Confident Climber with 3 damage and no other damaged character of ours: paying 1 moves
+    # all 3 to an opposing character (Tod, 2 willpower, is banished)
+    g = make_game(p0_play=["12-60"], p1_play=["13-81"])
+    luisa = find(g, 0, "12-60")
+    g.cards[luisa].damage = 3
+    act = next(a for a in g.legal_actions() if a[0] == "gen_ability" and a[1] == luisa)
+    g.do(act)
+    assert g.cards[luisa].damage == 0 and not g.chars(1)
