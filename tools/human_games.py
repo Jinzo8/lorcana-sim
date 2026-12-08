@@ -764,6 +764,8 @@ def main():
     ap.add_argument("--replays", default="data/replays", help="folder of duels.ink .replay.gz / .json files")
     ap.add_argument("--out", default="data/human")
     ap.add_argument("--no-sim", action="store_true", help="skip the sim check")
+    ap.add_argument("--queue", default="", help="keep only games whose duels.ink queue starts with this, e.g. S14 "
+                    "(Core Set 14: S14-BO1, S14-BO3). Games with no known queue are dropped too. Default: all games")
     args = ap.parse_args()
     games, decisions = [], []
     live = group_live(glob.glob(os.path.join(args.live, "*.jsonl")))
@@ -784,6 +786,13 @@ def main():
         decisions = [d for d in decisions if d["game_id"] != rec["game_id"]]
         games.append(rec)
         decisions += ds
+    if args.queue:
+        q = args.queue.upper()
+        keep = {g["game_id"] for g in games if str(g.get("queue") or "").upper().startswith(q)}
+        print(f"--queue {args.queue}: kept {len(keep)} of {len(games)} games "
+              f"({sum(1 for g in games if not g.get('queue'))} have no known queue)", file=sys.stderr)
+        games = [g for g in games if g["game_id"] in keep]
+        decisions = [d for d in decisions if d["game_id"] in keep]
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "games.jsonl"), "w", encoding="utf-8") as f:
         for g in games:
