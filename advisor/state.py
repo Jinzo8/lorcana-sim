@@ -23,7 +23,8 @@ needs to know about duels.ink. Format (fields marked ? are optional):
      "play": [{"id": "14-206", "exerted": false, "damage": 1, "dry": true, "under": ["14-9"]}],
      "discard": ["13-34", ...],
      "deck": ["10-5", ...],              # ? exact remaining deck, top first (duels.ink gives ours)
-     "ink_drops": 0}                     # ? extra ink from effects this turn
+     "ink_drops": 0,                     # ? extra ink from effects this turn
+     "discounts": [1]}                   # ? pending "next character costs N less" (Grandmother Willow)
   ]
 }
 Card ids are duels.ink ids ("14-9", "10-D23-14"); every card entry may also be an object
@@ -219,6 +220,7 @@ def build_game(state, policies, seed=0):
     for p, ps in enumerate(state["players"]):
         pl = g.players[p]
         pl.ink_drops = int(ps.get("ink_drops", 0) or 0)
+        pl.discounts = [int(x) for x in ps.get("discounts") or []]   # pending "next character costs N less"
         if ps.get("deck") and not (0 if ps.get("hand") else int(ps.get("hand_count", 0))):
             # exact remaining deck (duels.ink tells us our own deck order)
             for cid in ps["deck"]:

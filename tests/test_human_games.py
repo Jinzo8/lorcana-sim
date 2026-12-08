@@ -238,3 +238,18 @@ def test_a_choice_the_ai_would_make_differently_still_matches():
     move = {"kind": "ability", "seat": 0, "cards": ["14-132"], "refs": [None], "names": ["Rivera Family Photo"]}
     status, detail, _ = hg.sim_check(before, move, after)
     assert status == "ok", detail
+
+
+def test_hades_deal_answer_can_be_overridden():
+    """The opponent's side of Hades - Looking for a Deal is a fixed rule in the sim; the check may flip it."""
+    g = make_game(p0_hand=["10-56"], p1_play=[POOCH])
+    probe = []
+    hades = g.players[0].hand[0]
+    act = next(a for a in g.legal_actions() if a[0] == "play" and a[1] == hades)
+    hg._run_scripted(g, act, {}, probe)
+    kinds = [k for k, _ in probe]
+    assert "hades_tuck" in kinds
+    n = kinds.index("hades_tuck")
+    tucked = hg._run_scripted(g, act, {n: True}, [])
+    kept = hg._run_scripted(g, act, {n: False}, [])
+    assert len(tucked.players[1].play) == 0 and len(kept.players[1].play) == 1

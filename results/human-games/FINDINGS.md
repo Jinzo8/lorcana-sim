@@ -66,7 +66,22 @@ Most of the remaining mismatches were the replay reader, not card rules:
 Demona 2,093 ok (13 illegal left), Angel 1,128 (6), Merlin's Shop 594 (0), Marie 684 (0 unknown), Rivera Family
 Photo 1,318 (52 diverged). 1,992 moves match only with an answer the AI wouldn't have picked.
 
-Where to look next: illegal plays of Milo Thatch - Getting His Hands Dirty (92), Cinderella - Dream Come True (61,
-with Grandmother Willow's discount), Chernabog - Unnatural Force (48), Max Goof - Karaoke Star (38), Aurora -
-Holding Court (38), Elinor (34), Meilin Lee (33), Don Karnage (33); diverged Hades - Looking for a Deal (200),
-Judy Hopps - Day Camp Instructor (134), Circle of Life (97), Cheshire Cat boost (87), Roller Bob (85).
+### Third pass: cost discounts and the opponent's side of Hades
+
+- **"Pay N less for the next character this turn"** (Grandmother Willow at the start of the turn, Akood et Emuti,
+  Good Dog, Loose Change...) is not in duels.ink's snapshot, only in the log. `replay_steps` now follows it per
+  player until a play names it or the turn ends (`discounts` in the advisor state). This was behind most illegal
+  plays: Milo Thatch, Cinderella - Dream Come True, Chernabog, Max Goof, Aurora, Elinor, Meilin Lee, Don Karnage.
+- **Hades - Looking for a Deal:** the opponent's tuck-or-let-them-draw answer was a fixed rule in the sim. It now goes
+  through `Game.decide`, which keeps the rule for every AI but lets the check try the other answer.
+
+| | Checked | ok | diverged | illegal | unknown card | unmatched |
+| --- | --- | --- | --- | --- | --- | --- |
+| second pass | 60,590 | 56,929 (94.0%) | 2,477 | 1,026 | 11 | 147 |
+| third pass | 60,590 | 57,916 (95.6%) | 2,324 | 192 | 11 | 147 |
+
+Plays now: Milo Thatch 278 ok (29 diverged), Cinderella 290 ok (7 illegal), Hades 309 ok (2 diverged).
+
+Where to look next: illegal abilities of Peter Pan's Shadow - Elusive Prankster (30), Retro Evolution Device (17),
+Jebidiah Farnsworth (17); diverged Judy Hopps - Day Camp Instructor (143), Circle of Life (97), Cheshire Cat boost (87),
+Roller Bob (85), Firefly Swarm (72), Aurora - Delightful Musician (70).

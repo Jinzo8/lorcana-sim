@@ -19,6 +19,7 @@ JSON-Patch frames that update it. Mapped from a real replay (duels-replay-v1, De
 """
 import gzip
 import json
+import re
 
 from lorcana.cards import CARDS, REPRINTS
 
@@ -175,6 +176,10 @@ def to_state(snap):
               "play": [field_card(c) for c in op.get("field") or [] if c.get("type") in ("character", "location", None)]
             + [field_card(c) for c in op.get("items") or [] if card_id(c)],
               "discard": discard(op), **ink(op)}
+    for pid, side in ((me_id, mine), (opp_id, theirs)):
+        d = (snap.get("_discounts") or {}).get(str(pid))
+        if d:
+            side["discounts"] = list(d)
     players = [None, None]
     players[idx[me_id]] = mine
     players[idx[opp_id]] = theirs
@@ -228,6 +233,10 @@ def apply_patch(doc, ops):
     return doc
 
 
+_DISCOUNT = re.compile(r"'s ([^']+?) you pay (\d+) less for the next character this turn")
+_REDUCED = re.compile(r"\(cost \d+ → \d+, ([^)]*)\)")
+
+
 def load_replay(path):
     opener = gzip.open if str(path).endswith(".gz") else open
     with opener(path, "rt", encoding="utf-8") as f:
@@ -255,13 +264,36 @@ def replay_steps(replay):
             s["_simTurn"], s["_firstPlayer"] = count["turn"], count["first"]
         return s
 
+    # "you pay N less for the next character this turn" (Grandmother Willow, Akood et Emuti) isn't in the
+    # snapshot: follow it in the log, per player, until a play names it or the turn ends
+    disc = {}
+
+    def discounts(s, lines, new_turn):
+        if new_turn:
+            disc.clear()
+        cur = s.get("currentPlayer")
+        for line in lines:
+            msg = line.get("message") or ""
+            m = _DISCOUNT.search(msg)
+            if m and cur:
+                disc.setdefault(cur, []).append((m.group(1).strip(), int(m.group(2))))
+            m = _REDUCED.search(msg)
+            if m and cur in disc:
+                used = {x.strip() for x in m.group(1).split(",")}
+                disc[cur] = [x for x in disc[cur] if x[0] not in used]
+        s.pop("_discounts", None)
+        if any(disc.values()):
+            s["_discounts"] = {str(k): [n for _, n in v] for k, v in disc.items() if v}
+
     mark(snap)
     for f in replay.get("frames") or []:
         before = copy.deepcopy(snap)
         apply_patch(snap, f.get("patch") or [])
         snap.pop("_simTurn", None)
         snap.pop("_firstPlayer", None)
+        turn = count["turn"]
         mark(snap)
         upto = f.get("logCountAfter", nlog)
+        discounts(snap, logs[nlog:upto], count["turn"] != turn)
         yield f, before, copy.deepcopy(snap), logs[nlog:upto]
         nlog = upto

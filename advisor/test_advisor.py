@@ -247,3 +247,19 @@ def test_duels_locations_effects_and_enchanted_printings():
     loc = next(u for u, r in refs.items() if r == merlin["instanceId"])
     assert g.c(d).at == loc and g.has_rush(d) and g.has_evasive(d)
     assert "14-238" not in unknown
+
+
+def test_replay_next_character_discounts_follow_the_log():
+    """Grandmother Willow / Akood et Emuti: "pay N less for the next character" lives only in the log."""
+    from .duels import replay_steps, to_state
+    snap = duels_snapshot()
+    snap.update(status="playing", firstPlayer=2, currentPlayer=2, turnNumber=1)
+    rep = {"baseSnapshot": snap, "frames": [
+        {"actionType": "PLAY_CARD", "logCountAfter": 1, "patch": []},
+        {"actionType": "PLAY_CARD", "logCountAfter": 2, "patch": []},
+        {"actionType": "END_TURN", "logCountAfter": 3, "patch": [{"op": "replace", "path": "/currentPlayer", "value": 1}]}],
+        "logs": [{"message": "{card:0}'s AKOOD ET EMUTI you pay 2 less for the next character this turn"},
+                 {"message": "You played {card:0} (cost 7 → 5, AKOOD ET EMUTI)"},
+                 {"message": "Your turn begins"}]}
+    states = [to_state(a) for _, _, a, _ in replay_steps(rep)]
+    assert [s["players"][1].get("discounts") for s in states] == [[2], None, None]

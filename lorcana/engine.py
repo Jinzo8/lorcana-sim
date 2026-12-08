@@ -216,6 +216,12 @@ class Game:
             return None
         return self.policies[p].choose(self, p, kind, options, info)
 
+    def decide(self, p, kind, default, **info):
+        """A yes/no the sim answers with a fixed rule (default), e.g. the opponent's side of Hades' deal. A policy
+        with a decide() method may answer it instead (the human-game check tries the other answer)."""
+        f = getattr(self.policies[p], "decide", None)
+        return default if f is None else f(self, p, kind, default, info)
+
     def chars(self, p):
         cards = self.cards
         return [u for u in self.players[p].play if cards[u].d.type == "character"]

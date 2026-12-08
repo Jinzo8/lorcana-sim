@@ -544,6 +544,12 @@ class _Scripted:
             return pick
         return self.base.choose(g, p, kind, options, info)
 
+    def decide(self, g, p, kind, default, info):
+        n = len(self.log)
+        self.log.append((kind, None))
+        pick = self.script.get(n)
+        return pick if isinstance(pick, bool) else default
+
     def __getattr__(self, k):
         return getattr(self.base, k)
 
