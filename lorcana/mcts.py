@@ -203,7 +203,8 @@ class MCTSPolicy:
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, ink_cap=6, quest_lore=True, hand_w=0.7,
-                 hand_cap=3, zero_quest=False, **_ignored):
+                 hand_cap=3, zero_quest=False, skip_waste=True, **_ignored):
+        self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
         # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
         # hand_w=0, zero_quest=True; new vs old 54.5% +/- 3.6 over 400 paired games): ink_cap (playouts ink rarely past this inkwell size),
         # quest_lore (playout quest weight x lore gained), hand_w/hand_cap (cards in hand count in the score),
@@ -229,13 +230,10 @@ class MCTSPolicy:
     # --------------------------------------------------------------- main phase
     def choose_action(self, g, p, actions):
         self.pending, self._ord = None, {}
-        if not self.zero_quest and len(actions) > 1:
-            def _zero(a):
-                try:
-                    return a[0] == "quest" and g.lore_value(a[1]) <= 0
-                except Exception:
-                    return False
-            actions = [a for a in actions if not _zero(a)] or actions
+        if len(actions) > 1 and (not self.zero_quest or self.skip_waste):
+            from .sanity import prune, zero_quest, wasted_challenge
+            actions = [a for a in actions if not (not self.zero_quest and zero_quest(g, a))
+                       and not (self.skip_waste and wasted_challenge(g, p, a))] or actions
         if len(actions) == 1:
             return actions[0]
         HAND["w"], HAND["cap"] = self.hand_w, self.hand_cap

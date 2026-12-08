@@ -541,6 +541,10 @@ class GreedyPolicy:
 
     # ---- main phase
     def choose_action(self, g, p, actions):
+        if len(actions) > 1 and "no_sanity" not in self.feat:
+            # never quest for 0 lore; outside search, never lose a character in a challenge for nothing
+            from .sanity import prune
+            actions = prune(g, p, actions, challenges=not self.simulating)
         return self._with_w(self._choose_action, g, p, actions)
 
     def _choose_action(self, g, p, actions):
