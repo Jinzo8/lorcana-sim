@@ -24,6 +24,20 @@ What you can do with them later:
   weight changes, alongside self-play.
 - **Opponent modelling:** opponents' revealed cards per game, to build better guessed decklists.
 
+## Spectating for data (human-opponent model)
+
+Tick **Spectating (log only)** under the overlay's "Settings & capture" and open a game from duels.ink's live-games
+spectator list. The overlay then logs the game like your own (same files, `start` lines carry `"spectate": true`)
+but never asks for advice. `tools/human_model.py` reads both players' turns from spectated games (only the
+opponent's from your own games, since your turns are yours) and writes `lorcana/data/human_style.json`, the
+"human" style in Optimus's opponent pool (`lorcana/styles.py`).
+
+- Background tabs update less often, so a turn may have only one snapshot. The model is built to cope: it reads
+  each turn from the last snapshot before it and the last one during it (exerted characters, lore gained, our
+  characters damaged or banished).
+- Untested on a real spectated game yet: if the overlay shows "no game state recognised" while spectating, use
+  "Download capture" and share the file so the reader can be taught the spectator format.
+- Watch games through the site's own spectator page; don't script clicking through games.
 ## Importing them as a dataset
 
 `python tools/human_games.py` reads every log in `data/live-games/` (and duels.ink replays in `data/replays/`),

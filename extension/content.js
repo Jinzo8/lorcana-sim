@@ -7,6 +7,7 @@
   const tracker = new A.Tracker();
   const frames = [];          // capture buffer (for mapping duels.ink's format)
   const MAX_FRAMES = 20000;
+  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, spectate: false };
   let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, badges: true, hover: true };
   let flagOpen = false, flagNote = "", flagMsg = "";
   let lastState = null, lastKey = "", lastAdviceKey = "", gameId = null, busy = false, advice = null, error = "";
@@ -61,11 +62,11 @@
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: wire(prev) });
       gameId = sid;
       advice = null;
-      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings });
+      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: !!settings.spectate });
     } else if (!sid && (!gameId || (prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn))))) {
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: prev });
       gameId = newGameId();
-      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings });
+      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: !!settings.spectate });
     }
     const key = JSON.stringify(s.duels ? slim(s.duels) : s);
     if (key === lastKey) return;
@@ -82,7 +83,8 @@
     render();
     if (s.duels) { clearTimeout(factsTimer); factsTimer = setTimeout(requestFacts, 250); }
     const mine = s.phase === "mulligan" || (s.phase !== "wait" && s.phase !== "finished" && s.active === s.me && !(s._meta && s._meta.prompt));
-    if (settings.auto && mine) requestAdvice();
+    // spectator mode: log both players for the human-opponent model (tools/human_model.py), never ask for advice
+    if (settings.auto && mine && !settings.spectate) requestAdvice();
   }
   let loggedResult = false;
 
@@ -515,7 +517,7 @@
 <div class="box">
   <div class="hdr"><span>Lorcana advisor</span><span><button id="smaller" title="Smaller text">A−</button><button id="bigger" title="Bigger text">A+</button><button id="col">${settings.collapsed ? "▸" : "▾"}</button></span></div>
   ${settings.collapsed ? "" : `<div class="c">
-    <div class="muted">${status}</div>
+    <div class="muted">${settings.spectate ? "Spectating: logging both players, no advice. " : ""}${status}</div>
     ${body}
     <div class="row"><button class="b" id="go">Suggest move</button>
       <label><input type="checkbox" id="auto" ${settings.auto ? "checked" : ""}> auto on my turn</label>
@@ -527,6 +529,7 @@
     <details><summary class="muted">Settings &amp; capture</summary>
       <div class="row"><label>My deck <select id="myDeck">${deckOptions(settings.myDeck)}</select></label></div>
       <div class="row"><label>Opponent <select id="oppDeck">${deckOptions(settings.oppDeck)}</select></label></div>
+      <div class="row"><label title="Watching someone else's game: log both players for the human-opponent model, no advice"><input type="checkbox" id="spectate" ${settings.spectate ? "checked" : ""}> Spectating (log only)</label></div>
       <div class="row"><label><input type="checkbox" id="badges" ${settings.badges ? "checked" : ""}> Keep / put back badges on the cards in my mulligan</label></div>
       <div class="row"><label><input type="checkbox" id="hover" ${settings.hover ? "checked" : ""}> Hover info on cards, decks and discard piles</label></div>
       <div class="row"><label>I am player <select id="me">${["auto", "0", "1"].map((v) => `<option ${String(settings.me) === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>
@@ -563,6 +566,9 @@
     }
     $("go").onclick = () => requestAdvice(true);
     $("auto").onchange = (e) => { settings.auto = e.target.checked; saveSettings(); };
+    $("spectate").onchange = (e) => { settings.spectate = e.target.checked; saveSettings(); render(); };
+    $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); };
+    $("oppDeck").onchange = (e) => { settings.oppDeck = e.target.value; saveSettings(); requestAdvice(true); };
     $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); requestFacts(); };
     $("oppDeck").onchange = (e) => { settings.oppDeck = e.target.value; saveSettings(); requestAdvice(true); requestFacts(); };
     $("hover").onchange = (e) => { settings.hover = e.target.checked; saveSettings(); showTip(); };

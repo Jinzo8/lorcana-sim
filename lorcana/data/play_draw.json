@@ -1,0 +1,75 @@
+{
+ "_note": "tools/meta.py --games 40 --ai {\"ai\":\"greedy\"}: win points from going first vs second, per deck and opposing deck, shrunk toward the deck's average (P9)",
+ "amber-steel-worlds": {
+  "circle-of-life-worlds": 14.3,
+  "detectives-worlds": 22.6,
+  "emerald-amethyst-red": 14.3,
+  "emerald-ruby-worlds": 13.0,
+  "porfiry": 20.6,
+  "porfiry-v1": 21.4,
+  "princess-aggro-worlds": 26.4
+ },
+ "circle-of-life-worlds": {
+  "amber-steel-worlds": 4.9,
+  "detectives-worlds": 4.0,
+  "emerald-amethyst-red": 6.1,
+  "emerald-ruby-worlds": 3.6,
+  "porfiry": 4.9,
+  "porfiry-v1": 3.2,
+  "princess-aggro-worlds": 6.9
+ },
+ "detectives-worlds": {
+  "amber-steel-worlds": 15.2,
+  "circle-of-life-worlds": 6.1,
+  "emerald-amethyst-red": 6.1,
+  "emerald-ruby-worlds": 5.2,
+  "porfiry": 5.2,
+  "porfiry-v1": 2.7,
+  "princess-aggro-worlds": 14.4
+ },
+ "emerald-amethyst-red": {
+  "amber-steel-worlds": 6.2,
+  "circle-of-life-worlds": 7.5,
+  "detectives-worlds": 5.4,
+  "emerald-ruby-worlds": 2.9,
+  "porfiry": 4.1,
+  "porfiry-v1": 10.0,
+  "princess-aggro-worlds": 11.6
+ },
+ "emerald-ruby-worlds": {
+  "amber-steel-worlds": 0.0,
+  "circle-of-life-worlds": 0.1,
+  "detectives-worlds": -0.4,
+  "emerald-amethyst-red": -2.0,
+  "porfiry": -1.2,
+  "porfiry-v1": 0.0,
+  "princess-aggro-worlds": -0.4
+ },
+ "porfiry": {
+  "amber-steel-worlds": 13.0,
+  "circle-of-life-worlds": 6.7,
+  "detectives-worlds": 5.0,
+  "emerald-amethyst-red": 4.6,
+  "emerald-ruby-worlds": 4.2,
+  "porfiry-v1": 2.1,
+  "princess-aggro-worlds": 17.1
+ },
+ "porfiry-v1": {
+  "amber-steel-worlds": 14.1,
+  "circle-of-life-worlds": 5.3,
+  "detectives-worlds": 2.8,
+  "emerald-amethyst-red": 10.7,
+  "emerald-ruby-worlds": 5.7,
+  "porfiry": 2.4,
+  "princess-aggro-worlds": 14.9
+ },
+ "princess-aggro-worlds": {
+  "amber-steel-worlds": 29.6,
+  "circle-of-life-worlds": 19.6,
+  "detectives-worlds": 25.0,
+  "emerald-amethyst-red": 22.9,
+  "emerald-ruby-worlds": 15.8,
+  "porfiry": 27.9,
+  "porfiry-v1": 25.4
+ }
+}
