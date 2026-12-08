@@ -250,3 +250,19 @@ with more clean kills won 69% of games (more trades: 48%).
   Off: `{"kw": {"combat": {}}}`.
 - Megatron playouts take clean kills 3x more often (`kill_boost`), so its search sees exposed questers get punished. 53.8% ± 5.1 (240).
 - Rules: a challenger must pick any challengeable Bodyguard (also ready ones, when it can challenge ready characters).
+
+## Emerald/Ruby Leviathan plan for Optimus (2026-12-08, default)
+
+In 200 Bo3 matches (`tools/bo3_mvo.py`, `results/bo3-mvo/`) Emerald/Ruby won 1 of 51 matches: no rules bug, the AIs
+played it as a fair deck and almost never set up Retro Evolution Device into The Leviathan / Prince Phillip.
+Optimus now detects the deck (it holds Olaf or The Leviathan) and adds `lev_potential` to its evaluation (`lev=1.0`;
+`lev=0` turns it off): actions in the discard as Olaf fuel, the Device's best upgrade counting what Leviathan or
+Phillip would wipe, never inking the last Device while holding Leviathan/Phillip, and inking spare 9-10 drops.
+
+| Emerald/Ruby (Optimus) vs the other 6 decks (Optimus), same 72 deals | Wins |
+| --- | --- |
+| plan off | 2 / 72 |
+| first version | 7 / 72 |
+| final (default) | 10 / 72 (9 deals won only with it, 1 only without) |
+
+`python tools/lev_test.py --seeds 6 --out results/lev-plan/x.jsonl`. Megatron is unchanged.

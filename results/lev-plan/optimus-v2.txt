@@ -1,0 +1,9 @@
+lev=1.0: E/R wins 10/72, avg E/R lore 5.1
+lev=0.0: E/R wins 2/72, avg E/R lore 2.5
+  vs porfiry                  on 0  off 0
+  vs amber-steel-worlds       on 2  off 0
+  vs circle-of-life-worlds    on 2  off 2
+  vs detectives-worlds        on 0  off 0
+  vs princess-aggro-worlds    on 3  off 0
+  vs emerald-amethyst-red     on 3  off 0
+1116s

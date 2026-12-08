@@ -200,6 +200,62 @@ def retro_potential(g, p):
     return min(best, 6.0)
 
 
+OLAF, LEVIATHAN = "11-122", "12-125"
+LEV_KEYS = {RETRO_DEVICE: 3.0, LEVIATHAN: 3.0, "9-73": 2.5, OLAF: 2.5}   # Device, Leviathan, Phillip, Olaf
+
+
+def _wipe_value(g, d, o):
+    """What a Leviathan (banish opposing characters with total strength 10 or less) or a Prince Phillip
+    (banish every damaged opposing character) entering play would remove, valued like the evaluation does."""
+    opp = g.chars(o)
+    if d.id == LEVIATHAN:
+        left, v = 10, 0.0
+        for u in sorted(opp, key=lambda u: -char_value(g, u)):
+            st = g.cr(u).d.strength
+            if st <= left:
+                left -= st
+                v += char_value(g, u)
+        return v
+    if d.id == "9-73":
+        return sum(char_value(g, u) for u in opp if g.cr(u).damage > 0)
+    return 0.0
+
+
+def lev_potential(g, p):
+    """Emerald/Ruby Leviathan plan (Hayden 2026-12-08: fill the discard, set up the Leviathan / Phillip combo).
+    Fuel: actions in the discard make Olaf cheaper (9 minus one per action) and 10+ cards turn on Rivera
+    Family Photo and The Torn Corner. Combo: with Retro Evolution Device in play (or in hand, at a discount),
+    the best "banish ours, play one costing up to 2 more" upgrade, counting what Leviathan / Phillip would wipe."""
+    pl = g.players[p]
+    o = g.opp(p)
+    disc = pl.discard
+    acts = sum(1 for u in disc if g.cr(u).d.type == "action")
+    v = W.get("lev_fuel", 0.3) * min(acts, 9) + W.get("lev_disc", 0.1) * min(len(disc), 10)
+    dev_play = any(g.cr(u).def_id == RETRO_DEVICE for u in pl.play)
+    hand = [g.cr(h).d for h in pl.hand]
+    dev_hand = any(d.id == RETRO_DEVICE for d in hand)
+    tops = [d for d in hand if d.type == "character" and d.cost >= 7]
+    if not tops:
+        return v
+    best = 0.0
+    board = list(g.chars(p))
+    for d in tops:
+        wipe = _wipe_value(g, d, o)
+        for u in board:
+            if d.cost <= g.cr(u).d.cost + 2:
+                best = max(best, char_value_static(d) + wipe - char_value(g, u))
+        # Olaf in hand that is (nearly) castable from the discard counts as a body for the Device
+        if d.id in (LEVIATHAN, "9-73") and any(h.id == OLAF for h in hand):
+            near = 9 - acts <= len(pl.inkwell) + 1   # Olaf castable next turn: the Device will have a body
+            best = max(best, (0.7 if near else 0.4) * (char_value_static(d) + wipe))
+    best = min(best, W.get("lev_cap", 10.0))
+    if dev_play:
+        v += best + W.get("lev_dev", 2.0)   # the engine is down: every later Olaf / 7-drop becomes a Leviathan line
+    elif dev_hand:
+        v += 0.3 * best
+    return v
+
+
 def char_value_static(d):
     """Value of a card definition independent of board state (for hand decisions)."""
     if d.type == "character":
@@ -434,6 +490,9 @@ def evaluate(g, p, mover=None):
         s += W["combo"] * combo_potential(g, p)
     if W.get("retro"):
         s += W["retro"] * retro_potential(g, p)
+    if W.get("lev") and W.get("lev_p") in (p, o):
+        lv = W["lev"] * lev_potential(g, W["lev_p"])
+        s += lv if W["lev_p"] == p else -opp_mult * lv
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
                              - stone_by_day_penalty(g, p) + opp_mult * stone_by_day_penalty(g, o))
@@ -693,6 +752,10 @@ class GreedyPolicy:
         if "ink_more" in self.feat and max_cost > ink_now and len(hand) >= 2:
             stop_early = False   # keep inking toward an expensive card in hand (Phillip 9, Circle of Life 8)
             cap = max(cap, min(max_cost, 9))
+        if W.get("lev") and sum(1 for u in hand if D(u).cost >= 9) >= 2:
+            # Leviathan deck stuck with several 9-10 drops: ink the spares toward a hard-cast
+            stop_early = False
+            cap = max(cap, 10)
         if ink_now >= cap or stop_early:
             rest = [a for a in actions if a[0] != "ink"]
             if rest:
@@ -735,6 +798,12 @@ class GreedyPolicy:
             if d.id == RETRO_DEVICE and W.get("retro_keep", 0):
                 # the Retro Evolution Device decks' engine: keep one out of the inkwell
                 v += W["retro_keep"] / max(1, sum(1 for h in hand if D(h).id == d.id))
+            if W.get("lev") and d.id in LEV_KEYS:   # Leviathan deck: don't ink the combo pieces
+                dup = sum(1 for h in hand if D(h).id == d.id)
+                v += LEV_KEYS[d.id] / max(1, dup)
+                if d.id == RETRO_DEVICE and dup == 1 and ids & {LEVIATHAN, PHILLIP} and \
+                        not any(g.c(x).def_id == RETRO_DEVICE for x in g.players[p].play):
+                    v += 8.0   # the only way to cheat Leviathan / Phillip in: never ink the last one
             if "combo_ink" not in self.feat:
                 return v
             if d.id in (PHILLIP, CIRCLE):
@@ -1288,8 +1357,9 @@ class LookaheadPolicy(GreedyPolicy):
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
-                 clock_int=True, initiative=True, combat=None):
+                 clock_int=True, initiative=True, combat=None, lev=1.0):
         super().__init__(seed, w, feat)
+        self.lev = lev   # Leviathan deck plan weight (lev_potential); 0 = off
         # MTG-strategy ideas (lorcana/strategy.py, doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False = all off
         #   role      Who's the beatdown: shift weights toward control or racing by matchup inevitability
         #   stage     tempo early, cards late: ink worth a lot up to 5, cards in hand worth more after
@@ -1365,6 +1435,13 @@ class LookaheadPolicy(GreedyPolicy):
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
+        if self.lev and "lev_p" not in self.w:
+            pl = g.players[p]
+            if any(g.c(u).def_id in (LEVIATHAN, OLAF) for z in (pl.deck, pl.hand, pl.play, pl.discard, pl.inkwell) for u in z):
+                self.w["lev"], self.w["lev_p"] = float(self.lev), p
+                W["lev"], W["lev_p"] = self.w["lev"], p
+            else:
+                self.w["lev_p"] = None
         if self.mtg_ctx:
             self._set_ctx(g, p)
         self._horizon = 0
