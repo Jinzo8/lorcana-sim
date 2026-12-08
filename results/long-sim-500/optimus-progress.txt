@@ -1,2 +1,0 @@
-optimus: 0 saved, 500 to play
-  20/500 games, new scores 45.0%

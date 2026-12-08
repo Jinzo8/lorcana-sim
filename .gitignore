@@ -14,3 +14,5 @@ results/bank/*.parts/
 results/expert/gen*/data/
 data/human/
 data/replays/
+results/long-sim-500/*.partial
+results/long-sim-500/*-progress.txt
