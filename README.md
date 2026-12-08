@@ -178,6 +178,17 @@ Everything learned so far, including the AI skill tests (`skills.py`): [docs/lea
 
 ![Best-of-3 summary](results/charts/bo3-600-summary.png)
 
+## Sim-and-improve loop (2026-12-07): 10 rounds, +7 points
+
+Ten rounds of "sim 50 games, read the misplays, change one thing, test it against the previous AI over 200
+paired games". Three changes stuck and are now the default: look one more turn ahead near the end of a game
+(`endgame_turns: 1`), two extra samples when the best two moves are close (`adaptive: 2`), and the learned
+win-chance model added to the hand-written score at half weight (`learned_blend: 0.5` in `eval_weights.json`).
+Final AI vs the round 0 AI on fresh deals: **57.0% ± 3.1** over 400 paired games. About 1.5-2x slower per game.
+Round log, rejected ideas and all data: [results/loop/LOG.md](results/loop/LOG.md). Tools: `tools/loop_sim.py`
+(audited sim), `tools/refit_learned.py` (retrain the learned model on the AI's own games). The old AI:
+`results/loop/round0-config.json`.
+
 ## Known gaps
 
 Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.

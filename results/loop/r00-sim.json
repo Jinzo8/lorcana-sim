@@ -1,0 +1,122 @@
+{
+ "games": 50,
+ "seconds": 94,
+ "errors": 0,
+ "draws": 0,
+ "player_turns": 789,
+ "avg_game_turns": 16.78,
+ "first_player_win": 0.7,
+ "avg_unspent_ink": 0.952,
+ "flags_per_100_turns": {
+  "idle_ready_chars": 12.42,
+  "opp_has_lethal_after_our_turn": 6.34,
+  "no_ink_early": 4.31,
+  "suicide_challenge": 1.39,
+  "bad_trade": 0.63,
+  "unspent_ink_char": 0.38,
+  "missed_lethal": 0.13
+ },
+ "flags": {
+  "idle_ready_chars": 98,
+  "opp_has_lethal_after_our_turn": 50,
+  "no_ink_early": 34,
+  "suicide_challenge": 11,
+  "bad_trade": 5,
+  "missed_lethal": 1,
+  "unspent_ink_char": 3
+ },
+ "deck_win_rate": {
+  "amber-steel-worlds": "7/10",
+  "circle-of-life-worlds": "7/10",
+  "detectives-worlds": "4/9",
+  "emerald-amethyst-red": "2/9",
+  "emerald-ruby-worlds": "0/9",
+  "porfiry": "6/14",
+  "porfiry-v1": "9/14",
+  "princess-aggro-worlds": "7/9"
+ },
+ "examples": {
+  "idle_ready_chars": [
+   "g0 T4 P1: ['Higgins - Undercover Officer'] lore 0-1",
+   "g0 T5 P0: ['Fauna - Good-Natured Fairy'] lore 2-0",
+   "g0 T6 P1: ['Higgins - Undercover Officer', 'Hamm - Piggy Bank'] lore 0-2",
+   "g0 T7 P0: ['Nick Wilde - Providing Backup'] lore 6-0",
+   "g0 T9 P0: ['Nick Wilde - Providing Backup', 'Pluto - Friendly Pooch', 'Fauna - Good-Natured Fairy'] lore 6-1",
+   "g0 T11 P0: ['Nick Wilde - Providing Backup'] lore 7-4",
+   "g0 T13 P0: ['Nick Wilde - Providing Backup'] lore 7-7",
+   "g2 T4 P1: ['Angel - Siren Singer'] lore 0-1",
+   "g2 T6 P1: ['Angel - Siren Singer', 'Aladdin - Doing His Part'] lore 0-3",
+   "g2 T7 P0: ['Eilonwy - Princess of Llyr', 'Judy Hopps - Day Camp Instructor'] lore 4-0",
+   "g2 T8 P1: ['Aladdin - Doing His Part', 'Meilin Lee - Losing Control'] lore 1-4",
+   "g2 T12 P1: ['Angel - Siren Singer'] lore 2-9",
+   "g3 T6 P1: ['Judy Hopps - Day Camp Instructor'] lore 0-2",
+   "g7 T6 P1: ['Pudge - Controls the Weather'] lore 2-2",
+   "g8 T4 P1: ['Angel - Siren Singer'] lore 0-1",
+   "g8 T6 P1: ['Angel - Siren Singer', 'Angel - Siren Singer'] lore 0-2"
+  ],
+  "no_ink_early": [
+   "g0 T14 P1: hand 1, ink 7",
+   "g1 T12 P1: hand 1, ink 5",
+   "g2 T11 P0: hand 2, ink 5",
+   "g2 T13 P0: hand 1, ink 5",
+   "g5 T11 P0: hand 2, ink 5",
+   "g5 T13 P0: hand 2, ink 5",
+   "g7 T12 P1: hand 1, ink 5",
+   "g7 T13 P0: hand 2, ink 6",
+   "g7 T14 P1: hand 1, ink 5",
+   "g8 T11 P0: hand 2, ink 5",
+   "g9 T14 P1: hand 1, ink 6",
+   "g11 T9 P0: hand 2, ink 5",
+   "g11 T11 P0: hand 3, ink 5",
+   "g15 T11 P0: hand 1, ink 5",
+   "g22 T9 P0: hand 1, ink 5",
+   "g22 T11 P0: hand 1, ink 6"
+  ],
+  "opp_has_lethal_after_our_turn": [
+   "g0 T17 P0: opp 15+6",
+   "g1 T13 P0: opp 16+9",
+   "g2 T16 P1: opp 16+6",
+   "g3 T14 P1: opp 17+6",
+   "g4 T11 P0: opp 16+9",
+   "g5 T16 P1: opp 18+5",
+   "g6 T25 P0: opp 15+10",
+   "g7 T16 P1: opp 17+8",
+   "g8 T18 P1: opp 18+7",
+   "g9 T18 P1: opp 18+5",
+   "g10 T17 P0: opp 16+7",
+   "g11 T16 P1: opp 19+6",
+   "g12 T16 P1: opp 17+6",
+   "g13 T10 P1: opp 13+7",
+   "g14 T10 P1: opp 15+10",
+   "g15 T11 P0: opp 18+9"
+  ],
+  "suicide_challenge": [
+   "g4 T9 P0: Judy Hopps - Helpful Officer into Dale - Ready for His Shot",
+   "g7 T13 P0: Higgins - Undercover Officer into Lilo & Stitch - Fun-Loving Friends",
+   "g10 T15 P0: Judy Hopps - Always Vigilant into Lionheart - Incumbent Mayor",
+   "g18 T18 P1: Nick Wilde - Toy Drive Officer into Don Karnage - Debonair Pirate",
+   "g19 T12 P1: Elinor - Renowned Diplomat into Don Karnage - Debonair Pirate",
+   "g19 T13 P0: Max Goof - Rebellious Teen into Lionheart - Incumbent Mayor",
+   "g21 T13 P0: Angel - Siren Singer into Luisa Madrigal - Confident Climber",
+   "g31 T17 P0: Tod - Clever Fox into Milo Thatch - Getting His Hands Dirty",
+   "g43 T12 P0: Higgins - Undercover Officer into Dale - Ready for His Shot",
+   "g44 T13 P1: Ursula - Vanessa into Judy Hopps - On the Case",
+   "g49 T16 P0: Lilo - Snow Artist into Ariel - Ethereal Voice"
+  ],
+  "bad_trade": [
+   "g6 T22 P1: Taran - Magically Armed (5) for Nick Wilde - Providing Backup (2)",
+   "g38 T13 P1: Max Goof - Rebellious Teen (3) for Judy Hopps - Helpful Officer (1)",
+   "g43 T12 P0: Judy Hopps - Lead Detective (6) for Dale - Ready for His Shot (4)",
+   "g46 T8 P0: Judy Hopps - Uncovering Clues (4) for Mickey Mouse - Best in Town (1)",
+   "g48 T11 P1: Taran - Magically Armed (5) for Judy Hopps - On the Case (3)"
+  ],
+  "missed_lethal": [
+   "g16 T9 P0: lore 17 + 3 available from ['Lilo & Stitch - Fun-Loving Friends']"
+  ],
+  "unspent_ink_char": [
+   "g18 T16 P1: 2 ink left, held ['Judy Hopps - Day Camp Instructor']",
+   "g38 T20 P0: 6 ink left, held ['Nick Wilde - Toy Drive Officer', 'Nick Wilde - Toy Drive Officer', 'Nick Wilde - Providing Backup']",
+   "g44 T12 P0: 2 ink left, held ['Nick Wilde - Providing Backup']"
+  ]
+ }
+}
