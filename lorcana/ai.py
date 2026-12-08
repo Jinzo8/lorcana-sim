@@ -1223,14 +1223,19 @@ def win_prob(e, T=25.0, b=0.6):
 
 
 class ReplyPolicy(GreedyPolicy):
-    """P7, the opponent's reply in a rollout: at each main-phase decision, take the k best actions by the
-    one-step score, finish the turn greedily after each, and play the one whose end-of-turn position is best
-    for this player. A small best-response search instead of a single greedy line (about k times slower)."""
+    """P7, the opponent's reply in a rollout: a small best-response search instead of a single greedy line.
+    At a main-phase decision it scores every action one step deep (as greedy does) and, only when the call is
+    close (the best few are within `margin` of the top), finishes the turn greedily after each of those (at most
+    `depth` more actions) and plays the one whose position is best for this player. Clear calls play the greedy
+    move at greedy cost, and at most `per_turn` decisions per turn are searched (the early ones, which shape the
+    turn). Defaults (margin 1.5, one search per turn, 3 actions deep) put tcg=True at about 1.3x the default
+    AI's time per decision; the first version searched every decision to the end of the turn (2.2x)."""
 
-    def __init__(self, seed=None, w=None, feat=(), k=3):
+    def __init__(self, seed=None, w=None, feat=(), k=3, margin=1.5, per_turn=1, depth=3):
         super().__init__(seed, w, feat)
-        self.k = k
+        self.k, self.margin, self.per_turn, self.depth = k, margin, per_turn, depth
         self._inner = None
+        self._turn, self._used = None, 0
 
     def _choose_action(self, g, p, actions):
         inks = [a for a in actions if a[0] == "ink"]
@@ -1239,18 +1244,28 @@ class ReplyPolicy(GreedyPolicy):
         cands = [a for a in actions if a[0] != "end"]
         if not cands:
             return ("end",)
-        top = sorted(cands, key=lambda a: -self.score_action(g, p, a))[:self.k]
-        best, best_v = ("end",), evaluate(g, p)
+        base = evaluate(g, p)
+        scored = sorted(((self.score_action(g, p, a), i, a) for i, a in enumerate(cands)), key=lambda x: (-x[0], x[1]))
+        greedy_pick = scored[0][2] if scored[0][0] > base + 1e-6 else ("end",)
+        if (g.turn, p) != self._turn:
+            self._turn, self._used = (g.turn, p), 0
+        close = [a for sc, _, a in scored[:self.k] if sc >= scored[0][0] - self.margin]
+        if len(close) < 2 or self._used >= self.per_turn:
+            return greedy_pick
+        self._used += 1
+        best, best_v = ("end",), base
         inner = GreedyPolicy(self.rng.random(), self.w, tuple(self.feat))
         inner.simulating = True
-        for a in top:
+        for a in close:
             h = g.clone()
             h.rng = random.Random(self.rng.random())
             h.policies = [inner, inner]
             self._inner = True
             try:
                 h.do(a)
-                while not h.ended and h.active == p:
+                for _ in range(self.depth):
+                    if h.ended or h.active != p:
+                        break
                     nxt = inner._choose_action(h, p, h.legal_actions())
                     if nxt[0] == "end":
                         break
@@ -1393,7 +1408,7 @@ class LookaheadPolicy(GreedyPolicy):
                  beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
-                 styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, hard=True):
+                 styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True):
         super().__init__(seed, w, feat)
         self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
         # TCG-dynamics additions (doc "Lorcana vs chess, go and poker", 2026-12-08). tcg=True turns on the opt-in ones
@@ -1420,6 +1435,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.endgame_winprob, self.match_risk = endgame_winprob, match_risk
         self.match_ctx = None
         self.reply_k, self.hide_info, self.planner = reply_k, hide_info, planner
+        self.reply_opts = dict(reply_opts or {})   # ReplyPolicy margin / per_turn / depth overrides
         self.styles = None
         if styles:
             from .styles import StyleModel
@@ -1572,6 +1588,8 @@ class LookaheadPolicy(GreedyPolicy):
         # can still win) and, with winprob, it maximises the chance of winning rather than the average
         # score, which favours high-variance lines when behind and safe lines when ahead
         self._horizon = 0
+        # the opponent-style posterior only changes between turns: compute it once per decision, not per rollout
+        self._style_post = self.styles.posterior(g, g.opp(p)) if self.styles is not None else None
         desperate = self.desperate
         self._wp = self.winprob
         safe = False
@@ -1770,13 +1788,13 @@ class LookaheadPolicy(GreedyPolicy):
         opp = greedy
         if self.styles is not None:
             # P5: the opponent plays one of several styles, drawn by how well each fits what they have done
-            _, sw = self.styles.sample(g, o, rng)
+            _, sw = self.styles.sample(g, o, rng, getattr(self, "_style_post", None))
             if sw:
                 opp = GreedyPolicy(rng.random(), dict(self.w, **sw), tuple(self.feat))
                 opp.simulating = True
         if self.reply_k:
             # P7: the opponent's reply searches its own top moves one turn deep (a best response), not one greedy line
-            opp = ReplyPolicy(rng.random(), opp.w, tuple(self.feat), k=self.reply_k)
+            opp = ReplyPolicy(rng.random(), opp.w, tuple(self.feat), k=self.reply_k, **self.reply_opts)
             opp.simulating = True
         h.policies[o] = opp
         mine = greedy

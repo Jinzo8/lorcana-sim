@@ -1,0 +1,175 @@
+# P0 = Megatron (circle-of-life-worlds), P1 = Optimus (amber-steel-worlds), first = megatron
+T0 P0: P0 mulligans 3
+T0 P0: P1 mulligans 4
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Chernabog - Unnatural Force (5); Ursula - Vanessa (2i); Meilin Lee - Losing Control (3i); Meilin Lee - Losing Control (3i); Tod - Clever Fox (3i); Chernabog - Unnatural Force (5); Meilin Lee - Losing Control (3i)
+T1 P0: inks Tod - Clever Fox
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 1/1, inked=True, hand 6, inkable in hand 4
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 6, deck 53
+T2 P1:   [board P0] 
+T2 P1:   [hand] Mickey Mouse - Best in Town (1i); Grandmother Willow - Ancient Advisor (2); Lilo - Snow Artist (1i); Strength of a Raging Fire (3i); Stitch - Protector of Frogs (1i); Toulouse - Rough and Tumble (2i); Mickey Mouse - Best in Town (1i); Lilo & Stitch - Fun-Loving Friends (5i)
+T2 P1: inks Strength of a Raging Fire
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 5
+T3 P0:   [state P0] lore 0, ink 1, hand 7, deck 52
+T3 P0:   [board P0] 
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T3 P0:   [hand] Chernabog - Unnatural Force (5); Ursula - Vanessa (2i); Meilin Lee - Losing Control (3i); Meilin Lee - Losing Control (3i); Chernabog - Unnatural Force (5); Meilin Lee - Losing Control (3i); Aladdin - Doing His Part (2i)
+T3 P0: inks Aladdin - Doing His Part
+T3 P0: plays Ursula - Vanessa for 2
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 3
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T4 P1:   [state P0] lore 0, ink 2, hand 5, deck 52
+T4 P1:   [board P0] Ursula - Vanessa [1/4-0dmg L1]
+T4 P1:   [hand] Grandmother Willow - Ancient Advisor (2); Lilo - Snow Artist (1i); Stitch - Protector of Frogs (1i); Toulouse - Rough and Tumble (2i); Mickey Mouse - Best in Town (1i); Lilo & Stitch - Fun-Loving Friends (5i); Thomas - Wide-Eyed Recruit (1i)
+T4 P1: inks Lilo - Snow Artist
+T4 P1: plays Mickey Mouse - Best in Town for 1
+T4 P1: plays Thomas - Wide-Eyed Recruit for 1
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 4, inkable in hand 3
+T5 P0:   [state P0] lore 0, ink 2, hand 6, deck 51
+T5 P0:   [board P0] Ursula - Vanessa [1/4-0dmg L1]
+T5 P0:   [state P1] lore 2, ink 2, hand 4, deck 51
+T5 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T5 P0:   [hand] Chernabog - Unnatural Force (5); Meilin Lee - Losing Control (3i); Meilin Lee - Losing Control (3i); Chernabog - Unnatural Force (5); Meilin Lee - Losing Control (3i); Akood et Emuti (3)
+T5 P0: sings Akood et Emuti with Ursula - Vanessa
+T5 P0: plays Chernabog - Unnatural Force for 3
+T5 P0:   shuffles Mickey Mouse - Best in Town into P1's deck
+T5 P0: inks Ariel - Ethereal Voice
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 1/3, inked=True, hand 4, inkable in hand 3
+T6 P1:   [state P1] lore 2, ink 2, hand 5, deck 51
+T6 P1:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T6 P1:   [state P0] lore 0, ink 3, hand 4, deck 50
+T6 P1:   [board P0] Ursula - Vanessa [1/4-0dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T6 P1:   [hand] Grandmother Willow - Ancient Advisor (2); Stitch - Protector of Frogs (1i); Toulouse - Rough and Tumble (2i); Lilo & Stitch - Fun-Loving Friends (5i); Lilo & Stitch - Fun-Loving Friends (5i)
+T6 P1: inks Toulouse - Rough and Tumble
+T6 P1: plays Stitch - Protector of Frogs for 1
+T6 P1: shifts Lilo & Stitch - Fun-Loving Friends onto Stitch - Protector of Frogs for 3
+T6 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 3)
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 5)
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 2, inkable in hand 1
+T7 P0:   [state P0] lore 0, ink 3, hand 5, deck 49
+T7 P0:   [board P0] Ursula - Vanessa [1/4-0dmg L1]; Chernabog - Unnatural Force [5/4-0dmg L2]
+T7 P0:   [state P1] lore 5, ink 3, hand 2, deck 51
+T7 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]
+T7 P0:   [hand] Meilin Lee - Losing Control (3i); Meilin Lee - Losing Control (3i); Chernabog - Unnatural Force (5); Meilin Lee - Losing Control (3i); Circle of Life (8i)
+T7 P0: Chernabog - Unnatural Force challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0: inks Circle of Life
+T7 P0: plays Chernabog - Unnatural Force for 5
+T7 P0:   shuffles Lilo & Stitch - Fun-Loving Friends into P1's deck
+T7 P0:   P1 plays Mickey Mouse - Best in Town from discard for free
+T7 P0:   [left] challenge:Ursula - Vanessa; quest:Ursula - Vanessa
+T7 P0:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 3
+T8 P1:   [state P1] lore 5, ink 3, hand 3, deck 51
+T8 P1:   [board P1] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T8 P1:   [state P0] lore 0, ink 4, hand 3, deck 49
+T8 P1:   [board P0] Ursula - Vanessa [1/4-0dmg L1]; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T8 P1:   [hand] Grandmother Willow - Ancient Advisor (2); Lilo & Stitch - Fun-Loving Friends (5i); Lilo - Snow Artist (1i)
+T8 P1: inks Lilo - Snow Artist
+T8 P1: plays Lilo & Stitch - Fun-Loving Friends for 5
+T8 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 6)
+T8 P1: quests with Mickey Mouse - Best in Town (+2, now 8)
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/4, inked=True, hand 1, inkable in hand 0
+T9 P0:   [state P0] lore 0, ink 4, hand 4, deck 48
+T9 P0:   [board P0] Ursula - Vanessa [1/4-0dmg L1]; Chernabog - Unnatural Force [5/4-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]
+T9 P0:   [state P1] lore 8, ink 4, hand 1, deck 51
+T9 P0:   [board P1] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]
+T9 P0:   [hand] Meilin Lee - Losing Control (3i); Meilin Lee - Losing Control (3i); Meilin Lee - Losing Control (3i); Don Karnage - Debonair Pirate (6)
+T9 P0: quests with Ursula - Vanessa (+1, now 1)
+T9 P0: Chernabog - Unnatural Force challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T9 P0: Mickey Mouse - Best in Town is banished
+T9 P0: inks Meilin Lee - Losing Control
+T9 P0: plays Don Karnage - Debonair Pirate for 6
+T9 P0: Chernabog - Unnatural Force challenges Thomas - Wide-Eyed Recruit: deals 5, takes 0
+T9 P0: Thomas - Wide-Eyed Recruit is banished
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 2, inkable in hand 2
+T10 P1:   [state P1] lore 8, ink 4, hand 2, deck 50
+T10 P1:   [board P1] Lilo & Stitch - Fun-Loving Friends [3/5-1dmg L3]
+T10 P1:   [state P0] lore 1, ink 5, hand 2, deck 48
+T10 P1:   [board P0] Ursula - Vanessa [1/4-0dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T10 P1:   [hand] Grandmother Willow - Ancient Advisor (2); Stitch - Protector of Frogs (1i)
+T10 P1: inks Stitch - Protector of Frogs
+T10 P1: plays Grandmother Willow - Ancient Advisor for 2
+T10 P1: quests with Lilo & Stitch - Fun-Loving Friends (+3, now 11)
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 4/5, inked=True, hand 0, inkable in hand 0
+T11 P0:   [state P0] lore 1, ink 5, hand 3, deck 47
+T11 P0:   [board P0] Ursula - Vanessa [1/4-0dmg L1]; Chernabog - Unnatural Force [5/4-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]; Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T11 P0:   [state P1] lore 11, ink 5, hand 0, deck 50
+T11 P0:   [board P1] Lilo & Stitch - Fun-Loving Friends [3/5-1dmg L3]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T11 P0:   [hand] Meilin Lee - Losing Control (3i); Meilin Lee - Losing Control (3i); Prince Phillip - Vanquisher of Foes (9i)
+T11 P0: inks Meilin Lee - Losing Control
+T11 P0: quests with Ursula - Vanessa (+1, now 2)
+T11 P0: Chernabog - Unnatural Force challenges Lilo & Stitch - Fun-Loving Friends: deals 4, takes 3
+T11 P0: Lilo & Stitch - Fun-Loving Friends is banished
+T11 P0: quests with Don Karnage - Debonair Pirate (+2, now 4)
+T11 P0: quests with Chernabog - Unnatural Force (+2, now 6)
+T11 P0: plays Meilin Lee - Losing Control for 3
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 3/6, inked=True, hand 2, inkable in hand 1
+T12 P1:   [state P1] lore 11, ink 5, hand 1, deck 49
+T12 P1:   [board P1] Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T12 P1:   [state P0] lore 6, ink 6, hand 2, deck 46
+T12 P1:   [board P0] Ursula - Vanessa [1/4-0dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-3dmg L2]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
+T12 P1:   [hand] Mike Wazowski - Heroic Climber (2)
+T12 P1: plays Mike Wazowski - Heroic Climber for 1
+T12 P1:   P1 takes revealed Toulouse - Rough and Tumble
+T12 P1:   P0 takes revealed Ursula - Vanessa
+T12 P1: plays Toulouse - Rough and Tumble for 2
+T12 P1:   [left] challenge:Grandmother Willow - Ancient Advisor; quest:Grandmother Willow - Ancient Advisor
+T12 P1:   [end] unspent ink 3/5, inked=False, hand 0, inkable in hand 0
+T13 P0:   [state P0] lore 6, ink 6, hand 4, deck 44
+T13 P0:   [board P0] Ursula - Vanessa [1/4-0dmg L1]; Chernabog - Unnatural Force [5/4-0dmg L2]; Chernabog - Unnatural Force [5/4-3dmg L2]; Don Karnage - Debonair Pirate [3/6-0dmg L2]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T13 P0:   [state P1] lore 11, ink 5, hand 0, deck 48
+T13 P0:   [board P1] Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Toulouse - Rough and Tumble [1/2-0dmg L1]
+T13 P0:   [hand] Prince Phillip - Vanquisher of Foes (9i); To Wither a Flower (4); Ursula - Vanessa (2i); Don Karnage - Debonair Pirate (6)
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: plays Ursula - Vanessa for 2
+T13 P0: quests with Ursula - Vanessa (+1, now 7)
+T13 P0: shifts Don Karnage - Debonair Pirate onto Don Karnage - Debonair Pirate for 4
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 9)
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 11)
+T13 P0: quests with Don Karnage - Debonair Pirate (+2, now 13)
+T13 P0: quests with Meilin Lee - Losing Control (+1, now 14)
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 1/7, inked=True, hand 1, inkable in hand 0
+T14 P1:   [state P1] lore 11, ink 5, hand 1, deck 47
+T14 P1:   [board P1] Grandmother Willow - Ancient Advisor [1/2-1dmg L0]; Mike Wazowski - Heroic Climber [0/4-1dmg L0]; Toulouse - Rough and Tumble [1/2-1dmg L0]
+T14 P1:   [state P0] lore 14, ink 7, hand 1, deck 44
+T14 P1:   [board P0] Ursula - Vanessa [1/4-0dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-3dmg L2]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ursula - Vanessa [1/4-0dmg L1]
+T14 P1:   [hand] Toulouse - Rough and Tumble (2i)
+T14 P1: Toulouse - Rough and Tumble challenges Chernabog - Unnatural Force: deals 1, takes 5
+T14 P1: Chernabog - Unnatural Force is banished
+T14 P1: Toulouse - Rough and Tumble is banished
+T14 P1: Grandmother Willow - Ancient Advisor challenges Chernabog - Unnatural Force: deals 1, takes 5
+T14 P1: Grandmother Willow - Ancient Advisor is banished
+T14 P1: plays Toulouse - Rough and Tumble for 1
+T14 P1: Mike Wazowski - Heroic Climber challenges Ursula - Vanessa: deals 0, takes 1
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 5/5, inked=False, hand 0, inkable in hand 0
+T15 P0:   [state P0] lore 14, ink 7, hand 2, deck 43
+T15 P0:   [board P0] Ursula - Vanessa [1/4-0dmg L1]; Chernabog - Unnatural Force [5/4-1dmg L2]; Don Karnage - Debonair Pirate [3/6-0dmg L2]; Meilin Lee - Losing Control [2/3-0dmg L1]; Ursula - Vanessa [1/4-0dmg L1]
+T15 P0:   [state P1] lore 11, ink 5, hand 0, deck 47
+T15 P0:   [board P1] Mike Wazowski - Heroic Climber [0/4-2dmg L1]*ex; Toulouse - Rough and Tumble [1/2-0dmg L1]
+T15 P0:   [hand] To Wither a Flower (4); Akood et Emuti (3)
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 16)
+T15 P0: quests with Don Karnage - Debonair Pirate (+2, now 18)
+T15 P0: quests with Ursula - Vanessa (+1, now 19)
+T15 P0: quests with Meilin Lee - Losing Control (+1, now 20)
+T15 P0: GAME OVER: P0 wins

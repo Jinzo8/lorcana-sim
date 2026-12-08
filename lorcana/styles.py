@@ -76,8 +76,8 @@ class StyleModel:
         z = sum(math.exp(v - m) for v in logs.values())
         return {n: math.exp(v - m) / z for n, v in logs.items()}
 
-    def sample(self, g, o, rng):
-        post = self.posterior(g, o)
+    def sample(self, g, o, rng, post=None):
+        post = post or self.posterior(g, o)
         r, acc = rng.random(), 0.0
         for n, pv in post.items():
             acc += pv

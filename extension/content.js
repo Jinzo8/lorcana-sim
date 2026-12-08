@@ -7,7 +7,11 @@
   const tracker = new A.Tracker();
   const frames = [];          // capture buffer (for mapping duels.ink's format)
   const MAX_FRAMES = 20000;
-  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, spectate: false, badges: true, hover: true };
+  let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, spectate: false, badges: true, hover: true,
+    autoWatch: false, minElo: 2200 };
+  // a duels.ink /spectate/ page is always log-only (no advice), whatever the Spectating checkbox says
+  const onSpectatePage = /^\/spectate\//.test(location.pathname);
+  const spectating = () => settings.spectate || onSpectatePage;
   let flagOpen = false, flagNote = "", flagMsg = "";
   let lastState = null, lastKey = "", lastAdviceKey = "", gameId = null, busy = false, advice = null, error = "";
   let decks = [];
@@ -66,12 +70,13 @@
       gameId = sid;
       advice = null;
       oppInk = new Map(); oppMull = null; logSeen = new Set();
-      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: !!settings.spectate });
+      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: spectating() });
+      if (onSpectatePage) logSpectatedPlayers(gameId);
     } else if (!sid && (!gameId || (prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn))))) {
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: prev });
       gameId = newGameId();
       oppInk = new Map(); oppMull = null; logSeen = new Set();
-      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: !!settings.spectate });
+      api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: spectating() });
     }
     if (s.duels) rememberOppInk(s.duels);
     const key = JSON.stringify(s.duels ? slim(s.duels) : s);
@@ -83,16 +88,65 @@
     if (!loggedResult) api("/log", { game_id: gameId, type: "snapshot", ...(s.duels ? { duels: JSON.parse(key) } : { state: s }) });
     if (ended && !loggedResult) {
       loggedResult = true;
-      api("/log", { game_id: gameId, type: "result", winner: s._meta.winner ?? null, me: s.me });
+      api("/log", { game_id: gameId, type: "result", winner: s._meta.winner ?? null, me: s.me, source });
+      if (onSpectatePage) scheduleNextGame();
     }
     if (!ended) loggedResult = false;
     render();
     if (s.duels) { clearTimeout(factsTimer); factsTimer = setTimeout(requestFacts, 250); }
     const mine = s.phase === "mulligan" || (s.phase !== "wait" && s.phase !== "finished" && s.active === s.me && !(s._meta && s._meta.prompt));
     // spectator mode: log both players for the human-opponent model (tools/human_model.py), never ask for advice
-    if (settings.auto && mine && !settings.spectate) requestAdvice();
+    if (settings.auto && mine && !spectating()) requestAdvice();
   }
   let loggedResult = false;
+
+  // ---------------------------------------------------------------- spectating: who is playing, and Auto-watch
+  // duels.ink lists its live games at /api/spectate/games (the page's own "next game" picker reads the same list).
+  async function spectateGames() {
+    try {
+      const r = await fetch("/api/spectate/games", { credentials: "same-origin" });
+      if (!r.ok) return [];
+      return (await r.json()).games || [];
+    } catch (e) { return []; }
+  }
+  const playerInfo = (p) => p && { name: p.name ?? null, mmr: p.mmr ?? null, peak: p.peakMmr ?? null,
+    games: p.gamesPlayed ?? null, wins: p.wins ?? null, losses: p.losses ?? null, inks: p.inkColors ?? null };
+  async function logSpectatedPlayers(gid) {
+    const id = location.pathname.split("/")[2];
+    const g = (await spectateGames()).find((x) => x.gameId === id);
+    // watch the seat named in ?focus=..., if any
+    const focus = new URLSearchParams(location.search).get("focus");
+    if (g && focus && g.player2 && g.player2.name === focus) tracker.spectateSeat = 2;
+    if (g) api("/log", { game_id: gid, type: "players", queue: g.queueShortName ?? null, average_elo: g.averageElo ?? null,
+      players: [playerInfo(g.player1), playerInfo(g.player2)] });
+  }
+  let nextTimer = null, nextNote = "";
+  async function scheduleNextGame() {
+    if (!settings.autoWatch || nextTimer) return;
+    const here = location.pathname.split("/")[2];
+    // the highest-rated game at or above the minimum rating, preferring ones that just started (whole games
+    // are worth the most), then any that is still far from the end
+    const pick = async () => {
+      const ok = (await spectateGames()).filter((g) => g.gameId !== here && (g.averageElo ?? 0) >= (settings.minElo || 0));
+      const byElo = (a, b) => (b.averageElo ?? 0) - (a.averageElo ?? 0);
+      const fresh = ok.filter((g) => (g.currentTurn ?? 99) <= 3).sort(byElo);
+      const early = ok.filter((g) => Math.max(g.player1?.lore ?? 0, g.player2?.lore ?? 0) < 10).sort(byElo);
+      return fresh[0] || early[0];
+    };
+    // wait a few seconds so the result reaches the log, then move on (before duels.ink's own 10 s countdown)
+    nextTimer = setTimeout(async function go() {
+      const g = await pick();
+      if (!g) {   // nothing good yet: look again in 30 s
+        nextNote = `Auto-watch: no live game at ${settings.minElo}+ yet, checking again in 30 s`;
+        render();
+        nextTimer = setTimeout(go, 30000);
+        return;
+      }
+      location.href = "/spectate/" + g.gameId;
+    }, 4000);
+    nextNote = "Auto-watch: opening the next top game…";
+    render();
+  }
 
 
   // ---------------------------------------------------------------- remembered opponent info
@@ -572,7 +626,8 @@
 <div class="box">
   <div class="hdr"><span>Lorcana advisor</span><span><button id="smaller" title="Smaller text">A−</button><button id="bigger" title="Bigger text">A+</button><button id="col">${settings.collapsed ? "▸" : "▾"}</button></span></div>
   ${settings.collapsed ? "" : `<div class="c">
-    <div class="muted">${settings.spectate ? "Spectating: logging both players, no advice. " : ""}${status}</div>
+    <div class="muted">${spectating() ? "Spectating: logging both players, no advice. " : ""}${status}</div>
+    ${nextNote ? `<div class="note">${esc(nextNote)}</div>` : ""}
     ${body}
     <div class="row"><button class="b" id="go">Suggest move</button>
       <label><input type="checkbox" id="auto" ${settings.auto ? "checked" : ""}> auto on my turn</label>
@@ -585,6 +640,8 @@
       <div class="row"><label>My deck <select id="myDeck">${deckOptions(settings.myDeck)}</select></label></div>
       <div class="row"><label>Opponent <select id="oppDeck">${deckOptions(settings.oppDeck)}</select></label></div>
       <div class="row"><label title="Watching someone else's game: log both players for the human-opponent model, no advice"><input type="checkbox" id="spectate" ${settings.spectate ? "checked" : ""}> Spectating (log only)</label></div>
+      <div class="row"><label title="On a duels.ink spectate page: when the game ends, open the highest-rated live game that has just started"><input type="checkbox" id="autoWatch" ${settings.autoWatch ? "checked" : ""}> Auto-watch top games</label>
+        <label>min rating <input id="minElo" type="number" step="50" min="0" value="${Number(settings.minElo) || 0}" style="width:64px"></label></div>
       <div class="row"><label><input type="checkbox" id="badges" ${settings.badges ? "checked" : ""}> Keep / put back badges on the cards in my mulligan</label></div>
       <div class="row"><label><input type="checkbox" id="hover" ${settings.hover ? "checked" : ""}> Hover info on cards, decks and discard piles</label></div>
       <div class="row"><label>I am player <select id="me">${["auto", "0", "1"].map((v) => `<option ${String(settings.me) === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>
@@ -622,6 +679,12 @@
     $("go").onclick = () => requestAdvice(true);
     $("auto").onchange = (e) => { settings.auto = e.target.checked; saveSettings(); };
     $("spectate").onchange = (e) => { settings.spectate = e.target.checked; saveSettings(); render(); };
+    $("autoWatch").onchange = (e) => {
+      settings.autoWatch = e.target.checked; saveSettings();
+      if (settings.autoWatch && onSpectatePage && lastState && lastState._meta && lastState._meta.ended) scheduleNextGame();
+      if (!settings.autoWatch && nextTimer) { clearTimeout(nextTimer); nextTimer = null; nextNote = ""; render(); }
+    };
+    $("minElo").onchange = (e) => { settings.minElo = Number(e.target.value) || 0; saveSettings(); };
     $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); };
     $("oppDeck").onchange = (e) => { settings.oppDeck = e.target.value; saveSettings(); requestAdvice(true); };
     $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); requestFacts(); };

@@ -8,3 +8,4 @@ done
 python h2h_all.py '{"ai":"megatron","kw":{"quest_risk":0.05}}' "$BASE" --games 120 --seed 1209000 > results/logic-fixes/meg-quest_risk.txt
 # second round
 python h2h_all.py '{"ai":"megatron","kw":{"dev_stop":"only"}}' "$BASE" --games 120 --seed 1209000 > results/logic-fixes/meg-dev_stop_only.txt
+python h2h_all.py '{"ai":"megatron","kw":{"play_guard":true}}' megatron --games 120 --seed 1209000 > results/logic-fixes/meg-play_guard.txt
