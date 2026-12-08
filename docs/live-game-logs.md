@@ -23,3 +23,15 @@ What you can do with them later:
 - **Tuning:** use positions from real games (and their outcomes) as a test set for `tune.py`-style
   weight changes, alongside self-play.
 - **Opponent modelling:** opponents' revealed cards per game, to build better guessed decklists.
+
+## Importing them as a dataset
+
+`python tools/human_games.py` reads every log in `data/live-games/` (and duels.ink replays in `data/replays/`),
+merges files of the same game, and writes `data/human/games.jsonl` (one `human-game/v1` record per game),
+`data/human/decisions.jsonl` (each move with the position before it) and `data/human/report.md`. It also replays
+every exactly-logged move in the sim and lists where the sim and duels.ink disagree. Notes:
+
+- Own games on duels.ink log the exact move in `state._meta.lastAction`; spectated games (`/spectate/` pages,
+  "generic" reader) don't, so their moves are worked out from snapshot diffs.
+- `result.winner` is a seat (0/1) from the duels.ink reader but duels.ink's player id (1/2) from the generic reader.
+- First run and findings: `results/human-games/FINDINGS.md`.

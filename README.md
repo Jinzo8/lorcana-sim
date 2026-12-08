@@ -198,6 +198,13 @@ Round log, rejected ideas and all data: [results/loop/LOG.md](results/loop/LOG.m
 (audited sim), `tools/refit_learned.py` (retrain the learned model on the AI's own games). The old AI:
 `results/loop/round0-config.json`.
 
+## Human games (2026-12-08)
+
+`python tools/human_games.py` turns the overlay's live game logs and duels.ink replays into one dataset
+(`data/human/`: a `human-game/v1` record per game and every move with its position) and replays each logged move
+in the sim to find rules and mapping gaps. First run, 24 games: the sim matched duels.ink on 187 of 230 moves.
+Details: [results/human-games/FINDINGS.md](results/human-games/FINDINGS.md), format: `docs/live-game-logs.md`.
+
 ## Known gaps
 
 Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.
