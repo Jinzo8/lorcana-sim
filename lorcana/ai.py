@@ -1287,18 +1287,20 @@ class LookaheadPolicy(GreedyPolicy):
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
-                 role=False, stage=False, wipe=False, hwm=False, ink_late=False, outs=False, mtg=False,
-                 clock_int=False, initiative=0.0):
+                 role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
+                 clock_int=True, initiative=True):
         super().__init__(seed, w, feat)
-        # MTG-strategy ideas (lorcana/strategy.py, doc "MTG strategy ideas for the Lorcana AIs"); mtg=True = all
+        # MTG-strategy ideas (lorcana/strategy.py, doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False = all off
         #   role      Who's the beatdown: shift weights toward control or racing by matchup inevitability
         #   stage     tempo early, cards late: ink worth a lot up to 5, cards in hand worth more after
         #   wipe      don't overextend into a board wipe the opponent may hold
         #   hwm       high-water mark: discount lore from characters the opponent's deck can banish in one hit
         #   ink_late  play card draw before inking, so the ink is picked from a bigger hand
         #   outs      when every line loses, keep the opponent under 20 for one more turn (play to your outs)
-        if mtg:
-            role = stage = wipe = hwm = ink_late = outs = True
+        # all on by default (Hayden 2026-12-08, before measurement); mtg=False = the AI without any of them
+        if mtg is not None:
+            role = stage = wipe = hwm = ink_late = outs = clock_int = mtg
+            initiative = initiative if mtg else 0.0
         self.mtg_ctx = tuple(k for k, on in (("edge", role), ("wipe", wipe), ("kill", hwm)) if on)
         self.ink_late, self.outs = ink_late, outs
         if stage:

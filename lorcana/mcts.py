@@ -253,17 +253,18 @@ class MCTSPolicy:
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
-                 hand_cap=3, zero_quest=False, skip_waste=True, role=False, role_k=0.6, stage=False, ink_w=0.5,
-                 hand_early=0.6, outs=False, mtg=False, **_ignored):
-        # MTG-strategy ideas (doc "MTG strategy ideas for the Lorcana AIs"); mtg=True = all three:
+                 hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
+                 hand_early=0.6, outs=True, mtg=None, **_ignored):
+        # MTG-strategy ideas (doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False turns all three off:
         #   role   Who's the beatdown: deny = 1 + role_k * (matchup inevitability edge, lorcana/strategy.py), so
         #          with inevitability it weighs the opponent's lore more (control), as the beatdown less (race).
         #          Uses the opponent's seen cards matched to the known meta lists, as a real player would.
         #   stage  tempo early, cards late: ink up to 5 counts (ink_w each) and cards in hand count hand_early
         #          as much while ink is below 5
         #   outs   when every move loses in nearly every playout, pick the one whose playouts survive longest
-        if mtg:
-            role = stage = outs = True
+        # all on by default (Hayden 2026-12-08, before measurement); mtg=False = Megatron without them
+        if mtg is not None:
+            role = stage = outs = mtg
         self.role, self.role_k, self.stage, self.ink_w, self.hand_early, self.outs = role, role_k, stage, ink_w, hand_early, outs
         self.deck_prior = None
         self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
