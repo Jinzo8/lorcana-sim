@@ -92,10 +92,13 @@ Scanned games 501-1099 for bad decisions and traced suspects to the code.
 
 - **Hades - Looking for a Deal was backwards** (`custom._hades_deal`). "Draw 2 cards unless that character's player
   puts that card on the bottom of their deck": the opponent bottomed the character when it was worth *more*
-  than 2 cards. So in 416 of 453 Hades plays the opponent gave up its character, including Prince Phillip (16),
-  Buzz Lightyear (14) and The Leviathan (3): Hades worked as hard removal. Now the opponent only gives up a
-  character worth less than the 2 cards (0 of 19 in a 48-game check, so Hades draws 2). This mostly inflated the
-  Retro Evolution Device deck, which runs 4 Hades.
+  than 2 cards, so in 416 of 453 Hades plays the opponent gave up its character, including Prince Phillip (16),
+  Buzz Lightyear (14) and The Leviathan (3). The choice is nuanced (Hayden: players often deny the Retro deck
+  the draw, since it runs on cards in hand), so `hades_owner_tucks` now weighs both sides in cards: the
+  character's board value (halved if it is exerted and can be banished anyway) against the 2 cards, worth
+  1.5x to a deck that has shown it draws a lot and more when that player's hand is nearly empty. In a 48-game
+  check the opponent bottomed 25 of 34 (mostly Taran, Aladdin & Genie, Aladdin, threatened characters) and
+  kept the big threats.
 - Challenges where the attacker dies and the defender lives (59 by Optimus, 81 by Megatron) were mostly games
   already lost (every line scores as a loss, so the choice is arbitrary; e.g. game 516 T12) or set-ups for a
   finisher (game 546: Tod into Lyle, then Malicious, Mean, and Scary banishes Lyle). Not changed.

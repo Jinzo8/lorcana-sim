@@ -37,6 +37,43 @@ def _winter_stockpile(g, src, p, ctx):
 
 
 # ---------------------------------------------------------------- Hades - Looking for a Deal
+def hades_draw_reliant(g, p):
+    """Has player p shown a deck that runs on drawing (2+ public cards that draw, e.g. Emerald/Amethyst
+    Retro: Juanita, Creative Inspiration, Aladdin & Genie, Tod, Junior Woodchuck)?"""
+    pl = g.players[p]
+    return sum(1 for u in set(pl.discard + pl.play) if "draw" in g.cr(u).d.text.lower()) >= 2
+
+
+def _tuck(g, t):
+    o = g.cr(t).owner
+    for x in g.cr(t).under:
+        g.move(x, "discard")
+    g.c(t).under = []
+    g.move(t, "deck")
+    g.put_bottom(o, [t])
+
+
+def hades_owner_tucks(g, p, t):
+    """The opponent's choice for WHAT D'YA SAY?: put t on the bottom, or let p draw 2. It's nuanced: both
+    sides are counted in cards.
+    - The character: its board value (lore, stats, damage left) at about 2 char_value points a card, halved
+      if it is exerted and can be banished on p's turn anyway, so e.g. a used-up Tod or Elsa is worth
+      about 1.7 cards, Mickey Mouse - Best in Town 2.3, Aladdin & Genie 3.2, Prince Phillip 5.5.
+    - The 2 cards: worth 1.5x to a deck that runs on drawing (Emerald/Amethyst Retro: players often deny
+      it the draw), and more again when p's hand is nearly empty.
+    The old rule was inverted (opponents bottomed their best characters, 416 of 453 Hades plays)."""
+    from .ai import char_value, threatened
+    worth = char_value(g, t) / 2.0
+    if g.cr(t).exerted and threatened(g, t):
+        worth *= 0.5
+    cards = 2.0
+    if hades_draw_reliant(g, p):
+        cards *= 1.5
+    if len(g.players[p].hand) <= 2:
+        cards += 0.6
+    return worth < cards
+
+
 def _hades_deal(g, src, p, ctx):
     o = g.opp(p)
     from .abilities import choosable
@@ -46,16 +83,9 @@ def _hades_deal(g, src, p, ctx):
     t = g.ask(p, "debuff", opts, may=True)
     if t is None:
         return
-    from .ai import char_value
-    # the opponent gives up the character only if it is worth less to them than the 2 cards we'd draw
-    # (this was inverted: they bottomed their best characters, 416 of 453 Hades plays in the logs, so
-    # Hades worked as hard removal on Phillip, Buzz, Leviathan)
-    if char_value(g, t) < 2 * 1.2:
-        for x in g.cr(t).under:
-            g.move(x, "discard")
-        g.c(t).under = []
-        g.move(t, "deck")
-        g.put_bottom(o, [t])
+    # (this used to be inverted: opponents bottomed their best characters, 416 of 453 Hades plays)
+    if hades_owner_tucks(g, p, t):
+        _tuck(g, t)
         g.log(f"  P{o} puts {g.name(t)} on the bottom of their deck")
     else:
         g.draw(p, 2)

@@ -86,10 +86,13 @@ def test_luisa_throws_her_damage_without_a_damaged_friend():
     assert g.cards[luisa].damage == 0 and not g.chars(1)
 
 
-def test_hades_opponent_keeps_a_good_character_and_lets_us_draw():
-    # Prince Phillip (6/6/3) is worth far more than 2 cards: its owner keeps it and Hades's player draws 2
-    g = make_game(p0_hand=["10-56"], p1_play=["9-73"])
-    hand = len(g.players[0].hand)
-    g.do(("play", find(g, 0, "10-56", "hand")))
-    assert g.cards[find(g, 1, "9-73")].zone == "play"
-    assert len(g.players[0].hand) == hand - 1 + 2
+def test_hades_choice_weighs_the_character_against_the_draw():
+    from lorcana.custom import hades_owner_tucks
+    def tucks(target, reliant=False):
+        g = make_game(p0_hand=["10-56", "10-56", "10-56"], p1_play=[target, "13-85"])
+        if reliant:
+            _to_discard(g, 0, "14-60", 2)                      # Everyone Knows Juanita x2: a deck that draws
+        return hades_owner_tucks(g, 0, find(g, 1, target))
+    assert not tucks("9-73") and not tucks("9-73", True)      # Prince Phillip: keep it, let them draw
+    assert tucks("13-81")                                      # Tod (ETB used): worth less than 2 cards
+    assert not tucks("14-23") and tucks("14-23", True)         # Mickey Best in Town: deny a draw deck only
