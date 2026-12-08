@@ -89,11 +89,17 @@ def _key(x):
         return repr(x)
 
 
-def rehide(g, p, rng):
+def rehide(g, p, rng, peek=False, prior=None):
     """Re-deal the information player p cannot see: the opponent's hand (cards p has seen go back to the
-    same hand) and both decks' order."""
+    same hand) and both decks' order. Unless peek, the opponent's unseen cards are first rewritten as a draw
+    from the decklist p infers from what it has seen (lorcana/opponent.py, the rules engine's public zones
+    only), so Megatron no longer knows the opponent's real 60 cards."""
     o = 1 - p
     op = g.players[o]
+    if not peek:
+        from .decks import DECKS
+        from .opponent import infer_hidden
+        infer_hidden(g, p, rng, DECKS, prior)
     known = [u for u in op.hand if u in op.known_hand]
     pool = [u for u in op.hand if u not in op.known_hand] + op.deck
     rng.shuffle(pool)
@@ -265,7 +271,7 @@ class MCTSPolicy:
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
-                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, **_ignored):
+                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, **_ignored):
         self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
         # MTG-strategy ideas (doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False turns all three off:
         #   role   Who's the beatdown: deny = 1 + role_k * (matchup inevitability edge, lorcana/strategy.py), so
@@ -279,6 +285,7 @@ class MCTSPolicy:
             role = stage = outs = mtg
         self.role, self.role_k, self.stage, self.ink_w, self.hand_early, self.outs = role, role_k, stage, ink_w, hand_early, outs
         self.deck_prior = None
+        self.peek = peek   # True = the old Megatron, which re-dealt hidden cards from the opponent's real decklist
         self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
         # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
         # hand_w=0, zero_quest=True; new vs old 54.5% +/- 3.6 over 400 paired games): ink_cap (playouts ink rarely past this inkwell size),
@@ -400,7 +407,7 @@ class MCTSPolicy:
     def _simulate(self, g, p, a, seed=None):
         rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
-        rehide(h, p, rng)
+        rehide(h, p, rng, self.peek, self.deck_prior)
         pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost)
         h.policies = [pol, pol]
         rec = []
@@ -518,7 +525,7 @@ class MCTSPolicy:
                     u = pl.deck.pop(0)
                     pl.hand.append(u)
                     h.c(u).zone = "hand"
-                rehide(h, p, rng)
+                rehide(h, p, rng, self.peek, self.deck_prior)
                 v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost),
                              self.horizon, self.board, self.deny, self.value)
             self.stats["playouts"] += len(seeds)
