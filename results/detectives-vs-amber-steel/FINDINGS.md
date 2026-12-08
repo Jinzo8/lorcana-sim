@@ -48,3 +48,26 @@ Compare: `python tools/det_vs_as_report.py <run1.jsonl> <run2.jsonl>`
   It was noise and should not be used to judge the mulligan.
 - Stable across both runs: Megatron leads early and wins faster; Optimus challenges more and wins by coming back;
   both AIs bottom more than 3 cards on average.
+
+# Run 3 (2026-12-08, current main at 8b63501, seeds 20261607..20261806)
+
+Not the same AI as runs 1 and 2. Since then main made the self-improve loop's Optimus changes default
+(`endgame_turns: 1`, `adaptive: 2`, `learned_blend: 0.5`; reported 57.0% ± 3.1 vs the old Optimus), fixed card bugs
+(e.g. CALMING WORDS, Luisa Madrigal) and changed Megatron's code (a `deny` option, default 1.0 = old behaviour).
+Run 3 took about 1.9x as long per game (Optimus searches more).
+
+| | Run 1 | Run 2 | Run 3 (new main) |
+| --- | --- | --- | --- |
+| Optimus wins | 87/200 = 43.5% | 79/200 = 39.5% | **98/200 = 49.0% (42.2 to 55.9)** |
+| Ended by 20 lore / correct turn parity | 200 / yes | 200 / yes | 200 / yes |
+| Avg turns, Optimus wins / Megatron wins | 15.9 / 14.1 | 16.3 / 13.6 | 16.8 / 14.3 |
+| Megatron ahead after turn 8; Optimus comebacks | 176; 73 (41%) | 167; 60 (36%) | 175; 80 (46%) |
+| Challenges (Opt / Meg) | 1,017 / 787 | 971 / 817 | **1,249** / 784 |
+| Avg cards bottomed (Opt / Meg); Megatron 6+ | 3.19 / 3.73; 19 | 3.21 / 3.44; 12 | 3.31 / 3.58; 14 |
+
+- Run 3 vs runs 1+2 pooled (166/400 = 41.5%): +7.5 points, z = 1.74, p about 0.08. Suggestive, not established.
+  About 600 more games on the new main would settle a 7-point change.
+- Clear behaviour change: Optimus challenges about 25% more (1,249 vs about 1,000 per 200 games) and comes back more
+  often. Megatron still leads early in most games.
+- Runs 1 and 2 can no longer be pooled with run 3 as one number, because the AI changed in between.
+- Mulligans unchanged: both AIs still bottom over 3 cards on average.
