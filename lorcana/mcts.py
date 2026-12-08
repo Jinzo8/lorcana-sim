@@ -35,6 +35,8 @@ weights (playout weights per action type), smart (challenge arithmetic in playou
 damage the rules engine deals, so Dale - Ready for His Shot counts),
 prune (drop settled moves early, True), prune_min (shared playouts before a move can be dropped, 12),
 z (2.0), eps (0.03), ink_frac (0.4). prune=False, ink_frac=1.0 is the first version.
+value (True): True or a weights path to blend the value network (lorcana/valuenet.py) into the score of
+unfinished playouts, vmix (0.5) its share; None = the original lore formula only.
 
 Tuning (60-game screens vs Optimus, every deck pairing): full random playouts 8%; horizon 4 22%;
 + quest-heavy playouts and board lore 32%; 250 playouts instead of 100 37%.
@@ -203,8 +205,9 @@ HAND = {"w": 0.0, "cap": 3}   # set per search by MCTSPolicy (cards in hand, cap
 INK = {"w": 0.0, "cap": 5, "early": 1.0}
 
 
-def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
-    """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1]."""
+def playout(h, p, pol, horizon=None, board=0.0, deny=1.0, value=None):
+    """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1].
+    value: (net, mix) to blend the value network's win chance into the score of an unfinished game."""
     h.policies = [pol, pol]
     start = h.turn
     try:
@@ -214,11 +217,13 @@ def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
             h.take_turn()
     except GameOver:
         pass
-    return score(h, p, board, deny)
+    return score(h, p, board, deny, value)
 
 
-def score(h, p, board=0.0, deny=1.0):
-    """deny: weight of the opponent's lore (and board lore) against p's own; above 1 = keep their lore low."""
+def score(h, p, board=0.0, deny=1.0, value=None):
+    """deny: weight of the opponent's lore (and board lore) against p's own; above 1 = keep their lore low.
+    value: (net, mix): mix of the value network's win chance (lorcana/valuenet.py) blended with the lore formula
+    (AlphaGo mixed its value network and its playout results half and half)."""
     if h.ended:
         return 0.5 if h.winner is None else (1.0 if h.winner == p else 0.0)
     lead = h.players[p].lore - deny * h.players[1 - p].lore
@@ -235,7 +240,11 @@ def score(h, p, board=0.0, deny=1.0):
     if INK["w"]:
         ic = INK["cap"]
         lead += INK["w"] * (min(len(h.players[p].inkwell), ic) - min(len(h.players[1 - p].inkwell), ic))
-    return 0.5 + 0.5 * math.tanh(lead / 6.0)
+    s = 0.5 + 0.5 * math.tanh(lead / 6.0)
+    if value is not None:
+        net, mix = value
+        s = (1.0 - mix) * s + mix * net(h, p)
+    return s
 
 
 def board_lore(h, q):
@@ -256,7 +265,7 @@ class MCTSPolicy:
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
-                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, **_ignored):
+                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, **_ignored):
         self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
         # MTG-strategy ideas (doc "MTG strategy ideas for the Lorcana AIs"), on by default; mtg=False turns all three off:
         #   role   Who's the beatdown: deny = 1 + role_k * (matchup inevitability edge, lorcana/strategy.py), so
@@ -280,6 +289,16 @@ class MCTSPolicy:
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
         self.deny = deny
+        # value network (lorcana/valuenet.py): value=True (default, lorcana/value_net.json) or a weights path;
+        # vmix is its share of the score at the end of a playout. value=None/False = the lore formula only (the
+        # original Megatron), also used when numpy isn't installed
+        self.value = None
+        if value:
+            try:
+                from . import valuenet
+                self.value = (valuenet.get(None if value is True else value), vmix)
+            except ImportError:
+                self.value = None
         self.sane = choices == "sane"   # "raw": the first version (coin-flip effect choices, see default_options)
         self.my_w = dict(PLAYOUT_W, **my_weights) if my_weights else None
         self.root_bonus = root_bonus or {}
@@ -407,7 +426,7 @@ class MCTSPolicy:
             return score(h, p, self.board, deny), rec
         finally:
             pol.record = None
-        r = playout(h, p, pol, self.horizon, self.board, deny)
+        r = playout(h, p, pol, self.horizon, self.board, deny, self.value)
         self._len = h.turn - t0 if h.ended else self.horizon + 2
         return r, rec
 
@@ -501,7 +520,7 @@ class MCTSPolicy:
                     h.c(u).zone = "hand"
                 rehide(h, p, rng)
                 v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost),
-                             self.horizon, self.board, self.deny)
+                             self.horizon, self.board, self.deny, self.value)
             self.stats["playouts"] += len(seeds)
             if v > best_v:
                 best, best_v = back, v
