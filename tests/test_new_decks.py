@@ -98,5 +98,30 @@ def test_hades_choice_weighs_the_character_against_the_draw():
     assert not tucks("9-73") and not tucks("9-73", True)      # Prince Phillip: keep it, let them draw
     assert tucks("13-81")                                      # Tod (ETB used): worth less than 2 cards
     assert tucks("9-73", lore=(0, 19))                         # wins next turn without Phillip: deny the draw
-    # close race (they have Mickey Best in Town, 10 lore; we have 12): with Tod we win it, without him we don't
-    assert not tucks("13-81", lore=(10, 12), p0_play=["14-23"])
+    # close race (they have Mickey Best in Town, 10 lore; we have 13): with Tod we win it, without him we don't
+    assert not tucks("13-81", lore=(10, 13), p0_play=["14-23"])
+    assert tucks("13-81", lore=(10, 12), p0_play=["14-23"])    # a tie goes to the active player: Tod is no help
+
+
+def test_snowman_opponent_weighs_a_character_against_3_lore():
+    from lorcana.custom_cards2 import _snowman
+
+    def run(p1_play, lore=(0, 0)):
+        g = make_game(p1_play=p1_play)
+        g.players[0].lore, g.players[1].lore = lore
+        _snowman(g, None, 0, {})
+        return g.players[0].lore - lore[0], len(g.chars(1))
+    assert run([]) == (0, 0)                                   # no characters: NO! costs nothing
+    assert run(["9-73"]) == (3, 1)                             # Prince Phillip is worth more than 3 lore
+    assert run(["9-73"], lore=(17, 0)) == (0, 0)               # 3 lore would win: bottom him instead
+    assert run(["13-81", "9-73"]) == (0, 1)                    # Tod goes, Phillip stays
+
+
+def test_this_is_business_reveals_an_empty_hand():
+    from lorcana.custom_cards5 import _this_is_business
+    g = make_game(p0_hand=["10-56"])
+    _this_is_business(g, None, 0, {})
+    assert (len(g.players[0].hand), g.players[1].ink_drops, g.players[0].ink_drops) == (1, 2, 0)
+    g = make_game(p0_hand=["10-56"], p1_hand=["10-56", "10-56", "10-56"])
+    _this_is_business(g, None, 0, {})
+    assert len(g.players[1].hand) == 2 and g.players[1].ink_drops == 2

@@ -441,12 +441,34 @@ def _advanced_chemistry(g, s, p, ctx):
 
 
 # 14-97 This Is Business
+def _business_reveal(g, p):
+    """Chosen opponent o's choice for This Is Business, in cards: revealing costs o the card p picks
+    (the priciest, more for a card o's deck is built around) but gives o 2 ink drops; refusing gives p a
+    card and 2 ink drops. An ink drop is about 0.4 of a card (the eval's ink_drop weight). With an empty
+    hand revealing is free. (The old rule revealed only with 3+ cards: with 0-2 cards it handed p the card
+    and the ink, the worst choice when there is nothing to lose.)"""
+    from .ai import KEY_CARDS
+    from .custom import hades_draw_reliant
+    o = g.opp(p)
+    hand = g.players[o].hand
+    if not hand:
+        return True
+    best = max(hand, key=lambda u: g.cr(u).d.cost)
+    lose = 1.0 + 0.1 * max(0, g.cr(best).d.cost - 3) + KEY_CARDS.get(g.cr(best).def_id, 0.0) / 2.5
+    if len(hand) == 1:
+        lose += 0.5                      # the only card: no play left next turn
+    give = (1.5 if hades_draw_reliant(g, p) else 1.0) + 0.8
+    return lose - 0.8 < give
+
+
 def _this_is_business(g, s, p, ctx):
     o = g.opp(p)
-    if len(g.players[o].hand) >= 3:
+    if _business_reveal(g, p):
+        g.log(f"  P{o} reveals their hand")
         opp_reveals_discards(g, p, lambda d: True)
         _drop(g, o, 2)
     else:
+        g.log(f"  P{o} lets P{p} draw")
         draw(g, p)
         _drop(g, p, 2)
 

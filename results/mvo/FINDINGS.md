@@ -101,6 +101,20 @@ Scanned games 501-1099 for bad decisions and traced suspects to the code.
   exerted and banishable anyway, else 8% less per turn the owner still needs) with the 2 cards (1.5x vs a deck
   that has shown it draws a lot, more when that player's hand is nearly empty). In a 48-game check the
   opponent bottomed 27 of 29, mostly Taran, Hades, Aladdin & Genie, Tod.
+- **The same keep-or-give-up reasoning now covers other opponent choices** (`custom.keep_worth`, `lore_cost`).
+  The race is counted in whole turns, and the active player wins ties, since they quest first.
+  - *Do You Want to Build A Snowman?*: the opponent said YES! (3 lore) whenever their board was empty. NO!
+    costs them nothing then. They now bottom their least-needed character when it is worth less than the 3
+    lore, and they always say NO! when the lore would win the game.
+  - *This Is Business*: the opponent let the caster draw whenever they held 0-2 cards. That was the worst
+    choice with an empty hand, which reveals for free and gains 2 ink drops. They now weigh their best card
+    against the caster's card and ink.
+  - "Each opponent chooses and banishes one of their characters" (Be King Undisputed, Sid Phillips, Leviathan's
+    Lair): Optimus now gives up the character least needed to win the race.
+  - Hades logs now say why: "keeps X (worth 3.8 >= 3.6 cards)". In 96 new games (Retro against Circle of Life,
+    Amber/Steel and Princess Aggro), the opponent bottomed 40 of 44 targets and kept Buzz Lightyear twice,
+    Ursula and Lilo & Stitch. Phillip was bottomed twice, both times when his owner won the next turn without
+    him. The 2 cards are worth 3 to 3.6 here because the Hades deck is the draw-reliant Retro deck.
 - Challenges where the attacker dies and the defender lives (59 by Optimus, 81 by Megatron) were mostly games
   already lost (every line scores as a loss, so the choice is arbitrary; e.g. game 516 T12) or set-ups for a
   finisher (game 546: Tod into Lyle, then Malicious, Mean, and Scary banishes Lyle). Not changed.
