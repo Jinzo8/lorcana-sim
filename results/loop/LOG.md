@@ -74,5 +74,5 @@ we can't win first, it plays the challenge plan that removes the most of their l
 below 20 (skips targets with a damage shield). In the same 50 deals it removes 2 of the 3 cases (the third was an
 audit false positive: shielded Lilo - Bundled Up). Head-to-head vs main: **50.0% ± 1.4** over 200 paired games
 (`post-merge-h2h-lethal-defense.txt`): no measurable gain, because the spot is rare and the opponent often has
-more lore in hand anyway. Not adopted as default; worth turning on for the live advisor, where a human would
-notice the blunder.
+more lore in hand anyway. Turned on by default on 2026-12-08 (Hayden's call): it costs nothing measurable and fixes a blunder a human
+would notice in the live advisor. `{"kw": {"lethal_defense": false}}` turns it off.

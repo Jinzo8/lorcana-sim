@@ -1220,11 +1220,11 @@ class LookaheadPolicy(GreedyPolicy):
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=False, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
-                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=False, feat=()):
+                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=()):
         super().__init__(seed, w, feat)
         self.endgame_turns = endgame_turns  # near the end, also play out this many more turns (our next turn, ...)
         self.all_kinds = tuple(all_kinds)
-        self.lethal_defense = lethal_defense   # opponent can quest to 20 next turn: challenge them below it first   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
+        self.lethal_defense = lethal_defense   # opponent can quest to 20 next turn: challenge them below it first (default on, 2026-12-08)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
         self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model
