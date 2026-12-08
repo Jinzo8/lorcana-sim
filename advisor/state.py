@@ -166,6 +166,7 @@ def build_game(state, policies, seed=0):
                 pl.inkwell.append(u)
                 if cid:
                     known[p].append(cid)
+                    pl.revealed_ink.add(u)   # a known inkwell card was revealed when inked (CR 4.2.1.1)
         else:
             n = int(ps.get("inkwell_count", 0))
             ready = int(ps.get("ink_ready", n))

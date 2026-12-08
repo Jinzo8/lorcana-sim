@@ -1,0 +1,801 @@
+"""Turn human games (overlay live logs, duels.ink replays) into one clean dataset, and check it in the sim.
+
+    python tools/human_games.py                                   # data/live-games + data/replays -> data/human/
+    python tools/human_games.py --live data/live-games --replays data/replays --out data/human
+    python tools/human_games.py --no-sim                          # skip the sim check (faster)
+
+Writes, under --out:
+  games.jsonl      one "human-game/v1" record per game (players, decks seen, first player, winner, quality)
+  decisions.jsonl  one line per move: the position before it (advisor state format, see advisor/state.py),
+                   the move, who made it, and what happened when the sim made the same move
+  report.md        how much usable data there is, and every place the sim disagrees with duels.ink
+
+Sources:
+  live logs  data/live-games/*.jsonl written by advisor/server.py (docs/live-game-logs.md). Files of the same
+             duels.ink game (page reloads, spectating) are merged. Own games on duels.ink carry the exact move in
+             state._meta.lastAction; spectated games don't, so their moves are worked out from snapshot diffs.
+  replays    duels.ink .replay.gz / .json files (advisor/duels.py): every move of both players, from one seat.
+
+The sim check builds the position before each exact move (advisor.state.build_game), makes the same move,
+and compares lore, boards, inkwells and discards with the position duels.ink showed after it:
+  ok         the sim ends up where duels.ink did
+  diverged   the move is legal in the sim, but the result differs (a rules gap, a choice made differently
+             inside an ability, or two moves logged as one)
+  illegal    the sim doesn't allow this move here (a rules or mapping bug, or a card the sim doesn't know)
+  unmatched  the card or target could not be found in the sim position
+  skipped    not checked (turn ends draw random cards; moves worked out from diffs are not exact)
+"""
+import argparse
+import glob
+import gzip
+import hashlib
+import json
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+SCHEMA = "human-game/v1"
+GAME_RE = re.compile(r"/(game|spectate)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})")
+
+# duels.ink action types -> sim action kinds
+KINDS = {"ADD_TO_INK": "ink", "PLAY_CARD": "play", "QUEST": "quest", "CHALLENGE": "challenge",
+         "END_TURN": "end", "SING": "sing", "SHIFT": "shift", "BOOST": "boost",
+         "ACTIVATE_ABILITY": "ability", "MOVE_TO_LOCATION": "move", "MULLIGAN": "mulligan"}
+
+
+def short_hash(s):
+    return hashlib.sha1(s.encode("utf-8")).hexdigest()[:8] if s else None
+
+
+def canon(cid):
+    """One id per card: reprints and alternate printings map to the printing the sim implements."""
+    from advisor.state import canonical
+    from lorcana.cards import canon as sim_canon
+    return sim_canon(canonical(cid)) if isinstance(cid, str) else cid
+
+
+# --------------------------------------------------------------------------- reading live logs
+def read_jsonl(path):
+    out = []
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+    return out
+
+
+def live_game_key(path, recs):
+    """(game id, page kind, focus name) for a live log file."""
+    url = next((r.get("url") for r in recs if r.get("type") == "start" and r.get("url")), "") or ""
+    m = GAME_RE.search(url)
+    focus = None
+    fm = re.search(r"[?&]focus=([^&]+)", url)
+    if fm:
+        focus = fm.group(1)
+    if m:
+        return m.group(2), m.group(1), focus
+    for r in recs:
+        gid = ((r.get("state") or {}).get("_meta") or {}).get("gameId")
+        if gid:
+            return gid, "game", focus
+    return "file:" + os.path.basename(path), None, focus
+
+
+def group_live(paths):
+    """{game id: {"files", "kind", "focus", "source", "records" (sorted by time)}}."""
+    games = {}
+    for path in sorted(paths):
+        recs = read_jsonl(path)
+        if not recs:
+            continue
+        gid, kind, focus = live_game_key(path, recs)
+        source = next((r.get("source") for r in recs if r.get("type") == "start"), None)
+        g = games.setdefault(gid, {"files": [], "kind": kind, "focus": focus, "sources": set(), "records": []})
+        g["files"].append(os.path.basename(path))
+        g["sources"].add(source)
+        g["focus"] = g["focus"] or focus
+        g["records"].extend(recs)
+    for g in games.values():
+        g["records"].sort(key=lambda r: r.get("t", 0))
+    return games
+
+
+def result_seat(rec, sources):
+    """The winning seat from a 'result' record. The duels.ink reader logs the seat (0/1); the generic reader
+    logs duels.ink's player id (1/2), which is seat + 1 (advisor/duels.py maps player 1 to seat 0)."""
+    w = rec.get("winner")
+    if w is None:
+        return None
+    if any(str(src).startswith("duels.ink") for src in sources if src):
+        return w if w in (0, 1) else None
+    return w - 1 if w in (1, 2) else None
+
+
+def end_reason(msg):
+    msg = (msg or "").lower()
+    if "conced" in msg:
+        return "concede"
+    if "lore" in msg:
+        return "lore"
+    if "deck" in msg:
+        return "deck_out"
+    return None
+
+
+# --------------------------------------------------------------------------- cards seen
+def _ids(zone):
+    for x in zone or []:
+        cid = x.get("id") if isinstance(x, dict) else x
+        if isinstance(cid, str):
+            yield cid
+
+
+def seen_cards(state):
+    """{seat: {ref or (zone,i): card id}} for every face-up card in a state."""
+    out = [{}, {}]
+    for p, ps in enumerate(state.get("players") or []):
+        for zone in ("hand", "play", "discard", "inkwell"):
+            z = ps.get(zone)
+            if not isinstance(z, list):
+                continue
+            for i, x in enumerate(z):
+                cid = x.get("id") if isinstance(x, dict) else x
+                if not isinstance(cid, str):
+                    continue
+                ref = x.get("ref") if isinstance(x, dict) else None
+                out[p][ref or (zone, i, cid)] = cid
+                if isinstance(x, dict):
+                    for j, u in enumerate(x.get("under") or []):
+                        uid = u.get("id") if isinstance(u, dict) else u
+                        if isinstance(uid, str):
+                            out[p][(ref, "under", j)] = uid
+    return out
+
+
+def deck_label(card_ids):
+    """Best-matching known decklist for the distinct cards a player showed, with '?' when unsure."""
+    from lorcana.decks import DECKS
+    distinct = {canon(c) for c in card_ids}
+    if len(distinct) < 4:
+        return None
+    best, best_n = None, 0
+    for name, d in DECKS.items():
+        n = len(distinct & {canon(c) for c in d})
+        if n > best_n:
+            best, best_n = name, n
+    if best_n == len(distinct):
+        return best
+    if best_n >= 0.75 * len(distinct):
+        return best + "?"
+    return None
+
+
+# --------------------------------------------------------------------------- actions
+def action_from_duels(a):
+    """Normalise a duels.ink action record (live _meta.lastAction, or a replay frame's action)."""
+    t = a.get("type") or a.get("actionType") or ""
+    kind = KINDS.get(t, t.lower())
+    seat = a["player"] - 1 if a.get("player") in (1, 2) else None
+    cards, refs, names = [], [], []
+
+    def add(cid, ref, name):
+        cards.append(cid)
+        refs.append(ref)
+        names.append(name)
+
+    if kind == "challenge":
+        add(a.get("attackerCardId"), a.get("attackerInstanceId"), a.get("attackerName"))
+        add(a.get("defenderCardId"), a.get("defenderInstanceId"), a.get("defenderName"))
+    elif kind == "move":
+        add(a.get("characterCardId"), a.get("characterInstanceId"), a.get("characterName"))
+        add(a.get("locationCardId"), a.get("locationInstanceId"), a.get("locationName"))
+    elif a.get("cardId") or a.get("cardInstanceId"):
+        add(a.get("cardId"), a.get("cardInstanceId"), a.get("cardName"))
+    out = {"kind": kind, "seat": seat, "cards": cards, "refs": refs, "names": names, "source": "duels"}
+    extra = {k: a[k] for k in ("loreGained", "damageToDefender", "damageToAttacker", "defenderBanished",
+                                 "attackerBanished", "abilityName", "cardType", "source") if k in a}
+    if extra:
+        out["detail"] = {("from" if k == "source" else k): v for k, v in extra.items()}
+    return out
+
+
+def _by_ref(ps, zone):
+    z = ps.get(zone)
+    if not isinstance(z, list):
+        return {}
+    return {x.get("ref"): x for x in z if isinstance(x, dict) and x.get("ref")}
+
+
+def infer_actions(before, after):
+    """Moves worked out from two consecutive snapshots of the same game (no exact move logged).
+    Returns a list of actions (possibly several, possibly empty)."""
+    acts = []
+    a = before.get("active")
+    if a not in (0, 1):
+        return acts
+    pb, pa = before["players"][a], after["players"][a]
+    ob, oa = before["players"][1 - a], after["players"][1 - a]
+    play_b, play_a = _by_ref(pb, "play"), _by_ref(pa, "play")
+    hand_b = _by_ref(pb, "hand")
+
+    def act(kind, cards=(), refs=()):
+        return {"kind": kind, "seat": a, "cards": list(cards), "refs": list(refs), "source": "inferred"}
+
+    def ink_n(ps):
+        return len(ps["inkwell"]) if isinstance(ps.get("inkwell"), list) else int(ps.get("inkwell_count", 0) or 0)
+
+    if ink_n(pa) == ink_n(pb) + 1:
+        hand_a = _by_ref(pa, "hand")
+        gone = [r for r in hand_b if r not in hand_a and r not in play_a]
+        well_new = [x for r, x in _by_ref(pa, "inkwell").items() if r not in _by_ref(pb, "inkwell")]
+        if well_new:
+            acts.append(act("ink", [well_new[0].get("id")], [well_new[0].get("ref")]))
+        elif len(gone) == 1:
+            acts.append(act("ink", [hand_b[gone[0]].get("id")], gone))
+        else:
+            acts.append(act("ink"))
+    for r, x in play_a.items():
+        if r not in play_b:
+            acts.append(act("shift" if x.get("under") else "play", [x.get("id")], [r]))
+    disc_new = Counter(_ids(pa.get("discard"))) - Counter(_ids(pb.get("discard")))
+    for cid in disc_new:
+        # an action/song played from hand goes straight to the discard
+        if any(x.get("id") == cid for x in hand_b.values()) or not hand_b:
+            from lorcana.cards import CARDS
+            d = CARDS.get(canon(cid))
+            if d is not None and d.type == "action":
+                acts.append(act("play", [cid], []))
+    lore_gain = pa.get("lore", 0) - pb.get("lore", 0)
+    newly_exerted = [r for r, x in play_a.items() if r in play_b and x.get("exerted") and not play_b[r].get("exerted")]
+    opp_b, opp_a = _by_ref(ob, "play"), _by_ref(oa, "play")
+    hurt = [r for r, x in opp_b.items() if r not in opp_a or (opp_a[r].get("damage", 0) > x.get("damage", 0))]
+    # a newly exerted character that took damage (or died) next to a hurt opponent challenged; the rest quested
+    hurt_self = [r for r, x in play_b.items() if r not in play_a or play_a[r].get("damage", 0) > x.get("damage", 0)]
+    attackers = [r for r in newly_exerted + [r for r in hurt_self if r not in play_a and not play_b[r].get("exerted")]
+                 if r in hurt_self] if hurt else []
+    if hurt and not attackers and len(newly_exerted) == 1 and lore_gain <= 0:
+        attackers = list(newly_exerted)
+    for r, t in zip(attackers, hurt):
+        acts.append(act("challenge", [play_b[r].get("id"), opp_b[t].get("id")], [r, t]))
+    if lore_gain > 0:
+        for r in newly_exerted:
+            if r not in attackers:
+                acts.append(act("quest", [play_b[r].get("id")], [r]))
+    if after.get("active") != a and after.get("active") in (0, 1):
+        acts.append(act("end"))
+    return acts
+
+
+# --------------------------------------------------------------------------- sim check
+_POLICY = None
+
+
+def _policies(seed):
+    from lorcana.ai import GreedyPolicy
+    return [GreedyPolicy(seed), GreedyPolicy(seed + 1)]
+
+
+def sim_view(g):
+    """What the check compares, read off a sim game: per seat lore, board, inkwell size, discard."""
+    out = {}
+    for p in (0, 1):
+        pl = g.players[p]
+        out[f"seat{p}.lore"] = pl.lore
+        out[f"seat{p}.play"] = Counter(_card_key(g.c(u).def_id, g.c(u).exerted, g.c(u).damage) for u in pl.play)
+        out[f"seat{p}.inkwell"] = len(pl.inkwell)
+        out[f"seat{p}.discard"] = Counter(canon(g.c(u).def_id) for u in pl.discard)
+    return out
+
+
+def state_view(state):
+    """The same, read off a logged state (advisor format). Fields the state doesn't have are left out."""
+    out = {}
+    for p, ps in enumerate(state["players"]):
+        out[f"seat{p}.lore"] = int(ps.get("lore", 0) or 0)
+        out[f"seat{p}.play"] = Counter(_card_key(x.get("id"), x.get("exerted"), x.get("damage"))
+                                       for x in ps.get("play") or [] if isinstance(x, dict))
+        out[f"seat{p}.inkwell"] = len(ps["inkwell"]) if isinstance(ps.get("inkwell"), list) \
+            else int(ps.get("inkwell_count", 0) or 0)
+        if isinstance(ps.get("discard"), list):
+            out[f"seat{p}.discard"] = Counter(canon(c) for c in _ids(ps["discard"]))
+    return out
+
+
+def _card_key(cid, exerted, damage):
+    k = canon(cid) + ("(ex)" if exerted else "")
+    return k + (f"/{int(damage)}" if damage else "")
+
+
+def _delta(a, b):
+    """Change from view a to view b, per field: a number, or (added, removed) lists for card zones."""
+    out = {}
+    for k in b:
+        if k not in a:
+            continue
+        if isinstance(b[k], Counter):
+            add, rem = b[k] - a[k], a[k] - b[k]
+            if add or rem:
+                out[k] = (sorted(add.elements()), sorted(rem.elements()))
+        elif b[k] != a[k]:
+            out[k] = b[k] - a[k]
+    return out
+
+
+def _fmt_change(v):
+    if v is None:
+        return "nothing"
+    if isinstance(v, tuple):
+        add, rem = v
+        return " ".join([f"+{x}" for x in add] + [f"-{x}" for x in rem]) or "nothing"
+    return f"{v:+d}"
+
+
+def compare_move(sim_before, sim_after, before, after):
+    """How the sim's change from the move differs from duels.ink's change, as short strings.
+    Comparing changes (not whole positions) keeps a mapping problem in the position from showing up
+    on every later move."""
+    ds, dd = _delta(sim_before, sim_after), _delta(state_view(before), state_view(after))
+    keys = [k for k in state_view(after) if k in sim_after]
+    diffs = []
+    for k in keys:
+        if ds.get(k) != dd.get(k):
+            diffs.append(f"{k} sim {_fmt_change(ds.get(k))}, duels {_fmt_change(dd.get(k))}")
+    return diffs
+
+
+def mapping_problems(g, state):
+    """Where the sim position built from a logged state already differs from it (before any move)."""
+    sv, dv = sim_view(g), state_view(state)
+    out = []
+    for k in dv:
+        if k in sv and sv[k] != dv[k]:
+            if isinstance(dv[k], Counter):
+                out.append(f"{k} only in sim {sorted((sv[k] - dv[k]).elements())}, "
+                           f"only in duels {sorted((dv[k] - sv[k]).elements())}")
+            else:
+                out.append(f"{k} sim {sv[k]}, duels {dv[k]}")
+    return out
+
+
+def _set_card(g, uid, cid, defs):
+    """Turn a hidden card into a known one (the opponent's card that was just played or inked)."""
+    from advisor.state import _ensure_card
+    from lorcana.cards import card as cdef
+    cid = _ensure_card(cid, defs, set())
+    c = g.c(uid)
+    c.def_id = canon(cid)
+    c.d = cdef(c.def_id)
+
+
+def sim_check(before, action, after, seed=0):
+    """(status, detail, mapping problems) for one exact move; see the module docstring."""
+    from advisor.state import build_game
+    from lorcana.engine import GameOver
+    kind = action["kind"]
+    if kind in ("end", "mulligan"):
+        return "skipped", "turn end / mulligan", []
+    if before.get("phase") not in (None, "main") or before.get("prompt"):
+        return "skipped", "position is waiting on a choice", []
+    if after.get("prompt"):
+        return "skipped", "a choice from this move was still open in the next snapshot", []
+    seat = action.get("seat")
+    if seat != before.get("active"):
+        return "unmatched", f"move by seat {seat} but seat {before.get('active')} is active", []
+    defs = dict(before.get("cards") or {})
+    defs.update(after.get("cards") or {})
+    state = dict(before, cards=defs)
+    try:
+        g, refs, _ = build_game(state, _policies(seed), seed=seed)
+    except Exception as e:   # a position the sim can't build is a mapping bug worth listing
+        return "unmatched", f"build_game failed: {type(e).__name__}: {e}", []
+    from advisor.state import STANDINS
+    try:
+        g.state_check()      # settle anything the position already implies, so it isn't blamed on the move
+    except GameOver:
+        return "skipped", "game already over in the sim position", []
+    mapping = mapping_problems(g, before)
+    sim_before = sim_view(g)
+    unknown = [c for c in action["cards"] if c and STANDINS.get(canon(c)) == "unknown"]
+    rev = {r: u for u, r in refs.items()}
+    uids = []
+    for i, ref in enumerate(action["refs"]):
+        u = rev.get(ref)
+        cid = action["cards"][i] if i < len(action["cards"]) else None
+        if u is None and i == 0 and kind in ("ink", "play", "shift", "sing") and cid:
+            # the card came from a hidden hand: put it in that hand
+            hidden = [x for x in g.players[seat].hand if x not in refs]
+            if not hidden:
+                return "unmatched", f"{cid} not in hand and no hidden card to stand in", mapping
+            u = hidden[0]
+            _set_card(g, u, cid, defs)
+            refs[u] = ref
+        if u is None and cid:
+            zone = g.players[seat].play if i == 0 else g.players[1 - seat].play + g.players[seat].play
+            cands = [x for x in zone if canon(g.c(x).def_id) == canon(cid)]
+            u = cands[0] if cands else None
+        if u is None:
+            return "unmatched", f"card {cid} ({ref}) not found", mapping
+        uids.append(u)
+    legal = g.legal_actions()
+    want = {"ink": ("ink",), "play": ("play", "shift", "sing"), "shift": ("shift",), "sing": ("sing",),
+            "quest": ("quest",), "challenge": ("challenge",), "boost": ("boost",),
+            "ability": ("ability", "gen_ability"), "move": ("move",)}.get(kind, (kind,))
+    cands = []
+    for a in legal:
+        if a[0] not in want or not uids or a[1] != uids[0]:
+            continue
+        if kind in ("challenge", "move") and (len(a) < 3 or a[2] != uids[1]):
+            continue
+        cands.append(a)
+    if kind == "ink" and not cands and uids:
+        # the sim offers one ink action per card name; any copy in hand will do
+        same = [a for a in legal if a[0] == "ink" and canon(g.c(a[1]).def_id) == canon(g.c(uids[0]).def_id)]
+        cands = same
+    if not cands:
+        why = sorted({a[0] for a in legal if uids and len(a) > 1 and a[1] == uids[0]})
+        unknown += [c for c in action["cards"] if c and STANDINS.get(canon(c)) == "unknown"]
+        if unknown:
+            return "unknown_card", f"{kind} {action['cards']} not legal; the sim has no stats for {sorted(set(unknown))}", mapping
+        return "illegal", f"{kind} {action['cards']} not legal (sim allows {why or 'nothing'} with this card)", mapping
+    # play vs shift vs sing: pick the one that matches what duels.ink shows afterwards
+    best, best_diffs = None, None
+    for a in cands[:6]:
+        h = g.clone()
+        try:
+            h.do(a)
+        except GameOver:
+            pass
+        except Exception as e:
+            return "illegal", f"sim crashed on {a[0]}: {type(e).__name__}: {e}", mapping
+        d = compare_move(sim_before, sim_view(h), before, after)
+        if best_diffs is None or len(d) < len(best_diffs):
+            best, best_diffs = a, d
+        if not d:
+            break
+    if not best_diffs:
+        return "ok", best[0], mapping
+    return "diverged", "; ".join(best_diffs), mapping
+
+
+# --------------------------------------------------------------------------- building records
+def _drop_meta(state):
+    return {k: v for k, v in state.items() if k != "_meta"}
+
+
+def _same_state(a, b):
+    return _drop_meta(a) == _drop_meta(b)
+
+
+def build_live_game(gid, g, sim=True):
+    sources = {s for s in g["sources"] if s}
+    snaps, results, pending_flags, info = [], [], 0, None
+    for r in g["records"]:
+        t = r.get("type")
+        if t == "snapshot" and isinstance(r.get("state"), dict) and r["state"].get("players"):
+            # the move that led to this snapshot: the old overlay put it in state._meta, newer ones log the raw
+            # duels.ink snapshot, which carries it as lastAction (spectated games: the spectator's takenAction)
+            r = dict(r, _la=(r["state"].get("_meta") or {}).get("lastAction") or (r.get("duels") or {}).get("lastAction"))
+            if snaps and _same_state(snaps[-1]["state"], r["state"]) and r["_la"] == snaps[-1]["_la"]:
+                continue
+            snaps.append(r)
+        elif t == "result":
+            results.append(r)
+        elif t == "flag":
+            pending_flags += 1
+        elif t == "players":
+            info = r
+    if not snaps:
+        return None, []
+    states = [s["state"] for s in snaps]
+    me = next((s.get("me") for s in states if s.get("me") in (0, 1)), 0)
+    pov = "spectate" if g["kind"] == "spectate" else ("self" if g["kind"] == "game" else "unknown")
+
+    # outcome
+    winner, reason, conflict = None, None, False
+    seats = [result_seat(r, sources) for r in results]
+    seats = [s for s in seats if s is not None]
+    meta_last = next((s.get("_meta") for s in reversed(states) if (s.get("_meta") or {}).get("ended")), None) or {}
+    if meta_last.get("winner") in (0, 1):
+        winner = meta_last["winner"]
+    elif seats:
+        winner = seats[-1]
+    if len(set(seats)) > 1:
+        conflict = True
+    for s in reversed(states):
+        reason = end_reason((s.get("_meta") or {}).get("message"))
+        if reason:
+            break
+    if winner is not None and reason is None:
+        lore = [p.get("lore", 0) for p in states[-1]["players"]]
+        reason = "lore" if max(lore) >= 20 else None
+
+    # cards seen
+    seen = [{}, {}]
+    for s in states:
+        for p, d in enumerate(seen_cards(s)):
+            seen[p].update(d)
+
+    # decisions
+    decisions, last_action = [], None
+    has_exact = any(s["_la"] for s in snaps)
+    for i in range(1, len(states)):
+        before, after = states[i - 1], states[i]
+        la = snaps[i]["_la"]
+        if has_exact:
+            if not la and decisions and decisions[-1]["action"]["source"] == "duels" and \
+                    _same_state(after, decisions[-1]["state"]):
+                # the position went back to where the last move started: that move was undone
+                decisions.pop()
+                last_action = None
+                continue
+            if not la or la == last_action:
+                continue
+            last_action = la
+            acts = [action_from_duels(la)]
+        else:
+            if before.get("phase") != "main" or after.get("phase") != "main":
+                continue
+            acts = infer_actions(before, after)
+        for a in acts:
+            d = {"game_id": gid, "i": len(decisions), "turn": before.get("turn"), "seat": a["seat"],
+                 "focus": a["seat"] == me, "state": _drop_meta(before), "action": a}
+            if sim and a["source"] == "duels" and len(acts) == 1:
+                d["sim_check"], d["sim_detail"], d["sim_mapping"] = sim_check(before, a, after, seed=len(decisions))
+            else:
+                d["sim_check"], d["sim_detail"] = "skipped", "move worked out from snapshots" if a["source"] == "inferred" else "not run"
+            decisions.append(d)
+
+    turns = [s.get("turn") for s in states if s.get("turn")]
+    first_turn, last_turn = (min(turns), max(turns)) if turns else (None, None)
+    first = next((s.get("first") for s in states if s.get("first") in (0, 1)), None)
+    if first is None:
+        t1 = next((s for s in states if s.get("turn") == 1 and s.get("active") in (0, 1)), None)
+        first = t1["active"] if t1 else None
+    unknown = sorted({c for s in states for c in (s.get("cards") or {})})
+    complete = bool(first_turn is not None and first_turn <= 2 and winner is not None)
+    for d in decisions:
+        if winner is not None and d["seat"] in (0, 1):
+            d["won"] = d["seat"] == winner
+    played_at = snaps[0].get("t")
+    rec = {
+        "schema": SCHEMA, "game_id": gid, "source": "live", "pov": pov,
+        "files": g["files"], "readers": sorted(sources),
+        "played_at": played_at,
+        "queue": (info or {}).get("queue"), "average_elo": (info or {}).get("average_elo"),
+        "players": [{"seat": p, "focus": p == me,
+                     "me": (p == me) if pov == "self" else False,
+                     "name_hash": short_hash(((info or {}).get("players") or [{}, {}])[p].get("name")
+                                             if info and ((info.get("players") or [None, None])[p] or {}).get("name")
+                                             else (g["focus"] if p == me else None)),
+                     "rating": (((info or {}).get("players") or [{}, {}])[p] or {}).get("mmr"),
+                     "deck_seen": sorted(Counter(seen[p].values()).elements()),
+                     "deck_label": deck_label(seen[p].values())} for p in (0, 1)],
+        "first": first, "winner": winner, "end_reason": reason,
+        "turns": [first_turn, last_turn], "snapshots": len(states),
+        "unknown_cards": unknown, "flags": pending_flags,
+        "quality": {"complete": complete, "from_start": bool(first_turn is not None and first_turn <= 2),
+                    "has_result": winner is not None, "result_conflict": conflict,
+                    "exact_moves": has_exact,
+                    "decisions": len(decisions),
+                    "sim": dict(Counter(d["sim_check"] for d in decisions))},
+    }
+    return rec, decisions
+
+
+def build_replay_game(path, sim=True):
+    """A duels.ink replay file -> (record, decisions). Uses advisor/duels.py's reader."""
+    from advisor.duels import load_replay, replay_steps, to_state
+    rep = load_replay(path)
+    gid = rep.get("gameId") or "replay:" + os.path.basename(path)
+    decisions, states, last = [], [], None
+    undone = set()
+    steps = list(replay_steps(rep))
+    for f, *_ in steps:
+        t = f.get("actionType") or ""
+        if t.startswith("FREE_UNDO:"):
+            try:
+                undone.add(int(t.split(":")[1]))
+            except ValueError:
+                pass
+    seen = [{}, {}]
+    for f, before, after, logs in steps:
+        sb, sa = to_state(before), to_state(after)
+        last = sa
+        states.append(sb)
+        for p, d in enumerate(seen_cards(sb)):
+            seen[p].update(d)
+        t = f.get("actionType") or ""
+        if f.get("seq") in undone or t.startswith(("FREE_UNDO", "UNDO", "RESPOND_TO_PROMPT", "GAME_FINISH", "CONCEDE")):
+            continue
+        raw = f.get("action") if isinstance(f.get("action"), dict) else dict(f, type=t)
+        raw.setdefault("player", f.get("player"))
+        a = action_from_duels(raw)
+        a["source"] = "replay"
+        if not a["refs"]:
+            # older replays only name the cards in the log lines
+            refs = [r for l in logs if l.get("player") == f.get("player") for r in (l.get("cardRefs") or [])]
+            a["names"] = [r.get("name") for r in refs]
+            a["cards"] = [r.get("id") or r.get("cardId") for r in refs]
+            a["refs"] = [r.get("instanceId") for r in refs]
+        d = {"game_id": gid, "i": len(decisions), "turn": sb.get("turn"), "seat": a["seat"],
+             "focus": a["seat"] == sb.get("me"), "state": sb, "action": a}
+        if sim and all(a["refs"]):
+            a2 = dict(a, source="duels")
+            d["sim_check"], d["sim_detail"], d["sim_mapping"] = sim_check(sb, a2, sa, seed=len(decisions))
+        else:
+            d["sim_check"], d["sim_detail"] = "skipped", "no card instance ids in this replay"
+        decisions.append(d)
+    if last is not None:
+        for p, dct in enumerate(seen_cards(last)):
+            seen[p].update(dct)
+    me = (states[0].get("me") if states else 0) or 0
+    winner_id = rep.get("winner")
+    winner = winner_id - 1 if winner_id in (1, 2) else None
+    for d in decisions:
+        if winner is not None and d["seat"] in (0, 1):
+            d["won"] = d["seat"] == winner
+    names = rep.get("playerNames") or {}
+    rec = {
+        "schema": SCHEMA, "game_id": gid, "source": "replay", "pov": "replay",
+        "files": [os.path.basename(path)], "played_at": rep.get("createdAt") or rep.get("startedAt"),
+        "players": [{"seat": p, "focus": p == me, "me": p == me,
+                     "name_hash": short_hash(names.get(str(p + 1))),
+                     "deck_seen": sorted(Counter(seen[p].values()).elements()),
+                     "deck_label": deck_label(seen[p].values())} for p in (0, 1)],
+        "first": (rep["baseSnapshot"].get("firstPlayer") or 1) - 1 if rep.get("baseSnapshot") else None,
+        "winner": winner, "end_reason": (rep.get("victoryReason") or "").lower() or None,
+        "turns": [1, rep.get("turnCount")], "snapshots": len(states),
+        "unknown_cards": sorted({c for s in states for c in (s.get("cards") or {})}),
+        "quality": {"complete": winner is not None, "from_start": True, "has_result": winner is not None,
+                    "result_conflict": False, "exact_moves": True, "decisions": len(decisions),
+                    "sim": dict(Counter(d["sim_check"] for d in decisions))},
+    }
+    return rec, decisions
+
+
+# --------------------------------------------------------------------------- report
+def report(games, decisions):
+    from lorcana.cards import CARDS
+    L = []
+    n = len(games)
+    complete = [g for g in games if g["quality"]["complete"]]
+    by_pov = Counter(g["pov"] for g in games)
+    L.append("# Human game data report")
+    L.append("")
+    L.append(f"{n} games ({', '.join(f'{v} {k}' for k, v in sorted(by_pov.items()))}), "
+             f"{len(complete)} complete (from turn 1 or 2 to a result), {len(decisions)} moves.")
+    exact = [d for d in decisions if d["action"]["source"] in ("duels", "replay")]
+    L.append(f"{len(exact)} moves are exact (duels.ink logged them); {len(decisions) - len(exact)} were worked out "
+             "from snapshot diffs.")
+    L.append("")
+    L.append("## Games")
+    L.append("")
+    L.append("| Game | Seen as | Files | Turns | Moves | Winner | End | Decks seen | Sim check |")
+    L.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    for g in sorted(games, key=lambda g: (g["pov"], g["game_id"])):
+        q = g["quality"]
+        decks = " vs ".join((p["deck_label"] or "?") for p in g["players"])
+        sim = ", ".join(f"{k} {v}" for k, v in sorted(q["sim"].items()))
+        win = "-" if g["winner"] is None else f"seat {g['winner']}" + (" (conflict)" if q["result_conflict"] else "")
+        tr = g["turns"]
+        L.append(f"| `{g['game_id'][:8]}` | {g['pov']} | {len(g['files'])} | {tr[0]}-{tr[1]} | {q['decisions']} | "
+                 f"{win} | {g['end_reason'] or '-'} | {decks} | {sim or '-'} |")
+    L.append("")
+    checked = [d for d in decisions if d["sim_check"] != "skipped"]
+    L.append("## Sim check")
+    L.append("")
+    if checked:
+        cols = ["ok", "diverged", "illegal", "unknown_card", "unmatched"]
+        L.append("| Move | Checked | " + " | ".join(c.replace("_", " ") for c in cols) + " |")
+        L.append("| --- " * (len(cols) + 2) + "|")
+        by = defaultdict(Counter)
+        for d in checked:
+            by[d["action"]["kind"]][d["sim_check"]] += 1
+        tot = Counter()
+        for k in sorted(by):
+            c = by[k]
+            tot += c
+            L.append(f"| {k} | {sum(c.values())} | " + " | ".join(str(c[x]) for x in cols) + " |")
+        L.append(f"| **all** | {sum(tot.values())} | " + " | ".join(str(tot[x]) for x in cols) + " |")
+        L.append("")
+        bad = [d for d in checked if d["sim_check"] != "ok"]
+        if bad:
+            L.append("### Moves where the sim and duels.ink disagree")
+            L.append("")
+            L.append("Compared as the change each move makes (lore, boards as card/exerted/damage, inkwell size, "
+                     "discards), so a position problem is listed once below instead of on every move.")
+            L.append("")
+            L.append("| Game | Move | Turn | Status | Cards | What differed |")
+            L.append("| --- | --- | --- | --- | --- | --- |")
+            for d in bad:
+                a = d["action"]
+                cards = ", ".join(x for x in (a.get("names") or []) if x) or ", ".join(x for x in a["cards"] if x)
+                det = (d.get("sim_detail") or "").replace("|", "/")
+                L.append(f"| `{d['game_id'][:8]}` | {d['i']} | {d['turn']} | {d['sim_check'].replace('_', ' ')} | "
+                         f"{cards} | {det[:300]} |")
+            L.append("")
+        maps = Counter()
+        where = {}
+        for d in checked:
+            for m in d.get("sim_mapping") or []:
+                key = (d["game_id"][:8], m)
+                maps[key] += 1
+                where.setdefault(key, d["turn"])
+        if maps:
+            L.append("### Positions the sim rebuilds differently")
+            L.append("")
+            L.append("The position before a move, rebuilt in the sim, already differs from duels.ink (before the "
+                     "sim settles it). Usually a card whose stats or effects the sim reads differently.")
+            L.append("")
+            L.append("| Game | First turn | Moves affected | Difference |")
+            L.append("| --- | --- | --- | --- |")
+            for (gid, m), k in sorted(maps.items(), key=lambda x: (x[0][0], where[x[0]])):
+                L.append(f"| `{gid}` | {where[(gid, m)]} | {k} | {m.replace('|', '/')[:240]} |")
+            L.append("")
+    else:
+        L.append("No exact moves to check.")
+        L.append("")
+    unk = Counter(c for g in games for c in g["unknown_cards"])
+    if unk:
+        L.append("## Cards the sim doesn't implement")
+        L.append("")
+        L.append("Played as plain stand-ins. Number of games each showed up in:")
+        L.append("")
+        L.append("| Card | Name | Games |")
+        L.append("| --- | --- | --- |")
+        for c, k in unk.most_common():
+            d = CARDS.get(c)
+            L.append(f"| {c} | {d.full_name if d else '?'} | {k} |")
+        L.append("")
+    return "\n".join(L)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--live", default="data/live-games", help="folder of overlay live logs")
+    ap.add_argument("--replays", default="data/replays", help="folder of duels.ink .replay.gz / .json files")
+    ap.add_argument("--out", default="data/human")
+    ap.add_argument("--no-sim", action="store_true", help="skip the sim check")
+    args = ap.parse_args()
+    games, decisions = [], []
+    live = group_live(glob.glob(os.path.join(args.live, "*.jsonl")))
+    for gid, g in live.items():
+        rec, ds = build_live_game(gid, g, sim=not args.no_sim)
+        if rec:
+            games.append(rec)
+            decisions += ds
+    for path in sorted(glob.glob(os.path.join(args.replays, "*.replay.gz")) +
+                       glob.glob(os.path.join(args.replays, "*.json"))):
+        try:
+            rec, ds = build_replay_game(path, sim=not args.no_sim)
+        except Exception as e:
+            print(f"skipped {path}: {type(e).__name__}: {e}", file=sys.stderr)
+            continue
+        # a replay beats a live log of the same game
+        games = [g for g in games if g["game_id"] != rec["game_id"]]
+        decisions = [d for d in decisions if d["game_id"] != rec["game_id"]]
+        games.append(rec)
+        decisions += ds
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "games.jsonl"), "w", encoding="utf-8") as f:
+        for g in games:
+            f.write(json.dumps(g) + "\n")
+    with open(os.path.join(args.out, "decisions.jsonl"), "w", encoding="utf-8") as f:
+        for d in decisions:
+            f.write(json.dumps(d) + "\n")
+    md = report(games, decisions)
+    with open(os.path.join(args.out, "report.md"), "w", encoding="utf-8") as f:
+        f.write(md + "\n")
+    print(md)
+
+
+if __name__ == "__main__":
+    main()

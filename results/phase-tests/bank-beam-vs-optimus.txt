@@ -1,0 +1,5 @@
+Optimus {"kw": {"beam": 6}}: regret 0.97 +/- 0.27 win-% points per decision, picks the teacher's move 75%, loses >5 points 5.6% of decisions (646 positions)
+Optimus: regret 0.68 +/- 0.21 win-% points per decision, picks the teacher's move 80%, loses >5 points 4.0% of decisions (646 positions)
+paired: first minus second regret +0.29 +/- 0.17 points -> first is worse
+  by deck played: amber-steel-worlds +0.26 (103), circle-of-life-worlds +0.11 (81), detectives-worlds +0.17 (89), emerald-amethyst-red +0.37 (51), emerald-ruby-worlds +0.11 (33), porfiry +0.46 (115), porfiry-v1 +0.43 (119), princess-aggro-worlds +0.15 (55)
+DONE rc=0

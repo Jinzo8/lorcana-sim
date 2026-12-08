@@ -61,3 +61,27 @@ def wasted_challenge(g, p, a):
 def prune(g, p, actions, challenges=True):
     keep = [a for a in actions if not zero_quest(g, a) and not (challenges and wasted_challenge(g, p, a))]
     return keep or actions
+
+
+def futile_challenge(g, p, a):
+    """A challenge where the attacker is banished and the defender survives, and the other characters that can
+    still challenge this turn don't have the strength left to finish the defender: it only loses a card.
+    (Wider than wasted_challenge, which only catches challenges that deal no damage.)"""
+    if a[0] != "challenge":
+        return False
+    att, dfn = a[1], a[2]
+    try:
+        if g.c(dfn).d.type != "character":
+            return False
+        h = g.clone()
+        h.policies = [_Quiet(), _Quiet()]
+        h.rng = random.Random(0)
+        h.do(a)
+        h.state_check()
+        if h.c(att).zone == "play" or h.c(dfn).zone != "play":
+            return False
+        left = h.willpower(dfn) - h.c(dfn).damage
+        others = sum(h.strength(x) for x in {b[1] for b in h.legal_actions() if b[0] == "challenge" and b[2] == dfn})
+        return others < left
+    except Exception:
+        return False

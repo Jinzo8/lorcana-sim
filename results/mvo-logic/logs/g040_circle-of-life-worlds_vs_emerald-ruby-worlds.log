@@ -1,0 +1,266 @@
+# P0 = Megatron (circle-of-life-worlds), P1 = Optimus (emerald-ruby-worlds), first = megatron
+T0 P0: P0 mulligans 5
+T0 P0: P1 mulligans 2
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Ursula - Vanessa (2i); Chernabog - Unnatural Force (5); Ariel - Ethereal Voice (4i); Tod - Clever Fox (3i); Max Goof - Chart Topper (6i); Aladdin - Doing His Part (2i); Milo Thatch - Getting His Hands Dirty (7i)
+T1 P0: inks Tod - Clever Fox
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 1/1, inked=True, hand 6, inkable in hand 5
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 6, deck 53
+T2 P1:   [board P0] 
+T2 P1:   [hand] Piercing Attack (2i); Retro Evolution Device (3i); Sabotage (3i); Olaf - Snowman of Action (9i); Rivera Family Photo (1i); Tod - Clever Fox (3i); Another Tale to Spin (2i); Inner Strength (1i)
+T2 P1: inks Retro Evolution Device
+T2 P1: plays Inner Strength for 1
+T2 P1:   Inner Strength: effect
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 7, inkable in hand 7
+T3 P0:   [state P0] lore 0, ink 1, hand 7, deck 52
+T3 P0:   [board P0] 
+T3 P0:   [state P1] lore 0, ink 1, hand 7, deck 51
+T3 P0:   [board P1] 
+T3 P0:   [hand] Ursula - Vanessa (2i); Chernabog - Unnatural Force (5); Ariel - Ethereal Voice (4i); Max Goof - Chart Topper (6i); Aladdin - Doing His Part (2i); Milo Thatch - Getting His Hands Dirty (7i); Meilin Lee - Losing Control (3i)
+T3 P0: inks Aladdin - Doing His Part
+T3 P0: plays Ursula - Vanessa for 2
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 4
+T4 P1:   [state P1] lore 0, ink 1, hand 8, deck 50
+T4 P1:   [board P1] 
+T4 P1:   [state P0] lore 0, ink 2, hand 5, deck 52
+T4 P1:   [board P0] Ursula - Vanessa [1/4-0dmg L1]
+T4 P1:   [hand] Piercing Attack (2i); Sabotage (3i); Olaf - Snowman of Action (9i); Rivera Family Photo (1i); Tod - Clever Fox (3i); Another Tale to Spin (2i); Piercing Attack (2i); Retro Evolution Device (3i)
+T4 P1: inks Rivera Family Photo
+T4 P1: plays Piercing Attack for 2
+T4 P1:   Piercing Attack: Piercing Attack
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 6, inkable in hand 6
+T5 P0:   [state P0] lore 0, ink 2, hand 6, deck 51
+T5 P0:   [board P0] Ursula - Vanessa [1/4-2dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 6, deck 50
+T5 P0:   [board P1] 
+T5 P0:   [hand] Chernabog - Unnatural Force (5); Ariel - Ethereal Voice (4i); Max Goof - Chart Topper (6i); Milo Thatch - Getting His Hands Dirty (7i); Meilin Lee - Losing Control (3i); Strike a Good Match (2i)
+T5 P0: inks Strike a Good Match
+T5 P0: quests with Ursula - Vanessa (+1, now 1)
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 4
+T6 P1:   [state P1] lore 0, ink 2, hand 7, deck 49
+T6 P1:   [board P1] 
+T6 P1:   [state P0] lore 1, ink 3, hand 5, deck 50
+T6 P1:   [board P0] Ursula - Vanessa [1/4-2dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
+T6 P1:   [hand] Sabotage (3i); Olaf - Snowman of Action (9i); Tod - Clever Fox (3i); Another Tale to Spin (2i); Piercing Attack (2i); Retro Evolution Device (3i); Max Goof - Karaoke Star (3i)
+T6 P1: inks Another Tale to Spin
+T6 P1: plays Max Goof - Karaoke Star for 3
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 5
+T7 P0:   [state P0] lore 1, ink 3, hand 6, deck 49
+T7 P0:   [board P0] Ursula - Vanessa [1/4-2dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 5, deck 49
+T7 P0:   [board P1] Max Goof - Karaoke Star [1/3-0dmg L1]
+T7 P0:   [hand] Chernabog - Unnatural Force (5); Ariel - Ethereal Voice (4i); Max Goof - Chart Topper (6i); Milo Thatch - Getting His Hands Dirty (7i); Strike a Good Match (2i); Circle of Life (8i)
+T7 P0: inks Strike a Good Match
+T7 P0: quests with Meilin Lee - Losing Control (+1, now 2)
+T7 P0: plays Ariel - Ethereal Voice for 4
+T7 P0: quests with Ursula - Vanessa (+1, now 3)
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 0/4, inked=True, hand 4, inkable in hand 3
+T8 P1:   [state P1] lore 0, ink 3, hand 6, deck 48
+T8 P1:   [board P1] Max Goof - Karaoke Star [1/3-0dmg L1]
+T8 P1:   [state P0] lore 3, ink 4, hand 4, deck 49
+T8 P1:   [board P0] Ursula - Vanessa [1/4-2dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ariel - Ethereal Voice [3/4-0dmg L2]
+T8 P1:   [hand] Sabotage (3i); Olaf - Snowman of Action (9i); Tod - Clever Fox (3i); Piercing Attack (2i); Retro Evolution Device (3i); Roller Bob - Sid's Toy (3i)
+T8 P1: inks Piercing Attack
+T8 P1: quests with Max Goof - Karaoke Star (+1, now 1)
+T8 P1: plays Roller Bob - Sid's Toy for 3
+T8 P1:   Roller Bob - Sid's Toy: TIME TO MOVE
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 1/4, inked=True, hand 4, inkable in hand 4
+T9 P0:   [state P0] lore 3, ink 4, hand 5, deck 48
+T9 P0:   [board P0] Ursula - Vanessa [1/4-2dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]; Ariel - Ethereal Voice [3/4-0dmg L2]
+T9 P0:   [state P1] lore 1, ink 4, hand 4, deck 48
+T9 P0:   [board P1] Max Goof - Karaoke Star [1/3-0dmg L1]*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]
+T9 P0:   [hand] Chernabog - Unnatural Force (5); Max Goof - Chart Topper (6i); Milo Thatch - Getting His Hands Dirty (7i); Circle of Life (8i); Circle of Life (8i)
+T9 P0: quests with Ariel - Ethereal Voice (+2, now 5)
+T9 P0: Ursula - Vanessa challenges Max Goof - Karaoke Star: deals 1, takes 1
+T9 P0: Meilin Lee - Losing Control challenges Max Goof - Karaoke Star: deals 2, takes 1
+T9 P0: Max Goof - Karaoke Star is banished
+T9 P0: inks Circle of Life
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:   shuffles Roller Bob - Sid's Toy into P1's deck
+T9 P0:   P1 plays Max Goof - Karaoke Star from discard for free
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 3
+T10 P1:   [state P1] lore 1, ink 4, hand 5, deck 48
+T10 P1:   [board P1] Max Goof - Karaoke Star [1/3-0dmg L1]
+T10 P1:   [state P0] lore 5, ink 5, hand 3, deck 48
+T10 P1:   [board P0] Ursula - Vanessa [1/4-3dmg L1]*ex; Meilin Lee - Losing Control [2/3-1dmg L1]*ex; Ariel - Ethereal Voice [3/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T10 P1:   [hand] Sabotage (3i); Olaf - Snowman of Action (9i); Tod - Clever Fox (3i); Retro Evolution Device (3i); Tod - Clever Fox (3i)
+T10 P1: inks Sabotage
+T10 P1: Max Goof - Karaoke Star challenges Meilin Lee - Losing Control: deals 1, takes 2
+T10 P1: plays Tod - Clever Fox for 3
+T10 P1:   discards Another Tale to Spin
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 2/5, inked=True, hand 4, inkable in hand 4
+T11 P0:   [state P0] lore 5, ink 5, hand 4, deck 47
+T11 P0:   [board P0] Ursula - Vanessa [1/4-3dmg L1]; Meilin Lee - Losing Control [2/3-2dmg L1]; Ariel - Ethereal Voice [3/4-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]
+T11 P0:   [state P1] lore 1, ink 5, hand 4, deck 46
+T11 P0:   [board P1] Max Goof - Karaoke Star [1/3-2dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]
+T11 P0:   [hand] Max Goof - Chart Topper (6i); Milo Thatch - Getting His Hands Dirty (7i); Circle of Life (8i); Tod - Clever Fox (3i)
+T11 P0: Ursula - Vanessa challenges Max Goof - Karaoke Star: deals 1, takes 1
+T11 P0: Ursula - Vanessa is banished
+T11 P0: Max Goof - Karaoke Star is banished
+T11 P0: inks Max Goof - Chart Topper
+T11 P0: quests with Ariel - Ethereal Voice (+2, now 7)
+T11 P0: quests with Meilin Lee - Losing Control (+1, now 8)
+T11 P0: quests with Chernabog - Unnatural Force (+2, now 10)
+T11 P0: plays Tod - Clever Fox for 3
+T11 P0:   discards Milo Thatch - Getting His Hands Dirty
+T11 P0: boosts Ariel - Ethereal Voice
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 2/6, inked=True, hand 3, inkable in hand 2
+T12 P1:   [state P1] lore 1, ink 5, hand 5, deck 45
+T12 P1:   [board P1] Tod - Clever Fox [1/2-0dmg L1]
+T12 P1:   [state P0] lore 10, ink 6, hand 3, deck 44
+T12 P1:   [board P0] Meilin Lee - Losing Control [2/3-2dmg L1]*ex; Ariel - Ethereal Voice [3/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Tod - Clever Fox [1/2-0dmg L1]
+T12 P1:   [hand] Olaf - Snowman of Action (9i); Retro Evolution Device (3i); Tod - Clever Fox (3i); Olaf - Snowman of Action (9i); Another Tale to Spin (2i)
+T12 P1: plays Another Tale to Spin for 2
+T12 P1:   Another Tale to Spin: effect
+T12 P1: plays Tod - Clever Fox for 3
+T12 P1:   discards Strike a Good Match
+T12 P1: inks Retro Evolution Device
+T12 P1: quests with Tod - Clever Fox (+1, now 2)
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 2/6, inked=True, hand 4, inkable in hand 4
+T13 P0:   [state P0] lore 10, ink 6, hand 4, deck 43
+T13 P0:   [board P0] Meilin Lee - Losing Control [2/3-2dmg L1]; Ariel - Ethereal Voice [3/4-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]; Tod - Clever Fox [1/2-0dmg L1]
+T13 P0:   [state P1] lore 2, ink 6, hand 4, deck 42
+T13 P0:   [board P1] Tod - Clever Fox [1/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]
+T13 P0:   [hand] Circle of Life (8i); Akood et Emuti (3); Tod - Clever Fox (3i); To Wither a Flower (4)
+T13 P0: plays Akood et Emuti for 3
+T13 P0: Meilin Lee - Losing Control challenges Tod - Clever Fox: deals 2, takes 1
+T13 P0: Meilin Lee - Losing Control is banished
+T13 P0: Tod - Clever Fox is banished
+T13 P0: inks Circle of Life
+T13 P0: plays Max Goof - Karaoke Star for 1
+T13 P0: plays To Wither a Flower for 4
+T13 P0:   [left] quest:Ariel - Ethereal Voice; quest:Chernabog - Unnatural Force; quest:Tod - Clever Fox
+T13 P0:   [end] unspent ink 0/7, inked=True, hand 2, inkable in hand 2
+T14 P1:   [state P1] lore 2, ink 6, hand 5, deck 41
+T14 P1:   [board P1] Tod - Clever Fox [1/2-0dmg L1]
+T14 P1:   [state P0] lore 10, ink 7, hand 2, deck 41
+T14 P1:   [board P0] Ariel - Ethereal Voice [3/4-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]; Tod - Clever Fox [1/2-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L1]
+T14 P1:   [hand] Olaf - Snowman of Action (9i); Olaf - Snowman of Action (9i); Prince Phillip - Vanquisher of Foes (9i); The Torn Corner (3i); Tod - Clever Fox (3i)
+T14 P1: inks The Torn Corner
+T14 P1: quests with Tod - Clever Fox (+1, now 3)
+T14 P1: plays Olaf - Snowman of Action for 4
+T14 P1:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T14 P1: plays Olaf - Snowman of Action for 4
+T14 P1:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 0/7, inked=True, hand 2, inkable in hand 2
+T15 P0:   [state P0] lore 6, ink 7, hand 3, deck 40
+T15 P0:   [board P0] Ariel - Ethereal Voice [3/4-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]; Tod - Clever Fox [1/2-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L1]
+T15 P0:   [state P1] lore 3, ink 7, hand 2, deck 41
+T15 P0:   [board P1] Tod - Clever Fox [1/2-0dmg L1]*ex; Olaf - Snowman of Action [4/4-0dmg L2]; Olaf - Snowman of Action [4/4-0dmg L2]
+T15 P0:   [hand] Tod - Clever Fox (3i); Tod - Clever Fox (3i); Strike a Good Match (2i)
+T15 P0: inks Strike a Good Match
+T15 P0: plays Tod - Clever Fox for 3
+T15 P0:   discards Tod - Clever Fox
+T15 P0: quests with Tod - Clever Fox (+1, now 7)
+T15 P0: boosts Ariel - Ethereal Voice
+T15 P0: Ariel - Ethereal Voice challenges Tod - Clever Fox: deals 3, takes 1
+T15 P0: Tod - Clever Fox is banished
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 9)
+T15 P0: quests with Max Goof - Karaoke Star (+1, now 10)
+T15 P0:   [left] 
+T15 P0:   [end] unspent ink 4/8, inked=True, hand 2, inkable in hand 2
+T16 P1:   [state P1] lore 3, ink 7, hand 3, deck 40
+T16 P1:   [board P1] Olaf - Snowman of Action [4/4-0dmg L2]; Olaf - Snowman of Action [4/4-0dmg L2]
+T16 P1:   [state P0] lore 10, ink 8, hand 2, deck 37
+T16 P1:   [board P0] Ariel - Ethereal Voice [3/4-1dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Max Goof - Karaoke Star [1/3-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]
+T16 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i); Strike a Good Match (2i)
+T16 P1: Olaf - Snowman of Action challenges Max Goof - Karaoke Star: deals 4, takes 1
+T16 P1: Max Goof - Karaoke Star is banished
+T16 P1: Olaf - Snowman of Action challenges Ariel - Ethereal Voice: deals 4, takes 3
+T16 P1: Ariel - Ethereal Voice is banished
+T16 P1: plays Tod - Clever Fox for 3
+T16 P1:   discards Inner Strength
+T16 P1: plays Another Tale to Spin for 2
+T16 P1:   Another Tale to Spin: effect
+T16 P1: plays Strike a Good Match for 2
+T16 P1:   discards The Torn Corner
+T16 P1:   [left] ink:Lyle Tiberius Rourke - Adventurer for Hire; ink:Prince Phillip - Vanquisher of Foes; ink:Tod - Clever Fox
+T16 P1:   [end] unspent ink 1/7, inked=False, hand 3, inkable in hand 3
+T17 P0:   [state P0] lore 10, ink 8, hand 3, deck 36
+T17 P0:   [board P0] Chernabog - Unnatural Force [5/4-0dmg L2]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T17 P0:   [state P1] lore 3, ink 7, hand 3, deck 35
+T17 P0:   [board P1] Olaf - Snowman of Action [4/4-3dmg L2]*ex; Olaf - Snowman of Action [4/4-1dmg L2]*ex; Tod - Clever Fox [1/2-0dmg L1]
+T17 P0:   [hand] Prince Phillip - Vanquisher of Foes (9i); Milo Thatch - Getting His Hands Dirty (7i); Lenny - Toy Binoculars (3i)
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Olaf - Snowman of Action is banished
+T17 P0: Olaf - Snowman of Action is banished
+T17 P0: inks Lenny - Toy Binoculars
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 12)
+T17 P0:   [left] quest:Tod - Clever Fox
+T17 P0:   [end] unspent ink 1/9, inked=True, hand 1, inkable in hand 1
+T18 P1:   [state P1] lore 3, ink 7, hand 4, deck 34
+T18 P1:   [board P1] Tod - Clever Fox [1/2-0dmg L1]
+T18 P1:   [state P0] lore 12, ink 9, hand 1, deck 36
+T18 P1:   [board P0] Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T18 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Lyle Tiberius Rourke - Adventurer for Hire (2i); Tod - Clever Fox (3i); The Leviathan - Guardian of Atlantis (10)
+T18 P1: plays Tod - Clever Fox for 3
+T18 P1:   discards Strike a Good Match
+T18 P1: plays Lyle Tiberius Rourke - Adventurer for Hire for 2
+T18 P1:   Lyle Tiberius Rourke - Adventurer for Hire: EYE FOR VALUE
+T18 P1:   P1 discards Improvise
+T18 P1: quests with Tod - Clever Fox (+1, now 4)
+T18 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T18 P1:   [end] unspent ink 3/7, inked=False, hand 3, inkable in hand 2
+T18 P1:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T19 P0:   [state P0] lore 11, ink 9, hand 2, deck 35
+T19 P0:   [board P0] Chernabog - Unnatural Force [5/4-0dmg L2]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T19 P0:   [state P1] lore 4, ink 7, hand 3, deck 31
+T19 P0:   [board P1] Tod - Clever Fox [1/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]; Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T19 P0:   [hand] Milo Thatch - Getting His Hands Dirty (7i); Ariel - Ethereal Voice (4i)
+T19 P0: Prince Phillip - Vanquisher of Foes challenges Tod - Clever Fox: deals 6, takes 1
+T19 P0: Tod - Clever Fox is banished
+T19 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T19 P0:   discards Ariel - Ethereal Voice, returns Tod - Clever Fox to hand
+T19 P0: quests with Chernabog - Unnatural Force (+2, now 13)
+T19 P0: quests with Tod - Clever Fox (+1, now 14)
+T19 P0: quests with Tod - Clever Fox (+1, now 15)
+T19 P0:   [left] 
+T19 P0:   [end] unspent ink 2/9, inked=False, hand 0, inkable in hand 0
+T20 P1:   [state P1] lore 4, ink 7, hand 5, deck 30
+T20 P1:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T20 P1:   [state P0] lore 15, ink 9, hand 0, deck 35
+T20 P1:   [board P0] Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Prince Phillip - Vanquisher of Foes [6/6-1dmg L3]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T20 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i); Malicious, Mean, and Scary (3i)
+T20 P1: Lyle Tiberius Rourke - Adventurer for Hire challenges Tod - Clever Fox: deals 2, takes 1
+T20 P1: Tod - Clever Fox is banished
+T20 P1: plays Tod - Clever Fox for 3
+T20 P1:   discards Malicious, Mean, and Scary
+T20 P1: plays The Torn Corner for 3
+T20 P1: The Torn Corner: Fond Memories
+T20 P1:   The Torn Corner: Fond Memories
+T20 P1: plays Olaf - Snowman of Action for 0
+T20 P1:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T20 P1:   [left] ink:Malicious, Mean, and Scary; ink:Prince Phillip - Vanquisher of Foes
+T20 P1:   [end] unspent ink 1/7, inked=False, hand 4, inkable in hand 3
+T21 P0:   [state P0] lore 13, ink 9, hand 1, deck 34
+T21 P0:   [board P0] Chernabog - Unnatural Force [5/4-0dmg L2]; Tod - Clever Fox [1/2-0dmg L1]; Prince Phillip - Vanquisher of Foes [6/6-1dmg L3]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T21 P0:   [state P1] lore 4, ink 7, hand 4, deck 27
+T21 P0:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-1dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]; The Torn Corner (item)*ex; Olaf - Snowman of Action [4/4-0dmg L2]
+T21 P0:   [hand] Circle of Life (8i)
+T21 P0: inks Circle of Life
+T21 P0: quests with Chernabog - Unnatural Force (+2, now 15)
+T21 P0: Tod - Clever Fox challenges Lyle Tiberius Rourke - Adventurer for Hire: deals 1, takes 2
+T21 P0: Tod - Clever Fox is banished
+T21 P0: Lyle Tiberius Rourke - Adventurer for Hire is banished
+T21 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 18)
+T21 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 21)
+T21 P0: GAME OVER: P0 wins
