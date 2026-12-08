@@ -1,0 +1,78 @@
+Games: 3000  (draws 0, deck-outs 0)
+Megatron overall: 47.7% (45.9 to 49.5, n=3000)
+
+By deck:
+  Megatron on amber-steel-worlds: 81.1% (79.0 to 83.0, n=1500)
+  Megatron on detectives-worlds: 14.3% (12.6 to 16.1, n=1500)
+
+First player (on the play):
+  first player wins: 78.9% (77.4 to 80.3, n=3000)
+  megatron on the play: megatron wins 75.4% (73.2 to 77.4, n=1571)
+  optimus on the play: optimus wins 82.8% (80.7 to 84.7, n=1429)
+  Megatron on amber-steel-worlds, megatron first: Megatron wins 84.5% (82.5 to 86.4, n=1287)
+  Megatron on amber-steel-worlds, optimus first: Megatron wins 60.1% (53.4 to 66.4, n=213)
+  Megatron on detectives-worlds, megatron first: Megatron wins 33.8% (28.5 to 39.5, n=284)
+  Megatron on detectives-worlds, optimus first: Megatron wins 9.7% (8.2 to 11.5, n=1216)
+  amber-steel-worlds (either AI): on the play 87.3% (86.0 to 88.6, n=2503), on the draw 63.6% (59.3 to 67.7, n=497)
+  detectives-worlds (either AI): on the play 36.4% (32.3 to 40.7, n=497), on the draw 12.7% (11.4 to 14.0, n=2503)
+
+Times on the play: {'megatron': 1571, 'optimus': 1429}
+
+Game length (total turns): megatron wins mean 12.9, optimus wins mean 13.4
+Mulligans (cards bottomed, mean / share of games bottoming 5+):
+  megatron on amber-steel-worlds: 3.33 / 18.5%
+  megatron on detectives-worlds: 3.19 / 14.3%
+  optimus on amber-steel-worlds: 2.77 / 10.0%
+  optimus on detectives-worlds: 3.23 / 16.0%
+Win rate by cards bottomed (both AIs, both decks):
+  0 bottomed: 66.7% (56.8 to 75.3, n=96)
+  1 bottomed: 58.6% (54.4 to 62.8, n=532)
+  2 bottomed: 49.2% (46.5 to 51.9, n=1285)
+  3 bottomed: 49.7% (47.4 to 52.0, n=1763)
+  4 bottomed: 47.7% (45.1 to 50.3, n=1442)
+  5+ bottomed: 48.5% (45.2 to 51.8, n=882)
+Turns 1-6 with no card inked, mean per game: megatron 0.87, optimus 0.59
+
+Cards played at least once: win rate (n>=150), per AI and deck, top/bottom 4:
+  megatron on amber-steel-worlds (base 81.1%):
+     84.1%  n= 590  Dale - Ready for His Shot
+     81.5%  n= 903  Pudge - Controls the Weather
+     81.4%  n=1135  Grandmother Willow - Ancient Advisor
+     81.4%  n=1022  Lilo - Snow Artist
+     ...
+     77.1%  n= 354  Toulouse - Rough and Tumble
+     76.6%  n= 819  Thomas - Wide-Eyed Recruit
+     74.2%  n= 388  Mickey Mouse - Expedition Leader
+     73.4%  n= 192  Mickey Mouse - Amber Champion
+  megatron on detectives-worlds (base 14.3%):
+     35.4%  n= 325  Judy Hopps - Lead Detective
+     25.9%  n= 162  Dale - Ready for His Shot
+     25.6%  n= 211  Elisa Maza - Hardworking Detective
+     23.5%  n= 383  Judy Hopps - Always Vigilant
+     ...
+     16.7%  n= 580  Darkwing Duck - Drake Mallard
+     16.3%  n=1145  Judy Hopps - Day Camp Instructor
+     15.1%  n=1153  Pluto - Friendly Pooch
+     14.3%  n=1085  Priscilla - Efficient Clerk
+  optimus on amber-steel-worlds (base 85.7%):
+     88.9%  n= 782  Dale - Ready for His Shot
+     86.7%  n=1055  Mike Wazowski - Heroic Climber
+     86.3%  n= 978  Lilo & Stitch - Fun-Loving Friends
+     85.7%  n= 987  Lilo - Bundled Up
+     ...
+     79.4%  n= 569  Mickey Mouse - Expedition Leader
+     73.4%  n= 252  Chief Powhatan - Protective Leader
+     73.1%  n= 245  Toulouse - Rough and Tumble
+     70.7%  n= 150  Strength of a Raging Fire
+  optimus on detectives-worlds (base 18.9%):
+     38.4%  n= 302  Nick Wilde - Toy Drive Officer
+     35.0%  n= 157  Gaston - Superior Archer
+     29.0%  n= 314  Judy Hopps - Uncovering Clues
+     28.5%  n= 242  Dale - Ready for His Shot
+     ...
+     20.6%  n=1111  Pluto - Friendly Pooch
+     20.4%  n= 481  Mickey Mouse - Expedition Leader
+     19.5%  n= 517  Belle - Snowfield Strategist
+     18.0%  n=1007  Priscilla - Efficient Clerk
+
+Megatron by chain: c0 47.1%, c1 48.4%, c2 47.2%, c3 48.0%
