@@ -181,3 +181,11 @@ def test_history_queue_and_apply():
     assert rec["players"][1]["me"] and not rec["players"][0]["me"]
     assert rec["players"][1]["rating"] == 1707 and rec["players"][0]["colors"] == "Amber/Amethyst"
     assert rec["players"][1]["decklist"] == {"10-231": 4}
+
+
+def test_replay_attack_is_a_challenge():
+    from tools.human_games import action_from_duels
+    assert action_from_duels({"type": "ATTACK", "player": 1})["kind"] == "challenge"
+    a = action_from_duels({"type": "CHALLENGE", "player": 2, "attackerCardId": "1-1", "attackerInstanceId": 5,
+                           "defenderCardId": "1-2", "defenderInstanceId": 9})
+    assert a["kind"] == "challenge" and a["refs"] == [5, 9] and a["seat"] == 1

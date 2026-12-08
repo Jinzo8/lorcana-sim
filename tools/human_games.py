@@ -41,7 +41,7 @@ SCHEMA = "human-game/v1"
 GAME_RE = re.compile(r"/(game|spectate)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})")
 
 # duels.ink action types -> sim action kinds
-KINDS = {"ADD_TO_INK": "ink", "PLAY_CARD": "play", "QUEST": "quest", "CHALLENGE": "challenge",
+KINDS = {"ADD_TO_INK": "ink", "PLAY_CARD": "play", "QUEST": "quest", "CHALLENGE": "challenge", "ATTACK": "challenge",
          "END_TURN": "end", "SING": "sing", "SHIFT": "shift", "BOOST": "boost",
          "ACTIVATE_ABILITY": "ability", "MOVE_TO_LOCATION": "move", "MULLIGAN": "mulligan"}
 
@@ -191,7 +191,7 @@ def action_from_duels(a):
         refs.append(ref)
         names.append(name)
 
-    if kind == "challenge":
+    if kind == "challenge" and (a.get("attackerCardId") or a.get("attackerInstanceId")):
         add(a.get("attackerCardId"), a.get("attackerInstanceId"), a.get("attackerName"))
         add(a.get("defenderCardId"), a.get("defenderInstanceId"), a.get("defenderName"))
     elif kind == "move":
