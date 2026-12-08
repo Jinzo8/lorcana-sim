@@ -120,6 +120,32 @@
     if (g) api("/log", { game_id: gid, type: "players", queue: g.queueShortName ?? null, average_elo: g.averageElo ?? null,
       players: [playerInfo(g.player1), playerInfo(g.player2)] });
   }
+  // Several tabs can Auto-watch at once: each tab claims the game it shows (chrome.storage, shared by all tabs) and
+  // renews the claim every minute; a tab looking for its next game skips games other tabs hold. Claims run out
+  // after 5 minutes without renewal (tab closed or moved on).
+  const CLAIMS = "lorcanaWatchClaims", CLAIM_MS = 5 * 60 * 1000;
+  const tabId = Math.random().toString(36).slice(2);
+  const readClaims = () => new Promise((res) => {
+    try { chrome.storage.local.get(CLAIMS, (v) => res((v && v[CLAIMS]) || {})); } catch (e) { res({}); }
+  });
+  async function liveClaims() {
+    const now = Date.now(), out = {};
+    for (const [g, c] of Object.entries(await readClaims())) if (c && c.until > now) out[g] = c;
+    return out;
+  }
+  async function claim(gid) {
+    if (!gid) return;
+    const c = await liveClaims();
+    c[gid] = { tab: tabId, until: Date.now() + CLAIM_MS };
+    try { chrome.storage?.local.set({ [CLAIMS]: c }); } catch (e) {}
+  }
+  const claimedByOthers = (c, gid) => c[gid] && c[gid].tab !== tabId;
+  if (onSpectatePage) {
+    const here0 = location.pathname.split("/")[2];
+    claim(here0);
+    setInterval(() => { if (location.pathname.split("/")[2] === here0) claim(here0); }, 60 * 1000);
+  }
+
   let nextTimer = null, nextNote = "";
   async function scheduleNextGame() {
     if (!settings.autoWatch || nextTimer) return;
@@ -127,7 +153,9 @@
     // the highest-rated game at or above the minimum rating, preferring ones that just started (whole games
     // are worth the most), then any that is still far from the end
     const pick = async () => {
-      const ok = (await spectateGames()).filter((g) => g.gameId !== here && (g.averageElo ?? 0) >= (settings.minElo || 0));
+      const claims = await liveClaims();
+      const ok = (await spectateGames()).filter((g) => g.gameId !== here && !claimedByOthers(claims, g.gameId) &&
+        (g.averageElo ?? 0) >= (settings.minElo || 0));
       const byElo = (a, b) => (b.averageElo ?? 0) - (a.averageElo ?? 0);
       const fresh = ok.filter((g) => (g.currentTurn ?? 99) <= 3).sort(byElo);
       const early = ok.filter((g) => Math.max(g.player1?.lore ?? 0, g.player2?.lore ?? 0) < 10).sort(byElo);
@@ -142,8 +170,13 @@
         nextTimer = setTimeout(go, 30000);
         return;
       }
+      // claim it first, then look again: if another tab claimed it in the same moment, the later claim loses
+      await claim(g.gameId);
+      await new Promise((r) => setTimeout(r, 300));
+      const c = await liveClaims();
+      if (c[g.gameId] && c[g.gameId].tab !== tabId) { nextTimer = setTimeout(go, 1000); return; }
       location.href = "/spectate/" + g.gameId;
-    }, 4000);
+    }, 3000 + Math.random() * 2000);   // spread tabs that finish together
     nextNote = "Auto-watch: opening the next top game…";
     render();
   }
