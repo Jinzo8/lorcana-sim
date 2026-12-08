@@ -295,12 +295,54 @@
                winner: snap.winner != null ? snap.winner - 1 : undefined } };
   }
 
+  // ------------------------------------------------------------------ duels.ink spectating
+  // A spectator gets {type: "spectator_init" | "spectator_update", game, takenAction?}: the whole game from
+  // no seat (player1 / player2, both hands hidden). It is turned into the same per-player snapshot as a
+  // played game, from the watched seat, with the move that led to it as `lastAction`.
+  const isSpectatorMsg = (o) => isObj(o) && (o.type === "spectator_init" || o.type === "spectator_update") &&
+    isObj(o.game) && isObj(o.game.player1) && isObj(o.game.player2);
+  // "Player 2 will go first!" (or a log entry about going first, with the player's id)
+  function firstFromLogs(logs) {
+    for (const l of logs || []) {
+      const m = String((l && l.message) || "");
+      if (!/go(es)? first/i.test(m)) continue;
+      const n = m.match(/player\s*([12])/i);
+      if (n) return Number(n[1]);
+      if (l.player === 1 || l.player === 2) return l.player;
+    }
+    return undefined;
+  }
+  function spectatorSnap(msg, seat, prev) {
+    const g = msg.game;
+    const me = seat === 2 ? 2 : 1;
+    const snap = {
+      id: g.id, stateVersion: g.stateVersion, viewingAs: me, currentPlayer: g.currentPlayer,
+      turnNumber: g.turnNumber, status: g.status, winner: g.winner,
+      firstPlayer: g.firstPlayer ?? (prev && prev.firstPlayer) ?? firstFromLogs(g.logs) ??
+        (g.turnNumber === 1 && g.status === "playing" ? g.currentPlayer : undefined),
+      myPlayer: me === 1 ? g.player1 : g.player2,
+      opponent: me === 1 ? g.player2 : g.player1,
+      hasInkedThisTurn: (g.logs || []).some((l) => l && l.type === "CARD_INKED" && l.player === g.currentPlayer &&
+        l.turnNumber === g.turnNumber),
+      pendingPrompts: [], playerNames: g.playerNames, spectator: true,
+      // the move that led here (an update without one is a resync or an undo)
+      lastAction: msg.takenAction ?? null,
+    };
+    return snap;   // the game log is left out: it only grows, and the overlay reads it from the frames
+  }
+
   // ------------------------------------------------------------------ tracker
   class Tracker {
-    constructor() { this.doc = null; this.state = null; this.source = null; this.duels = null; }
+    constructor() { this.doc = null; this.state = null; this.source = null; this.duels = null; this.spectateSeat = 1; }
     // returns the new state if this frame changed it, else null
     ingest(frame, settings) {
       for (let msg of decodeFrame(frame)) {
+        if (isSpectatorMsg(msg)) {
+          const seat = settings && (settings.me === 0 || settings.me === 1) ? settings.me + 1 : this.spectateSeat;
+          const prev = this.duels && this.duels.id === msg.game.id ? this.duels : null;
+          this.duels = spectatorSnap(msg, seat, prev); this.source = "duels.ink-spectate";
+          return (this.state = duelsSummary(this.duels));
+        }
         const snap = deepFind(msg, isDuelsSnap);
         if (snap) {
           this.duels = structuredClone(snap); this.source = "duels.ink";
@@ -334,5 +376,6 @@
     }
   }
 
-  root.LorcanaAdapter = { Tracker, decodeFrame, genericToState, findGame, KNOWN_FORMATS, ID_RE, duelsSummary, isDuelsSnap };
+  root.LorcanaAdapter = { Tracker, decodeFrame, genericToState, findGame, KNOWN_FORMATS, ID_RE, duelsSummary, isDuelsSnap,
+    isSpectatorMsg, spectatorSnap };
 })(typeof globalThis !== "undefined" ? globalThis : this);

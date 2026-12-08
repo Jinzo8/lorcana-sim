@@ -13,26 +13,40 @@ WEIGHTS_PATH = os.path.join(os.path.dirname(__file__), "learned_weights.json")
 _MODEL = None
 
 
-def _side(g, p):
-    """p's half of the features, as a list in FEATURES order."""
+def _side(g, p, cache=None):
+    """p's half of the features, as a list in FEATURES order.
+    cache: per-position numbers ai.evaluate already computed ({"lv": {uid: lore}, "wp": {uid: willpower},
+    "atk": {player: attackers}}); same values, computed once."""
     from .ai import _attackers, threatened   # late import (ai imports this module)
     pl = g.players[p]
     chars = g.chars(p)
     lore_board = 0; strength = 0; will = 0; ready = 0; at_risk = 0; evasive = 0; guard = 0; big = 0
     atk = None   # opposing challengers, computed once on the first exerted character
     cr = g.cr
+    lvs = cache["lv"] if cache else {}
+    wps = cache["wp"] if cache else {}
     for u in chars:
         c = cr(u)
-        lv = g.lore_value(u)
+        lv = lvs.get(u)
+        if lv is None:
+            lv = g.lore_value(u)
         lore_board += lv
         strength += g.strength(u)
-        will += max(0, g.willpower(u) - c.damage)
+        wp = wps.get(u)
+        if wp is None:
+            wp = g.willpower(u)
+        will += max(0, wp - c.damage)
         if not c.exerted:
             ready += 1
         else:
             if atk is None:
-                atk = _attackers(g, g.opp(p))
-            if threatened(g, u, None, atk):
+                o = g.opp(p)
+                atk = cache["atk"].get(o) if cache else None
+                if atk is None:
+                    atk = _attackers(g, o)
+                    if cache:
+                        cache["atk"][o] = atk
+            if threatened(g, u, wp - c.damage, atk):
                 at_risk += lv + 0.25 * c.d.cost
         if g.has_evasive(u):
             evasive += lv
@@ -52,9 +66,9 @@ FEATURES = ["lore", "near_win", "board_lore", "chars", "strength", "will", "read
 _CLOCK = FEATURES.index("clock")
 
 
-def features(g, p):
+def features(g, p, cache=None):
     """Me-minus-opponent differences, plus who acts next and a race-clock gap term."""
-    a, b = _side(g, p), _side(g, g.opp(p))
+    a, b = _side(g, p, cache), _side(g, g.opp(p), cache)
     f = [x - y for x, y in zip(a, b)]
     me_to_move = 1.0 if g.active == p else -1.0
     gap = max(-4.0, min(4.0, b[_CLOCK] - a[_CLOCK]))
@@ -79,7 +93,7 @@ def load(path=WEIGHTS_PATH):
     return model
 
 
-def win_logit(g, p, path=None):
+def win_logit(g, p, path=None, cache=None):
     """Learned win-chance logit for p. path: another weights file (e.g. a refit), cached after first use."""
     if path:
         model = _MODELS.get(path)
@@ -90,7 +104,7 @@ def win_logit(g, p, path=None):
     else:
         model = _MODEL or load()
     bias, w, mean, std = model
-    f = features(g, p)
+    f = features(g, p, cache)
     if mean:
         f = [(x - m) / s for x, m, s in zip(f, mean, std)]
     return bias + sum(a * b for a, b in zip(w, f))

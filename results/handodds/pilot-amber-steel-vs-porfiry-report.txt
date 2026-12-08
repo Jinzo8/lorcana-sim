@@ -1,0 +1,37 @@
+amber-steel-worlds vs porfiry (greedy AI): 60 kept hands x ~100 replays
+average win rate 73.6% (on the play 87.6%, on the draw 59.6%)
+spread of per-hand win rates: observed sd 12.6 pts, of which replay noise 4.2; true hand-to-hand sd ~11.8 pts
+share of game-outcome variance explained by which hand was kept: 7.2% (play/draw alone: 10.1%)
+hand quality range (shrunk): worst 50%, 10th pct 62%, median 73%, 90th pct 92%, best 98%
+
+correlation of hand features with the hand's win rate (r; |r|>0.25 is notable at 60 hands):
+  cards      r = +0.00
+  inkable    r = -0.08
+  cost<=2    r = +0.10
+  cost3      r = +0.15
+  cost5+     r = -0.22
+  avg cost   r = -0.22
+  win rate by inkables in the kept hand: 4: 54% (n=3), 5: 79% (n=18), 6: 74% (n=26), 7: 69% (n=13)
+
+cards most linked with winning / losing hands (avg hand win rate with minus without):
+  +23.9 pts  Lilo - Bundled Up (2,x)  (in 12 hands)
+   +6.0 pts  Mickey Mouse - Best in Town (1)  (in 27 hands)
+   +5.9 pts  Dale - Ready for His Shot (4)  (in 25 hands)
+   +4.5 pts  Lilo - Snow Artist (1)  (in 21 hands)
+   +4.0 pts  Stitch - Protector of Frogs (1)  (in 26 hands)
+  ...
+   -2.7 pts  Pudge - Controls the Weather (2)  (in 28 hands)
+   -5.6 pts  Lilo & Stitch - Fun-Loving Friends (5)  (in 32 hands)
+   -6.3 pts  Grandmother Willow - Ancient Advisor (2,x)  (in 22 hands)
+   -6.5 pts  Mickey Mouse - Amber Champion (4)  (in 12 hands)
+   -9.0 pts  Mickey Mouse - Expedition Leader (4)  (in 25 hands)
+
+best kept hands:
+  98% (play 100%, draw 96%): Stitch - Protector of Frogs (1); Pudge - Controls the Weather (2); Toulouse - Rough and Tumble (2); Lilo - Bundled Up (2,x); Lilo - Bundled Up (2,x); Nani - Stage Manager (3); Mickey Mouse - Expedition Leader (4)
+  95% (play 98%, draw 92%): Stitch - Protector of Frogs (1); Lilo - Snow Artist (1); Mickey Mouse - Best in Town (1); Pudge - Controls the Weather (2); Grandmother Willow - Ancient Advisor (2,x); Lilo - Bundled Up (2,x); Dale - Ready for His Shot (4)
+  94% (play 100%, draw 88%): Mickey Mouse - Best in Town (1); Lilo - Snow Artist (1); Lilo - Bundled Up (2,x); Nani - Stage Manager (3); Dale - Ready for His Shot (4); Chief Powhatan - Protective Leader (4); Lilo & Stitch - Fun-Loving Friends (5)
+
+worst kept hands:
+  46% (play 56%, draw 36%): Grandmother Willow - Ancient Advisor (2,x); Grandmother Willow - Ancient Advisor (2,x); Toulouse - Rough and Tumble (2); Pudge - Controls the Weather (2); Toulouse - Rough and Tumble (2); Grandmother Willow - Ancient Advisor (2,x); Mickey Mouse - Expedition Leader (4)
+  49% (play 68%, draw 30%): Grandmother Willow - Ancient Advisor (2,x); Pudge - Controls the Weather (2); Mike Wazowski - Heroic Climber (2,x); Toulouse - Rough and Tumble (2); Strength of a Raging Fire (3); Mickey Mouse - Expedition Leader (4); Lilo & Stitch - Fun-Loving Friends (5)
+  50% (play 72%, draw 28%): Grandmother Willow - Ancient Advisor (2,x); Mike Wazowski - Heroic Climber (2,x); Toulouse - Rough and Tumble (2); Pudge - Controls the Weather (2); Nani - Stage Manager (3); Mickey Mouse - Expedition Leader (4); Lilo & Stitch - Fun-Loving Friends (5)

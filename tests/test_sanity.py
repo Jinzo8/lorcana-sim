@@ -14,25 +14,3 @@ def test_zero_strength_into_big_defender_is_pruned():
         assert wasted_challenge(g, 0, a)
         assert a not in prune(g, 0, g.legal_actions())
     assert ("end",) in prune(g, 0, g.legal_actions())
-
-
-def test_take_win_quests_when_board_reaches_20():
-    from lorcana.sanity import take_win
-    from lorcana.cards import CARDS
-    hig = next(d.id for d in CARDS.values() if d.name == "Higgins" and d.version == "Undercover Officer")
-    g = make_game(p0_play=[hig] * 3, p1_play=[JUDY])
-    g.players[0].lore = 17
-    a = take_win(g, 0, g.legal_actions())
-    assert a is not None and a[0] == "quest"
-    g.players[0].lore = 16                    # 16 + 3 < 20: no forced quest
-    assert take_win(g, 0, g.legal_actions()) is None
-
-
-def test_optimus_takes_on_board_lethal():
-    from lorcana.ai import LookaheadPolicy
-    from lorcana.cards import CARDS
-    hig = next(d.id for d in CARDS.values() if d.name == "Higgins" and d.version == "Undercover Officer")
-    g = make_game(p0_play=[hig] * 3, p1_play=[JUDY])
-    g.players[0].lore = 17
-    pol = LookaheadPolicy(5)
-    assert pol.choose_action(g, 0, g.legal_actions())[0] == "quest"

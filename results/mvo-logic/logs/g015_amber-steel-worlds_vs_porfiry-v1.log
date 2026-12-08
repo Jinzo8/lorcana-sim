@@ -1,0 +1,229 @@
+# P0 = Megatron (amber-steel-worlds), P1 = Optimus (porfiry-v1), first = megatron
+T0 P0: P0 mulligans 3
+T0 P0: P1 mulligans 4
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Mickey Mouse - Best in Town (1i); Pudge - Controls the Weather (2i); Lilo - Snow Artist (1i); Mike Wazowski - Heroic Climber (2); Dale - Ready for His Shot (4i); Mickey Mouse - Expedition Leader (4i); Grandmother Willow - Ancient Advisor (2)
+T1 P0: inks Mickey Mouse - Expedition Leader
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 3
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T2 P1:   [hand] Higgins - Undercover Officer (1i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Uncovering Clues (4i); Judy Hopps - On the Case (3i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Lead Detective (6i); Mowgli - Man Cub (2i)
+T2 P1: inks Judy Hopps - Uncovering Clues
+T2 P1: plays Higgins - Undercover Officer for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 4
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T3 P0:   [hand] Pudge - Controls the Weather (2i); Lilo - Snow Artist (1i); Mike Wazowski - Heroic Climber (2); Dale - Ready for His Shot (4i); Grandmother Willow - Ancient Advisor (2); Clawhauser - Safety Officer (3i)
+T3 P0: inks Dale - Ready for His Shot
+T3 P0: plays Lilo - Snow Artist for 1
+T3 P0: plays Pudge - Controls the Weather for 0
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 1/2, inked=True, hand 3, inkable in hand 1
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T4 P1:   [state P0] lore 2, ink 2, hand 3, deck 52
+T4 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Lilo - Snow Artist [1/2-0dmg L1]; Pudge - Controls the Weather [1/3-0dmg L1]
+T4 P1:   [hand] Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - On the Case (3i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Lead Detective (6i); Mowgli - Man Cub (2i); Hamm - Piggy Bank (2i)
+T4 P1: inks Mowgli - Man Cub
+T4 P1: Higgins - Undercover Officer challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T4 P1: plays Judy Hopps - On the Case for 3
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 3
+T5 P0:   [state P0] lore 2, ink 2, hand 4, deck 51
+T5 P0:   [board P0] Mickey Mouse - Best in Town [0/4-2dmg L2]; Lilo - Snow Artist [1/2-0dmg L1]; Pudge - Controls the Weather [1/3-0dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 5, deck 51
+T5 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]
+T5 P0:   [hand] Mike Wazowski - Heroic Climber (2); Grandmother Willow - Ancient Advisor (2); Clawhauser - Safety Officer (3i); Strength of a Raging Fire (3i)
+T5 P0: inks Strength of a Raging Fire
+T5 P0: plays Grandmother Willow - Ancient Advisor for 2
+T5 P0: plays Clawhauser - Safety Officer for 2
+T5 P0: quests with Pudge - Controls the Weather (+1, now 3)
+T5 P0: quests with Lilo - Snow Artist (+1, now 4)
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 6)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 1, inkable in hand 0
+T6 P1:   [state P1] lore 0, ink 2, hand 6, deck 50
+T6 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]
+T6 P1:   [state P0] lore 6, ink 3, hand 1, deck 51
+T6 P1:   [board P0] Mickey Mouse - Best in Town [0/4-2dmg L2]*ex; Lilo - Snow Artist [1/2-0dmg L1]*ex; Pudge - Controls the Weather [1/3-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Clawhauser - Safety Officer [3/5-0dmg L1]*ex
+T6 P1:   [hand] Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Lead Detective (6i); Hamm - Piggy Bank (2i); Judy Hopps - Helpful Officer (1i)
+T6 P1: inks Judy Hopps - Helpful Officer
+T6 P1: shifts Judy Hopps - Lead Detective onto Judy Hopps - On the Case for 4
+T6 P1: Judy Hopps - Lead Detective challenges Clawhauser - Safety Officer: deals 6, takes 1
+T6 P1: Clawhauser - Safety Officer is banished
+T6 P1: Higgins - Undercover Officer challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T6 P1: Mickey Mouse - Best in Town is banished
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 2
+T7 P0:   [state P0] lore 6, ink 3, hand 2, deck 50
+T7 P0:   [board P0] Lilo - Snow Artist [1/2-0dmg L1]; Pudge - Controls the Weather [1/3-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 4, deck 50
+T7 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-1dmg L2]*ex
+T7 P0:   [hand] Mike Wazowski - Heroic Climber (2); Lilo - Bundled Up (2)
+T7 P0: Pudge - Controls the Weather challenges Higgins - Undercover Officer: deals 1, takes 2
+T7 P0: Lilo - Snow Artist challenges Higgins - Undercover Officer: deals 1, takes 2
+T7 P0: Lilo - Snow Artist is banished
+T7 P0: Higgins - Undercover Officer is banished
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 7)
+T7 P0: plays Mike Wazowski - Heroic Climber for 1
+T7 P0:   P0 takes revealed Toulouse - Rough and Tumble
+T7 P0:   P1 takes revealed Nick Wilde - Toy Drive Officer
+T7 P0: plays Lilo - Bundled Up for 2
+T7 P0:   [left] ink:Toulouse - Rough and Tumble
+T7 P0:   [end] unspent ink 1/3, inked=False, hand 1, inkable in hand 1
+T8 P1:   [state P1] lore 0, ink 3, hand 6, deck 48
+T8 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]
+T8 P1:   [state P0] lore 7, ink 3, hand 1, deck 49
+T8 P1:   [board P0] Pudge - Controls the Weather [1/3-2dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]
+T8 P1:   [hand] Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Hamm - Piggy Bank (2i); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Providing Backup (2i)
+T8 P1: inks Nick Wilde - Providing Backup
+T8 P1: Judy Hopps - Lead Detective challenges Grandmother Willow - Ancient Advisor: deals 6, takes 0
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T8 P1: plays Hamm - Piggy Bank for 2
+T8 P1: plays Judy Hopps - Day Camp Instructor for 2
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 1
+T9 P0:   [state P0] lore 7, ink 3, hand 2, deck 48
+T9 P0:   [board P0] Pudge - Controls the Weather [1/3-2dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]
+T9 P0:   [state P1] lore 0, ink 5, hand 3, deck 47
+T9 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Hamm - Piggy Bank [2/3-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T9 P0:   [hand] Toulouse - Rough and Tumble (2i); Lilo - Snow Artist (1i)
+T9 P0: inks Toulouse - Rough and Tumble
+T9 P0: plays Lilo - Snow Artist for 1
+T9 P0: quests with Pudge - Controls the Weather (+1, now 8)
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T9 P0:   P0 takes revealed Nani - Stage Manager
+T9 P0:   P1 takes revealed Higgins - Undercover Officer
+T9 P0: quests with Lilo - Bundled Up (+2, now 11)
+T9 P0: plays Nani - Stage Manager for 3
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 1/4, inked=True, hand 1, inkable in hand 0
+T10 P1:   [state P1] lore 0, ink 5, hand 5, deck 45
+T10 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Hamm - Piggy Bank [2/3-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T10 P1:   [state P0] lore 11, ink 4, hand 1, deck 46
+T10 P1:   [board P0] Pudge - Controls the Weather [1/3-2dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Lilo - Bundled Up [1/2-0dmg L2]*ex; Lilo - Snow Artist [1/2-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]
+T10 P1:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Providing Backup (2i); Higgins - Undercover Officer (1i); Judy Hopps - Day Camp Instructor (2)
+T10 P1: inks Higgins - Undercover Officer
+T10 P1: Judy Hopps - Day Camp Instructor challenges Lilo - Bundled Up: deals 0, takes 0
+T10 P1: Hamm - Piggy Bank challenges Lilo - Bundled Up: deals 2, takes 1
+T10 P1: Lilo - Bundled Up is banished
+T10 P1: plays Nick Wilde - Toy Drive Officer for 4
+T10 P1: Judy Hopps - Lead Detective challenges Mike Wazowski - Heroic Climber: deals 6, takes 0
+T10 P1: Mike Wazowski - Heroic Climber is banished
+T10 P1: plays Nick Wilde - Providing Backup for 2
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 0/6, inked=True, hand 2, inkable in hand 0
+T11 P0:   [state P0] lore 11, ink 4, hand 2, deck 45
+T11 P0:   [board P0] Pudge - Controls the Weather [1/3-2dmg L1]; Lilo - Snow Artist [1/2-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]
+T11 P0:   [state P1] lore 0, ink 6, hand 3, deck 44
+T11 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Hamm - Piggy Bank [2/3-1dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T11 P0:   [hand] Grandmother Willow - Ancient Advisor (2); Lilo - Bundled Up (2)
+T11 P0: Nani - Stage Manager challenges Judy Hopps - Day Camp Instructor: deals 3, takes 2
+T11 P0: Judy Hopps - Day Camp Instructor is banished
+T11 P0:   [left] challenge:Lilo - Snow Artist; challenge:Pudge - Controls the Weather; play:Grandmother Willow - Ancient Advisor; play:Lilo - Bundled Up; quest:Lilo - Snow Artist; quest:Pudge - Controls the Weather
+T11 P0:   [end] unspent ink 5/4, inked=False, hand 2, inkable in hand 0
+T12 P1:   [state P1] lore 0, ink 6, hand 4, deck 43
+T12 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Hamm - Piggy Bank [2/3-1dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T12 P1:   [state P0] lore 11, ink 4, hand 2, deck 45
+T12 P1:   [board P0] Pudge - Controls the Weather [1/3-2dmg L1]; Lilo - Snow Artist [1/2-0dmg L1]; Nani - Stage Manager [3/3-2dmg L1]*ex
+T12 P1:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Besties, Assemble! (1i); The Horseman Strikes! (3i)
+T12 P1: inks Besties, Assemble!
+T12 P1: Nick Wilde - Toy Drive Officer challenges Nani - Stage Manager: deals 2, takes 1
+T12 P1: Nani - Stage Manager is banished
+T12 P1: plays Judy Hopps - Day Camp Instructor for 2
+T12 P1: plays Judy Hopps - Day Camp Instructor for 2
+T12 P1: quests with Judy Hopps - Lead Detective (+2, now 2)
+T12 P1: quests with Nick Wilde - Providing Backup (+1, now 3)
+T12 P1: quests with Hamm - Piggy Bank (+1, now 4)
+T12 P1: plays The Horseman Strikes! for 3
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 0/8, inked=True, hand 1, inkable in hand 1
+T13 P0:   [state P0] lore 11, ink 4, hand 3, deck 44
+T13 P0:   [board P0] Pudge - Controls the Weather [1/3-2dmg L1]; Lilo - Snow Artist [1/2-0dmg L1]
+T13 P0:   [state P1] lore 4, ink 8, hand 2, deck 40
+T13 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Hamm - Piggy Bank [2/3-1dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T13 P0:   [hand] Grandmother Willow - Ancient Advisor (2); Lilo - Bundled Up (2); Pudge - Controls the Weather (2i)
+T13 P0: plays Pudge - Controls the Weather for 0
+T13 P0: plays Grandmother Willow - Ancient Advisor for 2
+T13 P0: quests with Pudge - Controls the Weather (+1, now 12)
+T13 P0: plays Lilo - Bundled Up for 1
+T13 P0: quests with Lilo - Snow Artist (+1, now 13)
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 2/4, inked=False, hand 0, inkable in hand 0
+T14 P1:   [state P1] lore 4, ink 8, hand 3, deck 39
+T14 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Hamm - Piggy Bank [2/3-1dmg L1]; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T14 P1:   [state P0] lore 13, ink 4, hand 0, deck 44
+T14 P1:   [board P0] Pudge - Controls the Weather [1/3-2dmg L1]*ex; Lilo - Snow Artist [1/2-0dmg L1]*ex; Pudge - Controls the Weather [1/3-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]
+T14 P1:   [hand] Gaston - Superior Archer (5i); Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4)
+T14 P1: Judy Hopps - Day Camp Instructor challenges Pudge - Controls the Weather: deals 2, takes 0
+T14 P1: Pudge - Controls the Weather is banished
+T14 P1: Judy Hopps - Day Camp Instructor challenges Lilo - Snow Artist: deals 2, takes 0
+T14 P1: Lilo - Snow Artist is banished
+T14 P1: plays Fangmeyer - Icy Officer for 5
+T14 P1:   returns Judy Hopps - Day Camp Instructor to hand
+T14 P1: quests with Judy Hopps - Lead Detective (+2, now 6)
+T14 P1: plays Judy Hopps - Day Camp Instructor for 2
+T14 P1: quests with Nick Wilde - Providing Backup (+1, now 7)
+T14 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 8)
+T14 P1: quests with Hamm - Piggy Bank (+1, now 9)
+T14 P1:   [left] ink:Gaston - Superior Archer
+T14 P1:   [end] unspent ink 1/9, inked=False, hand 2, inkable in hand 1
+T15 P0:   [state P0] lore 13, ink 4, hand 1, deck 43
+T15 P0:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]
+T15 P0:   [state P1] lore 9, ink 9, hand 3, deck 37
+T15 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Hamm - Piggy Bank [2/3-1dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T15 P0:   [hand] Dale - Ready for His Shot (4i)
+T15 P0: quests with Lilo - Bundled Up (+2, now 15)
+T15 P0:   [left] challenge:Grandmother Willow - Ancient Advisor; challenge:Pudge - Controls the Weather; ink:Dale - Ready for His Shot; play:Dale - Ready for His Shot; quest:Grandmother Willow - Ancient Advisor; quest:Pudge - Controls the Weather
+T15 P0:   [end] unspent ink 5/4, inked=False, hand 1, inkable in hand 1
+T16 P1:   [state P1] lore 9, ink 9, hand 4, deck 36
+T16 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Hamm - Piggy Bank [2/3-1dmg L1]; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T16 P1:   [state P0] lore 15, ink 4, hand 1, deck 43
+T16 P1:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]*ex
+T16 P1:   [hand] Gaston - Superior Archer (5i); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Lead Detective (6i); Daisy Duck - Ghost Finder (2i)
+T16 P1: plays Gaston - Superior Archer for 5
+T16 P1: quests with Fangmeyer - Icy Officer (+2, now 11)
+T16 P1: quests with Judy Hopps - Lead Detective (+2, now 13)
+T16 P1: plays Nick Wilde - Toy Drive Officer for 4
+T16 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 14)
+T16 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 15)
+T16 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 16)
+T16 P1: quests with Nick Wilde - Providing Backup (+1, now 17)
+T16 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 18)
+T16 P1: quests with Hamm - Piggy Bank (+1, now 19)
+T16 P1:   [left] ink:Daisy Duck - Ghost Finder; ink:Judy Hopps - Lead Detective
+T16 P1:   [end] unspent ink 0/9, inked=False, hand 2, inkable in hand 2
+T17 P0:   [state P0] lore 15, ink 4, hand 2, deck 42
+T17 P0:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]
+T17 P0:   [state P1] lore 19, ink 9, hand 4, deck 34
+T17 P0:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Hamm - Piggy Bank [2/3-1dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T17 P0:   [hand] Dale - Ready for His Shot (4i); Mickey Mouse - Best in Town (1i)
+T17 P0: inks Dale - Ready for His Shot
+T17 P0: plays Mickey Mouse - Best in Town for 0
+T17 P0: quests with Pudge - Controls the Weather (+1, now 16)
+T17 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 17)
+T17 P0: quests with Lilo - Bundled Up (+2, now 19)
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 6/5, inked=True, hand 0, inkable in hand 0
+T18 P1:   [state P1] lore 19, ink 9, hand 5, deck 33
+T18 P1:   [board P1] Judy Hopps - Lead Detective [6/4-1dmg L2]; Hamm - Piggy Bank [2/3-1dmg L1]; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T18 P1:   [state P0] lore 19, ink 5, hand 0, deck 42
+T18 P1:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Lilo - Bundled Up [1/2-0dmg L2]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T18 P1:   [hand] Judy Hopps - Lead Detective (6i); Daisy Duck - Ghost Finder (2i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Lead Detective (6i); Judy Hopps - Lead Detective (6i)
+T18 P1: Fangmeyer - Icy Officer challenges Pudge - Controls the Weather: deals 4, takes 0
+T18 P1: Pudge - Controls the Weather is banished
+T18 P1: Nick Wilde - Toy Drive Officer challenges Grandmother Willow - Ancient Advisor: deals 2, takes 0
+T18 P1: Grandmother Willow - Ancient Advisor is banished
+T18 P1: quests with Gaston - Superior Archer (+1, now 20)
+T18 P1: GAME OVER: P1 wins

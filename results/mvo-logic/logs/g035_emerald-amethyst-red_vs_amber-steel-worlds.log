@@ -1,0 +1,197 @@
+# P0 = Megatron (emerald-amethyst-red), P1 = Optimus (amber-steel-worlds), first = megatron
+T0 P0: P0 mulligans 4
+T0 P0: P1 mulligans 2
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Luisa Madrigal - Pushing Through (1i); Piercing Attack (2i); Tod - Clever Fox (3i); Malicious, Mean, and Scary (3i); Lenny - Toy Binoculars (3i); Everyone Knows Juanita (5); Prince Phillip - Vanquisher of Foes (9i)
+T1 P0: inks Malicious, Mean, and Scary
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 4
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T2 P1:   [hand] Dale - Ready for His Shot (4i); Mike Wazowski - Heroic Climber (2); Dale - Ready for His Shot (4i); Mike Wazowski - Heroic Climber (2); Grandmother Willow - Ancient Advisor (2); Mickey Mouse - Best in Town (1i); Mickey Mouse - Expedition Leader (4i); Pudge - Controls the Weather (2i)
+T2 P1: inks Dale - Ready for His Shot
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 3
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T3 P0:   [hand] Piercing Attack (2i); Tod - Clever Fox (3i); Lenny - Toy Binoculars (3i); Everyone Knows Juanita (5); Prince Phillip - Vanquisher of Foes (9i); Piercing Attack (2i)
+T3 P0: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T3 P0: inks Piercing Attack
+T3 P0: plays Piercing Attack for 2
+T3 P0:   Piercing Attack: Piercing Attack
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 4, inkable in hand 3
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Mickey Mouse - Best in Town [0/4-2dmg L2]
+T4 P1:   [state P0] lore 1, ink 2, hand 4, deck 52
+T4 P1:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex
+T4 P1:   [hand] Mike Wazowski - Heroic Climber (2); Dale - Ready for His Shot (4i); Mike Wazowski - Heroic Climber (2); Grandmother Willow - Ancient Advisor (2); Mickey Mouse - Expedition Leader (4i); Pudge - Controls the Weather (2i); Toulouse - Rough and Tumble (2i)
+T4 P1: inks Toulouse - Rough and Tumble
+T4 P1: plays Pudge - Controls the Weather for 2
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 2
+T5 P0:   [state P0] lore 1, ink 2, hand 5, deck 51
+T5 P0:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T5 P0:   [state P1] lore 2, ink 2, hand 5, deck 51
+T5 P0:   [board P1] Mickey Mouse - Best in Town [0/4-2dmg L2]*ex; Pudge - Controls the Weather [1/3-0dmg L1]
+T5 P0:   [hand] Tod - Clever Fox (3i); Lenny - Toy Binoculars (3i); Everyone Knows Juanita (5); Prince Phillip - Vanquisher of Foes (9i); Aladdin - Doing His Part (2i)
+T5 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Aladdin - Doing His Part for 2
+T5 P0: inks Lenny - Toy Binoculars
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 2/3, inked=True, hand 3, inkable in hand 2
+T6 P1:   [state P1] lore 2, ink 2, hand 6, deck 50
+T6 P1:   [board P1] Pudge - Controls the Weather [1/3-0dmg L1]
+T6 P1:   [state P0] lore 1, ink 3, hand 3, deck 51
+T6 P1:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]
+T6 P1:   [hand] Mike Wazowski - Heroic Climber (2); Dale - Ready for His Shot (4i); Mike Wazowski - Heroic Climber (2); Grandmother Willow - Ancient Advisor (2); Mickey Mouse - Expedition Leader (4i); Strength of a Raging Fire (3i)
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Mike Wazowski - Heroic Climber for 2
+T6 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T6 P1: plays Mike Wazowski - Heroic Climber for 2
+T6 P1:   P1 takes revealed Lilo - Bundled Up
+T6 P1:   [left] challenge:Pudge - Controls the Weather; quest:Pudge - Controls the Weather
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 2
+T7 P0:   [state P0] lore 1, ink 3, hand 5, deck 49
+T7 P0:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T7 P0:   [state P1] lore 2, ink 3, hand 4, deck 49
+T7 P0:   [board P1] Pudge - Controls the Weather [1/3-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T7 P0:   [hand] Tod - Clever Fox (3i); Everyone Knows Juanita (5); Prince Phillip - Vanquisher of Foes (9i); Luisa Madrigal - Pushing Through (1i); Luisa Madrigal - Pushing Through (1i)
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:   discards Prince Phillip - Vanquisher of Foes
+T7 P0: inks Creative Inspiration
+T7 P0: quests with Aladdin - Doing His Part (+1, now 2)
+T7 P0: plays Luisa Madrigal - Pushing Through for 1
+T7 P0: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T7 P0:   [left] play:Luisa Madrigal - Pushing Through
+T7 P0:   [end] unspent ink 1/4, inked=True, hand 3, inkable in hand 2
+T8 P1:   [state P1] lore 2, ink 3, hand 5, deck 48
+T8 P1:   [board P1] Pudge - Controls the Weather [1/3-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T8 P1:   [state P0] lore 3, ink 4, hand 3, deck 47
+T8 P1:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T8 P1:   [hand] Grandmother Willow - Ancient Advisor (2); Mickey Mouse - Expedition Leader (4i); Strength of a Raging Fire (3i); Lilo - Bundled Up (2); Thomas - Wide-Eyed Recruit (1i)
+T8 P1: inks Strength of a Raging Fire
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T8 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T8 P1: Mike Wazowski - Heroic Climber challenges Luisa Madrigal - Pushing Through: deals 0, takes 0
+T8 P1: plays Thomas - Wide-Eyed Recruit for 1
+T8 P1: plays Grandmother Willow - Ancient Advisor for 2
+T8 P1: plays Lilo - Bundled Up for 1
+T8 P1: quests with Pudge - Controls the Weather (+1, now 4)
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/4, inked=True, hand 2, inkable in hand 1
+T9 P0:   [state P0] lore 3, ink 4, hand 4, deck 46
+T9 P0:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T9 P0:   [state P1] lore 4, ink 4, hand 2, deck 47
+T9 P0:   [board P1] Pudge - Controls the Weather [1/3-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]
+T9 P0:   [hand] Everyone Knows Juanita (5); Luisa Madrigal - Pushing Through (1i); Hades - Looking for a Deal (5i); Piercing Attack (2i)
+T9 P0: Luisa Madrigal - Pushing Through challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T9 P0: inks Piercing Attack
+T9 P0: Tod - Clever Fox challenges Mike Wazowski - Heroic Climber: deals 1, takes 0
+T9 P0: Aladdin - Doing His Part challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0: plays Hades - Looking for a Deal for 5
+T9 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P0:   P1 puts Lilo - Bundled Up on the bottom of their deck
+T9 P0: plays Luisa Madrigal - Pushing Through for 1
+T9 P0: Luisa Madrigal - Pushing Through challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 1, inkable in hand 0
+T10 P1:   [state P1] lore 4, ink 4, hand 3, deck 47
+T10 P1:   [board P1] Pudge - Controls the Weather [1/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T10 P1:   [state P0] lore 3, ink 5, hand 1, deck 46
+T10 P1:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T10 P1:   [hand] Mickey Mouse - Expedition Leader (4i); Grandmother Willow - Ancient Advisor (2); Grandmother Willow - Ancient Advisor (2)
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Grandmother Willow - Ancient Advisor for 1
+T10 P1: plays Grandmother Willow - Ancient Advisor for 1
+T10 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 5)
+T10 P1:   [left] challenge:Grandmother Willow - Ancient Advisor; challenge:Pudge - Controls the Weather; quest:Grandmother Willow - Ancient Advisor; quest:Pudge - Controls the Weather
+T10 P1:   [end] unspent ink 3/5, inked=True, hand 0, inkable in hand 0
+T11 P0:   [state P0] lore 3, ink 5, hand 2, deck 45
+T11 P0:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T11 P0:   [state P1] lore 5, ink 5, hand 0, deck 47
+T11 P0:   [board P1] Pudge - Controls the Weather [1/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T11 P0:   [hand] Everyone Knows Juanita (5); Malicious, Mean, and Scary (3i)
+T11 P0: Luisa Madrigal - Pushing Through challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T11 P0: Luisa Madrigal - Pushing Through challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T11 P0: Thomas - Wide-Eyed Recruit is banished
+T11 P0: inks Malicious, Mean, and Scary
+T11 P0: quests with Tod - Clever Fox (+1, now 4)
+T11 P0: quests with Aladdin - Doing His Part (+1, now 5)
+T11 P0: sings Everyone Knows Juanita with Hades - Looking for a Deal
+T11 P0:   Everyone Knows Juanita: effect
+T11 P0: plays Tod - Clever Fox for 3
+T11 P0:   discards Luisa Madrigal - Confident Climber
+T11 P0: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T11 P0: plays Tod - Clever Fox for 3
+T11 P0:   discards Milo Thatch - Getting His Hands Dirty
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 0/6, inked=True, hand 2, inkable in hand 2
+T12 P1:   [state P1] lore 5, ink 5, hand 1, deck 46
+T12 P1:   [board P1] Pudge - Controls the Weather [1/3-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T12 P1:   [state P0] lore 6, ink 6, hand 2, deck 39
+T12 P1:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]*ex; Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T12 P1:   [hand] Pudge - Controls the Weather (2i)
+T12 P1: plays Pudge - Controls the Weather for 0
+T12 P1:   [left] challenge:Grandmother Willow - Ancient Advisor; challenge:Pudge - Controls the Weather; quest:Grandmother Willow - Ancient Advisor; quest:Pudge - Controls the Weather
+T12 P1:   [end] unspent ink 5/5, inked=False, hand 0, inkable in hand 0
+T13 P0:   [state P0] lore 6, ink 6, hand 3, deck 38
+T13 P0:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T13 P0:   [state P1] lore 5, ink 5, hand 0, deck 46
+T13 P0:   [board P1] Pudge - Controls the Weather [1/3-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Pudge - Controls the Weather [1/3-0dmg L1]
+T13 P0:   [hand] Malicious, Mean, and Scary (3i); Luisa Madrigal - Confident Climber (5i); Junior Woodchuck Guidebook (2i)
+T13 P0: inks Malicious, Mean, and Scary
+T13 P0: plays Junior Woodchuck Guidebook for 2
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T13 P0: quests with Aladdin - Doing His Part (+1, now 8)
+T13 P0: quests with Tod - Clever Fox (+1, now 9)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T13 P0: quests with Hades - Looking for a Deal (+1, now 11)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T13 P0: quests with Tod - Clever Fox (+1, now 13)
+T13 P0: quests with Tod - Clever Fox (+1, now 14)
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 0/7, inked=True, hand 0, inkable in hand 0
+T14 P1:   [state P1] lore 5, ink 5, hand 1, deck 45
+T14 P1:   [board P1] Pudge - Controls the Weather [1/3-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Pudge - Controls the Weather [1/3-0dmg L1]
+T14 P1:   [state P0] lore 14, ink 7, hand 0, deck 38
+T14 P1:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]*ex; Luisa Madrigal - Pushing Through [0/3-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Junior Woodchuck Guidebook (item); Luisa Madrigal - Confident Climber [6/4-0dmg L1]
+T14 P1:   [hand] Thomas - Wide-Eyed Recruit (1i)
+T14 P1: Grandmother Willow - Ancient Advisor challenges Tod - Clever Fox: deals 1, takes 1
+T14 P1: Grandmother Willow - Ancient Advisor challenges Tod - Clever Fox: deals 1, takes 1
+T14 P1: Grandmother Willow - Ancient Advisor challenges Aladdin - Doing His Part: deals 1, takes 3
+T14 P1: Grandmother Willow - Ancient Advisor is banished
+T14 P1: Pudge - Controls the Weather challenges Tod - Clever Fox: deals 1, takes 1
+T14 P1: Tod - Clever Fox is banished
+T14 P1: Pudge - Controls the Weather challenges Tod - Clever Fox: deals 1, takes 1
+T14 P1: Tod - Clever Fox is banished
+T14 P1: plays Thomas - Wide-Eyed Recruit for 0
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 5/5, inked=False, hand 0, inkable in hand 0
+T15 P0:   [state P0] lore 14, ink 7, hand 1, deck 37
+T15 P0:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-1dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Junior Woodchuck Guidebook (item); Luisa Madrigal - Confident Climber [6/4-0dmg L1]
+T15 P0:   [state P1] lore 5, ink 5, hand 0, deck 45
+T15 P0:   [board P1] Pudge - Controls the Weather [1/3-1dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-1dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-1dmg L1]*ex; Pudge - Controls the Weather [1/3-1dmg L1]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T15 P0:   [hand] Retro Evolution Device (3i)
+T15 P0: inks Retro Evolution Device
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 15)
+T15 P0: quests with Aladdin - Doing His Part (+1, now 16)
+T15 P0: quests with Tod - Clever Fox (+1, now 17)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 18)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 19)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T15 P0: GAME OVER: P0 wins

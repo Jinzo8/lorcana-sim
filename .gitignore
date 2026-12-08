@@ -10,3 +10,8 @@ results/series-v2/logs/
 results/series-v2/features.jsonl
 results/series-v2/run.out
 results/deep-bo3/logs/
+data/nets/
+results/bank/*.parts/
+results/expert/gen*/data/
+data/human/
+data/replays/

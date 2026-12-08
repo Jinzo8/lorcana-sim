@@ -21,7 +21,7 @@ inspect a decision: same decks, `seed` from `matches.jsonl`, policies `MCTSPolic
   seat a slightly negative value once board, hand and ink are counted, because the draw step is worth a card.
 - The game 1 winner took the match 80.9% of the time; 43% of matches went to game 3.
 
-## 1. Win now beats win later (a real bug, fixed in this PR)
+## 1. Win now beats win later (a real bug, now fixed on main)
 
 Optimus started **1,408 turns with on-board lethal** (its lore plus the lore of every character that could legally
 quest was at least 20) and **did not win on 324 of them (23%)**. It lost 8 of those games. Megatron did it on 35 of
@@ -39,9 +39,12 @@ favors challenges. Replayed decision, match 5 game 1, turn 16: every candidate m
 - *Match 588, game 2, turn 13* (Princess Aggro mirror): Optimus at 16 with 4 lore on board challenged with three
   characters, quested once to 17, and lost the next turn.
 
-**Fix**: `lorcana/sanity.py: take_win`. Both AIs quest (biggest first) when the lore on board reaches 20.
-Replaying match 5, game 1 with it, Optimus now wins on turn 16 instead of 18. Off: Optimus `feat: ["no_take_win"]`,
-Megatron `take_win=False`. **The deeper lesson for the search**: a won score should shrink with how many turns
+**Fix**: while this run was going, main gained `lorcana/hardrules.py` (the 2026-12-08 logic review,
+`results/mvo-logic/REPORT.md`, found the same bug independently). Its lethal rule checks on a copy of the game
+and quests with everything when that reaches 20, for both AIs. This study's own version of the fix (a simpler
+`take_win` rule) was dropped in favor of it. With that version, the replay of match 5, game 1 ended on turn 16
+instead of 18, and a paired Optimus-vs-Optimus check scored 50.0% over 160 games
+(`take-win-h2h-160.txt`): it changes rare spots only. **The deeper lesson for the search**: a won score should shrink with how many turns
 the win takes, such as 1e6 minus 1e3 × turns. Any time every line saturates, the choice falls to noise.
 
 ## 2. Tempo: lore early is worth more than it looks
@@ -128,7 +131,7 @@ AIs can pilot it (its plan, or missing card abilities).
 
 ## Next steps (ranked)
 
-1. Keep `take_win` (in this PR). Then make the search prefer faster wins (discount the 1e6 by turns).
+1. Lethal is now a hard rule on main. Next, make the search itself prefer faster wins (discount the 1e6 by turns).
 2. Optimus: lower the quest-safety charge, then test against Megatron.
 3. Optimus: raise the value of cards in hand mid-to-late (`hand` ~2, or `stage` with hand_late ≥ 1.5).
 4. Megatron: apply the ink cap to real ink decisions, and stop inking 2+ lore characters and top-end cards

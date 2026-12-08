@@ -1,9 +1,6 @@
 """Rules-only filters for moves that can never help (shared by both AIs; no card text, no weights).
 
 - A quest worth 0 lore (e.g. a damaged character while Don Karnage is exerted): it only exerts the character.
-- On-board lethal: when lore + the lore of every character that can quest now reaches 20, quest (biggest first).
-  Search scores "win now" and "win next turn" the same (both are a won game in the playouts), so without this
-  both AIs sometimes challenge or develop instead and hand the opponent extra turns (deep Bo3 study, 2026-12-08).
 - A challenge where the attacker is banished and the defender takes no damage and stays in play, and
   nothing else changes for the attacker's side (hand, inkwell, lore, ink drops): a pure loss.
 """
@@ -51,18 +48,30 @@ def wasted_challenge(g, p, a):
         return False
 
 
-def take_win(g, p, actions):
-    """The quest to make now if questing everything that can quest reaches 20 lore this turn, else None."""
-    from .engine import WIN_LORE
-    try:
-        qs = [(g.lore_value(a[1]), a) for a in actions if a[0] == "quest"]
-        if qs and g.players[p].lore + sum(v for v, _ in qs) >= WIN_LORE:
-            return max(qs, key=lambda x: x[0])[1]
-    except Exception:
-        pass
-    return None
-
-
 def prune(g, p, actions, challenges=True):
     keep = [a for a in actions if not zero_quest(g, a) and not (challenges and wasted_challenge(g, p, a))]
     return keep or actions
+
+
+def futile_challenge(g, p, a):
+    """A challenge where the attacker is banished and the defender survives, and the other characters that can
+    still challenge this turn don't have the strength left to finish the defender: it only loses a card.
+    (Wider than wasted_challenge, which only catches challenges that deal no damage.)"""
+    if a[0] != "challenge":
+        return False
+    att, dfn = a[1], a[2]
+    try:
+        if g.c(dfn).d.type != "character":
+            return False
+        h = g.clone()
+        h.policies = [_Quiet(), _Quiet()]
+        h.rng = random.Random(0)
+        h.do(a)
+        h.state_check()
+        if h.c(att).zone == "play" or h.c(dfn).zone != "play":
+            return False
+        left = h.willpower(dfn) - h.c(dfn).damage
+        others = sum(h.strength(x) for x in {b[1] for b in h.legal_actions() if b[0] == "challenge" and b[2] == dfn})
+        return others < left
+    except Exception:
+        return False

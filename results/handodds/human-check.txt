@@ -1,0 +1,52 @@
+porfiry (sim vs amber-steel-worlds, 60 hands) vs duels.ink archetype Detectives
+
+card                                         cost  sim with-without  human kept-tossed  human keep rate
+Judy Hopps - Day Camp Instructor                2       +7.8 ±4              +3.5               67%
+Higgins - Undercover Officer                    1       +5.6 ±4              +2.2               81%
+Eilonwy - Princess of Llyr                      1       +5.1 ±4              +3.0               81%
+Judy Hopps - Helpful Officer                    1       +4.0 ±4              +1.6               77%
+Nick Wilde - Providing Backup                   2       +3.1 ±4              -0.5               69%
+Judy Hopps - On the Case                        3       +2.5 ±6              -0.6               36%
+Daisy Duck - Ghost Finder                       2       +2.2 ±5              +0.2               66%
+Fauna - Good-Natured Fairy                      1       +1.5 ±5              +4.9               70%
+Judy Hopps - Lead Detective                     6       +0.6 ±6              -4.3               17%
+The Horseman Strikes!                           3       -0.2 ±4              -2.0               23%
+Fangmeyer - Icy Officer                         5       -1.1 ±5              -8.0                4%
+Gaston - Superior Archer                        5       -1.2 ±5              +1.6               15%
+Pluto - Friendly Pooch                          1       -1.2 ±5              +2.9               76%
+Judy Hopps - Uncovering Clues                   4       -1.7 ±5              +5.0               65%
+Elisa Maza - Hardworking Detective              4       -6.9 ±5              -0.4               29%
+Judy Hopps - Always Vigilant                    4       -7.8 ±4              -0.6               33%
+Nick Wilde - Toy Drive Officer                  4       -8.7 ±5              -1.7               24%
+Hamm - Piggy Bank                               2      -10.8 ±5              +1.4               77%
+
+18 cards. Rank correlation (Spearman) of the sim's effect with
+  human kept-minus-tossed win rate: +0.29
+  human keep rate:                  +0.44
+  (human keep rate vs human kept-minus-tossed: +0.65)
+
+amber-steel-worlds (sim vs porfiry, 60 hands) vs duels.ink archetype Rockstar Aggro
+
+card                                         cost  sim with-without  human kept-tossed  human keep rate
+Lilo - Bundled Up                               2      +23.9 ±3              -0.6               51%
+Mickey Mouse - Best in Town                     1       +6.0 ±6              +6.3               79%
+Dale - Ready for His Shot                       4       +5.9 ±6              -0.7               45%
+Lilo - Snow Artist                              1       +4.5 ±6              +5.1               80%
+Stitch - Protector of Frogs                     1       +4.0 ±6              +1.0               77%
+Nani - Stage Manager                            3       +1.9 ±6              +2.5               32%
+Chief Powhatan - Protective Leader              4       +1.6 ±8              +8.7               25%
+Strength of a Raging Fire                       3       +0.4 ±6              -1.4               39%
+Mike Wazowski - Heroic Climber                  2       -0.9 ±6              +1.9               58%
+Thomas - Wide-Eyed Recruit                      1       -1.9 ±6              +1.6               65%
+Toulouse - Rough and Tumble                     2       -2.3 ±6              -3.3               34%
+Pudge - Controls the Weather                    2       -2.7 ±6             +10.4               74%
+Lilo & Stitch - Fun-Loving Friends              5       -5.6 ±6              +2.2               56%
+Grandmother Willow - Ancient Advisor            2       -6.3 ±7              -0.9               70%
+Mickey Mouse - Amber Champion                   4       -6.5 ±6              -1.0               32%
+Mickey Mouse - Expedition Leader                4       -9.0 ±6              -0.5               30%
+
+16 cards. Rank correlation (Spearman) of the sim's effect with
+  human kept-minus-tossed win rate: +0.24
+  human keep rate:                  +0.30
+  (human keep rate vs human kept-minus-tossed: +0.31)
+

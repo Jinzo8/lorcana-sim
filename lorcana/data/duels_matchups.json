@@ -1,0 +1,43 @@
+{
+ "source": "duels.ink /api/stats/meta (archetypeMatchups, profiles), queue core-bo1, era current (Core Set 14), period all_time, updated 2026-12-08T06:37:31Z. Fetched with tools/duels_matchups.js.",
+ "notes": "Each of our decks is mapped to the duels.ink profile whose centroid decklist is most similar (cosine on card counts, reprints merged by slug), then to that profile's archetype. Matchups are summed over every profile of the two archetypes; [wins, games] for the row deck; mirrors excluded. porfiry, porfiry-v1 and detectives-worlds all map to the Detectives archetype, with low similarity (~0.5), so their human numbers are the same and only roughly theirs.",
+ "map": {
+  "porfiry": {"archetype": "Detectives", "colors": "amber/sapphire", "similarity": 0.476},
+  "porfiry-v1": {"archetype": "Detectives", "colors": "amber/sapphire", "similarity": 0.508},
+  "detectives-worlds": {"archetype": "Detectives", "colors": "amber/sapphire", "similarity": 0.474},
+  "amber-steel-worlds": {"archetype": "Rockstar Aggro", "colors": "amber/steel", "similarity": 0.82},
+  "circle-of-life-worlds": {"archetype": "Circle of Life", "colors": "amber/emerald", "similarity": 0.808},
+  "princess-aggro-worlds": {"archetype": "Princess Aggro", "colors": "amber/emerald", "similarity": 0.727},
+  "emerald-ruby-worlds": {"archetype": "Action Retro", "colors": "emerald/ruby", "similarity": 0.767},
+  "emerald-amethyst-red": {"archetype": "Retro Device", "colors": "amethyst/emerald", "similarity": 0.924}
+ },
+ "archetype_matchups": {
+  "Detectives|Rockstar Aggro": [3408, 8259],
+  "Detectives|Circle of Life": [9505, 18919],
+  "Detectives|Princess Aggro": [2570, 8098],
+  "Detectives|Action Retro": [5601, 8653],
+  "Detectives|Retro Device": [4894, 8528],
+  "Rockstar Aggro|Circle of Life": [3298, 6166],
+  "Rockstar Aggro|Princess Aggro": [1487, 2901],
+  "Rockstar Aggro|Action Retro": [1873, 3128],
+  "Rockstar Aggro|Retro Device": [1892, 3056],
+  "Circle of Life|Princess Aggro": [4059, 8021],
+  "Circle of Life|Action Retro": [3580, 7579],
+  "Circle of Life|Retro Device": [3609, 7565],
+  "Princess Aggro|Action Retro": [1823, 3280],
+  "Princess Aggro|Retro Device": [1905, 3328],
+  "Action Retro|Retro Device": [1336, 3426]
+ },
+ "archetype_overall_non_mirror": {
+  "Detectives": [80021, 156689],
+  "Rockstar Aggro": [32441, 61034],
+  "Circle of Life": [76481, 151561],
+  "Princess Aggro": [35532, 67961],
+  "Action Retro": [31370, 67034],
+  "Retro Device": [31978, 65871]
+ },
+ "color_pair_first_player_win_rate": {
+  "amber/emerald": 57.36, "amber/sapphire": 57.52, "amber/steel": 59.6,
+  "amethyst/emerald": 55.52, "emerald/ruby": 50.87
+ }
+}
