@@ -8,7 +8,7 @@
   const frames = [];          // capture buffer (for mapping duels.ink's format)
   const MAX_FRAMES = 20000;
   let settings = { me: "auto", myDeck: "", oppDeck: "", auto: true, collapsed: false, scale: 1.25, thinking: true, tips: true, spectate: false, badges: true, hover: true,
-    autoWatch: false, minElo: 2200 };
+    autoWatch: false, minElo: 2200, queue: "S14" };
   // a duels.ink /spectate/ page is always log-only (no advice), whatever the Spectating checkbox says
   const onSpectatePage = /^\/spectate\//.test(location.pathname);
   const spectating = () => settings.spectate || onSpectatePage;
@@ -146,6 +146,10 @@
     setInterval(() => { if (location.pathname.split("/")[2] === here0) claim(here0); }, 60 * 1000);
   }
 
+  // only games in the chosen format: duels.ink's queueShortName starts with it (e.g. "S14" matches S14-BO1 and
+  // S14-BO3, Core Set 14; "JA-BO1" is another format). Empty = any format.
+  const queueOk = (g) => { const q = String(settings.queue || "").trim().toUpperCase();
+    return !q || String(g.queueShortName || "").toUpperCase().startsWith(q); };
   let nextTimer = null, nextNote = "";
   async function scheduleNextGame() {
     if (!settings.autoWatch || nextTimer) return;
@@ -155,7 +159,7 @@
     const pick = async () => {
       const claims = await liveClaims();
       const ok = (await spectateGames()).filter((g) => g.gameId !== here && !claimedByOthers(claims, g.gameId) &&
-        (g.averageElo ?? 0) >= (settings.minElo || 0));
+        (g.averageElo ?? 0) >= (settings.minElo || 0) && queueOk(g));
       const byElo = (a, b) => (b.averageElo ?? 0) - (a.averageElo ?? 0);
       const fresh = ok.filter((g) => (g.currentTurn ?? 99) <= 3).sort(byElo);
       const early = ok.filter((g) => Math.max(g.player1?.lore ?? 0, g.player2?.lore ?? 0) < 10).sort(byElo);
@@ -165,7 +169,7 @@
     nextTimer = setTimeout(async function go() {
       const g = await pick();
       if (!g) {   // nothing good yet: look again in 30 s
-        nextNote = `Auto-watch: no live game at ${settings.minElo}+ yet, checking again in 30 s`;
+        nextNote = `Auto-watch: no live ${settings.queue || ""} game at ${settings.minElo}+ yet, checking again in 30 s`;
         render();
         nextTimer = setTimeout(go, 30000);
         return;
@@ -674,7 +678,8 @@
       <div class="row"><label>Opponent <select id="oppDeck">${deckOptions(settings.oppDeck)}</select></label></div>
       <div class="row"><label title="Watching someone else's game: log both players for the human-opponent model, no advice"><input type="checkbox" id="spectate" ${settings.spectate ? "checked" : ""}> Spectating (log only)</label></div>
       <div class="row"><label title="On a duels.ink spectate page: when the game ends, open the highest-rated live game that has just started"><input type="checkbox" id="autoWatch" ${settings.autoWatch ? "checked" : ""}> Auto-watch top games</label>
-        <label>min rating <input id="minElo" type="number" step="50" min="0" value="${Number(settings.minElo) || 0}" style="width:64px"></label></div>
+        <label>min rating <input id="minElo" type="number" step="50" min="0" value="${Number(settings.minElo) || 0}" style="width:64px"></label>
+        <label title="only games whose duels.ink queue starts with this, e.g. S14 = Core Set 14; empty = any">format <input id="queue" type="text" value="${String(settings.queue ?? "").replace(/"/g, "")}" style="width:48px"></label></div>
       <div class="row"><label><input type="checkbox" id="badges" ${settings.badges ? "checked" : ""}> Keep / put back badges on the cards in my mulligan</label></div>
       <div class="row"><label><input type="checkbox" id="hover" ${settings.hover ? "checked" : ""}> Hover info on cards, decks and discard piles</label></div>
       <div class="row"><label>I am player <select id="me">${["auto", "0", "1"].map((v) => `<option ${String(settings.me) === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>
@@ -718,6 +723,7 @@
       if (!settings.autoWatch && nextTimer) { clearTimeout(nextTimer); nextTimer = null; nextNote = ""; render(); }
     };
     $("minElo").onchange = (e) => { settings.minElo = Number(e.target.value) || 0; saveSettings(); };
+    $("queue").onchange = (e) => { settings.queue = e.target.value.trim(); saveSettings(); };
     $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); };
     $("oppDeck").onchange = (e) => { settings.oppDeck = e.target.value; saveSettings(); requestAdvice(true); };
     $("myDeck").onchange = (e) => { settings.myDeck = e.target.value; saveSettings(); requestAdvice(true); requestFacts(); };

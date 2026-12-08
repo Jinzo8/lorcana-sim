@@ -41,7 +41,7 @@ SCHEMA = "human-game/v1"
 GAME_RE = re.compile(r"/(game|spectate)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})")
 
 # duels.ink action types -> sim action kinds
-KINDS = {"ADD_TO_INK": "ink", "PLAY_CARD": "play", "QUEST": "quest", "CHALLENGE": "challenge",
+KINDS = {"ADD_TO_INK": "ink", "PLAY_CARD": "play", "QUEST": "quest", "CHALLENGE": "challenge", "ATTACK": "challenge",
          "END_TURN": "end", "SING": "sing", "SHIFT": "shift", "BOOST": "boost",
          "ACTIVATE_ABILITY": "ability", "MOVE_TO_LOCATION": "move", "MULLIGAN": "mulligan"}
 
@@ -191,7 +191,7 @@ def action_from_duels(a):
         refs.append(ref)
         names.append(name)
 
-    if kind == "challenge":
+    if kind == "challenge" and (a.get("attackerCardId") or a.get("attackerInstanceId")):
         add(a.get("attackerCardId"), a.get("attackerInstanceId"), a.get("attackerName"))
         add(a.get("defenderCardId"), a.get("defenderInstanceId"), a.get("defenderName"))
     elif kind == "move":
@@ -661,6 +661,75 @@ def build_replay_game(path, sim=True):
     return rec, decisions
 
 
+# --------------------------------------------------------------------------- duels.ink match history
+# The replay downloader saves match-history.json (a list, one entry per game you played) next to the replays.
+# It is the only reliable format label: a replay's roomView.gameFormat says "CoreConstructed" for ranked Set 14
+# games, and queue_name says "Core Set 14 BO1" for older seasons too. It also knows who went first, which the
+# replay's baseSnapshot.firstPlayer gets wrong about half the time.
+def history_queue(h):
+    """match-history entry -> queue label in the spectate list's style: S14-BO1 / S14-BO3 (ranked Core Set 14),
+    S14-QP (quick play Core + Set 14), else duels.ink's queue_id (core-bo1, infinity-bo1, ...) or None."""
+    season, q = h.get("season_name") or "", h.get("queue_id") or ""
+    if q == "quick-play-core-set14":
+        return "S14-QP"
+    if "Set 14" in season and "infinity" not in (season + q).lower():
+        return "S14-" + str(h.get("match_format") or "bo1").upper()
+    return q or None
+
+
+def load_history(folder):
+    """{replay file name or game id: entry} from every match-history.json under folder."""
+    out = {}
+    for path in glob.glob(os.path.join(folder, "**", "match-history.json"), recursive=True):
+        try:
+            with open(path, encoding="utf-8") as f:
+                entries = json.load(f)
+        except (OSError, ValueError) as e:
+            print(f"skipped {path}: {e}", file=sys.stderr)
+            continue
+        for h in entries if isinstance(entries, list) else []:
+            if not isinstance(h, dict) or not h.get("game_id"):
+                continue
+            if h.get("replay_filename"):
+                out[h["replay_filename"]] = h
+            out.setdefault(h["game_id"], h)
+    return out
+
+
+def history_for(history, path, gid=None):
+    name = os.path.basename(path)
+    return history.get(name) or history.get(gid or name.split("_p")[0])
+
+
+def apply_history(rec, h):
+    """Fill a replay record's format, first player, ratings and own deck from its match-history entry."""
+    me = (h.get("your_player") or 0) - 1
+    rec["queue"] = history_queue(h)
+    rec["ranked"] = h.get("ranked")
+    if me not in (0, 1):
+        return rec
+    opp = 1 - me
+    for p in (0, 1):
+        rec["players"][p]["focus"] = rec["players"][p]["me"] = p == me
+    if isinstance(h.get("went_first"), bool):
+        rec["first"] = me if h["went_first"] else opp
+    rec["players"][me]["rating"] = h.get("mmr_before")
+    rec["players"][opp]["rating"] = h.get("opp_mmr_before")
+    rec["players"][me]["colors"] = h.get("your_deck_colors")
+    rec["players"][opp]["colors"] = h.get("opp_deck_colors")
+    if h.get("your_decklist"):
+        rec["players"][me]["decklist"] = {c["cardId"]: c.get("count", 1) for c in h["your_decklist"] if c.get("cardId")}
+    r = [x for x in (h.get("mmr_before"), h.get("opp_mmr_before")) if isinstance(x, (int, float))]
+    rec["average_elo"] = round(sum(r) / 2) if len(r) == 2 else None
+    rec["history"] = {k: h.get(k) for k in ("queue_id", "season_name", "match_format", "mode", "result",
+                                             "end_reason", "went_first", "your_player", "turns")}
+    return rec
+
+
+def queue_ok(queue, prefix):
+    return not prefix or str(queue or "").upper().startswith(prefix.upper())
+
+
 # --------------------------------------------------------------------------- report
 def report(games, decisions):
     from lorcana.cards import CARDS
@@ -673,6 +742,8 @@ def report(games, decisions):
     L.append(f"{n} games ({', '.join(f'{v} {k}' for k, v in sorted(by_pov.items()))}), "
              f"{len(complete)} complete (from turn 1 or 2 to a result), {len(decisions)} moves.")
     exact = [d for d in decisions if d["action"]["source"] in ("duels", "replay")]
+    L.append("Formats: " + ", ".join(f"{k or 'unknown'} {v}" for k, v in
+                                     Counter(g.get("queue") for g in games).most_common()) + ".")
     L.append(f"{len(exact)} moves are exact (duels.ink logged them); {len(decisions) - len(exact)} were worked out "
              "from snapshot diffs.")
     L.append("")
@@ -764,6 +835,9 @@ def main():
     ap.add_argument("--replays", default="data/replays", help="folder of duels.ink .replay.gz / .json files")
     ap.add_argument("--out", default="data/human")
     ap.add_argument("--no-sim", action="store_true", help="skip the sim check")
+    ap.add_argument("--queue", default="", help="keep only games whose duels.ink queue starts with this, e.g. S14 "
+                    "(Core Set 14: S14-BO1, S14-BO3, S14-QP quick play). Replays get their format from match-history.json. "
+                    "Games with no known format are dropped too. Default: all games")
     args = ap.parse_args()
     games, decisions = [], []
     live = group_live(glob.glob(os.path.join(args.live, "*.jsonl")))
@@ -772,10 +846,25 @@ def main():
         if rec:
             games.append(rec)
             decisions += ds
-    for path in sorted(glob.glob(os.path.join(args.replays, "*.replay.gz")) +
-                       glob.glob(os.path.join(args.replays, "*.json"))):
+    history = load_history(args.replays)
+    paths = sorted(set(glob.glob(os.path.join(args.replays, "**", "*.replay.gz"), recursive=True) +
+                       glob.glob(os.path.join(args.replays, "*.json"))))
+    skipped = Counter()
+    for path in paths:
+        name = os.path.basename(path)
+        if name == "match-history.json":
+            continue
+        if re.search(r"_p[3-9]\.replay\.gz$", name):   # not a 2-player game
+            skipped["not 2-player"] += 1
+            continue
+        h = history_for(history, path)
+        if args.queue and not queue_ok(h and history_queue(h), args.queue):
+            skipped["other or unknown format"] += 1
+            continue
         try:
             rec, ds = build_replay_game(path, sim=not args.no_sim)
+            if h:
+                apply_history(rec, h)
         except Exception as e:
             print(f"skipped {path}: {type(e).__name__}: {e}", file=sys.stderr)
             continue
@@ -784,6 +873,14 @@ def main():
         decisions = [d for d in decisions if d["game_id"] != rec["game_id"]]
         games.append(rec)
         decisions += ds
+    if skipped:
+        print("replays skipped: " + ", ".join(f"{v} {k}" for k, v in skipped.items()), file=sys.stderr)
+    if args.queue:
+        keep = {g["game_id"] for g in games if queue_ok(g.get("queue"), args.queue)}
+        print(f"--queue {args.queue}: kept {len(keep)} of {len(games)} games "
+              f"({sum(1 for g in games if not g.get('queue'))} have no known queue)", file=sys.stderr)
+        games = [g for g in games if g["game_id"] in keep]
+        decisions = [d for d in decisions if d["game_id"] in keep]
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "games.jsonl"), "w", encoding="utf-8") as f:
         for g in games:
