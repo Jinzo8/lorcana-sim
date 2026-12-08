@@ -70,6 +70,7 @@ class PlayerState:
     ink_log: list = field(default_factory=list)     # (turn, def_id, hand size before inking) per ink from hand
     skipped_ink_last: bool = False   # last turn ended without inking although the hand was not empty
     mulligan_n: int = -1             # cards put back when altering the opening hand (public count), -1 = not yet
+    turn_stats: list = field(default_factory=list)  # per finished turn: (quests, challenges, characters played, ink left)
     # this-turn counters for card conditions (generic.py)
     played_types: dict = field(default_factory=dict)    # "character"/"action"/"song"/"item"/"location"/"cls:X" -> n
     type_discounts: dict = field(default_factory=dict)  # "item"/"action"/... -> ink off the next one
@@ -88,6 +89,7 @@ class PlayerState:
         q.known_hand, q.unspent_last = set(self.known_hand), self.unspent_last
         q.revealed_ink, q.ink_log = set(self.revealed_ink), list(self.ink_log)
         q.skipped_ink_last, q.mulligan_n = self.skipped_ink_last, self.mulligan_n
+        q.turn_stats = self.turn_stats   # append-only history: shared between copies, copied on write below
         q.played_types, q.type_discounts = dict(self.played_types), dict(self.type_discounts)
         q.quested_turn, q.challenged_turn = self.quested_turn, self.challenged_turn
         return q
@@ -556,6 +558,8 @@ class Game:
             self.players[p].missed_ink += 1
         self.players[p].unspent_last = self.ink_available(p)
         self.players[p].skipped_ink_last = not self.players[p].inked and bool(self.players[p].hand)
+        pl_ = self.players[p]
+        pl_.turn_stats = pl_.turn_stats + [(pl_.quested_turn, pl_.challenged_turn, pl_.chars_played, pl_.unspent_last)]
         end_of_turn(self, p)
         generic = _G
         generic.end_of_turn(self, p)
