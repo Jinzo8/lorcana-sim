@@ -236,3 +236,36 @@ playout quests are weighted by the lore they gain (`quest_lore`), and 0-lore que
 
 Old Megatron: `{"ai":"megatron","kw":{"ink_cap":null,"quest_lore":false,"hand_w":0,"zero_quest":true}}`. Results: `results/megatron-fix/`.
 Per-turn lessons script (hand, board, board lore, ink snapshots): `python analysis/timeline_lessons.py results/series-v2`.
+
+## Phase 1 testing tools (2026-12-08): decide faster, test wider
+
+From the AI improvement plan (research doc: https://claude.ai/artifact/9vaDXDBx5MwBek2uxuPGb9). Three tools that
+make each AI experiment cheaper and harder to fool, plus a small speed-up.
+
+**Sequential test (SPRT) in `h2h_all.py`.** `python h2h_all.py NEW OLD --sprt 0,3 --games 3000` plays paired blocks
+and stops as soon as the evidence picks between "NEW scores 50%" (no gain) and "NEW scores 53%" (+3 points), with 5%
+error rates (`--alpha`, `--beta`). It checks once per full rotation of deck pairings (36 blocks = 144 games with 8
+decks), so every decision rests on the same matchup mix. Simulated on blocks with the look-ahead AI's measured spread
+(`tools/sprt_check.py`):
+
+| True edge of NEW | Accepted | Average games | Fixed-size test with the same error rates |
+| --- | --- | --- | --- |
+| -1 point | 0.5% | 559 | 1,360 |
+| 0 | 3.2% | 841 | 1,360 |
+| +1.5 | 41% | 1,366 | 1,360 |
+| +3 | 94% | 880 | 1,360 |
+| +5 | 99.8% | 435 | 1,360 |
+
+**Position test bank (`tools/position_bank.py`).** Real decisions from Optimus self-play, each candidate move labelled
+by a deep search (12 re-dealt hands, one extra turn) as a chance to win. `score NEW OLD` has both AIs pick a move in
+every saved position and reports regret (win-% points lost per decision vs the teacher's best move), with a paired
+comparison. A screen in minutes before a head-to-head; it rewards thinking like Optimus, so confirm gains with `--sprt`.
+
+**League (`tools/league.py`).** A pool of AI versions (current Optimus, round 0 Optimus, current and pre-fix Megatron,
+greedy), paired games between every pair, and one Bradley-Terry rating each (Elo scale, greedy = 0, bootstrap
+intervals over blocks). `add NAME CONFIG` then `play --player NAME` rates a new version against everything.
+Games: `results/league/games.jsonl`.
+
+**Faster evaluation.** `evaluate()` now hands the lore values, willpower and attacker lists it already computed to the
+learned model's features instead of computing them again. Same games, move for move (checked on 4 seeded
+games), about 9% less time per Optimus game (6 games: 84.8 s vs 93.4 s).
