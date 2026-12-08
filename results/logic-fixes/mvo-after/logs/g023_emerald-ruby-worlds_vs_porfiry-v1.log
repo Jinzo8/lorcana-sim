@@ -43,9 +43,9 @@ T5 P0:   [board P0]
 T5 P0:   [state P1] lore 0, ink 2, hand 5, deck 51
 T5 P0:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]
 T5 P0:   [hand] Strike a Good Match (2i); Strike a Good Match (2i); Strike a Good Match (2i); Strike a Good Match (2i); Olaf - Snowman of Action (9i); Prince Phillip - Vanquisher of Foes (9i)
-T5 P0: inks Prince Phillip - Vanquisher of Foes
+T5 P0: inks Strike a Good Match
 T5 P0: plays Strike a Good Match for 2
-T5 P0:   discards Strike a Good Match
+T5 P0:   discards Prince Phillip - Vanquisher of Foes
 T5 P0:   [left] 
 T5 P0:   [end] unspent ink 1/3, inked=True, hand 5, inkable in hand 5
 T6 P1:   [state P1] lore 0, ink 2, hand 6, deck 50
@@ -63,171 +63,289 @@ T7 P0:   [board P0]
 T7 P0:   [state P1] lore 1, ink 3, hand 4, deck 50
 T7 P0:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]
 T7 P0:   [hand] Strike a Good Match (2i); Strike a Good Match (2i); Olaf - Snowman of Action (9i); The Torn Corner (3i); Max Goof - Karaoke Star (3i); Inner Strength (1i)
+T7 P0: plays Max Goof - Karaoke Star for 3
+T7 P0:   discards Strike a Good Match, draws 2
 T7 P0: inks The Torn Corner
-T7 P0: plays Strike a Good Match for 2
-T7 P0:   discards Malicious, Mean, and Scary
-T7 P0: plays Strike a Good Match for 2
-T7 P0:   discards The Torn Corner
+T7 P0: plays Inner Strength for 1
+T7 P0:   Inner Strength: effect
 T7 P0:   [left] 
 T7 P0:   [end] unspent ink 0/4, inked=True, hand 5, inkable in hand 5
 T8 P1:   [state P1] lore 1, ink 3, hand 5, deck 49
 T8 P1:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]
-T8 P1:   [state P0] lore 0, ink 4, hand 5, deck 44
-T8 P1:   [board P0] 
+T8 P1:   [state P0] lore 0, ink 4, hand 5, deck 45
+T8 P1:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L1]
 T8 P1:   [hand] Hamm - Piggy Bank (2i); Judy Hopps - On the Case (3i); Hamm - Piggy Bank (2i); Elisa Maza - Hardworking Detective (4i); Judy Hopps - Lead Detective (6i)
 T8 P1: inks Hamm - Piggy Bank
-T8 P1: shifts Judy Hopps - Lead Detective onto Judy Hopps - On the Case for 4
-T8 P1: quests with Judy Hopps - Lead Detective (+2, now 3)
-T8 P1: quests with Hamm - Piggy Bank (+1, now 4)
+T8 P1: plays Elisa Maza - Hardworking Detective for 4
+T8 P1:   P0 discards Malicious, Mean, and Scary
+T8 P1: quests with Judy Hopps - On the Case (+1, now 2)
+T8 P1: quests with Hamm - Piggy Bank (+1, now 3)
 T8 P1:   [left] 
 T8 P1:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 3
-T9 P0:   [state P0] lore 0, ink 4, hand 6, deck 43
-T9 P0:   [board P0] 
-T9 P0:   [state P1] lore 4, ink 4, hand 3, deck 49
-T9 P0:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex
-T9 P0:   [hand] Olaf - Snowman of Action (9i); Max Goof - Karaoke Star (3i); Inner Strength (1i); Retro Evolution Device (3i); Inner Strength (1i); Prince Phillip - Vanquisher of Foes (9i)
-T9 P0: inks Retro Evolution Device
-T9 P0: plays Inner Strength for 1
-T9 P0:   Inner Strength: effect
-T9 P0: plays Improvise for 1
-T9 P0:   Improvise: effect
-T9 P0: plays Olaf - Snowman of Action for 1
+T9 P0:   [state P0] lore 0, ink 4, hand 5, deck 44
+T9 P0:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L1]
+T9 P0:   [state P1] lore 3, ink 4, hand 3, deck 49
+T9 P0:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]
+T9 P0:   [hand] Strike a Good Match (2i); Olaf - Snowman of Action (9i); The Torn Corner (3i); Retro Evolution Device (3i); Inner Strength (1i)
+T9 P0: sings Strike a Good Match with Max Goof - Karaoke Star
+T9 P0:   discards Inner Strength
+T9 P0: plays Olaf - Snowman of Action for 2
 T9 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
-T9 P0: plays Inner Strength for 1
-T9 P0:   Inner Strength: effect
+T9 P0: inks Improvise
+T9 P0: plays The Torn Corner for 3
 T9 P0:   [left] 
-T9 P0:   [end] unspent ink 1/5, inked=True, hand 4, inkable in hand 3
-T10 P1:   [state P1] lore 2, ink 4, hand 4, deck 48
-T10 P1:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
-T10 P1:   [state P0] lore 0, ink 5, hand 4, deck 40
-T10 P1:   [board P0] Olaf - Snowman of Action [4/4-0dmg L2]
-T10 P1:   [hand] Judy Hopps - On the Case (3i); Hamm - Piggy Bank (2i); Elisa Maza - Hardworking Detective (4i); Judy Hopps - Helpful Officer (1i)
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 2, inkable in hand 2
+T10 P1:   [state P1] lore 1, ink 4, hand 4, deck 48
+T10 P1:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]
+T10 P1:   [state P0] lore 0, ink 5, hand 2, deck 42
+T10 P1:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L1]*ex; Olaf - Snowman of Action [4/4-0dmg L2]; The Torn Corner (item)
+T10 P1:   [hand] Judy Hopps - On the Case (3i); Hamm - Piggy Bank (2i); Judy Hopps - Lead Detective (6i); Judy Hopps - Helpful Officer (1i)
 T10 P1: inks Judy Hopps - Helpful Officer
-T10 P1: plays Elisa Maza - Hardworking Detective for 4
-T10 P1:   P0 discards Another Tale to Spin
-T10 P1: Hamm - Piggy Bank: LOOSE CHANGE
-T10 P1: quests with Judy Hopps - Lead Detective (+2, now 4)
-T10 P1: plays Hamm - Piggy Bank for 1
+T10 P1: Judy Hopps - On the Case challenges Max Goof - Karaoke Star: deals 4, takes 1
+T10 P1: Max Goof - Karaoke Star is banished
+T10 P1: plays Judy Hopps - On the Case for 3
+T10 P1: quests with Elisa Maza - Hardworking Detective (+1, now 2)
+T10 P1: plays Hamm - Piggy Bank for 2
+T10 P1: quests with Hamm - Piggy Bank (+1, now 3)
 T10 P1:   [left] 
 T10 P1:   [end] unspent ink 0/5, inked=True, hand 1, inkable in hand 1
-T11 P0:   [state P0] lore 0, ink 5, hand 4, deck 39
-T11 P0:   [board P0] Olaf - Snowman of Action [4/4-0dmg L2]
-T11 P0:   [state P1] lore 4, ink 5, hand 1, deck 48
-T11 P0:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Hamm - Piggy Bank [2/3-0dmg L1]
-T11 P0:   [hand] Max Goof - Karaoke Star (3i); Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Tod - Clever Fox (3i)
+T11 P0:   [state P0] lore 0, ink 5, hand 3, deck 41
+T11 P0:   [board P0] Olaf - Snowman of Action [4/4-0dmg L2]; The Torn Corner (item)
+T11 P0:   [state P1] lore 3, ink 5, hand 1, deck 48
+T11 P0:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]*ex; Judy Hopps - On the Case [4/3-1dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]; Hamm - Piggy Bank [2/3-0dmg L1]
+T11 P0:   [hand] Retro Evolution Device (3i); Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10)
+T11 P0: plays Retro Evolution Device for 3
 T11 P0: inks Prince Phillip - Vanquisher of Foes
-T11 P0: Olaf - Snowman of Action challenges Judy Hopps - Lead Detective: deals 4, takes 6
+T11 P0: Olaf - Snowman of Action challenges Elisa Maza - Hardworking Detective: deals 4, takes 3
+T11 P0: Elisa Maza - Hardworking Detective is banished
+T11 P0: Retro Evolution Device: TURN INTO DINOSAUR
+T11 P0:   Retro Evolution Device: TURN INTO DINOSAUR
 T11 P0: Olaf - Snowman of Action is banished
-T11 P0: Judy Hopps - Lead Detective is banished
-T11 P0: plays Max Goof - Karaoke Star for 3
-T11 P0: plays Tod - Clever Fox for 3
-T11 P0:   discards The Leviathan - Guardian of Atlantis
+T11 P0:   P0 plays The Leviathan - Guardian of Atlantis for free
+T11 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T11 P0: The Torn Corner: Fond Memories
+T11 P0:   The Torn Corner: Fond Memories
 T11 P0:   [left] 
-T11 P0:   [end] unspent ink 0/6, inked=True, hand 2, inkable in hand 2
-T12 P1:   [state P1] lore 4, ink 5, hand 2, deck 47
-T12 P1:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Hamm - Piggy Bank [2/3-0dmg L1]
-T12 P1:   [state P0] lore 0, ink 6, hand 2, deck 37
-T12 P1:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L4]; Tod - Clever Fox [1/2-0dmg L1]
-T12 P1:   [hand] Judy Hopps - On the Case (3i); Fangmeyer - Icy Officer (5)
+T11 P0:   [end] unspent ink 1/6, inked=True, hand 1, inkable in hand 1
+T12 P1:   [state P1] lore 3, ink 5, hand 2, deck 47
+T12 P1:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]; Judy Hopps - On the Case [4/3-1dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]; Hamm - Piggy Bank [2/3-0dmg L1]
+T12 P1:   [state P0] lore 0, ink 6, hand 1, deck 40
+T12 P1:   [board P0] The Torn Corner (item)*ex; Retro Evolution Device (item)*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T12 P1:   [hand] Judy Hopps - Lead Detective (6i); Fangmeyer - Icy Officer (5)
+T12 P1: inks Judy Hopps - Lead Detective
 T12 P1: plays Fangmeyer - Icy Officer for 5
-T12 P1:   returns Judy Hopps - Lead Detective to hand
-T12 P1: inks Judy Hopps - On the Case
+T12 P1:   returns Elisa Maza - Hardworking Detective to hand
+T12 P1: quests with Hamm - Piggy Bank (+1, now 4)
 T12 P1: quests with Hamm - Piggy Bank (+1, now 5)
-T12 P1: quests with Elisa Maza - Hardworking Detective (+1, now 6)
-T12 P1: quests with Hamm - Piggy Bank (+1, now 7)
+T12 P1: quests with Judy Hopps - On the Case (+1, now 6)
+T12 P1: quests with Judy Hopps - On the Case (+1, now 7)
 T12 P1:   [left] 
 T12 P1:   [end] unspent ink 1/6, inked=True, hand 1, inkable in hand 1
-T13 P0:   [state P0] lore 0, ink 6, hand 3, deck 36
-T13 P0:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L4]; Tod - Clever Fox [1/2-0dmg L1]
+T13 P0:   [state P0] lore 0, ink 6, hand 2, deck 39
+T13 P0:   [board P0] The Torn Corner (item); Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
 T13 P0:   [state P1] lore 7, ink 6, hand 1, deck 47
-T13 P0:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]*ex; Hamm - Piggy Bank [2/3-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
-T13 P0:   [hand] Improvise (1i); Improvise (1i); Retro Evolution Device (3i)
-T13 P0: quests with Tod - Clever Fox (+1, now 1)
-T13 P0: plays Improvise for 1
-T13 P0:   Improvise: effect
-T13 P0: inks Retro Evolution Device
-T13 P0: plays Improvise for 1
-T13 P0:   Improvise: effect
-T13 P0: plays Roller Bob - Sid's Toy for 3
+T13 P0:   [board P1] Hamm - Piggy Bank [2/3-0dmg L1]*ex; Judy Hopps - On the Case [4/3-1dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]*ex; Hamm - Piggy Bank [2/3-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T13 P0:   [hand] Another Tale to Spin (2i); Tod - Clever Fox (3i)
+T13 P0: plays Another Tale to Spin for 2
+T13 P0:   Another Tale to Spin: effect
+T13 P0: inks Improvise
+T13 P0: plays Tod - Clever Fox for 3
+T13 P0:   discards Improvise
+T13 P0: The Torn Corner: Fond Memories
+T13 P0:   The Torn Corner: Fond Memories
+T13 P0: Retro Evolution Device: TURN INTO DINOSAUR
+T13 P0:   Retro Evolution Device: TURN INTO DINOSAUR
+T13 P0: Tod - Clever Fox is banished
+T13 P0:   P0 plays Roller Bob - Sid's Toy for free
 T13 P0:   Roller Bob - Sid's Toy: TIME TO MOVE
+T13 P0: The Leviathan - Guardian of Atlantis challenges Judy Hopps - On the Case: deals 10, takes 4
+T13 P0: Judy Hopps - On the Case is banished
 T13 P0: Roller Bob - Sid's Toy challenges Hamm - Piggy Bank: deals 4, takes 2
 T13 P0: Hamm - Piggy Bank is banished
-T13 P0: quests with Max Goof - Karaoke Star (+4, now 5)
 T13 P0:   [left] 
-T13 P0:   [end] unspent ink 2/7, inked=True, hand 1, inkable in hand 1
+T13 P0:   [end] unspent ink 1/7, inked=True, hand 1, inkable in hand 1
 T14 P1:   [state P1] lore 7, ink 6, hand 2, deck 46
-T14 P1:   [board P1] Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Hamm - Piggy Bank [2/3-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
-T14 P1:   [state P0] lore 5, ink 7, hand 1, deck 36
-T14 P1:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L4]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Roller Bob - Sid's Toy [4/3-2dmg L1]*ex
-T14 P1:   [hand] Judy Hopps - Lead Detective (6i); The Horseman Strikes! (3i)
-T14 P1: Hamm - Piggy Bank challenges Tod - Clever Fox: deals 2, takes 1
-T14 P1: Tod - Clever Fox is banished
-T14 P1: Elisa Maza - Hardworking Detective challenges Max Goof - Karaoke Star: deals 3, takes 1
-T14 P1: Max Goof - Karaoke Star is banished
-T14 P1: plays Judy Hopps - Lead Detective for 6
-T14 P1: Fangmeyer - Icy Officer challenges Roller Bob - Sid's Toy: deals 4, takes 2
-T14 P1: Roller Bob - Sid's Toy is banished
-T14 P1:   [left] ink:The Horseman Strikes!
+T14 P1:   [board P1] Judy Hopps - On the Case [4/3-1dmg L1]; Hamm - Piggy Bank [2/3-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T14 P1:   [state P0] lore 0, ink 7, hand 1, deck 37
+T14 P1:   [board P0] The Torn Corner (item)*ex; Retro Evolution Device (item)*ex; The Leviathan - Guardian of Atlantis [10/10-4dmg L3]*ex; Roller Bob - Sid's Toy [4/3-2dmg L1]*ex
+T14 P1:   [hand] Elisa Maza - Hardworking Detective (4i); The Horseman Strikes! (3i)
+T14 P1: Judy Hopps - On the Case challenges The Leviathan - Guardian of Atlantis: deals 4, takes 10
+T14 P1: Judy Hopps - On the Case is banished
+T14 P1: Hamm - Piggy Bank challenges The Leviathan - Guardian of Atlantis: deals 2, takes 10
+T14 P1: The Leviathan - Guardian of Atlantis is banished
+T14 P1: Hamm - Piggy Bank is banished
+T14 P1: plays Elisa Maza - Hardworking Detective for 4
+T14 P1:   P0 discards Retro Evolution Device
+T14 P1: plays The Horseman Strikes! for 3
+T14 P1:   [left] challenge:Fangmeyer - Icy Officer; ink:Besties, Assemble!; quest:Fangmeyer - Icy Officer
 T14 P1:   [end] unspent ink 0/6, inked=False, hand 1, inkable in hand 1
-T15 P0:   [state P0] lore 5, ink 7, hand 2, deck 35
-T15 P0:   [board P0] 
-T15 P0:   [state P1] lore 7, ink 6, hand 1, deck 46
-T15 P0:   [board P1] Elisa Maza - Hardworking Detective [3/4-1dmg L1]*ex; Hamm - Piggy Bank [2/3-1dmg L1]*ex; Fangmeyer - Icy Officer [4/4-2dmg L2]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]
-T15 P0:   [hand] Malicious, Mean, and Scary (3i); Olaf - Snowman of Action (9i)
+T15 P0:   [state P0] lore 0, ink 7, hand 1, deck 36
+T15 P0:   [board P0] The Torn Corner (item); Retro Evolution Device (item); Roller Bob - Sid's Toy [4/3-2dmg L1]
+T15 P0:   [state P1] lore 7, ink 6, hand 1, deck 45
+T15 P0:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]
+T15 P0:   [hand] Malicious, Mean, and Scary (3i)
 T15 P0: inks Malicious, Mean, and Scary
+T15 P0: quests with Roller Bob - Sid's Toy (+1, now 1)
+T15 P0: The Torn Corner: Fond Memories
+T15 P0:   The Torn Corner: Fond Memories
 T15 P0: plays Olaf - Snowman of Action for 0
 T15 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
 T15 P0:   [left] 
 T15 P0:   [end] unspent ink 8/8, inked=True, hand 0, inkable in hand 0
-T16 P1:   [state P1] lore 5, ink 6, hand 2, deck 45
-T16 P1:   [board P1] Elisa Maza - Hardworking Detective [3/4-1dmg L1]; Hamm - Piggy Bank [2/3-1dmg L1]; Fangmeyer - Icy Officer [4/4-2dmg L2]; Judy Hopps - Lead Detective [6/4-0dmg L2]
-T16 P1:   [state P0] lore 5, ink 8, hand 0, deck 35
-T16 P1:   [board P0] Olaf - Snowman of Action [4/4-0dmg L2]
-T16 P1:   [hand] The Horseman Strikes! (3i); Besties, Assemble! (1i)
+T16 P1:   [state P1] lore 5, ink 6, hand 2, deck 44
+T16 P1:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]
+T16 P1:   [state P0] lore 1, ink 8, hand 0, deck 35
+T16 P1:   [board P0] The Torn Corner (item)*ex; Retro Evolution Device (item); Roller Bob - Sid's Toy [4/3-2dmg L1]*ex; Olaf - Snowman of Action [4/4-0dmg L2]
+T16 P1:   [hand] Besties, Assemble! (1i); Fangmeyer - Icy Officer (5)
+T16 P1: plays Fangmeyer - Icy Officer for 5
+T16 P1:   returns Judy Hopps - On the Case to hand
 T16 P1: plays Besties, Assemble! for 1
-T16 P1: plays The Horseman Strikes! for 3
-T16 P1: quests with Hamm - Piggy Bank (+1, now 6)
-T16 P1: quests with Elisa Maza - Hardworking Detective (+1, now 7)
-T16 P1: quests with Fangmeyer - Icy Officer (+2, now 9)
-T16 P1: quests with Judy Hopps - Lead Detective (+2, now 11)
-T16 P1:   [left] ink:Judy Hopps - Always Vigilant; ink:Judy Hopps - Lead Detective; shift:Judy Hopps - Always Vigilant
-T16 P1:   [end] unspent ink 2/6, inked=False, hand 2, inkable in hand 2
-T17 P0:   [state P0] lore 5, ink 8, hand 1, deck 34
-T17 P0:   [board P0] Olaf - Snowman of Action [4/4-0dmg L2]
-T17 P0:   [state P1] lore 11, ink 6, hand 2, deck 43
-T17 P0:   [board P1] Elisa Maza - Hardworking Detective [3/4-1dmg L1]*ex; Hamm - Piggy Bank [2/3-1dmg L1]*ex; Fangmeyer - Icy Officer [4/4-2dmg L2]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex
+T16 P1: Elisa Maza - Hardworking Detective challenges Roller Bob - Sid's Toy: deals 3, takes 4
+T16 P1: Roller Bob - Sid's Toy is banished
+T16 P1: Elisa Maza - Hardworking Detective is banished
+T16 P1: quests with Fangmeyer - Icy Officer (+2, now 7)
+T16 P1:   [left] ink:Judy Hopps - Lead Detective; ink:Judy Hopps - On the Case
+T16 P1:   [end] unspent ink 0/6, inked=False, hand 2, inkable in hand 2
+T17 P0:   [state P0] lore 1, ink 8, hand 1, deck 34
+T17 P0:   [board P0] The Torn Corner (item); Retro Evolution Device (item); Olaf - Snowman of Action [4/4-0dmg L2]
+T17 P0:   [state P1] lore 7, ink 6, hand 2, deck 43
+T17 P0:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
 T17 P0:   [hand] The Torn Corner (3i)
-T17 P0: Olaf - Snowman of Action challenges Elisa Maza - Hardworking Detective: deals 4, takes 3
-T17 P0: Elisa Maza - Hardworking Detective is banished
-T17 P0:   [left] ink:The Torn Corner; play:The Torn Corner
-T17 P0:   [end] unspent ink 8/8, inked=False, hand 1, inkable in hand 1
-T18 P1:   [state P1] lore 11, ink 6, hand 3, deck 42
-T18 P1:   [board P1] Hamm - Piggy Bank [2/3-1dmg L1]; Fangmeyer - Icy Officer [4/4-2dmg L2]; Judy Hopps - Lead Detective [6/4-0dmg L2]
-T18 P1:   [state P0] lore 5, ink 8, hand 1, deck 34
-T18 P1:   [board P0] Olaf - Snowman of Action [4/4-3dmg L2]*ex
-T18 P1:   [hand] Judy Hopps - Lead Detective (6i); Judy Hopps - Always Vigilant (4i); Gaston - Superior Archer (5i)
-T18 P1: Hamm - Piggy Bank challenges Olaf - Snowman of Action: deals 2, takes 4
-T18 P1: Olaf - Snowman of Action is banished
-T18 P1: Hamm - Piggy Bank is banished
-T18 P1: plays Judy Hopps - Lead Detective for 6
-T18 P1: quests with Judy Hopps - Lead Detective (+2, now 13)
-T18 P1: quests with Fangmeyer - Icy Officer (+2, now 15)
-T18 P1:   [left] ink:Gaston - Superior Archer; ink:Judy Hopps - Always Vigilant
-T18 P1:   [end] unspent ink 0/6, inked=False, hand 2, inkable in hand 2
-T19 P0:   [state P0] lore 5, ink 8, hand 2, deck 33
-T19 P0:   [board P0] 
-T19 P0:   [state P1] lore 15, ink 6, hand 2, deck 42
-T19 P0:   [board P1] Fangmeyer - Icy Officer [4/4-2dmg L2]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]
-T19 P0:   [hand] The Torn Corner (3i); The Leviathan - Guardian of Atlantis (10)
-T19 P0: inks The Torn Corner
+T17 P0: plays The Torn Corner for 3
+T17 P0: The Torn Corner: Fond Memories
+T17 P0:   The Torn Corner: Fond Memories
+T17 P0: quests with Olaf - Snowman of Action (+2, now 3)
+T17 P0: The Torn Corner: Fond Memories
+T17 P0:   The Torn Corner: Fond Memories
+T17 P0: plays Rivera Family Photo for 1
+T17 P0: Rivera Family Photo: Honor the Past
+T17 P0:   Rivera Family Photo: Honor the Past
+T17 P0:   The Torn Corner: Mend the Photo
+T17 P0:   P0 plays The Torn Corner for free
+T17 P0: Retro Evolution Device: TURN INTO DINOSAUR
+T17 P0:   Retro Evolution Device: TURN INTO DINOSAUR
+T17 P0: Olaf - Snowman of Action is banished
+T17 P0:   P0 plays The Leviathan - Guardian of Atlantis for free
+T17 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T17 P0: Fangmeyer - Icy Officer is banished
+T17 P0: Fangmeyer - Icy Officer is banished
+T17 P0: The Torn Corner: Fond Memories
+T17 P0:   The Torn Corner: Fond Memories
+T17 P0: inks Prince Phillip - Vanquisher of Foes
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 1/9, inked=True, hand 0, inkable in hand 0
+T18 P1:   [state P1] lore 7, ink 6, hand 3, deck 42
+T18 P1:   [board P1] 
+T18 P1:   [state P0] lore 3, ink 9, hand 0, deck 29
+T18 P1:   [board P0] The Torn Corner (item)*ex; Retro Evolution Device (item)*ex; The Torn Corner (item)*ex; Rivera Family Photo (item)*ex; The Torn Corner (item)*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T18 P1:   [hand] Judy Hopps - On the Case (3i); Judy Hopps - Lead Detective (6i); Gaston - Superior Archer (5i)
+T18 P1: plays Gaston - Superior Archer for 5
+T18 P1: The Leviathan - Guardian of Atlantis is banished
+T18 P1:   [left] ink:Judy Hopps - Lead Detective; ink:Judy Hopps - On the Case
+T18 P1:   [end] unspent ink 1/6, inked=False, hand 2, inkable in hand 2
+T19 P0:   [state P0] lore 3, ink 9, hand 1, deck 28
+T19 P0:   [board P0] The Torn Corner (item); Retro Evolution Device (item); The Torn Corner (item); Rivera Family Photo (item); The Torn Corner (item)
+T19 P0:   [state P1] lore 7, ink 6, hand 2, deck 42
+T19 P0:   [board P1] Gaston - Superior Archer [3/4-0dmg L1]
+T19 P0:   [hand] Retro Evolution Device (3i)
+T19 P0: inks Retro Evolution Device
+T19 P0: The Torn Corner: Fond Memories
+T19 P0:   The Torn Corner: Fond Memories
+T19 P0: The Torn Corner: Fond Memories
+T19 P0:   The Torn Corner: Fond Memories
+T19 P0: The Torn Corner: Fond Memories
+T19 P0:   The Torn Corner: Fond Memories
+T19 P0: Rivera Family Photo: Honor the Past
+T19 P0:   Rivera Family Photo: Honor the Past
+T19 P0: plays Roller Bob - Sid's Toy for 3
+T19 P0:   Roller Bob - Sid's Toy: TIME TO MOVE
+T19 P0: plays Max Goof - Karaoke Star for 3
 T19 P0:   [left] 
-T19 P0:   [end] unspent ink 9/9, inked=True, hand 1, inkable in hand 0
-T20 P1:   [state P1] lore 15, ink 6, hand 3, deck 41
-T20 P1:   [board P1] Fangmeyer - Icy Officer [4/4-2dmg L2]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Lead Detective [6/4-0dmg L2]
-T20 P1:   [state P0] lore 5, ink 9, hand 1, deck 33
-T20 P1:   [board P0] 
-T20 P1:   [hand] Judy Hopps - Always Vigilant (4i); Gaston - Superior Archer (5i); Higgins - Undercover Officer (1i)
-T20 P1: quests with Fangmeyer - Icy Officer (+2, now 17)
-T20 P1: quests with Judy Hopps - Lead Detective (+2, now 19)
-T20 P1: quests with Judy Hopps - Lead Detective (+2, now 21)
-T20 P1: GAME OVER: P1 wins
+T19 P0:   [end] unspent ink 0/10, inked=True, hand 1, inkable in hand 0
+T20 P1:   [state P1] lore 7, ink 6, hand 3, deck 41
+T20 P1:   [board P1] Gaston - Superior Archer [3/4-0dmg L1]
+T20 P1:   [state P0] lore 4, ink 10, hand 1, deck 27
+T20 P1:   [board P0] The Torn Corner (item)*ex; Retro Evolution Device (item); The Torn Corner (item)*ex; Rivera Family Photo (item)*ex; The Torn Corner (item)*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L4]
+T20 P1:   [hand] Judy Hopps - On the Case (3i); Judy Hopps - Lead Detective (6i); Higgins - Undercover Officer (1i)
+T20 P1: plays Judy Hopps - On the Case for 3
+T20 P1: plays Higgins - Undercover Officer for 1
+T20 P1:   [left] ink:Judy Hopps - Lead Detective; quest:Gaston - Superior Archer
+T20 P1:   [end] unspent ink 2/6, inked=False, hand 1, inkable in hand 1
+T21 P0:   [state P0] lore 4, ink 10, hand 2, deck 26
+T21 P0:   [board P0] The Torn Corner (item); Retro Evolution Device (item); The Torn Corner (item); Rivera Family Photo (item); The Torn Corner (item); Roller Bob - Sid's Toy [4/3-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L4]
+T21 P0:   [state P1] lore 7, ink 6, hand 1, deck 41
+T21 P0:   [board P1] Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T21 P0:   [hand] The Leviathan - Guardian of Atlantis (10); Stegmutt - Clumsy Dinosaur (8i)
+T21 P0: plays Stegmutt - Clumsy Dinosaur for 7
+T21 P0:   Stegmutt - Clumsy Dinosaur: COLLATERAL DAMAGE
+T21 P0: Rivera Family Photo: Honor the Past
+T21 P0:   Rivera Family Photo: Honor the Past
+T21 P0: Retro Evolution Device: TURN INTO DINOSAUR
+T21 P0:   Retro Evolution Device: TURN INTO DINOSAUR
+T21 P0: Stegmutt - Clumsy Dinosaur is banished
+T21 P0:   P0 plays The Leviathan - Guardian of Atlantis for free
+T21 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T21 P0: Gaston - Superior Archer is banished
+T21 P0: Judy Hopps - On the Case is banished
+T21 P0: Higgins - Undercover Officer is banished
+T21 P0: quests with Roller Bob - Sid's Toy (+1, now 5)
+T21 P0: quests with Max Goof - Karaoke Star (+4, now 9)
+T21 P0: The Torn Corner: Fond Memories
+T21 P0:   The Torn Corner: Fond Memories
+T21 P0:   [left] ink:Tod - Clever Fox
+T21 P0:   [end] unspent ink 0/10, inked=False, hand 1, inkable in hand 1
+T22 P1:   [state P1] lore 7, ink 6, hand 2, deck 40
+T22 P1:   [board P1] 
+T22 P1:   [state P0] lore 9, ink 10, hand 1, deck 23
+T22 P1:   [board P0] The Torn Corner (item)*ex; Retro Evolution Device (item)*ex; The Torn Corner (item); Rivera Family Photo (item)*ex; The Torn Corner (item); Roller Bob - Sid's Toy [4/3-0dmg L1]*ex; Max Goof - Karaoke Star [1/3-0dmg L4]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T22 P1:   [hand] Judy Hopps - Lead Detective (6i); Fangmeyer - Icy Officer (5)
+T22 P1: plays Fangmeyer - Icy Officer for 5
+T22 P1:   returns Fangmeyer - Icy Officer to hand
+T22 P1:   [left] ink:Judy Hopps - Lead Detective
+T22 P1:   [end] unspent ink 1/6, inked=False, hand 2, inkable in hand 1
+T23 P0:   [state P0] lore 9, ink 10, hand 2, deck 22
+T23 P0:   [board P0] The Torn Corner (item); Retro Evolution Device (item); The Torn Corner (item); Rivera Family Photo (item); The Torn Corner (item); Roller Bob - Sid's Toy [4/3-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L4]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T23 P0:   [state P1] lore 7, ink 6, hand 2, deck 40
+T23 P0:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]
+T23 P0:   [hand] Tod - Clever Fox (3i); Another Tale to Spin (2i)
+T23 P0: inks Another Tale to Spin
+T23 P0: plays Tod - Clever Fox for 3
+T23 P0:   discards Piercing Attack
+T23 P0: plays Hercules - Young Rescuer for 2
+T23 P0:   Hercules - Young Rescuer: HEROIC SACRIFICE
+T23 P0: plays Piercing Attack for 2
+T23 P0:   Piercing Attack: Piercing Attack
+T23 P0: quests with Roller Bob - Sid's Toy (+1, now 10)
+T23 P0: quests with Max Goof - Karaoke Star (+4, now 14)
+T23 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 17)
+T23 P0: The Torn Corner: Fond Memories
+T23 P0:   The Torn Corner: Fond Memories
+T23 P0: plays Another Tale to Spin for 2
+T23 P0:   Another Tale to Spin: effect
+T23 P0: Retro Evolution Device: TURN INTO DINOSAUR
+T23 P0:   Retro Evolution Device: TURN INTO DINOSAUR
+T23 P0: The Leviathan - Guardian of Atlantis is banished
+T23 P0:   P0 plays The Leviathan - Guardian of Atlantis for free
+T23 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T23 P0: Fangmeyer - Icy Officer is banished
+T23 P0: The Torn Corner: Fond Memories
+T23 P0:   The Torn Corner: Fond Memories
+T23 P0:   [left] 
+T23 P0:   [end] unspent ink 0/11, inked=True, hand 1, inkable in hand 1
+T24 P1:   [state P1] lore 7, ink 6, hand 3, deck 39
+T24 P1:   [board P1] 
+T24 P1:   [state P0] lore 17, ink 11, hand 1, deck 17
+T24 P1:   [board P0] The Torn Corner (item)*ex; Retro Evolution Device (item)*ex; The Torn Corner (item)*ex; Rivera Family Photo (item); The Torn Corner (item); Roller Bob - Sid's Toy [4/3-0dmg L1]*ex; Max Goof - Karaoke Star [1/3-0dmg L4]*ex; Tod - Clever Fox [1/2-0dmg L1]; Hercules - Young Rescuer [2/1-0dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T24 P1:   [hand] Judy Hopps - Lead Detective (6i); Fangmeyer - Icy Officer (5); Judy Hopps - Day Camp Instructor (2)
+T24 P1: plays Fangmeyer - Icy Officer for 5
+T24 P1:   returns Fangmeyer - Icy Officer to hand
+T24 P1: plays Judy Hopps - Day Camp Instructor for 2
+T24 P1:   [left] ink:Judy Hopps - Lead Detective
+T24 P1:   [end] unspent ink 0/7, inked=False, hand 2, inkable in hand 1
+T25 P0:   [state P0] lore 17, ink 11, hand 2, deck 16
+T25 P0:   [board P0] The Torn Corner (item); Retro Evolution Device (item); The Torn Corner (item); Rivera Family Photo (item); The Torn Corner (item); Roller Bob - Sid's Toy [4/3-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L4]; Tod - Clever Fox [1/2-0dmg L1]; Hercules - Young Rescuer [2/1-0dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T25 P0:   [state P1] lore 7, ink 7, hand 2, deck 38
+T25 P0:   [board P1] Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T25 P0:   [hand] Malicious, Mean, and Scary (3i); Inner Strength (1i)
+T25 P0: quests with Max Goof - Karaoke Star (+4, now 21)
+T25 P0: GAME OVER: P0 wins

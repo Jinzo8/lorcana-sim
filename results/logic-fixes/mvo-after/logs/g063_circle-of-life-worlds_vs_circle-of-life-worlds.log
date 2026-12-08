@@ -40,187 +40,206 @@ T5 P0:   [board P0] Angel - Siren Singer [2/2-0dmg L1]
 T5 P0:   [state P1] lore 0, ink 2, hand 6, deck 51
 T5 P0:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]
 T5 P0:   [hand] Akood et Emuti (3); Angel - Siren Singer (2i); Max Goof - Rebellious Teen (3i); To Wither a Flower (4); Max Goof - Chart Topper (6i); Meilin Lee - Losing Control (3i)
-T5 P0: sings Akood et Emuti with Angel - Siren Singer
-T5 P0: inks Strike a Good Match
-T5 P0: plays Angel - Siren Singer for 0
+T5 P0: inks Angel - Siren Singer
 T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0: quests with Angel - Siren Singer (+1, now 1)
 T5 P0:   [left] 
-T5 P0:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 2
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 3
 T6 P1:   [state P1] lore 0, ink 2, hand 7, deck 50
 T6 P1:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]
-T6 P1:   [state P0] lore 0, ink 3, hand 4, deck 49
-T6 P1:   [board P0] Angel - Siren Singer [2/2-0dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T6 P1:   [state P0] lore 1, ink 3, hand 5, deck 50
+T6 P1:   [board P0] Angel - Siren Singer [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
 T6 P1:   [hand] Akood et Emuti (3); Ariel - Ethereal Voice (4i); Don Karnage - Debonair Pirate (6); Ariel - Ethereal Voice (4i); Meilin Lee - Losing Control (3i); Chernabog - Unnatural Force (5); Max Goof - Chart Topper (6i)
 T6 P1: inks Ariel - Ethereal Voice
 T6 P1: plays Meilin Lee - Losing Control for 3
 T6 P1:   [left] challenge:Aladdin - Doing His Part; quest:Aladdin - Doing His Part
 T6 P1:   [end] unspent ink 0/3, inked=True, hand 6, inkable in hand 3
-T7 P0:   [state P0] lore 0, ink 3, hand 5, deck 48
-T7 P0:   [board P0] Angel - Siren Singer [2/2-0dmg L1]; Angel - Siren Singer [2/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T7 P0:   [state P0] lore 1, ink 3, hand 6, deck 49
+T7 P0:   [board P0] Angel - Siren Singer [2/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
 T7 P0:   [state P1] lore 0, ink 3, hand 6, deck 49
 T7 P0:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
-T7 P0:   [hand] Max Goof - Rebellious Teen (3i); To Wither a Flower (4); Max Goof - Chart Topper (6i); Akood et Emuti (3); Meilin Lee - Losing Control (3i)
-T7 P0: plays Meilin Lee - Losing Control for 3
-T7 P0: inks Max Goof - Rebellious Teen
-T7 P0: quests with Angel - Siren Singer (+1, now 1)
+T7 P0:   [hand] Akood et Emuti (3); Max Goof - Rebellious Teen (3i); To Wither a Flower (4); Max Goof - Chart Topper (6i); Strike a Good Match (2i); Akood et Emuti (3)
+T7 P0: inks Strike a Good Match
+T7 P0: plays Akood et Emuti for 3
+T7 P0: plays Meilin Lee - Losing Control for 1
 T7 P0: quests with Meilin Lee - Losing Control (+1, now 2)
-T7 P0: sings Akood et Emuti with Angel - Siren Singer
-T7 P0: plays Ursula - Vanessa for 0
+T7 P0: quests with Angel - Siren Singer (+1, now 3)
 T7 P0:   [left] 
-T7 P0:   [end] unspent ink 1/4, inked=True, hand 3, inkable in hand 1
+T7 P0:   [end] unspent ink 0/4, inked=True, hand 5, inkable in hand 2
 T8 P1:   [state P1] lore 0, ink 3, hand 7, deck 48
 T8 P1:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
-T8 P1:   [state P0] lore 2, ink 4, hand 3, deck 46
-T8 P1:   [board P0] Angel - Siren Singer [2/2-0dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]; Ursula - Vanessa [1/4-0dmg L1]
+T8 P1:   [state P0] lore 3, ink 4, hand 5, deck 47
+T8 P1:   [board P0] Angel - Siren Singer [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
 T8 P1:   [hand] Akood et Emuti (3); Don Karnage - Debonair Pirate (6); Ariel - Ethereal Voice (4i); Chernabog - Unnatural Force (5); Max Goof - Chart Topper (6i); Meilin Lee - Losing Control (3i); Tod - Clever Fox (3i)
+T8 P1: sings Akood et Emuti with Meilin Lee - Losing Control
 T8 P1: inks Tod - Clever Fox
-T8 P1: plays Ariel - Ethereal Voice for 4
-T8 P1: Aladdin - Doing His Part challenges Meilin Lee - Losing Control: deals 3, takes 2
-T8 P1: Meilin Lee - Losing Control is banished
+T8 P1: plays Chernabog - Unnatural Force for 3
+T8 P1:   shuffles Meilin Lee - Losing Control into P0's deck
+T8 P1: Aladdin - Doing His Part challenges Angel - Siren Singer: deals 3, takes 2
+T8 P1: Angel - Siren Singer is banished
 T8 P1: Aladdin - Doing His Part is banished
-T8 P1: quests with Meilin Lee - Losing Control (+1, now 1)
 T8 P1:   [left] 
-T8 P1:   [end] unspent ink 0/4, inked=True, hand 5, inkable in hand 2
-T9 P0:   [state P0] lore 2, ink 4, hand 4, deck 45
-T9 P0:   [board P0] Angel - Siren Singer [2/2-0dmg L1]; Angel - Siren Singer [2/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]; Ursula - Vanessa [1/4-0dmg L1]
-T9 P0:   [state P1] lore 1, ink 4, hand 5, deck 48
-T9 P0:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ariel - Ethereal Voice [3/4-0dmg L2]
-T9 P0:   [hand] To Wither a Flower (4); Max Goof - Chart Topper (6i); To Wither a Flower (4); Milo Thatch - Getting His Hands Dirty (7i)
-T9 P0: Ursula - Vanessa challenges Meilin Lee - Losing Control: deals 1, takes 2
-T9 P0: plays To Wither a Flower for 4
-T9 P0: Meilin Lee - Losing Control is banished
-T9 P0: inks Milo Thatch - Getting His Hands Dirty
-T9 P0: quests with Meilin Lee - Losing Control (+1, now 3)
-T9 P0: quests with Angel - Siren Singer (+1, now 4)
-T9 P0: quests with Angel - Siren Singer (+1, now 5)
+T8 P1:   [end] unspent ink 1/4, inked=True, hand 5, inkable in hand 4
+T9 P0:   [state P0] lore 3, ink 4, hand 6, deck 47
+T9 P0:   [board P0] Meilin Lee - Losing Control [2/3-0dmg L1]
+T9 P0:   [state P1] lore 0, ink 4, hand 5, deck 47
+T9 P0:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T9 P0:   [hand] Max Goof - Rebellious Teen (3i); To Wither a Flower (4); Max Goof - Chart Topper (6i); Akood et Emuti (3); To Wither a Flower (4); Milo Thatch - Getting His Hands Dirty (7i)
+T9 P0: sings Akood et Emuti with Meilin Lee - Losing Control
+T9 P0: inks Max Goof - Rebellious Teen
+T9 P0: plays Milo Thatch - Getting His Hands Dirty for 5
+T9 P0:   discards To Wither a Flower, returns Chernabog - Unnatural Force to hand
 T9 P0:   [left] 
-T9 P0:   [end] unspent ink 1/5, inked=True, hand 2, inkable in hand 1
-T10 P1:   [state P1] lore 1, ink 4, hand 6, deck 47
-T10 P1:   [board P1] Ariel - Ethereal Voice [3/4-0dmg L2]
-T10 P1:   [state P0] lore 5, ink 5, hand 2, deck 45
-T10 P1:   [board P0] Angel - Siren Singer [2/2-0dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ursula - Vanessa [1/4-2dmg L1]*ex
-T10 P1:   [hand] Akood et Emuti (3); Don Karnage - Debonair Pirate (6); Chernabog - Unnatural Force (5); Max Goof - Chart Topper (6i); Meilin Lee - Losing Control (3i); Max Goof - Chart Topper (6i)
-T10 P1: inks Meilin Lee - Losing Control
-T10 P1: quests with Ariel - Ethereal Voice (+2, now 3)
-T10 P1: plays Chernabog - Unnatural Force for 5
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 2
+T10 P1:   [state P1] lore 0, ink 4, hand 7, deck 46
+T10 P1:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]
+T10 P1:   [state P0] lore 3, ink 5, hand 4, deck 45
+T10 P1:   [board P0] Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T10 P1:   [hand] Don Karnage - Debonair Pirate (6); Ariel - Ethereal Voice (4i); Max Goof - Chart Topper (6i); Meilin Lee - Losing Control (3i); Max Goof - Chart Topper (6i); Chernabog - Unnatural Force (5); Malicious, Mean, and Scary (3i)
+T10 P1: inks Malicious, Mean, and Scary
+T10 P1: plays Ariel - Ethereal Voice for 4
+T10 P1: boosts Ariel - Ethereal Voice
+T10 P1: quests with Meilin Lee - Losing Control (+1, now 1)
 T10 P1:   [left] 
-T10 P1:   [end] unspent ink 0/5, inked=True, hand 4, inkable in hand 2
-T11 P0:   [state P0] lore 5, ink 5, hand 3, deck 44
-T11 P0:   [board P0] Angel - Siren Singer [2/2-0dmg L1]; Angel - Siren Singer [2/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]; Ursula - Vanessa [1/4-2dmg L1]
-T11 P0:   [state P1] lore 3, ink 5, hand 4, deck 47
-T11 P0:   [board P1] Ariel - Ethereal Voice [3/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
-T11 P0:   [hand] Max Goof - Chart Topper (6i); To Wither a Flower (4); Akood et Emuti (3)
-T11 P0: plays Akood et Emuti for 3
-T11 P0: quests with Ursula - Vanessa (+1, now 6)
-T11 P0: plays Ursula - Vanessa for 0
+T10 P1:   [end] unspent ink 0/5, inked=True, hand 5, inkable in hand 3
+T11 P0:   [state P0] lore 3, ink 5, hand 5, deck 44
+T11 P0:   [board P0] Meilin Lee - Losing Control [2/3-0dmg L1]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T11 P0:   [state P1] lore 1, ink 5, hand 5, deck 45
+T11 P0:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ariel - Ethereal Voice [3/4-0dmg L2]
+T11 P0:   [hand] Max Goof - Chart Topper (6i); To Wither a Flower (4); Circle of Life (8i); Max Goof - Rebellious Teen (3i); Tod - Clever Fox (3i)
+T11 P0: plays Max Goof - Rebellious Teen for 3
+T11 P0:   pays 1 to return Akood et Emuti
+T11 P0: sings Akood et Emuti with Meilin Lee - Losing Control
 T11 P0: inks Max Goof - Chart Topper
-T11 P0: quests with Angel - Siren Singer (+1, now 7)
-T11 P0: quests with Meilin Lee - Losing Control (+1, now 8)
-T11 P0: quests with Angel - Siren Singer (+1, now 9)
+T11 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 6)
+T11 P0: plays Tod - Clever Fox for 1
+T11 P0:   discards Circle of Life
 T11 P0:   [left] 
-T11 P0:   [end] unspent ink 3/6, inked=True, hand 1, inkable in hand 0
-T12 P1:   [state P1] lore 3, ink 5, hand 5, deck 46
-T12 P1:   [board P1] Ariel - Ethereal Voice [3/4-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]
-T12 P1:   [state P0] lore 9, ink 6, hand 1, deck 43
-T12 P1:   [board P0] Angel - Siren Singer [2/2-0dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ursula - Vanessa [1/4-2dmg L1]*ex; Ursula - Vanessa [1/4-0dmg L1]
-T12 P1:   [hand] Akood et Emuti (3); Don Karnage - Debonair Pirate (6); Max Goof - Chart Topper (6i); Max Goof - Chart Topper (6i); Malicious, Mean, and Scary (3i)
-T12 P1: inks Malicious, Mean, and Scary
-T12 P1: Chernabog - Unnatural Force challenges Ursula - Vanessa: deals 5, takes 1
-T12 P1: Ursula - Vanessa is banished
-T12 P1: plays Don Karnage - Debonair Pirate for 6
-T12 P1: Ariel - Ethereal Voice challenges Meilin Lee - Losing Control: deals 3, takes 2
-T12 P1: Meilin Lee - Losing Control is banished
+T11 P0:   [end] unspent ink 1/6, inked=True, hand 4, inkable in hand 3
+T12 P1:   [state P1] lore 1, ink 5, hand 6, deck 44
+T12 P1:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]; Ariel - Ethereal Voice [3/4-0dmg L2]
+T12 P1:   [state P0] lore 6, ink 6, hand 5, deck 40
+T12 P1:   [board P0] Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T12 P1:   [hand] Don Karnage - Debonair Pirate (6); Max Goof - Chart Topper (6i); Meilin Lee - Losing Control (3i); Max Goof - Chart Topper (6i); Chernabog - Unnatural Force (5); Don Karnage - Debonair Pirate (6)
+T12 P1: inks Meilin Lee - Losing Control
+T12 P1: quests with Meilin Lee - Losing Control (+1, now 2)
+T12 P1: plays Chernabog - Unnatural Force for 5
+T12 P1:   shuffles Meilin Lee - Losing Control into P0's deck
+T12 P1:   P0 plays Angel - Siren Singer from discard for free
+T12 P1: boosts Ariel - Ethereal Voice
+T12 P1: quests with Ariel - Ethereal Voice (+2, now 4)
 T12 P1:   [left] 
-T12 P1:   [end] unspent ink 0/6, inked=True, hand 3, inkable in hand 2
-T13 P0:   [state P0] lore 9, ink 6, hand 2, deck 42
-T13 P0:   [board P0] Angel - Siren Singer [2/2-1dmg L1]; Angel - Siren Singer [2/2-1dmg L1]; Ursula - Vanessa [1/4-1dmg L1]
-T13 P0:   [state P1] lore 3, ink 6, hand 3, deck 46
-T13 P0:   [board P1] Ariel - Ethereal Voice [3/4-2dmg L2]*ex; Chernabog - Unnatural Force [5/4-1dmg L2]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]
-T13 P0:   [hand] To Wither a Flower (4); Prince Phillip - Vanquisher of Foes (9i)
-T13 P0: Ursula - Vanessa challenges Chernabog - Unnatural Force: deals 1, takes 5
-T13 P0: Ursula - Vanessa is banished
-T13 P0: quests with Angel - Siren Singer (+1, now 10)
-T13 P0: plays To Wither a Flower for 4
+T12 P1:   [end] unspent ink 0/6, inked=True, hand 4, inkable in hand 2
+T13 P0:   [state P0] lore 6, ink 6, hand 6, deck 40
+T13 P0:   [board P0] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Max Goof - Rebellious Teen [2/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Angel - Siren Singer [2/2-0dmg L1]
+T13 P0:   [state P1] lore 4, ink 6, hand 4, deck 43
+T13 P0:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ariel - Ethereal Voice [3/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T13 P0:   [hand] To Wither a Flower (4); Milo Thatch - Getting His Hands Dirty (7i); Ursula - Vanessa (2i); Ariel - Ethereal Voice (4i); Strike a Good Match (2i); Max Goof - Karaoke Star (3i)
+T13 P0: inks Milo Thatch - Getting His Hands Dirty
+T13 P0: plays Strike a Good Match for 2
+T13 P0:   discards To Wither a Flower
+T13 P0: quests with Angel - Siren Singer (+1, now 7)
+T13 P0: plays Max Goof - Karaoke Star for 3
+T13 P0:   discards Akood et Emuti, draws 2
+T13 P0: plays Ursula - Vanessa for 2
+T13 P0: Max Goof - Rebellious Teen challenges Meilin Lee - Losing Control: deals 2, takes 2
+T13 P0: Max Goof - Rebellious Teen is banished
+T13 P0: Milo Thatch - Getting His Hands Dirty challenges Ariel - Ethereal Voice: deals 5, takes 3
 T13 P0: Ariel - Ethereal Voice is banished
-T13 P0: Chernabog - Unnatural Force is banished
-T13 P0: inks Prince Phillip - Vanquisher of Foes
-T13 P0: quests with Angel - Siren Singer (+1, now 11)
+T13 P0: quests with Tod - Clever Fox (+1, now 8)
 T13 P0:   [left] 
-T13 P0:   [end] unspent ink 3/7, inked=True, hand 0, inkable in hand 0
-T14 P1:   [state P1] lore 3, ink 6, hand 4, deck 45
-T14 P1:   [board P1] Don Karnage - Debonair Pirate [3/6-0dmg L2]
-T14 P1:   [state P0] lore 11, ink 7, hand 0, deck 42
-T14 P1:   [board P0] Angel - Siren Singer [2/2-1dmg L1]*ex; Angel - Siren Singer [2/2-1dmg L1]*ex
-T14 P1:   [hand] Akood et Emuti (3); Max Goof - Chart Topper (6i); Max Goof - Chart Topper (6i); Meilin Lee - Losing Control (3i)
-T14 P1: inks Meilin Lee - Losing Control
-T14 P1: quests with Don Karnage - Debonair Pirate (+2, now 5)
-T14 P1: plays Max Goof - Chart Topper for 6
+T13 P0:   [end] unspent ink 0/7, inked=True, hand 4, inkable in hand 4
+T14 P1:   [state P1] lore 4, ink 6, hand 5, deck 42
+T14 P1:   [board P1] Meilin Lee - Losing Control [2/3-2dmg L1]; Chernabog - Unnatural Force [5/4-0dmg L2]
+T14 P1:   [state P0] lore 8, ink 7, hand 5, deck 35
+T14 P1:   [board P0] Milo Thatch - Getting His Hands Dirty [5/5-3dmg L3]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]*ex; Max Goof - Karaoke Star [1/3-0dmg L4]; Ursula - Vanessa [1/4-0dmg L1]
+T14 P1:   [hand] Don Karnage - Debonair Pirate (6); Max Goof - Chart Topper (6i); Max Goof - Chart Topper (6i); Don Karnage - Debonair Pirate (6); Malicious, Mean, and Scary (3i)
+T14 P1: inks Malicious, Mean, and Scary
+T14 P1: Chernabog - Unnatural Force challenges Tod - Clever Fox: deals 5, takes 1
+T14 P1: Tod - Clever Fox is banished
+T14 P1: Meilin Lee - Losing Control challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T14 P1: Milo Thatch - Getting His Hands Dirty is banished
+T14 P1: Meilin Lee - Losing Control is banished
+T14 P1: plays Don Karnage - Debonair Pirate for 6
 T14 P1:   [left] 
-T14 P1:   [end] unspent ink 1/7, inked=True, hand 2, inkable in hand 1
-T15 P0:   [state P0] lore 11, ink 7, hand 1, deck 41
-T15 P0:   [board P0] Angel - Siren Singer [2/2-1dmg L0]; Angel - Siren Singer [2/2-1dmg L0]
-T15 P0:   [state P1] lore 5, ink 7, hand 2, deck 45
-T15 P0:   [board P1] Don Karnage - Debonair Pirate [3/6-0dmg L2]*ex; Max Goof - Chart Topper [4/5-0dmg L2]
-T15 P0:   [hand] Chernabog - Unnatural Force (5)
-T15 P0: plays Chernabog - Unnatural Force for 5
-T15 P0:   shuffles Don Karnage - Debonair Pirate into P1's deck
-T15 P0:   P1 plays Chernabog - Unnatural Force from discard for free
-T15 P0:   shuffles Chernabog - Unnatural Force into P0's deck
-T15 P0: quests with Angel - Siren Singer (+1, now 12)
-T15 P0: quests with Angel - Siren Singer (+1, now 13)
+T14 P1:   [end] unspent ink 1/7, inked=True, hand 3, inkable in hand 2
+T15 P0:   [state P0] lore 8, ink 7, hand 6, deck 34
+T15 P0:   [board P0] Angel - Siren Singer [2/2-1dmg L1]; Max Goof - Karaoke Star [1/3-1dmg L4]; Ursula - Vanessa [1/4-1dmg L1]
+T15 P0:   [state P1] lore 4, ink 7, hand 3, deck 42
+T15 P0:   [board P1] Chernabog - Unnatural Force [5/4-1dmg L2]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T15 P0:   [hand] Ariel - Ethereal Voice (4i); Max Goof - Chart Topper (6i); Circle of Life (8i); Angel - Siren Singer (2i); Malicious, Mean, and Scary (3i); Max Goof - Rebellious Teen (3i)
+T15 P0: inks Angel - Siren Singer
+T15 P0: quests with Angel - Siren Singer (+1, now 9)
+T15 P0: plays Max Goof - Chart Topper for 6
+T15 P0: quests with Max Goof - Karaoke Star (+4, now 13)
+T15 P0: quests with Ursula - Vanessa (+1, now 14)
 T15 P0:   [left] 
-T15 P0:   [end] unspent ink 2/7, inked=False, hand 0, inkable in hand 0
-T16 P1:   [state P1] lore 5, ink 7, hand 3, deck 45
-T16 P1:   [board P1] Max Goof - Chart Topper [4/5-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]
-T16 P1:   [state P0] lore 13, ink 7, hand 0, deck 42
-T16 P1:   [board P0] Angel - Siren Singer [2/2-1dmg L1]*ex; Angel - Siren Singer [2/2-1dmg L1]*ex
-T16 P1:   [hand] Akood et Emuti (3); Max Goof - Chart Topper (6i); To Wither a Flower (4)
-T16 P1: sings To Wither a Flower with Max Goof - Chart Topper
+T15 P0:   [end] unspent ink 2/8, inked=True, hand 4, inkable in hand 4
+T16 P1:   [state P1] lore 4, ink 7, hand 4, deck 41
+T16 P1:   [board P1] Chernabog - Unnatural Force [5/4-1dmg L2]; Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T16 P1:   [state P0] lore 14, ink 8, hand 4, deck 34
+T16 P1:   [board P0] Angel - Siren Singer [2/2-1dmg L1]*ex; Max Goof - Karaoke Star [1/3-1dmg L4]*ex; Ursula - Vanessa [1/4-1dmg L1]*ex; Max Goof - Chart Topper [4/5-0dmg L2]
+T16 P1:   [hand] Max Goof - Chart Topper (6i); Max Goof - Chart Topper (6i); Don Karnage - Debonair Pirate (6); Prince Phillip - Vanquisher of Foes (9i)
+T16 P1: Don Karnage - Debonair Pirate challenges Max Goof - Karaoke Star: deals 3, takes 1
+T16 P1: Max Goof - Karaoke Star is banished
+T16 P1: plays Don Karnage - Debonair Pirate for 6
 T16 P1: Angel - Siren Singer is banished
-T16 P1: Angel - Siren Singer is banished
-T16 P1: plays Max Goof - Chart Topper for 6
-T16 P1: quests with Chernabog - Unnatural Force (+2, now 7)
-T16 P1:   [left] 
-T16 P1:   [end] unspent ink 1/7, inked=False, hand 1, inkable in hand 0
-T17 P0:   [state P0] lore 13, ink 7, hand 1, deck 41
-T17 P0:   [board P0] 
-T17 P0:   [state P1] lore 7, ink 7, hand 1, deck 45
-T17 P0:   [board P1] Max Goof - Chart Topper [4/5-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Max Goof - Chart Topper [4/5-0dmg L2]
-T17 P0:   [hand] Ursula - Vanessa (2i)
-T17 P0:   [left] ink:Ursula - Vanessa; play:Ursula - Vanessa
-T17 P0:   [end] unspent ink 7/7, inked=False, hand 1, inkable in hand 1
-T18 P1:   [state P1] lore 7, ink 7, hand 2, deck 44
-T18 P1:   [board P1] Max Goof - Chart Topper [4/5-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]; Max Goof - Chart Topper [4/5-0dmg L2]
-T18 P1:   [state P0] lore 13, ink 7, hand 1, deck 41
-T18 P1:   [board P0] 
-T18 P1:   [hand] Akood et Emuti (3); Strike a Good Match (2i)
-T18 P1: plays Strike a Good Match for 2
-T18 P1:   discards Akood et Emuti
-T18 P1: plays Chernabog - Unnatural Force for 5
-T18 P1: quests with Max Goof - Chart Topper (+2, now 9)
-T18 P1:   plays Akood et Emuti from discard for free
-T18 P1: quests with Max Goof - Chart Topper (+2, now 11)
-T18 P1:   plays Strike a Good Match from discard for free
-T18 P1:   discards Ursula - Vanessa
-T18 P1: quests with Chernabog - Unnatural Force (+2, now 13)
-T18 P1:   [left] ink:Milo Thatch - Getting His Hands Dirty; ink:Prince Phillip - Vanquisher of Foes
-T18 P1:   [end] unspent ink 0/7, inked=False, hand 3, inkable in hand 2
-T19 P0:   [state P0] lore 13, ink 7, hand 2, deck 40
-T19 P0:   [board P0] 
-T19 P0:   [state P1] lore 13, ink 7, hand 3, deck 41
-T19 P0:   [board P1] Max Goof - Chart Topper [4/5-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Max Goof - Chart Topper [4/5-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
-T19 P0:   [hand] Ursula - Vanessa (2i); Meilin Lee - Losing Control (3i)
-T19 P0: plays Ursula - Vanessa for 2
-T19 P0: inks Meilin Lee - Losing Control
+T16 P1: quests with Chernabog - Unnatural Force (+2, now 6)
+T16 P1:   [left] ink:Max Goof - Chart Topper; ink:Prince Phillip - Vanquisher of Foes
+T16 P1:   [end] unspent ink 1/7, inked=False, hand 3, inkable in hand 3
+T17 P0:   [state P0] lore 14, ink 8, hand 5, deck 33
+T17 P0:   [board P0] Ursula - Vanessa [1/4-2dmg L0]; Max Goof - Chart Topper [4/5-1dmg L1]
+T17 P0:   [state P1] lore 6, ink 7, hand 3, deck 41
+T17 P0:   [board P1] Chernabog - Unnatural Force [5/4-1dmg L2]*ex; Don Karnage - Debonair Pirate [3/6-1dmg L2]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T17 P0:   [hand] Ariel - Ethereal Voice (4i); Circle of Life (8i); Malicious, Mean, and Scary (3i); Max Goof - Rebellious Teen (3i); Ursula - Vanessa (2i)
+T17 P0: Max Goof - Chart Topper challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T17 P0: plays Malicious, Mean, and Scary for 3
+T17 P0: Don Karnage - Debonair Pirate is banished
+T17 P0: plays Ariel - Ethereal Voice for 4
+T17 P0: inks Circle of Life
+T17 P0: plays Ursula - Vanessa for 2
+T17 P0: quests with Ursula - Vanessa (+1, now 15)
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 0/9, inked=True, hand 1, inkable in hand 1
+T18 P1:   [state P1] lore 6, ink 7, hand 4, deck 40
+T18 P1:   [board P1] Chernabog - Unnatural Force [5/4-2dmg L2]; Don Karnage - Debonair Pirate [3/6-1dmg L2]
+T18 P1:   [state P0] lore 15, ink 9, hand 1, deck 33
+T18 P1:   [board P0] Ursula - Vanessa [1/4-2dmg L1]*ex; Max Goof - Chart Topper [4/5-4dmg L2]*ex; Ariel - Ethereal Voice [3/4-0dmg L2]; Ursula - Vanessa [1/4-0dmg L1]
+T18 P1:   [hand] Max Goof - Chart Topper (6i); Max Goof - Chart Topper (6i); Prince Phillip - Vanquisher of Foes (9i); Meilin Lee - Losing Control (3i)
+T18 P1: Don Karnage - Debonair Pirate challenges Max Goof - Chart Topper: deals 3, takes 4
+T18 P1: Max Goof - Chart Topper is banished
+T18 P1: plays Max Goof - Chart Topper for 6
+T18 P1: Chernabog - Unnatural Force challenges Ursula - Vanessa: deals 5, takes 1
+T18 P1: Ursula - Vanessa is banished
+T18 P1:   [left] ink:Max Goof - Chart Topper; ink:Meilin Lee - Losing Control; ink:Prince Phillip - Vanquisher of Foes
+T18 P1:   [end] unspent ink 1/7, inked=False, hand 3, inkable in hand 3
+T19 P0:   [state P0] lore 15, ink 9, hand 2, deck 32
+T19 P0:   [board P0] Ariel - Ethereal Voice [3/4-0dmg L2]; Ursula - Vanessa [1/4-0dmg L1]
+T19 P0:   [state P1] lore 6, ink 7, hand 3, deck 40
+T19 P0:   [board P1] Chernabog - Unnatural Force [5/4-3dmg L2]*ex; Don Karnage - Debonair Pirate [3/6-5dmg L2]*ex; Max Goof - Chart Topper [4/5-0dmg L2]
+T19 P0:   [hand] Max Goof - Rebellious Teen (3i); Prince Phillip - Vanquisher of Foes (9i)
+T19 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T19 P0: Chernabog - Unnatural Force is banished
+T19 P0: Don Karnage - Debonair Pirate is banished
+T19 P0: quests with Ariel - Ethereal Voice (+2, now 17)
+T19 P0: quests with Ursula - Vanessa (+1, now 18)
+T19 P0: inks Max Goof - Rebellious Teen
 T19 P0:   [left] 
-T19 P0:   [end] unspent ink 6/8, inked=True, hand 0, inkable in hand 0
-T20 P1:   [state P1] lore 13, ink 7, hand 4, deck 40
-T20 P1:   [board P1] Max Goof - Chart Topper [4/5-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]; Max Goof - Chart Topper [4/5-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]
-T20 P1:   [state P0] lore 13, ink 8, hand 0, deck 40
-T20 P1:   [board P0] Ursula - Vanessa [1/4-0dmg L1]
-T20 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Chernabog - Unnatural Force (5); Milo Thatch - Getting His Hands Dirty (7i); Ursula - Vanessa (2i)
-T20 P1: quests with Max Goof - Chart Topper (+2, now 15)
-T20 P1: quests with Chernabog - Unnatural Force (+2, now 17)
-T20 P1: quests with Max Goof - Chart Topper (+2, now 19)
-T20 P1: quests with Chernabog - Unnatural Force (+2, now 21)
-T20 P1: GAME OVER: P1 wins
+T19 P0:   [end] unspent ink 1/10, inked=True, hand 0, inkable in hand 0
+T20 P1:   [state P1] lore 6, ink 7, hand 4, deck 39
+T20 P1:   [board P1] Max Goof - Chart Topper [4/5-0dmg L2]
+T20 P1:   [state P0] lore 18, ink 10, hand 0, deck 32
+T20 P1:   [board P0] Ariel - Ethereal Voice [3/4-0dmg L2]*ex; Ursula - Vanessa [1/4-0dmg L1]*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T20 P1:   [hand] Max Goof - Chart Topper (6i); Prince Phillip - Vanquisher of Foes (9i); Meilin Lee - Losing Control (3i); Circle of Life (8i)
+T20 P1: Max Goof - Chart Topper challenges Ariel - Ethereal Voice: deals 4, takes 3
+T20 P1: Ariel - Ethereal Voice is banished
+T20 P1: plays Max Goof - Chart Topper for 6
+T20 P1:   [left] ink:Circle of Life; ink:Meilin Lee - Losing Control; ink:Prince Phillip - Vanquisher of Foes
+T20 P1:   [end] unspent ink 1/7, inked=False, hand 3, inkable in hand 3
+T21 P0:   [state P0] lore 18, ink 10, hand 1, deck 31
+T21 P0:   [board P0] Ursula - Vanessa [1/4-0dmg L1]; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T21 P0:   [state P1] lore 6, ink 7, hand 3, deck 39
+T21 P0:   [board P1] Max Goof - Chart Topper [4/5-3dmg L2]*ex; Max Goof - Chart Topper [4/5-0dmg L2]
+T21 P0:   [hand] Ursula - Vanessa (2i)
+T21 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 21)
+T21 P0: GAME OVER: P0 wins

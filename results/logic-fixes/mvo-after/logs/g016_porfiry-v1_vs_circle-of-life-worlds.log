@@ -6,7 +6,7 @@ T1 P0:   [board P0]
 T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
 T1 P0:   [board P1] 
 T1 P0:   [hand] Judy Hopps - Helpful Officer (1i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Helpful Officer (1i); Nick Wilde - Providing Backup (2i); Judy Hopps - Uncovering Clues (4i); Daisy Duck - Ghost Finder (2i); Judy Hopps - Day Camp Instructor (2)
-T1 P0: inks Judy Hopps - Helpful Officer
+T1 P0: inks Nick Wilde - Providing Backup
 T1 P0: plays Judy Hopps - Helpful Officer for 1
 T1 P0:   [left] 
 T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 3
@@ -22,8 +22,8 @@ T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
 T3 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]
 T3 P0:   [state P1] lore 0, ink 1, hand 7, deck 52
 T3 P0:   [board P1] 
-T3 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); Judy Hopps - Uncovering Clues (4i); Daisy Duck - Ghost Finder (2i); Judy Hopps - Day Camp Instructor (2); Hamm - Piggy Bank (2i)
-T3 P0: inks Hamm - Piggy Bank
+T3 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Helpful Officer (1i); Judy Hopps - Uncovering Clues (4i); Daisy Duck - Ghost Finder (2i); Judy Hopps - Day Camp Instructor (2); Hamm - Piggy Bank (2i)
+T3 P0: inks Judy Hopps - Uncovering Clues
 T3 P0: plays Daisy Duck - Ghost Finder for 2
 T3 P0: quests with Judy Hopps - Helpful Officer (+1, now 1)
 T3 P0:   [left] 
@@ -41,204 +41,156 @@ T5 P0:   [state P0] lore 1, ink 2, hand 5, deck 51
 T5 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
 T5 P0:   [state P1] lore 0, ink 2, hand 6, deck 51
 T5 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]
-T5 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Uncovering Clues (4i)
-T5 P0: plays Judy Hopps - Day Camp Instructor for 2
-T5 P0: quests with Daisy Duck - Ghost Finder (+1, now 2)
-T5 P0: inks Nick Wilde - Providing Backup
-T5 P0: quests with Judy Hopps - Helpful Officer (+1, now 3)
+T5 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Helpful Officer (1i); Judy Hopps - Day Camp Instructor (2); Hamm - Piggy Bank (2i); Judy Hopps - Uncovering Clues (4i)
+T5 P0: inks Judy Hopps - Helpful Officer
+T5 P0: quests with Judy Hopps - Helpful Officer (+1, now 2)
+T5 P0: plays Hamm - Piggy Bank for 2
+T5 P0: quests with Daisy Duck - Ghost Finder (+1, now 3)
 T5 P0:   [left] 
-T5 P0:   [end] unspent ink 1/3, inked=True, hand 3, inkable in hand 2
+T5 P0:   [end] unspent ink 1/3, inked=True, hand 3, inkable in hand 1
 T6 P1:   [state P1] lore 0, ink 2, hand 7, deck 50
 T6 P1:   [board P1] Angel - Siren Singer [2/2-0dmg L1]
 T6 P1:   [state P0] lore 3, ink 3, hand 3, deck 51
-T6 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T6 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-0dmg L1]*ex; Hamm - Piggy Bank [2/3-0dmg L1]
 T6 P1:   [hand] Meilin Lee - Losing Control (3i); Meilin Lee - Losing Control (3i); Akood et Emuti (3); Akood et Emuti (3); To Wither a Flower (4); Max Goof - Chart Topper (6i); Aladdin - Doing His Part (2i)
+T6 P1: inks Aladdin - Doing His Part
 T6 P1: sings Akood et Emuti with Angel - Siren Singer
+T6 P1: plays Strike a Good Match for 2
+T6 P1:   discards Akood et Emuti
 T6 P1: plays Meilin Lee - Losing Control for 1
-T6 P1: inks Strike a Good Match
-T6 P1: plays Aladdin - Doing His Part for 2
 T6 P1:   [left] 
-T6 P1:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 2
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 3
 T7 P0:   [state P0] lore 3, ink 3, hand 4, deck 50
-T7 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T7 P0:   [state P1] lore 0, ink 3, hand 4, deck 49
-T7 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
-T7 P0:   [hand] Judy Hopps - Uncovering Clues (4i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Uncovering Clues (4i); Daisy Duck - Ghost Finder (2i)
+T7 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]; Hamm - Piggy Bank [2/3-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 5, deck 47
+T7 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
+T7 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Uncovering Clues (4i); Daisy Duck - Ghost Finder (2i)
+T7 P0: inks Daisy Duck - Ghost Finder
+T7 P0: quests with Judy Hopps - Helpful Officer (+1, now 4)
+T7 P0: plays Judy Hopps - Uncovering Clues for 4
 T7 P0: Daisy Duck - Ghost Finder challenges Angel - Siren Singer: deals 2, takes 2
 T7 P0: Angel - Siren Singer is banished
-T7 P0: inks Judy Hopps - Uncovering Clues
-T7 P0: plays Daisy Duck - Ghost Finder for 2
-T7 P0: plays Judy Hopps - Day Camp Instructor for 2
-T7 P0: quests with Judy Hopps - Helpful Officer (+1, now 4)
-T7 P0:   [left] quest:Judy Hopps - Day Camp Instructor
-T7 P0:   [end] unspent ink 0/5, inked=True, hand 1, inkable in hand 1
-T8 P1:   [state P1] lore 0, ink 3, hand 5, deck 48
-T8 P1:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
-T8 P1:   [state P0] lore 4, ink 5, hand 1, deck 49
-T8 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-2dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T8 P1:   [hand] Meilin Lee - Losing Control (3i); Akood et Emuti (3); To Wither a Flower (4); Max Goof - Chart Topper (6i); Max Goof - Rebellious Teen (3i)
-T8 P1: sings Akood et Emuti with Meilin Lee - Losing Control
-T8 P1: plays Meilin Lee - Losing Control for 1
-T8 P1: inks Circle of Life
-T8 P1: plays Max Goof - Rebellious Teen for 3
-T8 P1:   [left] challenge:Aladdin - Doing His Part; quest:Aladdin - Doing His Part
-T8 P1:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 2
-T9 P0:   [state P0] lore 4, ink 5, hand 2, deck 48
-T9 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Daisy Duck - Ghost Finder [2/3-2dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T9 P0:   [state P1] lore 0, ink 4, hand 3, deck 46
-T9 P0:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]
-T9 P0:   [hand] Judy Hopps - Uncovering Clues (4i); Judy Hopps - On the Case (3i)
-T9 P0: plays Judy Hopps - Uncovering Clues for 4
-T9 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 5)
-T9 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 6)
+T7 P0: quests with Hamm - Piggy Bank (+1, now 5)
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 1
+T8 P1:   [state P1] lore 0, ink 3, hand 6, deck 46
+T8 P1:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]
+T8 P1:   [state P0] lore 5, ink 4, hand 3, deck 49
+T8 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-2dmg L1]*ex; Hamm - Piggy Bank [2/3-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T8 P1:   [hand] Meilin Lee - Losing Control (3i); To Wither a Flower (4); Max Goof - Chart Topper (6i); Don Karnage - Debonair Pirate (6); Ursula - Vanessa (2i); Prince Phillip - Vanquisher of Foes (9i)
+T8 P1: inks Ursula - Vanessa
+T8 P1: plays Meilin Lee - Losing Control for 3
+T8 P1: Meilin Lee - Losing Control challenges Daisy Duck - Ghost Finder: deals 2, takes 2
+T8 P1: Daisy Duck - Ghost Finder is banished
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 1/4, inked=True, hand 5, inkable in hand 3
+T9 P0:   [state P0] lore 5, ink 4, hand 4, deck 48
+T9 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Hamm - Piggy Bank [2/3-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T9 P0:   [state P1] lore 0, ink 4, hand 5, deck 45
+T9 P0:   [board P1] Meilin Lee - Losing Control [2/3-2dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
+T9 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Judy Hopps - On the Case (3i); Nick Wilde - Toy Drive Officer (4)
+T9 P0: Hamm - Piggy Bank challenges Meilin Lee - Losing Control: deals 2, takes 2
+T9 P0: Meilin Lee - Losing Control is banished
+T9 P0: plays Judy Hopps - Day Camp Instructor for 2
+T9 P0: quests with Judy Hopps - Uncovering Clues (+1, now 6)
+T9 P0: plays Judy Hopps - Day Camp Instructor for 2
 T9 P0: inks Judy Hopps - On the Case
-T9 P0: Judy Hopps - Helpful Officer challenges Meilin Lee - Losing Control: deals 2, takes 2
-T9 P0: Judy Hopps - Helpful Officer is banished
-T9 P0: quests with Daisy Duck - Ghost Finder (+1, now 7)
-T9 P0: quests with Daisy Duck - Ghost Finder (+1, now 8)
+T9 P0: quests with Judy Hopps - Helpful Officer (+1, now 7)
 T9 P0:   [left] 
-T9 P0:   [end] unspent ink 2/6, inked=True, hand 1, inkable in hand 0
-T10 P1:   [state P1] lore 0, ink 4, hand 4, deck 45
-T10 P1:   [board P1] Meilin Lee - Losing Control [2/3-2dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]
-T10 P1:   [state P0] lore 8, ink 6, hand 1, deck 47
-T10 P1:   [board P0] Daisy Duck - Ghost Finder [2/3-2dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
-T10 P1:   [hand] To Wither a Flower (4); Max Goof - Chart Topper (6i); Milo Thatch - Getting His Hands Dirty (7i); Ariel - Ethereal Voice (4i)
-T10 P1: inks Ariel - Ethereal Voice
-T10 P1: Meilin Lee - Losing Control challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
-T10 P1: Judy Hopps - Day Camp Instructor is banished
-T10 P1: Meilin Lee - Losing Control is banished
-T10 P1: shifts Max Goof - Chart Topper onto Max Goof - Rebellious Teen for 4
-T10 P1: quests with Max Goof - Chart Topper (+2, now 2)
-T10 P1:   plays Akood et Emuti from discard for free
-T10 P1: Meilin Lee - Losing Control challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
-T10 P1: Judy Hopps - Day Camp Instructor is banished
-T10 P1: quests with Aladdin - Doing His Part (+1, now 3)
-T10 P1:   [left] 
-T10 P1:   [end] unspent ink 1/5, inked=True, hand 3, inkable in hand 2
-T11 P0:   [state P0] lore 8, ink 6, hand 2, deck 46
-T11 P0:   [board P0] Daisy Duck - Ghost Finder [2/3-2dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
-T11 P0:   [state P1] lore 3, ink 5, hand 3, deck 45
-T11 P0:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-2dmg L1]*ex; Max Goof - Chart Topper [4/5-0dmg L2]*ex
-T11 P0:   [hand] Fangmeyer - Icy Officer (5); Judy Hopps - Lead Detective (6i)
-T11 P0: plays Judy Hopps - Lead Detective for 6
-T11 P0: Daisy Duck - Ghost Finder challenges Meilin Lee - Losing Control: deals 2, takes 0
-T11 P0: Meilin Lee - Losing Control is banished
-T11 P0: quests with Daisy Duck - Ghost Finder (+1, now 9)
-T11 P0: Judy Hopps - Uncovering Clues challenges Max Goof - Chart Topper: deals 5, takes 2
-T11 P0: Max Goof - Chart Topper is banished
-T11 P0:   [left] 
-T11 P0:   [end] unspent ink 0/6, inked=False, hand 1, inkable in hand 0
-T12 P1:   [state P1] lore 3, ink 5, hand 4, deck 44
-T12 P1:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]
-T12 P1:   [state P0] lore 9, ink 6, hand 1, deck 46
-T12 P1:   [board P0] Daisy Duck - Ghost Finder [2/3-2dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-2dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]
-T12 P1:   [hand] To Wither a Flower (4); Milo Thatch - Getting His Hands Dirty (7i); Max Goof - Chart Topper (6i); Milo Thatch - Getting His Hands Dirty (7i)
+T9 P0:   [end] unspent ink 1/6, inked=True, hand 2, inkable in hand 1
+T10 P1:   [state P1] lore 0, ink 4, hand 6, deck 44
+T10 P1:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]
+T10 P1:   [state P0] lore 7, ink 6, hand 2, deck 46
+T10 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Hamm - Piggy Bank [2/3-2dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T10 P1:   [hand] To Wither a Flower (4); Max Goof - Chart Topper (6i); Don Karnage - Debonair Pirate (6); Prince Phillip - Vanquisher of Foes (9i); Circle of Life (8i); Max Goof - Chart Topper (6i)
+T10 P1: inks Circle of Life
+T10 P1: plays To Wither a Flower for 4
+T10 P1: Hamm - Piggy Bank is banished
+T10 P1:   [left] challenge:Meilin Lee - Losing Control; quest:Meilin Lee - Losing Control
+T10 P1:   [end] unspent ink 1/5, inked=True, hand 4, inkable in hand 3
+T11 P0:   [state P0] lore 7, ink 6, hand 3, deck 45
+T11 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T11 P0:   [state P1] lore 0, ink 5, hand 4, deck 44
+T11 P0:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]
+T11 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Elisa Maza - Hardworking Detective (4i); Fangmeyer - Icy Officer (5)
+T11 P0: plays Fangmeyer - Icy Officer for 5
+T11 P0:   returns Daisy Duck - Ghost Finder to hand
+T11 P0: inks Elisa Maza - Hardworking Detective
+T11 P0: quests with Judy Hopps - Helpful Officer (+1, now 8)
+T11 P0: plays Daisy Duck - Ghost Finder for 2
+T11 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 9)
+T11 P0: quests with Judy Hopps - Uncovering Clues (+1, now 10)
+T11 P0:   [left] quest:Judy Hopps - Day Camp Instructor
+T11 P0:   [end] unspent ink 0/7, inked=True, hand 1, inkable in hand 0
+T12 P1:   [state P1] lore 0, ink 5, hand 5, deck 43
+T12 P1:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]
+T12 P1:   [state P0] lore 10, ink 7, hand 1, deck 45
+T12 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
+T12 P1:   [hand] Max Goof - Chart Topper (6i); Don Karnage - Debonair Pirate (6); Prince Phillip - Vanquisher of Foes (9i); Max Goof - Chart Topper (6i); Milo Thatch - Getting His Hands Dirty (7i)
 T12 P1: inks Max Goof - Chart Topper
-T12 P1: plays To Wither a Flower for 4
-T12 P1: Daisy Duck - Ghost Finder is banished
-T12 P1: Judy Hopps - Uncovering Clues is banished
-T12 P1:   [left] challenge:Aladdin - Doing His Part; quest:Aladdin - Doing His Part
-T12 P1:   [end] unspent ink 2/6, inked=True, hand 2, inkable in hand 2
-T13 P0:   [state P0] lore 9, ink 6, hand 2, deck 45
-T13 P0:   [board P0] Daisy Duck - Ghost Finder [2/3-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
-T13 P0:   [state P1] lore 3, ink 6, hand 2, deck 44
-T13 P0:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]
-T13 P0:   [hand] Fangmeyer - Icy Officer (5); Elisa Maza - Hardworking Detective (4i)
-T13 P0: quests with Daisy Duck - Ghost Finder (+1, now 10)
-T13 P0: inks Elisa Maza - Hardworking Detective
-T13 P0: plays Fangmeyer - Icy Officer for 5
-T13 P0:   returns Daisy Duck - Ghost Finder to hand
-T13 P0: quests with Judy Hopps - Lead Detective (+2, now 12)
-T13 P0: plays Daisy Duck - Ghost Finder for 2
-T13 P0:   [left] 
-T13 P0:   [end] unspent ink 0/7, inked=True, hand 0, inkable in hand 0
-T14 P1:   [state P1] lore 3, ink 6, hand 3, deck 43
-T14 P1:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]
-T14 P1:   [state P0] lore 12, ink 7, hand 0, deck 45
-T14 P1:   [board P0] Daisy Duck - Ghost Finder [2/3-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
-T14 P1:   [hand] Milo Thatch - Getting His Hands Dirty (7i); Milo Thatch - Getting His Hands Dirty (7i); Circle of Life (8i)
+T12 P1: Meilin Lee - Losing Control challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
+T12 P1: Judy Hopps - Day Camp Instructor is banished
+T12 P1: plays Don Karnage - Debonair Pirate for 6
+T12 P1: Judy Hopps - Helpful Officer is banished
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 0/6, inked=True, hand 3, inkable in hand 3
+T13 P0:   [state P0] lore 10, ink 7, hand 2, deck 44
+T13 P0:   [board P0] Judy Hopps - Uncovering Clues [3/3-1dmg L1]; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]; Fangmeyer - Icy Officer [4/4-1dmg L2]; Daisy Duck - Ghost Finder [2/3-1dmg L1]
+T13 P0:   [state P1] lore 0, ink 6, hand 3, deck 43
+T13 P0:   [board P1] Meilin Lee - Losing Control [2/3-2dmg L1]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T13 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - Lead Detective (6i)
+T13 P0: plays Judy Hopps - Lead Detective for 6
+T13 P0: Daisy Duck - Ghost Finder challenges Meilin Lee - Losing Control: deals 2, takes 0
+T13 P0: Meilin Lee - Losing Control is banished
+T13 P0: quests with Fangmeyer - Icy Officer (+2, now 12)
+T13 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 13)
+T13 P0:   [left] quest:Judy Hopps - Uncovering Clues
+T13 P0:   [end] unspent ink 1/7, inked=False, hand 1, inkable in hand 0
+T14 P1:   [state P1] lore 0, ink 6, hand 4, deck 42
+T14 P1:   [board P1] Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T14 P1:   [state P0] lore 13, ink 7, hand 1, deck 44
+T14 P1:   [board P0] Judy Hopps - Uncovering Clues [3/3-1dmg L1]; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]*ex; Fangmeyer - Icy Officer [4/4-1dmg L2]*ex; Daisy Duck - Ghost Finder [2/3-1dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T14 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Max Goof - Chart Topper (6i); Milo Thatch - Getting His Hands Dirty (7i); Circle of Life (8i)
+T14 P1: Don Karnage - Debonair Pirate challenges Fangmeyer - Icy Officer: deals 3, takes 4
+T14 P1: Fangmeyer - Icy Officer is banished
 T14 P1: inks Circle of Life
-T14 P1: Aladdin - Doing His Part challenges Daisy Duck - Ghost Finder: deals 3, takes 2
-T14 P1: Daisy Duck - Ghost Finder is banished
-T14 P1: Aladdin - Doing His Part is banished
 T14 P1: plays Milo Thatch - Getting His Hands Dirty for 7
-T14 P1:   discards Milo Thatch - Getting His Hands Dirty, returns Judy Hopps - Lead Detective to hand
+T14 P1:   discards Max Goof - Chart Topper, returns Judy Hopps - Lead Detective to hand
 T14 P1:   [left] 
-T14 P1:   [end] unspent ink 0/7, inked=True, hand 0, inkable in hand 0
-T15 P0:   [state P0] lore 12, ink 7, hand 2, deck 44
-T15 P0:   [board P0] Fangmeyer - Icy Officer [4/4-0dmg L2]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
-T15 P0:   [state P1] lore 3, ink 7, hand 1, deck 42
-T15 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
-T15 P0:   [hand] Judy Hopps - Lead Detective (6i); The Horseman Strikes! (3i)
+T14 P1:   [end] unspent ink 0/7, inked=True, hand 1, inkable in hand 1
+T15 P0:   [state P0] lore 13, ink 7, hand 3, deck 43
+T15 P0:   [board P0] Judy Hopps - Uncovering Clues [3/3-1dmg L0]; Judy Hopps - Day Camp Instructor [2/2-1dmg L0]; Daisy Duck - Ghost Finder [2/3-1dmg L0]
+T15 P0:   [state P1] lore 0, ink 7, hand 1, deck 42
+T15 P0:   [board P1] Don Karnage - Debonair Pirate [3/6-4dmg L2]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T15 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - Lead Detective (6i); Judy Hopps - Day Camp Instructor (2)
 T15 P0: plays Judy Hopps - Lead Detective for 6
-T15 P0: inks The Horseman Strikes!
-T15 P0: quests with Fangmeyer - Icy Officer (+2, now 14)
-T15 P0: quests with Daisy Duck - Ghost Finder (+1, now 15)
+T15 P0: Daisy Duck - Ghost Finder challenges Don Karnage - Debonair Pirate: deals 2, takes 1
+T15 P0: Don Karnage - Debonair Pirate is banished
+T15 P0: quests with Judy Hopps - Uncovering Clues (+1, now 14)
+T15 P0: inks Judy Hopps - Lead Detective
+T15 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 15)
+T15 P0: plays Judy Hopps - Day Camp Instructor for 2
 T15 P0:   [left] 
-T15 P0:   [end] unspent ink 2/8, inked=True, hand 0, inkable in hand 0
-T16 P1:   [state P1] lore 3, ink 7, hand 2, deck 41
+T15 P0:   [end] unspent ink 0/9, inked=True, hand 1, inkable in hand 0
+T16 P1:   [state P1] lore 0, ink 7, hand 2, deck 41
 T16 P1:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
-T16 P1:   [state P0] lore 15, ink 8, hand 0, deck 44
-T16 P1:   [board P0] Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Daisy Duck - Ghost Finder [2/3-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]
-T16 P1:   [hand] Max Goof - Rebellious Teen (3i); Don Karnage - Debonair Pirate (6)
-T16 P1: Milo Thatch - Getting His Hands Dirty challenges Fangmeyer - Icy Officer: deals 5, takes 4
-T16 P1: Fangmeyer - Icy Officer is banished
-T16 P1: plays Don Karnage - Debonair Pirate for 6
-T16 P1:   [left] ink:Max Goof - Rebellious Teen
-T16 P1:   [end] unspent ink 1/7, inked=False, hand 1, inkable in hand 1
-T17 P0:   [state P0] lore 15, ink 8, hand 1, deck 43
-T17 P0:   [board P0] Daisy Duck - Ghost Finder [2/3-1dmg L1]; Judy Hopps - Lead Detective [6/4-1dmg L2]
-T17 P0:   [state P1] lore 3, ink 7, hand 1, deck 41
-T17 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-4dmg L3]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]
-T17 P0:   [hand] Fangmeyer - Icy Officer (5)
-T17 P0: Daisy Duck - Ghost Finder challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 3
-T17 P0: Daisy Duck - Ghost Finder is banished
-T17 P0: Milo Thatch - Getting His Hands Dirty is banished
-T17 P0: plays Fangmeyer - Icy Officer for 5
-T17 P0:   returns Judy Hopps - Day Camp Instructor to hand
-T17 P0: plays Judy Hopps - Day Camp Instructor for 2
+T16 P1:   [state P0] lore 15, ink 9, hand 1, deck 41
+T16 P1:   [board P0] Judy Hopps - Uncovering Clues [3/3-1dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-2dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T16 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Max Goof - Rebellious Teen (3i)
+T16 P1: Milo Thatch - Getting His Hands Dirty challenges Judy Hopps - Uncovering Clues: deals 5, takes 3
+T16 P1: Judy Hopps - Uncovering Clues is banished
+T16 P1: plays Max Goof - Rebellious Teen for 3
+T16 P1:   pays 1 to return Akood et Emuti
+T16 P1: plays Akood et Emuti for 3
+T16 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T16 P1:   [end] unspent ink 0/7, inked=False, hand 2, inkable in hand 1
+T17 P0:   [state P0] lore 15, ink 9, hand 2, deck 40
+T17 P0:   [board P0] Judy Hopps - Day Camp Instructor [2/2-1dmg L1]; Daisy Duck - Ghost Finder [2/3-2dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T17 P0:   [state P1] lore 0, ink 7, hand 2, deck 40
+T17 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-3dmg L3]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]
+T17 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - Helpful Officer (1i)
 T17 P0: quests with Judy Hopps - Lead Detective (+2, now 17)
-T17 P0:   [left] 
-T17 P0:   [end] unspent ink 1/9, inked=False, hand 0, inkable in hand 0
-T18 P1:   [state P1] lore 3, ink 7, hand 2, deck 40
-T18 P1:   [board P1] Don Karnage - Debonair Pirate [3/6-0dmg L2]
-T18 P1:   [state P0] lore 17, ink 9, hand 0, deck 42
-T18 P1:   [board P0] Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T18 P1:   [hand] Max Goof - Rebellious Teen (3i); Malicious, Mean, and Scary (3i)
-T18 P1: sings Malicious, Mean, and Scary with Don Karnage - Debonair Pirate
-T18 P1: plays Max Goof - Rebellious Teen for 3
-T18 P1:   pays 1 to return Malicious, Mean, and Scary
-T18 P1: plays Malicious, Mean, and Scary for 3
-T18 P1: Judy Hopps - Day Camp Instructor is banished
-T18 P1:   [left] 
-T18 P1:   [end] unspent ink 0/7, inked=False, hand 0, inkable in hand 0
-T19 P0:   [state P0] lore 17, ink 9, hand 1, deck 41
-T19 P0:   [board P0] Judy Hopps - Lead Detective [6/4-3dmg L1]; Fangmeyer - Icy Officer [4/4-2dmg L1]
-T19 P0:   [state P1] lore 3, ink 7, hand 0, deck 40
-T19 P0:   [board P1] Don Karnage - Debonair Pirate [3/6-0dmg L2]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]
-T19 P0:   [hand] Gaston - Superior Archer (5i)
-T19 P0: plays Gaston - Superior Archer for 5
-T19 P0: Judy Hopps - Lead Detective challenges Don Karnage - Debonair Pirate: deals 6, takes 1
-T19 P0: Judy Hopps - Lead Detective is banished
-T19 P0: Don Karnage - Debonair Pirate is banished
-T19 P0: quests with Fangmeyer - Icy Officer (+2, now 19)
-T19 P0:   [left] 
-T19 P0:   [end] unspent ink 4/9, inked=False, hand 0, inkable in hand 0
-T20 P1:   [state P1] lore 3, ink 7, hand 1, deck 39
-T20 P1:   [board P1] Max Goof - Rebellious Teen [2/2-0dmg L1]
-T20 P1:   [state P0] lore 19, ink 9, hand 0, deck 41
-T20 P1:   [board P0] Fangmeyer - Icy Officer [4/4-2dmg L2]*ex; Gaston - Superior Archer [3/4-0dmg L1]
-T20 P1:   [hand] Chernabog - Unnatural Force (5)
-T20 P1: Max Goof - Rebellious Teen challenges Fangmeyer - Icy Officer: deals 2, takes 4
-T20 P1: Fangmeyer - Icy Officer is banished
-T20 P1: Max Goof - Rebellious Teen is banished
-T20 P1: plays Chernabog - Unnatural Force for 5
-T20 P1:   [left] 
-T20 P1:   [end] unspent ink 2/7, inked=False, hand 0, inkable in hand 0
-T21 P0:   [state P0] lore 19, ink 9, hand 1, deck 40
-T21 P0:   [board P0] Gaston - Superior Archer [3/4-0dmg L1]
-T21 P0:   [state P1] lore 3, ink 7, hand 0, deck 39
-T21 P0:   [board P1] Chernabog - Unnatural Force [5/4-0dmg L2]
-T21 P0:   [hand] Mowgli - Man Cub (2i)
-T21 P0: quests with Gaston - Superior Archer (+1, now 20)
-T21 P0: GAME OVER: P0 wins
+T17 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 18)
+T17 P0: quests with Daisy Duck - Ghost Finder (+1, now 19)
+T17 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 20)
+T17 P0: GAME OVER: P0 wins

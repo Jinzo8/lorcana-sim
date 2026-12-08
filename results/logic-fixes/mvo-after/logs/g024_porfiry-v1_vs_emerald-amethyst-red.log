@@ -23,9 +23,9 @@ T3 P0:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]
 T3 P0:   [state P1] lore 0, ink 1, hand 7, deck 52
 T3 P0:   [board P1] 
 T3 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Higgins - Undercover Officer (1i); Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4); Mowgli - Man Cub (2i); Judy Hopps - Always Vigilant (4i)
+T3 P0: quests with Higgins - Undercover Officer (+1, now 1)
 T3 P0: inks Judy Hopps - Always Vigilant
 T3 P0: plays Mowgli - Man Cub for 2
-T3 P0: quests with Higgins - Undercover Officer (+1, now 1)
 T3 P0:   [left] 
 T3 P0:   [end] unspent ink 0/2, inked=True, hand 4, inkable in hand 1
 T4 P1:   [state P1] lore 0, ink 1, hand 8, deck 51
@@ -65,212 +65,250 @@ T7 P0:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]; Higgins - Underc
 T7 P0:   [state P1] lore 0, ink 3, hand 5, deck 50
 T7 P0:   [board P1] Aladdin - Doing His Part [3/2-1dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]
 T7 P0:   [hand] Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Lead Detective (6i)
-T7 P0: Judy Hopps - Day Camp Instructor challenges Aladdin - Doing His Part: deals 2, takes 3
-T7 P0: Judy Hopps - Day Camp Instructor is banished
-T7 P0: Aladdin - Doing His Part is banished
-T7 P0: plays Nick Wilde - Toy Drive Officer for 4
+T7 P0: shifts Judy Hopps - Lead Detective onto Judy Hopps - Day Camp Instructor for 4
 T7 P0: quests with Higgins - Undercover Officer (+1, now 4)
-T7 P0: inks Judy Hopps - Lead Detective
-T7 P0:   [left] quest:Higgins - Undercover Officer
-T7 P0:   [end] unspent ink 1/5, inked=True, hand 1, inkable in hand 0
+T7 P0: quests with Judy Hopps - Lead Detective (+2, now 6)
+T7 P0:   [left] challenge:Higgins - Undercover Officer; quest:Higgins - Undercover Officer
+T7 P0:   [end] unspent ink 0/4, inked=False, hand 2, inkable in hand 0
 T8 P1:   [state P1] lore 0, ink 3, hand 6, deck 49
-T8 P1:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]
-T8 P1:   [state P0] lore 4, ink 5, hand 1, deck 49
-T8 P1:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T8 P1:   [board P1] Aladdin - Doing His Part [3/2-1dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T8 P1:   [state P0] lore 6, ink 4, hand 2, deck 49
+T8 P1:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex
 T8 P1:   [hand] Elsa - Exploring the Unknown (3i); Luisa Madrigal - Confident Climber (5i); Aladdin & Genie - Mischievous Pals (5i); Milo Thatch - Getting His Hands Dirty (7i); Hades - Looking for a Deal (5i); Creative Inspiration (7i)
-T8 P1: plays Elsa - Exploring the Unknown for 3
-T8 P1:   Elsa - Exploring the Unknown: CLOSER LOOK
 T8 P1: inks Creative Inspiration
+T8 P1: shifts Aladdin & Genie - Mischievous Pals onto Aladdin - Doing His Part for 3
+T8 P1:   Aladdin & Genie - Mischievous Pals: SLEIGHT OF HAND
+T8 P1: Aladdin - Doing His Part challenges Judy Hopps - Lead Detective: deals 3, takes 6
+T8 P1: Aladdin - Doing His Part is banished
 T8 P1: plays Luisa Madrigal - Pushing Through for 1
-T8 P1:   [left] challenge:Aladdin - Doing His Part; quest:Aladdin - Doing His Part
+T8 P1: quests with Aladdin & Genie - Mischievous Pals (+2, now 2)
+T8 P1:   [left] 
 T8 P1:   [end] unspent ink 0/4, inked=True, hand 4, inkable in hand 4
-T9 P0:   [state P0] lore 4, ink 5, hand 2, deck 48
-T9 P0:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
-T9 P0:   [state P1] lore 0, ink 4, hand 4, deck 48
-T9 P0:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]; Elsa - Exploring the Unknown [1/3-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
-T9 P0:   [hand] Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4)
-T9 P0: plays Fangmeyer - Icy Officer for 5
-T9 P0:   returns Judy Hopps - Day Camp Instructor to hand
-T9 P0: quests with Higgins - Undercover Officer (+1, now 5)
-T9 P0:   [left] quest:Higgins - Undercover Officer; quest:Nick Wilde - Toy Drive Officer
-T9 P0:   [end] unspent ink 0/5, inked=False, hand 2, inkable in hand 0
-T10 P1:   [state P1] lore 0, ink 4, hand 5, deck 47
-T10 P1:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]; Elsa - Exploring the Unknown [1/3-0dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
-T10 P1:   [state P0] lore 5, ink 5, hand 2, deck 48
-T10 P1:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
-T10 P1:   [hand] Luisa Madrigal - Confident Climber (5i); Aladdin & Genie - Mischievous Pals (5i); Milo Thatch - Getting His Hands Dirty (7i); Hades - Looking for a Deal (5i); Tod - Clever Fox (3i)
+T9 P0:   [state P0] lore 6, ink 4, hand 3, deck 48
+T9 P0:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-3dmg L2]
+T9 P0:   [state P1] lore 2, ink 4, hand 4, deck 48
+T9 P0:   [board P1] Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]*ex; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T9 P0:   [hand] Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4)
+T9 P0: Higgins - Undercover Officer challenges Aladdin & Genie - Mischievous Pals: deals 2, takes 1
+T9 P0: Higgins - Undercover Officer challenges Aladdin & Genie - Mischievous Pals: deals 2, takes 1
+T9 P0: Aladdin & Genie - Mischievous Pals is banished
+T9 P0: plays Nick Wilde - Toy Drive Officer for 4
+T9 P0: quests with Judy Hopps - Lead Detective (+2, now 8)
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 0/4, inked=False, hand 2, inkable in hand 0
+T10 P1:   [state P1] lore 2, ink 4, hand 5, deck 47
+T10 P1:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T10 P1:   [state P0] lore 8, ink 4, hand 2, deck 48
+T10 P1:   [board P0] Higgins - Undercover Officer [2/2-1dmg L1]*ex; Higgins - Undercover Officer [2/2-1dmg L1]*ex; Judy Hopps - Lead Detective [6/4-3dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T10 P1:   [hand] Elsa - Exploring the Unknown (3i); Luisa Madrigal - Confident Climber (5i); Milo Thatch - Getting His Hands Dirty (7i); Hades - Looking for a Deal (5i); Tod - Clever Fox (3i)
 T10 P1: inks Tod - Clever Fox
-T10 P1: Luisa Madrigal - Pushing Through challenges Higgins - Undercover Officer: deals 2, takes 2
-T10 P1: Higgins - Undercover Officer is banished
+T10 P1: Luisa Madrigal - Pushing Through challenges Judy Hopps - Lead Detective: deals 2, takes 6
+T10 P1: Judy Hopps - Lead Detective is banished
+T10 P1: Luisa Madrigal - Pushing Through is banished
 T10 P1: plays Hades - Looking for a Deal for 5
 T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
-T10 P1:   P0 puts Fangmeyer - Icy Officer on the bottom of their deck
-T10 P1: quests with Elsa - Exploring the Unknown (+1, now 1)
-T10 P1:   [left] quest:Aladdin - Doing His Part
+T10 P1:   P0 puts Nick Wilde - Toy Drive Officer on the bottom of their deck
+T10 P1:   [left] 
 T10 P1:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 3
-T11 P0:   [state P0] lore 5, ink 5, hand 3, deck 48
-T11 P0:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
-T11 P0:   [state P1] lore 1, ink 5, hand 3, deck 47
-T11 P0:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]; Elsa - Exploring the Unknown [1/3-0dmg L1]*ex; Luisa Madrigal - Pushing Through [0/3-2dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]
-T11 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4)
+T11 P0:   [state P0] lore 8, ink 4, hand 3, deck 48
+T11 P0:   [board P0] Higgins - Undercover Officer [2/2-1dmg L1]; Higgins - Undercover Officer [2/2-1dmg L1]
+T11 P0:   [state P1] lore 2, ink 5, hand 3, deck 47
+T11 P0:   [board P1] Hades - Looking for a Deal [3/4-0dmg L1]
+T11 P0:   [hand] Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4)
+T11 P0: quests with Higgins - Undercover Officer (+1, now 9)
 T11 P0: plays Nick Wilde - Toy Drive Officer for 4
-T11 P0: Nick Wilde - Toy Drive Officer challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
-T11 P0: Luisa Madrigal - Pushing Through is banished
-T11 P0: quests with Higgins - Undercover Officer (+1, now 6)
+T11 P0: quests with Higgins - Undercover Officer (+1, now 10)
 T11 P0:   [left] 
-T11 P0:   [end] unspent ink 1/5, inked=False, hand 2, inkable in hand 0
-T12 P1:   [state P1] lore 1, ink 5, hand 4, deck 46
-T12 P1:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]; Elsa - Exploring the Unknown [1/3-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]
-T12 P1:   [state P0] lore 6, ink 5, hand 2, deck 48
-T12 P1:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
-T12 P1:   [hand] Luisa Madrigal - Confident Climber (5i); Aladdin & Genie - Mischievous Pals (5i); Milo Thatch - Getting His Hands Dirty (7i); Retro Evolution Device (3i)
+T11 P0:   [end] unspent ink 0/4, inked=False, hand 2, inkable in hand 0
+T12 P1:   [state P1] lore 2, ink 5, hand 4, deck 46
+T12 P1:   [board P1] Hades - Looking for a Deal [3/4-0dmg L1]
+T12 P1:   [state P0] lore 10, ink 4, hand 2, deck 48
+T12 P1:   [board P0] Higgins - Undercover Officer [2/2-1dmg L1]*ex; Higgins - Undercover Officer [2/2-1dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T12 P1:   [hand] Elsa - Exploring the Unknown (3i); Luisa Madrigal - Confident Climber (5i); Milo Thatch - Getting His Hands Dirty (7i); Retro Evolution Device (3i)
 T12 P1: inks Retro Evolution Device
+T12 P1: plays Elsa - Exploring the Unknown for 3
+T12 P1:   Elsa - Exploring the Unknown: CLOSER LOOK
 T12 P1: Hades - Looking for a Deal challenges Higgins - Undercover Officer: deals 3, takes 2
 T12 P1: Higgins - Undercover Officer is banished
-T12 P1: plays Aladdin & Genie - Mischievous Pals for 5
-T12 P1:   Aladdin & Genie - Mischievous Pals: SLEIGHT OF HAND
-T12 P1: quests with Elsa - Exploring the Unknown (+1, now 2)
-T12 P1: quests with Aladdin - Doing His Part (+1, now 3)
-T12 P1:   [left] 
-T12 P1:   [end] unspent ink 1/6, inked=True, hand 3, inkable in hand 3
-T13 P0:   [state P0] lore 6, ink 5, hand 3, deck 47
-T13 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
-T13 P0:   [state P1] lore 3, ink 6, hand 3, deck 45
-T13 P0:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]*ex; Elsa - Exploring the Unknown [1/3-0dmg L1]*ex; Hades - Looking for a Deal [3/4-2dmg L1]*ex; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
-T13 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Fangmeyer - Icy Officer (5)
-T13 P0: plays Fangmeyer - Icy Officer for 5
-T13 P0:   returns Higgins - Undercover Officer to hand
-T13 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 7)
-T13 P0: Nick Wilde - Toy Drive Officer challenges Elsa - Exploring the Unknown: deals 4, takes 1
-T13 P0: Elsa - Exploring the Unknown is banished
-T13 P0: inks Higgins - Undercover Officer
+T12 P1:   [left] play:Retro Evolution Device
+T12 P1:   [end] unspent ink 3/6, inked=True, hand 3, inkable in hand 3
+T13 P0:   [state P0] lore 10, ink 4, hand 3, deck 47
+T13 P0:   [board P0] Higgins - Undercover Officer [2/2-1dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T13 P0:   [state P1] lore 2, ink 6, hand 3, deck 45
+T13 P0:   [board P1] Hades - Looking for a Deal [3/4-2dmg L1]*ex; Elsa - Exploring the Unknown [1/3-0dmg L1]
+T13 P0:   [hand] Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4); Fangmeyer - Icy Officer (5)
+T13 P0: Nick Wilde - Toy Drive Officer challenges Hades - Looking for a Deal: deals 2, takes 3
+T13 P0: Hades - Looking for a Deal is banished
+T13 P0: plays Nick Wilde - Toy Drive Officer for 4
+T13 P0: quests with Higgins - Undercover Officer (+1, now 11)
 T13 P0:   [left] 
-T13 P0:   [end] unspent ink 1/6, inked=True, hand 2, inkable in hand 0
-T14 P1:   [state P1] lore 3, ink 6, hand 4, deck 44
-T14 P1:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]; Hades - Looking for a Deal [3/4-2dmg L1]; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
-T14 P1:   [state P0] lore 7, ink 6, hand 2, deck 47
-T14 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T13 P0:   [end] unspent ink 0/4, inked=False, hand 2, inkable in hand 0
+T14 P1:   [state P1] lore 2, ink 6, hand 4, deck 44
+T14 P1:   [board P1] Elsa - Exploring the Unknown [1/3-0dmg L1]
+T14 P1:   [state P0] lore 11, ink 4, hand 2, deck 47
+T14 P1:   [board P0] Higgins - Undercover Officer [2/2-1dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
 T14 P1:   [hand] Luisa Madrigal - Confident Climber (5i); Milo Thatch - Getting His Hands Dirty (7i); Retro Evolution Device (3i); Creative Inspiration (7i)
 T14 P1: inks Retro Evolution Device
-T14 P1: Aladdin - Doing His Part challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
+T14 P1: Elsa - Exploring the Unknown challenges Nick Wilde - Toy Drive Officer: deals 1, takes 2
 T14 P1: Nick Wilde - Toy Drive Officer is banished
-T14 P1: Aladdin - Doing His Part is banished
 T14 P1: plays Milo Thatch - Getting His Hands Dirty for 7
-T14 P1:   discards Creative Inspiration, returns Fangmeyer - Icy Officer to hand
-T14 P1: quests with Aladdin & Genie - Mischievous Pals (+2, now 5)
-T14 P1: quests with Hades - Looking for a Deal (+1, now 6)
+T14 P1:   discards Creative Inspiration, returns Nick Wilde - Toy Drive Officer to hand
 T14 P1:   [left] 
 T14 P1:   [end] unspent ink 0/7, inked=True, hand 1, inkable in hand 1
-T15 P0:   [state P0] lore 7, ink 6, hand 4, deck 46
-T15 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
-T15 P0:   [state P1] lore 6, ink 7, hand 2, deck 43
-T15 P0:   [board P1] Hades - Looking for a Deal [3/4-2dmg L1]*ex; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
-T15 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Fangmeyer - Icy Officer (5); Fangmeyer - Icy Officer (5)
+T15 P0:   [state P0] lore 11, ink 4, hand 4, deck 46
+T15 P0:   [board P0] Higgins - Undercover Officer [2/2-1dmg L1]
+T15 P0:   [state P1] lore 2, ink 7, hand 1, deck 44
+T15 P0:   [board P1] Elsa - Exploring the Unknown [1/3-2dmg L1]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T15 P0:   [hand] Fangmeyer - Icy Officer (5); Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4); Fangmeyer - Icy Officer (5)
 T15 P0: plays Nick Wilde - Toy Drive Officer for 4
-T15 P0: Nick Wilde - Toy Drive Officer challenges Hades - Looking for a Deal: deals 2, takes 3
-T15 P0: Hades - Looking for a Deal is banished
-T15 P0: plays Judy Hopps - Day Camp Instructor for 2
+T15 P0: quests with Higgins - Undercover Officer (+1, now 12)
 T15 P0:   [left] 
-T15 P0:   [end] unspent ink 0/7, inked=False, hand 2, inkable in hand 0
-T16 P1:   [state P1] lore 6, ink 7, hand 3, deck 42
-T16 P1:   [board P1] Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
-T16 P1:   [state P0] lore 7, ink 7, hand 4, deck 43
-T16 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T16 P1:   [hand] Luisa Madrigal - Confident Climber (5i); Aladdin - Doing His Part (2i); Everyone Knows Juanita (5)
-T16 P1: Aladdin & Genie - Mischievous Pals challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
-T16 P1: Nick Wilde - Toy Drive Officer is banished
-T16 P1: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T15 P0:   [end] unspent ink 0/4, inked=False, hand 3, inkable in hand 0
+T16 P1:   [state P1] lore 2, ink 7, hand 2, deck 43
+T16 P1:   [board P1] Elsa - Exploring the Unknown [1/3-2dmg L1]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T16 P1:   [state P0] lore 12, ink 4, hand 3, deck 46
+T16 P1:   [board P0] Higgins - Undercover Officer [2/2-1dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T16 P1:   [hand] Luisa Madrigal - Confident Climber (5i); Aladdin - Doing His Part (2i)
+T16 P1: quests with Milo Thatch - Getting His Hands Dirty (+3, now 5)
 T16 P1: plays Luisa Madrigal - Confident Climber for 5
 T16 P1: plays Aladdin - Doing His Part for 2
+T16 P1: Elsa - Exploring the Unknown challenges Higgins - Undercover Officer: deals 1, takes 2
+T16 P1: Higgins - Undercover Officer is banished
+T16 P1: Elsa - Exploring the Unknown is banished
 T16 P1:   [left] 
-T16 P1:   [end] unspent ink 0/7, inked=False, hand 1, inkable in hand 0
-T17 P0:   [state P0] lore 7, ink 7, hand 5, deck 42
-T17 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T17 P0:   [state P1] lore 9, ink 7, hand 1, deck 42
-T17 P0:   [board P1] Aladdin & Genie - Mischievous Pals [3/3-2dmg L2]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]*ex; Luisa Madrigal - Confident Climber [6/4-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
-T17 P0:   [hand] Fangmeyer - Icy Officer (5); Fangmeyer - Icy Officer (5); The Horseman Strikes! (3i); Judy Hopps - On the Case (3i); Gaston - Superior Archer (5i)
-T17 P0: plays Gaston - Superior Archer for 5
-T17 P0: Luisa Madrigal - Confident Climber is banished
+T16 P1:   [end] unspent ink 0/7, inked=False, hand 0, inkable in hand 0
+T17 P0:   [state P0] lore 12, ink 4, hand 4, deck 45
+T17 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T17 P0:   [state P1] lore 5, ink 7, hand 0, deck 43
+T17 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]*ex; Luisa Madrigal - Confident Climber [6/4-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T17 P0:   [hand] Fangmeyer - Icy Officer (5); Fangmeyer - Icy Officer (5); Fangmeyer - Icy Officer (5); The Horseman Strikes! (3i)
+T17 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 13)
 T17 P0: inks The Horseman Strikes!
-T17 P0: Nick Wilde - Toy Drive Officer challenges Aladdin & Genie - Mischievous Pals: deals 2, takes 3
-T17 P0: Aladdin & Genie - Mischievous Pals is banished
-T17 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 8)
-T17 P0: plays Judy Hopps - On the Case for 3
+T17 P0: plays Fangmeyer - Icy Officer for 5
+T17 P0:   returns Higgins - Undercover Officer to hand
 T17 P0:   [left] 
-T17 P0:   [end] unspent ink 0/8, inked=True, hand 2, inkable in hand 0
-T18 P1:   [state P1] lore 9, ink 7, hand 2, deck 41
-T18 P1:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Aladdin - Doing His Part [3/2-0dmg L1]
-T18 P1:   [state P0] lore 8, ink 8, hand 3, deck 41
-T18 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]
-T18 P1:   [hand] Everyone Knows Juanita (5); Prince Phillip - Vanquisher of Foes (9i)
-T18 P1: plays Everyone Knows Juanita for 5
+T17 P0:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 1
+T18 P1:   [state P1] lore 5, ink 7, hand 1, deck 42
+T18 P1:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Luisa Madrigal - Confident Climber [6/4-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T18 P1:   [state P0] lore 13, ink 5, hand 3, deck 45
+T18 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T18 P1:   [hand] Everyone Knows Juanita (5)
+T18 P1: sings Everyone Knows Juanita with Milo Thatch - Getting His Hands Dirty
 T18 P1:   Everyone Knows Juanita: effect
-T18 P1:   [left] challenge:Aladdin - Doing His Part; challenge:Milo Thatch - Getting His Hands Dirty; ink:Prince Phillip - Vanquisher of Foes; ink:Retro Evolution Device; quest:Aladdin - Doing His Part; quest:Milo Thatch - Getting His Hands Dirty
-T18 P1:   [end] unspent ink 2/7, inked=False, hand 3, inkable in hand 3
-T19 P0:   [state P0] lore 8, ink 8, hand 4, deck 40
-T19 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]
-T19 P0:   [state P1] lore 9, ink 7, hand 3, deck 39
-T19 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Aladdin - Doing His Part [3/2-0dmg L1]
-T19 P0:   [hand] Fangmeyer - Icy Officer (5); Fangmeyer - Icy Officer (5); Judy Hopps - Lead Detective (6i); Elisa Maza - Hardworking Detective (4i)
-T19 P0: inks Judy Hopps - Lead Detective
-T19 P0: plays Elisa Maza - Hardworking Detective for 4
-T19 P0:   P1 discards Retro Evolution Device
+T18 P1: Luisa Madrigal - Confident Climber challenges Nick Wilde - Toy Drive Officer: deals 6, takes 2
+T18 P1: Nick Wilde - Toy Drive Officer is banished
+T18 P1: quests with Aladdin - Doing His Part (+1, now 6)
+T18 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T18 P1:   [end] unspent ink 7/7, inked=False, hand 2, inkable in hand 2
+T19 P0:   [state P0] lore 13, ink 5, hand 4, deck 44
+T19 P0:   [board P0] Fangmeyer - Icy Officer [4/4-0dmg L2]
+T19 P0:   [state P1] lore 6, ink 7, hand 2, deck 40
+T19 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]*ex; Luisa Madrigal - Confident Climber [6/4-2dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex
+T19 P0:   [hand] Fangmeyer - Icy Officer (5); Fangmeyer - Icy Officer (5); Higgins - Undercover Officer (1i); The Horseman Strikes! (3i)
+T19 P0: inks The Horseman Strikes!
+T19 P0: Fangmeyer - Icy Officer challenges Aladdin - Doing His Part: deals 4, takes 3
+T19 P0: Aladdin - Doing His Part is banished
+T19 P0: plays Higgins - Undercover Officer for 1
 T19 P0: plays Fangmeyer - Icy Officer for 5
 T19 P0:   returns Nick Wilde - Toy Drive Officer to hand
-T19 P0: quests with Gaston - Superior Archer (+1, now 9)
-T19 P0: quests with Judy Hopps - On the Case (+1, now 10)
-T19 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 11)
-T19 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 12)
 T19 P0:   [left] 
-T19 P0:   [end] unspent ink 0/9, inked=True, hand 2, inkable in hand 0
-T20 P1:   [state P1] lore 9, ink 7, hand 3, deck 38
-T20 P1:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Aladdin - Doing His Part [3/2-0dmg L1]
-T20 P1:   [state P0] lore 12, ink 9, hand 3, deck 39
-T20 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
-T20 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Aladdin - Doing His Part (2i)
-T20 P1: Milo Thatch - Getting His Hands Dirty challenges Judy Hopps - Day Camp Instructor: deals 5, takes 2
-T20 P1: Judy Hopps - Day Camp Instructor is banished
-T20 P1: plays Aladdin - Doing His Part for 2
-T20 P1: Aladdin - Doing His Part challenges Judy Hopps - On the Case: deals 3, takes 4
-T20 P1: Judy Hopps - On the Case is banished
-T20 P1: Aladdin - Doing His Part is banished
+T19 P0:   [end] unspent ink 0/6, inked=True, hand 2, inkable in hand 0
+T20 P1:   [state P1] lore 6, ink 7, hand 3, deck 39
+T20 P1:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Luisa Madrigal - Confident Climber [6/4-2dmg L1]
+T20 P1:   [state P0] lore 13, ink 6, hand 2, deck 44
+T20 P1:   [board P0] Fangmeyer - Icy Officer [4/4-3dmg L2]*ex; Higgins - Undercover Officer [2/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T20 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Retro Evolution Device (3i)
+T20 P1: plays Retro Evolution Device for 3
+T20 P1: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T20 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T20 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T20 P1: Milo Thatch - Getting His Hands Dirty is banished
+T20 P1:   P1 plays Prince Phillip - Vanquisher of Foes for free
+T20 P1: Fangmeyer - Icy Officer is banished
+T20 P1: quests with Luisa Madrigal - Confident Climber (+1, now 10)
 T20 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
-T20 P1:   [end] unspent ink 5/7, inked=False, hand 2, inkable in hand 2
-T21 P0:   [state P0] lore 12, ink 9, hand 4, deck 38
-T21 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
-T21 P0:   [state P1] lore 9, ink 7, hand 2, deck 38
-T21 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-2dmg L3]*ex; Aladdin - Doing His Part [3/2-0dmg L1]
-T21 P0:   [hand] Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Helpful Officer (1i); Elisa Maza - Hardworking Detective (4i)
-T21 P0: inks Judy Hopps - Helpful Officer
+T20 P1:   [end] unspent ink 3/7, inked=False, hand 1, inkable in hand 1
+T21 P0:   [state P0] lore 13, ink 6, hand 3, deck 43
+T21 P0:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T21 P0:   [state P1] lore 10, ink 7, hand 1, deck 39
+T21 P0:   [board P1] Luisa Madrigal - Confident Climber [6/4-2dmg L1]*ex; Retro Evolution Device (item)*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T21 P0:   [hand] Fangmeyer - Icy Officer (5); Nick Wilde - Toy Drive Officer (4); Judy Hopps - On the Case (3i)
 T21 P0: plays Fangmeyer - Icy Officer for 5
 T21 P0:   returns Judy Hopps - Day Camp Instructor to hand
-T21 P0: plays Nick Wilde - Toy Drive Officer for 4
-T21 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 13)
-T21 P0: quests with Gaston - Superior Archer (+1, now 14)
-T21 P0: quests with Elisa Maza - Hardworking Detective (+1, now 15)
-T21 P0: quests with Fangmeyer - Icy Officer (+2, now 17)
-T21 P0:   [left] 
-T21 P0:   [end] unspent ink 1/10, inked=True, hand 2, inkable in hand 1
-T22 P1:   [state P1] lore 9, ink 7, hand 3, deck 37
-T22 P1:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-2dmg L3]; Aladdin - Doing His Part [3/2-0dmg L1]
-T22 P1:   [state P0] lore 17, ink 10, hand 4, deck 36
-T22 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
-T22 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Piercing Attack (2i)
-T22 P1: Milo Thatch - Getting His Hands Dirty challenges Fangmeyer - Icy Officer: deals 5, takes 4
+T21 P0: quests with Fangmeyer - Icy Officer (+2, now 15)
+T21 P0: quests with Higgins - Undercover Officer (+1, now 16)
+T21 P0:   [left] ink:Judy Hopps - On the Case
+T21 P0:   [end] unspent ink 1/6, inked=False, hand 3, inkable in hand 1
+T22 P1:   [state P1] lore 10, ink 7, hand 2, deck 38
+T22 P1:   [board P1] Luisa Madrigal - Confident Climber [6/4-2dmg L1]; Retro Evolution Device (item); Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T22 P1:   [state P0] lore 16, ink 6, hand 3, deck 43
+T22 P1:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T22 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Aladdin - Doing His Part (2i)
+T22 P1: Luisa Madrigal - Confident Climber challenges Higgins - Undercover Officer: deals 6, takes 2
+T22 P1: Higgins - Undercover Officer is banished
+T22 P1: Luisa Madrigal - Confident Climber is banished
+T22 P1: Prince Phillip - Vanquisher of Foes challenges Fangmeyer - Icy Officer: deals 6, takes 4
 T22 P1: Fangmeyer - Icy Officer is banished
-T22 P1: Milo Thatch - Getting His Hands Dirty is banished
-T22 P1: Aladdin - Doing His Part challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
-T22 P1: Nick Wilde - Toy Drive Officer is banished
-T22 P1: Aladdin - Doing His Part is banished
-T22 P1: plays Piercing Attack for 2
-T22 P1:   Piercing Attack: Piercing Attack
-T22 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
-T22 P1:   [end] unspent ink 5/7, inked=False, hand 2, inkable in hand 2
-T23 P0:   [state P0] lore 17, ink 10, hand 5, deck 35
-T23 P0:   [board P0] Gaston - Superior Archer [3/4-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Fangmeyer - Icy Officer [4/4-2dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
-T23 P0:   [state P1] lore 9, ink 7, hand 2, deck 37
-T23 P0:   [board P1] 
-T23 P0:   [hand] Elisa Maza - Hardworking Detective (4i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Judy Hopps - On the Case (3i)
-T23 P0: quests with Fangmeyer - Icy Officer (+2, now 19)
-T23 P0: quests with Gaston - Superior Archer (+1, now 20)
-T23 P0: GAME OVER: P0 wins
+T22 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T22 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T22 P1: Prince Phillip - Vanquisher of Foes is banished
+T22 P1:   P1 plays Prince Phillip - Vanquisher of Foes for free
+T22 P1: plays Aladdin - Doing His Part for 2
+T22 P1:   [left] 
+T22 P1:   [end] unspent ink 4/7, inked=False, hand 0, inkable in hand 0
+T23 P0:   [state P0] lore 16, ink 6, hand 4, deck 42
+T23 P0:   [board P0] Fangmeyer - Icy Officer [4/4-0dmg L2]
+T23 P0:   [state P1] lore 10, ink 7, hand 0, deck 38
+T23 P0:   [board P1] Retro Evolution Device (item)*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]; Aladdin - Doing His Part [3/2-0dmg L1]
+T23 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - On the Case (3i); Judy Hopps - Day Camp Instructor (2); Gaston - Superior Archer (5i)
+T23 P0: inks Judy Hopps - On the Case
+T23 P0: plays Nick Wilde - Toy Drive Officer for 4
+T23 P0: quests with Fangmeyer - Icy Officer (+2, now 18)
+T23 P0:   [left] play:Judy Hopps - Day Camp Instructor
+T23 P0:   [end] unspent ink 3/7, inked=True, hand 2, inkable in hand 1
+T24 P1:   [state P1] lore 10, ink 7, hand 1, deck 37
+T24 P1:   [board P1] Retro Evolution Device (item); Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]; Aladdin - Doing His Part [3/2-0dmg L1]
+T24 P1:   [state P0] lore 18, ink 7, hand 2, deck 42
+T24 P1:   [board P0] Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T24 P1:   [hand] Piercing Attack (2i)
+T24 P1: Prince Phillip - Vanquisher of Foes challenges Fangmeyer - Icy Officer: deals 6, takes 4
+T24 P1: Fangmeyer - Icy Officer is banished
+T24 P1: plays Piercing Attack for 2
+T24 P1:   Piercing Attack: Piercing Attack
+T24 P1: quests with Aladdin - Doing His Part (+1, now 11)
+T24 P1:   [left] 
+T24 P1:   [end] unspent ink 5/7, inked=False, hand 0, inkable in hand 0
+T25 P0:   [state P0] lore 18, ink 7, hand 3, deck 41
+T25 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-2dmg L1]
+T25 P0:   [state P1] lore 11, ink 7, hand 0, deck 37
+T25 P0:   [board P1] Retro Evolution Device (item); Prince Phillip - Vanquisher of Foes [6/6-4dmg L3]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex
+T25 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Gaston - Superior Archer (5i); Judy Hopps - Lead Detective (6i)
+T25 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 19)
+T25 P0: inks Gaston - Superior Archer
+T25 P0: plays Judy Hopps - Lead Detective for 6
+T25 P0: plays Judy Hopps - Day Camp Instructor for 2
+T25 P0:   [left] 
+T25 P0:   [end] unspent ink 0/9, inked=True, hand 0, inkable in hand 0
+T26 P1:   [state P1] lore 11, ink 7, hand 1, deck 36
+T26 P1:   [board P1] Retro Evolution Device (item); Prince Phillip - Vanquisher of Foes [6/6-4dmg L3]; Aladdin - Doing His Part [3/2-0dmg L1]
+T26 P1:   [state P0] lore 19, ink 9, hand 1, deck 39
+T26 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-2dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T26 P1:   [hand] Elsa - Exploring the Unknown (3i)
+T26 P1: Aladdin - Doing His Part challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
+T26 P1: Nick Wilde - Toy Drive Officer is banished
+T26 P1: Aladdin - Doing His Part is banished
+T26 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T26 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T26 P1: Prince Phillip - Vanquisher of Foes is banished
+T26 P1:   P1 plays Elsa - Exploring the Unknown for free
+T26 P1:   Elsa - Exploring the Unknown: CLOSER LOOK
+T26 P1: plays Malicious, Mean, and Scary for 3
+T26 P1:   [left] 
+T26 P1:   [end] unspent ink 3/7, inked=False, hand 0, inkable in hand 0
+T27 P0:   [state P0] lore 19, ink 9, hand 2, deck 38
+T27 P0:   [board P0] Judy Hopps - Lead Detective [6/4-1dmg L2]; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]
+T27 P0:   [state P1] lore 11, ink 7, hand 0, deck 35
+T27 P0:   [board P1] Retro Evolution Device (item)*ex; Elsa - Exploring the Unknown [1/3-0dmg L1]
+T27 P0:   [hand] Judy Hopps - Helpful Officer (1i); Elisa Maza - Hardworking Detective (4i)
+T27 P0: quests with Judy Hopps - Lead Detective (+2, now 21)
+T27 P0: GAME OVER: P0 wins

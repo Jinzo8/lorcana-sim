@@ -36,71 +36,74 @@ T4 P0:   [board P0] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
 T4 P0:   [state P1] lore 2, ink 2, hand 2, deck 52
 T4 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Snow Artist [1/2-0dmg L1]; Pudge - Controls the Weather [1/3-0dmg L1]
 T4 P0:   [hand] Grandmother Willow - Ancient Advisor (2); Clawhauser - Safety Officer (3i); Pudge - Controls the Weather (2i); Lilo - Bundled Up (2); Mickey Mouse - Expedition Leader (4i); Thomas - Wide-Eyed Recruit (1i); Toulouse - Rough and Tumble (2i)
-T4 P0: plays Lilo - Bundled Up for 2
-T4 P0: inks Clawhauser - Safety Officer
+T4 P0: plays Grandmother Willow - Ancient Advisor for 2
+T4 P0: inks Thomas - Wide-Eyed Recruit
+T4 P0: plays Lilo - Bundled Up for 1
 T4 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 1)
 T4 P0: plays Pudge - Controls the Weather for 0
-T4 P0: plays Thomas - Wide-Eyed Recruit for 1
 T4 P0:   [left] 
-T4 P0:   [end] unspent ink 0/2, inked=True, hand 3, inkable in hand 2
+T4 P0:   [end] unspent ink 0/2, inked=True, hand 3, inkable in hand 3
 T5 P1:   [state P1] lore 2, ink 2, hand 3, deck 51
 T5 P1:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Snow Artist [1/2-0dmg L1]; Pudge - Controls the Weather [1/3-0dmg L1]
 T5 P1:   [state P0] lore 1, ink 2, hand 3, deck 51
-T5 P1:   [board P0] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Lilo - Bundled Up [1/2-0dmg L2]; Pudge - Controls the Weather [1/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T5 P1:   [board P0] Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]; Pudge - Controls the Weather [1/3-0dmg L1]
 T5 P1:   [hand] Lilo - Bundled Up (2); Lilo & Stitch - Fun-Loving Friends (5i); Strength of a Raging Fire (3i)
 T5 P1: inks Strength of a Raging Fire
 T5 P1: shifts Lilo & Stitch - Fun-Loving Friends onto Lilo - Snow Artist for 2
 T5 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T5 P1: plays Lilo - Bundled Up for 2
 T5 P1: quests with Lilo & Stitch - Fun-Loving Friends (+3, now 6)
 T5 P1: Pudge - Controls the Weather challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
 T5 P1: Thomas - Wide-Eyed Recruit is banished
-T5 P1: plays Lilo - Bundled Up for 2
 T5 P1: quests with Mickey Mouse - Best in Town (+2, now 8)
 T5 P1:   [left] 
 T5 P1:   [end] unspent ink 0/3, inked=True, hand 0, inkable in hand 0
 T6 P0:   [state P0] lore 1, ink 2, hand 4, deck 50
-T6 P0:   [board P0] Lilo - Bundled Up [1/2-0dmg L2]; Pudge - Controls the Weather [1/3-0dmg L1]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]
+T6 P0:   [board P0] Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]; Pudge - Controls the Weather [1/3-0dmg L1]
 T6 P0:   [state P1] lore 8, ink 3, hand 0, deck 51
 T6 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]*ex; Pudge - Controls the Weather [1/3-0dmg L1]*ex; Lilo - Bundled Up [1/2-0dmg L2]
-T6 P0:   [hand] Grandmother Willow - Ancient Advisor (2); Mickey Mouse - Expedition Leader (4i); Toulouse - Rough and Tumble (2i); Mike Wazowski - Heroic Climber (2)
-T6 P0: quests with Lilo - Bundled Up (+2, now 3)
-T6 P0: inks Toulouse - Rough and Tumble
-T6 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 4)
-T6 P0: plays Mickey Mouse - Expedition Leader for 4
-T6 P0: quests with Pudge - Controls the Weather (+1, now 5)
+T6 P0:   [hand] Clawhauser - Safety Officer (3i); Mickey Mouse - Expedition Leader (4i); Toulouse - Rough and Tumble (2i); Mike Wazowski - Heroic Climber (2)
+T6 P0: Pudge - Controls the Weather challenges Grandmother Willow - Ancient Advisor: deals 1, takes 1
+T6 P0: plays Mickey Mouse - Expedition Leader for 3
+T6 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 2)
+T6 P0:   Mickey Mouse - Best in Town gets -2 strength
+T6 P0: Lilo - Bundled Up challenges Grandmother Willow - Ancient Advisor: deals 1, takes 1
+T6 P0: Grandmother Willow - Ancient Advisor is banished
+T6 P0: inks Clawhauser - Safety Officer
 T6 P0:   [left] 
-T6 P0:   [end] unspent ink 0/3, inked=True, hand 2, inkable in hand 0
+T6 P0:   [end] unspent ink 1/3, inked=True, hand 2, inkable in hand 1
 T7 P1:   [state P1] lore 8, ink 3, hand 1, deck 50
-T7 P1:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]; Pudge - Controls the Weather [1/3-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]
-T7 P1:   [state P0] lore 5, ink 3, hand 2, deck 50
-T7 P1:   [board P0] Lilo - Bundled Up [1/2-0dmg L2]*ex; Pudge - Controls the Weather [1/3-0dmg L1]*ex; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]*ex; Mickey Mouse - Expedition Leader [2/3-0dmg L2]
+T7 P1:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]; Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]; Pudge - Controls the Weather [1/3-0dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]
+T7 P1:   [state P0] lore 2, ink 3, hand 2, deck 50
+T7 P1:   [board P0] Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Lilo - Bundled Up [1/2-1dmg L2]*ex; Pudge - Controls the Weather [1/3-1dmg L1]*ex; Mickey Mouse - Expedition Leader [2/3-0dmg L2]*ex
 T7 P1:   [hand] Strength of a Raging Fire (3i)
 T7 P1: inks Strength of a Raging Fire
 T7 P1: quests with Lilo & Stitch - Fun-Loving Friends (+3, now 11)
-T7 P1: Grandmother Willow - Ancient Advisor challenges Pudge - Controls the Weather: deals 4, takes 1
-T7 P1: Pudge - Controls the Weather is banished
-T7 P1: Lilo - Bundled Up challenges Thomas - Wide-Eyed Recruit: deals 1, takes 0
-T7 P1: quests with Mickey Mouse - Best in Town (+2, now 13)
-T7 P1: quests with Pudge - Controls the Weather (+1, now 14)
+T7 P1: Pudge - Controls the Weather challenges Mickey Mouse - Expedition Leader: deals 4, takes 2
+T7 P1: Mickey Mouse - Expedition Leader is banished
+T7 P1: quests with Lilo - Bundled Up (+2, now 13)
+T7 P1: quests with Mickey Mouse - Best in Town (+2, now 15)
 T7 P1:   [left] 
 T7 P1:   [end] unspent ink 5/4, inked=True, hand 0, inkable in hand 0
-T8 P0:   [state P0] lore 5, ink 3, hand 3, deck 49
-T8 P0:   [board P0] Lilo - Bundled Up [1/2-0dmg L2]; Thomas - Wide-Eyed Recruit [0/4-1dmg L1]; Mickey Mouse - Expedition Leader [2/3-0dmg L2]
-T8 P0:   [state P1] lore 14, ink 4, hand 0, deck 50
-T8 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-1dmg L1]*ex; Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]*ex; Pudge - Controls the Weather [1/3-0dmg L1]*ex; Lilo - Bundled Up [1/2-0dmg L2]*ex
-T8 P0:   [hand] Grandmother Willow - Ancient Advisor (2); Mike Wazowski - Heroic Climber (2); Strength of a Raging Fire (3i)
-T8 P0: sings Strength of a Raging Fire with Mickey Mouse - Expedition Leader
-T8 P0: Grandmother Willow - Ancient Advisor is banished
-T8 P0: Lilo - Bundled Up challenges Pudge - Controls the Weather: deals 1, takes 1
-T8 P0: plays Grandmother Willow - Ancient Advisor for 2
-T8 P0:   [left] challenge:Thomas - Wide-Eyed Recruit; play:Mike Wazowski - Heroic Climber; quest:Thomas - Wide-Eyed Recruit
-T8 P0:   [end] unspent ink 2/3, inked=False, hand 1, inkable in hand 0
-T9 P1:   [state P1] lore 14, ink 4, hand 1, deck 49
-T9 P1:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]; Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]; Pudge - Controls the Weather [1/3-1dmg L1]; Lilo - Bundled Up [1/2-0dmg L2]
-T9 P1:   [state P0] lore 5, ink 3, hand 1, deck 49
-T9 P1:   [board P0] Lilo - Bundled Up [1/2-1dmg L2]*ex; Thomas - Wide-Eyed Recruit [0/4-1dmg L1]; Mickey Mouse - Expedition Leader [2/3-0dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T8 P0:   [state P0] lore 2, ink 3, hand 3, deck 49
+T8 P0:   [board P0] Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Lilo - Bundled Up [1/2-1dmg L2]; Pudge - Controls the Weather [1/3-1dmg L1]
+T8 P0:   [state P1] lore 15, ink 4, hand 0, deck 50
+T8 P0:   [board P1] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]*ex; Pudge - Controls the Weather [1/3-2dmg L1]*ex; Lilo - Bundled Up [1/2-0dmg L2]*ex
+T8 P0:   [hand] Toulouse - Rough and Tumble (2i); Mike Wazowski - Heroic Climber (2); Strength of a Raging Fire (3i)
+T8 P0: Pudge - Controls the Weather challenges Pudge - Controls the Weather: deals 1, takes 1
+T8 P0: Pudge - Controls the Weather is banished
+T8 P0: quests with Lilo - Bundled Up (+2, now 4)
+T8 P0: Grandmother Willow - Ancient Advisor challenges Mickey Mouse - Best in Town: deals 1, takes 0
+T8 P0: plays Strength of a Raging Fire for 3
+T8 P0: Mickey Mouse - Best in Town is banished
+T8 P0: plays Toulouse - Rough and Tumble for 1
+T8 P0:   [left] 
+T8 P0:   [end] unspent ink 0/3, inked=False, hand 1, inkable in hand 0
+T9 P1:   [state P1] lore 15, ink 4, hand 1, deck 49
+T9 P1:   [board P1] Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]; Lilo - Bundled Up [1/2-0dmg L2]
+T9 P1:   [state P0] lore 4, ink 3, hand 1, deck 49
+T9 P1:   [board P0] Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Lilo - Bundled Up [1/2-1dmg L2]*ex; Pudge - Controls the Weather [1/3-2dmg L1]*ex; Toulouse - Rough and Tumble [1/2-0dmg L1]
 T9 P1:   [hand] Mike Wazowski - Heroic Climber (2)
-T9 P1: quests with Lilo & Stitch - Fun-Loving Friends (+3, now 17)
-T9 P1: quests with Mickey Mouse - Best in Town (+2, now 19)
-T9 P1: quests with Lilo - Bundled Up (+2, now 21)
+T9 P1: quests with Lilo & Stitch - Fun-Loving Friends (+3, now 18)
+T9 P1: quests with Lilo - Bundled Up (+2, now 20)
 T9 P1: GAME OVER: P1 wins

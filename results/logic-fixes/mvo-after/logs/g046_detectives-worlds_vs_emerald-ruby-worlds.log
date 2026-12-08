@@ -36,14 +36,14 @@ T4 P0:   [state P1] lore 0, ink 2, hand 6, deck 50
 T4 P0:   [board P1] 
 T4 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); Nick Wilde - Providing Backup (2i); Judy Hopps - Lead Detective (6i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Priscilla - Efficient Clerk (3i)
 T4 P0: quests with Judy Hopps - Helpful Officer (+1, now 1)
-T4 P0: inks Nick Wilde - Providing Backup
-T4 P0: plays Nick Wilde - Providing Backup for 2
+T4 P0: inks Priscilla - Efficient Clerk
+T4 P0: plays Judy Hopps - Day Camp Instructor for 2
 T4 P0:   [left] 
-T4 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 3
+T4 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 4
 T5 P1:   [state P1] lore 0, ink 2, hand 7, deck 49
 T5 P1:   [board P1] 
 T5 P1:   [state P0] lore 1, ink 2, hand 5, deck 51
-T5 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T5 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
 T5 P1:   [hand] Olaf - Snowman of Action (9i); Tod - Clever Fox (3i); Prince Phillip - Vanquisher of Foes (9i); Retro Evolution Device (3i); Prince Phillip - Vanquisher of Foes (9i); Olaf - Snowman of Action (9i); Another Tale to Spin (2i)
 T5 P1: inks Another Tale to Spin
 T5 P1: plays Tod - Clever Fox for 3
@@ -51,84 +51,136 @@ T5 P1:   discards Retro Evolution Device
 T5 P1:   [left] 
 T5 P1:   [end] unspent ink 0/3, inked=True, hand 6, inkable in hand 6
 T6 P0:   [state P0] lore 1, ink 2, hand 6, deck 50
-T6 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T6 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
 T6 P0:   [state P1] lore 0, ink 3, hand 6, deck 47
 T6 P0:   [board P1] Tod - Clever Fox [1/2-0dmg L1]
-T6 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Lead Detective (6i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Priscilla - Efficient Clerk (3i); Darkwing Duck - Drake Mallard (2i)
+T6 P0:   [hand] Nick Wilde - Providing Backup (2i); Nick Wilde - Providing Backup (2i); Judy Hopps - Lead Detective (6i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Darkwing Duck - Drake Mallard (2i)
+T6 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 2)
+T6 P0: plays Judy Hopps - Day Camp Instructor for 2
+T6 P0: quests with Judy Hopps - Helpful Officer (+1, now 3)
 T6 P0: inks Nick Wilde - Providing Backup
-T6 P0: plays Priscilla - Efficient Clerk for 3
-T6 P0: quests with Judy Hopps - Helpful Officer (+1, now 2)
-T6 P0: quests with Nick Wilde - Providing Backup (+1, now 3)
 T6 P0:   [left] 
-T6 P0:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 2
+T6 P0:   [end] unspent ink 1/3, inked=True, hand 4, inkable in hand 4
 T7 P1:   [state P1] lore 0, ink 3, hand 7, deck 46
 T7 P1:   [board P1] Tod - Clever Fox [1/2-0dmg L1]
 T7 P1:   [state P0] lore 3, ink 3, hand 4, deck 50
-T7 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex
+T7 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
 T7 P1:   [hand] Olaf - Snowman of Action (9i); Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Olaf - Snowman of Action (9i); Max Goof - Karaoke Star (3i); The Torn Corner (3i); The Torn Corner (3i)
 T7 P1: plays Max Goof - Karaoke Star for 3
 T7 P1: inks The Torn Corner
-T7 P1:   [left] challenge:Tod - Clever Fox; quest:Tod - Clever Fox
+T7 P1: quests with Tod - Clever Fox (+1, now 1)
+T7 P1:   [left] 
 T7 P1:   [end] unspent ink 1/4, inked=True, hand 5, inkable in hand 5
 T8 P0:   [state P0] lore 3, ink 3, hand 5, deck 49
-T8 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]
-T8 P0:   [state P1] lore 0, ink 4, hand 5, deck 46
-T8 P0:   [board P1] Tod - Clever Fox [1/2-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L1]
-T8 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Lead Detective (6i); Judy Hopps - Day Camp Instructor (2); Darkwing Duck - Drake Mallard (2i); Judy Hopps - Helpful Officer (1i)
-T8 P0: quests with Nick Wilde - Providing Backup (+1, now 4)
-T8 P0: inks Darkwing Duck - Drake Mallard
-T8 P0: plays Judy Hopps - Day Camp Instructor for 2
-T8 P0: plays Judy Hopps - Day Camp Instructor for 2
-T8 P0: quests with Priscilla - Efficient Clerk (+2, now 6)
-T8 P0:   Priscilla - Efficient Clerk: Filing System
-T8 P0: quests with Judy Hopps - Helpful Officer (+1, now 7)
+T8 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T8 P0:   [state P1] lore 1, ink 4, hand 5, deck 46
+T8 P0:   [board P1] Tod - Clever Fox [1/2-0dmg L1]*ex; Max Goof - Karaoke Star [1/3-0dmg L1]
+T8 P0:   [hand] Nick Wilde - Providing Backup (2i); Judy Hopps - Lead Detective (6i); Nick Wilde - Providing Backup (2i); Darkwing Duck - Drake Mallard (2i); Judy Hopps - Helpful Officer (1i)
+T8 P0: plays Judy Hopps - Helpful Officer for 1
+T8 P0: Judy Hopps - Day Camp Instructor challenges Tod - Clever Fox: deals 2, takes 1
+T8 P0: Tod - Clever Fox is banished
+T8 P0: plays Nick Wilde - Providing Backup for 2
+T8 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 4)
+T8 P0: quests with Judy Hopps - Helpful Officer (+1, now 5)
+T8 P0: inks Judy Hopps - Lead Detective
 T8 P0:   [left] 
-T8 P0:   [end] unspent ink 0/6, inked=True, hand 3, inkable in hand 3
-T9 P1:   [state P1] lore 0, ink 4, hand 6, deck 45
-T9 P1:   [board P1] Tod - Clever Fox [1/2-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L1]
-T9 P1:   [state P0] lore 7, ink 6, hand 3, deck 46
-T9 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T8 P0:   [end] unspent ink 1/4, inked=True, hand 2, inkable in hand 2
+T9 P1:   [state P1] lore 1, ink 4, hand 6, deck 45
+T9 P1:   [board P1] Max Goof - Karaoke Star [1/3-0dmg L1]
+T9 P1:   [state P0] lore 5, ink 4, hand 2, deck 49
+T9 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
 T9 P1:   [hand] Olaf - Snowman of Action (9i); Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Olaf - Snowman of Action (9i); The Torn Corner (3i); Piercing Attack (2i)
+T9 P1: plays The Torn Corner for 3
 T9 P1: inks Piercing Attack
-T9 P1:   [left] challenge:Max Goof - Karaoke Star; challenge:Tod - Clever Fox; play:The Torn Corner; quest:Max Goof - Karaoke Star; quest:Tod - Clever Fox
-T9 P1:   [end] unspent ink 5/5, inked=True, hand 5, inkable in hand 5
-T10 P0:   [state P0] lore 7, ink 6, hand 4, deck 45
-T10 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T10 P0:   [state P1] lore 0, ink 5, hand 5, deck 45
-T10 P0:   [board P1] Tod - Clever Fox [1/2-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L1]
-T10 P0:   [hand] Judy Hopps - Lead Detective (6i); Judy Hopps - Helpful Officer (1i); Judy Hopps - Always Vigilant (4i); Nick Wilde - Providing Backup (2i)
-T10 P0: inks Judy Hopps - Always Vigilant
-T10 P0: plays Judy Hopps - Lead Detective for 6
+T9 P1: The Torn Corner: Fond Memories
+T9 P1:   The Torn Corner: Fond Memories
+T9 P1:   [left] challenge:Max Goof - Karaoke Star; quest:Max Goof - Karaoke Star
+T9 P1:   [end] unspent ink 1/5, inked=True, hand 4, inkable in hand 4
+T10 P0:   [state P0] lore 5, ink 4, hand 3, deck 48
+T10 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T10 P0:   [state P1] lore 1, ink 5, hand 4, deck 45
+T10 P0:   [board P1] Max Goof - Karaoke Star [1/3-0dmg L1]; The Torn Corner (item)*ex
+T10 P0:   [hand] Nick Wilde - Providing Backup (2i); Darkwing Duck - Drake Mallard (2i); Higgins - Undercover Officer (1i)
+T10 P0: plays Higgins - Undercover Officer for 1
+T10 P0: inks Darkwing Duck - Drake Mallard
+T10 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 6)
+T10 P0: plays Nick Wilde - Providing Backup for 2
+T10 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 7)
 T10 P0: quests with Judy Hopps - Helpful Officer (+1, now 8)
-T10 P0: plays Judy Hopps - Helpful Officer for 1
-T10 P0: quests with Nick Wilde - Providing Backup (+1, now 9)
-T10 P0: quests with Priscilla - Efficient Clerk (+2, now 11)
-T10 P0:   Priscilla - Efficient Clerk: Filing System
-T10 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 12)
-T10 P0:   [left] quest:Judy Hopps - Day Camp Instructor
-T10 P0:   [end] unspent ink 0/8, inked=True, hand 2, inkable in hand 2
-T11 P1:   [state P1] lore 0, ink 5, hand 6, deck 44
-T11 P1:   [board P1] Tod - Clever Fox [1/2-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L1]
-T11 P1:   [state P0] lore 12, ink 8, hand 2, deck 43
-T11 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
-T11 P1:   [hand] Olaf - Snowman of Action (9i); Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Olaf - Snowman of Action (9i); The Torn Corner (3i); Stegmutt - Clumsy Dinosaur (8i)
-T11 P1: inks The Torn Corner
-T11 P1: Tod - Clever Fox challenges Judy Hopps - Helpful Officer: deals 1, takes 2
-T11 P1: Judy Hopps - Helpful Officer is banished
-T11 P1: Tod - Clever Fox is banished
-T11 P1: quests with Max Goof - Karaoke Star (+1, now 1)
+T10 P0:   [left] quest:Judy Hopps - Helpful Officer; quest:Nick Wilde - Providing Backup
+T10 P0:   [end] unspent ink 2/5, inked=True, hand 0, inkable in hand 0
+T11 P1:   [state P1] lore 1, ink 5, hand 5, deck 44
+T11 P1:   [board P1] Max Goof - Karaoke Star [1/3-0dmg L1]; The Torn Corner (item)
+T11 P1:   [state P0] lore 8, ink 5, hand 0, deck 48
+T11 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T11 P1:   [hand] Olaf - Snowman of Action (9i); Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Olaf - Snowman of Action (9i); Stegmutt - Clumsy Dinosaur (8i)
+T11 P1: inks Olaf - Snowman of Action
+T11 P1: Max Goof - Karaoke Star challenges Judy Hopps - Day Camp Instructor: deals 1, takes 2
+T11 P1: Judy Hopps - Day Camp Instructor is banished
+T11 P1: The Torn Corner: Fond Memories
+T11 P1:   The Torn Corner: Fond Memories
 T11 P1:   [left] 
-T11 P1:   [end] unspent ink 6/6, inked=True, hand 5, inkable in hand 5
-T12 P0:   [state P0] lore 12, ink 8, hand 3, deck 42
-T12 P0:   [board P0] Nick Wilde - Providing Backup [3/2-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
-T12 P0:   [state P1] lore 1, ink 6, hand 5, deck 44
-T12 P0:   [board P1] Max Goof - Karaoke Star [1/3-0dmg L1]*ex
-T12 P0:   [hand] Nick Wilde - Providing Backup (2i); Dale - Ready for His Shot (4i); Fangmeyer - Icy Officer (5)
-T12 P0: quests with Priscilla - Efficient Clerk (+2, now 14)
-T12 P0:   Priscilla - Efficient Clerk: Filing System
-T12 P0: quests with Judy Hopps - Lead Detective (+2, now 16)
-T12 P0: quests with Nick Wilde - Providing Backup (+1, now 17)
-T12 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 18)
-T12 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 19)
-T12 P0: quests with Judy Hopps - Helpful Officer (+1, now 20)
-T12 P0: GAME OVER: P0 wins
+T11 P1:   [end] unspent ink 5/6, inked=True, hand 4, inkable in hand 4
+T12 P0:   [state P0] lore 8, ink 5, hand 1, deck 47
+T12 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T12 P0:   [state P1] lore 1, ink 6, hand 4, deck 44
+T12 P0:   [board P1] Max Goof - Karaoke Star [1/3-2dmg L1]*ex; The Torn Corner (item)*ex
+T12 P0:   [hand] Judy Hopps - Always Vigilant (4i)
+T12 P0: shifts Judy Hopps - Always Vigilant onto Judy Hopps - Helpful Officer for 2
+T12 P0: Judy Hopps - Always Vigilant challenges Max Goof - Karaoke Star: deals 4, takes 1
+T12 P0: Max Goof - Karaoke Star is banished
+T12 P0: quests with Judy Hopps - Helpful Officer (+1, now 9)
+T12 P0: quests with Higgins - Undercover Officer (+1, now 10)
+T12 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 11)
+T12 P0: quests with Nick Wilde - Providing Backup (+1, now 12)
+T12 P0: quests with Nick Wilde - Providing Backup (+1, now 13)
+T12 P0:   [left] 
+T12 P0:   [end] unspent ink 3/5, inked=False, hand 0, inkable in hand 0
+T13 P1:   [state P1] lore 1, ink 6, hand 5, deck 43
+T13 P1:   [board P1] The Torn Corner (item)
+T13 P1:   [state P0] lore 13, ink 5, hand 0, deck 47
+T13 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-1dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex
+T13 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Olaf - Snowman of Action (9i); Stegmutt - Clumsy Dinosaur (8i); Max Goof - Karaoke Star (3i)
+T13 P1: plays Max Goof - Karaoke Star for 3
+T13 P1: inks Olaf - Snowman of Action
+T13 P1: The Torn Corner: Fond Memories
+T13 P1:   The Torn Corner: Fond Memories
+T13 P1:   [left] 
+T13 P1:   [end] unspent ink 3/7, inked=True, hand 3, inkable in hand 3
+T14 P0:   [state P0] lore 13, ink 5, hand 1, deck 46
+T14 P0:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Always Vigilant [4/4-1dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T14 P0:   [state P1] lore 1, ink 7, hand 3, deck 43
+T14 P0:   [board P1] The Torn Corner (item)*ex; Max Goof - Karaoke Star [1/3-0dmg L1]
+T14 P0:   [hand] Pluto - Friendly Pooch (1)
+T14 P0: plays Pluto - Friendly Pooch for 1
+T14 P0: quests with Judy Hopps - Helpful Officer (+1, now 14)
+T14 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 15)
+T14 P0: quests with Judy Hopps - Always Vigilant (+1, now 16)
+T14 P0: quests with Nick Wilde - Providing Backup (+1, now 17)
+T14 P0: quests with Higgins - Undercover Officer (+1, now 18)
+T14 P0: quests with Nick Wilde - Providing Backup (+1, now 19)
+T14 P0:   [left] 
+T14 P0:   [end] unspent ink 4/5, inked=False, hand 0, inkable in hand 0
+T15 P1:   [state P1] lore 1, ink 7, hand 4, deck 42
+T15 P1:   [board P1] The Torn Corner (item); Max Goof - Karaoke Star [1/3-0dmg L1]
+T15 P1:   [state P0] lore 19, ink 5, hand 0, deck 46
+T15 P1:   [board P0] Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-1dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]
+T15 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Stegmutt - Clumsy Dinosaur (8i); Strike a Good Match (2i)
+T15 P1: Max Goof - Karaoke Star challenges Judy Hopps - Helpful Officer: deals 1, takes 2
+T15 P1: Judy Hopps - Helpful Officer is banished
+T15 P1: plays Strike a Good Match for 2
+T15 P1:   discards Improvise
+T15 P1: The Torn Corner: Fond Memories
+T15 P1:   The Torn Corner: Fond Memories
+T15 P1: plays Rivera Family Photo for 1
+T15 P1: Rivera Family Photo: Honor the Past
+T15 P1:   Rivera Family Photo: Honor the Past
+T15 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; ink:Stegmutt - Clumsy Dinosaur
+T15 P1:   [end] unspent ink 2/7, inked=False, hand 3, inkable in hand 3
+T16 P0:   [state P0] lore 19, ink 5, hand 1, deck 45
+T16 P0:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Always Vigilant [4/4-1dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T16 P0:   [state P1] lore 1, ink 7, hand 3, deck 38
+T16 P0:   [board P1] The Torn Corner (item)*ex; Max Goof - Karaoke Star [1/3-2dmg L1]*ex; Rivera Family Photo (item)*ex
+T16 P0:   [hand] Nick Wilde - Providing Backup (2i)
+T16 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 20)
+T16 P0: GAME OVER: P0 wins

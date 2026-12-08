@@ -7,23 +7,25 @@ T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
 T1 P0:   [board P1] 
 T1 P0:   [hand] Piercing Attack (2i); Retro Evolution Device (3i); Inner Strength (1i); Improvise (1i); Improvise (1i); Another Tale to Spin (2i); Olaf - Snowman of Action (9i)
 T1 P0: inks Another Tale to Spin
-T1 P0:   [left] play:Improvise; play:Inner Strength
-T1 P0:   [end] unspent ink 1/1, inked=True, hand 6, inkable in hand 6
+T1 P0: plays Improvise for 1
+T1 P0:   Improvise: effect
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 6
 T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
 T2 P1:   [board P1] 
-T2 P1:   [state P0] lore 0, ink 1, hand 6, deck 53
+T2 P1:   [state P0] lore 0, ink 1, hand 6, deck 52
 T2 P1:   [board P0] 
 T2 P1:   [hand] Elinor - Renowned Diplomat (4); Aurora - Holding Court (1i); Pocahontas - Guiding the Tribe (2i); Pocahontas - Guiding the Tribe (2i); Grandmother Willow - Ancient Advisor (2); Elinor - Renowned Diplomat (4); Aurora - Holding Court (1i); Pocahontas - Guiding the Tribe (2i)
 T2 P1: inks Aurora - Holding Court
 T2 P1: plays Aurora - Holding Court for 1
 T2 P1:   [left] 
 T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 3
-T3 P0:   [state P0] lore 0, ink 1, hand 7, deck 52
+T3 P0:   [state P0] lore 0, ink 1, hand 7, deck 51
 T3 P0:   [board P0] 
 T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
 T3 P0:   [board P1] Aurora - Holding Court [1/2-0dmg L1]
-T3 P0:   [hand] Piercing Attack (2i); Retro Evolution Device (3i); Inner Strength (1i); Improvise (1i); Improvise (1i); Olaf - Snowman of Action (9i); Inner Strength (1i)
-T3 P0: inks Retro Evolution Device
+T3 P0:   [hand] Piercing Attack (2i); Retro Evolution Device (3i); Inner Strength (1i); Improvise (1i); Olaf - Snowman of Action (9i); Inner Strength (1i); Tod - Clever Fox (3i)
+T3 P0: inks Improvise
 T3 P0: plays Piercing Attack for 2
 T3 P0:   Piercing Attack: Piercing Attack
 T3 P0: Aurora - Holding Court is banished
@@ -31,7 +33,7 @@ T3 P0:   [left]
 T3 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 5
 T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
 T4 P1:   [board P1] 
-T4 P1:   [state P0] lore 0, ink 2, hand 5, deck 52
+T4 P1:   [state P0] lore 0, ink 2, hand 5, deck 51
 T4 P1:   [board P0] 
 T4 P1:   [hand] Elinor - Renowned Diplomat (4); Pocahontas - Guiding the Tribe (2i); Pocahontas - Guiding the Tribe (2i); Grandmother Willow - Ancient Advisor (2); Elinor - Renowned Diplomat (4); Pocahontas - Guiding the Tribe (2i); Mickey Mouse - Expedition Leader (4i)
 T4 P1: inks Pocahontas - Guiding the Tribe
@@ -39,151 +41,219 @@ T4 P1: plays Pocahontas - Guiding the Tribe for 2
 T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
 T4 P1:   [left] 
 T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 2
-T5 P0:   [state P0] lore 0, ink 2, hand 6, deck 51
+T5 P0:   [state P0] lore 0, ink 2, hand 6, deck 50
 T5 P0:   [board P0] 
 T5 P0:   [state P1] lore 0, ink 2, hand 5, deck 51
 T5 P0:   [board P1] Pocahontas - Guiding the Tribe [2/3-0dmg L1]
-T5 P0:   [hand] Inner Strength (1i); Improvise (1i); Improvise (1i); Olaf - Snowman of Action (9i); Inner Strength (1i); Tod - Clever Fox (3i)
-T5 P0: inks Olaf - Snowman of Action
+T5 P0:   [hand] Retro Evolution Device (3i); Inner Strength (1i); Olaf - Snowman of Action (9i); Inner Strength (1i); Tod - Clever Fox (3i); Another Tale to Spin (2i)
+T5 P0: inks Retro Evolution Device
 T5 P0: plays Tod - Clever Fox for 3
-T5 P0:   discards Inner Strength
+T5 P0:   discards Retro Evolution Device
 T5 P0:   [left] 
 T5 P0:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 5
 T6 P1:   [state P1] lore 0, ink 2, hand 6, deck 50
 T6 P1:   [board P1] Pocahontas - Guiding the Tribe [2/3-0dmg L1]
-T6 P1:   [state P0] lore 0, ink 3, hand 5, deck 49
+T6 P1:   [state P0] lore 0, ink 3, hand 5, deck 48
 T6 P1:   [board P0] Tod - Clever Fox [1/2-0dmg L1]
 T6 P1:   [hand] Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Elinor - Renowned Diplomat (4); Pocahontas - Guiding the Tribe (2i); Mickey Mouse - Expedition Leader (4i); Mike Wazowski - Heroic Climber (2)
 T6 P1: inks Pocahontas - Guiding the Tribe
 T6 P1: plays Grandmother Willow - Ancient Advisor for 2
 T6 P1: plays Mike Wazowski - Heroic Climber for 1
 T6 P1:   P1 takes revealed Pocahontas - Peacekeeper
-T6 P1:   P0 takes revealed Tod - Clever Fox
 T6 P1: quests with Pocahontas - Guiding the Tribe (+1, now 1)
 T6 P1:   [left] 
 T6 P1:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 2
-T7 P0:   [state P0] lore 0, ink 3, hand 7, deck 47
+T7 P0:   [state P0] lore 0, ink 3, hand 6, deck 47
 T7 P0:   [board P0] Tod - Clever Fox [1/2-0dmg L1]
 T7 P0:   [state P1] lore 1, ink 3, hand 4, deck 49
 T7 P0:   [board P1] Pocahontas - Guiding the Tribe [2/3-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
-T7 P0:   [hand] Inner Strength (1i); Improvise (1i); Improvise (1i); Another Tale to Spin (2i); Retro Evolution Device (3i); Tod - Clever Fox (3i); Piercing Attack (2i)
-T7 P0: plays Another Tale to Spin for 2
+T7 P0:   [hand] Inner Strength (1i); Olaf - Snowman of Action (9i); Inner Strength (1i); Another Tale to Spin (2i); Tod - Clever Fox (3i); Sabotage (3i)
+T7 P0: inks Inner Strength
+T7 P0: sings Another Tale to Spin with Tod - Clever Fox
 T7 P0:   Another Tale to Spin: effect
-T7 P0: quests with Tod - Clever Fox (+1, now 1)
-T7 P0: inks Retro Evolution Device
-T7 P0: plays Improvise for 1
-T7 P0:   Improvise: effect
-T7 P0: plays Improvise for 1
-T7 P0:   Improvise: effect
 T7 P0: plays Inner Strength for 1
 T7 P0:   Inner Strength: effect
+T7 P0: plays Strange Things for 4
+T7 P0:   Strange Things: effect
 T7 P0:   [left] 
-T7 P0:   [end] unspent ink 0/4, inked=True, hand 6, inkable in hand 6
+T7 P0:   [end] unspent ink 0/4, inked=True, hand 5, inkable in hand 5
 T8 P1:   [state P1] lore 1, ink 3, hand 5, deck 48
 T8 P1:   [board P1] Pocahontas - Guiding the Tribe [2/3-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
-T8 P1:   [state P0] lore 1, ink 4, hand 6, deck 43
+T8 P1:   [state P0] lore 0, ink 4, hand 5, deck 44
 T8 P1:   [board P0] Tod - Clever Fox [1/2-0dmg L1]*ex
 T8 P1:   [hand] Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Mickey Mouse - Expedition Leader (4i); Pocahontas - Peacekeeper (5i); Mickey Mouse - Expedition Leader (4i)
 T8 P1: inks Mickey Mouse - Expedition Leader
 T8 P1: Pocahontas - Guiding the Tribe challenges Tod - Clever Fox: deals 2, takes 1
 T8 P1: Tod - Clever Fox is banished
-T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 2)
 T8 P1: plays Pocahontas - Peacekeeper for 4
 T8 P1:   Pocahontas - Peacekeeper: CALMING WORDS
-T8 P1:   [left] quest:Mike Wazowski - Heroic Climber
+T8 P1:   [left] 
 T8 P1:   [end] unspent ink 1/4, inked=True, hand 3, inkable in hand 1
-T9 P0:   [state P0] lore 1, ink 4, hand 7, deck 42
+T9 P0:   [state P0] lore 0, ink 4, hand 6, deck 43
 T9 P0:   [board P0] 
-T9 P0:   [state P1] lore 2, ink 4, hand 3, deck 48
-T9 P0:   [board P1] Pocahontas - Guiding the Tribe [2/3-1dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Pocahontas - Peacekeeper [3/6-0dmg L2]
-T9 P0:   [hand] Tod - Clever Fox (3i); Piercing Attack (2i); Sabotage (3i); Strange Things (4i); Prince Phillip - Vanquisher of Foes (9i); Another Tale to Spin (2i); Strike a Good Match (2i)
-T9 P0: plays Tod - Clever Fox for 3
-T9 P0:   discards Strange Things
-T9 P0: inks Piercing Attack
+T9 P0:   [state P1] lore 1, ink 4, hand 3, deck 48
+T9 P0:   [board P1] Pocahontas - Guiding the Tribe [2/3-1dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Pocahontas - Peacekeeper [3/6-0dmg L2]
+T9 P0:   [hand] Olaf - Snowman of Action (9i); Tod - Clever Fox (3i); Sabotage (3i); Prince Phillip - Vanquisher of Foes (9i); Another Tale to Spin (2i); Strike a Good Match (2i)
 T9 P0: plays Strike a Good Match for 2
-T9 P0:   discards Sabotage
+T9 P0:   discards Prince Phillip - Vanquisher of Foes
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: plays Sabotage for 3
+T9 P0:   Sabotage: Sabotage
 T9 P0:   [left] 
-T9 P0:   [end] unspent ink 0/5, inked=True, hand 6, inkable in hand 4
-T10 P1:   [state P1] lore 2, ink 4, hand 4, deck 47
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 4, inkable in hand 3
+T10 P1:   [state P1] lore 1, ink 4, hand 4, deck 47
 T10 P1:   [board P1] Pocahontas - Guiding the Tribe [2/3-1dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Pocahontas - Peacekeeper [3/6-0dmg L2]
-T10 P1:   [state P0] lore 1, ink 5, hand 6, deck 38
-T10 P1:   [board P0] Tod - Clever Fox [1/2-0dmg L1]
+T10 P1:   [state P0] lore 0, ink 5, hand 4, deck 41
+T10 P1:   [board P0] 
 T10 P1:   [hand] Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Mickey Mouse - Expedition Leader (4i); Aladdin - Doing His Part (2i)
-T10 P1: plays Elinor - Renowned Diplomat for 3
 T10 P1: inks Aladdin - Doing His Part
-T10 P1: quests with Pocahontas - Peacekeeper (+2, now 4)
-T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
-T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 6)
+T10 P1: plays Mickey Mouse - Expedition Leader for 3
+T10 P1: quests with Pocahontas - Peacekeeper (+2, now 3)
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
 T10 P1:   P1 takes revealed Lionheart - Incumbent Mayor
-T10 P1:   P0 takes revealed Olaf - Snowman of Action
-T10 P1: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T10 P1:   P0 takes revealed The Leviathan - Guardian of Atlantis
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T10 P1: quests with Pocahontas - Guiding the Tribe (+1, now 6)
 T10 P1:   [left] 
-T10 P1:   [end] unspent ink 3/5, inked=True, hand 3, inkable in hand 2
-T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
-T11 P0:   [state P0] lore 1, ink 5, hand 8, deck 36
-T11 P0:   [board P0] Tod - Clever Fox [1/2-1dmg L1]
-T11 P0:   [state P1] lore 8, ink 5, hand 4, deck 45
-T11 P0:   [board P1] Pocahontas - Guiding the Tribe [2/3-1dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Pocahontas - Peacekeeper [3/6-0dmg L2]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]
-T11 P0:   [hand] Prince Phillip - Vanquisher of Foes (9i); Another Tale to Spin (2i); The Leviathan - Guardian of Atlantis (10); Malicious, Mean, and Scary (3i); The Leviathan - Guardian of Atlantis (10); Improvise (1i); Olaf - Snowman of Action (9i); Stegmutt - Clumsy Dinosaur (8i)
-T11 P0: inks Stegmutt - Clumsy Dinosaur
-T11 P0: sings Another Tale to Spin with Tod - Clever Fox
+T10 P1:   [end] unspent ink 3/5, inked=True, hand 3, inkable in hand 1
+T11 P0:   [state P0] lore 0, ink 5, hand 6, deck 39
+T11 P0:   [board P0] 
+T11 P0:   [state P1] lore 6, ink 5, hand 3, deck 46
+T11 P0:   [board P1] Pocahontas - Guiding the Tribe [2/3-1dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Pocahontas - Peacekeeper [3/6-0dmg L2]*ex; Mickey Mouse - Expedition Leader [2/3-0dmg L2]*ex
+T11 P0:   [hand] Olaf - Snowman of Action (9i); Tod - Clever Fox (3i); Another Tale to Spin (2i); The Leviathan - Guardian of Atlantis (10); The Leviathan - Guardian of Atlantis (10); Improvise (1i)
+T11 P0: plays Olaf - Snowman of Action for 2
+T11 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T11 P0: plays Another Tale to Spin for 2
 T11 P0:   Another Tale to Spin: effect
+T11 P0: plays Improvise for 1
+T11 P0:   Improvise: effect
+T11 P0: inks Stegmutt - Clumsy Dinosaur
 T11 P0: plays Olaf - Snowman of Action for 0
 T11 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
-T11 P0:   [left] play:Improvise; play:Malicious, Mean, and Scary; play:The Torn Corner
-T11 P0:   [end] unspent ink 7/6, inked=True, hand 6, inkable in hand 4
-T12 P1:   [state P1] lore 6, ink 5, hand 5, deck 44
-T12 P1:   [board P1] Pocahontas - Guiding the Tribe [2/3-1dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Pocahontas - Peacekeeper [3/6-0dmg L2]; Elinor - Renowned Diplomat [3/4-0dmg L1]
-T12 P1:   [state P0] lore 1, ink 6, hand 6, deck 35
-T12 P1:   [board P0] Tod - Clever Fox [1/2-1dmg L1]*ex; Olaf - Snowman of Action [4/4-0dmg L2]
-T12 P1:   [hand] Elinor - Renowned Diplomat (4); Mickey Mouse - Expedition Leader (4i); Lionheart - Incumbent Mayor (6i); Pocahontas - Guiding the Tribe (2i); Mickey Mouse - Best in Town (1i)
-T12 P1: inks Pocahontas - Guiding the Tribe
-T12 P1: quests with Pocahontas - Peacekeeper (+2, now 8)
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 2/6, inked=True, hand 3, inkable in hand 1
+T12 P1:   [state P1] lore 2, ink 5, hand 4, deck 45
+T12 P1:   [board P1] Pocahontas - Guiding the Tribe [2/3-1dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Pocahontas - Peacekeeper [3/6-0dmg L2]; Mickey Mouse - Expedition Leader [2/3-0dmg L2]
+T12 P1:   [state P0] lore 0, ink 6, hand 3, deck 37
+T12 P1:   [board P0] Olaf - Snowman of Action [4/4-0dmg L2]; Olaf - Snowman of Action [4/4-0dmg L2]
+T12 P1:   [hand] Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Lionheart - Incumbent Mayor (6i); Pocahontas - Guiding the Tribe (2i)
 T12 P1: plays Elinor - Renowned Diplomat for 3
-T12 P1: Pocahontas - Guiding the Tribe challenges Tod - Clever Fox: deals 2, takes 1
-T12 P1: Tod - Clever Fox is banished
-T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
-T12 P1: plays Mickey Mouse - Expedition Leader for 4
+T12 P1: inks Pocahontas - Guiding the Tribe
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1: quests with Pocahontas - Peacekeeper (+2, now 4)
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T12 P1:   P1 takes revealed Mickey Mouse - Best in Town
 T12 P1: plays Mickey Mouse - Best in Town for 1
-T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 10)
-T12 P1:   P1 takes revealed Finnick - Tiny Terror
-T12 P1: quests with Elinor - Renowned Diplomat (+1, now 11)
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T12 P1: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T12 P1: quests with Mickey Mouse - Expedition Leader (+2, now 9)
 T12 P1:   [left] 
-T12 P1:   [end] unspent ink 0/6, inked=True, hand 2, inkable in hand 2
+T12 P1:   [end] unspent ink 0/6, inked=True, hand 1, inkable in hand 1
 T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
 T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
-T13 P0:   [state P0] lore 1, ink 6, hand 7, deck 34
-T13 P0:   [board P0] Olaf - Snowman of Action [4/4-2dmg L2]
-T13 P0:   [state P1] lore 13, ink 6, hand 4, deck 41
-T13 P0:   [board P1] Pocahontas - Guiding the Tribe [2/3-2dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Pocahontas - Peacekeeper [3/6-0dmg L2]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]; Mickey Mouse - Expedition Leader [2/3-0dmg L2]; Mickey Mouse - Best in Town [0/4-0dmg L2]
-T13 P0:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Malicious, Mean, and Scary (3i); The Leviathan - Guardian of Atlantis (10); Improvise (1i); The Torn Corner (3i); Olaf - Snowman of Action (9i)
-T13 P0: sings Malicious, Mean, and Scary with Olaf - Snowman of Action
+T13 P0:   [state P0] lore 0, ink 6, hand 4, deck 36
+T13 P0:   [board P0] Olaf - Snowman of Action [4/4-1dmg L2]; Olaf - Snowman of Action [4/4-1dmg L2]
+T13 P0:   [state P1] lore 11, ink 6, hand 3, deck 42
+T13 P0:   [board P1] Pocahontas - Guiding the Tribe [2/3-1dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Pocahontas - Peacekeeper [3/6-0dmg L2]*ex; Mickey Mouse - Expedition Leader [2/3-0dmg L2]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T13 P0:   [hand] Tod - Clever Fox (3i); The Leviathan - Guardian of Atlantis (10); The Leviathan - Guardian of Atlantis (10); Retro Evolution Device (3i)
+T13 P0: Olaf - Snowman of Action challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
 T13 P0: Pocahontas - Guiding the Tribe is banished
-T13 P0: inks The Torn Corner
-T13 P0: plays Improvise for 1
-T13 P0:   Improvise: effect
-T13 P0: plays Strike a Good Match for 2
-T13 P0:   discards Prince Phillip - Vanquisher of Foes
+T13 P0: Olaf - Snowman of Action challenges Mickey Mouse - Expedition Leader: deals 4, takes 2
+T13 P0: Mickey Mouse - Expedition Leader is banished
+T13 P0: plays Tod - Clever Fox for 3
+T13 P0:   discards Strike a Good Match
+T13 P0: plays Retro Evolution Device for 3
 T13 P0: plays Olaf - Snowman of Action for 0
 T13 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
-T13 P0: plays Rivera Family Photo for 1
-T13 P0: Rivera Family Photo: Honor the Past
-T13 P0:   Rivera Family Photo: Honor the Past
+T13 P0: Retro Evolution Device: TURN INTO DINOSAUR
+T13 P0:   Retro Evolution Device: TURN INTO DINOSAUR
+T13 P0: Olaf - Snowman of Action is banished
+T13 P0:   P0 plays The Leviathan - Guardian of Atlantis for free
+T13 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T13 P0: Pocahontas - Peacekeeper is banished
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: Mickey Mouse - Best in Town is banished
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0: Grandmother Willow - Ancient Advisor is banished
 T13 P0:   [left] 
-T13 P0:   [end] unspent ink 3/7, inked=True, hand 3, inkable in hand 1
-T14 P1:   [state P1] lore 11, ink 6, hand 5, deck 40
-T14 P1:   [board P1] Grandmother Willow - Ancient Advisor [1/2-1dmg L1]; Mike Wazowski - Heroic Climber [0/4-1dmg L1]; Pocahontas - Peacekeeper [3/6-1dmg L2]; Elinor - Renowned Diplomat [3/4-1dmg L1]; Elinor - Renowned Diplomat [3/4-1dmg L1]; Mickey Mouse - Expedition Leader [2/3-1dmg L2]; Mickey Mouse - Best in Town [0/4-1dmg L2]
-T14 P1:   [state P0] lore 1, ink 7, hand 3, deck 29
-T14 P1:   [board P0] Olaf - Snowman of Action [4/4-2dmg L2]*ex; Olaf - Snowman of Action [4/4-0dmg L2]; Rivera Family Photo (item)*ex
-T14 P1:   [hand] Lionheart - Incumbent Mayor (6i); Finnick - Tiny Terror (1i); Aurora - Holding Court (1i); Mike Wazowski - Heroic Climber (2); Mickey Mouse - Amber Champion (4i)
-T14 P1: quests with Pocahontas - Peacekeeper (+2, now 13)
-T14 P1: quests with Mickey Mouse - Expedition Leader (+2, now 15)
-T14 P1: quests with Mickey Mouse - Best in Town (+2, now 17)
-T14 P1:   Olaf - Snowman of Action gets -2 strength
-T14 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 18)
-T14 P1:   Olaf - Snowman of Action gets -2 strength
-T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 19)
-T14 P1:   P1 takes revealed Pocahontas - Peacekeeper
-T14 P1:   Olaf - Snowman of Action gets -2 strength
-T14 P1: quests with Elinor - Renowned Diplomat (+1, now 20)
-T14 P1: GAME OVER: P1 wins
+T13 P0:   [end] unspent ink 0/6, inked=False, hand 1, inkable in hand 0
+T14 P1:   [state P1] lore 9, ink 6, hand 4, deck 41
+T14 P1:   [board P1] 
+T14 P1:   [state P0] lore 0, ink 6, hand 1, deck 34
+T14 P1:   [board P0] Olaf - Snowman of Action [4/4-3dmg L2]*ex; Tod - Clever Fox [1/2-0dmg L1]; Retro Evolution Device (item)*ex; Olaf - Snowman of Action [4/4-0dmg L2]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T14 P1:   [hand] Lionheart - Incumbent Mayor (6i); Finnick - Tiny Terror (1i); Aurora - Holding Court (1i); Mike Wazowski - Heroic Climber (2)
+T14 P1: inks Finnick - Tiny Terror
+T14 P1: plays Aurora - Holding Court for 1
+T14 P1: plays Lionheart - Incumbent Mayor for 6
+T14 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 0/7, inked=True, hand 1, inkable in hand 0
+T15 P0:   [state P0] lore 0, ink 6, hand 2, deck 33
+T15 P0:   [board P0] Olaf - Snowman of Action [4/4-3dmg L2]; Tod - Clever Fox [1/2-0dmg L1]; Retro Evolution Device (item); Olaf - Snowman of Action [4/4-0dmg L2]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T15 P0:   [state P1] lore 9, ink 7, hand 1, deck 41
+T15 P0:   [board P1] Aurora - Holding Court [1/2-0dmg L1]; Lionheart - Incumbent Mayor [4/7-0dmg L2]
+T15 P0:   [hand] The Leviathan - Guardian of Atlantis (10); Prince Phillip - Vanquisher of Foes (9i)
+T15 P0: quests with Olaf - Snowman of Action (+2, now 2)
+T15 P0: Retro Evolution Device: TURN INTO DINOSAUR
+T15 P0:   Retro Evolution Device: TURN INTO DINOSAUR
+T15 P0: Olaf - Snowman of Action is banished
+T15 P0:   P0 plays The Leviathan - Guardian of Atlantis for free
+T15 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T15 P0: quests with Olaf - Snowman of Action (+2, now 4)
+T15 P0: inks Prince Phillip - Vanquisher of Foes
+T15 P0: quests with Tod - Clever Fox (+1, now 5)
+T15 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 8)
+T15 P0:   [left] 
+T15 P0:   [end] unspent ink 6/7, inked=True, hand 0, inkable in hand 0
+T16 P1:   [state P1] lore 9, ink 7, hand 2, deck 40
+T16 P1:   [board P1] Aurora - Holding Court [1/2-0dmg L1]; Lionheart - Incumbent Mayor [4/7-0dmg L2]
+T16 P1:   [state P0] lore 8, ink 7, hand 0, deck 33
+T16 P1:   [board P0] Tod - Clever Fox [1/2-0dmg L1]*ex; Retro Evolution Device (item)*ex; Olaf - Snowman of Action [4/4-0dmg L2]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T16 P1:   [hand] Mike Wazowski - Heroic Climber (2); Mickey Mouse - Amber Champion (4i)
+T16 P1: Lionheart - Incumbent Mayor challenges Olaf - Snowman of Action: deals 4, takes 4
+T16 P1: Olaf - Snowman of Action is banished
+T16 P1: plays Mickey Mouse - Amber Champion for 4
+T16 P1: plays Mike Wazowski - Heroic Climber for 2
+T16 P1:   P1 takes revealed Pocahontas - Peacekeeper
+T16 P1: quests with Aurora - Holding Court (+1, now 10)
+T16 P1:   Aurora - Holding Court: ROYAL WELCOME
+T16 P1:   [left] ink:Pocahontas - Peacekeeper
+T16 P1:   [end] unspent ink 1/7, inked=False, hand 1, inkable in hand 1
+T17 P0:   [state P0] lore 8, ink 7, hand 1, deck 32
+T17 P0:   [board P0] Tod - Clever Fox [1/2-0dmg L1]; Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T17 P0:   [state P1] lore 10, ink 7, hand 1, deck 39
+T17 P0:   [board P1] Aurora - Holding Court [1/4-0dmg L1]*ex; Lionheart - Incumbent Mayor [4/9-4dmg L2]*ex; Mickey Mouse - Amber Champion [2/5-0dmg L1]; Mike Wazowski - Heroic Climber [0/6-0dmg L1]
+T17 P0:   [hand] Strike a Good Match (2i)
+T17 P0: sings Strike a Good Match with Tod - Clever Fox
+T17 P0:   discards Strange Things
+T17 P0: plays Max Goof - Karaoke Star for 3
+T17 P0: The Leviathan - Guardian of Atlantis challenges Lionheart - Incumbent Mayor: deals 10, takes 4
+T17 P0: Lionheart - Incumbent Mayor is banished
+T17 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 11)
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 4/7, inked=False, hand 0, inkable in hand 0
+T18 P1:   [state P1] lore 10, ink 7, hand 2, deck 38
+T18 P1:   [board P1] Aurora - Holding Court [1/4-0dmg L1]; Mickey Mouse - Amber Champion [2/5-0dmg L1]; Mike Wazowski - Heroic Climber [0/6-0dmg L1]
+T18 P1:   [state P0] lore 11, ink 7, hand 0, deck 30
+T18 P1:   [board P0] Tod - Clever Fox [1/2-0dmg L1]*ex; Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex; The Leviathan - Guardian of Atlantis [10/10-4dmg L3]*ex; Max Goof - Karaoke Star [1/3-0dmg L4]
+T18 P1:   [hand] Pocahontas - Peacekeeper (5i); Mickey Mouse - Expedition Leader (4i)
+T18 P1: Mickey Mouse - Amber Champion challenges Tod - Clever Fox: deals 2, takes 1
+T18 P1: Tod - Clever Fox is banished
+T18 P1: plays Mickey Mouse - Expedition Leader for 4
+T18 P1: Aurora - Holding Court challenges The Leviathan - Guardian of Atlantis: deals 1, takes 10
+T18 P1: Aurora - Holding Court is banished
+T18 P1: quests with Mike Wazowski - Heroic Climber (+1, now 11)
+T18 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T18 P1:   P0 takes revealed Roller Bob - Sid's Toy
+T18 P1:   [left] ink:Pocahontas - Peacekeeper
+T18 P1:   [end] unspent ink 3/7, inked=False, hand 2, inkable in hand 1
+T19 P0:   [state P0] lore 11, ink 7, hand 2, deck 28
+T19 P0:   [board P0] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; The Leviathan - Guardian of Atlantis [10/10-5dmg L3]; Max Goof - Karaoke Star [1/3-0dmg L4]
+T19 P0:   [state P1] lore 11, ink 7, hand 2, deck 37
+T19 P0:   [board P1] Mickey Mouse - Amber Champion [2/5-1dmg L1]*ex; Mike Wazowski - Heroic Climber [0/6-0dmg L1]*ex; Mickey Mouse - Expedition Leader [2/5-0dmg L2]
+T19 P0:   [hand] Roller Bob - Sid's Toy (3i); Tod - Clever Fox (3i)
+T19 P0: quests with Max Goof - Karaoke Star (+4, now 15)
+T19 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 18)
+T19 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 21)
+T19 P0: GAME OVER: P0 wins

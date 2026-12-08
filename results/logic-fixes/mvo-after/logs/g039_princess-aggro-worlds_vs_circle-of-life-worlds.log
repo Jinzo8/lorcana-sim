@@ -25,152 +25,157 @@ T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
 T3 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]
 T3 P0:   [hand] Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Nani - Stage Manager (3i); Pocahontas - Guiding the Tribe (2i); Grandmother Willow - Ancient Advisor (2)
 T3 P0: inks Pocahontas - Guiding the Tribe
-T3 P0: plays Grandmother Willow - Ancient Advisor for 2
 T3 P0: quests with Aurora - Holding Court (+1, now 1)
 T3 P0:   Aurora - Holding Court: ROYAL WELCOME
-T3 P0: plays Grandmother Willow - Ancient Advisor for 0
+T3 P0: plays Nani - Stage Manager for 2
 T3 P0:   [left] 
-T3 P0:   [end] unspent ink 0/2, inked=True, hand 3, inkable in hand 1
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 1
 T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
 T4 P1:   [board P1] Angel - Siren Singer [2/2-0dmg L1]
-T4 P1:   [state P0] lore 1, ink 2, hand 3, deck 52
-T4 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T4 P1:   [state P0] lore 1, ink 2, hand 5, deck 51
+T4 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Nani - Stage Manager [3/3-0dmg L1]
 T4 P1:   [hand] Akood et Emuti (3); Tod - Clever Fox (3i); Max Goof - Rebellious Teen (3i); Prince Phillip - Vanquisher of Foes (9i); Meilin Lee - Losing Control (3i); Akood et Emuti (3); Prince Phillip - Vanquisher of Foes (9i)
 T4 P1: sings Akood et Emuti with Angel - Siren Singer
 T4 P1: plays Meilin Lee - Losing Control for 1
 T4 P1: inks Circle of Life
 T4 P1:   [left] 
 T4 P1:   [end] unspent ink 1/2, inked=True, hand 6, inkable in hand 4
-T5 P0:   [state P0] lore 1, ink 2, hand 4, deck 51
-T5 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T5 P0:   [state P0] lore 1, ink 2, hand 6, deck 50
+T5 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]
 T5 P0:   [state P1] lore 0, ink 2, hand 6, deck 49
 T5 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
-T5 P0:   [hand] Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Nani - Stage Manager (3i); Ursula - Deceiver (2i)
-T5 P0: plays Elinor - Renowned Diplomat for 2
-T5 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 2)
-T5 P0: inks Nani - Stage Manager
-T5 P0: quests with Aurora - Holding Court (+1, now 3)
+T5 P0:   [hand] Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Grandmother Willow - Ancient Advisor (2); Ursula - Deceiver (2i); Mike Wazowski - Heroic Climber (2)
+T5 P0: plays Grandmother Willow - Ancient Advisor for 2
+T5 P0: Nani - Stage Manager challenges Angel - Siren Singer: deals 3, takes 2
+T5 P0: Angel - Siren Singer is banished
+T5 P0: inks Ursula - Deceiver
+T5 P0: plays Mike Wazowski - Heroic Climber for 1
+T5 P0:   P0 takes revealed Dale - Ready for His Shot
+T5 P0: quests with Aurora - Holding Court (+1, now 2)
 T5 P0:   Aurora - Holding Court: ROYAL WELCOME
-T5 P0: plays Ursula - Deceiver for 1
-T5 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
-T5 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
 T5 P0:   [left] 
-T5 P0:   [end] unspent ink 0/3, inked=True, hand 1, inkable in hand 0
-T5 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
-T6 P1:   [state P1] lore 0, ink 2, hand 6, deck 48
-T6 P1:   [board P1] Angel - Siren Singer [2/2-0dmg L1]; Meilin Lee - Losing Control [2/3-1dmg L1]
-T6 P1:   [state P0] lore 5, ink 3, hand 2, deck 50
-T6 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]; Ursula - Deceiver [1/3-0dmg L1]
-T6 P1:   [hand] Tod - Clever Fox (3i); Max Goof - Rebellious Teen (3i); Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Chernabog - Unnatural Force (5); Malicious, Mean, and Scary (3i)
-T6 P1: inks Malicious, Mean, and Scary
-T6 P1: plays Max Goof - Rebellious Teen for 3
-T6 P1: Angel - Siren Singer challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
-T6 P1: Grandmother Willow - Ancient Advisor is banished
-T6 P1: Meilin Lee - Losing Control challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
-T6 P1: Grandmother Willow - Ancient Advisor is banished
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 1
+T6 P1:   [state P1] lore 0, ink 2, hand 7, deck 48
+T6 P1:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]
+T6 P1:   [state P0] lore 2, ink 3, hand 4, deck 49
+T6 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Nani - Stage Manager [3/3-2dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T6 P1:   [hand] Tod - Clever Fox (3i); Max Goof - Rebellious Teen (3i); Prince Phillip - Vanquisher of Foes (9i); Akood et Emuti (3); Prince Phillip - Vanquisher of Foes (9i); Chernabog - Unnatural Force (5); Max Goof - Chart Topper (6i)
+T6 P1: sings Akood et Emuti with Meilin Lee - Losing Control
+T6 P1: inks Tod - Clever Fox
+T6 P1: plays Chernabog - Unnatural Force for 3
+T6 P1:   shuffles Nani - Stage Manager into P0's deck
 T6 P1:   [left] 
-T6 P1:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 3
-T7 P0:   [state P0] lore 5, ink 3, hand 3, deck 49
-T7 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]; Ursula - Deceiver [1/3-0dmg L1]
-T7 P0:   [state P1] lore 0, ink 3, hand 4, deck 48
-T7 P0:   [board P1] Angel - Siren Singer [2/2-1dmg L1]*ex; Meilin Lee - Losing Control [2/3-2dmg L1]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]
-T7 P0:   [hand] Elinor - Renowned Diplomat (4); Dale - Ready for His Shot (4i); Lionheart - Incumbent Mayor (6i)
-T7 P0: quests with Aurora - Holding Court (+1, now 6)
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 5
+T7 P0:   [state P0] lore 2, ink 3, hand 5, deck 49
+T7 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 5, deck 47
+T7 P0:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T7 P0:   [hand] Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Dale - Ready for His Shot (4i); Mike Wazowski - Heroic Climber (2)
+T7 P0: plays Dale - Ready for His Shot for 3
+T7 P0: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T7 P0:   P0 takes revealed Finnick - Tiny Terror
+T7 P0:   P1 takes revealed Angel - Siren Singer
+T7 P0: quests with Aurora - Holding Court (+1, now 4)
 T7 P0:   Aurora - Holding Court: ROYAL WELCOME
-T7 P0: inks Lionheart - Incumbent Mayor
-T7 P0: Ursula - Deceiver challenges Meilin Lee - Losing Control: deals 1, takes 2
-T7 P0: Meilin Lee - Losing Control is banished
-T7 P0: plays Elinor - Renowned Diplomat for 3
-T7 P0: quests with Elinor - Renowned Diplomat (+1, now 7)
+T7 P0: inks Finnick - Tiny Terror
+T7 P0: plays Mike Wazowski - Heroic Climber for 1
+T7 P0:   P0 takes revealed Grandmother Willow - Ancient Advisor
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
 T7 P0:   [left] 
-T7 P0:   [end] unspent ink 1/4, inked=True, hand 1, inkable in hand 1
-T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
-T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
-T7 P0: Angel - Siren Singer is banished
-T8 P1:   [state P1] lore 0, ink 3, hand 5, deck 47
-T8 P1:   [board P1] Max Goof - Rebellious Teen [2/2-1dmg L1]
-T8 P1:   [state P0] lore 9, ink 4, hand 3, deck 47
-T8 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]*ex; Ursula - Deceiver [1/3-2dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]
-T8 P1:   [hand] Tod - Clever Fox (3i); Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Chernabog - Unnatural Force (5); Max Goof - Chart Topper (6i)
-T8 P1: inks Tod - Clever Fox
-T8 P1: shifts Max Goof - Chart Topper onto Max Goof - Rebellious Teen for 4
-T8 P1: quests with Max Goof - Chart Topper (+2, now 2)
-T8 P1:   plays Akood et Emuti from discard for free
-T8 P1: plays Ursula - Vanessa for 0
+T7 P0:   [end] unspent ink 0/4, inked=True, hand 4, inkable in hand 0
+T8 P1:   [state P1] lore 0, ink 3, hand 7, deck 45
+T8 P1:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]; Chernabog - Unnatural Force [5/4-0dmg L2]
+T8 P1:   [state P0] lore 5, ink 4, hand 4, deck 47
+T8 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Dale - Ready for His Shot [0/4-0dmg L2]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T8 P1:   [hand] Max Goof - Rebellious Teen (3i); Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Max Goof - Chart Topper (6i); Ursula - Vanessa (2i); Angel - Siren Singer (2i); Prince Phillip - Vanquisher of Foes (9i)
+T8 P1: inks Angel - Siren Singer
+T8 P1: Chernabog - Unnatural Force challenges Grandmother Willow - Ancient Advisor: deals 5, takes 2
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T8 P1: Meilin Lee - Losing Control challenges Aurora - Holding Court: deals 2, takes 2
+T8 P1: Aurora - Holding Court is banished
+T8 P1: plays Max Goof - Rebellious Teen for 3
+T8 P1:   pays 1 to return Akood et Emuti
 T8 P1:   [left] 
-T8 P1:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 2
-T9 P0:   [state P0] lore 9, ink 4, hand 4, deck 46
-T9 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]; Ursula - Deceiver [1/3-2dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]
-T9 P0:   [state P1] lore 2, ink 4, hand 3, deck 47
-T9 P0:   [board P1] Max Goof - Chart Topper [4/5-1dmg L2]*ex; Ursula - Vanessa [1/4-0dmg L1]
-T9 P0:   [hand] Dale - Ready for His Shot (4i); Dale - Ready for His Shot (4i); Mike Wazowski - Heroic Climber (2); Dale - Ready for His Shot (4i)
-T9 P0: inks Dale - Ready for His Shot
-T9 P0: plays Dale - Ready for His Shot for 4
-T9 P0: quests with Aurora - Holding Court (+1, now 10)
-T9 P0:   Aurora - Holding Court: ROYAL WELCOME
-T9 P0: plays Mike Wazowski - Heroic Climber for 1
-T9 P0:   P0 takes revealed Grandmother Willow - Ancient Advisor
-T9 P0:   P1 takes revealed Angel - Siren Singer
-T9 P0: Elinor - Renowned Diplomat challenges Max Goof - Chart Topper: deals 4, takes 4
-T9 P0: Elinor - Renowned Diplomat is banished
-T9 P0: Max Goof - Chart Topper is banished
-T9 P0: quests with Ursula - Deceiver (+1, now 11)
-T9 P0: quests with Elinor - Renowned Diplomat (+1, now 12)
+T8 P1:   [end] unspent ink 0/4, inked=True, hand 6, inkable in hand 5
+T9 P0:   [state P0] lore 5, ink 4, hand 5, deck 46
+T9 P0:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Dale - Ready for His Shot [0/4-0dmg L2]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T9 P0:   [state P1] lore 0, ink 4, hand 6, deck 45
+T9 P0:   [board P1] Meilin Lee - Losing Control [2/3-2dmg L1]*ex; Chernabog - Unnatural Force [5/4-2dmg L2]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]
+T9 P0:   [hand] Elinor - Renowned Diplomat (4); Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Grandmother Willow - Ancient Advisor (2); Nani - Stage Manager (3i)
+T9 P0: plays Grandmother Willow - Ancient Advisor for 2
+T9 P0: inks Nani - Stage Manager
+T9 P0: plays Elinor - Renowned Diplomat for 3
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 6)
+T9 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T9 P0:   P1 takes revealed Meilin Lee - Losing Control
+T9 P0: quests with Dale - Ready for His Shot (+2, now 8)
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T9 P0:   P0 takes revealed Lionheart - Incumbent Mayor
+T9 P0:   P1 takes revealed Tod - Clever Fox
 T9 P0:   [left] 
-T9 P0:   [end] unspent ink 0/5, inked=True, hand 2, inkable in hand 1
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 4, inkable in hand 1
 T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
-T10 P1:   [state P1] lore 2, ink 4, hand 5, deck 45
-T10 P1:   [board P1] Ursula - Vanessa [1/4-1dmg L1]
-T10 P1:   [state P0] lore 13, ink 5, hand 3, deck 44
-T10 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Ursula - Deceiver [1/3-2dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]*ex; Dale - Ready for His Shot [0/4-0dmg L2]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
-T10 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Chernabog - Unnatural Force (5); Angel - Siren Singer (2i); Malicious, Mean, and Scary (3i)
-T10 P1: inks Malicious, Mean, and Scary
-T10 P1: Ursula - Vanessa challenges Ursula - Deceiver: deals 1, takes 3
-T10 P1: Ursula - Deceiver is banished
-T10 P1: Ursula - Vanessa is banished
-T10 P1: plays Chernabog - Unnatural Force for 5
-T10 P1:   shuffles Dale - Ready for His Shot into P0's deck
-T10 P1:   P0 plays Grandmother Willow - Ancient Advisor from discard for free
+T10 P1:   [state P1] lore 0, ink 4, hand 9, deck 42
+T10 P1:   [board P1] Meilin Lee - Losing Control [2/3-2dmg L1]; Chernabog - Unnatural Force [5/4-3dmg L2]; Max Goof - Rebellious Teen [2/2-0dmg L1]
+T10 P1:   [state P0] lore 10, ink 5, hand 5, deck 43
+T10 P1:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Dale - Ready for His Shot [0/4-0dmg L2]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T10 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Max Goof - Chart Topper (6i); Ursula - Vanessa (2i); Prince Phillip - Vanquisher of Foes (9i); Akood et Emuti (3); Meilin Lee - Losing Control (3i); Tod - Clever Fox (3i); Ursula - Vanessa (2i)
+T10 P1: inks Ursula - Vanessa
+T10 P1: shifts Max Goof - Chart Topper onto Max Goof - Rebellious Teen for 4
+T10 P1: quests with Max Goof - Chart Topper (+2, now 2)
+T10 P1:   plays Akood et Emuti from discard for free
+T10 P1: Meilin Lee - Losing Control challenges Dale - Ready for His Shot: deals 2, takes 4
+T10 P1: Meilin Lee - Losing Control is banished
+T10 P1: plays Tod - Clever Fox for 1
+T10 P1:   discards Akood et Emuti
+T10 P1: sings To Wither a Flower with Chernabog - Unnatural Force
+T10 P1: Dale - Ready for His Shot is banished
 T10 P1:   [left] 
-T10 P1:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 3
-T11 P0:   [state P0] lore 13, ink 5, hand 4, deck 44
-T11 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
-T11 P0:   [state P1] lore 2, ink 5, hand 3, deck 45
-T11 P0:   [board P1] Chernabog - Unnatural Force [5/4-0dmg L2]
-T11 P0:   [hand] Dale - Ready for His Shot (4i); Grandmother Willow - Ancient Advisor (2); Finnick - Tiny Terror (1i); Ursula - Deceiver (2i)
-T11 P0: inks Dale - Ready for His Shot
-T11 P0: plays Grandmother Willow - Ancient Advisor for 1
-T11 P0: plays Finnick - Tiny Terror for 0
-T11 P0:   Finnick - Tiny Terror: YOU BETTER RUN
-T11 P0: plays Ursula - Deceiver for 2
-T11 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
-T11 P0: quests with Aurora - Holding Court (+1, now 14)
-T11 P0:   Aurora - Holding Court: ROYAL WELCOME
-T11 P0: quests with Elinor - Renowned Diplomat (+1, now 15)
-T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 16)
-T11 P0:   P0 takes revealed Lionheart - Incumbent Mayor
-T11 P0:   P1 takes revealed Prince Phillip - Vanquisher of Foes
-T11 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 17)
+T10 P1:   [end] unspent ink 0/5, inked=True, hand 7, inkable in hand 5
+T11 P0:   [state P0] lore 10, ink 5, hand 6, deck 42
+T11 P0:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T11 P0:   [state P1] lore 2, ink 5, hand 7, deck 40
+T11 P0:   [board P1] Chernabog - Unnatural Force [5/4-3dmg L2]*ex; Max Goof - Chart Topper [4/5-0dmg L2]*ex; Tod - Clever Fox [1/2-0dmg L1]
+T11 P0:   [hand] Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2); Mike Wazowski - Heroic Climber (2); Lionheart - Incumbent Mayor (6i); Ursula - Deceiver (2i); Mickey Mouse - Amber Champion (4i)
+T11 P0: inks Lionheart - Incumbent Mayor
+T11 P0: plays Elinor - Renowned Diplomat for 3
+T11 P0: plays Grandmother Willow - Ancient Advisor for 2
+T11 P0: plays Mike Wazowski - Heroic Climber for 1
+T11 P0:   P0 takes revealed Dale - Ready for His Shot
+T11 P0:   P1 takes revealed Ursula - Vanessa
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 11)
+T11 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 12)
+T11 P0:   P0 takes revealed Aurora - Holding Court
+T11 P0:   P1 takes revealed Milo Thatch - Getting His Hands Dirty
+T11 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 13)
+T11 P0: quests with Elinor - Renowned Diplomat (+1, now 14)
 T11 P0:   [left] 
-T11 P0:   [end] unspent ink 1/6, inked=True, hand 1, inkable in hand 1
+T11 P0:   [end] unspent ink 0/6, inked=True, hand 5, inkable in hand 5
 T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
-T12 P1:   [state P1] lore 2, ink 5, hand 5, deck 43
-T12 P1:   [board P1] Chernabog - Unnatural Force [5/4-1dmg L2]
-T12 P1:   [state P0] lore 18, ink 6, hand 2, deck 42
-T12 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Finnick - Tiny Terror [1/2-0dmg L1]; Ursula - Deceiver [1/3-0dmg L1]
-T12 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Angel - Siren Singer (2i); Prince Phillip - Vanquisher of Foes (9i); Meilin Lee - Losing Control (3i)
-T12 P1: inks Angel - Siren Singer
-T12 P1: Chernabog - Unnatural Force challenges Grandmother Willow - Ancient Advisor: deals 5, takes 1
-T12 P1: Grandmother Willow - Ancient Advisor is banished
-T12 P1: plays Meilin Lee - Losing Control for 3
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: Chernabog - Unnatural Force is banished
+T12 P1:   [state P1] lore 2, ink 5, hand 10, deck 37
+T12 P1:   [board P1] Max Goof - Chart Topper [4/5-0dmg L2]; Tod - Clever Fox [1/2-1dmg L1]
+T12 P1:   [state P0] lore 16, ink 6, hand 7, deck 37
+T12 P1:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]
+T12 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Meilin Lee - Losing Control (3i); Ursula - Vanessa (2i); Akood et Emuti (3); Don Karnage - Debonair Pirate (6); Ursula - Vanessa (2i); Milo Thatch - Getting His Hands Dirty (7i); Ursula - Vanessa (2i)
+T12 P1: inks Ursula - Vanessa
+T12 P1: Max Goof - Chart Topper challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T12 P1: Elinor - Renowned Diplomat is banished
+T12 P1: Tod - Clever Fox challenges Mike Wazowski - Heroic Climber: deals 1, takes 0
+T12 P1: plays Don Karnage - Debonair Pirate for 6
 T12 P1:   [left] 
-T12 P1:   [end] unspent ink 3/6, inked=True, hand 4, inkable in hand 3
-T13 P0:   [state P0] lore 18, ink 6, hand 3, deck 41
-T13 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Finnick - Tiny Terror [1/2-0dmg L1]; Ursula - Deceiver [1/3-0dmg L1]
-T13 P0:   [state P1] lore 2, ink 6, hand 4, deck 42
-T13 P0:   [board P1] Chernabog - Unnatural Force [5/4-2dmg L2]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
-T13 P0:   [hand] Lionheart - Incumbent Mayor (6i); Pocahontas - Guiding the Tribe (2i); Ursula - Deceiver (2i)
-T13 P0: quests with Aurora - Holding Court (+1, now 19)
-T13 P0:   Aurora - Holding Court: ROYAL WELCOME
+T12 P1:   [end] unspent ink 0/6, inked=True, hand 8, inkable in hand 7
+T13 P0:   [state P0] lore 16, ink 6, hand 8, deck 36
+T13 P0:   [board P0] Mike Wazowski - Heroic Climber [0/4-1dmg L1]; Mike Wazowski - Heroic Climber [0/4-2dmg L1]; Grandmother Willow - Ancient Advisor [1/2-1dmg L1]; Elinor - Renowned Diplomat [3/4-1dmg L1]; Grandmother Willow - Ancient Advisor [1/2-1dmg L1]; Mike Wazowski - Heroic Climber [0/4-1dmg L1]
+T13 P0:   [state P1] lore 2, ink 6, hand 8, deck 37
+T13 P0:   [board P1] Max Goof - Chart Topper [4/5-3dmg L2]*ex; Tod - Clever Fox [1/2-1dmg L1]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T13 P0:   [hand] Ursula - Deceiver (2i); Mickey Mouse - Amber Champion (4i); Dale - Ready for His Shot (4i); Mickey Mouse - Best in Town (1i); Aurora - Holding Court (1i); Pocahontas - Peacekeeper (5i); Mickey Mouse - Best in Town (1i); Pocahontas - Peacekeeper (5i)
+T13 P0: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T13 P0:   P0 takes revealed Aurora - Holding Court
+T13 P0: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T13 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T13 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 19)
 T13 P0: quests with Elinor - Renowned Diplomat (+1, now 20)
 T13 P0: GAME OVER: P0 wins

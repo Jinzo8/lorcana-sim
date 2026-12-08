@@ -14,7 +14,7 @@ T2 P0:   [board P0]
 T2 P0:   [state P1] lore 0, ink 1, hand 6, deck 53
 T2 P0:   [board P1] 
 T2 P0:   [hand] Pluto - Friendly Pooch (1); Nick Wilde - Providing Backup (2i); Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i); Nick Wilde - Providing Backup (2i); Judy Hopps - Always Vigilant (4i); Judy Hopps - Day Camp Instructor (2); Priscilla - Efficient Clerk (3i)
-T2 P0: inks Nick Wilde - Providing Backup
+T2 P0: inks Judy Hopps - Always Vigilant
 T2 P0: plays Pluto - Friendly Pooch for 1
 T2 P0:   [left] 
 T2 P0:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 5
@@ -31,9 +31,9 @@ T4 P0:   [state P0] lore 0, ink 1, hand 7, deck 51
 T4 P0:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]
 T4 P0:   [state P1] lore 0, ink 2, hand 5, deck 52
 T4 P0:   [board P1] Ursula - Vanessa [1/4-0dmg L1]
-T4 P0:   [hand] Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i); Nick Wilde - Providing Backup (2i); Judy Hopps - Always Vigilant (4i); Judy Hopps - Day Camp Instructor (2); Priscilla - Efficient Clerk (3i); Judy Hopps - Day Camp Instructor (2)
-T4 P0: Pluto - Friendly Pooch: LOOSE CHANGE
+T4 P0:   [hand] Nick Wilde - Providing Backup (2i); Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Priscilla - Efficient Clerk (3i); Judy Hopps - Day Camp Instructor (2)
 T4 P0: inks Judy Hopps - Uncovering Clues
+T4 P0: Pluto - Friendly Pooch: LOOSE CHANGE
 T4 P0: plays Priscilla - Efficient Clerk for 2
 T4 P0:   [left] 
 T4 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 3
@@ -52,166 +52,309 @@ T6 P0:   [state P0] lore 0, ink 2, hand 6, deck 50
 T6 P0:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]; Priscilla - Efficient Clerk [0/4-0dmg L2]
 T6 P0:   [state P1] lore 0, ink 3, hand 4, deck 49
 T6 P0:   [board P1] Ursula - Vanessa [1/4-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]; Ursula - Vanessa [1/4-0dmg L1]
-T6 P0:   [hand] Nick Wilde - Providing Backup (2i); Judy Hopps - Always Vigilant (4i); Judy Hopps - Day Camp Instructor (2); Priscilla - Efficient Clerk (3i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2)
+T6 P0:   [hand] Nick Wilde - Providing Backup (2i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Priscilla - Efficient Clerk (3i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2)
+T6 P0: Pluto - Friendly Pooch: LOOSE CHANGE
 T6 P0: inks Nick Wilde - Providing Backup
-T6 P0: plays Priscilla - Efficient Clerk for 3
 T6 P0: quests with Priscilla - Efficient Clerk (+2, now 2)
 T6 P0:   Priscilla - Efficient Clerk: Filing System
-T6 P0: quests with Pluto - Friendly Pooch (+1, now 3)
+T6 P0: plays Judy Hopps - Day Camp Instructor for 1
+T6 P0: plays Nick Wilde - Providing Backup for 2
 T6 P0:   [left] 
-T6 P0:   [end] unspent ink 0/4, inked=True, hand 5, inkable in hand 1
+T6 P0:   [end] unspent ink 0/4, inked=True, hand 4, inkable in hand 1
 T7 P1:   [state P1] lore 0, ink 3, hand 5, deck 48
 T7 P1:   [board P1] Ursula - Vanessa [1/4-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]; Ursula - Vanessa [1/4-0dmg L1]
-T7 P1:   [state P0] lore 3, ink 4, hand 5, deck 48
-T7 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex
+T7 P1:   [state P0] lore 2, ink 4, hand 4, deck 48
+T7 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
 T7 P1:   [hand] Tod - Clever Fox (3i); Tod - Clever Fox (3i); Lenny - Toy Binoculars (3i); Akood et Emuti (3); Angel - Siren Singer (2i)
 T7 P1: inks Tod - Clever Fox
-T7 P1: Meilin Lee - Losing Control challenges Pluto - Friendly Pooch: deals 2, takes 0
-T7 P1: Pluto - Friendly Pooch is banished
-T7 P1: plays Tod - Clever Fox for 3
-T7 P1:   discards Akood et Emuti
-T7 P1: quests with Ursula - Vanessa (+1, now 1)
-T7 P1: quests with Ursula - Vanessa (+1, now 2)
+T7 P1: Ursula - Vanessa challenges Priscilla - Efficient Clerk: deals 1, takes 0
+T7 P1: plays Angel - Siren Singer for 2
+T7 P1: Meilin Lee - Losing Control challenges Priscilla - Efficient Clerk: deals 2, takes 0
+T7 P1: Ursula - Vanessa challenges Priscilla - Efficient Clerk: deals 1, takes 0
+T7 P1: Priscilla - Efficient Clerk is banished
 T7 P1:   [left] 
-T7 P1:   [end] unspent ink 1/4, inked=True, hand 4, inkable in hand 4
-T8 P0:   [state P0] lore 3, ink 4, hand 6, deck 47
-T8 P0:   [board P0] Priscilla - Efficient Clerk [0/4-0dmg L2]; Priscilla - Efficient Clerk [0/4-0dmg L2]
-T8 P0:   [state P1] lore 2, ink 4, hand 4, deck 46
-T8 P0:   [board P1] Ursula - Vanessa [1/4-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ursula - Vanessa [1/4-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]
-T8 P0:   [hand] Judy Hopps - Always Vigilant (4i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Lead Detective (6i)
-T8 P0: inks Judy Hopps - Always Vigilant
-T8 P0: quests with Priscilla - Efficient Clerk (+2, now 5)
-T8 P0:   Priscilla - Efficient Clerk: Filing System
-T8 P0: quests with Priscilla - Efficient Clerk (+2, now 7)
-T8 P0:   Priscilla - Efficient Clerk: Filing System
-T8 P0: plays Nick Wilde - Toy Drive Officer for 4
-T8 P0: plays Pluto - Friendly Pooch for 1
+T7 P1:   [end] unspent ink 2/4, inked=True, hand 3, inkable in hand 2
+T8 P0:   [state P0] lore 2, ink 4, hand 5, deck 47
+T8 P0:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T8 P0:   [state P1] lore 0, ink 4, hand 3, deck 48
+T8 P0:   [board P1] Ursula - Vanessa [1/4-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ursula - Vanessa [1/4-0dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]
+T8 P0:   [hand] Priscilla - Efficient Clerk (3i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Lead Detective (6i)
+T8 P0: shifts Judy Hopps - Lead Detective onto Judy Hopps - Day Camp Instructor for 4
+T8 P0: Judy Hopps - Lead Detective challenges Ursula - Vanessa: deals 6, takes 0
+T8 P0: Ursula - Vanessa is banished
+T8 P0: Nick Wilde - Providing Backup challenges Meilin Lee - Losing Control: deals 3, takes 0
+T8 P0: Meilin Lee - Losing Control is banished
+T8 P0: Pluto - Friendly Pooch: LOOSE CHANGE
+T8 P0: inks Priscilla - Efficient Clerk
+T8 P0: plays Judy Hopps - Day Camp Instructor for 1
 T8 P0:   [left] 
-T8 P0:   [end] unspent ink 0/7, inked=True, hand 5, inkable in hand 2
-T9 P1:   [state P1] lore 2, ink 4, hand 5, deck 45
-T9 P1:   [board P1] Ursula - Vanessa [1/4-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]; Ursula - Vanessa [1/4-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
-T9 P1:   [state P0] lore 7, ink 7, hand 6, deck 42
-T9 P1:   [board P0] Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
-T9 P1:   [hand] Lenny - Toy Binoculars (3i); Angel - Siren Singer (2i); Max Goof - Rebellious Teen (3i); Milo Thatch - Getting His Hands Dirty (7i); Max Goof - Rebellious Teen (3i)
+T8 P0:   [end] unspent ink 0/6, inked=True, hand 2, inkable in hand 0
+T9 P1:   [state P1] lore 0, ink 4, hand 4, deck 47
+T9 P1:   [board P1] Ursula - Vanessa [1/4-0dmg L1]; Angel - Siren Singer [2/2-0dmg L1]
+T9 P1:   [state P0] lore 2, ink 6, hand 2, deck 46
+T9 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T9 P1:   [hand] Tod - Clever Fox (3i); Lenny - Toy Binoculars (3i); Akood et Emuti (3); Max Goof - Rebellious Teen (3i)
 T9 P1: inks Lenny - Toy Binoculars
-T9 P1: Tod - Clever Fox challenges Priscilla - Efficient Clerk: deals 1, takes 0
-T9 P1: plays Angel - Siren Singer for 2
-T9 P1: Meilin Lee - Losing Control challenges Priscilla - Efficient Clerk: deals 2, takes 0
-T9 P1: Ursula - Vanessa challenges Priscilla - Efficient Clerk: deals 1, takes 0
-T9 P1: Priscilla - Efficient Clerk is banished
-T9 P1: plays Max Goof - Rebellious Teen for 3
-T9 P1: quests with Ursula - Vanessa (+1, now 3)
+T9 P1: Angel - Siren Singer challenges Pluto - Friendly Pooch: deals 2, takes 0
+T9 P1: Pluto - Friendly Pooch is banished
+T9 P1: sings Akood et Emuti with Ursula - Vanessa
+T9 P1: plays Milo Thatch - Getting His Hands Dirty for 5
+T9 P1:   discards Tod - Clever Fox, returns Judy Hopps - Lead Detective to hand
 T9 P1:   [left] 
-T9 P1:   [end] unspent ink 0/5, inked=True, hand 2, inkable in hand 2
-T10 P0:   [state P0] lore 7, ink 7, hand 7, deck 41
-T10 P0:   [board P0] Priscilla - Efficient Clerk [0/4-0dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
-T10 P0:   [state P1] lore 3, ink 5, hand 2, deck 45
-T10 P0:   [board P1] Ursula - Vanessa [1/4-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Ursula - Vanessa [1/4-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]
-T10 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Lead Detective (6i); Belle - Snowfield Strategist (4i); Judy Hopps - Helpful Officer (1i); Gaston - Superior Archer (5i)
-T10 P0: inks Gaston - Superior Archer
-T10 P0: quests with Priscilla - Efficient Clerk (+2, now 9)
-T10 P0:   Priscilla - Efficient Clerk: Filing System
-T10 P0: quests with Pluto - Friendly Pooch (+1, now 10)
-T10 P0: plays Nick Wilde - Toy Drive Officer for 4
-T10 P0: Nick Wilde - Toy Drive Officer challenges Tod - Clever Fox: deals 2, takes 1
-T10 P0: Tod - Clever Fox is banished
-T10 P0: plays Judy Hopps - Day Camp Instructor for 2
-T10 P0: plays Judy Hopps - Day Camp Instructor for 2
-T10 P0:   [left] 
-T10 P0:   [end] unspent ink 0/11, inked=True, hand 4, inkable in hand 3
-T11 P1:   [state P1] lore 3, ink 5, hand 3, deck 44
-T11 P1:   [board P1] Ursula - Vanessa [1/4-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]; Ursula - Vanessa [1/4-0dmg L1]; Angel - Siren Singer [2/2-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]
-T11 P1:   [state P0] lore 10, ink 11, hand 6, deck 35
-T11 P1:   [board P0] Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T11 P1:   [hand] Milo Thatch - Getting His Hands Dirty (7i); Max Goof - Rebellious Teen (3i); Meilin Lee - Losing Control (3i)
-T11 P1: inks Max Goof - Rebellious Teen
-T11 P1: Max Goof - Rebellious Teen challenges Priscilla - Efficient Clerk: deals 2, takes 0
-T11 P1: Meilin Lee - Losing Control challenges Nick Wilde - Toy Drive Officer: deals 2, takes 2
-T11 P1: Angel - Siren Singer challenges Priscilla - Efficient Clerk: deals 2, takes 0
-T11 P1: Priscilla - Efficient Clerk is banished
-T11 P1: Ursula - Vanessa challenges Nick Wilde - Toy Drive Officer: deals 1, takes 2
-T11 P1: Nick Wilde - Toy Drive Officer is banished
+T9 P1:   [end] unspent ink 0/5, inked=True, hand 1, inkable in hand 1
+T10 P0:   [state P0] lore 2, ink 6, hand 4, deck 45
+T10 P0:   [board P0] Nick Wilde - Providing Backup [3/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T10 P0:   [state P1] lore 0, ink 5, hand 2, deck 45
+T10 P0:   [board P1] Ursula - Vanessa [1/4-0dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T10 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Lead Detective (6i); Belle - Snowfield Strategist (4i)
+T10 P0: plays Judy Hopps - Lead Detective for 6
+T10 P0: quests with Nick Wilde - Providing Backup (+1, now 3)
+T10 P0: Judy Hopps - Day Camp Instructor challenges Ursula - Vanessa: deals 5, takes 0
+T10 P0: Ursula - Vanessa is banished
+T10 P0:   [left] ink:Belle - Snowfield Strategist
+T10 P0:   [end] unspent ink 0/6, inked=False, hand 3, inkable in hand 1
+T11 P1:   [state P1] lore 0, ink 5, hand 3, deck 44
+T11 P1:   [board P1] Angel - Siren Singer [2/2-0dmg L1]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T11 P1:   [state P0] lore 3, ink 6, hand 3, deck 45
+T11 P1:   [board P0] Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T11 P1:   [hand] Max Goof - Rebellious Teen (3i); Max Goof - Rebellious Teen (3i); Meilin Lee - Losing Control (3i)
 T11 P1: plays Meilin Lee - Losing Control for 3
-T11 P1: Ursula - Vanessa challenges Pluto - Friendly Pooch: deals 1, takes 0
-T11 P1: plays Malicious, Mean, and Scary for 3
-T11 P1: Pluto - Friendly Pooch is banished
-T11 P1:   [left] 
-T11 P1:   [end] unspent ink 0/6, inked=True, hand 1, inkable in hand 1
-T12 P0:   [state P0] lore 10, ink 11, hand 7, deck 34
-T12 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-1dmg L1]; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]
-T12 P0:   [state P1] lore 3, ink 6, hand 1, deck 43
-T12 P0:   [board P1] Ursula - Vanessa [1/4-2dmg L1]*ex; Meilin Lee - Losing Control [2/3-2dmg L1]*ex; Ursula - Vanessa [1/4-0dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
-T12 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Lead Detective (6i); Belle - Snowfield Strategist (4i); Judy Hopps - Helpful Officer (1i); Gaston - Superior Archer (5i); Nick Wilde - Providing Backup (2i); Pluto - Friendly Pooch (1)
-T12 P0: plays Belle - Snowfield Strategist for 4
-T12 P0: inks Nick Wilde - Providing Backup
-T12 P0: plays Judy Hopps - Lead Detective for 6
+T11 P1:   [left] challenge:Angel - Siren Singer; challenge:Milo Thatch - Getting His Hands Dirty; ink:Malicious, Mean, and Scary; ink:Max Goof - Rebellious Teen; quest:Angel - Siren Singer; quest:Milo Thatch - Getting His Hands Dirty; sing:Malicious, Mean, and Scary
+T11 P1:   [end] unspent ink 2/5, inked=False, hand 3, inkable in hand 3
+T12 P0:   [state P0] lore 3, ink 6, hand 4, deck 44
+T12 P0:   [board P0] Nick Wilde - Providing Backup [3/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T12 P0:   [state P1] lore 0, ink 5, hand 3, deck 43
+T12 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T12 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Belle - Snowfield Strategist (4i); Gaston - Superior Archer (5i)
+T12 P0: plays Nick Wilde - Toy Drive Officer for 4
+T12 P0: inks Gaston - Superior Archer
+T12 P0: quests with Nick Wilde - Providing Backup (+1, now 4)
 T12 P0: plays Judy Hopps - Day Camp Instructor for 2
-T12 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 11)
-T12 P0: Nick Wilde - Toy Drive Officer challenges Meilin Lee - Losing Control: deals 2, takes 0
-T12 P0: Meilin Lee - Losing Control is banished
-T12 P0: Judy Hopps - Day Camp Instructor challenges Ursula - Vanessa: deals 2, takes 0
-T12 P0:   [left] 
-T12 P0:   [end] unspent ink 0/13, inked=True, hand 3, inkable in hand 2
-T13 P1:   [state P1] lore 3, ink 6, hand 2, deck 42
-T13 P1:   [board P1] Ursula - Vanessa [1/4-2dmg L1]; Ursula - Vanessa [1/4-2dmg L1]; Angel - Siren Singer [2/2-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
-T13 P1:   [state P0] lore 11, ink 13, hand 4, deck 32
-T13 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-1dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]*ex; Belle - Snowfield Strategist [2/3-0dmg L2]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T13 P1:   [hand] Milo Thatch - Getting His Hands Dirty (7i); Akood et Emuti (3)
-T13 P1: inks Milo Thatch - Getting His Hands Dirty
-T13 P1: Meilin Lee - Losing Control challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
-T13 P1: Judy Hopps - Day Camp Instructor is banished
-T13 P1:   Belle - Snowfield Strategist: WINTER STOCKPILE
-T13 P1: Ursula - Vanessa challenges Judy Hopps - Day Camp Instructor: deals 1, takes 2
-T13 P1: Judy Hopps - Day Camp Instructor is banished
-T13 P1:   Belle - Snowfield Strategist: WINTER STOCKPILE
-T13 P1: Ursula - Vanessa is banished
-T13 P1: sings Akood et Emuti with Ursula - Vanessa
-T13 P1:   [left] challenge:Angel - Siren Singer; challenge:Max Goof - Rebellious Teen; quest:Angel - Siren Singer; quest:Max Goof - Rebellious Teen
-T13 P1:   [end] unspent ink 7/7, inked=True, hand 1, inkable in hand 1
-T14 P0:   [state P0] lore 11, ink 15, hand 5, deck 31
-T14 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-1dmg L1]; Belle - Snowfield Strategist [2/3-0dmg L2]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T14 P0:   [state P1] lore 3, ink 7, hand 1, deck 41
-T14 P0:   [board P1] Ursula - Vanessa [1/4-2dmg L1]*ex; Angel - Siren Singer [2/2-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]; Meilin Lee - Losing Control [2/3-2dmg L1]*ex
-T14 P0:   [hand] Judy Hopps - Helpful Officer (1i); Gaston - Superior Archer (5i); Pluto - Friendly Pooch (1); Higgins - Undercover Officer (1i); Judy Hopps - Day Camp Instructor (2)
+T12 P0: quests with Judy Hopps - Lead Detective (+2, now 6)
+T12 P0:   [left] quest:Judy Hopps - Day Camp Instructor
+T12 P0:   [end] unspent ink 1/8, inked=True, hand 1, inkable in hand 1
+T13 P1:   [state P1] lore 0, ink 5, hand 4, deck 42
+T13 P1:   [board P1] Angel - Siren Singer [2/2-0dmg L1]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T13 P1:   [state P0] lore 6, ink 8, hand 2, deck 42
+T13 P1:   [board P0] Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T13 P1:   [hand] Max Goof - Rebellious Teen (3i); Max Goof - Rebellious Teen (3i); Malicious, Mean, and Scary (3i); Akood et Emuti (3)
+T13 P1: inks Malicious, Mean, and Scary
+T13 P1: Angel - Siren Singer challenges Nick Wilde - Providing Backup: deals 2, takes 3
+T13 P1: Nick Wilde - Providing Backup is banished
+T13 P1: Angel - Siren Singer is banished
+T13 P1: plays Akood et Emuti for 3
+T13 P1: plays Max Goof - Rebellious Teen for 1
+T13 P1:   pays 1 to return Akood et Emuti
+T13 P1:   [left] challenge:Meilin Lee - Losing Control; challenge:Milo Thatch - Getting His Hands Dirty; quest:Meilin Lee - Losing Control; quest:Milo Thatch - Getting His Hands Dirty; sing:Akood et Emuti; sing:Circle of Life
+T13 P1:   [end] unspent ink 1/6, inked=True, hand 3, inkable in hand 2
+T14 P0:   [state P0] lore 6, ink 8, hand 3, deck 41
+T14 P0:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T14 P0:   [state P1] lore 0, ink 6, hand 4, deck 40
+T14 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Meilin Lee - Losing Control [2/3-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]
+T14 P0:   [hand] Belle - Snowfield Strategist (4i); Judy Hopps - Helpful Officer (1i); Gaston - Superior Archer (5i)
+T14 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 7)
+T14 P0: plays Belle - Snowfield Strategist for 4
 T14 P0: inks Judy Hopps - Helpful Officer
+T14 P0: quests with Judy Hopps - Lead Detective (+2, now 9)
+T14 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 10)
 T14 P0: plays Gaston - Superior Archer for 5
-T14 P0: plays Pluto - Friendly Pooch for 1
-T14 P0: plays Higgins - Undercover Officer for 1
-T14 P0: plays Judy Hopps - Day Camp Instructor for 2
-T14 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 12)
-T14 P0: quests with Belle - Snowfield Strategist (+2, now 14)
-T14 P0: quests with Judy Hopps - Lead Detective (+2, now 16)
-T14 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 17)
+T14 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 11)
 T14 P0:   [left] 
-T14 P0:   [end] unspent ink 7/17, inked=True, hand 0, inkable in hand 0
-T15 P1:   [state P1] lore 3, ink 7, hand 2, deck 40
-T15 P1:   [board P1] Ursula - Vanessa [1/4-2dmg L1]; Angel - Siren Singer [2/2-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]; Meilin Lee - Losing Control [2/3-2dmg L1]
-T15 P1:   [state P0] lore 17, ink 17, hand 1, deck 29
-T15 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-1dmg L1]*ex; Belle - Snowfield Strategist [2/3-0dmg L2]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T15 P1:   [hand] Circle of Life (8i); Meilin Lee - Losing Control (3i)
+T14 P0:   [end] unspent ink 0/9, inked=True, hand 0, inkable in hand 0
+T15 P1:   [state P1] lore 0, ink 6, hand 5, deck 39
+T15 P1:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Meilin Lee - Losing Control [2/3-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]
+T15 P1:   [state P0] lore 11, ink 9, hand 1, deck 40
+T15 P1:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Belle - Snowfield Strategist [2/3-0dmg L2]; Gaston - Superior Archer [3/4-0dmg L1]
+T15 P1:   [hand] Max Goof - Rebellious Teen (3i); Circle of Life (8i); Akood et Emuti (3); Meilin Lee - Losing Control (3i); Don Karnage - Debonair Pirate (6)
+T15 P1: inks Max Goof - Rebellious Teen
+T15 P1: Max Goof - Rebellious Teen challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
+T15 P1: Judy Hopps - Day Camp Instructor is banished
+T15 P1:   Belle - Snowfield Strategist: WINTER STOCKPILE
+T15 P1: Max Goof - Rebellious Teen is banished
 T15 P1: Meilin Lee - Losing Control challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
 T15 P1: Judy Hopps - Day Camp Instructor is banished
 T15 P1:   Belle - Snowfield Strategist: WINTER STOCKPILE
-T15 P1: Meilin Lee - Losing Control is banished
-T15 P1: Angel - Siren Singer challenges Judy Hopps - Lead Detective: deals 2, takes 6
-T15 P1: Angel - Siren Singer is banished
-T15 P1: plays Meilin Lee - Losing Control for 3
-T15 P1: Max Goof - Rebellious Teen challenges Belle - Snowfield Strategist: deals 2, takes 2
-T15 P1: Max Goof - Rebellious Teen is banished
-T15 P1: Ursula - Vanessa challenges Nick Wilde - Toy Drive Officer: deals 1, takes 2
-T15 P1: Ursula - Vanessa is banished
-T15 P1: plays To Wither a Flower for 4
-T15 P1: Nick Wilde - Toy Drive Officer is banished
+T15 P1: plays Akood et Emuti for 3
+T15 P1: plays Don Karnage - Debonair Pirate for 4
+T15 P1: sings To Wither a Flower with Milo Thatch - Getting His Hands Dirty
 T15 P1: Belle - Snowfield Strategist is banished
-T15 P1: Judy Hopps - Lead Detective is banished
-T15 P1:   [left] ink:Circle of Life
-T15 P1:   [end] unspent ink 0/7, inked=False, hand 1, inkable in hand 1
-T16 P0:   [state P0] lore 17, ink 18, hand 2, deck 28
-T16 P0:   [board P0] Gaston - Superior Archer [3/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
-T16 P0:   [state P1] lore 3, ink 7, hand 1, deck 39
-T16 P0:   [board P1] Meilin Lee - Losing Control [2/3-0dmg L1]
-T16 P0:   [hand] Mowgli - Man Cub (2i); Judy Hopps - Always Vigilant (4i)
-T16 P0: quests with Gaston - Superior Archer (+1, now 18)
-T16 P0: quests with Pluto - Friendly Pooch (+1, now 19)
-T16 P0: quests with Higgins - Undercover Officer (+1, now 20)
-T16 P0: GAME OVER: P0 wins
+T15 P1:   [left] 
+T15 P1:   [end] unspent ink 0/7, inked=True, hand 2, inkable in hand 2
+T16 P0:   [state P0] lore 11, ink 11, hand 2, deck 39
+T16 P0:   [board P0] Judy Hopps - Lead Detective [6/4-3dmg L2]; Nick Wilde - Toy Drive Officer [2/4-3dmg L1]; Gaston - Superior Archer [3/4-3dmg L1]
+T16 P0:   [state P1] lore 0, ink 7, hand 3, deck 37
+T16 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]*ex; Meilin Lee - Losing Control [2/3-2dmg L1]*ex; Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T16 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4)
+T16 P0: Nick Wilde - Toy Drive Officer challenges Meilin Lee - Losing Control: deals 2, takes 0
+T16 P0: Meilin Lee - Losing Control is banished
+T16 P0: Judy Hopps - Lead Detective challenges Milo Thatch - Getting His Hands Dirty: deals 6, takes 3
+T16 P0: Judy Hopps - Lead Detective is banished
+T16 P0: Milo Thatch - Getting His Hands Dirty is banished
+T16 P0: plays Nick Wilde - Toy Drive Officer for 4
+T16 P0: plays Nick Wilde - Toy Drive Officer for 4
+T16 P0:   [left] quest:Gaston - Superior Archer
+T16 P0:   [end] unspent ink 3/11, inked=False, hand 0, inkable in hand 0
+T17 P1:   [state P1] lore 0, ink 7, hand 4, deck 36
+T17 P1:   [board P1] Don Karnage - Debonair Pirate [3/6-0dmg L2]
+T17 P1:   [state P0] lore 11, ink 11, hand 3, deck 36
+T17 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Gaston - Superior Archer [3/4-3dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T17 P1:   [hand] Circle of Life (8i); Meilin Lee - Losing Control (3i); Prince Phillip - Vanquisher of Foes (9i); Angel - Siren Singer (2i)
+T17 P1: quests with Don Karnage - Debonair Pirate (+2, now 2)
+T17 P1: plays Meilin Lee - Losing Control for 3
+T17 P1: plays Malicious, Mean, and Scary for 3
+T17 P1: Nick Wilde - Toy Drive Officer is banished
+T17 P1: Gaston - Superior Archer is banished
+T17 P1:   [left] ink:Angel - Siren Singer; ink:Circle of Life; ink:Prince Phillip - Vanquisher of Foes
+T17 P1:   [end] unspent ink 1/7, inked=False, hand 3, inkable in hand 3
+T18 P0:   [state P0] lore 11, ink 11, hand 4, deck 35
+T18 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-1dmg L0]; Nick Wilde - Toy Drive Officer [2/4-1dmg L0]
+T18 P0:   [state P1] lore 2, ink 7, hand 3, deck 35
+T18 P0:   [board P1] Don Karnage - Debonair Pirate [3/6-0dmg L2]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
+T18 P0:   [hand] Fangmeyer - Icy Officer (5); Pluto - Friendly Pooch (1); Gaston - Superior Archer (5i); Nick Wilde - Providing Backup (2i)
+T18 P0: plays Nick Wilde - Providing Backup for 2
+T18 P0: inks Gaston - Superior Archer
+T18 P0: plays Pluto - Friendly Pooch for 1
+T18 P0: plays Fangmeyer - Icy Officer for 5
+T18 P0:   returns Nick Wilde - Toy Drive Officer to hand
+T18 P0:   [left] challenge:Nick Wilde - Toy Drive Officer; play:Nick Wilde - Toy Drive Officer; quest:Nick Wilde - Toy Drive Officer
+T18 P0:   [end] unspent ink 4/12, inked=True, hand 1, inkable in hand 0
+T19 P1:   [state P1] lore 2, ink 7, hand 4, deck 34
+T19 P1:   [board P1] Don Karnage - Debonair Pirate [3/6-0dmg L2]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T19 P1:   [state P0] lore 11, ink 12, hand 3, deck 33
+T19 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-1dmg L1]; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T19 P1:   [hand] Circle of Life (8i); Prince Phillip - Vanquisher of Foes (9i); Angel - Siren Singer (2i); Ariel - Ethereal Voice (4i)
+T19 P1: sings Circle of Life with Don Karnage - Debonair Pirate, Meilin Lee - Losing Control
+T19 P1:   P1 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T19 P1:   discards Angel - Siren Singer, returns Fangmeyer - Icy Officer to hand
+T19 P1: plays Ariel - Ethereal Voice for 4
+T19 P1: boosts Ariel - Ethereal Voice
+T19 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T19 P1:   [end] unspent ink 2/7, inked=False, hand 1, inkable in hand 1
+T20 P0:   [state P0] lore 11, ink 12, hand 5, deck 32
+T20 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-1dmg L0]; Nick Wilde - Toy Drive Officer [2/4-1dmg L0]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T20 P0:   [state P1] lore 2, ink 7, hand 2, deck 32
+T20 P0:   [board P1] Don Karnage - Debonair Pirate [3/6-0dmg L2]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Ariel - Ethereal Voice [3/4-0dmg L2]
+T20 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Pluto - Friendly Pooch (1); Judy Hopps - Always Vigilant (4i); Fangmeyer - Icy Officer (5); Higgins - Undercover Officer (1i)
+T20 P0: Nick Wilde - Toy Drive Officer challenges Meilin Lee - Losing Control: deals 2, takes 2
+T20 P0: plays Fangmeyer - Icy Officer for 5
+T20 P0: inks Judy Hopps - Always Vigilant
+T20 P0: Nick Wilde - Providing Backup challenges Don Karnage - Debonair Pirate: deals 3, takes 3
+T20 P0: Nick Wilde - Providing Backup is banished
+T20 P0: plays Nick Wilde - Toy Drive Officer for 4
+T20 P0: plays Pluto - Friendly Pooch for 1
+T20 P0: Nick Wilde - Toy Drive Officer challenges Meilin Lee - Losing Control: deals 2, takes 2
+T20 P0: Meilin Lee - Losing Control is banished
+T20 P0: quests with Pluto - Friendly Pooch (+1, now 12)
+T20 P0: plays Higgins - Undercover Officer for 1
+T20 P0:   [left] 
+T20 P0:   [end] unspent ink 2/13, inked=True, hand 0, inkable in hand 0
+T21 P1:   [state P1] lore 2, ink 7, hand 3, deck 31
+T21 P1:   [board P1] Don Karnage - Debonair Pirate [3/6-3dmg L2]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Ariel - Ethereal Voice [3/4-0dmg L2]
+T21 P1:   [state P0] lore 12, ink 13, hand 3, deck 29
+T21 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T21 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Milo Thatch - Getting His Hands Dirty (7i); Angel - Siren Singer (2i)
+T21 P1: Don Karnage - Debonair Pirate challenges Pluto - Friendly Pooch: deals 3, takes 0
+T21 P1: Pluto - Friendly Pooch is banished
+T21 P1: Ariel - Ethereal Voice challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
+T21 P1: Nick Wilde - Toy Drive Officer is banished
+T21 P1: plays Milo Thatch - Getting His Hands Dirty for 7
+T21 P1:   discards Angel - Siren Singer, returns Fangmeyer - Icy Officer to hand
+T21 P1: quests with Milo Thatch - Getting His Hands Dirty (+3, now 5)
+T21 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T21 P1:   [end] unspent ink 0/7, inked=False, hand 1, inkable in hand 1
+T22 P0:   [state P0] lore 12, ink 13, hand 5, deck 28
+T22 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L0]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T22 P0:   [state P1] lore 5, ink 7, hand 1, deck 31
+T22 P0:   [board P1] Don Karnage - Debonair Pirate [3/6-3dmg L2]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]*ex; Ariel - Ethereal Voice [3/4-2dmg L2]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T22 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Lead Detective (6i); Mowgli - Man Cub (2i); Fangmeyer - Icy Officer (5); Judy Hopps - Always Vigilant (4i)
+T22 P0: plays Fangmeyer - Icy Officer for 5
+T22 P0:   returns Nick Wilde - Toy Drive Officer to hand
+T22 P0: Nick Wilde - Toy Drive Officer challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T22 P0: Nick Wilde - Toy Drive Officer is banished
+T22 P0: inks Judy Hopps - Lead Detective
+T22 P0: Higgins - Undercover Officer challenges Ariel - Ethereal Voice: deals 2, takes 3
+T22 P0: Higgins - Undercover Officer is banished
+T22 P0: Ariel - Ethereal Voice is banished
+T22 P0: plays Judy Hopps - Always Vigilant for 4
+T22 P0: plays Mowgli - Man Cub for 2
+T22 P0: plays Judy Hopps - Day Camp Instructor for 2
+T22 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 13)
+T22 P0: quests with Pluto - Friendly Pooch (+1, now 14)
+T22 P0:   [left] 
+T22 P0:   [end] unspent ink 1/15, inked=True, hand 1, inkable in hand 0
+T23 P1:   [state P1] lore 5, ink 7, hand 2, deck 30
+T23 P1:   [board P1] Don Karnage - Debonair Pirate [3/6-3dmg L2]; Milo Thatch - Getting His Hands Dirty [5/5-2dmg L3]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T23 P1:   [state P0] lore 14, ink 15, hand 2, deck 26
+T23 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Always Vigilant [4/4-0dmg L1]; Mowgli - Man Cub [1/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T23 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Max Goof - Chart Topper (6i)
+T23 P1: Don Karnage - Debonair Pirate challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
+T23 P1: Milo Thatch - Getting His Hands Dirty challenges Pluto - Friendly Pooch: deals 5, takes 0
+T23 P1: Pluto - Friendly Pooch is banished
+T23 P1: plays Max Goof - Chart Topper for 6
+T23 P1: Milo Thatch - Getting His Hands Dirty challenges Nick Wilde - Toy Drive Officer: deals 5, takes 2
+T23 P1: Nick Wilde - Toy Drive Officer is banished
+T23 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T23 P1:   [end] unspent ink 1/7, inked=False, hand 1, inkable in hand 1
+T24 P0:   [state P0] lore 14, ink 15, hand 3, deck 25
+T24 P0:   [board P0] Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Always Vigilant [4/4-0dmg L1]; Mowgli - Man Cub [1/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T24 P0:   [state P1] lore 5, ink 7, hand 1, deck 30
+T24 P0:   [board P1] Don Karnage - Debonair Pirate [3/6-5dmg L2]*ex; Milo Thatch - Getting His Hands Dirty [5/5-2dmg L3]*ex; Milo Thatch - Getting His Hands Dirty [5/5-2dmg L3]*ex; Max Goof - Chart Topper [4/5-0dmg L2]
+T24 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i)
+T24 P0: plays Nick Wilde - Toy Drive Officer for 4
+T24 P0: plays Judy Hopps - Uncovering Clues for 4
+T24 P0: inks Priscilla - Efficient Clerk
+T24 P0: plays Judy Hopps - Helpful Officer for 1
+T24 P0: quests with Judy Hopps - Always Vigilant (+1, now 15)
+T24 P0: Fangmeyer - Icy Officer challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T24 P0: Don Karnage - Debonair Pirate is banished
+T24 P0: quests with Mowgli - Man Cub (+1, now 16)
+T24 P0:   [left] challenge:Judy Hopps - Day Camp Instructor; quest:Judy Hopps - Day Camp Instructor
+T24 P0:   [end] unspent ink 7/16, inked=True, hand 0, inkable in hand 0
+T25 P1:   [state P1] lore 5, ink 7, hand 2, deck 29
+T25 P1:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-2dmg L3]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Max Goof - Chart Topper [4/5-0dmg L2]
+T25 P1:   [state P0] lore 16, ink 16, hand 1, deck 23
+T25 P1:   [board P0] Fangmeyer - Icy Officer [4/4-3dmg L2]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Mowgli - Man Cub [1/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T25 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Malicious, Mean, and Scary (3i)
+T25 P1: Milo Thatch - Getting His Hands Dirty challenges Judy Hopps - Always Vigilant: deals 5, takes 4
+T25 P1: Judy Hopps - Always Vigilant is banished
+T25 P1: Milo Thatch - Getting His Hands Dirty is banished
+T25 P1: plays Malicious, Mean, and Scary for 3
+T25 P1: Fangmeyer - Icy Officer is banished
+T25 P1: Judy Hopps - Helpful Officer is banished
+T25 P1: Max Goof - Chart Topper challenges Mowgli - Man Cub: deals 4, takes 1
+T25 P1: Mowgli - Man Cub is banished
+T25 P1: quests with Milo Thatch - Getting His Hands Dirty (+3, now 8)
+T25 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T25 P1:   [end] unspent ink 4/7, inked=False, hand 1, inkable in hand 1
+T26 P0:   [state P0] lore 16, ink 16, hand 2, deck 22
+T26 P0:   [board P0] Judy Hopps - Day Camp Instructor [2/2-1dmg L1]; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]; Judy Hopps - Uncovering Clues [3/3-1dmg L1]
+T26 P0:   [state P1] lore 8, ink 7, hand 2, deck 28
+T26 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]*ex; Max Goof - Chart Topper [4/5-1dmg L2]*ex
+T26 P0:   [hand] Mowgli - Man Cub (2i); Higgins - Undercover Officer (1i)
+T26 P0: quests with Judy Hopps - Uncovering Clues (+1, now 17)
+T26 P0: inks Mowgli - Man Cub
+T26 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 18)
+T26 P0: plays Higgins - Undercover Officer for 1
+T26 P0: plays Nick Wilde - Providing Backup for 2
+T26 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 19)
+T26 P0:   [left] 
+T26 P0:   [end] unspent ink 14/17, inked=True, hand 0, inkable in hand 0
+T27 P1:   [state P1] lore 8, ink 7, hand 3, deck 27
+T27 P1:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]; Max Goof - Chart Topper [4/5-1dmg L2]
+T27 P1:   [state P0] lore 19, ink 17, hand 1, deck 20
+T27 P1:   [board P0] Judy Hopps - Day Camp Instructor [2/2-1dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-1dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-1dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T27 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Meilin Lee - Losing Control (3i)
+T27 P1: Milo Thatch - Getting His Hands Dirty challenges Judy Hopps - Uncovering Clues: deals 5, takes 3
+T27 P1: Judy Hopps - Uncovering Clues is banished
+T27 P1: Max Goof - Chart Topper challenges Nick Wilde - Toy Drive Officer: deals 4, takes 2
+T27 P1: Nick Wilde - Toy Drive Officer is banished
+T27 P1: plays Meilin Lee - Losing Control for 3
+T27 P1:   [left] ink:Circle of Life; ink:Prince Phillip - Vanquisher of Foes
+T27 P1:   [end] unspent ink 4/7, inked=False, hand 3, inkable in hand 3
+T28 P0:   [state P0] lore 19, ink 17, hand 2, deck 19
+T28 P0:   [board P0] Judy Hopps - Day Camp Instructor [2/2-1dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T28 P0:   [state P1] lore 8, ink 7, hand 3, deck 26
+T28 P0:   [board P1] Milo Thatch - Getting His Hands Dirty [5/5-3dmg L3]*ex; Max Goof - Chart Topper [4/5-3dmg L2]*ex; Meilin Lee - Losing Control [2/3-0dmg L1]
+T28 P0:   [hand] Elisa Maza - Hardworking Detective (4i); Dale - Ready for His Shot (4i)
+T28 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 20)
+T28 P0: GAME OVER: P0 wins

@@ -42,16 +42,21 @@ All of these are Megatron vs Megatron with the hard rules on, 120 paired games, 
 
 Neither helps, so the passivity is not fixed. Note that Optimus-vs-Optimus can hide a flaw both sides share.
 
-## Re-run of the 72-game matchup test (`mvo-after/`, same seeds as the review)
+## Re-run of the 72-game matchup test (`mvo-after/`, same seeds as the review, on main merged in after PRs 47 to 55)
 
 | | Before | After |
 |---|---|---|
 | Missed on-board lethal | 13 | **0** |
-| Missed lethal defense (by challenges) | 2 | **0** |
-| Megatron early skipped inks | 23 | 8 |
-| Megatron whole turns passed | 5 | 10 |
-| Result (Megatron–Optimus) | 42–30 | 36–36 |
+| Missed lethal defense (by challenges, board lore only) | 2 | **0** |
+| Megatron early skipped inks | 23 | 9 |
+| Megatron whole turns passed | 5 | 6 |
+| Result (Megatron–Optimus) | 42–30 | 34–38 |
 
-Most of Megatron's passed turns are now at 6 or more ink, where `end_guard` doesn't apply.
+The log detector flags two more endgames. Neither is a miss:
+- **g015 T10:** Lilo Bundled Up ignores the first damage, so no challenge line could get under 20.
+- **g021 T13:** Optimus got Megatron's board below 20, but Megatron still reached 20 through Elinor's end-of-turn
+  ability. The rule can't see lore from abilities.
+
+The benchmarks in the tables above were run before main was merged in.
 
 Scripts: `run_meg.sh`, `run_opt.sh`. Re-run: `python tools/mvo_logic.py --out results/logic-fixes/mvo-after`.
