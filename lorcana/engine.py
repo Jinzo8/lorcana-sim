@@ -214,8 +214,12 @@ class Game:
         return self.chars(0) + self.chars(1)
 
     def is_dry(self, uid):
-        c = self.cards[uid]
-        return c.entered_turn < self.turn or self.has_rush(uid)
+        """In play since before this turn (quest, sing, exert abilities). Rush only lets a character
+        challenge the turn it is played: use can_challenge_now for challenges."""
+        return self.cards[uid].entered_turn < self.turn
+
+    def can_challenge_now(self, uid):
+        return self.cards[uid].entered_turn < self.turn or self.has_rush(uid)
 
     # ------------------------------------------------ derived (static) values
     from .abilities import (strength, willpower, lore_value, resist, has_support, has_alert,
@@ -665,11 +669,13 @@ class Game:
                     acts.append(("move", u, loc))
             if c.exerted:
                 continue
-            if not self.is_dry(u):
+            dry = self.is_dry(u)
+            if not dry:
                 if not c.d.handwritten and self.flag(u, "quest_fresh") and self.can_quest(u):
                     acts.append(("quest", u))
-                continue
-            if not self.has_reckless(u) and self.can_quest(u):
+                if not self.has_rush(u):
+                    continue
+            elif not self.has_reckless(u) and self.can_quest(u):
                 acts.append(("quest", u))
             if not c.d.cant_challenge and self.can_challenge(u):
                 for t in self.challenge_targets(u):
