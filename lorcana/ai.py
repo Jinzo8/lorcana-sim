@@ -34,6 +34,10 @@ def load_weights(path=WEIGHTS_FILE):
 
 
 DEFAULT_W = load_weights()
+# How real S14 players differ from our AI (2026-12-08, duels.ink replays): they ink the cards tools/human_ink.py
+# learned, and keep threatened characters home about as often as threat 0.4/0.3 does (tools/hold_back.py).
+# LookaheadPolicy(opp_w="human") gives its rollout opponent these weights.
+HUMAN_OPP_W = {"human_ink": 2.0, "threat_ahead": 0.4, "threat_behind": 0.3}
 W = dict(DEFAULT_W)
 
 
@@ -1427,8 +1431,11 @@ class LookaheadPolicy(GreedyPolicy):
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
-                 er_plan=True):
+                 er_plan=True, opp_w=None):
         super().__init__(seed, w, feat)
+        # opp_w: weight overrides for the opponent in our rollouts, e.g. how real S14 players ink and hold
+        # threatened characters back (tools/human_ink.py, tools/hold_back.py). None = the opponent plays like us.
+        self.opp_w = dict(HUMAN_OPP_W) if opp_w == "human" else dict(opp_w) if opp_w else None
         # Emerald/Ruby Leviathan game plan (lorcana/leviathan.py, 2026-12-08): combo-turn search, keep values for
         # the engine pieces, discard fuel in the evaluation. Only acts when our own deck runs Olaf + Retro Device +
         # Leviathan; er_plan=False turns it off.
@@ -1840,6 +1847,9 @@ class LookaheadPolicy(GreedyPolicy):
         h.policies = [greedy, greedy]
         o = g.opp(p)
         opp = greedy
+        if self.opp_w:
+            opp = GreedyPolicy(rng.random(), dict(self.w, **self.opp_w), tuple(self.feat))
+            opp.simulating = True
         if self.styles is not None:
             # P5: the opponent plays one of several styles, drawn by how well each fits what they have done
             _, sw = self.styles.sample(g, o, rng, getattr(self, "_style_post", None))
