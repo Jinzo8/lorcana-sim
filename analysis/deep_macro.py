@@ -266,6 +266,37 @@ def main():
                 bucket[b][0] += chs[nxt[0]]; bucket[b][1] += 1
         P(f"| {AI[a]} | " + " | ".join(f"{bucket[b][0]/bucket[b][1]:.2f} (n={bucket[b][1]})" if bucket[b][1] else "-"
                                        for b in ("far behind", "behind", "even", "ahead", "far ahead")) + " |")
+    P("\nGame win rate by what the player did that turn, per race position (both AIs; 'race' = quested with at least "
+      "half the available lore and made no challenge, 'fight' = at least one challenge):")
+    P("| position | race: win % (n) | fight: win % (n) |\n|---|---|---|")
+    res = defaultdict(lambda: [0, 0])
+    for g in games:
+        ev = EV[id(g)]
+        chs = Counter((t, p) for t, p, kind, x in ev if kind == "challenge")
+        ql = Counter()
+        for t, p, kind, x in ev:
+            if kind == "quest":
+                ql[(t, p)] += x[1]
+        st = {(r[0], r[1]): r for r in g.get("starts", [])}
+        tl = g["timeline"]
+        for i, r in enumerate(tl[:-1]):
+            nxt = tl[i + 1]; a = nxt[1]
+            if r[1] == a or (nxt[0], a) not in st:
+                continue
+            q = st[(nxt[0], a)][3]
+            s, o = snap(r, a), snap(r, 1 - a)
+            clk = lambda z: math.ceil((20 - z["lore"]) / z["blore"]) if z["blore"] else 99
+            diff = min(clk(o), 9) - min(clk(s), 9)
+            b = "far behind" if diff <= -2 else "behind" if diff == -1 else "even" if diff == 0 else "ahead" if diff == 1 else "far ahead"
+            if chs[(nxt[0], a)]:
+                kind = "fight"
+            elif q and ql[(nxt[0], a)] * 2 >= q:
+                kind = "race"
+            else:
+                continue
+            res[(b, kind)][1] += 1; res[(b, kind)][0] += g["wseat"] == a
+    for b in ("far behind", "behind", "even", "ahead", "far ahead"):
+        P(f"| {b} | {pct(*res[(b,'race')])} ({res[(b,'race')][1]}) | {pct(*res[(b,'fight')])} ({res[(b,'fight')][1]}) |")
 
     P("\n## On-board lethal")
     # exact check from start-of-turn rows (legal quests after readying), when recorded

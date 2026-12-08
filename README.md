@@ -198,6 +198,13 @@ Round log, rejected ideas and all data: [results/loop/LOG.md](results/loop/LOG.m
 (audited sim), `tools/refit_learned.py` (retrain the learned model on the AI's own games). The old AI:
 `results/loop/round0-config.json`.
 
+## Deep macro study: 1,000 Bo3 matches, Megatron vs Optimus (2026-12-08)
+
+`python tools/deep_bo3.py --matches 1000 --out results/deep-bo3` (fresh random decks every match, loser goes first, full
+logs plus per-turn snapshots), `python analysis/deep_macro.py results/deep-bo3` for the report. Megatron 52.9% ± 3.1 of
+matches. Found that Optimus skipped on-board lethal in 23% of such turns (now fixed for both AIs: `lorcana/sanity.py`
+`take_win`), plus lore-tempo, card-value and inking lessons: [results/deep-bo3/FINDINGS.md](results/deep-bo3/FINDINGS.md).
+
 ## Known gaps
 
 Items, locations and moving aren't implemented yet; only cards in the listed decks have abilities.

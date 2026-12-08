@@ -63,3 +63,15 @@ as a no-skill baseline. About 120 paired games per skill:
 - Retraining the learned model on the AI's own games predicted better (log loss 0.461 -> 0.450) but played worse.
 - Search-budget tweaks (more samples, earlier endgame, more endgame samples, ink by simulation) are all within noise.
 - Final AI vs round 0 on fresh deals: 57.0% +/- 3.1 over 400 paired games.
+
+## Deep macro study: 1,000 Bo3 matches, Megatron vs Optimus (2026-12-08, `results/deep-bo3/FINDINGS.md`)
+- Megatron (value net on) now beats Optimus: 52.9% ± 3.1 of matches. With loser-goes-first, going first is worth ~0 (51.0%).
+- Win now beats win later: Optimus skipped on-board lethal in 23% of such turns (every winning line scored 1e6, ties broken
+  toward challenges); fixed for both AIs with `sanity.take_win`. Search should discount wins by the turns they take.
+- Lore tempo: first to 5 lore wins 68%, to 10 wins 79%. Optimus quests with only ~55% of its available lore and is
+  slower to bank lore; Megatron loses more questers (30% vs 19%) but still wins more. Optimus over-prices exposing a quester.
+- Board lore beats banked lore early (61%). Resource values in lore (fit on outcomes): early a character ~6, ink ~5;
+  mid-game a card in hand ~1.8, ink ~1.4. Optimus's weights price a card at ~0.27 lore: test a higher hand weight vs Megatron.
+- Ink to 5 by turn 5 (+2 ink lead: 62-75% wins), then stop: past ~7 ink each ink trades a ~2-lore card for <1 lore.
+  Megatron keeps inking (7.5/game, 23% of inks are 2+-lore characters).
+- Both AIs challenge least when the race clocks are even, which is where a removal flips the race.
