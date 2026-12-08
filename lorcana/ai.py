@@ -1392,6 +1392,9 @@ class LookaheadPolicy(GreedyPolicy):
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
                  beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
+                 clock_int=True, initiative=True, combat=None, hard=True):
+        super().__init__(seed, w, feat)
+        self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None):
         super().__init__(seed, w, feat)
@@ -1507,6 +1510,12 @@ class LookaheadPolicy(GreedyPolicy):
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
+        if self.hard:
+            # hard rules (lorcana/hardrules.py): take on-board lethal; stop the opponent's lethal with challenges
+            from .hardrules import hard_rule
+            a = hard_rule(g, p, actions, defense=self.lethal_defense)
+            if a is not None:
+                return a
         if self.mtg_ctx:
             self._set_ctx(g, p)
         self._horizon = 0
