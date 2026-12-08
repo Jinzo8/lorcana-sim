@@ -1,0 +1,3 @@
+Megatron vs Megatron {"kw": {"peek": true, "read": false}}: Megatron scores 47.5% +/- 4.9 (paired, 10 blocks of 4) [naive +/- 15.5] over 40 games, avg 20.2 turns
+  by Megatron's deck: porfiry 57% (14), porfiry-v1 62% (8), amber-steel-worlds 75% (4), circle-of-life-worlds 0% (4), detectives-worlds 25% (4), princess-aggro-worlds 50% (2), emerald-ruby-worlds 0% (2), emerald-amethyst-red 50% (2)
+  by pairing (Megatron's edge, both sides played by both AIs):
