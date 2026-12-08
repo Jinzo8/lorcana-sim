@@ -191,3 +191,15 @@ def test_duels_live_socket_card_ids():
     assert [c["id"] for c in me["play"]] == ["14-PD1-13", "10-5"]
     assert st["players"][0]["play"][0]["id"] == "99-T2" and st["players"][0]["discard"] == ["99-T1"]
     assert advise(st)["best"]["kind"] in ("ink", "play", "quest", "challenge", "end")
+
+
+def test_mulligan_badges_data():
+    """Each mulligan card carries the page's instance id and its put-back win change, for the on-card badges."""
+    from .demo import sample_mulligan_snapshot
+    from .duels import to_state
+    snap = sample_mulligan_snapshot(3, "porfiry")
+    st = to_state(snap)
+    st["my_deck"] = "porfiry"
+    md = advise(st)["mulligan_detail"]
+    assert [c["ref"] for c in md["cards"]] == [c["instanceId"] for c in snap["myPlayer"]["hand"]]
+    assert all(isinstance(c["delta"], float) for c in md["cards"]), md["cards"]

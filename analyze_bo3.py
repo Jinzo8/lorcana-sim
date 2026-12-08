@@ -181,7 +181,7 @@ def report(o):
     L.append("\nGoing first vs second by deck (game win %):")
     for d in o["decks"]:
         v = o["first_by_deck"][d]
-        L.append(f"  {SHORT[d]:22s} first {pct([v['first_w'], v['first_n']]):16s} second {pct([v['second_w'], v['second_n']])}")
+        L.append(f"  {SHORT[d]:22s} first {pct([v.get('first_w', 0), v.get('first_n', 0)]):16s} second {pct([v.get('second_w', 0), v.get('second_n', 0)])}")
     L.append("\nAverage game length (turns, both players):")
     for k, v in sorted(o["length"].items(), key=lambda x: x[1]):
         a, b = k.split("|")
@@ -212,7 +212,21 @@ def main():
     jout = None
     if "--json" in args:
         i = args.index("--json"); jout = args[i + 1]; args = args[:i] + args[i + 2:]
-    o = analyse(load(args))
+    ms = load(args)
+    if any("match_points" in m for m in ms):
+        # tournament runs (match.py --swiss / --single-elim, P10): expected match points per deck
+        pts = defaultdict(lambda: [0, 0, 0])   # deck -> [points, matches, draws]
+        for m in ms:
+            for s, d in enumerate((m["deck_a"], m["deck_b"])):
+                pts[d][0] += m.get("match_points", [0, 0])[s]
+                pts[d][1] += 1
+                pts[d][2] += m["winner"] is None
+        print("Match points per match (win 3, draw 1, loss 0):")
+        for d, (p, n, dr) in sorted(pts.items(), key=lambda x: -x[1][0] / x[1][1]):
+            print(f"  {SHORT.get(d, d):34s} {p / n:.2f} ({n} matches, {dr} drawn)")
+        print()
+    ms = [m for m in ms if m["winner"] is not None and games_of(m)]
+    o = analyse(ms)
     print(report(o))
     if jout:
         json.dump(o, open(jout, "w"), indent=1, default=str)
