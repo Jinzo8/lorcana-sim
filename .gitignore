@@ -12,3 +12,5 @@ results/series-v2/run.out
 data/nets/
 results/bank/*.parts/
 results/expert/gen*/data/
+data/human/
+data/replays/
