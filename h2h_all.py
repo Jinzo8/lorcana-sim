@@ -19,11 +19,14 @@ from lorcana.ai import BASE_W, GreedyPolicy, LookaheadPolicy, load_weights
 from lorcana.decks import DECKS
 from lorcana.engine import Game
 from lorcana.mcts import MCTSPolicy
+from lorcana.ismcts import ISMCTSPolicy
 
 AIS = {"greedy": GreedyPolicy, "lookahead": LookaheadPolicy, "mcts": MCTSPolicy}
 # nicknames: Optimus = the main look-ahead AI, Megatron = the independent Monte Carlo rival (lorcana/mcts.py)
 AIS["optimus"], AIS["megatron"] = LookaheadPolicy, MCTSPolicy
-ALIASES = {"optimus": {"ai": "optimus"}, "megatron": {"ai": "megatron"}}
+# ISMCTS: Megatron with a search tree over its own turn (lorcana/ismcts.py)
+AIS["ismcts"] = ISMCTSPolicy
+ALIASES = {"optimus": {"ai": "optimus"}, "megatron": {"ai": "megatron"}, "ismcts": {"ai": "ismcts"}}
 A = None
 
 
@@ -51,7 +54,7 @@ def config(s):
 
 def ai_name(s):
     c = config(s)
-    nick = {"optimus": "Optimus", "lookahead": "Optimus", "megatron": "Megatron", "mcts": "Megatron"}.get(c.get("ai", "lookahead"))
+    nick = {"optimus": "Optimus", "lookahead": "Optimus", "megatron": "Megatron", "mcts": "Megatron", "ismcts": "ISMCTS"}.get(c.get("ai", "lookahead"))
     extra = {k: v for k, v in c.items() if k != "ai"}
     return nick + (" " + json.dumps(extra) if extra and nick else "") if nick else s
 
