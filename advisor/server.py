@@ -13,7 +13,7 @@ GET  /demo-mulligan.json?seed=&deck=   a duels.ink-style mulligan snapshot for /
 GET  /demo-board.json?seed=   a duels.ink-style mid-game snapshot for trying the hover info on /demo
 GET  /review   upload a duels.ink .replay.gz and see the AI's moves next to yours
 POST /review   body: .replay.gz bytes -> {"markdown": review}
-POST /facts    body: {"duels": <snapshot>, "my_deck"?, "opp_deck"?} -> deck/discard counts and warnings
+POST /facts    body: {"duels": <snapshot>, "my_deck"?, "opp_deck"?, "opp_inked"?} -> deck/discard counts and warnings
                for the overlay's hover info (advisor/facts.py; counting only, no AI)
 POST /advise also takes {"duels": <raw duels.ink snapshot>, "my_deck"?, "opp_deck"?}
 Only listens on localhost. No dependencies beyond the standard library.
@@ -153,7 +153,7 @@ class Handler(BaseHTTPRequestHandler):
                 from .facts import facts
                 if not isinstance(body.get("duels"), dict):
                     return self._send(400, {"error": "needs a duels.ink snapshot"})
-                return self._send(200, facts(body["duels"], body.get("my_deck"), body.get("opp_deck")))
+                return self._send(200, facts(body["duels"], body.get("my_deck"), body.get("opp_deck"), body.get("opp_inked")))
             if self.path == "/log":
                 gid = body.pop("game_id", None)
                 if isinstance(body.get("duels"), dict):

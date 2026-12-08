@@ -61,3 +61,18 @@ def test_lethal_and_ink_warnings():
     assert not facts(snap)["tools"]["not_inked"]
     snap["currentPlayer"] = 3 - snap["viewingAs"]
     assert facts(snap)["tools"]["my_lethal"] is None
+
+
+def test_opponent_inked_cards_are_remembered_once():
+    snap = sample_board_snapshot(seed=5)
+    up = [c for c in snap["opponent"]["inkwell"] if not c.get("hidden")]
+    assert len(up) == 1
+    now = up[0]["card"]
+    earlier = next(c for c in DECKS["emerald-ruby-worlds"] if c != now["id"])
+    # the extension remembers this turn's card (same ref) and one from an earlier turn
+    f = facts(snap, opp_inked=[{"id": now["id"], "ref": now["instanceId"]}, {"id": earlier, "ref": "old-1"}])
+    w = f["opp"]["inkwell"]
+    assert w["count"] == len(snap["opponent"]["inkwell"]) and w["known"] == 2
+    assert {c["name"] for c in w["cards"]} == {CARDS[now["id"]].full_name, CARDS[earlier].full_name}
+    assert facts(snap)["opp"]["inkwell"]["known"] == 1      # without the memory: only the face-up card
+    assert f["sim_turn"] == 9

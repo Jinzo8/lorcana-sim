@@ -50,6 +50,7 @@ document.getElementById("board").onclick = async () => {
   const side = (p, who, hand) => `<div class="side ${who}-side">
     <div class="zone"><div class="pile deck" title="${who} deck">Deck<br>${p.deckCount}</div>
       <div class="pile discard" title="${who} discard">Discard<br>${(p.discard || []).length}</div>
+      <div class="pile inkwell" title="${who} inkwell">Ink<br>${(p.inkwell || []).length}</div>
       ${(p.field || []).concat(p.items || []).map(img).join("")}</div>
     ${hand ? `<div class="zone">${hand.map(img).join("")}</div>` : `<div class="zone muted">${p.handCount} cards in hand</div>`}</div>`;
   document.getElementById("hand").innerHTML = "";
@@ -65,6 +66,9 @@ document.getElementById("mull").onclick = async () => {
   const text = JSON.stringify(["gameState", snap]);
   document.getElementById("out").textContent = text.slice(0, 2000);
   window.postMessage({ __lorcanaAdvisorFrame: { dir: "in", url: "wss://demo", t: Date.now(), text } }, "*");
+  // a made-up log entry for the opponent's mulligan (duels.ink's live log format is a guess from its replays)
+  const log = JSON.stringify(["gameLog", { type: "MULLIGAN", player: 2, message: "Opponent put 2 cards on the bottom of their deck", cardRefs: [] }]);
+  window.postMessage({ __lorcanaAdvisorFrame: { dir: "in", url: "wss://demo", t: Date.now(), text: log } }, "*");
 };
 </script>
 </body></html>

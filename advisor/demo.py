@@ -68,7 +68,9 @@ def sample_board_snapshot(turn=9, seed=5, decks=("circle-of-life-worlds", "emera
         out = {"lore": pl.lore, "inkDrops": 0, "deckCount": len(pl.deck),
                "field": [c for c in field if c["type"] == "character"],
                "items": [c for c in field if c["type"] != "character"],
-               "inkwell": [{"hidden": True, "exerted": g.c(u).exerted} for u in pl.inkwell],
+               # the card inked most recently is face up, as duels.ink shows ink added this turn
+               "inkwell": [{"hidden": True, "exerted": g.c(u).exerted} for u in pl.inkwell[:-1]]
+               + [{"hidden": False, "card": card(u, exerted=g.c(u).exerted)} for u in pl.inkwell[-1:]],
                "discard": [card(u) for u in pl.discard]}
         if mine:
             out["hand"] = [card(u) for u in pl.hand]
