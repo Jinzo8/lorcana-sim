@@ -75,6 +75,7 @@ class ValueNet:
         v = {k: np.zeros_like(np.asarray(getattr(self, k), dtype=float)) for k in params}
         t = 0
         rng = np.random.default_rng(seed)
+        best = None   # (held-out log loss, params): with val, the best epoch is kept, not the last
         for ep in range(epochs):
             order = rng.permutation(n)
             for s in range(0, n, batch):
@@ -98,8 +99,15 @@ class ValueNet:
                     setattr(self, k, getattr(self, k) - step)
             msg = f"  epoch {ep + 1}: train log loss {self.log_loss(X, sparse_rows, y, standardised=True):.4f}"
             if val is not None:
-                msg += f", held-out log loss {self.log_loss(*val):.4f}, accuracy {self.accuracy(*val):.3f}"
+                vl = self.log_loss(*val)
+                msg += f", held-out log loss {vl:.4f}, accuracy {self.accuracy(*val):.3f}"
+                if best is None or vl < best[0]:
+                    best = (vl, {k: np.array(getattr(self, k), dtype=float, copy=True) for k in params})
             log(msg)
+        if best is not None:
+            for k, x in best[1].items():
+                setattr(self, k, float(x) if k == "b2" else x)
+            log(f"  kept the best epoch: held-out log loss {best[0]:.4f}")
 
     def predict(self, dense_rows, sparse_rows, standardised=False):
         X = np.asarray(dense_rows, dtype=float)
