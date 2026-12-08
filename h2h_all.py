@@ -178,7 +178,7 @@ def main():
             lo, hi = sprt_bounds(A.alpha, A.beta)
             step = A.sprt_step or max(len(PAIRS), 10)
             blocks, verdict = defaultdict(list), None
-            done = []   # complete block scores, in block order (games arrive in order with imap)
+            done = []   # complete block scores, in block order
             # resumable: with --out, finished games are saved as they arrive and skipped on the next run
             prior = []
             if A.out and os.path.exists(A.out + ".partial"):
@@ -187,25 +187,32 @@ def main():
                 print(f"  resuming after {len(prior)} saved games", flush=True)
             part = open(A.out + ".partial", "a") if A.out else None
 
+            have = {x["i"] for x in prior}
+
             def stream():
                 yield from prior
-                for x in p.imap(one, range(len(prior), A.games), chunksize=2):
+                todo = [i for i in range(A.games) if i not in have]
+                # unordered: one slow game no longer holds back (or, when a run is cut off, loses) the rest
+                for x in p.imap_unordered(one, todo, chunksize=1):
                     if part:
                         part.write(json.dumps(x) + "\n")
                         part.flush()
                     yield x
+            nxt = 0   # decisions use complete blocks 0, 1, 2, ... in order, so the stopping rule is unchanged
             for x in stream():
                 r.append(x)
                 blocks[x["block"]].append(x["score"])
-                if len(blocks[x["block"]]) < 4:
-                    continue
-                done.append(sum(blocks[x["block"]]) / 4)
-                if len(done) % step:
-                    continue
-                llr = sprt_llr(done, p0, p1)
-                print(f"  ...{len(r)} games: LLR {llr:+.2f} (bounds {lo:.2f}, {hi:.2f})", flush=True)
-                if llr >= hi or llr <= lo:
-                    verdict = "H1" if llr >= hi else "H0"
+                while verdict is None and len(blocks.get(nxt, ())) == 4:
+                    done.append(sum(blocks[nxt]) / 4)
+                    nxt += 1
+                    if len(done) % step:
+                        continue
+                    llr = sprt_llr(done, p0, p1)
+                    print(f"  ...{4 * len(done)} games in order ({len(r)} played): LLR {llr:+.2f} "
+                          f"(bounds {lo:.2f}, {hi:.2f})", flush=True)
+                    if llr >= hi or llr <= lo:
+                        verdict = "H1" if llr >= hi else "H0"
+                if verdict:
                     p.terminate()
                     break
             llr = sprt_llr(done, p0, p1)

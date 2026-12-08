@@ -1496,6 +1496,9 @@ class LookaheadPolicy(GreedyPolicy):
             outs = {k: sum(self._outs_score(g, p, top[k], seeds[s] if self.crn else None) for s in range(n_s))
                     for k in order}
             return top[max(order, key=lambda k: outs[k])]
+        # the search's own estimate of this position (best candidate's mean, as a chance to win): a training
+        # label for the value net (tools/gen_data.py), read once per decision
+        self.last_value = win_prob(max(-300.0, min(300.0, mean(order[0])))) if not self.winprob else mean(order[0])
         return top[order[0]]
 
     def _outs_score(self, g, p, a, seed):
