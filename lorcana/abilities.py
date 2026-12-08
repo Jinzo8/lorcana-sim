@@ -633,7 +633,7 @@ def activated_abilities(g, p):
             # only worth it on a character that can still challenge this turn
             for t in g.chars(p):
                 tc = g.cards[t]
-                if not tc.exerted and g.is_dry(t) and not tc.d.cant_challenge and g.challenge_targets(t):
+                if not tc.exerted and g.can_challenge_now(t) and not tc.d.cant_challenge and g.challenge_targets(t):
                     acts.append(("ability", u, "discipline_and_strength", t))
     return acts
 

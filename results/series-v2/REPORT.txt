@@ -1,0 +1,106 @@
+=== OFFICIAL SERIES: 50 games (loser goes first, Megatron first in game 1) ===
+Megatron 24  Optimus 26  draws 0   Megatron win rate  48.0% ±13.8 (n=50)
+  games with megatron first: 27; first player won  51.9% ±18.8 (n=27)
+  games with optimus first: 23; first player won  56.5% ±20.3 (n=23)
+  longest win streaks: {'megatron': 3, 'optimus': 4}   avg turns 17.5
+  games 1-50: Megatron  48.0% ±13.8 (n=50)
+
+=== ALL GAMES, both play orders: 100 games (50 complete pairs) ===
+First player wins  54.0% ± 9.8 (n=100)
+  megatron on the play wins  54.0% ±13.8 (n=50); on the draw wins  46.0% ±13.8 (n=50)
+  optimus on the play wins  54.0% ±13.8 (n=50); on the draw wins  46.0% ±13.8 (n=50)
+Megatron overall  50.0% ± 9.8 (n=100)
+Pairs (same decks+shuffles, both orders): same winner both ways  56.0% ±13.8 (n=50); the play order decided the game in  26.0% ±12.2 (n=50), the second player won both ways in  18.0% ±10.6 (n=50)
+
+--- Deck win rates (both AIs pooled, mirrors excluded) ---
+  Porfiry v1       68.8% ±16.1 (n=32)   on play  68.8%  on draw  68.8%  play edge  +0.0
+  Princess Aggro   64.7% ±16.1 (n=34)   on play  76.5%  on draw  52.9%  play edge +23.5
+  Amber/Steel      60.0% ±21.5 (n=20)   on play  50.0%  on draw  70.0%  play edge -20.0
+  Porfiry          50.0% ±19.2 (n=26)   on play  46.2%  on draw  53.8%  play edge  -7.7
+  Detectives       33.3% ±26.7 (n=12)   on play  50.0%  on draw  16.7%  play edge +33.3
+  Circle of Life   29.2% ±18.2 (n=24)   on play  33.3%  on draw  25.0%  play edge  +8.3
+  Em/Am Red        28.6% ±16.7 (n=28)   on play  28.6%  on draw  28.6%  play edge  +0.0
+
+--- Matchup matrix: row deck's win rate vs column deck (both AIs, both orders) ---
+                 Porfiry v Princess  Amber/Ste   Porfiry Detective Circle of Em/Am Red
+Porfiry v1             50%        0%       50%       67%      nan%      100%       80%
+Princess Aggro        100%       50%        0%       33%       75%      100%       79%
+Amber/Steel            50%      100%       50%       50%      nan%       50%      nan%
+Porfiry                33%       67%       50%      nan%       67%        0%       50%
+Detectives            nan%       25%      nan%       33%      nan%       50%      nan%
+Circle of Life          0%        0%       50%      100%       50%       50%        0%
+Em/Am Red              20%       21%      nan%       50%      nan%      100%       50%
+
+--- Megatron win rate by its own deck (vs Optimus, all orders) ---
+  Porfiry v1      Megatron with it  50.0% ±24.5 (n=16)   Optimus with it  75.0% ±17.3 (n=24)
+  Princess Aggro  Megatron with it  72.7% ±18.6 (n=22)   Optimus with it  50.0% ±24.5 (n=16)
+  Amber/Steel     Megatron with it  62.5% ±23.7 (n=16)   Optimus with it  50.0% ±34.6 (n=8)
+  Porfiry         Megatron with it  50.0% ±28.3 (n=12)   Optimus with it  50.0% ±26.2 (n=14)
+  Detectives      Megatron with it  25.0% ±30.0 (n=8)   Optimus with it  50.0% ±49.0 (n=4)
+  Circle of Life  Megatron with it  20.0% ±24.8 (n=10)   Optimus with it  38.9% ±22.5 (n=18)
+  Em/Am Red       Megatron with it  37.5% ±23.7 (n=16)   Optimus with it  25.0% ±21.2 (n=16)
+
+=== TEMPO AND THE LORE RACE (all games) ===
+Win chance of the player AHEAD in lore after each round (ties excluded), and the lead needed:
+  after round 2: leader wins  59.2% ±11.4 (n=71)  | by lead 1:53% 2:70%
+  after round 3: leader wins  59.5% ±10.5 (n=84)  | by lead 2:50%
+  after round 4: leader wins  60.9% ±10.3 (n=87)  | by lead 6+:78%
+  after round 5: leader wins  66.0% ± 9.6 (n=94)  | by lead 6+:69%
+  after round 6: leader wins  61.9% ±10.4 (n=84)  | by lead 6+:72%
+  after round 7: leader wins  66.7% ±10.9 (n=72)  | by lead 6+:78%
+  after round 8: leader wins  66.1% ±11.8 (n=62)  | by lead 6+:76%
+
+First to quest:
+  the player who quests first wins  56.0% ± 9.7 (n=100); when that's the first player:  56.9% ±11.4 (n=72); when that's the second player:  53.6% ±18.5 (n=28)
+
+Ink spent on cards by end of round N (board development), win chance of the bigger spender:
+  round 2:  68.2% ±13.8 (n=44)
+  round 3:  62.1% ±11.7 (n=66)
+  round 4:  64.4% ±11.0 (n=73)
+  round 5:  62.5% ±10.1 (n=88)
+  round 6:  61.4% ±10.5 (n=83)
+
+Inkwell: missed ink drops in the first 5 own turns (turn index <= 10), win rate:
+  0 missed:  50.6% ± 7.9 (n=154)  1 missed:  50.0% ±17.3 (n=32)  2 missed:  36.4% ±28.4 (n=11)  3+ missed:  66.7% ±53.3 (n=3)
+  total cards inked over the game -> win rate: 4-5:43% (n=56)  6-7:53% (n=108)
+
+Questing vs challenging (per player per game):
+  quests                                 winner avg 15.22   loser avg  7.97
+  challenges made                        winner avg  4.68   loser avg  4.15
+  characters banished by challenges      winner avg  5.52   loser avg  4.80
+  own characters lost in challenges      winner avg  4.80   loser avg  5.52
+  winning the challenge trade (net banishes) by k -> win rate: 2: 36.0% ±18.8 (n=25)  4+: 66.1% ±12.1 (n=59)
+  megatron: 11.9 quests and 4.2 challenges per game; shifts 0.29, songs sung 0.29
+  optimus: 11.2 quests and 4.6 challenges per game; shifts 0.41, songs sung 0.38
+
+Mulligans (cards sent back) -> win rate:
+  0:  55.6% ±32.5 (n=9)  1:  65.0% ±20.9 (n=20)  2:  41.0% ±15.4 (n=39)  3:  50.0% ±16.3 (n=36)  4:  53.2% ±14.3 (n=47)  5+:  46.9% ±14.0 (n=49)
+
+Game length vs first-player win rate:
+  T12-15: 59% (n=22)  T16-19: 58% (n=31)  T20-23: 45% (n=22)
+
+=== CARDS: win-rate lift when a card is played (vs its deck's average), all games ===
+
+Porfiry v1 (deck win rate 65.0%, 40 games). Lift when played / when inked:
+    ...
+
+Princess Aggro (deck win rate 63.2%, 38 games). Lift when played / when inked:
+    ...
+
+Amber/Steel (deck win rate 58.3%, 24 games). Lift when played / when inked:
+    ...
+
+Porfiry (deck win rate 50.0%, 26 games). Lift when played / when inked:
+    ...
+
+Detectives (deck win rate 33.3%, 12 games). Lift when played / when inked:
+    ...
+
+Circle of Life (deck win rate 32.1%, 28 games). Lift when played / when inked:
+    ...
+
+Em/Am Red (deck win rate 31.2%, 32 games). Lift when played / when inked:
+    ...
+
+Early board: number of cards played by the end of own turn 3 -> win rate (all decks):
+  1:   0.0% ± 0.0 (n=4)  2:  32.0% ±18.3 (n=25)  3:  50.0% ±11.4 (n=74)  4:  53.8% ±13.5 (n=52)  5+:  60.0% ±14.3 (n=45)

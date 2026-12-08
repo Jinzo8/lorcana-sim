@@ -1,0 +1,36 @@
+100 decided games
+
+1. Which predicts the winner best after round N? (leader = better on that measure, ties skipped)
+  round 3: lore + 2x board lore 62% (n=93); inkwell size 61% (n=18); characters in play 60% (n=72); ink cost of board 60% (n=84); lore on board (per turn) 59% (n=78); lore banked 59% (n=85); clock: turns to 20 (lower) 57% (n=96); hand + characters (resources) 51% (n=82); cards in hand 40% (n=86)
+  round 4: lore on board (per turn) 69% (n=84); characters in play 67% (n=84); clock: turns to 20 (lower) 64% (n=100); lore + 2x board lore 62% (n=96); lore banked 61% (n=87); ink cost of board 59% (n=95); inkwell size 58% (n=36); hand + characters (resources) 58% (n=86); cards in hand 41% (n=88)
+  round 5: characters in play 74% (n=84); hand + characters (resources) 69% (n=80); lore on board (per turn) 69% (n=83); lore + 2x board lore 66% (n=91); lore banked 64% (n=90); clock: turns to 20 (lower) 64% (n=94); ink cost of board 60% (n=89); inkwell size 59% (n=44); cards in hand 47% (n=74)
+  round 6: hand + characters (resources) 70% (n=76); characters in play 70% (n=79); clock: turns to 20 (lower) 69% (n=84); lore on board (per turn) 67% (n=81); lore + 2x board lore 67% (n=81); ink cost of board 62% (n=81); lore banked 60% (n=80); cards in hand 55% (n=56); inkwell size 51% (n=59)
+  round 7: characters in play 78% (n=68); hand + characters (resources) 76% (n=67); clock: turns to 20 (lower) 74% (n=72); ink cost of board 73% (n=71); lore on board (per turn) 71% (n=63); lore + 2x board lore 70% (n=70); inkwell size 65% (n=57); lore banked 64% (n=67); cards in hand 55% (n=51)
+
+2. Running out of gas: hand size of each player at the end of their turn, by round (winner / loser)
+  round 2: winner 4.3  loser 4.7   (n=100)
+  round 3: winner 3.2  loser 3.7   (n=100)
+  round 4: winner 2.4  loser 2.9   (n=100)
+  round 5: winner 2.0  loser 2.3   (n=94)
+  round 6: winner 1.7  loser 1.6   (n=84)
+  round 7: winner 1.2  loser 1.3   (n=73)
+  round 8: winner 1.4  loser 1.1   (n=59)
+  round 9: winner 1.2  loser 0.9   (n=46)
+  round 10: winner 1.4  loser 1.0   (n=29)
+  own turns ending with 0-1 cards in hand -> win rate: 0: 34% (n=41)  1: 45% (n=29)  2: 74% (n=23)  3: 63% (n=30)  4+: 48% (n=77)
+
+3. The stall zone: once a player reaches 14+ lore
+  reaching 14 lore first-or-not -> that player wins 73% (n=121)
+  won: n=88; own turns after reaching 14: 1.5; hand then 1.2; own board lore 7.1; opponent board lore 3.0, opponent lore 7.6
+  lost: n=33; own turns after reaching 14: 1.0; hand then 1.2; own board lore 7.4; opponent board lore 6.5, opponent lore 13.0
+
+4. Board wipes: a player's board lore drops by 3+ during the opponent's turn
+  the player who made the swing went on to win 56% (n=151)
+  swings by deck: circle-of-life-worlds 49% (n=43); porfiry-v1 69% (n=29); emerald-amethyst-red 54% (n=26); porfiry 72% (n=25); detectives-worlds 36% (n=11); amber-steel-worlds 22% (n=9); princess-aggro-worlds 62% (n=8)
+
+5. Inkwell vs hand: inkwell size at round 6 -> win rate
+  4 ink: 27% (n=15)  5 ink: 57% (n=46)  6 ink: 50% (n=88)  7 ink: 64% (n=11)
+
+6. Style per AI (averages over all own end-of-turn snapshots, rounds 3-8)
+  megatron: hand 1.7, characters 3.7, board lore 4.5, inkwell 4.9
+  optimus: hand 2.3, characters 3.5, board lore 4.7, inkwell 5.2
