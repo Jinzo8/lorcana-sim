@@ -286,16 +286,32 @@ def _policies(seed):
     return [GreedyPolicy(seed), GreedyPolicy(seed + 1)]
 
 
-def sim_view(g):
-    """What the check compares, read off a sim game: per seat lore, board, inkwell size, discard."""
+HIDDEN = "?"
+
+
+def sim_view(g, hidden=frozenset()):
+    """What the check compares, read off a sim game: per seat lore, board, inkwell size, discard.
+    Cards in `hidden` (uids the sim only guessed: an unknown deck or hand) show as "?" in the discard."""
     out = {}
     for p in (0, 1):
         pl = g.players[p]
         out[f"seat{p}.lore"] = pl.lore
         out[f"seat{p}.play"] = Counter(_card_key(g.c(u).def_id, g.c(u).exerted, g.c(u).damage) for u in pl.play)
         out[f"seat{p}.inkwell"] = len(pl.inkwell)
-        out[f"seat{p}.discard"] = Counter(canon(g.c(u).def_id) for u in pl.discard)
+        out[f"seat{p}.discard"] = Counter(HIDDEN if u in hidden else canon(g.c(u).def_id) for u in pl.discard)
     return out
+
+
+def _wild_equal(s, d):
+    """Sim change s and duels change d of a card zone, where each "?" in s (a card the sim guessed, e.g. milled
+    from a deck whose order we don't know) may stand for any one card duels.ink shows."""
+    if not isinstance(s, tuple) or not isinstance(d, tuple):
+        return False
+    sa, da = Counter(s[0]), Counter(d[0])
+    wild = sa.pop(HIDDEN, 0)
+    if not wild or s[1] != d[1]:
+        return False
+    return not (sa - da) and sum((da - sa).values()) == wild
 
 
 def state_view(state):
@@ -349,7 +365,7 @@ def compare_move(sim_before, sim_after, before, after):
     keys = [k for k in state_view(after) if k in sim_after]
     diffs = []
     for k in keys:
-        if ds.get(k) != dd.get(k):
+        if ds.get(k) != dd.get(k) and not _wild_equal(ds.get(k), dd.get(k)):
             diffs.append(f"{k} sim {_fmt_change(ds.get(k))}, duels {_fmt_change(dd.get(k))}")
     return diffs
 
@@ -389,9 +405,9 @@ def sim_check(before, action, after, seed=0):
         return "skipped", "not a game move", []
     if not action["cards"] or not action["cards"][0]:
         return "skipped", "the log doesn't name the card", []
-    if before.get("phase") not in (None, "main") or before.get("prompt"):
+    if before.get("phase") not in (None, "main") or before.get("prompt") or before.get("prompt_any"):
         return "skipped", "position is waiting on a choice", []
-    if after.get("prompt"):
+    if after.get("prompt") or after.get("prompt_any"):
         return "skipped", "a choice from this move was still open in the next snapshot", []
     seat = action.get("seat")
     if seat != before.get("active"):
@@ -409,7 +425,14 @@ def sim_check(before, action, after, seed=0):
     except GameOver:
         return "skipped", "game already over in the sim position", []
     mapping = mapping_problems(g, before)
-    sim_before = sim_view(g)
+    # cards the sim had to guess: a deck whose order we don't know, and hidden hands
+    hidden = set()
+    for p in (0, 1):
+        pl = g.players[p]
+        if not (before["players"][p].get("deck")):
+            hidden.update(pl.deck)
+        hidden.update(u for u in pl.hand if u not in refs)
+    sim_before = sim_view(g, hidden)
     unknown = [c for c in action["cards"] if c and STANDINS.get(canon(c)) == "unknown"]
     rev = {r: u for u, r in refs.items()}
     # One set of candidate sim cards per card in the move. A move with instance ids names one card each;
@@ -478,14 +501,75 @@ def sim_check(before, action, after, seed=0):
             pass
         except Exception as e:
             return "illegal", f"sim crashed on {a[0]}: {type(e).__name__}: {e}", mapping
-        d = compare_move(sim_before, sim_view(h), before, after)
+        d = compare_move(sim_before, sim_view(h, hidden), before, after)
         if best_diffs is None or len(d) < len(best_diffs):
             best, best_diffs = a, d
         if not d:
             break
+    if best_diffs:
+        # the sim's AI made the choices inside the move (a mode, a target, a "may"); try the other answers to
+        # the first two questions and keep the first that ends where duels.ink did
+        for a in cands[:3]:
+            probe = []
+            _run_scripted(g, a, {}, probe)
+            for script in _alt_scripts(probe):
+                h = _run_scripted(g, a, script, [])
+                if h is None:
+                    continue
+                d = compare_move(sim_before, sim_view(h, hidden), before, after)
+                if len(d) < len(best_diffs):
+                    best, best_diffs = a, d
+                if not d:
+                    return "ok", f"{a[0]} (other choice)", mapping
     if not best_diffs:
         return "ok", best[0], mapping
     return "diverged", "; ".join(best_diffs), mapping
+
+
+class _Scripted:
+    """A policy that answers the n-th question of the move from `script` ({n: option index, or True/False})
+    and leaves the rest to the real policy; every question asked is appended to `log` as (kind, options)."""
+
+    def __init__(self, base, script, log):
+        self.base, self.script, self.log = base, script, log
+
+    def choose(self, g, p, kind, options, info):
+        n = len(self.log)
+        self.log.append((kind, options))
+        pick = self.script.get(n)
+        if isinstance(options, (list, tuple)) and options:
+            if isinstance(pick, int) and not isinstance(pick, bool) and pick < len(options):
+                return options[pick]
+        elif isinstance(pick, bool):
+            return pick
+        return self.base.choose(g, p, kind, options, info)
+
+    def __getattr__(self, k):
+        return getattr(self.base, k)
+
+
+def _run_scripted(g, action, script, log):
+    from lorcana.engine import GameOver
+    h = g.clone()
+    h.policies = [_Scripted(pol, script, log) for pol in h.policies]
+    try:
+        h.do(action)
+    except GameOver:
+        pass
+    except Exception:
+        return None
+    return h
+
+
+def _alt_scripts(probe, limit=24):
+    """Other answers to the first two questions the move asked."""
+    def answers(opts):
+        return list(range(min(len(opts), 8))) if isinstance(opts, (list, tuple)) and opts else [True, False]
+    out = [{0: x} for x in answers(probe[0][1])] if probe else []
+    if len(probe) > 1:
+        out += [{1: y} for y in answers(probe[1][1])]
+        out += [{0: x, 1: y} for x in answers(probe[0][1])[:4] for y in answers(probe[1][1])[:4]]
+    return out[:limit]
 
 
 # --------------------------------------------------------------------------- building records
@@ -615,7 +699,8 @@ def build_live_game(gid, g, sim=True):
 
 def build_replay_game(path, sim=True):
     """A duels.ink replay file -> (record, decisions). Uses advisor/duels.py's reader."""
-    from advisor.duels import load_replay, replay_steps, to_state
+    from advisor.duels import alias_by_name, load_replay, replay_steps, to_state
+    from lorcana.cards import CARDS, REPRINTS
     rep = load_replay(path)
     gid = rep.get("gameId") or "replay:" + os.path.basename(path)
     decisions, states, last = [], [], None
@@ -629,9 +714,23 @@ def build_replay_game(path, sim=True):
             except ValueError:
                 pass
     seen = [{}, {}]
-    for f, before, after, logs in steps:
+    # printings the sim doesn't list (14-238 is an enchanted Marie - Caught in the Act): match them by the
+    # names in the log before any position is read, so the card never becomes a stand-in
+    for line in rep.get("logs") or []:
+        for r in line.get("cardRefs") or []:
+            cid = r.get("id") or r.get("cardId")
+            if cid and r.get("name") and cid not in CARDS and cid not in REPRINTS:
+                alias_by_name(cid, {"fullName": r["name"]})
+    for k, (f, before, after, logs) in enumerate(steps):
         sb, sa = to_state(before), to_state(after)
         last = sa
+        # the choices a move asks for (Rivera Family Photo's mode, a target, a "may") are answered in the next
+        # frames; the other player's open choice isn't in our view of the snapshot, so compare with the
+        # position once they're answered
+        j = k
+        while j + 1 < len(steps) and (steps[j + 1][0].get("actionType") or "").startswith("RESPOND_TO_PROMPT"):
+            j += 1
+        resolved = to_state(steps[j][2]) if j > k else sa
         states.append(sb)
         for p, d in enumerate(seen_cards(sb)):
             seen[p].update(d)
@@ -652,7 +751,7 @@ def build_replay_game(path, sim=True):
              "focus": a["seat"] == sb.get("me"), "state": sb, "action": a}
         if sim:
             a2 = dict(a, source="duels")
-            d["sim_check"], d["sim_detail"], d["sim_mapping"] = sim_check(sb, a2, sa, seed=len(decisions))
+            d["sim_check"], d["sim_detail"], d["sim_mapping"] = sim_check(sb, a2, resolved, seed=len(decisions))
         else:
             d["sim_check"], d["sim_detail"] = "skipped", "sim check off"
         decisions.append(d)

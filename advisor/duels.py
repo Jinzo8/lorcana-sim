@@ -10,7 +10,7 @@ JSON-Patch frames that update it. Mapped from a real replay (duels-replay-v1, De
   hasInkedThisTurn
   myPlayer        hand (full card objects), field, items, inkwell ({hidden, exerted} or, for ink
                   added this turn, {hidden: false, card: {..., exerted}}), discard,
-                  lore, inkDrops, deckCount, deckOrder (our remaining deck, top first)
+                  lore, inkDrops, deckCount, deckOrder (our remaining deck, bottom first: a draw takes the last)
   opponent        handCount, deckCount, field, items, inkwell, discard, lore, inkDrops
   field card      id ("14-206"), fullName, cost/strength/willpower/lore, abilities
                   ([{"ability": "Shift", "value": 2}, ...]), instanceId, damage, exerted,
@@ -36,6 +36,35 @@ def card_id(c):
     return c.get("id") or c.get("definitionId")
 
 
+_FULL = {}
+
+
+def alias_by_name(cid, c):
+    """A printing the sim doesn't list (an enchanted or promo id such as 14-238) whose full name matches a card
+    it does know ("Marie - Caught in the Act" = 14-187): register it as a reprint and return the known id."""
+    if not _FULL:
+        for k, d in CARDS.items():
+            _FULL.setdefault(d.full_name.lower(), k)
+    name = ""
+    if isinstance(c, dict):
+        name = c.get("fullName") or (f"{c['name']} - {c['title']}" if c.get("name") and c.get("title") else c.get("name"))
+    name = (name or "").strip().lower()
+    known = _FULL.get(name)
+    if known and known != cid:
+        REPRINTS[cid] = REPRINTS.get(known, known)
+        from lorcana.cards import ALIASES
+        ALIASES.setdefault(cid, ALIASES.get(known, known))
+        return known
+    return None
+
+
+# duels.ink appliedEffects that last past the current action: the sim's temporary keyword or flag
+_EFFECTS = {"Rush": "kw:rush", "Evasive": "kw:evasive", "Ward": "kw:ward", "Bodyguard": "kw:bodyguard",
+            "Reckless": "kw:reckless", "Alert": "kw:alert", "Support": "kw:support",
+            "Challenger": "kw:challenger", "Resist": "kw:resist", "can_challenge_ready": "challenge_ready",
+            "cannot_quest": "cant_quest", "cannot_challenge": "cant_challenge"}
+
+
 def card_def(c):
     """Stats for a card the sim doesn't implement, from a duels.ink card object."""
     d = {"name": c.get("fullName") or c.get("name") or card_id(c), "type": c.get("type", "character"),
@@ -58,7 +87,10 @@ def card_def(c):
 
 
 def sim_turn(snap):
-    """duels.ink turnNumber -> the sim's turn counter (both players' turns)."""
+    """duels.ink turnNumber -> the sim's turn counter (both players' turns). Replays carry the counted turn
+    (replay_steps): turnNumber counts rounds in some replays and single turns in others."""
+    if snap.get("_simTurn"):
+        return snap["_simTurn"]
     n = snap.get("turnNumber") or 1
     first = snap.get("firstPlayer") or 1
     cur = snap.get("currentPlayer") or first
@@ -78,6 +110,8 @@ def to_state(snap):
         if isinstance(c, dict) and isinstance(c.get("card"), dict):
             c = c["card"]
         if cid and cid not in CARDS and cid not in REPRINTS and cid not in defs:
+            if alias_by_name(cid, c):
+                return cid
             defs[cid] = card_def(c)
         return cid
 
@@ -85,12 +119,26 @@ def to_state(snap):
         return {"id": note(c), "ref": c.get("instanceId")}
 
     def field_card(c):
-        return {"id": note(c), "ref": c.get("instanceId"), "exerted": bool(c.get("exerted")),
-                "damage": c.get("damage") or 0, "dry": not c.get("justPlayed", False),
-                "under": [note(u) for u in c.get("cardsUnder") or [] if card_id(u)],
-                # this turn's strength changes, e.g. Support's +N (also on opposing characters)
-                "str_mod": sum(e.get("value") or 0 for e in c.get("appliedEffects") or []
-                               if e.get("type") == "strength_modifier")}
+        out = {"id": note(c), "ref": c.get("instanceId"), "exerted": bool(c.get("exerted")),
+               "damage": c.get("damage") or 0, "dry": not c.get("justPlayed", False),
+               "under": [note(u) for u in c.get("cardsUnder") or [] if card_id(u)],
+               # this turn's strength changes, e.g. Support's +N (also on opposing characters)
+               "str_mod": sum(e.get("value") or 0 for e in c.get("appliedEffects") or []
+                              if e.get("type") == "strength_modifier")}
+        if c.get("locationInstanceId"):
+            out["at"] = c["locationInstanceId"]          # the location this character is at
+        # granted keywords and flags from other cards' effects (Demona gives Rush and Evasive);
+        # permanent ones come from cards in play, which the sim applies itself
+        eff = []
+        for e in c.get("appliedEffects") or []:
+            key = _EFFECTS.get(e.get("type"))
+            dur = e.get("duration")
+            if key and dur in ("until_end_of_turn", "until_start_of_next_turn"):
+                until = idx.get(e.get("expiresForPlayer")) if dur == "until_start_of_next_turn" else None
+                eff.append({"key": key, "value": e.get("value") or 1, "until": until})
+        if eff:
+            out["effects"] = eff
+        return out
 
     def ink(p):
         well = p.get("inkwell") or []
@@ -107,7 +155,7 @@ def to_state(snap):
     mine = {"lore": mp.get("lore", 0), "inked": inked and current == me_id, "ink_drops": mp.get("inkDrops", 0),
             "hand": [hand_card(c) for c in mp.get("hand") or []],
             "deck_count": mp.get("deckCount", 0),
-            "play": [field_card(c) for c in mp.get("field") or [] if c.get("type") in ("character", None)]
+            "play": [field_card(c) for c in mp.get("field") or [] if c.get("type") in ("character", "location", None)]
             + [field_card(c) for c in mp.get("items") or [] if card_id(c)],
             "discard": discard(mp), **ink(mp)}
     if "hand" not in mp and "handCount" in mp:
@@ -120,10 +168,11 @@ def to_state(snap):
         mine["chars_played"] = sum(1 for c in mp.get("field") or []
                                    if c.get("type") in ("character", None) and c.get("justPlayed"))
     if mp.get("deckOrder"):
-        mine["deck"] = list(mp["deckOrder"])          # exact remaining deck, top first
+        # exact remaining deck: duels.ink lists it bottom first (a draw removes the last entry)
+        mine["deck"] = list(reversed(mp["deckOrder"]))
     theirs = {"lore": op.get("lore", 0), "inked": inked and current == opp_id, "ink_drops": op.get("inkDrops", 0),
               "hand_count": op.get("handCount", 0), "deck_count": op.get("deckCount", 0),
-              "play": [field_card(c) for c in op.get("field") or [] if c.get("type") in ("character", None)]
+              "play": [field_card(c) for c in op.get("field") or [] if c.get("type") in ("character", "location", None)]
             + [field_card(c) for c in op.get("items") or [] if card_id(c)],
               "discard": discard(op), **ink(op)}
     players = [None, None]
@@ -137,12 +186,15 @@ def to_state(snap):
     elif status == "finished":
         phase = "finished"
     prompts = [p for p in snap.get("pendingPrompts") or [] if p.get("player") == me_id]
-    state = {"me": me, "active": idx.get(current, me), "first": idx.get(snap.get("firstPlayer"), 0),
+    state = {"me": me, "active": idx.get(current, me),
+             "first": idx.get(snap.get("_firstPlayer") or snap.get("firstPlayer"), 0),
              "turn": sim_turn(snap), "phase": phase, "players": players, "cards": defs,
              "game_id": snap.get("id")}
     if prompts:
         state["prompt"] = {"type": prompts[0].get("type"), "message": prompts[0].get("message"),
                            "source": prompts[0].get("sourceAbility")}
+    if snap.get("pendingPrompts"):
+        state["prompt_any"] = True       # a choice is open, possibly the other player's (hidden from us)
     if snap.get("winner") is not None:
         state["winner"] = idx.get(snap["winner"])
     colors = (snap.get("mulliganInks") or {}).get("opponentInks")
@@ -188,9 +240,28 @@ def replay_steps(replay):
     snap = copy.deepcopy(replay["baseSnapshot"])
     logs = replay.get("logs") or []
     nlog = replay.get("baseSnapshotLogCount") or 0
+    count = {"turn": 0, "cur": None, "first": None}
+
+    def mark(s):
+        # count turns ourselves: turnNumber counts rounds in some replays and turns in others, and the base
+        # snapshot's firstPlayer is set before the coin toss
+        if s.get("status") == "playing" and s.get("currentPlayer"):
+            if count["first"] is None:
+                count["first"] = s["currentPlayer"]
+            if s["currentPlayer"] != count["cur"]:
+                count["turn"] += 1
+                count["cur"] = s["currentPlayer"]
+        if count["turn"]:
+            s["_simTurn"], s["_firstPlayer"] = count["turn"], count["first"]
+        return s
+
+    mark(snap)
     for f in replay.get("frames") or []:
         before = copy.deepcopy(snap)
         apply_patch(snap, f.get("patch") or [])
+        snap.pop("_simTurn", None)
+        snap.pop("_firstPlayer", None)
+        mark(snap)
         upto = f.get("logCountAfter", nlog)
         yield f, before, copy.deepcopy(snap), logs[nlog:upto]
         nlog = upto

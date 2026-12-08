@@ -41,11 +41,32 @@ By move: ink 99.7% ok, quest 94.8%, challenge 72.5%, play 75.9%, ability 65.8%, 
 turn ends and mulligans (19,893), moves whose choice was still open in the next snapshot (6,705), moves that name
 no card (1,710), lobby actions (947).
 
-Where to look next (each a candidate rules or mapping gap):
-- Illegal: challenges by Demona - Imperious Spellcaster (143) and Scourge of the Wyvern Clan (59), Roller Bob (38);
-  plays of Marie - Caught in the Act (114), Angel - Siren Singer (91), Cinderella - Dream Come True (61),
-  Aurora - Holding Court (38), Elinor (34), Don Karnage (33); Hyperia City Express ability (39).
-- Diverged: Merlin's Shop and Smithy (419), Rivera Family Photo ability (384), Strength of a Raging Fire (259),
-  Strike a Good Match (200), Tod - Clever Fox (190), Hades - Looking for a Deal (147).
-- Unmatched: 432 of 695 are challenges on Merlin's Shop and Smithy (14-68), a location the check doesn't find
-  as a target.
+### Second pass: reader fixes (same day)
+
+Most of the remaining mismatches were the replay reader, not card rules:
+- **Turns** (Angel - Siren Singer's first-turn discount): turnNumber counts rounds in some replays and single turns
+  in others, and the base snapshot's firstPlayer is set before the coin toss. `replay_steps` now counts turns itself.
+- **Granted keywords** (Demona - Imperious Spellcaster gives a Gargoyle Rush and Evasive): temporary keywords and
+  flags in duels.ink's `appliedEffects` now carry into the sim position (`effects` in the advisor state).
+- **Locations** (Merlin's Shop and Smithy): locations were left off the board, and characters' `locationInstanceId`
+  was ignored. Both are read now (`at` in the advisor state).
+- **Printings** (Marie - Caught in the Act 14-238 is the enchanted 14-187): ids the sim doesn't list are matched to a
+  known card by full name.
+- **Our deck order**: `deckOrder` is bottom first (a draw removes the last entry); it was read top first.
+- **Choices** (Rivera Family Photo's mode, Tod's and Strike a Good Match's discards): the check compares with the
+  position after the move's prompts are answered, tries the other answers to the move's first two questions when
+  the AI's own answers don't match, and treats cards milled or discarded from a deck or hand the sim had to guess
+  as wildcards.
+
+| | Checked | ok | diverged | illegal | unknown card | unmatched |
+| --- | --- | --- | --- | --- | --- | --- |
+| first pass | 53,926 | 45,822 (85.0%) | 5,705 | 1,406 | 298 | 695 |
+| second pass | 60,590 | 56,929 (94.0%) | 2,477 | 1,026 | 11 | 147 |
+
+Demona 2,093 ok (13 illegal left), Angel 1,128 (6), Merlin's Shop 594 (0), Marie 684 (0 unknown), Rivera Family
+Photo 1,318 (52 diverged). 1,992 moves match only with an answer the AI wouldn't have picked.
+
+Where to look next: illegal plays of Milo Thatch - Getting His Hands Dirty (92), Cinderella - Dream Come True (61,
+with Grandmother Willow's discount), Chernabog - Unnatural Force (48), Max Goof - Karaoke Star (38), Aurora -
+Holding Court (38), Elinor (34), Meilin Lee (33), Don Karnage (33); diverged Hades - Looking for a Deal (200),
+Judy Hopps - Day Camp Instructor (134), Circle of Life (97), Cheshire Cat boost (87), Roller Bob (85).

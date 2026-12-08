@@ -216,3 +216,25 @@ def test_moves_that_are_not_game_moves_or_name_no_card_are_skipped():
     for a in ({"kind": "choose_starting_player", "seat": 0, "cards": [], "refs": []},
               {"kind": "play", "seat": 0, "cards": [], "refs": []}):
         assert hg.sim_check(s, a, s)[0] == "skipped"
+
+
+def test_a_choice_the_ai_would_make_differently_still_matches():
+    """Rivera Family Photo: the human mills 2 where the AI would gain 1 lore; the check tries the other mode."""
+    g = make_game(p0_play=["14-132"])
+    pl = g.players[0]
+    for _ in range(10):                                  # 10+ cards in discard: both modes do something
+        u = pl.deck.pop()
+        g.c(u).zone = "discard"
+        pl.discard.append(u)
+    photo = find(g, 0, "14-132")
+    act = next(a for a in g.legal_actions() if a[1] == photo and a[0] in ("ability", "gen_ability"))
+    probe = []
+    ai = hg._run_scripted(g, act, {}, probe)
+    other = next(h for h in (hg._run_scripted(g, act, {0: i}, []) for i in range(len(probe[0][1])))
+                 if h.players[0].lore != ai.players[0].lore)
+    before = export_state(g, 0)
+    before["players"][0]["deck"] = [g.c(u).def_id for u in pl.deck]   # our own deck order is known
+    after = export_state(other, 0)
+    move = {"kind": "ability", "seat": 0, "cards": ["14-132"], "refs": [None], "names": ["Rivera Family Photo"]}
+    status, detail, _ = hg.sim_check(before, move, after)
+    assert status == "ok", detail
