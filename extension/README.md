@@ -81,6 +81,20 @@ the opponent's turn. It dims a suggestion once the board has changed since it wa
 Items and locations aren't simulated yet, and cards the sim doesn't implement are played as
 plain characters with their printed stats and keywords (the overlay lists them).
 
+## Watching other players' games (spectate)
+
+Open any live game from duels.ink's home page (Live Games). On a `/spectate/` page the overlay never gives advice;
+it logs the game with every move exactly as duels.ink reports it (both players), the players' ratings, and the
+result, to `data/live-games/<game id>.jsonl`. It watches player 1's seat, or the player named in `?focus=`, or
+the seat picked under "I am player".
+
+**Auto-watch top games** (Settings & capture, off by default): when a spectated game ends, the overlay opens the
+highest-rated live game at or above **min rating** (default 2200) that has just started, else one still far from
+the end, about 4 seconds after the result (before duels.ink's own 10-second "next game" countdown). If none
+qualifies it looks again every 30 seconds; duels.ink's own countdown may move you first. Leave a tab open on a
+spectate page with the advice server running and it keeps collecting games. Turn the dataset into training data
+with `python tools/human_games.py`.
+
 ## Replay review
 
 Open http://127.0.0.1:8765/review (with the server running) and pick a `.replay.gz` downloaded
