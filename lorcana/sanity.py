@@ -3,6 +3,10 @@
 - A quest worth 0 lore (e.g. a damaged character while Don Karnage is exerted): it only exerts the character.
 - A challenge where the attacker is banished and the defender takes no damage and stays in play, and
   nothing else changes for the attacker's side (hand, inkwell, lore, ink drops): a pure loss.
+- A challenge by a character with 0 strength (e.g. Thomas - Wide-Eyed Recruit, or a -2 strength debuff) that
+  deals no damage and changes nothing else for the attacker's side: it only exerts and damages the attacker.
+  (A challenge that deals 0 because a shield prevented it, like Lilo - Bundled Up's, needs strength > 0, so
+  shield pops stay allowed.)
 """
 import random
 
@@ -42,8 +46,14 @@ def wasted_challenge(g, p, a):
         h.rng = random.Random(0)
         h.do(a)
         q = h.players[p]
-        return (h.c(att).zone != "play" and h.c(dfn).zone == "play" and h.c(dfn).damage <= before[4]
-                and (len(q.hand), len(q.inkwell), q.lore, q.ink_drops) == before[:4])
+        nothing = (h.c(dfn).zone == "play" and h.c(dfn).damage <= before[4]
+                   and (len(q.hand), len(q.inkwell), q.lore, q.ink_drops) == before[:4])
+        if not nothing:
+            return False
+        if h.c(att).zone != "play":
+            return True
+        from .abilities import strength
+        return strength(g, att, challenging=True) <= 0
     except Exception:
         return False
 

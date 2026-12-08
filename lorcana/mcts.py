@@ -62,10 +62,27 @@ SANE_MIN = 6      # playouts an option needs before search can overrule the defa
 SANE_MARGIN = 0.03
 
 
-def default_options(g, p, kind, opts):
-    """The options a rules-only player would pick by default (a list; empty = no preference)."""
+DISCARD_KINDS = {"discard_own"}   # "choose and discard a card" from your own hand (Tod, Strike a Good Match, Lyle, ...)
+
+
+def default_options(g, p, kind, opts, discard=False):
+    """The options a rules-only player would pick by default (a list; empty = no preference).
+    discard ("cheap" | "notmax" | False): a default for choosing a card to discard from your own hand. In the
+    2026-12-08 100-game sim Megatron discarded 7+ cost cards 24 of 88 times (Optimus 2 of 70), but both
+    defaults tested worse than leaving it to search (46.0% / 46.5%, 200 paired games), so it is off."""
     if not opts:
         return []
+    if discard and kind in DISCARD_KINDS:
+        try:
+            cs = [x for x in opts if x is not None]
+            if discard == "cheap":
+                low = min(g.cr(x).d.cost for x in cs)
+                return [x for x in cs if g.cr(x).d.cost == low]
+            # "notmax": anything but the most expensive card(s)
+            top = max(g.cr(x).d.cost for x in cs)
+            return [x for x in cs if g.cr(x).d.cost < top]
+        except Exception:
+            return []
     if all(x is None or x is True or x is False for x in opts):
         return [True] if True in opts and kind not in NO_DEFAULT else []
     if kind in FRIENDLY or kind in HOSTILE:
@@ -109,9 +126,11 @@ def rehide(g, p, rng):
 class PlayoutPolicy:
     """Fast random policy used inside playouts. Optionally records the choices made while recording is on."""
 
-    def __init__(self, rng, weights=None, smart=True, seat_w=None, sane=True, ink_cap=None, quest_lore=False, kill_boost=1.0):
+    def __init__(self, rng, weights=None, smart=True, seat_w=None, sane=True, ink_cap=None, quest_lore=False, kill_boost=1.0,
+                 discard=False):
         self.rng = rng
         self.sane = sane
+        self.discard = discard
         self.kill_boost = kill_boost    # extra weight on challenges that banish the defender and survive
         self.ink_cap = ink_cap          # inkwell size after which playouts ink only now and then
         self.quest_lore = quest_lore    # quest weight scales with the lore the quest gains (0-lore quests rare)
@@ -153,7 +172,7 @@ class PlayoutPolicy:
             opts.append(None)
         if not opts:
             return None
-        pref = default_options(g, p, kind, opts) if self.sane else []
+        pref = default_options(g, p, kind, opts, self.discard) if self.sane else []
         x = self.rng.choice(pref if pref and self.rng.random() < SANE_P else opts)
         if self.record is not None:
             n = self._ord.get(kind, 0)
@@ -299,7 +318,12 @@ class MCTSPolicy:
                 self.value = (valuenet.get(None if value is True else value), vmix)
             except ImportError:
                 self.value = None
-        self.sane = choices == "sane"   # "raw": the first version (coin-flip effect choices, see default_options)
+        # "raw": the first version (coin-flip effect choices, see default_options)
+        self.sane = choices in ("sane", "nodiscard", "cheap", "notmax")
+        # opt-in discard defaults (off): "cheap" discards the cheapest card, "notmax" anything but the most
+        # expensive. Both lost to plain search, 46.0% and 46.5% over 200 paired games (results/sim100-fixes/):
+        # Circle of Life wants Prince Phillip in the discard, and cheap cantrips feed Olaf.
+        self.discard = {"cheap": "cheap", "notmax": "notmax"}.get(choices, False)
         self.my_w = dict(PLAYOUT_W, **my_weights) if my_weights else None
         self.root_bonus = root_bonus or {}
         self.mull = mull   # "duels-hand" (default) | "duels" (real players' keeps, per card) | "playouts" | "duels+playouts" (adds that hand as a candidate)
@@ -401,7 +425,7 @@ class MCTSPolicy:
         rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
         rehide(h, p, rng)
-        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost)
+        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost, self.discard)
         h.policies = [pol, pol]
         rec = []
         self._len = 0
@@ -441,7 +465,7 @@ class MCTSPolicy:
         n = self._ord.get(kind, 0)
         self._ord[kind] = n + 1
         st = self.pending.get((kind, n)) if self.pending else None
-        pref = default_options(g, p, kind, opts) if self.sane else []
+        pref = default_options(g, p, kind, opts, self.discard) if self.sane else []
         if st:
             seen = [(st[_key(x)][0] / st[_key(x)][1], st[_key(x)][1], x) for x in opts if _key(x) in st]
             if seen and pref:
@@ -519,7 +543,7 @@ class MCTSPolicy:
                     pl.hand.append(u)
                     h.c(u).zone = "hand"
                 rehide(h, p, rng)
-                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost),
+                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore, self.kill_boost, self.discard),
                              self.horizon, self.board, self.deny, self.value)
             self.stats["playouts"] += len(seeds)
             if v > best_v:
