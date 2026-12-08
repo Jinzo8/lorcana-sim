@@ -3,7 +3,7 @@
   python tools/value_bench.py --a '{"value": true}' --b megatron --games 240 --out results/value/new_vs_old
   python tools/value_bench.py --a '{"value": true}' --b optimus --games 240 --out results/value/new_vs_opt
 
---a: MCTSPolicy options for the tested player (JSON). --b: "megatron" (default options), "optimus", or JSON
+--a: MCTSPolicy options for the tested player (JSON). --b: "megatron" (the original, value=None), "optimus", or JSON
 options for a second Megatron. Blocks of 4 games share a seed: both AIs play both decks of a pairing, in
 both play orders, so luck and deck strength cancel out. Deck pairings include mirrors.
 Writes <out>.jsonl (one line per game) and prints A's win rate with a 95% interval.
@@ -21,8 +21,8 @@ A = None
 def make(spec, seed):
     if spec == "optimus":
         return LookaheadPolicy(seed)
-    if spec == "megatron":
-        return MCTSPolicy(seed)
+    if spec == "megatron":   # the original Megatron, without the value net
+        return MCTSPolicy(seed, value=None)
     return MCTSPolicy(seed, **json.loads(spec))
 
 

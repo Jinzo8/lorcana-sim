@@ -34,8 +34,8 @@ board (weight of board lore in the score, 1.0), mull_iters (playouts per mulliga
 weights (playout weights per action type), smart (challenge arithmetic in playouts, True),
 prune (drop settled moves early, True), prune_min (shared playouts before a move can be dropped, 12),
 z (2.0), eps (0.03), ink_frac (0.4). prune=False, ink_frac=1.0 is the first version.
-value (None): True or a weights path to blend the value network (lorcana/valuenet.py) into the score of
-unfinished playouts, vmix (0.5) its share.
+value (True): True or a weights path to blend the value network (lorcana/valuenet.py) into the score of
+unfinished playouts, vmix (0.5) its share; None = the original lore formula only.
 
 Tuning (60-game screens vs Optimus, every deck pairing): full random playouts 8%; horizon 4 22%;
 + quest-heavy playouts and board lore 32%; 250 playouts instead of 100 37%.
@@ -195,17 +195,21 @@ class MCTSPolicy:
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
-                 deny=1.0, my_weights=None, root_bonus=None, value=None, vmix=0.5, **_ignored):
+                 deny=1.0, my_weights=None, root_bonus=None, value=True, vmix=0.5, **_ignored):
         # "deny lore" style: deny > 1 weighs the opponent's lore more than its own; my_weights changes only
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
         self.deny = deny
-        # value network (lorcana/valuenet.py): value=True (lorcana/value_net.json) or a weights path; vmix is
-        # its share of the score at the end of a playout. None = the lore formula only (the original Megatron)
+        # value network (lorcana/valuenet.py): value=True (default, lorcana/value_net.json) or a weights path;
+        # vmix is its share of the score at the end of a playout. value=None/False = the lore formula only (the
+        # original Megatron), also used when numpy isn't installed
         self.value = None
         if value:
-            from . import valuenet
-            self.value = (valuenet.get(None if value is True else value), vmix)
+            try:
+                from . import valuenet
+                self.value = (valuenet.get(None if value is True else value), vmix)
+            except ImportError:
+                self.value = None
         self.my_w = dict(PLAYOUT_W, **my_weights) if my_weights else None
         self.root_bonus = root_bonus or {}
         self.mull = mull   # "duels-hand" (default) | "duels" (real players' keeps, per card) | "playouts" | "duels+playouts" (adds that hand as a candidate)

@@ -17,5 +17,5 @@ blocks of 4 games with shared seeds; stopped early at Hayden's request):
 Per deck vs old Megatron: princess-aggro 67.5%, emerald-amethyst-red 62.5%, emerald-ruby 40.0% (40 games each).
 
 Reading: a likely but not yet proven gain over old Megatron (the interval still includes 50%), and no
-measurable gain against Optimus, which old Megatron already beats on these decks. The net is therefore
-opt-in (MCTSPolicy(value=True)); the default Megatron is unchanged.
+measurable gain against Optimus, which old Megatron already beats on these decks. Hayden chose to turn it
+on by default anyway: MCTSPolicy() now uses the net; MCTSPolicy(value=None) is the old Megatron.
