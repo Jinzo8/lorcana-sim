@@ -37,6 +37,101 @@ def _winter_stockpile(g, src, p, ctx):
 
 
 # ---------------------------------------------------------------- Hades - Looking for a Deal
+def hades_draw_reliant(g, p):
+    """Has player p shown a deck that runs on drawing (2+ public cards that draw, e.g. Emerald/Amethyst
+    Retro: Juanita, Creative Inspiration, Aladdin & Genie, Tod, Junior Woodchuck)?"""
+    pl = g.players[p]
+    return sum(1 for u in set(pl.discard + pl.play) if "draw" in g.cr(u).d.text.lower()) >= 2
+
+
+def _tuck(g, t):
+    o = g.cr(t).owner
+    for x in g.cr(t).under:
+        g.move(x, "discard")
+    g.c(t).under = []
+    g.move(t, "deck")
+    g.put_bottom(o, [t])
+
+
+def _clock(g, q, minus=0, plus=0):
+    """Turns for q to reach 20 questing with the current board (less `minus` lore a turn, with `plus`
+    lore gained now)."""
+    need = max(0, 20 - g.players[q].lore - plus)
+    if need == 0:
+        return 0.0
+    rate = sum(g.lore_value(u) for u in g.chars(q)) - minus + 0.6     # + expected lore from future plays
+    return need / max(rate, 0.6)
+
+
+def _turns(g, q, minus=0, plus=0):
+    """_clock in whole turns."""
+    import math
+    return math.ceil(_clock(g, q, minus, plus) - 1e-9)
+
+
+def keep_worth(g, t, p):
+    """What keeping character t is worth to its owner, in cards, when opponent p offers something else
+    instead (Hades, Do You Want to Build A Snowman?, "chooses and banishes one of their characters"). How
+    strong players decide (Hayden): can I still win without this character, and how likely is it to be
+    removed some other way, against how long I need to win.
+    - Race, in whole turns with p (the active player) winning ties: if the owner wins the lore race with
+      t but not without it, t is worth 3 cards more; if the owner wins soon even without t (2 turns or
+      less, still ahead), t is worth nothing: 0.
+    - The character: its board value (about 2 char_value points a card: Tod/Elsa with their ETB used about
+      1.7 cards, Mickey Best in Town 2.3, Aladdin & Genie 3.2, Prince Phillip 5.5), halved if it is exerted
+      and can be banished on p's turn anyway, else 8% less per turn the owner still needs (more turns, more
+      chances it gets removed some other way)."""
+    from .ai import char_value, threatened
+    o = g.cr(t).owner
+    lv = g.lore_value(t)
+    # whole turns; p is the active player, so on a tie p reaches 20 first
+    n_with, n_without, n_p = _turns(g, o), _turns(g, o, lv), _turns(g, p)
+    t_with = _clock(g, o)
+    if n_without <= 2 and n_without < n_p:
+        return 0.0                         # wins soon without it
+    worth = char_value(g, t) / 2.0
+    if g.cr(t).exerted and threatened(g, t):
+        worth *= 0.5                       # likely banished on their turn anyway
+    else:
+        worth *= 1 - 0.08 * min(t_with, 6.0)
+    if n_with < n_p <= n_without:
+        worth += 3.0                       # the race is won with it and lost without it
+    return worth
+
+
+def lore_cost(g, p, n):
+    """What letting player p gain n lore costs their opponent, in cards. Lore that wins the game is
+    priceless; lore that flips the race (p now gets to 20 first) or leaves p one quest from 20 costs a lot;
+    otherwise about half a card a lore."""
+    o = g.opp(p)
+    if g.players[p].lore + n >= 20:
+        return 99.0
+    n_p, n_p2, n_o = _turns(g, p), _turns(g, p, plus=n), _turns(g, o)
+    cost = 0.5 * n
+    if n_p2 <= n_o < n_p:
+        cost += 3.0                        # gives p the race (p is active: a tie goes to p)
+    if n_p2 <= 1:
+        cost += 2.0                        # one quest from winning
+    return cost
+
+
+def hades_cards(g, p):
+    """What the 2 cards from Hades are worth to his opponent, in cards: 1.5x to a deck that has shown it
+    draws a lot (players often deny Emerald/Amethyst Retro the draw), more when p's hand is nearly empty."""
+    cards = 2.0
+    if hades_draw_reliant(g, p):
+        cards *= 1.5
+    if len(g.players[p].hand) <= 2:
+        cards += 0.6
+    return cards
+
+
+def hades_owner_tucks(g, p, t):
+    """The opponent's choice for WHAT D'YA SAY?: put t on the bottom, or let p draw 2.
+    (The old rule was inverted: opponents bottomed their best characters, 416 of 453 Hades plays.)"""
+    return keep_worth(g, t, p) < hades_cards(g, p)
+
+
 def _hades_deal(g, src, p, ctx):
     o = g.opp(p)
     from .abilities import choosable
@@ -46,16 +141,13 @@ def _hades_deal(g, src, p, ctx):
     t = g.ask(p, "debuff", opts, may=True)
     if t is None:
         return
-    from .ai import char_value
-    # opponent tucks it if it's worth more than 2 of our cards
-    if char_value(g, t) > 2 * 1.2:
-        for x in g.cr(t).under:
-            g.move(x, "discard")
-        g.c(t).under = []
-        g.move(t, "deck")
-        g.put_bottom(o, [t])
-        g.log(f"  P{o} puts {g.name(t)} on the bottom of their deck")
+    # (this used to be inverted: opponents bottomed their best characters, 416 of 453 Hades plays)
+    worth, cards = keep_worth(g, t, p), hades_cards(g, p)
+    if worth < cards:
+        _tuck(g, t)
+        g.log(f"  P{o} puts {g.name(t)} on the bottom of their deck (worth {worth:.1f} < {cards:.1f} cards)")
     else:
+        g.log(f"  P{o} keeps {g.name(t)} (worth {worth:.1f} >= {cards:.1f} cards); P{p} draws 2")
         g.draw(p, 2)
 
 

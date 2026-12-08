@@ -339,13 +339,23 @@ def _icy_blast(g, s, p, ctx):
 
 # 11-61 Do You Want to Build A Snowman?
 def _snowman(g, s, p, ctx):
+    """Chosen opponent chooses YES! (p gains 3 lore) or NO! (they bottom a character of theirs). They give
+    up their least-needed character when it is worth less than the 3 lore (custom.keep_worth / lore_cost:
+    can they still win without it, against how close the lore puts p). With no characters NO! costs
+    nothing. (The old rule always said YES! to an empty board and weighed lore at a flat 2 points.)"""
+    from .custom import keep_worth, lore_cost
     o = g.opp(p)
     mine = g.chars(o)
-    worst = min(mine, key=lambda u: char_val(g, u), default=None)
-    # the opponent gives up a character only if it is worth less than 3 lore to them
-    if worst is not None and char_val(g, worst) < 2.0:
+    if not mine:
+        g.log(f"  P{o} chooses NO! (no characters)")
+        return
+    worst = min(mine, key=lambda u: keep_worth(g, u, p))
+    w, c = keep_worth(g, worst, p), lore_cost(g, p, 3)
+    if w < c:
+        g.log(f"  P{o} chooses NO! and puts {g.name(worst)} on the bottom (worth {w:.1f} < {c:.1f})")
         to_bottom(g, worst)
     else:
+        g.log(f"  P{o} chooses YES! (cheapest character worth {w:.1f} >= {c:.1f})")
         lore(g, p, 3)
 
 

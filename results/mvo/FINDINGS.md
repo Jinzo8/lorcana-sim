@@ -85,3 +85,38 @@ and survives) you can pay 1 and move all of it to an opposing character. Now off
 
 Known simplification, not changed: ink-only activated abilities (I CAN TAKE IT among them) are limited to once a
 turn in `generic.activated_actions` to keep the AI search finite; the card has no such limit.
+
+## Logic check (2026-12-08)
+
+Scanned games 501-1099 for bad decisions and traced suspects to the code.
+
+- **Hades - Looking for a Deal was backwards** (`custom._hades_deal`). "Draw 2 cards unless that character's player
+  puts that card on the bottom of their deck": the opponent bottomed the character when it was worth *more*
+  than 2 cards, so in 416 of 453 Hades plays the opponent gave up its character, including Prince Phillip (16),
+  Buzz Lightyear (14) and The Leviathan (3). The choice is nuanced (Hayden: players often deny the Retro deck
+  the draw, since it runs on cards in hand). `hades_owner_tucks` now follows how strong players decide: can I
+  still win without this character, and how likely is it to be removed some other way, against how long I
+  need to win. It keeps the character when the lore race is won with it and lost without it; bottoms it when
+  the owner wins within 2 turns even without it; otherwise compares the character's board value (halved if
+  exerted and banishable anyway, else 8% less per turn the owner still needs) with the 2 cards (1.5x vs a deck
+  that has shown it draws a lot, more when that player's hand is nearly empty). In a 48-game check the
+  opponent bottomed 27 of 29, mostly Taran, Hades, Aladdin & Genie, Tod.
+- **The same keep-or-give-up reasoning now covers other opponent choices** (`custom.keep_worth`, `lore_cost`).
+  The race is counted in whole turns, and the active player wins ties, since they quest first.
+  - *Do You Want to Build A Snowman?*: the opponent said YES! (3 lore) whenever their board was empty. NO!
+    costs them nothing then. They now bottom their least-needed character when it is worth less than the 3
+    lore, and they always say NO! when the lore would win the game.
+  - *This Is Business*: the opponent let the caster draw whenever they held 0-2 cards. That was the worst
+    choice with an empty hand, which reveals for free and gains 2 ink drops. They now weigh their best card
+    against the caster's card and ink.
+  - "Each opponent chooses and banishes one of their characters" (Be King Undisputed, Sid Phillips, Leviathan's
+    Lair): Optimus now gives up the character least needed to win the race.
+  - Hades logs now say why: "keeps X (worth 3.8 >= 3.6 cards)". In 96 new games (Retro against Circle of Life,
+    Amber/Steel and Princess Aggro), the opponent bottomed 40 of 44 targets and kept Buzz Lightyear twice,
+    Ursula and Lilo & Stitch. Phillip was bottomed twice, both times when his owner won the next turn without
+    him. The 2 cards are worth 3 to 3.6 here because the Hades deck is the draw-reliant Retro deck.
+- Challenges where the attacker dies and the defender lives (59 by Optimus, 81 by Megatron) were mostly games
+  already lost (every line scores as a loss, so the choice is arbitrary; e.g. game 516 T12) or set-ups for a
+  finisher (game 546: Tod into Lyle, then Malicious, Mean, and Scary banishes Lyle). Not changed.
+- Not verified: Aladdin & Genie's SLEIGHT OF HAND draws 1 even when no cards are put on the bottom; whether
+  "if you do" is met by putting 0 cards needs a ruling.

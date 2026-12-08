@@ -864,7 +864,11 @@ class GreedyPolicy:
             if mine:
                 return max(mine, key=lambda u: g.lore_value(u))
             return None if may else options[0]
-        if kind in ("banish_own", "exert_own"):
+        if kind == "banish_own":
+            # "chooses and banishes one of their characters": give up the one least needed to win the race
+            from .custom import keep_worth
+            return min(options, key=lambda u: (keep_worth(g, u, o), val(u)))
+        if kind == "exert_own":
             return min(options, key=val)
         if kind == "scry_top":
             return max(options, key=lambda u: card_value_in_hand(g, u) + 0.1 * g.cr(u).d.lore)
