@@ -1,0 +1,10 @@
+24/120: A wins 70.8% of 24 (95% CI 52.6-89.0), draws 0
+48/120: A wins 62.5% of 48 (95% CI 48.8-76.2), draws 0
+72/120: A wins 66.7% of 72 (95% CI 55.8-77.6), draws 0
+96/120: A wins 65.6% of 96 (95% CI 56.1-75.1), draws 0
+120/120: A wins 61.7% of 120 (95% CI 53.0-70.4), draws 0
+A = {"value": true}  B = optimus
+overall: A wins 61.7% of 120 (95% CI 53.0-70.4), draws 0
+  A on princess-aggro-worlds: A wins 65.0% of 40 (95% CI 50.2-79.8), draws 0
+  A on emerald-ruby-worlds: A wins 47.5% of 40 (95% CI 32.0-63.0), draws 0
+  A on emerald-amethyst-red: A wins 72.5% of 40 (95% CI 58.7-86.3), draws 0
