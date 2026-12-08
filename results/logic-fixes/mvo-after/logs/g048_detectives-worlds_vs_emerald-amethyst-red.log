@@ -1,0 +1,393 @@
+# P0 = Megatron (detectives-worlds), P1 = Optimus (emerald-amethyst-red), first = megatron
+T0 P0: P0 mulligans 4
+T0 P0: P1 mulligans 3
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Pluto - Friendly Pooch (1); Darkwing Duck - Drake Mallard (2i); Mowgli - Man Cub (2i); Besties, Assemble! (1i); Belle - Snowfield Strategist (4i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2)
+T1 P0: inks Besties, Assemble!
+T1 P0: plays Pluto - Friendly Pooch for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 4
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]
+T2 P1:   [hand] Luisa Madrigal - Pushing Through (1i); Retro Evolution Device (3i); Aladdin - Doing His Part (2i); Retro Evolution Device (3i); Elsa - Exploring the Unknown (3i); Taran - Magically Armed (5); Milo Thatch - Getting His Hands Dirty (7i); Aladdin - Doing His Part (2i)
+T2 P1: inks Retro Evolution Device
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 5
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T3 P0:   [hand] Darkwing Duck - Drake Mallard (2i); Mowgli - Man Cub (2i); Belle - Snowfield Strategist (4i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Helpful Officer (1i)
+T3 P0: inks Belle - Snowfield Strategist
+T3 P0: plays Darkwing Duck - Drake Mallard for 2
+T3 P0:   [left] quest:Pluto - Friendly Pooch
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 4, inkable in hand 3
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T4 P1:   [state P0] lore 0, ink 2, hand 4, deck 52
+T4 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]; Darkwing Duck - Drake Mallard [4/1-0dmg L1]
+T4 P1:   [hand] Aladdin - Doing His Part (2i); Retro Evolution Device (3i); Elsa - Exploring the Unknown (3i); Taran - Magically Armed (5); Milo Thatch - Getting His Hands Dirty (7i); Aladdin - Doing His Part (2i); Prince Phillip - Vanquisher of Foes (9i)
+T4 P1: inks Retro Evolution Device
+T4 P1: plays Aladdin - Doing His Part for 2
+T4 P1:   [left] quest:Luisa Madrigal - Pushing Through
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 4
+T5 P0:   [state P0] lore 0, ink 2, hand 5, deck 51
+T5 P0:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]; Darkwing Duck - Drake Mallard [4/1-0dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 5, deck 51
+T5 P0:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T5 P0:   [hand] Mowgli - Man Cub (2i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Helpful Officer (1i); Belle - Snowfield Strategist (4i)
+T5 P0: inks Judy Hopps - Helpful Officer
+T5 P0: Pluto - Friendly Pooch: LOOSE CHANGE
+T5 P0: plays Belle - Snowfield Strategist for 3
+T5 P0: quests with Darkwing Duck - Drake Mallard (+1, now 1)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 3, inkable in hand 2
+T6 P1:   [state P1] lore 0, ink 2, hand 6, deck 50
+T6 P1:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T6 P1:   [state P0] lore 1, ink 3, hand 3, deck 51
+T6 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Darkwing Duck - Drake Mallard [4/1-0dmg L1]*ex; Belle - Snowfield Strategist [2/3-0dmg L2]
+T6 P1:   [hand] Elsa - Exploring the Unknown (3i); Taran - Magically Armed (5); Milo Thatch - Getting His Hands Dirty (7i); Aladdin - Doing His Part (2i); Prince Phillip - Vanquisher of Foes (9i); Creative Inspiration (7i)
+T6 P1: inks Creative Inspiration
+T6 P1: plays Aladdin - Doing His Part for 2
+T6 P1:   [left] challenge:Aladdin - Doing His Part; challenge:Luisa Madrigal - Pushing Through; quest:Aladdin - Doing His Part; quest:Luisa Madrigal - Pushing Through
+T6 P1:   [end] unspent ink 1/3, inked=True, hand 4, inkable in hand 3
+T7 P0:   [state P0] lore 1, ink 3, hand 4, deck 50
+T7 P0:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]; Darkwing Duck - Drake Mallard [4/1-0dmg L1]; Belle - Snowfield Strategist [2/3-0dmg L2]
+T7 P0:   [state P1] lore 0, ink 3, hand 4, deck 50
+T7 P0:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T7 P0:   [hand] Mowgli - Man Cub (2i); Nick Wilde - Providing Backup (2i); Judy Hopps - Day Camp Instructor (2); Judy Hopps - Always Vigilant (4i)
+T7 P0: quests with Belle - Snowfield Strategist (+2, now 3)
+T7 P0: plays Nick Wilde - Providing Backup for 2
+T7 P0: inks Mowgli - Man Cub
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 4)
+T7 P0: quests with Darkwing Duck - Drake Mallard (+1, now 5)
+T7 P0: plays Judy Hopps - Day Camp Instructor for 2
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 0/5, inked=True, hand 1, inkable in hand 1
+T8 P1:   [state P1] lore 0, ink 3, hand 5, deck 49
+T8 P1:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T8 P1:   [state P0] lore 5, ink 5, hand 1, deck 49
+T8 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Darkwing Duck - Drake Mallard [4/1-0dmg L1]*ex; Belle - Snowfield Strategist [2/3-0dmg L2]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T8 P1:   [hand] Elsa - Exploring the Unknown (3i); Taran - Magically Armed (5); Milo Thatch - Getting His Hands Dirty (7i); Prince Phillip - Vanquisher of Foes (9i); Luisa Madrigal - Confident Climber (5i)
+T8 P1: plays Elsa - Exploring the Unknown for 3
+T8 P1:   Elsa - Exploring the Unknown: CLOSER LOOK
+T8 P1: inks Above the Crowd
+T8 P1: Aladdin - Doing His Part challenges Belle - Snowfield Strategist: deals 3, takes 2
+T8 P1: Belle - Snowfield Strategist is banished
+T8 P1: Aladdin - Doing His Part is banished
+T8 P1: Aladdin - Doing His Part challenges Pluto - Friendly Pooch: deals 3, takes 0
+T8 P1: Pluto - Friendly Pooch is banished
+T8 P1:   [left] challenge:Luisa Madrigal - Pushing Through; quest:Luisa Madrigal - Pushing Through
+T8 P1:   [end] unspent ink 1/4, inked=True, hand 4, inkable in hand 3
+T9 P0:   [state P0] lore 5, ink 5, hand 2, deck 48
+T9 P0:   [board P0] Darkwing Duck - Drake Mallard [4/1-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T9 P0:   [state P1] lore 0, ink 4, hand 4, deck 48
+T9 P0:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]*ex; Elsa - Exploring the Unknown [1/3-0dmg L1]
+T9 P0:   [hand] Judy Hopps - Always Vigilant (4i); Judy Hopps - Uncovering Clues (4i)
+T9 P0: inks Judy Hopps - Always Vigilant
+T9 P0: Judy Hopps - Day Camp Instructor challenges Aladdin - Doing His Part: deals 2, takes 3
+T9 P0: Judy Hopps - Day Camp Instructor is banished
+T9 P0: Aladdin - Doing His Part is banished
+T9 P0: quests with Darkwing Duck - Drake Mallard (+1, now 6)
+T9 P0: plays Judy Hopps - Uncovering Clues for 4
+T9 P0: quests with Nick Wilde - Providing Backup (+1, now 7)
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 2/6, inked=True, hand 1, inkable in hand 0
+T10 P1:   [state P1] lore 0, ink 4, hand 5, deck 47
+T10 P1:   [board P1] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Elsa - Exploring the Unknown [1/3-0dmg L1]
+T10 P1:   [state P0] lore 7, ink 6, hand 1, deck 47
+T10 P1:   [board P0] Darkwing Duck - Drake Mallard [4/1-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T10 P1:   [hand] Taran - Magically Armed (5); Milo Thatch - Getting His Hands Dirty (7i); Prince Phillip - Vanquisher of Foes (9i); Luisa Madrigal - Confident Climber (5i); Aladdin - Doing His Part (2i)
+T10 P1: inks Aladdin - Doing His Part
+T10 P1: shifts Luisa Madrigal - Confident Climber onto Luisa Madrigal - Pushing Through for 3
+T10 P1: Luisa Madrigal - Confident Climber challenges Nick Wilde - Providing Backup: deals 6, takes 3
+T10 P1: Nick Wilde - Providing Backup is banished
+T10 P1: Elsa - Exploring the Unknown challenges Darkwing Duck - Drake Mallard: deals 1, takes 4
+T10 P1: Darkwing Duck - Drake Mallard is banished
+T10 P1: Elsa - Exploring the Unknown is banished
+T10 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T10 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T10 P1: Judy Hopps - Uncovering Clues is banished
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 1/5, inked=True, hand 3, inkable in hand 2
+T11 P0:   [state P0] lore 7, ink 6, hand 2, deck 46
+T11 P0:   [board P0] 
+T11 P0:   [state P1] lore 0, ink 5, hand 3, deck 47
+T11 P0:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]*ex
+T11 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Priscilla - Efficient Clerk (3i)
+T11 P0:   [left] ink:Priscilla - Efficient Clerk; play:Nick Wilde - Toy Drive Officer; play:Priscilla - Efficient Clerk
+T11 P0:   [end] unspent ink 6/6, inked=False, hand 2, inkable in hand 1
+T12 P1:   [state P1] lore 0, ink 5, hand 4, deck 46
+T12 P1:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]
+T12 P1:   [state P0] lore 7, ink 6, hand 2, deck 46
+T12 P1:   [board P0] 
+T12 P1:   [hand] Taran - Magically Armed (5); Milo Thatch - Getting His Hands Dirty (7i); Prince Phillip - Vanquisher of Foes (9i); Everyone Knows Juanita (5)
+T12 P1: inks Milo Thatch - Getting His Hands Dirty
+T12 P1: plays Taran - Magically Armed for 5
+T12 P1:   Taran - Magically Armed: WEAKEN THE CAULDRON
+T12 P1: quests with Luisa Madrigal - Confident Climber (+1, now 1)
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 1/6, inked=True, hand 2, inkable in hand 1
+T13 P0:   [state P0] lore 7, ink 6, hand 3, deck 47
+T13 P0:   [board P0] 
+T13 P0:   [state P1] lore 1, ink 6, hand 2, deck 46
+T13 P0:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]*ex; Taran - Magically Armed [5/5-0dmg L1]
+T13 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Priscilla - Efficient Clerk (3i); Mickey Mouse - Expedition Leader (4i)
+T13 P0:   [left] ink:Mickey Mouse - Expedition Leader; ink:Priscilla - Efficient Clerk; play:Mickey Mouse - Expedition Leader; play:Nick Wilde - Toy Drive Officer; play:Priscilla - Efficient Clerk
+T13 P0:   [end] unspent ink 6/6, inked=False, hand 3, inkable in hand 2
+T14 P1:   [state P1] lore 1, ink 6, hand 3, deck 45
+T14 P1:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]; Taran - Magically Armed [5/5-0dmg L1]
+T14 P1:   [state P0] lore 7, ink 6, hand 3, deck 47
+T14 P1:   [board P0] 
+T14 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Everyone Knows Juanita (5); Hades - Looking for a Deal (5i)
+T14 P1: sings Everyone Knows Juanita with Taran - Magically Armed
+T14 P1:   Everyone Knows Juanita: effect
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1: inks Malicious, Mean, and Scary
+T14 P1: quests with Luisa Madrigal - Confident Climber (+1, now 2)
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 2/7, inked=True, hand 2, inkable in hand 2
+T15 P0:   [state P0] lore 7, ink 6, hand 4, deck 46
+T15 P0:   [board P0] 
+T15 P0:   [state P1] lore 2, ink 7, hand 2, deck 43
+T15 P0:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]*ex; Taran - Magically Armed [5/5-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]
+T15 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Priscilla - Efficient Clerk (3i); Mickey Mouse - Expedition Leader (4i); Judy Hopps - Always Vigilant (4i)
+T15 P0: plays Priscilla - Efficient Clerk for 3
+T15 P0: inks Mickey Mouse - Expedition Leader
+T15 P0: plays Judy Hopps - Always Vigilant for 4
+T15 P0: Taran - Magically Armed is banished
+T15 P0:   [left] 
+T15 P0:   [end] unspent ink 0/7, inked=True, hand 1, inkable in hand 0
+T16 P1:   [state P1] lore 2, ink 7, hand 3, deck 42
+T16 P1:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]
+T16 P1:   [state P0] lore 7, ink 7, hand 1, deck 46
+T16 P1:   [board P0] Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T16 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Retro Evolution Device (3i); Hades - Looking for a Deal (5i)
+T16 P1: Luisa Madrigal - Confident Climber challenges Priscilla - Efficient Clerk: deals 6, takes 0
+T16 P1: Priscilla - Efficient Clerk is banished
+T16 P1: plays Hades - Looking for a Deal for 5
+T16 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T16 P1:   P0 puts Judy Hopps - Always Vigilant on the bottom of their deck
+T16 P1: quests with Hades - Looking for a Deal (+1, now 3)
+T16 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; ink:Retro Evolution Device
+T16 P1:   [end] unspent ink 2/7, inked=False, hand 2, inkable in hand 2
+T17 P0:   [state P0] lore 7, ink 7, hand 2, deck 46
+T17 P0:   [board P0] 
+T17 P0:   [state P1] lore 3, ink 7, hand 2, deck 42
+T17 P0:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]
+T17 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - Day Camp Instructor (2)
+T17 P0: plays Nick Wilde - Toy Drive Officer for 4
+T17 P0: plays Judy Hopps - Day Camp Instructor for 2
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 1/8, inked=False, hand 0, inkable in hand 0
+T18 P1:   [state P1] lore 3, ink 7, hand 3, deck 41
+T18 P1:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]
+T18 P1:   [state P0] lore 7, ink 8, hand 1, deck 44
+T18 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T18 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Retro Evolution Device (3i); Prince Phillip - Vanquisher of Foes (9i)
+T18 P1: quests with Hades - Looking for a Deal (+1, now 4)
+T18 P1: quests with Hades - Looking for a Deal (+1, now 5)
+T18 P1: quests with Luisa Madrigal - Confident Climber (+1, now 6)
+T18 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; ink:Retro Evolution Device; play:Retro Evolution Device
+T18 P1:   [end] unspent ink 7/7, inked=False, hand 3, inkable in hand 3
+T19 P0:   [state P0] lore 7, ink 8, hand 2, deck 43
+T19 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T19 P0:   [state P1] lore 6, ink 7, hand 3, deck 41
+T19 P0:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]*ex
+T19 P0:   [hand] Judy Hopps - Lead Detective (6i); Pluto - Friendly Pooch (1)
+T19 P0: shifts Judy Hopps - Lead Detective onto Judy Hopps - Day Camp Instructor for 4
+T19 P0: Judy Hopps - Lead Detective challenges Hades - Looking for a Deal: deals 6, takes 1
+T19 P0: Hades - Looking for a Deal is banished
+T19 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 8)
+T19 P0: plays Pluto - Friendly Pooch for 1
+T19 P0:   [left] 
+T19 P0:   [end] unspent ink 3/8, inked=False, hand 0, inkable in hand 0
+T20 P1:   [state P1] lore 6, ink 7, hand 4, deck 40
+T20 P1:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]
+T20 P1:   [state P0] lore 8, ink 8, hand 1, deck 42
+T20 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]
+T20 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Retro Evolution Device (3i); Prince Phillip - Vanquisher of Foes (9i); Aladdin - Doing His Part (2i)
+T20 P1: Hades - Looking for a Deal challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
+T20 P1: Luisa Madrigal - Confident Climber challenges Nick Wilde - Toy Drive Officer: deals 6, takes 2
+T20 P1: Nick Wilde - Toy Drive Officer is banished
+T20 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T20 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T20 P1: Judy Hopps - Lead Detective is banished
+T20 P1: plays Aladdin - Doing His Part for 2
+T20 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; ink:Retro Evolution Device; play:Retro Evolution Device
+T20 P1:   [end] unspent ink 4/7, inked=False, hand 3, inkable in hand 3
+T21 P0:   [state P0] lore 8, ink 8, hand 2, deck 41
+T21 P0:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]
+T21 P0:   [state P1] lore 6, ink 7, hand 3, deck 40
+T21 P0:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]*ex; Hades - Looking for a Deal [3/4-1dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]
+T21 P0:   [hand] Judy Hopps - Uncovering Clues (4i); Higgins - Undercover Officer (1i)
+T21 P0: inks Higgins - Undercover Officer
+T21 P0: plays Judy Hopps - Uncovering Clues for 4
+T21 P0: plays Judy Hopps - Uncovering Clues for 4
+T21 P0:   [left] challenge:Pluto - Friendly Pooch; quest:Pluto - Friendly Pooch
+T21 P0:   [end] unspent ink 1/9, inked=True, hand 1, inkable in hand 0
+T22 P1:   [state P1] lore 6, ink 7, hand 4, deck 39
+T22 P1:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]; Hades - Looking for a Deal [3/4-1dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T22 P1:   [state P0] lore 8, ink 9, hand 1, deck 39
+T22 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T22 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Retro Evolution Device (3i); Prince Phillip - Vanquisher of Foes (9i); Junior Woodchuck Guidebook (2i)
+T22 P1: plays Junior Woodchuck Guidebook for 2
+T22 P1: quests with Aladdin - Doing His Part (+1, now 7)
+T22 P1: quests with Luisa Madrigal - Confident Climber (+1, now 8)
+T22 P1: quests with Hades - Looking for a Deal (+1, now 9)
+T22 P1: plays Retro Evolution Device for 3
+T22 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T22 P1: Junior Woodchuck Guidebook is banished
+T22 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T22 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T22 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T22 P1: Hades - Looking for a Deal is banished
+T22 P1:   P1 plays Aladdin & Genie - Mischievous Pals for free
+T22 P1:   Aladdin & Genie - Mischievous Pals: SLEIGHT OF HAND
+T22 P1:   [left] ink:Luisa Madrigal - Pushing Through; ink:Prince Phillip - Vanquisher of Foes; ink:Tod - Clever Fox
+T22 P1:   [end] unspent ink 0/7, inked=False, hand 4, inkable in hand 4
+T23 P0:   [state P0] lore 8, ink 9, hand 2, deck 38
+T23 P0:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T23 P0:   [state P1] lore 9, ink 7, hand 4, deck 36
+T23 P0:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex; Retro Evolution Device (item)*ex; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
+T23 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4)
+T23 P0: Pluto - Friendly Pooch: LOOSE CHANGE
+T23 P0: plays Nick Wilde - Toy Drive Officer for 3
+T23 P0: plays Nick Wilde - Toy Drive Officer for 4
+T23 P0: quests with Judy Hopps - Uncovering Clues (+1, now 9)
+T23 P0: quests with Judy Hopps - Uncovering Clues (+1, now 10)
+T23 P0: plays Nick Wilde - Providing Backup for 2
+T23 P0:   [left] 
+T23 P0:   [end] unspent ink 0/9, inked=False, hand 1, inkable in hand 0
+T24 P1:   [state P1] lore 9, ink 7, hand 5, deck 35
+T24 P1:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]; Retro Evolution Device (item); Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
+T24 P1:   [state P0] lore 10, ink 9, hand 3, deck 34
+T24 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T24 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i); Luisa Madrigal - Pushing Through (1i); Everyone Knows Juanita (5)
+T24 P1: Luisa Madrigal - Confident Climber challenges Judy Hopps - Uncovering Clues: deals 6, takes 3
+T24 P1: Judy Hopps - Uncovering Clues is banished
+T24 P1: plays Luisa Madrigal - Pushing Through for 1
+T24 P1: Aladdin - Doing His Part challenges Pluto - Friendly Pooch: deals 3, takes 0
+T24 P1: Pluto - Friendly Pooch is banished
+T24 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T24 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T24 P1: Judy Hopps - Uncovering Clues is banished
+T24 P1: plays Tod - Clever Fox for 3
+T24 P1:   discards Everyone Knows Juanita
+T24 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T24 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T24 P1: Tod - Clever Fox is banished
+T24 P1:   P1 plays Luisa Madrigal - Confident Climber for free
+T24 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; ink:Tod - Clever Fox; quest:Aladdin & Genie - Mischievous Pals
+T24 P1:   [end] unspent ink 1/7, inked=False, hand 3, inkable in hand 3
+T25 P0:   [state P0] lore 10, ink 9, hand 4, deck 33
+T25 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]
+T25 P0:   [state P1] lore 9, ink 7, hand 3, deck 33
+T25 P0:   [board P1] Luisa Madrigal - Confident Climber [6/4-0dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex; Retro Evolution Device (item)*ex; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Luisa Madrigal - Confident Climber [6/4-0dmg L1]
+T25 P0:   [hand] Fangmeyer - Icy Officer (5); Judy Hopps - Helpful Officer (1i); Judy Hopps - Always Vigilant (4i); Gaston - Superior Archer (5i)
+T25 P0: plays Gaston - Superior Archer for 5
+T25 P0: Luisa Madrigal - Confident Climber is banished
+T25 P0: plays Judy Hopps - Always Vigilant for 4
+T25 P0: Luisa Madrigal - Confident Climber is banished
+T25 P0: Nick Wilde - Toy Drive Officer challenges Aladdin - Doing His Part: deals 2, takes 3
+T25 P0: Aladdin - Doing His Part is banished
+T25 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 11)
+T25 P0: inks Judy Hopps - Helpful Officer
+T25 P0: quests with Nick Wilde - Providing Backup (+1, now 12)
+T25 P0:   [left] 
+T25 P0:   [end] unspent ink 1/10, inked=True, hand 1, inkable in hand 0
+T26 P1:   [state P1] lore 9, ink 7, hand 4, deck 32
+T26 P1:   [board P1] Retro Evolution Device (item); Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T26 P1:   [state P0] lore 12, ink 10, hand 3, deck 31
+T26 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T26 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i); Aladdin & Genie - Mischievous Pals (5i)
+T26 P1: plays Tod - Clever Fox for 3
+T26 P1:   discards Piercing Attack
+T26 P1: Aladdin & Genie - Mischievous Pals challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
+T26 P1: Nick Wilde - Toy Drive Officer is banished
+T26 P1: Luisa Madrigal - Pushing Through challenges Nick Wilde - Providing Backup: deals 2, takes 3
+T26 P1: Nick Wilde - Providing Backup is banished
+T26 P1: Luisa Madrigal - Pushing Through is banished
+T26 P1: plays Tod - Clever Fox for 3
+T26 P1:   discards Malicious, Mean, and Scary
+T26 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T26 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T26 P1: Tod - Clever Fox is banished
+T26 P1:   P1 plays Aladdin & Genie - Mischievous Pals for free
+T26 P1:   Aladdin & Genie - Mischievous Pals: SLEIGHT OF HAND
+T26 P1:   [left] ink:Aladdin & Genie - Mischievous Pals; ink:Malicious, Mean, and Scary; ink:Prince Phillip - Vanquisher of Foes
+T26 P1:   [end] unspent ink 0/7, inked=False, hand 4, inkable in hand 4
+T27 P0:   [state P0] lore 12, ink 10, hand 4, deck 30
+T27 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T27 P0:   [state P1] lore 9, ink 7, hand 4, deck 27
+T27 P0:   [board P1] Retro Evolution Device (item)*ex; Aladdin & Genie - Mischievous Pals [3/3-2dmg L2]*ex; Tod - Clever Fox [1/2-0dmg L1]; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
+T27 P0:   [hand] Fangmeyer - Icy Officer (5); Judy Hopps - Always Vigilant (4i); Fangmeyer - Icy Officer (5); Darkwing Duck - Drake Mallard (2i)
+T27 P0: inks Judy Hopps - Always Vigilant
+T27 P0: plays Fangmeyer - Icy Officer for 5
+T27 P0:   returns Judy Hopps - Lead Detective to hand
+T27 P0: plays Judy Hopps - Lead Detective for 6
+T27 P0: quests with Nick Wilde - Toy Drive Officer (+1, now 13)
+T27 P0: Gaston - Superior Archer challenges Aladdin & Genie - Mischievous Pals: deals 3, takes 3
+T27 P0: Aladdin & Genie - Mischievous Pals is banished
+T27 P0: quests with Judy Hopps - Always Vigilant (+1, now 14)
+T27 P0:   [left] 
+T27 P0:   [end] unspent ink 0/11, inked=True, hand 2, inkable in hand 1
+T28 P1:   [state P1] lore 9, ink 7, hand 5, deck 26
+T28 P1:   [board P1] Retro Evolution Device (item); Tod - Clever Fox [1/2-0dmg L1]; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
+T28 P1:   [state P0] lore 14, ink 11, hand 3, deck 29
+T28 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Gaston - Superior Archer [3/4-3dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T28 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Aladdin & Genie - Mischievous Pals (5i); Malicious, Mean, and Scary (3i); Retro Evolution Device (3i)
+T28 P1: Aladdin & Genie - Mischievous Pals challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
+T28 P1: plays Aladdin & Genie - Mischievous Pals for 5
+T28 P1:   Aladdin & Genie - Mischievous Pals: SLEIGHT OF HAND
+T28 P1: sings Malicious, Mean, and Scary with Tod - Clever Fox
+T28 P1: Nick Wilde - Toy Drive Officer is banished
+T28 P1: Gaston - Superior Archer is banished
+T28 P1:   [left] ink:Above the Crowd; ink:Prince Phillip - Vanquisher of Foes; ink:Retro Evolution Device
+T28 P1:   [end] unspent ink 2/7, inked=False, hand 4, inkable in hand 4
+T29 P0:   [state P0] lore 14, ink 11, hand 4, deck 28
+T29 P0:   [board P0] Judy Hopps - Always Vigilant [4/4-1dmg L1]; Fangmeyer - Icy Officer [4/4-1dmg L2]; Judy Hopps - Lead Detective [6/4-1dmg L2]
+T29 P0:   [state P1] lore 9, ink 7, hand 4, deck 25
+T29 P0:   [board P1] Retro Evolution Device (item); Tod - Clever Fox [1/2-0dmg L1]*ex; Aladdin & Genie - Mischievous Pals [3/3-2dmg L2]*ex; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
+T29 P0:   [hand] Fangmeyer - Icy Officer (5); Darkwing Duck - Drake Mallard (2i); Elisa Maza - Hardworking Detective (4i); Judy Hopps - Day Camp Instructor (2)
+T29 P0: inks Darkwing Duck - Drake Mallard
+T29 P0: plays Fangmeyer - Icy Officer for 5
+T29 P0:   returns Nick Wilde - Toy Drive Officer to hand
+T29 P0: plays Judy Hopps - Day Camp Instructor for 2
+T29 P0: plays Elisa Maza - Hardworking Detective for 4
+T29 P0:   P1 discards Retro Evolution Device
+T29 P0: quests with Judy Hopps - Always Vigilant (+1, now 15)
+T29 P0: quests with Fangmeyer - Icy Officer (+2, now 17)
+T29 P0: quests with Judy Hopps - Lead Detective (+2, now 19)
+T29 P0:   [left] 
+T29 P0:   [end] unspent ink 1/13, inked=True, hand 1, inkable in hand 0
+T30 P1:   [state P1] lore 9, ink 7, hand 4, deck 24
+T30 P1:   [board P1] Retro Evolution Device (item); Tod - Clever Fox [1/2-0dmg L1]; Aladdin & Genie - Mischievous Pals [3/3-2dmg L2]; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
+T30 P1:   [state P0] lore 19, ink 13, hand 1, deck 27
+T30 P1:   [board P0] Judy Hopps - Always Vigilant [4/4-1dmg L1]*ex; Fangmeyer - Icy Officer [4/4-1dmg L2]*ex; Judy Hopps - Lead Detective [6/4-1dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]
+T30 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Above the Crowd (5i); Prince Phillip - Vanquisher of Foes (9i)
+T30 P1: Aladdin & Genie - Mischievous Pals challenges Judy Hopps - Lead Detective: deals 3, takes 6
+T30 P1: Judy Hopps - Lead Detective is banished
+T30 P1: Aladdin & Genie - Mischievous Pals is banished
+T30 P1: Aladdin & Genie - Mischievous Pals challenges Fangmeyer - Icy Officer: deals 3, takes 4
+T30 P1: Fangmeyer - Icy Officer is banished
+T30 P1: Aladdin & Genie - Mischievous Pals is banished
+T30 P1: plays Above the Crowd for 5
+T30 P1:   Above the Crowd: effect
+T30 P1: quests with Tod - Clever Fox (+1, now 10)
+T30 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T30 P1:   [end] unspent ink 2/7, inked=False, hand 3, inkable in hand 3
+T31 P0:   [state P0] lore 19, ink 13, hand 2, deck 27
+T31 P0:   [board P0] Judy Hopps - Always Vigilant [4/4-1dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T31 P0:   [state P1] lore 10, ink 7, hand 3, deck 24
+T31 P0:   [board P1] Retro Evolution Device (item); Tod - Clever Fox [1/2-0dmg L1]*ex
+T31 P0:   [hand] Nick Wilde - Toy Drive Officer (4); Besties, Assemble! (1i)
+T31 P0: quests with Fangmeyer - Icy Officer (+2, now 21)
+T31 P0: GAME OVER: P0 wins

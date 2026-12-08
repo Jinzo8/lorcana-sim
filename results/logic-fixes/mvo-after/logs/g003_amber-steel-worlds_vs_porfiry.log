@@ -1,0 +1,214 @@
+# P0 = Megatron (amber-steel-worlds), P1 = Optimus (porfiry), first = megatron
+T0 P0: P0 mulligans 2
+T0 P0: P1 mulligans 4
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Thomas - Wide-Eyed Recruit (1i); Grandmother Willow - Ancient Advisor (2); Thomas - Wide-Eyed Recruit (1i); Mickey Mouse - Best in Town (1i); Mickey Mouse - Best in Town (1i); Mickey Mouse - Best in Town (1i); Nani - Stage Manager (3i)
+T1 P0: inks Thomas - Wide-Eyed Recruit
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 4
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T2 P1:   [hand] Judy Hopps - Helpful Officer (1i); Higgins - Undercover Officer (1i); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4); Higgins - Undercover Officer (1i); Fauna - Good-Natured Fairy (1i); Judy Hopps - On the Case (3i)
+T2 P1: inks Judy Hopps - Helpful Officer
+T2 P1: plays Higgins - Undercover Officer for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 3
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T3 P0:   [hand] Grandmother Willow - Ancient Advisor (2); Thomas - Wide-Eyed Recruit (1i); Mickey Mouse - Best in Town (1i); Mickey Mouse - Best in Town (1i); Nani - Stage Manager (3i); Lilo & Stitch - Fun-Loving Friends (5i)
+T3 P0: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Thomas - Wide-Eyed Recruit
+T3 P0: plays Mickey Mouse - Best in Town for 1
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 3, inkable in hand 2
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T4 P1:   [state P0] lore 2, ink 2, hand 3, deck 52
+T4 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T4 P1:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4); Higgins - Undercover Officer (1i); Fauna - Good-Natured Fairy (1i); Judy Hopps - On the Case (3i); Judy Hopps - Always Vigilant (4i)
+T4 P1: inks Fauna - Good-Natured Fairy
+T4 P1: plays Judy Hopps - On the Case for 3
+T4 P1: Higgins - Undercover Officer challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 2
+T5 P0:   [state P0] lore 2, ink 2, hand 4, deck 51
+T5 P0:   [board P0] Mickey Mouse - Best in Town [0/4-2dmg L2]; Mickey Mouse - Best in Town [0/4-0dmg L2]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T5 P0:   [state P1] lore 0, ink 2, hand 5, deck 51
+T5 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]
+T5 P0:   [hand] Grandmother Willow - Ancient Advisor (2); Nani - Stage Manager (3i); Lilo & Stitch - Fun-Loving Friends (5i); Stitch - Protector of Frogs (1i)
+T5 P0: inks Stitch - Protector of Frogs
+T5 P0: plays Grandmother Willow - Ancient Advisor for 2
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T5 P0: plays Nani - Stage Manager for 2
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 6)
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 8)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 2, inkable in hand 2
+T6 P1:   [state P1] lore 0, ink 2, hand 6, deck 50
+T6 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]
+T6 P1:   [state P0] lore 8, ink 3, hand 2, deck 50
+T6 P1:   [board P0] Mickey Mouse - Best in Town [0/4-2dmg L2]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]
+T6 P1:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4); Higgins - Undercover Officer (1i); Judy Hopps - Always Vigilant (4i); The Horseman Strikes! (3i)
+T6 P1: inks Higgins - Undercover Officer
+T6 P1: Judy Hopps - On the Case challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T6 P1: Mickey Mouse - Best in Town is banished
+T6 P1: Higgins - Undercover Officer challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T6 P1: Mickey Mouse - Best in Town is banished
+T6 P1: plays Nick Wilde - Toy Drive Officer for 4
+T6 P1: plays Judy Hopps - Day Camp Instructor for 2
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 2
+T7 P0:   [state P0] lore 8, ink 3, hand 3, deck 49
+T7 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 4, hand 4, deck 48
+T7 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T7 P0:   [hand] Lilo & Stitch - Fun-Loving Friends (5i); Toulouse - Rough and Tumble (2i); Dale - Ready for His Shot (4i)
+T7 P0: plays Dale - Ready for His Shot for 3
+T7 P0: Nani - Stage Manager challenges Judy Hopps - On the Case: deals 3, takes 4
+T7 P0: Nani - Stage Manager is banished
+T7 P0: Judy Hopps - On the Case is banished
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 11)
+T7 P0: inks Toulouse - Rough and Tumble
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 4/4, inked=True, hand 1, inkable in hand 1
+T8 P1:   [state P1] lore 0, ink 4, hand 5, deck 47
+T8 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T8 P1:   [state P0] lore 11, ink 4, hand 1, deck 49
+T8 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Dale - Ready for His Shot [0/4-0dmg L2]
+T8 P1:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - Always Vigilant (4i); The Horseman Strikes! (3i); Fangmeyer - Icy Officer (5); Elisa Maza - Hardworking Detective (4i)
+T8 P1: inks The Horseman Strikes!
+T8 P1: Nick Wilde - Toy Drive Officer challenges Grandmother Willow - Ancient Advisor: deals 2, takes 2
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T8 P1: plays Fangmeyer - Icy Officer for 5
+T8 P1:   returns Judy Hopps - On the Case to hand
+T8 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 1)
+T8 P1: Higgins - Undercover Officer challenges Mickey Mouse - Best in Town: deals 4, takes 4
+T8 P1: Mickey Mouse - Best in Town is banished
+T8 P1: Higgins - Undercover Officer is banished
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 1/5, inked=True, hand 4, inkable in hand 3
+T9 P0:   [state P0] lore 11, ink 4, hand 2, deck 48
+T9 P0:   [board P0] Dale - Ready for His Shot [0/4-0dmg L2]
+T9 P0:   [state P1] lore 1, ink 5, hand 4, deck 47
+T9 P0:   [board P1] Nick Wilde - Toy Drive Officer [2/4-2dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T9 P0:   [hand] Lilo & Stitch - Fun-Loving Friends (5i); Lilo & Stitch - Fun-Loving Friends (5i)
+T9 P0: Dale - Ready for His Shot challenges Nick Wilde - Toy Drive Officer: deals 4, takes 2
+T9 P0: Nick Wilde - Toy Drive Officer is banished
+T9 P0: inks Lilo & Stitch - Fun-Loving Friends
+T9 P0: plays Lilo & Stitch - Fun-Loving Friends for 5
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 4/5, inked=True, hand 0, inkable in hand 0
+T10 P1:   [state P1] lore 1, ink 5, hand 5, deck 46
+T10 P1:   [board P1] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T10 P1:   [state P0] lore 11, ink 5, hand 0, deck 48
+T10 P1:   [board P0] Dale - Ready for His Shot [0/4-2dmg L2]*ex; Lilo & Stitch - Fun-Loving Friends [3/5-0dmg L3]
+T10 P1:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - Always Vigilant (4i); Elisa Maza - Hardworking Detective (4i); Judy Hopps - On the Case (3i); Nick Wilde - Providing Backup (2i)
+T10 P1: plays Nick Wilde - Toy Drive Officer for 4
+T10 P1: inks Nick Wilde - Providing Backup
+T10 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 2)
+T10 P1: shifts Judy Hopps - Always Vigilant onto Judy Hopps - Day Camp Instructor for 2
+T10 P1: Lilo & Stitch - Fun-Loving Friends is banished
+T10 P1: Fangmeyer - Icy Officer challenges Dale - Ready for His Shot: deals 4, takes 4
+T10 P1: Dale - Ready for His Shot is banished
+T10 P1: Fangmeyer - Icy Officer is banished
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 1/6, inked=True, hand 2, inkable in hand 2
+T11 P0:   [state P0] lore 11, ink 5, hand 1, deck 47
+T11 P0:   [board P0] 
+T11 P0:   [state P1] lore 2, ink 6, hand 3, deck 45
+T11 P0:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T11 P0:   [hand] Mickey Mouse - Amber Champion (4i)
+T11 P0: plays Mickey Mouse - Amber Champion for 4
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 5/5, inked=False, hand 0, inkable in hand 0
+T12 P1:   [state P1] lore 2, ink 6, hand 4, deck 44
+T12 P1:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T12 P1:   [state P0] lore 11, ink 5, hand 0, deck 47
+T12 P1:   [board P0] Mickey Mouse - Amber Champion [2/5-0dmg L1]
+T12 P1:   [hand] Elisa Maza - Hardworking Detective (4i); Judy Hopps - On the Case (3i); Eilonwy - Princess of Llyr (1i); Pluto - Friendly Pooch (1)
+T12 P1: inks Eilonwy - Princess of Llyr
+T12 P1: plays Pluto - Friendly Pooch for 1
+T12 P1: plays Elisa Maza - Hardworking Detective for 4
+T12 P1: plays Judy Hopps - On the Case for 3
+T12 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 3)
+T12 P1: quests with Judy Hopps - Always Vigilant (+1, now 4)
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 0/7, inked=True, hand 0, inkable in hand 0
+T13 P0:   [state P0] lore 11, ink 5, hand 1, deck 46
+T13 P0:   [board P0] Mickey Mouse - Amber Champion [2/5-0dmg L1]
+T13 P0:   [state P1] lore 4, ink 7, hand 1, deck 43
+T13 P0:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]
+T13 P0:   [hand] Pudge - Controls the Weather (2i)
+T13 P0: plays Pudge - Controls the Weather for 2
+T13 P0: quests with Mickey Mouse - Amber Champion (+1, now 12)
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 7/5, inked=False, hand 0, inkable in hand 0
+T14 P1:   [state P1] lore 4, ink 7, hand 2, deck 42
+T14 P1:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]
+T14 P1:   [state P0] lore 12, ink 5, hand 0, deck 46
+T14 P1:   [board P0] Mickey Mouse - Amber Champion [2/5-0dmg L1]*ex; Pudge - Controls the Weather [1/5-0dmg L1]
+T14 P1:   [hand] Judy Hopps - Helpful Officer (1i); Gaston - Superior Archer (5i)
+T14 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 5)
+T14 P1: Judy Hopps - Always Vigilant challenges Mickey Mouse - Amber Champion: deals 6, takes 2
+T14 P1: Mickey Mouse - Amber Champion is banished
+T14 P1: plays Judy Hopps - Helpful Officer for 1
+T14 P1: quests with Pluto - Friendly Pooch (+1, now 6)
+T14 P1: plays Gaston - Superior Archer for 5
+T14 P1: quests with Judy Hopps - On the Case (+1, now 7)
+T14 P1: quests with Elisa Maza - Hardworking Detective (+1, now 8)
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 1/7, inked=False, hand 0, inkable in hand 0
+T15 P0:   [state P0] lore 12, ink 5, hand 1, deck 45
+T15 P0:   [board P0] Pudge - Controls the Weather [1/3-0dmg L1]
+T15 P0:   [state P1] lore 8, ink 7, hand 1, deck 41
+T15 P0:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]*ex; Judy Hopps - On the Case [4/3-0dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]
+T15 P0:   [hand] Clawhauser - Safety Officer (3i)
+T15 P0: Pudge - Controls the Weather challenges Judy Hopps - On the Case: deals 1, takes 4
+T15 P0: Pudge - Controls the Weather is banished
+T15 P0: inks Clawhauser - Safety Officer
+T15 P0:   [left] 
+T15 P0:   [end] unspent ink 10/6, inked=True, hand 0, inkable in hand 0
+T16 P1:   [state P1] lore 8, ink 7, hand 2, deck 40
+T16 P1:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - On the Case [4/3-1dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]
+T16 P1:   [state P0] lore 12, ink 6, hand 0, deck 45
+T16 P1:   [board P0] 
+T16 P1:   [hand] Daisy Duck - Ghost Finder (2i); Hamm - Piggy Bank (2i)
+T16 P1: quests with Pluto - Friendly Pooch (+1, now 9)
+T16 P1: plays Hamm - Piggy Bank for 2
+T16 P1: plays Daisy Duck - Ghost Finder for 2
+T16 P1: quests with Gaston - Superior Archer (+1, now 10)
+T16 P1: quests with Judy Hopps - Helpful Officer (+1, now 11)
+T16 P1: quests with Judy Hopps - On the Case (+1, now 12)
+T16 P1: quests with Elisa Maza - Hardworking Detective (+1, now 13)
+T16 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 14)
+T16 P1: quests with Judy Hopps - Always Vigilant (+1, now 15)
+T16 P1:   [left] 
+T16 P1:   [end] unspent ink 3/7, inked=False, hand 0, inkable in hand 0
+T17 P0:   [state P0] lore 12, ink 6, hand 1, deck 44
+T17 P0:   [board P0] 
+T17 P0:   [state P1] lore 15, ink 7, hand 1, deck 39
+T17 P0:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]*ex; Judy Hopps - On the Case [4/3-1dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex; Hamm - Piggy Bank [2/3-0dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
+T17 P0:   [hand] Lilo & Stitch - Fun-Loving Friends (5i)
+T17 P0:   [left] ink:Lilo & Stitch - Fun-Loving Friends; play:Lilo & Stitch - Fun-Loving Friends
+T17 P0:   [end] unspent ink 10/6, inked=False, hand 1, inkable in hand 1
+T18 P1:   [state P1] lore 15, ink 7, hand 2, deck 38
+T18 P1:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - On the Case [4/3-1dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]; Hamm - Piggy Bank [2/3-0dmg L1]; Daisy Duck - Ghost Finder [2/3-0dmg L1]
+T18 P1:   [state P0] lore 12, ink 6, hand 1, deck 44
+T18 P1:   [board P0] 
+T18 P1:   [hand] Fauna - Good-Natured Fairy (1i); Daisy Duck - Ghost Finder (2i)
+T18 P1: quests with Judy Hopps - Always Vigilant (+1, now 16)
+T18 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 17)
+T18 P1: quests with Pluto - Friendly Pooch (+1, now 18)
+T18 P1: quests with Elisa Maza - Hardworking Detective (+1, now 19)
+T18 P1: quests with Judy Hopps - On the Case (+1, now 20)
+T18 P1: GAME OVER: P1 wins

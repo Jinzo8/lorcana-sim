@@ -1,0 +1,217 @@
+# P0 = Megatron (emerald-ruby-worlds), P1 = Optimus (detectives-worlds), first = megatron
+T0 P0: P0 mulligans 4
+T0 P0: P1 mulligans 3
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Strike a Good Match (2i); Olaf - Snowman of Action (9i); Inner Strength (1i); The Torn Corner (3i); Prince Phillip - Vanquisher of Foes (9i); Lyle Tiberius Rourke - Adventurer for Hire (2i); Rivera Family Photo (1i)
+T1 P0: inks Strike a Good Match
+T1 P0: plays Rivera Family Photo for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 5
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Rivera Family Photo (item)
+T2 P1:   [hand] Mowgli - Man Cub (2i); Darkwing Duck - Drake Mallard (2i); Priscilla - Efficient Clerk (3i); Belle - Snowfield Strategist (4i); Darkwing Duck - Drake Mallard (2i); Nick Wilde - Providing Backup (2i); Gaston - Superior Archer (5i); Elisa Maza - Hardworking Detective (4i)
+T2 P1: inks Gaston - Superior Archer
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 1/1, inked=True, hand 7, inkable in hand 7
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Rivera Family Photo (item)
+T3 P0:   [state P1] lore 0, ink 1, hand 7, deck 52
+T3 P0:   [board P1] 
+T3 P0:   [hand] Olaf - Snowman of Action (9i); Inner Strength (1i); The Torn Corner (3i); Prince Phillip - Vanquisher of Foes (9i); Lyle Tiberius Rourke - Adventurer for Hire (2i); Roller Bob - Sid's Toy (3i)
+T3 P0: inks The Torn Corner
+T3 P0: plays Lyle Tiberius Rourke - Adventurer for Hire for 2
+T3 P0:   Lyle Tiberius Rourke - Adventurer for Hire: EYE FOR VALUE
+T3 P0:   P0 discards Inner Strength
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 4, inkable in hand 4
+T4 P1:   [state P1] lore 0, ink 1, hand 8, deck 51
+T4 P1:   [board P1] 
+T4 P1:   [state P0] lore 0, ink 2, hand 4, deck 51
+T4 P1:   [board P0] Rivera Family Photo (item); Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T4 P1:   [hand] Mowgli - Man Cub (2i); Darkwing Duck - Drake Mallard (2i); Priscilla - Efficient Clerk (3i); Belle - Snowfield Strategist (4i); Darkwing Duck - Drake Mallard (2i); Nick Wilde - Providing Backup (2i); Elisa Maza - Hardworking Detective (4i); Besties, Assemble! (1i)
+T4 P1: plays Besties, Assemble! for 1
+T4 P1: inks Mowgli - Man Cub
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 1/2, inked=True, hand 7, inkable in hand 7
+T5 P0:   [state P0] lore 0, ink 2, hand 5, deck 50
+T5 P0:   [board P0] Rivera Family Photo (item); Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 7, deck 50
+T5 P0:   [board P1] 
+T5 P0:   [hand] Olaf - Snowman of Action (9i); Prince Phillip - Vanquisher of Foes (9i); Roller Bob - Sid's Toy (3i); Malicious, Mean, and Scary (3i); Malicious, Mean, and Scary (3i)
+T5 P0: quests with Lyle Tiberius Rourke - Adventurer for Hire (+1, now 1)
+T5 P0: inks Prince Phillip - Vanquisher of Foes
+T5 P0: plays Roller Bob - Sid's Toy for 3
+T5 P0:   Roller Bob - Sid's Toy: TIME TO MOVE
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/3, inked=True, hand 3, inkable in hand 3
+T6 P1:   [state P1] lore 0, ink 2, hand 8, deck 49
+T6 P1:   [board P1] 
+T6 P1:   [state P0] lore 1, ink 3, hand 3, deck 50
+T6 P1:   [board P0] Rivera Family Photo (item); Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]
+T6 P1:   [hand] Darkwing Duck - Drake Mallard (2i); Priscilla - Efficient Clerk (3i); Belle - Snowfield Strategist (4i); Darkwing Duck - Drake Mallard (2i); Nick Wilde - Providing Backup (2i); Elisa Maza - Hardworking Detective (4i); Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i)
+T6 P1: inks Darkwing Duck - Drake Mallard
+T6 P1: plays Nick Wilde - Providing Backup for 2
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 1/3, inked=True, hand 6, inkable in hand 6
+T7 P0:   [state P0] lore 1, ink 3, hand 4, deck 49
+T7 P0:   [board P0] Rivera Family Photo (item); Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; Roller Bob - Sid's Toy [4/3-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 6, deck 49
+T7 P0:   [board P1] Nick Wilde - Providing Backup [3/2-0dmg L1]
+T7 P0:   [hand] Olaf - Snowman of Action (9i); Malicious, Mean, and Scary (3i); Malicious, Mean, and Scary (3i); Prince Phillip - Vanquisher of Foes (9i)
+T7 P0: quests with Roller Bob - Sid's Toy (+1, now 2)
+T7 P0: Rivera Family Photo: Honor the Past
+T7 P0:   Rivera Family Photo: Honor the Past
+T7 P0: inks Prince Phillip - Vanquisher of Foes
+T7 P0: quests with Lyle Tiberius Rourke - Adventurer for Hire (+1, now 3)
+T7 P0:   [left] play:Malicious, Mean, and Scary
+T7 P0:   [end] unspent ink 3/4, inked=True, hand 3, inkable in hand 3
+T8 P1:   [state P1] lore 0, ink 3, hand 7, deck 48
+T8 P1:   [board P1] Nick Wilde - Providing Backup [3/2-0dmg L1]
+T8 P1:   [state P0] lore 3, ink 4, hand 3, deck 49
+T8 P1:   [board P0] Rivera Family Photo (item)*ex; Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]*ex
+T8 P1:   [hand] Priscilla - Efficient Clerk (3i); Belle - Snowfield Strategist (4i); Darkwing Duck - Drake Mallard (2i); Elisa Maza - Hardworking Detective (4i); Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - Day Camp Instructor (2)
+T8 P1: inks Darkwing Duck - Drake Mallard
+T8 P1: plays Belle - Snowfield Strategist for 4
+T8 P1: Nick Wilde - Providing Backup challenges Roller Bob - Sid's Toy: deals 3, takes 4
+T8 P1: Roller Bob - Sid's Toy is banished
+T8 P1: Nick Wilde - Providing Backup is banished
+T8 P1:   Belle - Snowfield Strategist: WINTER STOCKPILE
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/5, inked=True, hand 5, inkable in hand 4
+T9 P0:   [state P0] lore 3, ink 4, hand 4, deck 48
+T9 P0:   [board P0] Rivera Family Photo (item); Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T9 P0:   [state P1] lore 0, ink 5, hand 5, deck 48
+T9 P0:   [board P1] Belle - Snowfield Strategist [2/3-0dmg L2]
+T9 P0:   [hand] Olaf - Snowman of Action (9i); Malicious, Mean, and Scary (3i); Malicious, Mean, and Scary (3i); Malicious, Mean, and Scary (3i)
+T9 P0: quests with Lyle Tiberius Rourke - Adventurer for Hire (+1, now 4)
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0:   [left] play:Malicious, Mean, and Scary
+T9 P0:   [end] unspent ink 5/5, inked=True, hand 3, inkable in hand 3
+T10 P1:   [state P1] lore 0, ink 5, hand 6, deck 47
+T10 P1:   [board P1] Belle - Snowfield Strategist [2/3-0dmg L2]
+T10 P1:   [state P0] lore 4, ink 5, hand 3, deck 48
+T10 P1:   [board P0] Rivera Family Photo (item); Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex
+T10 P1:   [hand] Priscilla - Efficient Clerk (3i); Elisa Maza - Hardworking Detective (4i); Priscilla - Efficient Clerk (3i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4)
+T10 P1: inks Judy Hopps - Uncovering Clues
+T10 P1: Belle - Snowfield Strategist challenges Lyle Tiberius Rourke - Adventurer for Hire: deals 2, takes 2
+T10 P1: Lyle Tiberius Rourke - Adventurer for Hire is banished
+T10 P1: plays Priscilla - Efficient Clerk for 3
+T10 P1: plays Priscilla - Efficient Clerk for 3
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 0/6, inked=True, hand 3, inkable in hand 1
+T11 P0:   [state P0] lore 4, ink 5, hand 4, deck 47
+T11 P0:   [board P0] Rivera Family Photo (item)
+T11 P0:   [state P1] lore 0, ink 6, hand 3, deck 47
+T11 P0:   [board P1] Belle - Snowfield Strategist [2/3-2dmg L2]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex; Priscilla - Efficient Clerk [0/4-0dmg L2]*ex
+T11 P0:   [hand] Olaf - Snowman of Action (9i); Malicious, Mean, and Scary (3i); Malicious, Mean, and Scary (3i); Improvise (1i)
+T11 P0: Rivera Family Photo: Honor the Past
+T11 P0:   Rivera Family Photo: Honor the Past
+T11 P0: inks Malicious, Mean, and Scary
+T11 P0: plays Improvise for 1
+T11 P0:   Improvise: effect
+T11 P0: plays Malicious, Mean, and Scary for 3
+T11 P0: Belle - Snowfield Strategist is banished
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 1/6, inked=True, hand 2, inkable in hand 2
+T12 P1:   [state P1] lore 0, ink 6, hand 4, deck 46
+T12 P1:   [board P1] Priscilla - Efficient Clerk [0/4-1dmg L2]; Priscilla - Efficient Clerk [0/4-1dmg L2]
+T12 P1:   [state P0] lore 4, ink 6, hand 2, deck 44
+T12 P1:   [board P0] Rivera Family Photo (item)*ex
+T12 P1:   [hand] Elisa Maza - Hardworking Detective (4i); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4)
+T12 P1: inks Elisa Maza - Hardworking Detective
+T12 P1: quests with Priscilla - Efficient Clerk (+2, now 2)
+T12 P1:   Priscilla - Efficient Clerk: Filing System
+T12 P1: plays Judy Hopps - Day Camp Instructor for 2
+T12 P1: plays Fangmeyer - Icy Officer for 5
+T12 P1: quests with Priscilla - Efficient Clerk (+2, now 4)
+T12 P1:   Priscilla - Efficient Clerk: Filing System
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 0/9, inked=True, hand 3, inkable in hand 0
+T13 P0:   [state P0] lore 4, ink 6, hand 3, deck 43
+T13 P0:   [board P0] Rivera Family Photo (item)
+T13 P0:   [state P1] lore 4, ink 9, hand 3, deck 42
+T13 P0:   [board P1] Priscilla - Efficient Clerk [0/4-1dmg L2]*ex; Priscilla - Efficient Clerk [0/4-1dmg L2]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T13 P0:   [hand] Olaf - Snowman of Action (9i); Olaf - Snowman of Action (9i); The Torn Corner (3i)
+T13 P0: inks The Torn Corner
+T13 P0: Rivera Family Photo: Honor the Past
+T13 P0:   Rivera Family Photo: Honor the Past
+T13 P0: plays Olaf - Snowman of Action for 4
+T13 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 2/7, inked=True, hand 1, inkable in hand 1
+T14 P1:   [state P1] lore 2, ink 9, hand 4, deck 41
+T14 P1:   [board P1] Priscilla - Efficient Clerk [0/4-1dmg L2]; Priscilla - Efficient Clerk [0/4-1dmg L2]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T14 P1:   [state P0] lore 4, ink 7, hand 1, deck 41
+T14 P1:   [board P0] Rivera Family Photo (item)*ex; Olaf - Snowman of Action [4/4-0dmg L2]
+T14 P1:   [hand] Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4); Fangmeyer - Icy Officer (5); Judy Hopps - Uncovering Clues (4i)
+T14 P1: plays Nick Wilde - Toy Drive Officer for 4
+T14 P1: plays Fangmeyer - Icy Officer for 5
+T14 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 3)
+T14 P1: quests with Priscilla - Efficient Clerk (+2, now 5)
+T14 P1:   Priscilla - Efficient Clerk: Filing System
+T14 P1: quests with Priscilla - Efficient Clerk (+2, now 7)
+T14 P1:   Priscilla - Efficient Clerk: Filing System
+T14 P1: quests with Fangmeyer - Icy Officer (+2, now 9)
+T14 P1:   [left] ink:Judy Hopps - On the Case; ink:Judy Hopps - Uncovering Clues
+T14 P1:   [end] unspent ink 0/11, inked=False, hand 4, inkable in hand 3
+T15 P0:   [state P0] lore 4, ink 7, hand 2, deck 40
+T15 P0:   [board P0] Rivera Family Photo (item); Olaf - Snowman of Action [4/4-0dmg L2]
+T15 P0:   [state P1] lore 9, ink 11, hand 5, deck 36
+T15 P0:   [board P1] Priscilla - Efficient Clerk [0/4-1dmg L2]*ex; Priscilla - Efficient Clerk [0/4-1dmg L2]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T15 P0:   [hand] Olaf - Snowman of Action (9i); Another Tale to Spin (2i)
+T15 P0: Rivera Family Photo: Honor the Past
+T15 P0:   Rivera Family Photo: Honor the Past
+T15 P0: plays Olaf - Snowman of Action for 4
+T15 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T15 P0: Olaf - Snowman of Action challenges Judy Hopps - Day Camp Instructor: deals 4, takes 2
+T15 P0: Judy Hopps - Day Camp Instructor is banished
+T15 P0: inks Another Tale to Spin
+T15 P0:   [left] 
+T15 P0:   [end] unspent ink 3/8, inked=True, hand 0, inkable in hand 0
+T16 P1:   [state P1] lore 7, ink 11, hand 6, deck 35
+T16 P1:   [board P1] Priscilla - Efficient Clerk [0/4-1dmg L2]; Priscilla - Efficient Clerk [0/4-1dmg L2]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]
+T16 P1:   [state P0] lore 4, ink 8, hand 0, deck 40
+T16 P1:   [board P0] Rivera Family Photo (item)*ex; Olaf - Snowman of Action [4/4-2dmg L2]*ex; Olaf - Snowman of Action [4/4-0dmg L2]
+T16 P1:   [hand] Nick Wilde - Toy Drive Officer (4); Judy Hopps - Uncovering Clues (4i); Judy Hopps - On the Case (3i); Judy Hopps - On the Case (3i); Judy Hopps - Always Vigilant (4i); Judy Hopps - Helpful Officer (1i)
+T16 P1: Fangmeyer - Icy Officer challenges Olaf - Snowman of Action: deals 4, takes 4
+T16 P1: Olaf - Snowman of Action is banished
+T16 P1: Fangmeyer - Icy Officer is banished
+T16 P1: plays Nick Wilde - Toy Drive Officer for 4
+T16 P1: plays Judy Hopps - On the Case for 3
+T16 P1: plays Judy Hopps - Uncovering Clues for 4
+T16 P1: quests with Priscilla - Efficient Clerk (+2, now 9)
+T16 P1:   Priscilla - Efficient Clerk: Filing System
+T16 P1: quests with Priscilla - Efficient Clerk (+2, now 11)
+T16 P1:   Priscilla - Efficient Clerk: Filing System
+T16 P1: quests with Fangmeyer - Icy Officer (+2, now 13)
+T16 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 14)
+T16 P1:   [left] ink:Judy Hopps - Always Vigilant; ink:Judy Hopps - Helpful Officer; ink:Judy Hopps - On the Case; ink:Priscilla - Efficient Clerk
+T16 P1:   [end] unspent ink 0/13, inked=False, hand 6, inkable in hand 5
+T17 P0:   [state P0] lore 4, ink 8, hand 1, deck 39
+T17 P0:   [board P0] Rivera Family Photo (item); Olaf - Snowman of Action [4/4-0dmg L2]
+T17 P0:   [state P1] lore 14, ink 13, hand 8, deck 28
+T17 P0:   [board P1] Priscilla - Efficient Clerk [0/4-1dmg L2]*ex; Priscilla - Efficient Clerk [0/4-1dmg L2]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T17 P0:   [hand] Inner Strength (1i)
+T17 P0: inks Inner Strength
+T17 P0: Olaf - Snowman of Action challenges Priscilla - Efficient Clerk: deals 4, takes 0
+T17 P0: Priscilla - Efficient Clerk is banished
+T17 P0: Rivera Family Photo: Honor the Past
+T17 P0:   Rivera Family Photo: Honor the Past
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 8/9, inked=True, hand 0, inkable in hand 0
+T18 P1:   [state P1] lore 14, ink 13, hand 9, deck 27
+T18 P1:   [board P1] Priscilla - Efficient Clerk [0/4-1dmg L2]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - On the Case [4/3-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T18 P1:   [state P0] lore 4, ink 9, hand 0, deck 37
+T18 P1:   [board P0] Rivera Family Photo (item)*ex; Olaf - Snowman of Action [4/4-0dmg L2]*ex
+T18 P1:   [hand] Judy Hopps - On the Case (3i); Judy Hopps - Always Vigilant (4i); Judy Hopps - Helpful Officer (1i); Judy Hopps - Always Vigilant (4i); Nick Wilde - Toy Drive Officer (4); Priscilla - Efficient Clerk (3i); Nick Wilde - Providing Backup (2i); Judy Hopps - Lead Detective (6i); Mickey Mouse - Expedition Leader (4i)
+T18 P1: quests with Priscilla - Efficient Clerk (+2, now 16)
+T18 P1:   Priscilla - Efficient Clerk: Filing System
+T18 P1: quests with Fangmeyer - Icy Officer (+2, now 18)
+T18 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 19)
+T18 P1: quests with Nick Wilde - Toy Drive Officer (+1, now 20)
+T18 P1: GAME OVER: P1 wins

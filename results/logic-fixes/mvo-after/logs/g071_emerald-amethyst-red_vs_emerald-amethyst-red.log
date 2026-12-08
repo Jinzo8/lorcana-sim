@@ -1,0 +1,324 @@
+# P0 = Megatron (emerald-amethyst-red), P1 = Optimus (emerald-amethyst-red), first = megatron
+T0 P0: P0 mulligans 5
+T0 P0: P1 mulligans 5
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Luisa Madrigal - Confident Climber (5i); Aladdin - Doing His Part (2i); Retro Evolution Device (3i); Luisa Madrigal - Confident Climber (5i); Milo Thatch - Getting His Hands Dirty (7i); Aladdin - Doing His Part (2i); Junior Woodchuck Guidebook (2i)
+T1 P0: inks Retro Evolution Device
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 1/1, inked=True, hand 6, inkable in hand 6
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 6, deck 53
+T2 P1:   [board P0] 
+T2 P1:   [hand] Tod - Clever Fox (3i); Aladdin - Doing His Part (2i); Creative Inspiration (7i); Malicious, Mean, and Scary (3i); Creative Inspiration (7i); Elsa - Exploring the Unknown (3i); Hades - Looking for a Deal (5i); Retro Evolution Device (3i)
+T2 P1: inks Creative Inspiration
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 1/1, inked=True, hand 7, inkable in hand 7
+T3 P0:   [state P0] lore 0, ink 1, hand 7, deck 52
+T3 P0:   [board P0] 
+T3 P0:   [state P1] lore 0, ink 1, hand 7, deck 52
+T3 P0:   [board P1] 
+T3 P0:   [hand] Luisa Madrigal - Confident Climber (5i); Aladdin - Doing His Part (2i); Luisa Madrigal - Confident Climber (5i); Milo Thatch - Getting His Hands Dirty (7i); Aladdin - Doing His Part (2i); Junior Woodchuck Guidebook (2i); Elsa - Exploring the Unknown (3i)
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Aladdin - Doing His Part for 2
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 5
+T4 P1:   [state P1] lore 0, ink 1, hand 8, deck 51
+T4 P1:   [board P1] 
+T4 P1:   [state P0] lore 0, ink 2, hand 5, deck 52
+T4 P1:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]
+T4 P1:   [hand] Tod - Clever Fox (3i); Aladdin - Doing His Part (2i); Malicious, Mean, and Scary (3i); Creative Inspiration (7i); Elsa - Exploring the Unknown (3i); Hades - Looking for a Deal (5i); Retro Evolution Device (3i); Piercing Attack (2i)
+T4 P1: inks Creative Inspiration
+T4 P1: plays Aladdin - Doing His Part for 2
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 6, inkable in hand 6
+T5 P0:   [state P0] lore 0, ink 2, hand 6, deck 51
+T5 P0:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 6, deck 51
+T5 P0:   [board P1] Aladdin - Doing His Part [3/2-0dmg L1]
+T5 P0:   [hand] Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Milo Thatch - Getting His Hands Dirty (7i); Aladdin - Doing His Part (2i); Elsa - Exploring the Unknown (3i); Piercing Attack (2i)
+T5 P0: inks Milo Thatch - Getting His Hands Dirty
+T5 P0: plays Piercing Attack for 2
+T5 P0:   Piercing Attack: Piercing Attack
+T5 P0: Aladdin - Doing His Part is banished
+T5 P0: quests with Aladdin - Doing His Part (+1, now 1)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 1/3, inked=True, hand 4, inkable in hand 4
+T6 P1:   [state P1] lore 0, ink 2, hand 7, deck 50
+T6 P1:   [board P1] 
+T6 P1:   [state P0] lore 1, ink 3, hand 4, deck 51
+T6 P1:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]*ex
+T6 P1:   [hand] Tod - Clever Fox (3i); Malicious, Mean, and Scary (3i); Elsa - Exploring the Unknown (3i); Hades - Looking for a Deal (5i); Retro Evolution Device (3i); Piercing Attack (2i); Elsa - Exploring the Unknown (3i)
+T6 P1: inks Piercing Attack
+T6 P1: plays Elsa - Exploring the Unknown for 3
+T6 P1:   Elsa - Exploring the Unknown: CLOSER LOOK
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 6, inkable in hand 6
+T7 P0:   [state P0] lore 1, ink 3, hand 5, deck 50
+T7 P0:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 6, deck 49
+T7 P0:   [board P1] Elsa - Exploring the Unknown [1/3-0dmg L1]
+T7 P0:   [hand] Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Aladdin - Doing His Part (2i); Elsa - Exploring the Unknown (3i); Tod - Clever Fox (3i)
+T7 P0: plays Elsa - Exploring the Unknown for 3
+T7 P0:   Elsa - Exploring the Unknown: CLOSER LOOK
+T7 P0: quests with Aladdin - Doing His Part (+1, now 2)
+T7 P0: inks Tod - Clever Fox
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 1/4, inked=True, hand 4, inkable in hand 4
+T8 P1:   [state P1] lore 0, ink 3, hand 7, deck 48
+T8 P1:   [board P1] Elsa - Exploring the Unknown [1/3-0dmg L1]
+T8 P1:   [state P0] lore 2, ink 4, hand 4, deck 49
+T8 P1:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]*ex; Elsa - Exploring the Unknown [1/3-0dmg L1]
+T8 P1:   [hand] Tod - Clever Fox (3i); Malicious, Mean, and Scary (3i); Hades - Looking for a Deal (5i); Retro Evolution Device (3i); Elsa - Exploring the Unknown (3i); Malicious, Mean, and Scary (3i); Malicious, Mean, and Scary (3i)
+T8 P1: inks Malicious, Mean, and Scary
+T8 P1: plays Retro Evolution Device for 3
+T8 P1: quests with Elsa - Exploring the Unknown (+1, now 1)
+T8 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T8 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T8 P1: Elsa - Exploring the Unknown is banished
+T8 P1:   P1 plays Hades - Looking for a Deal for free
+T8 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T8 P1:   P0 puts Aladdin - Doing His Part on the bottom of their deck
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/4, inked=True, hand 4, inkable in hand 4
+T9 P0:   [state P0] lore 2, ink 4, hand 5, deck 49
+T9 P0:   [board P0] Elsa - Exploring the Unknown [1/3-0dmg L1]
+T9 P0:   [state P1] lore 1, ink 4, hand 4, deck 48
+T9 P0:   [board P1] Retro Evolution Device (item)*ex; Hades - Looking for a Deal [3/4-0dmg L1]
+T9 P0:   [hand] Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Aladdin - Doing His Part (2i); Tod - Clever Fox (3i); Tod - Clever Fox (3i)
+T9 P0: inks Luisa Madrigal - Confident Climber
+T9 P0: plays Luisa Madrigal - Confident Climber for 5
+T9 P0:   [left] quest:Elsa - Exploring the Unknown
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 3
+T10 P1:   [state P1] lore 1, ink 4, hand 5, deck 47
+T10 P1:   [board P1] Retro Evolution Device (item); Hades - Looking for a Deal [3/4-0dmg L1]
+T10 P1:   [state P0] lore 2, ink 5, hand 3, deck 49
+T10 P1:   [board P0] Elsa - Exploring the Unknown [1/3-0dmg L1]; Luisa Madrigal - Confident Climber [6/4-0dmg L1]
+T10 P1:   [hand] Tod - Clever Fox (3i); Elsa - Exploring the Unknown (3i); Malicious, Mean, and Scary (3i); Malicious, Mean, and Scary (3i); Tod - Clever Fox (3i)
+T10 P1: inks Malicious, Mean, and Scary
+T10 P1: plays Tod - Clever Fox for 3
+T10 P1:   discards Piercing Attack
+T10 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T10 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T10 P1: Tod - Clever Fox is banished
+T10 P1:   P1 plays Hades - Looking for a Deal for free
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:   P0 puts Luisa Madrigal - Confident Climber on the bottom of their deck
+T10 P1: quests with Hades - Looking for a Deal (+1, now 2)
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 1/5, inked=True, hand 3, inkable in hand 3
+T11 P0:   [state P0] lore 2, ink 5, hand 4, deck 49
+T11 P0:   [board P0] Elsa - Exploring the Unknown [1/3-0dmg L1]
+T11 P0:   [state P1] lore 2, ink 5, hand 3, deck 45
+T11 P0:   [board P1] Retro Evolution Device (item)*ex; Hades - Looking for a Deal [3/4-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]
+T11 P0:   [hand] Aladdin - Doing His Part (2i); Tod - Clever Fox (3i); Tod - Clever Fox (3i); Piercing Attack (2i)
+T11 P0: inks Piercing Attack
+T11 P0: quests with Elsa - Exploring the Unknown (+1, now 3)
+T11 P0: plays Tod - Clever Fox for 3
+T11 P0:   discards Aladdin - Doing His Part
+T11 P0: plays Tod - Clever Fox for 3
+T11 P0:   discards Luisa Madrigal - Pushing Through
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 0/6, inked=True, hand 3, inkable in hand 2
+T12 P1:   [state P1] lore 2, ink 5, hand 4, deck 44
+T12 P1:   [board P1] Retro Evolution Device (item); Hades - Looking for a Deal [3/4-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]
+T12 P1:   [state P0] lore 3, ink 6, hand 3, deck 45
+T12 P1:   [board P0] Elsa - Exploring the Unknown [1/3-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T12 P1:   [hand] Elsa - Exploring the Unknown (3i); Malicious, Mean, and Scary (3i); Tod - Clever Fox (3i); Hades - Looking for a Deal (5i)
+T12 P1: plays Elsa - Exploring the Unknown for 3
+T12 P1:   Elsa - Exploring the Unknown: CLOSER LOOK
+T12 P1: inks Malicious, Mean, and Scary
+T12 P1: Hades - Looking for a Deal challenges Elsa - Exploring the Unknown: deals 3, takes 1
+T12 P1: Elsa - Exploring the Unknown is banished
+T12 P1: plays Tod - Clever Fox for 3
+T12 P1:   discards Everyone Knows Juanita
+T12 P1: quests with Hades - Looking for a Deal (+1, now 3)
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 0/6, inked=True, hand 3, inkable in hand 2
+T13 P0:   [state P0] lore 3, ink 6, hand 4, deck 44
+T13 P0:   [board P0] Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T13 P0:   [state P1] lore 3, ink 6, hand 3, deck 41
+T13 P0:   [board P1] Retro Evolution Device (item); Hades - Looking for a Deal [3/4-0dmg L1]*ex; Hades - Looking for a Deal [3/4-1dmg L1]*ex; Elsa - Exploring the Unknown [1/3-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T13 P0:   [hand] Aladdin & Genie - Mischievous Pals (5i); Taran - Magically Armed (5); Malicious, Mean, and Scary (3i); Luisa Madrigal - Pushing Through (1i)
+T13 P0: plays Taran - Magically Armed for 5
+T13 P0:   Taran - Magically Armed: WEAKEN THE CAULDRON
+T13 P0: inks Malicious, Mean, and Scary
+T13 P0: plays Luisa Madrigal - Pushing Through for 1
+T13 P0: quests with Tod - Clever Fox (+1, now 4)
+T13 P0: Taran - Magically Armed challenges Hades - Looking for a Deal: deals 5, takes 3
+T13 P0: Hades - Looking for a Deal is banished
+T13 P0: quests with Tod - Clever Fox (+1, now 5)
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 1/7, inked=True, hand 1, inkable in hand 1
+T14 P1:   [state P1] lore 3, ink 6, hand 4, deck 42
+T14 P1:   [board P1] Retro Evolution Device (item); Hades - Looking for a Deal [3/4-0dmg L1]; Elsa - Exploring the Unknown [1/3-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T14 P1:   [state P0] lore 5, ink 7, hand 1, deck 44
+T14 P1:   [board P0] Tod - Clever Fox [1/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Taran - Magically Armed [5/5-3dmg L1]*ex; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T14 P1:   [hand] Hades - Looking for a Deal (5i); Taran - Magically Armed (5); Luisa Madrigal - Pushing Through (1i); Taran - Magically Armed (5)
+T14 P1: inks Luisa Madrigal - Pushing Through
+T14 P1: quests with Tod - Clever Fox (+1, now 4)
+T14 P1: Hades - Looking for a Deal challenges Tod - Clever Fox: deals 3, takes 1
+T14 P1: Tod - Clever Fox is banished
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1:   P0 puts Taran - Magically Armed on the bottom of their deck
+T14 P1: Retro Evolution Device: TURN INTO DINOSAUR
+T14 P1:   Retro Evolution Device: TURN INTO DINOSAUR
+T14 P1: Tod - Clever Fox is banished
+T14 P1:   P1 plays Taran - Magically Armed for free
+T14 P1:   Taran - Magically Armed: WEAKEN THE CAULDRON
+T14 P1: Taran - Magically Armed challenges Tod - Clever Fox: deals 5, takes 1
+T14 P1: Tod - Clever Fox is banished
+T14 P1: quests with Elsa - Exploring the Unknown (+1, now 5)
+T14 P1:   [left] 
+T14 P1:   [end] unspent ink 1/7, inked=True, hand 1, inkable in hand 0
+T15 P0:   [state P0] lore 5, ink 7, hand 2, deck 46
+T15 P0:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T15 P0:   [state P1] lore 5, ink 7, hand 1, deck 42
+T15 P0:   [board P1] Retro Evolution Device (item)*ex; Hades - Looking for a Deal [3/4-1dmg L1]*ex; Elsa - Exploring the Unknown [1/3-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]; Taran - Magically Armed [5/5-1dmg L1]*ex
+T15 P0:   [hand] Aladdin & Genie - Mischievous Pals (5i); Prince Phillip - Vanquisher of Foes (9i)
+T15 P0: plays Aladdin & Genie - Mischievous Pals for 5
+T15 P0:   Aladdin & Genie - Mischievous Pals: SLEIGHT OF HAND
+T15 P0: inks Hades - Looking for a Deal
+T15 P0:   [left] challenge:Luisa Madrigal - Pushing Through; quest:Luisa Madrigal - Pushing Through
+T15 P0:   [end] unspent ink 3/8, inked=True, hand 1, inkable in hand 1
+T16 P1:   [state P1] lore 5, ink 7, hand 2, deck 41
+T16 P1:   [board P1] Retro Evolution Device (item); Hades - Looking for a Deal [3/4-1dmg L1]; Elsa - Exploring the Unknown [1/3-0dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]; Taran - Magically Armed [5/5-1dmg L1]
+T16 P1:   [state P0] lore 5, ink 8, hand 1, deck 45
+T16 P1:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
+T16 P1:   [hand] Taran - Magically Armed (5); Aladdin - Doing His Part (2i)
+T16 P1: plays Taran - Magically Armed for 5
+T16 P1:   Taran - Magically Armed: WEAKEN THE CAULDRON
+T16 P1: plays Aladdin - Doing His Part for 2
+T16 P1: quests with Taran - Magically Armed (+1, now 6)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 7)
+T16 P1: quests with Elsa - Exploring the Unknown (+1, now 8)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 9)
+T16 P1:   [left] 
+T16 P1:   [end] unspent ink 0/7, inked=False, hand 0, inkable in hand 0
+T17 P0:   [state P0] lore 5, ink 8, hand 2, deck 46
+T17 P0:   [board P0] Luisa Madrigal - Pushing Through [0/3-0dmg L1]; Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]
+T17 P0:   [state P1] lore 9, ink 7, hand 0, deck 41
+T17 P0:   [board P1] Retro Evolution Device (item); Hades - Looking for a Deal [3/4-1dmg L1]*ex; Elsa - Exploring the Unknown [1/3-0dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]*ex; Taran - Magically Armed [5/5-1dmg L1]*ex; Taran - Magically Armed [5/5-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T17 P0:   [hand] Prince Phillip - Vanquisher of Foes (9i); Everyone Knows Juanita (5)
+T17 P0: sings Everyone Knows Juanita with Aladdin & Genie - Mischievous Pals
+T17 P0:   Everyone Knows Juanita: effect
+T17 P0: inks Above the Crowd
+T17 P0: Luisa Madrigal - Pushing Through challenges Hades - Looking for a Deal: deals 2, takes 3
+T17 P0: Luisa Madrigal - Pushing Through is banished
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Hades - Looking for a Deal is banished
+T17 P0: Hades - Looking for a Deal is banished
+T17 P0: Taran - Magically Armed is banished
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 0/9, inked=True, hand 1, inkable in hand 1
+T18 P1:   [state P1] lore 9, ink 7, hand 1, deck 40
+T18 P1:   [board P1] Retro Evolution Device (item); Elsa - Exploring the Unknown [1/3-0dmg L1]; Taran - Magically Armed [5/5-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T18 P1:   [state P0] lore 5, ink 9, hand 1, deck 44
+T18 P1:   [board P0] Aladdin & Genie - Mischievous Pals [3/3-0dmg L2]*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T18 P1:   [hand] Milo Thatch - Getting His Hands Dirty (7i)
+T18 P1: Taran - Magically Armed challenges Aladdin & Genie - Mischievous Pals: deals 5, takes 3
+T18 P1: Aladdin & Genie - Mischievous Pals is banished
+T18 P1: plays Milo Thatch - Getting His Hands Dirty for 7
+T18 P1: quests with Aladdin - Doing His Part (+1, now 10)
+T18 P1: quests with Elsa - Exploring the Unknown (+1, now 11)
+T18 P1:   [left] 
+T18 P1:   [end] unspent ink 0/7, inked=False, hand 0, inkable in hand 0
+T19 P0:   [state P0] lore 5, ink 9, hand 2, deck 43
+T19 P0:   [board P0] Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T19 P0:   [state P1] lore 11, ink 7, hand 0, deck 40
+T19 P0:   [board P1] Retro Evolution Device (item); Elsa - Exploring the Unknown [1/3-0dmg L1]*ex; Taran - Magically Armed [5/5-3dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T19 P0:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i)
+T19 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T19 P0: Taran - Magically Armed is banished
+T19 P0: Prince Phillip - Vanquisher of Foes challenges Aladdin - Doing His Part: deals 6, takes 3
+T19 P0: Aladdin - Doing His Part is banished
+T19 P0: inks Prince Phillip - Vanquisher of Foes
+T19 P0:   [left] 
+T19 P0:   [end] unspent ink 1/10, inked=True, hand 0, inkable in hand 0
+T20 P1:   [state P1] lore 11, ink 7, hand 1, deck 39
+T20 P1:   [board P1] Retro Evolution Device (item); Elsa - Exploring the Unknown [1/3-0dmg L1]; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T20 P1:   [state P0] lore 5, ink 10, hand 0, deck 43
+T20 P1:   [board P0] Prince Phillip - Vanquisher of Foes [6/6-3dmg L3]*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T20 P1:   [hand] Hades - Looking for a Deal (5i)
+T20 P1: plays Hades - Looking for a Deal for 5
+T20 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T20 P1:   P0 puts Prince Phillip - Vanquisher of Foes on the bottom of their deck
+T20 P1: quests with Elsa - Exploring the Unknown (+1, now 12)
+T20 P1: quests with Milo Thatch - Getting His Hands Dirty (+3, now 15)
+T20 P1:   [left] 
+T20 P1:   [end] unspent ink 2/7, inked=False, hand 0, inkable in hand 0
+T21 P0:   [state P0] lore 5, ink 10, hand 1, deck 43
+T21 P0:   [board P0] Prince Phillip - Vanquisher of Foes [6/6-3dmg L3]
+T21 P0:   [state P1] lore 15, ink 7, hand 0, deck 39
+T21 P0:   [board P1] Retro Evolution Device (item); Elsa - Exploring the Unknown [1/3-0dmg L1]*ex; Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]*ex; Hades - Looking for a Deal [3/4-0dmg L1]
+T21 P0:   [hand] Buzz Lightyear - Jungle Ranger (7)
+T21 P0: Prince Phillip - Vanquisher of Foes challenges Milo Thatch - Getting His Hands Dirty: deals 6, takes 5
+T21 P0: Prince Phillip - Vanquisher of Foes is banished
+T21 P0: Milo Thatch - Getting His Hands Dirty is banished
+T21 P0: plays Buzz Lightyear - Jungle Ranger for 7
+T21 P0:   Buzz Lightyear - Jungle Ranger: TAKE CHARGE
+T21 P0:   returns Piercing Attack to hand
+T21 P0: plays Piercing Attack for 2
+T21 P0:   Piercing Attack: Piercing Attack
+T21 P0:   Buzz Lightyear - Jungle Ranger: ADVANCED TRAINING
+T21 P0:   [left] 
+T21 P0:   [end] unspent ink 1/10, inked=False, hand 0, inkable in hand 0
+T22 P1:   [state P1] lore 15, ink 7, hand 1, deck 38
+T22 P1:   [board P1] Retro Evolution Device (item); Elsa - Exploring the Unknown [1/3-2dmg L1]; Hades - Looking for a Deal [3/4-0dmg L1]
+T22 P1:   [state P0] lore 5, ink 10, hand 0, deck 43
+T22 P1:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-0dmg L2]
+T22 P1:   [hand] Junior Woodchuck Guidebook (2i)
+T22 P1: plays Junior Woodchuck Guidebook for 2
+T22 P1: quests with Elsa - Exploring the Unknown (+1, now 16)
+T22 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T22 P1: Junior Woodchuck Guidebook is banished
+T22 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T22 P1: plays Malicious, Mean, and Scary for 3
+T22 P1: plays Luisa Madrigal - Pushing Through for 1
+T22 P1: quests with Hades - Looking for a Deal (+1, now 17)
+T22 P1:   [left] 
+T22 P1:   [end] unspent ink 0/7, inked=False, hand 0, inkable in hand 0
+T23 P0:   [state P0] lore 5, ink 10, hand 1, deck 42
+T23 P0:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-1dmg L2]
+T23 P0:   [state P1] lore 17, ink 7, hand 0, deck 36
+T23 P0:   [board P1] Retro Evolution Device (item); Elsa - Exploring the Unknown [1/3-2dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]*ex; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T23 P0:   [hand] Piercing Attack (2i)
+T23 P0: Buzz Lightyear - Jungle Ranger challenges Elsa - Exploring the Unknown: deals 7, takes 1
+T23 P0: Elsa - Exploring the Unknown is banished
+T23 P0: plays Piercing Attack for 2
+T23 P0:   Piercing Attack: Piercing Attack
+T23 P0:   Buzz Lightyear - Jungle Ranger: ADVANCED TRAINING
+T23 P0:   [left] 
+T23 P0:   [end] unspent ink 8/10, inked=False, hand 0, inkable in hand 0
+T24 P1:   [state P1] lore 17, ink 7, hand 1, deck 35
+T24 P1:   [board P1] Retro Evolution Device (item); Hades - Looking for a Deal [3/4-2dmg L1]; Luisa Madrigal - Pushing Through [0/3-0dmg L1]
+T24 P1:   [state P0] lore 5, ink 10, hand 0, deck 42
+T24 P1:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-2dmg L2]*ex
+T24 P1:   [hand] Milo Thatch - Getting His Hands Dirty (7i)
+T24 P1: Luisa Madrigal - Pushing Through challenges Buzz Lightyear - Jungle Ranger: deals 2, takes 7
+T24 P1: Luisa Madrigal - Pushing Through is banished
+T24 P1: Hades - Looking for a Deal challenges Buzz Lightyear - Jungle Ranger: deals 3, takes 7
+T24 P1: Buzz Lightyear - Jungle Ranger is banished
+T24 P1: Hades - Looking for a Deal is banished
+T24 P1: plays Milo Thatch - Getting His Hands Dirty for 7
+T24 P1:   [left] 
+T24 P1:   [end] unspent ink 0/7, inked=False, hand 0, inkable in hand 0
+T25 P0:   [state P0] lore 5, ink 10, hand 1, deck 41
+T25 P0:   [board P0] 
+T25 P0:   [state P1] lore 17, ink 7, hand 1, deck 34
+T25 P0:   [board P1] Retro Evolution Device (item); Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T25 P0:   [hand] Milo Thatch - Getting His Hands Dirty (7i)
+T25 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T25 P0:   [left] 
+T25 P0:   [end] unspent ink 3/10, inked=False, hand 0, inkable in hand 0
+T26 P1:   [state P1] lore 17, ink 7, hand 2, deck 33
+T26 P1:   [board P1] Retro Evolution Device (item); Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T26 P1:   [state P0] lore 5, ink 10, hand 0, deck 41
+T26 P1:   [board P0] Milo Thatch - Getting His Hands Dirty [5/5-0dmg L3]
+T26 P1:   [hand] Above the Crowd (5i); Luisa Madrigal - Pushing Through (1i)
+T26 P1: quests with Milo Thatch - Getting His Hands Dirty (+3, now 20)
+T26 P1: GAME OVER: P1 wins

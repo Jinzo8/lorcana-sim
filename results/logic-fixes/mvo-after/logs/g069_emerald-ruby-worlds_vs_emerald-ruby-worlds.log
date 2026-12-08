@@ -1,0 +1,308 @@
+# P0 = Megatron (emerald-ruby-worlds), P1 = Optimus (emerald-ruby-worlds), first = optimus
+T0 P1: P1 mulligans 3
+T0 P1: P0 mulligans 2
+T1 P1:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P1:   [board P1] 
+T1 P1:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P1:   [board P0] 
+T1 P1:   [hand] Strike a Good Match (2i); Rivera Family Photo (1i); Improvise (1i); Max Goof - Karaoke Star (3i); Max Goof - Karaoke Star (3i); Retro Evolution Device (3i); Prince Phillip - Vanquisher of Foes (9i)
+T1 P1: inks Retro Evolution Device
+T1 P1: plays Improvise for 1
+T1 P1:   Improvise: effect
+T1 P1:   [left] 
+T1 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 6
+T2 P0:   [state P0] lore 0, ink 0, hand 8, deck 52
+T2 P0:   [board P0] 
+T2 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T2 P0:   [board P1] 
+T2 P0:   [hand] Improvise (1i); Inner Strength (1i); Piercing Attack (2i); Improvise (1i); Rivera Family Photo (1i); Sabotage (3i); Olaf - Snowman of Action (9i); Max Goof - Karaoke Star (3i)
+T2 P0: inks Improvise
+T2 P0:   [left] play:Improvise; play:Inner Strength; play:Rivera Family Photo
+T2 P0:   [end] unspent ink 1/1, inked=True, hand 7, inkable in hand 7
+T3 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T3 P1:   [board P1] 
+T3 P1:   [state P0] lore 0, ink 1, hand 7, deck 52
+T3 P1:   [board P0] 
+T3 P1:   [hand] Strike a Good Match (2i); Rivera Family Photo (1i); Max Goof - Karaoke Star (3i); Max Goof - Karaoke Star (3i); Prince Phillip - Vanquisher of Foes (9i); Another Tale to Spin (2i); Roller Bob - Sid's Toy (3i)
+T3 P1: inks Rivera Family Photo
+T3 P1: plays Strike a Good Match for 2
+T3 P1:   discards Another Tale to Spin
+T3 P1:   [left] 
+T3 P1:   [end] unspent ink 0/2, inked=True, hand 6, inkable in hand 6
+T4 P0:   [state P0] lore 0, ink 1, hand 8, deck 51
+T4 P0:   [board P0] 
+T4 P0:   [state P1] lore 0, ink 2, hand 6, deck 49
+T4 P0:   [board P1] 
+T4 P0:   [hand] Inner Strength (1i); Piercing Attack (2i); Improvise (1i); Rivera Family Photo (1i); Sabotage (3i); Olaf - Snowman of Action (9i); Max Goof - Karaoke Star (3i); Olaf - Snowman of Action (9i)
+T4 P0: inks Piercing Attack
+T4 P0:   [left] play:Improvise; play:Inner Strength; play:Rivera Family Photo
+T4 P0:   [end] unspent ink 2/2, inked=True, hand 7, inkable in hand 7
+T5 P1:   [state P1] lore 0, ink 2, hand 7, deck 48
+T5 P1:   [board P1] 
+T5 P1:   [state P0] lore 0, ink 2, hand 7, deck 51
+T5 P1:   [board P0] 
+T5 P1:   [hand] Max Goof - Karaoke Star (3i); Max Goof - Karaoke Star (3i); Prince Phillip - Vanquisher of Foes (9i); Roller Bob - Sid's Toy (3i); Malicious, Mean, and Scary (3i); The Torn Corner (3i); Roller Bob - Sid's Toy (3i)
+T5 P1: inks Malicious, Mean, and Scary
+T5 P1: plays Roller Bob - Sid's Toy for 3
+T5 P1:   Roller Bob - Sid's Toy: TIME TO MOVE
+T5 P1:   [left] 
+T5 P1:   [end] unspent ink 0/3, inked=True, hand 5, inkable in hand 5
+T6 P0:   [state P0] lore 0, ink 2, hand 8, deck 50
+T6 P0:   [board P0] 
+T6 P0:   [state P1] lore 0, ink 3, hand 5, deck 48
+T6 P0:   [board P1] Roller Bob - Sid's Toy [4/3-0dmg L1]
+T6 P0:   [hand] Inner Strength (1i); Improvise (1i); Rivera Family Photo (1i); Sabotage (3i); Olaf - Snowman of Action (9i); Max Goof - Karaoke Star (3i); Olaf - Snowman of Action (9i); Retro Evolution Device (3i)
+T6 P0: inks Rivera Family Photo
+T6 P0: plays Inner Strength for 1
+T6 P0:   Inner Strength: effect
+T6 P0:   [left] play:Improvise
+T6 P0:   [end] unspent ink 2/3, inked=True, hand 7, inkable in hand 7
+T7 P1:   [state P1] lore 0, ink 3, hand 6, deck 47
+T7 P1:   [board P1] Roller Bob - Sid's Toy [4/3-0dmg L1]
+T7 P1:   [state P0] lore 0, ink 3, hand 7, deck 49
+T7 P1:   [board P0] 
+T7 P1:   [hand] Max Goof - Karaoke Star (3i); Max Goof - Karaoke Star (3i); Prince Phillip - Vanquisher of Foes (9i); The Torn Corner (3i); Roller Bob - Sid's Toy (3i); Inner Strength (1i)
+T7 P1: inks Inner Strength
+T7 P1: plays Roller Bob - Sid's Toy for 3
+T7 P1:   Roller Bob - Sid's Toy: TIME TO MOVE
+T7 P1: quests with Roller Bob - Sid's Toy (+1, now 1)
+T7 P1:   [left] 
+T7 P1:   [end] unspent ink 1/4, inked=True, hand 4, inkable in hand 4
+T8 P0:   [state P0] lore 0, ink 3, hand 8, deck 48
+T8 P0:   [board P0] 
+T8 P0:   [state P1] lore 1, ink 4, hand 4, deck 47
+T8 P0:   [board P1] Roller Bob - Sid's Toy [4/3-0dmg L1]*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]
+T8 P0:   [hand] Improvise (1i); Sabotage (3i); Olaf - Snowman of Action (9i); Max Goof - Karaoke Star (3i); Olaf - Snowman of Action (9i); Retro Evolution Device (3i); Retro Evolution Device (3i); Max Goof - Karaoke Star (3i)
+T8 P0: plays Improvise for 1
+T8 P0:   Improvise: effect
+T8 P0: inks Retro Evolution Device
+T8 P0: plays Inner Strength for 1
+T8 P0:   Inner Strength: effect
+T8 P0:   [left] 
+T8 P0:   [end] unspent ink 2/4, inked=True, hand 7, inkable in hand 7
+T9 P1:   [state P1] lore 1, ink 4, hand 5, deck 46
+T9 P1:   [board P1] Roller Bob - Sid's Toy [4/3-0dmg L1]; Roller Bob - Sid's Toy [4/3-0dmg L1]
+T9 P1:   [state P0] lore 0, ink 4, hand 7, deck 46
+T9 P1:   [board P0] 
+T9 P1:   [hand] Max Goof - Karaoke Star (3i); Max Goof - Karaoke Star (3i); Prince Phillip - Vanquisher of Foes (9i); The Torn Corner (3i); The Leviathan - Guardian of Atlantis (10)
+T9 P1: plays Max Goof - Karaoke Star for 3
+T9 P1: inks The Torn Corner
+T9 P1: quests with Roller Bob - Sid's Toy (+1, now 2)
+T9 P1: quests with Roller Bob - Sid's Toy (+1, now 3)
+T9 P1:   [left] 
+T9 P1:   [end] unspent ink 2/5, inked=True, hand 3, inkable in hand 2
+T10 P0:   [state P0] lore 0, ink 4, hand 8, deck 45
+T10 P0:   [board P0] 
+T10 P0:   [state P1] lore 3, ink 5, hand 3, deck 46
+T10 P0:   [board P1] Roller Bob - Sid's Toy [4/3-0dmg L1]*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]*ex; Max Goof - Karaoke Star [1/3-0dmg L1]
+T10 P0:   [hand] Sabotage (3i); Olaf - Snowman of Action (9i); Max Goof - Karaoke Star (3i); Olaf - Snowman of Action (9i); Retro Evolution Device (3i); Max Goof - Karaoke Star (3i); Strange Things (4i); Lyle Tiberius Rourke - Adventurer for Hire (2i)
+T10 P0: plays Max Goof - Karaoke Star for 3
+T10 P0:   discards Strange Things, draws 2
+T10 P0: inks Sabotage
+T10 P0: plays Lyle Tiberius Rourke - Adventurer for Hire for 2
+T10 P0:   Lyle Tiberius Rourke - Adventurer for Hire: EYE FOR VALUE
+T10 P0:   P0 discards Inner Strength
+T10 P0:   [left] 
+T10 P0:   [end] unspent ink 0/5, inked=True, hand 6, inkable in hand 5
+T10 P0:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T11 P1:   [state P1] lore 2, ink 5, hand 4, deck 45
+T11 P1:   [board P1] Roller Bob - Sid's Toy [4/3-0dmg L1]; Roller Bob - Sid's Toy [4/3-0dmg L1]; Max Goof - Karaoke Star [1/3-0dmg L1]
+T11 P1:   [state P0] lore 0, ink 5, hand 6, deck 42
+T11 P1:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L1]; Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T11 P1:   [hand] Max Goof - Karaoke Star (3i); Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); The Torn Corner (3i)
+T11 P1: plays Max Goof - Karaoke Star for 3
+T11 P1: inks The Torn Corner
+T11 P1: quests with Roller Bob - Sid's Toy (+1, now 3)
+T11 P1: quests with Max Goof - Karaoke Star (+1, now 4)
+T11 P1: quests with Roller Bob - Sid's Toy (+1, now 5)
+T11 P1:   [left] 
+T11 P1:   [end] unspent ink 3/6, inked=True, hand 2, inkable in hand 1
+T12 P0:   [state P0] lore 0, ink 5, hand 7, deck 41
+T12 P0:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L1]; Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T12 P0:   [state P1] lore 5, ink 6, hand 2, deck 45
+T12 P0:   [board P1] Roller Bob - Sid's Toy [4/3-0dmg L1]*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]*ex; Max Goof - Karaoke Star [1/3-0dmg L1]*ex; Max Goof - Karaoke Star [1/3-0dmg L1]
+T12 P0:   [hand] Olaf - Snowman of Action (9i); Olaf - Snowman of Action (9i); Retro Evolution Device (3i); Max Goof - Karaoke Star (3i); Malicious, Mean, and Scary (3i); The Leviathan - Guardian of Atlantis (10); Lyle Tiberius Rourke - Adventurer for Hire (2i)
+T12 P0: sings Malicious, Mean, and Scary with Max Goof - Karaoke Star
+T12 P0: plays Olaf - Snowman of Action for 3
+T12 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T12 P0: inks Max Goof - Karaoke Star
+T12 P0: plays Retro Evolution Device for 3
+T12 P0: Lyle Tiberius Rourke - Adventurer for Hire challenges Max Goof - Karaoke Star: deals 2, takes 1
+T12 P0: Max Goof - Karaoke Star is banished
+T12 P0:   [left] 
+T12 P0:   [end] unspent ink 0/6, inked=True, hand 3, inkable in hand 2
+T13 P1:   [state P1] lore 3, ink 6, hand 3, deck 44
+T13 P1:   [board P1] Roller Bob - Sid's Toy [4/3-1dmg L1]; Roller Bob - Sid's Toy [4/3-1dmg L1]; Max Goof - Karaoke Star [1/3-1dmg L1]
+T13 P1:   [state P0] lore 0, ink 6, hand 3, deck 41
+T13 P1:   [board P0] Max Goof - Karaoke Star [1/3-0dmg L1]*ex; Lyle Tiberius Rourke - Adventurer for Hire [2/2-1dmg L1]*ex; Olaf - Snowman of Action [4/4-0dmg L2]; Retro Evolution Device (item)
+T13 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Strange Things (4i)
+T13 P1: inks Strange Things
+T13 P1: Max Goof - Karaoke Star challenges Lyle Tiberius Rourke - Adventurer for Hire: deals 1, takes 2
+T13 P1: Lyle Tiberius Rourke - Adventurer for Hire is banished
+T13 P1: Max Goof - Karaoke Star is banished
+T13 P1: quests with Roller Bob - Sid's Toy (+1, now 4)
+T13 P1: Roller Bob - Sid's Toy challenges Max Goof - Karaoke Star: deals 4, takes 1
+T13 P1: Max Goof - Karaoke Star is banished
+T13 P1:   [left] 
+T13 P1:   [end] unspent ink 7/7, inked=True, hand 2, inkable in hand 1
+T14 P0:   [state P0] lore 0, ink 6, hand 4, deck 40
+T14 P0:   [board P0] Olaf - Snowman of Action [4/4-0dmg L2]; Retro Evolution Device (item)
+T14 P0:   [state P1] lore 4, ink 7, hand 2, deck 44
+T14 P0:   [board P1] Roller Bob - Sid's Toy [4/3-2dmg L1]*ex; Roller Bob - Sid's Toy [4/3-1dmg L1]*ex
+T14 P0:   [hand] Olaf - Snowman of Action (9i); The Leviathan - Guardian of Atlantis (10); Lyle Tiberius Rourke - Adventurer for Hire (2i); Roller Bob - Sid's Toy (3i)
+T14 P0: plays Olaf - Snowman of Action for 3
+T14 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T14 P0: inks Lyle Tiberius Rourke - Adventurer for Hire
+T14 P0: plays Roller Bob - Sid's Toy for 3
+T14 P0:   Roller Bob - Sid's Toy: TIME TO MOVE
+T14 P0: Roller Bob - Sid's Toy challenges Roller Bob - Sid's Toy: deals 4, takes 4
+T14 P0: Roller Bob - Sid's Toy is banished
+T14 P0: Roller Bob - Sid's Toy is banished
+T14 P0: Retro Evolution Device: TURN INTO DINOSAUR
+T14 P0:   Retro Evolution Device: TURN INTO DINOSAUR
+T14 P0: Olaf - Snowman of Action is banished
+T14 P0:   P0 plays The Leviathan - Guardian of Atlantis for free
+T14 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T14 P0: Roller Bob - Sid's Toy is banished
+T14 P0:   [left] 
+T14 P0:   [end] unspent ink 0/7, inked=True, hand 0, inkable in hand 0
+T15 P1:   [state P1] lore 2, ink 7, hand 3, deck 43
+T15 P1:   [board P1] 
+T15 P1:   [state P0] lore 0, ink 7, hand 0, deck 42
+T15 P1:   [board P0] Retro Evolution Device (item)*ex; Olaf - Snowman of Action [4/4-0dmg L2]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T15 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Another Tale to Spin (2i)
+T15 P1: plays Another Tale to Spin for 2
+T15 P1:   Another Tale to Spin: effect
+T15 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; ink:Retro Evolution Device; play:Retro Evolution Device
+T15 P1:   [end] unspent ink 6/7, inked=False, hand 3, inkable in hand 2
+T16 P0:   [state P0] lore 0, ink 7, hand 1, deck 41
+T16 P0:   [board P0] Retro Evolution Device (item); Olaf - Snowman of Action [4/4-0dmg L2]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T16 P0:   [state P1] lore 2, ink 7, hand 3, deck 42
+T16 P0:   [board P1] 
+T16 P0:   [hand] The Leviathan - Guardian of Atlantis (10)
+T16 P0: quests with Olaf - Snowman of Action (+2, now 2)
+T16 P0: Retro Evolution Device: TURN INTO DINOSAUR
+T16 P0:   Retro Evolution Device: TURN INTO DINOSAUR
+T16 P0: Olaf - Snowman of Action is banished
+T16 P0:   P0 plays The Leviathan - Guardian of Atlantis for free
+T16 P0:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T16 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 5)
+T16 P0:   [left] 
+T16 P0:   [end] unspent ink 7/7, inked=False, hand 0, inkable in hand 0
+T17 P1:   [state P1] lore 2, ink 7, hand 4, deck 41
+T17 P1:   [board P1] 
+T17 P1:   [state P0] lore 5, ink 7, hand 0, deck 41
+T17 P1:   [board P0] Retro Evolution Device (item)*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T17 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Retro Evolution Device (3i); Strike a Good Match (2i)
+T17 P1: plays Strike a Good Match for 2
+T17 P1:   discards Retro Evolution Device
+T17 P1: plays Olaf - Snowman of Action for 4
+T17 P1:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T17 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; ink:The Torn Corner
+T17 P1:   [end] unspent ink 2/7, inked=False, hand 3, inkable in hand 2
+T18 P0:   [state P0] lore 3, ink 7, hand 1, deck 40
+T18 P0:   [board P0] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T18 P0:   [state P1] lore 2, ink 7, hand 3, deck 39
+T18 P0:   [board P1] Olaf - Snowman of Action [4/4-0dmg L2]
+T18 P0:   [hand] The Torn Corner (3i)
+T18 P0: inks The Torn Corner
+T18 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 6)
+T18 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 9)
+T18 P0:   [left] 
+T18 P0:   [end] unspent ink 9/8, inked=True, hand 0, inkable in hand 0
+T19 P1:   [state P1] lore 2, ink 7, hand 4, deck 38
+T19 P1:   [board P1] Olaf - Snowman of Action [4/4-0dmg L2]
+T19 P1:   [state P0] lore 9, ink 8, hand 0, deck 40
+T19 P1:   [board P0] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex
+T19 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); The Torn Corner (3i); Prince Phillip - Vanquisher of Foes (9i)
+T19 P1: plays The Torn Corner for 3
+T19 P1: The Torn Corner: Fond Memories
+T19 P1:   The Torn Corner: Fond Memories
+T19 P1: plays Tod - Clever Fox for 3
+T19 P1:   discards Inner Strength
+T19 P1: quests with Olaf - Snowman of Action (+2, now 4)
+T19 P1:   [left] ink:Malicious, Mean, and Scary; ink:Prince Phillip - Vanquisher of Foes
+T19 P1:   [end] unspent ink 1/7, inked=False, hand 4, inkable in hand 3
+T20 P0:   [state P0] lore 9, ink 8, hand 1, deck 39
+T20 P0:   [board P0] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T20 P0:   [state P1] lore 4, ink 7, hand 4, deck 35
+T20 P0:   [board P1] Olaf - Snowman of Action [4/4-0dmg L2]*ex; The Torn Corner (item)*ex; Tod - Clever Fox [1/2-0dmg L1]
+T20 P0:   [hand] Malicious, Mean, and Scary (3i)
+T20 P0: The Leviathan - Guardian of Atlantis challenges Olaf - Snowman of Action: deals 10, takes 4
+T20 P0: Olaf - Snowman of Action is banished
+T20 P0: inks Malicious, Mean, and Scary
+T20 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 12)
+T20 P0:   [left] 
+T20 P0:   [end] unspent ink 10/9, inked=True, hand 0, inkable in hand 0
+T21 P1:   [state P1] lore 4, ink 7, hand 5, deck 34
+T21 P1:   [board P1] The Torn Corner (item); Tod - Clever Fox [1/2-0dmg L1]
+T21 P1:   [state P0] lore 12, ink 9, hand 0, deck 39
+T21 P1:   [board P0] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-4dmg L3]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex
+T21 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Prince Phillip - Vanquisher of Foes (9i); Malicious, Mean, and Scary (3i); Roller Bob - Sid's Toy (3i)
+T21 P1: Tod - Clever Fox challenges The Leviathan - Guardian of Atlantis: deals 1, takes 10
+T21 P1: Tod - Clever Fox is banished
+T21 P1: plays Roller Bob - Sid's Toy for 3
+T21 P1:   Roller Bob - Sid's Toy: TIME TO MOVE
+T21 P1: Roller Bob - Sid's Toy challenges The Leviathan - Guardian of Atlantis: deals 4, takes 10
+T21 P1: Roller Bob - Sid's Toy is banished
+T21 P1: plays Malicious, Mean, and Scary for 3
+T21 P1: The Leviathan - Guardian of Atlantis is banished
+T21 P1: The Torn Corner: Fond Memories
+T21 P1:   The Torn Corner: Fond Memories
+T21 P1:   [left] ink:Another Tale to Spin; ink:Prince Phillip - Vanquisher of Foes
+T21 P1:   [end] unspent ink 1/7, inked=False, hand 4, inkable in hand 3
+T22 P0:   [state P0] lore 12, ink 9, hand 1, deck 38
+T22 P0:   [board P0] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-1dmg L3]
+T22 P0:   [state P1] lore 4, ink 7, hand 4, deck 35
+T22 P0:   [board P1] The Torn Corner (item)*ex
+T22 P0:   [hand] Tod - Clever Fox (3i)
+T22 P0: plays Tod - Clever Fox for 3
+T22 P0:   discards Malicious, Mean, and Scary
+T22 P0: plays Olaf - Snowman of Action for 2
+T22 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T22 P0:   [left] quest:The Leviathan - Guardian of Atlantis
+T22 P0:   [end] unspent ink 5/9, inked=False, hand 0, inkable in hand 0
+T23 P1:   [state P1] lore 2, ink 7, hand 5, deck 34
+T23 P1:   [board P1] The Torn Corner (item)
+T23 P1:   [state P0] lore 12, ink 9, hand 0, deck 36
+T23 P1:   [board P0] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-1dmg L3]; Tod - Clever Fox [1/2-0dmg L1]; Olaf - Snowman of Action [4/4-0dmg L2]
+T23 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Prince Phillip - Vanquisher of Foes (9i); Another Tale to Spin (2i); Retro Evolution Device (3i)
+T23 P1: The Torn Corner: Fond Memories
+T23 P1:   The Torn Corner: Fond Memories
+T23 P1: plays Strike a Good Match for 2
+T23 P1:   discards Inner Strength
+T23 P1: plays Another Tale to Spin for 2
+T23 P1:   Another Tale to Spin: effect
+T23 P1: plays Rivera Family Photo for 1
+T23 P1: Rivera Family Photo: Honor the Past
+T23 P1:   Rivera Family Photo: Honor the Past
+T23 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; ink:Retro Evolution Device
+T23 P1:   [end] unspent ink 2/7, inked=False, hand 5, inkable in hand 3
+T24 P0:   [state P0] lore 12, ink 9, hand 1, deck 35
+T24 P0:   [board P0] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-1dmg L3]; Tod - Clever Fox [1/2-0dmg L1]; Olaf - Snowman of Action [4/4-0dmg L2]
+T24 P0:   [state P1] lore 3, ink 7, hand 5, deck 30
+T24 P0:   [board P1] The Torn Corner (item)*ex; Rivera Family Photo (item)*ex
+T24 P0:   [hand] Olaf - Snowman of Action (9i)
+T24 P0: plays Olaf - Snowman of Action for 2
+T24 P0:   Olaf - Snowman of Action: CHAOTIC COLLISION
+T24 P0: quests with The Leviathan - Guardian of Atlantis (+3, now 15)
+T24 P0: quests with Tod - Clever Fox (+1, now 16)
+T24 P0: quests with Olaf - Snowman of Action (+2, now 18)
+T24 P0:   [left] 
+T24 P0:   [end] unspent ink 9/9, inked=False, hand 0, inkable in hand 0
+T25 P1:   [state P1] lore 1, ink 7, hand 6, deck 29
+T25 P1:   [board P1] The Torn Corner (item); Rivera Family Photo (item)
+T25 P1:   [state P0] lore 18, ink 9, hand 0, deck 35
+T25 P1:   [board P0] Retro Evolution Device (item); The Leviathan - Guardian of Atlantis [10/10-1dmg L3]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; Olaf - Snowman of Action [4/4-0dmg L2]*ex; Olaf - Snowman of Action [4/4-0dmg L2]
+T25 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); Prince Phillip - Vanquisher of Foes (9i); Retro Evolution Device (3i); The Leviathan - Guardian of Atlantis (10); Malicious, Mean, and Scary (3i)
+T25 P1: plays Prince Phillip - Vanquisher of Foes for 9
+T25 P1: The Leviathan - Guardian of Atlantis is banished
+T25 P1:   [left] ink:Malicious, Mean, and Scary; ink:Prince Phillip - Vanquisher of Foes; ink:Retro Evolution Device
+T25 P1:   [end] unspent ink 0/7, inked=False, hand 5, inkable in hand 3
+T26 P0:   [state P0] lore 18, ink 9, hand 1, deck 34
+T26 P0:   [board P0] Retro Evolution Device (item); Tod - Clever Fox [1/2-0dmg L1]; Olaf - Snowman of Action [4/4-0dmg L2]; Olaf - Snowman of Action [4/4-0dmg L2]
+T26 P0:   [state P1] lore 1, ink 7, hand 5, deck 29
+T26 P0:   [board P1] The Torn Corner (item); Rivera Family Photo (item); Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T26 P0:   [hand] Tod - Clever Fox (3i)
+T26 P0: quests with Olaf - Snowman of Action (+2, now 20)
+T26 P0: GAME OVER: P0 wins

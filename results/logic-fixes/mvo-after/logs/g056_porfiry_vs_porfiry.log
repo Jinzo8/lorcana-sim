@@ -1,0 +1,263 @@
+# P0 = Megatron (porfiry), P1 = Optimus (porfiry), first = megatron
+T0 P0: P0 mulligans 2
+T0 P0: P1 mulligans 1
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - Uncovering Clues (4i); Pluto - Friendly Pooch (1); Nick Wilde - Toy Drive Officer (4)
+T1 P0: inks Judy Hopps - Uncovering Clues
+T1 P0: plays Pluto - Friendly Pooch for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 2
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]
+T2 P1:   [hand] Higgins - Undercover Officer (1i); Judy Hopps - Helpful Officer (1i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - Uncovering Clues (4i); Higgins - Undercover Officer (1i); Judy Hopps - Helpful Officer (1i); Judy Hopps - On the Case (3i); Nick Wilde - Providing Backup (2i)
+T2 P1: inks Judy Hopps - Helpful Officer
+T2 P1: plays Higgins - Undercover Officer for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 6
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T3 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i); Judy Hopps - Uncovering Clues (4i); Nick Wilde - Toy Drive Officer (4); Higgins - Undercover Officer (1i)
+T3 P0: inks Nick Wilde - Providing Backup
+T3 P0: Pluto - Friendly Pooch: LOOSE CHANGE
+T3 P0: plays Higgins - Undercover Officer for 0
+T3 P0: plays Judy Hopps - Day Camp Instructor for 2
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/3, inked=True, hand 3, inkable in hand 1
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T4 P1:   [state P0] lore 0, ink 3, hand 3, deck 51
+T4 P1:   [board P0] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T4 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Judy Hopps - Uncovering Clues (4i); Higgins - Undercover Officer (1i); Judy Hopps - Helpful Officer (1i); Judy Hopps - On the Case (3i); Nick Wilde - Providing Backup (2i); Daisy Duck - Ghost Finder (2i)
+T4 P1: inks Judy Hopps - Helpful Officer
+T4 P1: Higgins - Undercover Officer challenges Pluto - Friendly Pooch: deals 2, takes 0
+T4 P1: Pluto - Friendly Pooch is banished
+T4 P1: plays Daisy Duck - Ghost Finder for 2
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 5
+T5 P0:   [state P0] lore 0, ink 3, hand 4, deck 50
+T5 P0:   [board P0] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T5 P0:   [state P1] lore 0, ink 2, hand 5, deck 51
+T5 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Daisy Duck - Ghost Finder [2/3-0dmg L1]
+T5 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Judy Hopps - Uncovering Clues (4i); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Always Vigilant (4i)
+T5 P0: Higgins - Undercover Officer challenges Higgins - Undercover Officer: deals 2, takes 2
+T5 P0: Higgins - Undercover Officer is banished
+T5 P0: Higgins - Undercover Officer is banished
+T5 P0: inks Judy Hopps - Always Vigilant
+T5 P0: plays Judy Hopps - Uncovering Clues for 4
+T5 P0:   [left] quest:Judy Hopps - Day Camp Instructor
+T5 P0:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 0
+T6 P1:   [state P1] lore 0, ink 2, hand 6, deck 50
+T6 P1:   [board P1] Daisy Duck - Ghost Finder [2/3-0dmg L1]
+T6 P1:   [state P0] lore 0, ink 4, hand 3, deck 49
+T6 P1:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T6 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Judy Hopps - Uncovering Clues (4i); Higgins - Undercover Officer (1i); Judy Hopps - On the Case (3i); Nick Wilde - Providing Backup (2i); Fauna - Good-Natured Fairy (1i)
+T6 P1: inks Fauna - Good-Natured Fairy
+T6 P1: plays Nick Wilde - Providing Backup for 2
+T6 P1: plays Higgins - Undercover Officer for 1
+T6 P1:   [left] quest:Daisy Duck - Ghost Finder
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 3, inkable in hand 3
+T7 P0:   [state P0] lore 0, ink 4, hand 4, deck 48
+T7 P0:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 3, deck 50
+T7 P0:   [board P1] Daisy Duck - Ghost Finder [2/3-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T7 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4); Bagheera - Cautious Explorer (3i)
+T7 P0: plays Nick Wilde - Toy Drive Officer for 4
+T7 P0: inks Bagheera - Cautious Explorer
+T7 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 1)
+T7 P0: quests with Judy Hopps - Uncovering Clues (+1, now 2)
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 1/5, inked=True, hand 3, inkable in hand 1
+T8 P1:   [state P1] lore 0, ink 3, hand 4, deck 49
+T8 P1:   [board P1] Daisy Duck - Ghost Finder [2/3-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T8 P1:   [state P0] lore 2, ink 5, hand 3, deck 47
+T8 P1:   [board P0] Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T8 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Judy Hopps - Uncovering Clues (4i); Judy Hopps - On the Case (3i); Gaston - Superior Archer (5i)
+T8 P1: inks Judy Hopps - On the Case
+T8 P1: Daisy Duck - Ghost Finder challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
+T8 P1: Judy Hopps - Day Camp Instructor is banished
+T8 P1: Nick Wilde - Providing Backup challenges Judy Hopps - Uncovering Clues: deals 3, takes 3
+T8 P1: Judy Hopps - Uncovering Clues is banished
+T8 P1: Nick Wilde - Providing Backup is banished
+T8 P1: quests with Higgins - Undercover Officer (+1, now 1)
+T8 P1: plays Judy Hopps - Uncovering Clues for 4
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/4, inked=True, hand 3, inkable in hand 3
+T9 P0:   [state P0] lore 2, ink 5, hand 4, deck 46
+T9 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]
+T9 P0:   [state P1] lore 1, ink 4, hand 3, deck 48
+T9 P0:   [board P1] Daisy Duck - Ghost Finder [2/3-2dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T9 P0:   [hand] Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4); Elisa Maza - Hardworking Detective (4i); Nick Wilde - Providing Backup (2i)
+T9 P0: plays Nick Wilde - Toy Drive Officer for 4
+T9 P0: Nick Wilde - Toy Drive Officer challenges Daisy Duck - Ghost Finder: deals 2, takes 2
+T9 P0: Daisy Duck - Ghost Finder is banished
+T9 P0: inks Nick Wilde - Providing Backup
+T9 P0: plays Judy Hopps - Day Camp Instructor for 2
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 0/6, inked=True, hand 1, inkable in hand 1
+T10 P1:   [state P1] lore 1, ink 4, hand 4, deck 47
+T10 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T10 P1:   [state P0] lore 2, ink 6, hand 3, deck 44
+T10 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-2dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T10 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Gaston - Superior Archer (5i); Judy Hopps - Lead Detective (6i); Daisy Duck - Ghost Finder (2i)
+T10 P1: inks Daisy Duck - Ghost Finder
+T10 P1: Judy Hopps - Uncovering Clues challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
+T10 P1: Nick Wilde - Toy Drive Officer is banished
+T10 P1: plays Judy Hopps - Uncovering Clues for 4
+T10 P1: quests with Higgins - Undercover Officer (+1, now 2)
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 1/5, inked=True, hand 3, inkable in hand 3
+T11 P0:   [state P0] lore 2, ink 6, hand 4, deck 43
+T11 P0:   [board P0] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T11 P0:   [state P1] lore 2, ink 5, hand 3, deck 46
+T11 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-2dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T11 P0:   [hand] Elisa Maza - Hardworking Detective (4i); Judy Hopps - Day Camp Instructor (2); Fauna - Good-Natured Fairy (1i); Gaston - Superior Archer (5i)
+T11 P0: inks Fauna - Good-Natured Fairy
+T11 P0: plays Elisa Maza - Hardworking Detective for 4
+T11 P0: Nick Wilde - Toy Drive Officer challenges Judy Hopps - Uncovering Clues: deals 2, takes 3
+T11 P0: Judy Hopps - Uncovering Clues is banished
+T11 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 3)
+T11 P0: plays Judy Hopps - Day Camp Instructor for 2
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 1/8, inked=True, hand 1, inkable in hand 1
+T12 P1:   [state P1] lore 2, ink 5, hand 4, deck 45
+T12 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T12 P1:   [state P0] lore 3, ink 8, hand 2, deck 41
+T12 P1:   [board P0] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T12 P1:   [hand] Gaston - Superior Archer (5i); Judy Hopps - Lead Detective (6i); Judy Hopps - Always Vigilant (4i); Judy Hopps - Lead Detective (6i)
+T12 P1: inks Gaston - Superior Archer
+T12 P1: Judy Hopps - Uncovering Clues challenges Nick Wilde - Toy Drive Officer: deals 3, takes 2
+T12 P1: Nick Wilde - Toy Drive Officer is banished
+T12 P1: plays Judy Hopps - Lead Detective for 6
+T12 P1: Higgins - Undercover Officer challenges Judy Hopps - Day Camp Instructor: deals 2, takes 0
+T12 P1: Judy Hopps - Day Camp Instructor is banished
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 0/6, inked=True, hand 2, inkable in hand 2
+T13 P0:   [state P0] lore 3, ink 8, hand 3, deck 40
+T13 P0:   [board P0] Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T13 P0:   [state P1] lore 2, ink 6, hand 2, deck 45
+T13 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-2dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T13 P0:   [hand] Gaston - Superior Archer (5i); Pluto - Friendly Pooch (1); Gaston - Superior Archer (5i)
+T13 P0: Elisa Maza - Hardworking Detective challenges Judy Hopps - Uncovering Clues: deals 3, takes 3
+T13 P0: Judy Hopps - Uncovering Clues is banished
+T13 P0: plays Gaston - Superior Archer for 5
+T13 P0: Judy Hopps - Lead Detective is banished
+T13 P0:   [left] challenge:Judy Hopps - Day Camp Instructor; ink:Gaston - Superior Archer; play:Pluto - Friendly Pooch; quest:Judy Hopps - Day Camp Instructor
+T13 P0:   [end] unspent ink 3/8, inked=False, hand 2, inkable in hand 1
+T14 P1:   [state P1] lore 2, ink 6, hand 3, deck 44
+T14 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T14 P1:   [state P0] lore 3, ink 8, hand 2, deck 40
+T14 P1:   [board P0] Elisa Maza - Hardworking Detective [3/4-3dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]
+T14 P1:   [hand] Judy Hopps - Always Vigilant (4i); Judy Hopps - Lead Detective (6i); The Horseman Strikes! (3i)
+T14 P1: plays Judy Hopps - Lead Detective for 6
+T14 P1:   [left] challenge:Higgins - Undercover Officer; ink:Judy Hopps - Always Vigilant; ink:The Horseman Strikes!; quest:Higgins - Undercover Officer
+T14 P1:   [end] unspent ink 0/6, inked=False, hand 2, inkable in hand 2
+T15 P0:   [state P0] lore 3, ink 8, hand 3, deck 39
+T15 P0:   [board P0] Elisa Maza - Hardworking Detective [3/4-3dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]
+T15 P0:   [state P1] lore 2, ink 6, hand 2, deck 44
+T15 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T15 P0:   [hand] Pluto - Friendly Pooch (1); Gaston - Superior Archer (5i); Judy Hopps - Always Vigilant (4i)
+T15 P0: plays Pluto - Friendly Pooch for 1
+T15 P0: quests with Gaston - Superior Archer (+1, now 4)
+T15 P0: plays Judy Hopps - Always Vigilant for 4
+T15 P0: Judy Hopps - Lead Detective is banished
+T15 P0:   [left] ink:Gaston - Superior Archer; quest:Elisa Maza - Hardworking Detective; quest:Judy Hopps - Day Camp Instructor
+T15 P0:   [end] unspent ink 3/8, inked=False, hand 1, inkable in hand 1
+T16 P1:   [state P1] lore 2, ink 6, hand 3, deck 43
+T16 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T16 P1:   [state P0] lore 4, ink 8, hand 1, deck 39
+T16 P1:   [board P0] Elisa Maza - Hardworking Detective [3/4-3dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T16 P1:   [hand] Judy Hopps - Always Vigilant (4i); The Horseman Strikes! (3i); Judy Hopps - Lead Detective (6i)
+T16 P1: plays Judy Hopps - Lead Detective for 6
+T16 P1:   [left] challenge:Higgins - Undercover Officer; ink:Judy Hopps - Always Vigilant; ink:The Horseman Strikes!; quest:Higgins - Undercover Officer
+T16 P1:   [end] unspent ink 0/6, inked=False, hand 2, inkable in hand 2
+T17 P0:   [state P0] lore 4, ink 8, hand 2, deck 38
+T17 P0:   [board P0] Elisa Maza - Hardworking Detective [3/4-3dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T17 P0:   [state P1] lore 2, ink 6, hand 2, deck 43
+T17 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]
+T17 P0:   [hand] Gaston - Superior Archer (5i); Fangmeyer - Icy Officer (5)
+T17 P0: plays Gaston - Superior Archer for 5
+T17 P0: Judy Hopps - Lead Detective is banished
+T17 P0: quests with Judy Hopps - Day Camp Instructor (+1, now 5)
+T17 P0: quests with Pluto - Friendly Pooch (+1, now 6)
+T17 P0: quests with Elisa Maza - Hardworking Detective (+1, now 7)
+T17 P0: quests with Judy Hopps - Always Vigilant (+1, now 8)
+T17 P0: quests with Gaston - Superior Archer (+1, now 9)
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 3/8, inked=False, hand 1, inkable in hand 0
+T18 P1:   [state P1] lore 2, ink 6, hand 3, deck 42
+T18 P1:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]
+T18 P1:   [state P0] lore 9, ink 8, hand 1, deck 38
+T18 P1:   [board P0] Elisa Maza - Hardworking Detective [3/4-3dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]
+T18 P1:   [hand] Judy Hopps - Always Vigilant (4i); The Horseman Strikes! (3i); Elisa Maza - Hardworking Detective (4i)
+T18 P1: Higgins - Undercover Officer challenges Pluto - Friendly Pooch: deals 2, takes 0
+T18 P1: Pluto - Friendly Pooch is banished
+T18 P1: plays Judy Hopps - Always Vigilant for 4
+T18 P1:   [left] ink:Elisa Maza - Hardworking Detective; ink:The Horseman Strikes!
+T18 P1:   [end] unspent ink 2/6, inked=False, hand 2, inkable in hand 2
+T19 P0:   [state P0] lore 9, ink 8, hand 2, deck 37
+T19 P0:   [board P0] Elisa Maza - Hardworking Detective [3/4-3dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]
+T19 P0:   [state P1] lore 2, ink 6, hand 2, deck 42
+T19 P0:   [board P1] Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T19 P0:   [hand] Fangmeyer - Icy Officer (5); Judy Hopps - Lead Detective (6i)
+T19 P0: shifts Judy Hopps - Lead Detective onto Judy Hopps - Day Camp Instructor for 4
+T19 P0: Judy Hopps - Always Vigilant challenges Higgins - Undercover Officer: deals 4, takes 0
+T19 P0: Higgins - Undercover Officer is banished
+T19 P0: quests with Gaston - Superior Archer (+1, now 10)
+T19 P0: quests with Elisa Maza - Hardworking Detective (+1, now 11)
+T19 P0: quests with Judy Hopps - Lead Detective (+2, now 13)
+T19 P0: quests with Gaston - Superior Archer (+1, now 14)
+T19 P0:   [left] 
+T19 P0:   [end] unspent ink 4/8, inked=False, hand 1, inkable in hand 0
+T20 P1:   [state P1] lore 2, ink 6, hand 3, deck 41
+T20 P1:   [board P1] Judy Hopps - Always Vigilant [4/4-0dmg L1]
+T20 P1:   [state P0] lore 14, ink 8, hand 1, deck 37
+T20 P1:   [board P0] Elisa Maza - Hardworking Detective [3/4-3dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex
+T20 P1:   [hand] The Horseman Strikes! (3i); Elisa Maza - Hardworking Detective (4i); Elisa Maza - Hardworking Detective (4i)
+T20 P1: Judy Hopps - Always Vigilant challenges Judy Hopps - Lead Detective: deals 4, takes 6
+T20 P1: Judy Hopps - Lead Detective is banished
+T20 P1: Judy Hopps - Always Vigilant is banished
+T20 P1: plays The Horseman Strikes! for 3
+T20 P1: plays Nick Wilde - Providing Backup for 2
+T20 P1:   [left] ink:Elisa Maza - Hardworking Detective
+T20 P1:   [end] unspent ink 1/6, inked=False, hand 2, inkable in hand 2
+T21 P0:   [state P0] lore 14, ink 8, hand 2, deck 36
+T21 P0:   [board P0] Elisa Maza - Hardworking Detective [3/4-3dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]
+T21 P0:   [state P1] lore 2, ink 6, hand 2, deck 40
+T21 P0:   [board P1] Nick Wilde - Providing Backup [3/2-0dmg L1]
+T21 P0:   [hand] Fangmeyer - Icy Officer (5); Pluto - Friendly Pooch (1)
+T21 P0: plays Fangmeyer - Icy Officer for 5
+T21 P0:   returns Judy Hopps - Day Camp Instructor to hand
+T21 P0: plays Pluto - Friendly Pooch for 1
+T21 P0: plays Judy Hopps - Day Camp Instructor for 2
+T21 P0: quests with Elisa Maza - Hardworking Detective (+1, now 15)
+T21 P0: quests with Gaston - Superior Archer (+1, now 16)
+T21 P0: quests with Judy Hopps - Always Vigilant (+1, now 17)
+T21 P0: quests with Gaston - Superior Archer (+1, now 18)
+T21 P0:   [left] 
+T21 P0:   [end] unspent ink 0/9, inked=False, hand 0, inkable in hand 0
+T22 P1:   [state P1] lore 2, ink 6, hand 3, deck 39
+T22 P1:   [board P1] Nick Wilde - Providing Backup [3/2-0dmg L1]
+T22 P1:   [state P0] lore 18, ink 9, hand 0, deck 35
+T22 P1:   [board P0] Elisa Maza - Hardworking Detective [3/4-3dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Gaston - Superior Archer [3/4-0dmg L1]*ex; Fangmeyer - Icy Officer [4/4-0dmg L2]; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T22 P1:   [hand] Elisa Maza - Hardworking Detective (4i); Elisa Maza - Hardworking Detective (4i); Judy Hopps - Helpful Officer (1i)
+T22 P1: Nick Wilde - Providing Backup challenges Elisa Maza - Hardworking Detective: deals 3, takes 3
+T22 P1: Elisa Maza - Hardworking Detective is banished
+T22 P1: Nick Wilde - Providing Backup is banished
+T22 P1: plays Elisa Maza - Hardworking Detective for 4
+T22 P1: plays Judy Hopps - Helpful Officer for 1
+T22 P1:   [left] ink:Elisa Maza - Hardworking Detective
+T22 P1:   [end] unspent ink 1/6, inked=False, hand 1, inkable in hand 1
+T23 P0:   [state P0] lore 18, ink 9, hand 1, deck 34
+T23 P0:   [board P0] Gaston - Superior Archer [3/4-0dmg L1]; Judy Hopps - Always Vigilant [4/4-0dmg L1]; Gaston - Superior Archer [3/4-0dmg L1]; Fangmeyer - Icy Officer [4/4-0dmg L2]; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T23 P0:   [state P1] lore 2, ink 6, hand 1, deck 39
+T23 P0:   [board P1] Elisa Maza - Hardworking Detective [3/4-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T23 P0:   [hand] Higgins - Undercover Officer (1i)
+T23 P0: quests with Fangmeyer - Icy Officer (+2, now 20)
+T23 P0: GAME OVER: P0 wins

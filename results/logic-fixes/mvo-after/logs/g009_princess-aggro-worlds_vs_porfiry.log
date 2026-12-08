@@ -1,0 +1,222 @@
+# P0 = Megatron (princess-aggro-worlds), P1 = Optimus (porfiry), first = optimus
+T0 P1: P1 mulligans 3
+T0 P1: P0 mulligans 2
+T1 P1:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P1:   [board P1] 
+T1 P1:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P1:   [board P0] 
+T1 P1:   [hand] Pluto - Friendly Pooch (1); Judy Hopps - Day Camp Instructor (2); Pluto - Friendly Pooch (1); Judy Hopps - Helpful Officer (1i); Daisy Duck - Ghost Finder (2i); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Day Camp Instructor (2)
+T1 P1: inks Judy Hopps - Helpful Officer
+T1 P1: plays Pluto - Friendly Pooch for 1
+T1 P1:   [left] 
+T1 P1:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 1
+T2 P0:   [state P0] lore 0, ink 0, hand 8, deck 52
+T2 P0:   [board P0] 
+T2 P0:   [state P1] lore 0, ink 1, hand 5, deck 53
+T2 P0:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]
+T2 P0:   [hand] Thomas - Wide-Eyed Recruit (1i); Pluto - Friendly Pooch (1); Mickey Mouse - Best in Town (1i); Grandmother Willow - Ancient Advisor (2); Aurora - Holding Court (1i); Dale - Ready for His Shot (4i); Aurora - Holding Court (1i); Pocahontas - Guiding the Tribe (2i)
+T2 P0: inks Aurora - Holding Court
+T2 P0: plays Mickey Mouse - Best in Town for 1
+T2 P0:   [left] 
+T2 P0:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 4
+T3 P1:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P1:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]
+T3 P1:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T3 P1:   [hand] Judy Hopps - Day Camp Instructor (2); Pluto - Friendly Pooch (1); Daisy Duck - Ghost Finder (2i); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Day Camp Instructor (2); Gaston - Superior Archer (5i)
+T3 P1: inks Gaston - Superior Archer
+T3 P1: Pluto - Friendly Pooch: LOOSE CHANGE
+T3 P1: plays Pluto - Friendly Pooch for 0
+T3 P1: plays Judy Hopps - Day Camp Instructor for 2
+T3 P1:   [left] 
+T3 P1:   [end] unspent ink 0/3, inked=True, hand 3, inkable in hand 1
+T4 P0:   [state P0] lore 0, ink 1, hand 7, deck 51
+T4 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T4 P0:   [state P1] lore 0, ink 3, hand 3, deck 51
+T4 P0:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T4 P0:   [hand] Thomas - Wide-Eyed Recruit (1i); Pluto - Friendly Pooch (1); Grandmother Willow - Ancient Advisor (2); Dale - Ready for His Shot (4i); Aurora - Holding Court (1i); Pocahontas - Guiding the Tribe (2i); Elinor - Renowned Diplomat (4)
+T4 P0: inks Pocahontas - Guiding the Tribe
+T4 P0: plays Grandmother Willow - Ancient Advisor for 2
+T4 P0: plays Aurora - Holding Court for 0
+T4 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0:   [left] 
+T4 P0:   [end] unspent ink 0/2, inked=True, hand 4, inkable in hand 2
+T5 P1:   [state P1] lore 0, ink 3, hand 4, deck 50
+T5 P1:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T5 P1:   [state P0] lore 2, ink 2, hand 4, deck 51
+T5 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Aurora - Holding Court [1/2-0dmg L1]
+T5 P1:   [hand] Daisy Duck - Ghost Finder (2i); Nick Wilde - Toy Drive Officer (4); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Toy Drive Officer (4)
+T5 P1: plays Nick Wilde - Toy Drive Officer for 4
+T5 P1: inks Daisy Duck - Ghost Finder
+T5 P1: Judy Hopps - Day Camp Instructor challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T5 P1: Pluto - Friendly Pooch: LOOSE CHANGE
+T5 P1: quests with Pluto - Friendly Pooch (+1, now 1)
+T5 P1: plays Judy Hopps - Day Camp Instructor for 1
+T5 P1:   [left] 
+T5 P1:   [end] unspent ink 0/5, inked=True, hand 1, inkable in hand 0
+T6 P0:   [state P0] lore 2, ink 2, hand 5, deck 50
+T6 P0:   [board P0] Mickey Mouse - Best in Town [0/4-2dmg L2]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Aurora - Holding Court [1/2-0dmg L1]
+T6 P0:   [state P1] lore 1, ink 5, hand 2, deck 48
+T6 P0:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T6 P0:   [hand] Thomas - Wide-Eyed Recruit (1i); Pluto - Friendly Pooch (1); Dale - Ready for His Shot (4i); Elinor - Renowned Diplomat (4); Dale - Ready for His Shot (4i)
+T6 P0: plays Dale - Ready for His Shot for 3
+T6 P0: inks Dale - Ready for His Shot
+T6 P0: Grandmother Willow - Ancient Advisor challenges Pluto - Friendly Pooch: deals 2, takes 0
+T6 P0: Pluto - Friendly Pooch is banished
+T6 P0: plays Thomas - Wide-Eyed Recruit for 1
+T6 P0: quests with Aurora - Holding Court (+1, now 3)
+T6 P0:   Aurora - Holding Court: ROYAL WELCOME
+T6 P0: plays Pluto - Friendly Pooch for 0
+T6 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T6 P0:   [left] 
+T6 P0:   [end] unspent ink 0/3, inked=True, hand 1, inkable in hand 0
+T7 P1:   [state P1] lore 1, ink 5, hand 3, deck 47
+T7 P1:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]
+T7 P1:   [state P0] lore 5, ink 3, hand 1, deck 50
+T7 P1:   [board P0] Mickey Mouse - Best in Town [0/4-2dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Aurora - Holding Court [1/2-0dmg L1]*ex; Dale - Ready for His Shot [0/4-0dmg L2]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T7 P1:   [hand] Nick Wilde - Toy Drive Officer (4); Higgins - Undercover Officer (1i); Nick Wilde - Providing Backup (2i)
+T7 P1: Pluto - Friendly Pooch: LOOSE CHANGE
+T7 P1: Nick Wilde - Toy Drive Officer challenges Aurora - Holding Court: deals 2, takes 2
+T7 P1: Aurora - Holding Court is banished
+T7 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 2)
+T7 P1: Judy Hopps - Day Camp Instructor challenges Mickey Mouse - Best in Town: deals 2, takes 4
+T7 P1: Mickey Mouse - Best in Town is banished
+T7 P1: Judy Hopps - Day Camp Instructor is banished
+T7 P1: plays Nick Wilde - Providing Backup for 1
+T7 P1: plays Nick Wilde - Toy Drive Officer for 4
+T7 P1: plays Higgins - Undercover Officer for 1
+T7 P1:   [left] 
+T7 P1:   [end] unspent ink 0/5, inked=False, hand 0, inkable in hand 0
+T8 P0:   [state P0] lore 5, ink 3, hand 2, deck 49
+T8 P0:   [board P0] Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Dale - Ready for His Shot [0/4-0dmg L2]; Thomas - Wide-Eyed Recruit [0/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T8 P0:   [state P1] lore 2, ink 5, hand 2, deck 45
+T8 P0:   [board P1] Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-2dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T8 P0:   [hand] Elinor - Renowned Diplomat (4); Grandmother Willow - Ancient Advisor (2)
+T8 P0: Thomas - Wide-Eyed Recruit challenges Nick Wilde - Toy Drive Officer: deals 4, takes 2
+T8 P0: Nick Wilde - Toy Drive Officer is banished
+T8 P0: quests with Dale - Ready for His Shot (+2, now 7)
+T8 P0: plays Grandmother Willow - Ancient Advisor for 1
+T8 P0: plays Elinor - Renowned Diplomat for 3
+T8 P0: Grandmother Willow - Ancient Advisor challenges Judy Hopps - Day Camp Instructor: deals 2, takes 2
+T8 P0: Grandmother Willow - Ancient Advisor is banished
+T8 P0: Judy Hopps - Day Camp Instructor is banished
+T8 P0: Pluto - Friendly Pooch challenges Pluto - Friendly Pooch: deals 2, takes 0
+T8 P0: Pluto - Friendly Pooch is banished
+T8 P0:   [left] 
+T8 P0:   [end] unspent ink 0/3, inked=False, hand 0, inkable in hand 0
+T8 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:   [state P1] lore 2, ink 5, hand 3, deck 44
+T9 P1:   [board P1] Nick Wilde - Providing Backup [3/2-1dmg L1]; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T9 P1:   [state P0] lore 8, ink 3, hand 1, deck 48
+T9 P1:   [board P0] Dale - Ready for His Shot [0/4-0dmg L2]*ex; Thomas - Wide-Eyed Recruit [0/4-2dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T9 P1:   [hand] Judy Hopps - Helpful Officer (1i); Judy Hopps - Day Camp Instructor (2); Nick Wilde - Providing Backup (2i)
+T9 P1: Nick Wilde - Toy Drive Officer challenges Pluto - Friendly Pooch: deals 2, takes 2
+T9 P1: Pluto - Friendly Pooch is banished
+T9 P1: plays Nick Wilde - Providing Backup for 2
+T9 P1: plays Judy Hopps - Day Camp Instructor for 2
+T9 P1: plays Judy Hopps - Helpful Officer for 1
+T9 P1: quests with Nick Wilde - Providing Backup (+1, now 3)
+T9 P1: Higgins - Undercover Officer challenges Dale - Ready for His Shot: deals 5, takes 4
+T9 P1: Dale - Ready for His Shot is banished
+T9 P1: Higgins - Undercover Officer is banished
+T9 P1:   [left] 
+T9 P1:   [end] unspent ink 0/6, inked=False, hand 0, inkable in hand 0
+T10 P0:   [state P0] lore 8, ink 3, hand 2, deck 47
+T10 P0:   [board P0] Thomas - Wide-Eyed Recruit [0/4-2dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T10 P0:   [state P1] lore 3, ink 6, hand 1, deck 42
+T10 P0:   [board P1] Nick Wilde - Providing Backup [3/2-1dmg L1]*ex; Nick Wilde - Toy Drive Officer [2/4-0dmg L1]*ex; Nick Wilde - Providing Backup [3/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-0dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T10 P0:   [hand] Aurora - Holding Court (1i); Finnick - Tiny Terror (1i)
+T10 P0: inks Aurora - Holding Court
+T10 P0: Elinor - Renowned Diplomat challenges Nick Wilde - Providing Backup: deals 3, takes 3
+T10 P0: Nick Wilde - Providing Backup is banished
+T10 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 9)
+T10 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T10 P0:   [left] play:Finnick - Tiny Terror
+T10 P0:   [end] unspent ink 4/4, inked=True, hand 1, inkable in hand 1
+T10 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P1:   [state P1] lore 3, ink 6, hand 2, deck 41
+T11 P1:   [board P1] Nick Wilde - Toy Drive Officer [2/4-0dmg L1]; Nick Wilde - Providing Backup [3/2-0dmg L1]; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]
+T11 P1:   [state P0] lore 11, ink 4, hand 2, deck 46
+T11 P1:   [board P0] Thomas - Wide-Eyed Recruit [0/4-2dmg L1]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-3dmg L1]*ex
+T11 P1:   [hand] Judy Hopps - Uncovering Clues (4i); Higgins - Undercover Officer (1i)
+T11 P1: Nick Wilde - Toy Drive Officer challenges Elinor - Renowned Diplomat: deals 2, takes 3
+T11 P1: Elinor - Renowned Diplomat is banished
+T11 P1: Nick Wilde - Providing Backup challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T11 P1: Grandmother Willow - Ancient Advisor is banished
+T11 P1: Judy Hopps - Helpful Officer challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T11 P1: Thomas - Wide-Eyed Recruit is banished
+T11 P1: plays Judy Hopps - Uncovering Clues for 4
+T11 P1: plays Higgins - Undercover Officer for 1
+T11 P1: quests with Judy Hopps - Day Camp Instructor (+1, now 4)
+T11 P1:   [left] ink:Judy Hopps - Lead Detective
+T11 P1:   [end] unspent ink 1/6, inked=False, hand 1, inkable in hand 1
+T12 P0:   [state P0] lore 11, ink 4, hand 3, deck 45
+T12 P0:   [board P0] 
+T12 P0:   [state P1] lore 4, ink 6, hand 2, deck 39
+T12 P0:   [board P1] Nick Wilde - Toy Drive Officer [2/4-3dmg L1]*ex; Nick Wilde - Providing Backup [3/2-1dmg L1]*ex; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]*ex; Judy Hopps - Helpful Officer [2/1-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T12 P0:   [hand] Finnick - Tiny Terror (1i); Elinor - Renowned Diplomat (4); Pluto - Friendly Pooch (1)
+T12 P0: plays Finnick - Tiny Terror for 1
+T12 P0:   Finnick - Tiny Terror: YOU BETTER RUN
+T12 P0:   returns Nick Wilde - Toy Drive Officer to hand
+T12 P0:   [left] play:Pluto - Friendly Pooch
+T12 P0:   [end] unspent ink 1/4, inked=False, hand 2, inkable in hand 0
+T13 P1:   [state P1] lore 4, ink 6, hand 4, deck 38
+T13 P1:   [board P1] Nick Wilde - Providing Backup [3/2-1dmg L1]; Judy Hopps - Day Camp Instructor [2/2-1dmg L1]; Judy Hopps - Helpful Officer [2/1-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T13 P1:   [state P0] lore 11, ink 4, hand 2, deck 45
+T13 P1:   [board P0] Finnick - Tiny Terror [1/2-0dmg L1]
+T13 P1:   [hand] Judy Hopps - Lead Detective (6i); Judy Hopps - Always Vigilant (4i); Nick Wilde - Toy Drive Officer (4); Bagheera - Cautious Explorer (3i)
+T13 P1: inks Bagheera - Cautious Explorer
+T13 P1: shifts Judy Hopps - Lead Detective onto Judy Hopps - Helpful Officer for 4
+T13 P1: quests with Judy Hopps - Lead Detective (+2, now 6)
+T13 P1: shifts Judy Hopps - Always Vigilant onto Judy Hopps - Day Camp Instructor for 2
+T13 P1: quests with Judy Hopps - Uncovering Clues (+1, now 7)
+T13 P1: quests with Higgins - Undercover Officer (+1, now 8)
+T13 P1: quests with Judy Hopps - Always Vigilant (+1, now 9)
+T13 P1: quests with Nick Wilde - Providing Backup (+1, now 10)
+T13 P1:   [left] 
+T13 P1:   [end] unspent ink 1/7, inked=True, hand 2, inkable in hand 0
+T14 P0:   [state P0] lore 11, ink 4, hand 3, deck 44
+T14 P0:   [board P0] Finnick - Tiny Terror [1/2-0dmg L1]
+T14 P0:   [state P1] lore 10, ink 7, hand 2, deck 37
+T14 P0:   [board P1] Nick Wilde - Providing Backup [3/2-1dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-1dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]*ex
+T14 P0:   [hand] Elinor - Renowned Diplomat (4); Pluto - Friendly Pooch (1); Nani - Stage Manager (3i)
+T14 P0: plays Nani - Stage Manager for 3
+T14 P0: plays Pluto - Friendly Pooch for 1
+T14 P0:   [left] challenge:Finnick - Tiny Terror; quest:Finnick - Tiny Terror
+T14 P0:   [end] unspent ink 0/4, inked=False, hand 1, inkable in hand 0
+T15 P1:   [state P1] lore 10, ink 7, hand 3, deck 36
+T15 P1:   [board P1] Nick Wilde - Providing Backup [3/2-1dmg L1]; Judy Hopps - Always Vigilant [4/4-1dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]
+T15 P1:   [state P0] lore 11, ink 4, hand 1, deck 44
+T15 P1:   [board P0] Finnick - Tiny Terror [1/2-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T15 P1:   [hand] Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4); Gaston - Superior Archer (5i)
+T15 P1: quests with Judy Hopps - Uncovering Clues (+1, now 11)
+T15 P1: plays Judy Hopps - Uncovering Clues for 4
+T15 P1: quests with Nick Wilde - Providing Backup (+1, now 12)
+T15 P1: shifts Judy Hopps - Always Vigilant onto Judy Hopps - Uncovering Clues for 2
+T15 P1: Nani - Stage Manager is banished
+T15 P1: quests with Judy Hopps - Lead Detective (+2, now 14)
+T15 P1: quests with Higgins - Undercover Officer (+1, now 15)
+T15 P1: quests with Judy Hopps - Always Vigilant (+1, now 16)
+T15 P1:   [left] ink:Gaston - Superior Archer
+T15 P1:   [end] unspent ink 1/7, inked=False, hand 3, inkable in hand 1
+T16 P0:   [state P0] lore 11, ink 4, hand 2, deck 43
+T16 P0:   [board P0] Finnick - Tiny Terror [1/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T16 P0:   [state P1] lore 16, ink 7, hand 3, deck 34
+T16 P0:   [board P1] Nick Wilde - Providing Backup [3/2-1dmg L1]*ex; Judy Hopps - Always Vigilant [4/4-1dmg L1]*ex; Judy Hopps - Lead Detective [6/4-0dmg L2]*ex; Judy Hopps - Always Vigilant [4/4-0dmg L1]*ex; Higgins - Undercover Officer [2/2-0dmg L1]*ex; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T16 P0:   [hand] Elinor - Renowned Diplomat (4); Pocahontas - Guiding the Tribe (2i)
+T16 P0: inks Pocahontas - Guiding the Tribe
+T16 P0: quests with Finnick - Tiny Terror (+1, now 12)
+T16 P0: plays Elinor - Renowned Diplomat for 4
+T16 P0: Pluto - Friendly Pooch: LOOSE CHANGE
+T16 P0:   [left] 
+T16 P0:   [end] unspent ink 1/5, inked=True, hand 0, inkable in hand 0
+T16 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P1:   [state P1] lore 16, ink 7, hand 4, deck 33
+T17 P1:   [board P1] Nick Wilde - Providing Backup [3/2-1dmg L1]; Judy Hopps - Always Vigilant [4/4-1dmg L1]; Judy Hopps - Lead Detective [6/4-0dmg L2]; Judy Hopps - Always Vigilant [4/4-0dmg L1]; Higgins - Undercover Officer [2/2-0dmg L1]; Judy Hopps - Uncovering Clues [3/3-0dmg L1]
+T17 P1:   [state P0] lore 12, ink 5, hand 0, deck 43
+T17 P1:   [board P0] Finnick - Tiny Terror [1/2-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]
+T17 P1:   [hand] Nick Wilde - Toy Drive Officer (4); Nick Wilde - Toy Drive Officer (4); Gaston - Superior Archer (5i); Higgins - Undercover Officer (1i)
+T17 P1: quests with Judy Hopps - Lead Detective (+2, now 18)
+T17 P1: quests with Nick Wilde - Providing Backup (+1, now 19)
+T17 P1: quests with Judy Hopps - Always Vigilant (+1, now 20)
+T17 P1: GAME OVER: P1 wins
