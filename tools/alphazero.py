@@ -173,7 +173,7 @@ def train_value(rows, base_path, out_path, args):
 
     before = loss(L)
     best = (before[0], copy_layers(L))
-    opt = Adam(L, args.lr)
+    opt = Adam(L, args.vlr)
     rng = np.random.default_rng(args.seed)
     for ep in range(args.epochs):
         idx = rng.permutation(len(y))
@@ -183,6 +183,7 @@ def train_value(rows, base_path, out_path, args):
             p = 1 / (1 + np.exp(-z))
             opt.step(L, backward(L, hs, ((p - y[j]) / len(j))[:, None], args.l2))
         ll = loss(L)[0]
+        print(f"    value epoch {ep + 1}: held-out log loss {ll:.4f}", flush=True)
         if ll < best[0]:
             best = (ll, copy_layers(L))
     after = loss(best[1])
@@ -301,7 +302,10 @@ def main():
     ap.add_argument("--cpuct", type=float, default=1.0)
     ap.add_argument("--temp", type=int, default=4, help="self-play: sample moves by visit share up to this turn")
     ap.add_argument("--epochs", type=int, default=8)
-    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--lr", type=float, default=1e-3, help="policy net learning rate")
+    ap.add_argument("--vlr", type=float, default=2e-4,
+                    help="value net learning rate (fine-tuning an already trained net: 1e-3 never beat the "
+                         "starting net on held-out games in generations 3 and 5 of the first run)")
     ap.add_argument("--l2", type=float, default=1e-5)
     ap.add_argument("--phidden", type=int, default=64, help="policy net hidden units")
     ap.add_argument("--bench", type=int, default=0, help="after each accepted generation, play this many games vs Megatron")
