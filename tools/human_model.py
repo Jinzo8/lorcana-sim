@@ -12,6 +12,8 @@ to Optimus's opponent pool (LookaheadPolicy(styles="pool") or tcg=True).
 
 python tools/human_model.py                       # reads data/live-games/
 python tools/human_model.py --dir path/to/logs
+python tools/human_model.py --decisions data/human --queue S14   # exact moves of every player, from
+                                                                  # tools/human_games.py (replays + live logs)
 """
 import argparse
 import glob
@@ -128,6 +130,46 @@ def game_turns(path):
     return out
 
 
+def decision_turns(folder, queue=""):
+    """Per-turn stats of every player in tools/human_games.py's output (decisions.jsonl + games.jsonl). These are
+    exact logged moves of both players, so nothing is guessed from board changes: quests and challenges are
+    counted as made, characters played by card type, and unused ink read off the position when the turn ended."""
+    from lorcana.cards import CARDS, REPRINTS
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from human_games import queue_ok
+    keep = set()
+    with open(os.path.join(folder, "games.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            g = json.loads(line)
+            if queue_ok(g.get("queue"), queue):
+                keep.add(g["game_id"])
+    turns, cur = {}, None
+    is_char = lambda cid: (lambda d: d is not None and d.type == "character")(CARDS.get(REPRINTS.get(cid, cid)))
+    with open(os.path.join(folder, "decisions.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            d = json.loads(line)
+            if d["game_id"] not in keep or d.get("seat") not in (0, 1) or d.get("turn") is None:
+                continue
+            key = (d["game_id"], d["turn"], d["seat"])
+            t = turns.setdefault(key, [0, 0, 0, None])
+            a = d["action"]
+            k = a["kind"]
+            if k == "quest":
+                t[0] += 1
+            elif k == "challenge":
+                t[1] += 1
+            elif k in ("play", "shift") and a.get("cards") and a["cards"][0] and is_char(a["cards"][0]):
+                t[2] += 1
+            elif k == "end":
+                try:
+                    t[3] = _ink_left(d["state"]["players"][d["seat"]])
+                except (KeyError, IndexError, TypeError):
+                    pass
+    # only whole turns (ended with END_TURN), so a conceded or cut-off turn doesn't count as holding everything
+    games = {k[0] for k, t in turns.items() if t[3] is not None}
+    return [tuple(t) for t in turns.values() if t[3] is not None], len(games)
+
+
 def fit(turns):
     q = sum(t[0] for t in turns)
     c = sum(t[1] for t in turns)
@@ -145,22 +187,31 @@ def fit(turns):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=os.environ.get("LORCANA_LOG_DIR", os.path.join(ROOT, "data", "live-games")))
+    ap.add_argument("--decisions", default=None,
+                    help="folder with tools/human_games.py output (games.jsonl + decisions.jsonl) instead of --dir")
+    ap.add_argument("--queue", default="", help="with --decisions: only games whose format starts with this, e.g. S14")
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
-    files = sorted(glob.glob(os.path.join(args.dir, "*.jsonl")))
-    turns, games = [], 0
-    for f in files:
-        t = game_turns(f)
-        if t:
-            games += 1
-            turns += t
+    if args.decisions:
+        turns, games = decision_turns(args.decisions, args.queue)
+        source = f"{args.decisions}" + (f" ({args.queue} games)" if args.queue else "")
+    else:
+        files = sorted(glob.glob(os.path.join(args.dir, "*.jsonl")))
+        turns, games = [], 0
+        for f in files:
+            t = game_turns(f)
+            if t:
+                games += 1
+                turns += t
+        source = args.dir
     if not turns:
-        print(f"no opponent turns found in {args.dir} ({len(files)} files)")
+        print(f"no player turns found in {source}")
         return
     profile, w = fit(turns)
     json.dump({"_note": "tools/human_model.py: duels.ink opponents' play profile (P12), read by lorcana/styles.py",
-               "games": games, "turns": len(turns), "profile": profile, "w": w}, open(args.out, "w"), indent=1)
-    print(f"{games} games, {len(turns)} opponent turns -> {args.out}")
+               "source": source, "games": games, "turns": len(turns), "profile": profile, "w": w},
+              open(args.out, "w"), indent=1)
+    print(f"{games} games, {len(turns)} player turns -> {args.out}")
     print(" profile", profile, "\n weights", w)
 
 
