@@ -12,6 +12,8 @@ search adapted to hidden cards:
 - One new node is added per iteration. From there the rest of the turn is played by Megatron's playout
   policy, then the position is judged: `horizon` more turns of playouts (0 = straight away, at the start
   of the opponent's turn) and Megatron's score, blended with the value network (vmix).
+  Screens vs Megatron (288 paired games each, every deck pairing; results/ismcts/FINDINGS.md):
+  horizon 4: 51.0% +/- 4.6 (default), horizon 1: 44.4% +/- 4.5, value net alone (horizon 0, vmix 1): 31.9% +/- 5.7.
 - The tree stops at the end of the player's own turn: opponent moves depend on their hidden hand, so they
   stay inside the playouts / the value net.
 - The root move with the most visits is played. Choices inside that move's effects are answered from the
@@ -21,7 +23,7 @@ Like Megatron it imports only the rules engine and mcts.py (no ai.py). Mulligans
 root, role/deny and the hand/ink score terms are Megatron's (this class extends MCTSPolicy).
 
 Options beyond Megatron's: iters (iterations per decision, 250), c (UCB1, 0.7), horizon (turns of playout
-after this turn, 1), vmix (value net share at the leaf, 0.5), max_depth (actions deep the tree may grow, 12).
+after this turn, 4), vmix (value net share at the leaf, 0.5), max_depth (actions deep the tree may grow, 12).
 """
 import math
 import random
@@ -43,7 +45,7 @@ class Node:
 class ISMCTSPolicy(MCTSPolicy):
     name = "ismcts"
 
-    def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=1, vmix=0.5, max_depth=12, **kw):
+    def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, vmix=0.5, max_depth=12, **kw):
         super().__init__(seed, w=w, iters=iters, c=c, horizon=horizon, vmix=vmix, **kw)
         self.max_depth = max_depth
         self.stats["nodes"] = 0
