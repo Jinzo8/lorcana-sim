@@ -60,3 +60,19 @@ evaluation): 50 games take ~3.5 min on 4 cores instead of ~1.5.
 `champion-rNN.json` (AI config after each round), `rNN-sim.json` (metrics and misplay examples),
 `rNN-logs.txt`, `rNN-positions.jsonl`, `rNN-h2h-*.txt/.jsonl` (gate results), `train-c3-300-*` (training data),
 `round0-config.json` (how to play the round 0 AI now that the defaults changed).
+
+## Post-merge check (2026-12-08): 50 new games on main (seed 610000)
+
+`results/loop/post-merge-sim.json`. Same misplay rates as before the merge (suicide challenges 1.2, bad trades
+0.5, ink left with a castable character 0.35 per 100 turns). New finding: 3 games where the opponent had lethal
+on board, a set of our challenges could have banished enough of their lore to stop it, and the AI developed and
+quested instead (e.g. game 37: Porfiry at 5 lore played three characters; Amber/Steel then quested from 15 to 21).
+After one challenge every sampled future is still a loss, so the look-ahead sees all moves as equally lost.
+
+Fix: `lethal_defense` (LookaheadPolicy option, off by default). When the opponent can quest to 20 next turn and
+we can't win first, it plays the challenge plan that removes the most of their lore, if that plan brings them
+below 20 (skips targets with a damage shield). In the same 50 deals it removes 2 of the 3 cases (the third was an
+audit false positive: shielded Lilo - Bundled Up). Head-to-head vs main: **50.0% ± 1.4** over 200 paired games
+(`post-merge-h2h-lethal-defense.txt`): no measurable gain, because the spot is rare and the opponent often has
+more lore in hand anyway. Turned on by default on 2026-12-08 (Hayden's call): it costs nothing measurable and fixes a blunder a human
+would notice in the live advisor. `{"kw": {"lethal_defense": false}}` turns it off.
