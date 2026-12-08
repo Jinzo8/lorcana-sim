@@ -38,3 +38,14 @@ opponent's from your own games, since your turns are yours) and writes `lorcana/
 - Untested on a real spectated game yet: if the overlay shows "no game state recognised" while spectating, use
   "Download capture" and share the file so the reader can be taught the spectator format.
 - Watch games through the site's own spectator page; don't script clicking through games.
+## Importing them as a dataset
+
+`python tools/human_games.py` reads every log in `data/live-games/` (and duels.ink replays in `data/replays/`),
+merges files of the same game, and writes `data/human/games.jsonl` (one `human-game/v1` record per game),
+`data/human/decisions.jsonl` (each move with the position before it) and `data/human/report.md`. It also replays
+every exactly-logged move in the sim and lists where the sim and duels.ink disagree. Notes:
+
+- Own games on duels.ink log the exact move in `state._meta.lastAction`; spectated games (`/spectate/` pages,
+  "generic" reader) don't, so their moves are worked out from snapshot diffs.
+- `result.winner` is a seat (0/1) from the duels.ink reader but duels.ink's player id (1/2) from the generic reader.
+- First run and findings: `results/human-games/FINDINGS.md`.
