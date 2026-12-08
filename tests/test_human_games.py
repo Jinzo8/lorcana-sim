@@ -106,3 +106,58 @@ def test_deck_label():
     name = next(iter(DECKS))
     assert hg.deck_label(DECKS[name][:20]) in (name, name + "?") or hg.deck_label(DECKS[name][:20]) is not None
     assert hg.deck_label(["14-206"]) is None
+
+
+def _spectator_snap(version, p2_lore, judy_exerted, last_action=None, status="playing", winner=None):
+    """A duels.ink spectator snapshot as the extension rebuilds it (extension/adapter.js spectatorSnap)."""
+    def player(lore, field):
+        return {"handCount": 5, "deckCount": 40, "field": field, "items": [], "discard": [], "lore": lore,
+                "inkDrops": 0, "inkwell": [{"hidden": True, "exerted": False}] * 4}
+    judy = {"definitionId": JUDY, "instanceId": "judy-1", "exerted": judy_exerted, "damage": 0,
+            "justPlayed": False, "cardsUnder": [], "type": "character"}
+    return {"id": GAME, "stateVersion": version, "viewingAs": 1, "currentPlayer": 2, "turnNumber": 5,
+            "firstPlayer": 1, "status": status, "winner": winner, "hasInkedThisTurn": True,
+            "myPlayer": player(3, []), "opponent": player(p2_lore, [judy]), "pendingPrompts": [],
+            "spectator": True, "lastAction": last_action}
+
+
+def test_spectated_game_with_exact_moves(tmp_path):
+    """New overlay logs: raw duels.ink snapshots (the server adds the mapped state), the move in lastAction."""
+    from advisor.duels import to_state
+    from lorcana.cards import CARDS
+    quest = {"type": "QUEST", "player": 2, "cardId": JUDY, "cardInstanceId": "judy-1", "loreGained": CARDS[JUDY].lore}
+    snaps = [_spectator_snap(1, 4, False), _spectator_snap(2, 4 + CARDS[JUDY].lore, True, quest),
+             _spectator_snap(3, 4 + CARDS[JUDY].lore, True, quest, status="finished", winner=2)]
+    recs = [{"t": 1, "type": "start", "url": f"https://duels.ink/spectate/{GAME}", "source": "duels.ink-spectate"},
+            {"t": 1.5, "type": "players", "queue": "Core-BO1", "average_elo": 2300,
+             "players": [{"name": "alice", "mmr": 2250}, {"name": "bob", "mmr": 2350}]}]
+    recs += [{"t": 2 + i, "type": "snapshot", "state": to_state(d), "duels": d} for i, d in enumerate(snaps)]
+    recs.append({"t": 9, "type": "result", "winner": 1, "me": 0, "source": "duels.ink-spectate"})
+    path = tmp_path / f"{GAME}.jsonl"
+    path.write_text("\n".join(json.dumps(r) for r in recs) + "\n")
+    rec, decisions = _build(path)
+    assert rec["pov"] == "spectate" and rec["winner"] == 1 and rec["average_elo"] == 2300
+    assert [p["rating"] for p in rec["players"]] == [2250, 2350]
+    assert rec["players"][1]["name_hash"] == hg.short_hash("bob")
+    assert to_state(snaps[0])["players"][0]["hand_count"] == 5      # neither hand is visible
+    (d,) = decisions
+    assert d["action"]["source"] == "duels" and d["seat"] == 1
+    assert d["sim_check"] == "ok", d["sim_detail"]
+    assert d["won"] is True
+
+
+def test_undone_move_is_dropped(tmp_path):
+    """duels.ink's free undo: the spectator sees the move, then the old position again with no move."""
+    from advisor.duels import to_state
+    from lorcana.cards import CARDS
+    lore = CARDS[JUDY].lore
+    quest = {"type": "QUEST", "player": 2, "cardId": JUDY, "cardInstanceId": "judy-1"}
+    snaps = [_spectator_snap(1, 4, False), _spectator_snap(2, 4 + lore, True, quest),
+             _spectator_snap(3, 4, False), _spectator_snap(4, 4 + lore, True, quest)]
+    recs = [{"t": 1, "type": "start", "url": f"https://duels.ink/spectate/{GAME}", "source": "duels.ink-spectate"}]
+    recs += [{"t": 2 + i, "type": "snapshot", "state": to_state(d), "duels": d} for i, d in enumerate(snaps)]
+    path = tmp_path / f"{GAME}.jsonl"
+    path.write_text("\n".join(json.dumps(r) for r in recs) + "\n")
+    _, decisions = _build(path)
+    assert [d["action"]["kind"] for d in decisions] == ["quest"]
+    assert decisions[0]["sim_check"] == "ok"

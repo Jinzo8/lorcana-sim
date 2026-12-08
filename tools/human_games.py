@@ -114,7 +114,7 @@ def result_seat(rec, sources):
     w = rec.get("winner")
     if w is None:
         return None
-    if "duels.ink" in sources:
+    if any(str(src).startswith("duels.ink") for src in sources if src):
         return w if w in (0, 1) else None
     return w - 1 if w in (1, 2) else None
 
@@ -476,18 +476,22 @@ def _same_state(a, b):
 
 def build_live_game(gid, g, sim=True):
     sources = {s for s in g["sources"] if s}
-    snaps, results, pending_flags = [], [], 0
+    snaps, results, pending_flags, info = [], [], 0, None
     for r in g["records"]:
         t = r.get("type")
         if t == "snapshot" and isinstance(r.get("state"), dict) and r["state"].get("players"):
-            if snaps and _same_state(snaps[-1]["state"], r["state"]) and \
-                    (r["state"].get("_meta") or {}).get("lastAction") == (snaps[-1]["state"].get("_meta") or {}).get("lastAction"):
+            # the move that led to this snapshot: the old overlay put it in state._meta, newer ones log the raw
+            # duels.ink snapshot, which carries it as lastAction (spectated games: the spectator's takenAction)
+            r = dict(r, _la=(r["state"].get("_meta") or {}).get("lastAction") or (r.get("duels") or {}).get("lastAction"))
+            if snaps and _same_state(snaps[-1]["state"], r["state"]) and r["_la"] == snaps[-1]["_la"]:
                 continue
             snaps.append(r)
         elif t == "result":
             results.append(r)
         elif t == "flag":
             pending_flags += 1
+        elif t == "players":
+            info = r
     if not snaps:
         return None, []
     states = [s["state"] for s in snaps]
@@ -521,11 +525,17 @@ def build_live_game(gid, g, sim=True):
 
     # decisions
     decisions, last_action = [], None
-    has_exact = any((s.get("_meta") or {}).get("lastAction") for s in states)
+    has_exact = any(s["_la"] for s in snaps)
     for i in range(1, len(states)):
         before, after = states[i - 1], states[i]
-        la = (after.get("_meta") or {}).get("lastAction")
+        la = snaps[i]["_la"]
         if has_exact:
+            if not la and decisions and decisions[-1]["action"]["source"] == "duels" and \
+                    _same_state(after, decisions[-1]["state"]):
+                # the position went back to where the last move started: that move was undone
+                decisions.pop()
+                last_action = None
+                continue
             if not la or la == last_action:
                 continue
             last_action = la
@@ -559,9 +569,13 @@ def build_live_game(gid, g, sim=True):
         "schema": SCHEMA, "game_id": gid, "source": "live", "pov": pov,
         "files": g["files"], "readers": sorted(sources),
         "played_at": played_at,
+        "queue": (info or {}).get("queue"), "average_elo": (info or {}).get("average_elo"),
         "players": [{"seat": p, "focus": p == me,
                      "me": (p == me) if pov == "self" else False,
-                     "name_hash": short_hash(g["focus"]) if (p == me and g["focus"]) else None,
+                     "name_hash": short_hash(((info or {}).get("players") or [{}, {}])[p].get("name")
+                                             if info and ((info.get("players") or [None, None])[p] or {}).get("name")
+                                             else (g["focus"] if p == me else None)),
+                     "rating": (((info or {}).get("players") or [{}, {}])[p] or {}).get("mmr"),
                      "deck_seen": sorted(Counter(seen[p].values()).elements()),
                      "deck_label": deck_label(seen[p].values())} for p in (0, 1)],
         "first": first, "winner": winner, "end_reason": reason,
