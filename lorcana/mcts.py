@@ -31,7 +31,8 @@ It never looks at card text or card names.
 Options (all optional): iters (playouts per decision, default 250), c (UCB1 exploration, 0.7),
 horizon (turns a playout runs past the current one, default 4; None = play to the end of the game),
 board (weight of board lore in the score, 1.0), mull_iters (playouts per mulligan candidate, 24),
-weights (playout weights per action type), smart (challenge arithmetic in playouts, True),
+weights (playout weights per action type), smart (challenge arithmetic in playouts, True; "dmg" uses the
+damage the rules engine deals, so Dale - Ready for His Shot counts),
 prune (drop settled moves early, True), prune_min (shared playouts before a move can be dropped, 12),
 z (2.0), eps (0.03), ink_frac (0.4). prune=False, ink_frac=1.0 is the first version.
 
@@ -41,11 +42,41 @@ Tuning (60-game screens vs Optimus, every deck pairing): full random playouts 8%
 import math
 import random
 
+from .abilities import challenge_damage
 from .engine import GameOver
 
 PLAYOUT_W = {"ink": 30.0, "play": 8.0, "shift": 8.0, "sing": 6.0, "quest": 15.0, "challenge": 3.0,
              "move": 1.5, "boost": 2.0, "end": 0.5}
 OTHER_W = 2.0   # activated abilities and anything else
+
+# Rules-level defaults for choices inside effects (no card text: only which side an effect is aimed at, from
+# the engine's choice kinds). "may" effects are taken; effects that help go to your own characters, effects
+# that hurt go to opposing ones. Search can still overrule a default, but only on clear evidence.
+FRIENDLY = {"support", "heal", "buff", "pump_alien"}
+HOSTILE = {"damage", "debuff", "debuff_strength", "banish", "bounce"}
+NO_DEFAULT = {"may_pay", "may_discard_for", "bodyguard_exert", "enter_exerted"}   # real trade-offs: search decides
+SANE_P = 0.75     # playouts follow the default this often (they still explore the rest)
+SANE_MIN = 6      # playouts an option needs before search can overrule the default
+SANE_MARGIN = 0.03
+
+
+def default_options(g, p, kind, opts):
+    """The options a rules-only player would pick by default (a list; empty = no preference)."""
+    if not opts:
+        return []
+    if all(x is None or x is True or x is False for x in opts):
+        return [True] if True in opts and kind not in NO_DEFAULT else []
+    if kind in FRIENDLY or kind in HOSTILE:
+        side = p if kind in FRIENDLY else 1 - p
+        try:
+            pref = [x for x in opts if x is not None and g.cr(x).owner == side]
+        except Exception:
+            return []
+        if pref:
+            return pref
+        if None in opts:
+            return [None]
+    return []
 
 
 def _key(x):
@@ -76,8 +107,9 @@ def rehide(g, p, rng):
 class PlayoutPolicy:
     """Fast random policy used inside playouts. Optionally records the choices made while recording is on."""
 
-    def __init__(self, rng, weights=None, smart=True, seat_w=None, ink_cap=None, quest_lore=False):
+    def __init__(self, rng, weights=None, smart=True, seat_w=None, sane=True, ink_cap=None, quest_lore=False):
         self.rng = rng
+        self.sane = sane
         self.ink_cap = ink_cap          # inkwell size after which playouts ink only now and then
         self.quest_lore = quest_lore    # quest weight scales with the lore the quest gains (0-lore quests rare)
         self.smart = smart
@@ -108,7 +140,7 @@ class PlayoutPolicy:
             cache = {}
             for i, a in enumerate(actions):
                 if a[0] == "challenge":
-                    ws[i] *= challenge_factor(g, a[1], a[2], cache)
+                    ws[i] *= challenge_factor(g, a[1], a[2], cache, self.smart == "dmg")
         return self.rng.choices(actions, ws)[0]
 
     def choose(self, g, p, kind, options, info):
@@ -117,7 +149,8 @@ class PlayoutPolicy:
             opts.append(None)
         if not opts:
             return None
-        x = self.rng.choice(opts)
+        pref = default_options(g, p, kind, opts) if self.sane else []
+        x = self.rng.choice(pref if pref and self.rng.random() < SANE_P else opts)
         if self.record is not None:
             n = self._ord.get(kind, 0)
             self._ord[kind] = n + 1
@@ -125,24 +158,30 @@ class PlayoutPolicy:
         return x
 
 
-def _stats(g, u, attacking, cache):
-    """(strength, resist, willpower left) of u, memoised for one decision (the game doesn't change)."""
+def _stats(g, u, attacking, cache, dmg=False):
+    """(damage it deals, resist, willpower left) of u, memoised for one decision (the game doesn't change).
+    dmg=True: the damage the rules engine deals in a challenge (abilities.challenge_damage, e.g. Dale - Ready
+    for His Shot makes characters deal their willpower); False: plain strength (first version)."""
     key = (u, attacking)
     st = cache.get(key) if cache is not None else None
     if st is None:
-        st = (g.strength(u, challenging=True) if attacking else g.strength(u), g.resist(u),
+        if dmg:
+            hit = challenge_damage(g, u, challenging=True) if attacking else challenge_damage(g, u)
+        else:
+            hit = g.strength(u, challenging=True) if attacking else g.strength(u)
+        st = (hit, g.resist(u),
               g.willpower(u) - g.cr(u).damage)
         if cache is not None:
             cache[key] = st
     return st
 
 
-def challenge_factor(g, att, dfn, cache=None):
+def challenge_factor(g, att, dfn, cache=None, dmg=False):
     """Rules arithmetic only: does the attacker banish the defender, and does it survive?
     cache: a dict shared by the challenges of one decision, so each character's numbers are read once."""
     try:
-        a_str, a_res, a_left = _stats(g, att, True, cache)
-        d_str, d_res, d_left = _stats(g, dfn, False, cache)
+        a_str, a_res, a_left = _stats(g, att, True, cache, dmg)
+        d_str, d_res, d_left = _stats(g, dfn, False, cache, dmg)
         hit = max(0, a_str - d_res)
         back = max(0, d_str - a_res)
         kills = hit >= d_left
@@ -202,7 +241,7 @@ class MCTSPolicy:
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
-                 deny=1.0, my_weights=None, root_bonus=None, ink_cap=6, quest_lore=True, hand_w=0.7,
+                 deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
                  hand_cap=3, zero_quest=False, skip_waste=True, **_ignored):
         self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
         # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
@@ -214,6 +253,7 @@ class MCTSPolicy:
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
         self.deny = deny
+        self.sane = choices == "sane"   # "raw": the first version (coin-flip effect choices, see default_options)
         self.my_w = dict(PLAYOUT_W, **my_weights) if my_weights else None
         self.root_bonus = root_bonus or {}
         self.mull = mull   # "duels-hand" (default) | "duels" (real players' keeps, per card) | "playouts" | "duels+playouts" (adds that hand as a candidate)
@@ -303,7 +343,7 @@ class MCTSPolicy:
         rng = random.Random(self.rng.random() if seed is None else seed)
         h = g.clone()
         rehide(h, p, rng)
-        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.ink_cap, self.quest_lore)
+        pol = PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore)
         h.policies = [pol, pol]
         rec = []
         try:
@@ -337,10 +377,20 @@ class MCTSPolicy:
         n = self._ord.get(kind, 0)
         self._ord[kind] = n + 1
         st = self.pending.get((kind, n)) if self.pending else None
+        pref = default_options(g, p, kind, opts) if self.sane else []
         if st:
             seen = [(st[_key(x)][0] / st[_key(x)][1], st[_key(x)][1], x) for x in opts if _key(x) in st]
+            if seen and pref:
+                best = max(seen, key=lambda t: (t[0], t[1]))
+                ps = [t for t in seen if any(_key(t[2]) == _key(y) for y in pref)]
+                bp = max(ps, key=lambda t: (t[0], t[1])) if ps else None
+                if best[1] >= SANE_MIN and (bp is None or (bp[1] >= SANE_MIN and best[0] - bp[0] >= SANE_MARGIN)):
+                    return best[2]
+                return bp[2] if bp else self.rng.choice(pref)
             if seen:
                 return max(seen, key=lambda t: (t[0], t[1]))[2]
+        if pref:
+            return self.rng.choice(pref)
         # Not covered by search (a choice on the opponent's turn, or an option no playout tried):
         # take the "yes" on yes/no questions, otherwise a random option. Kept rules-only on purpose.
         if True in opts:
@@ -405,7 +455,7 @@ class MCTSPolicy:
                     pl.hand.append(u)
                     h.c(u).zone = "hand"
                 rehide(h, p, rng)
-                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.ink_cap, self.quest_lore),
+                v += playout(h, p, PlayoutPolicy(rng, self.pw, self.smart, {p: self.my_w} if self.my_w else None, self.sane, self.ink_cap, self.quest_lore),
                              self.horizon, self.board, self.deny)
             self.stats["playouts"] += len(seeds)
             if v > best_v:
