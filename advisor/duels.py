@@ -110,6 +110,10 @@ def to_state(snap):
             "play": [field_card(c) for c in mp.get("field") or [] if c.get("type") in ("character", None)]
             + [field_card(c) for c in mp.get("items") or [] if card_id(c)],
             "discard": discard(mp), **ink(mp)}
+    if "hand" not in mp and "handCount" in mp:
+        # spectating: neither hand is visible, only its size
+        del mine["hand"]
+        mine["hand_count"] = mp.get("handCount", 0)
     if current == me_id:
         # characters that entered play this turn (a shifted one shows as justPlayed too), for
         # "if you've played 2+ characters this turn" (Judy Hopps - Always Vigilant)

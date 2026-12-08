@@ -10,6 +10,7 @@ Written by `advisor/server.py` to `data/live-games/<game_id>.jsonl` (override wi
 | `advice` | `state` (as sent, incl. chosen decklists), `advice` (best move, ranking, plan) | each suggestion |
 | `result` | `winner`, `me`, `state` | when the game data reports a winner / game over |
 | `end` | `last_state` | a new game started on the same page (game ended without a result message) |
+| `players` | `queue`, `average_elo`, `players` ([{name, mmr, peak, games, wins, losses, inks}] for seats 0 and 1) | spectated games, at the start (from duels.ink's live games list) |
 | `flag` | `note` | you pressed "This looks wrong" (the full moment goes to `data/flagged/flags.jsonl`) |
 
 `state` is the advisor format described at the top of `advisor/state.py`, so any snapshot can
@@ -45,7 +46,10 @@ merges files of the same game, and writes `data/human/games.jsonl` (one `human-g
 `data/human/decisions.jsonl` (each move with the position before it) and `data/human/report.md`. It also replays
 every exactly-logged move in the sim and lists where the sim and duels.ink disagree. Notes:
 
-- Own games on duels.ink log the exact move in `state._meta.lastAction`; spectated games (`/spectate/` pages,
-  "generic" reader) don't, so their moves are worked out from snapshot diffs.
+- The exact move behind each snapshot is duels.ink's `lastAction`: in the raw snapshot (`duels.lastAction`) from
+  overlay 0.7, in `state._meta.lastAction` in older logs. Spectated games log it too from overlay 0.7 (source
+  `duels.ink-spectate`, from the spectator feed's `takenAction`); older spectate logs (source `generic`) don't,
+  so their moves are worked out from snapshot diffs. A move followed by the old position with no move is
+  duels.ink's free undo and is dropped.
 - `result.winner` is a seat (0/1) from the duels.ink reader but duels.ink's player id (1/2) from the generic reader.
 - First run and findings: `results/human-games/FINDINGS.md`.

@@ -148,3 +148,25 @@ def test_human_model_reads_a_turn_from_one_snapshot():
     end = {"players": [{"lore": 0, "play": [ch("a", dmg=2)]}, {"lore": 5, "play": [ch("x", True), ch("y", True)], "ink_ready": 1}]}
     q, c, n, left = human_model.turn_stats(start, end, 1, 0)
     assert (q, c, n, left) == (1, 1, 0, 1)
+
+
+def test_reply_policy_searches_at_most_once_per_turn():
+    from lorcana.ai import ReplyPolicy
+    import lorcana.ai as ai
+    g = _game()
+    if g.turn == 0:
+        g.begin_turn()
+    p = g.active
+    pol = ReplyPolicy(1, k=3, margin=1e9, per_turn=1, depth=1)
+    calls = {"n": 0}
+    orig = g.clone
+
+    def counting_clone():
+        calls["n"] += 1
+        return orig()
+    g.clone = counting_clone
+    acts = [a for a in g.legal_actions() if a[0] != "ink"]
+    pol._choose_action(g, p, acts)
+    first = calls["n"]
+    pol._choose_action(g, p, acts)
+    assert first <= 3 and calls["n"] == first   # the second decision in the same turn plays greedy
