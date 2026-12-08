@@ -22,6 +22,9 @@ search adapted to hidden cards:
 Like Megatron it imports only the rules engine and mcts.py (no ai.py). Mulligans, sanity filters at the
 root, role/deny and the hand/ink score terms are Megatron's (this class extends MCTSPolicy).
 
+value / prior also take lorcana/nets.py card-level nets (e.g. lorcana/value_net_cards.json, or nets trained on
+human games by tools/human_data.py + tools/train_nets.py); the file's "kind" field tells the formats apart.
+
 Options beyond Megatron's: iters (iterations per decision, 250), c (UCB1, 0.7), horizon (turns of playout
 after this turn, 4), vmix (value net share at the leaf, 0.5), max_depth (actions deep the tree may grow, 12).
 """
@@ -43,16 +46,64 @@ class Node:
         self.kids = {}    # action -> Node
 
 
+def _is_cards_net(path):
+    """True for lorcana/nets.py nets (card-level, JSON with "kind"), False for valuenet.py / policynet.py ones."""
+    import json
+    if not isinstance(path, str):
+        return False
+    try:
+        with open(path) as f:
+            return "kind" in json.load(f)
+    except (OSError, ValueError):
+        return False
+
+
+class _CardsValue:
+    """lorcana/nets.py ValueNet as a value function: p's chance to win from g."""
+
+    def __init__(self, path):
+        from . import nets
+        self.net = nets.load(path)
+
+    def __call__(self, g, p):
+        if g.ended:
+            return 0.5 if g.winner is None else (1.0 if g.winner == p else 0.0)
+        z = self.net.logit(g, p)
+        return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
+
+
+class _CardsPrior:
+    """lorcana/nets.py PolicyNet (rules-only, no greedy gain) as move priors."""
+
+    def __init__(self, path):
+        from . import nets
+        self.net = nets.load(path)
+
+    def probs(self, g, p, actions):
+        z = self.net.scores(g, p, actions, [0.0] * len(actions))
+        m = max(z)
+        e = [math.exp(x - m) for x in z]
+        t = sum(e)
+        return [x / t for x in e]
+
+
 class ISMCTSPolicy(MCTSPolicy):
     name = "ismcts"
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, vmix=0.5, max_depth=12, prior=None,
                  cpuct=1.0, fpu=0.05, record=False, temp_turns=0, **kw):
+        cards_value = _is_cards_net(kw.get("value"))
+        if cards_value:
+            vpath = kw.pop("value")
         super().__init__(seed, w=w, iters=iters, c=c, horizon=horizon, vmix=vmix, **kw)
+        if cards_value:   # a card-level value net (lorcana/nets.py, e.g. trained on human games)
+            self.value = (_CardsValue(vpath), vmix)
         self.max_depth = max_depth
         # policy net (lorcana/policynet.py): a weights path turns UCB1 into PUCT with the net's move priors
         self.pnet = None
-        if prior:
+        if prior and _is_cards_net(prior):
+            self.pnet = _CardsPrior(prior)
+        elif prior:
             from . import policynet
             self.pnet = policynet.get(prior)
         self.cpuct, self.fpu = cpuct, fpu

@@ -1,0 +1,111 @@
+# P0 = Megatron (princess-aggro-worlds), P1 = Optimus (emerald-amethyst-red), first = megatron
+T0 P0: P0 mulligans 4
+T0 P0: P1 mulligans 2
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Elinor - Renowned Diplomat (4); Pocahontas - Guiding the Tribe (2i); Pluto - Friendly Pooch (1); Pluto - Friendly Pooch (1); Pluto - Friendly Pooch (1); Grandmother Willow - Ancient Advisor (2); Aurora - Holding Court (1i)
+T1 P0: inks Pocahontas - Guiding the Tribe
+T1 P0: plays Aurora - Holding Court for 1
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 0/1, inked=True, hand 5, inkable in hand 0
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 5, deck 53
+T2 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]
+T2 P1:   [hand] Elsa - Exploring the Unknown (3i); Piercing Attack (2i); Aladdin & Genie - Mischievous Pals (5i); Retro Evolution Device (3i); Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i)
+T2 P1: inks Retro Evolution Device
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 1/1, inked=True, hand 7, inkable in hand 7
+T3 P0:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]
+T3 P0:   [state P1] lore 0, ink 1, hand 7, deck 52
+T3 P0:   [board P1] 
+T3 P0:   [hand] Elinor - Renowned Diplomat (4); Pluto - Friendly Pooch (1); Pluto - Friendly Pooch (1); Pluto - Friendly Pooch (1); Grandmother Willow - Ancient Advisor (2); Mickey Mouse - Best in Town (1i)
+T3 P0: quests with Aurora - Holding Court (+1, now 1)
+T3 P0:   Aurora - Holding Court: ROYAL WELCOME
+T3 P0: plays Mickey Mouse - Best in Town for 0
+T3 P0:   [left] play:Pluto - Friendly Pooch
+T3 P0:   [end] unspent ink 1/1, inked=False, hand 5, inkable in hand 0
+T4 P1:   [state P1] lore 0, ink 1, hand 8, deck 51
+T4 P1:   [board P1] 
+T4 P1:   [state P0] lore 1, ink 1, hand 5, deck 52
+T4 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T4 P1:   [hand] Elsa - Exploring the Unknown (3i); Piercing Attack (2i); Aladdin & Genie - Mischievous Pals (5i); Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Prince Phillip - Vanquisher of Foes (9i); Tod - Clever Fox (3i); Buzz Lightyear - Jungle Ranger (7)
+T4 P1: inks Tod - Clever Fox
+T4 P1: plays Piercing Attack for 2
+T4 P1:   Piercing Attack: Piercing Attack
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 6, inkable in hand 5
+T5 P0:   [state P0] lore 1, ink 1, hand 6, deck 51
+T5 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-2dmg L2]
+T5 P0:   [state P1] lore 0, ink 2, hand 6, deck 51
+T5 P0:   [board P1] 
+T5 P0:   [hand] Elinor - Renowned Diplomat (4); Pluto - Friendly Pooch (1); Pluto - Friendly Pooch (1); Pluto - Friendly Pooch (1); Grandmother Willow - Ancient Advisor (2); Lionheart - Incumbent Mayor (6i)
+T5 P0: inks Lionheart - Incumbent Mayor
+T5 P0: quests with Aurora - Holding Court (+1, now 2)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: plays Grandmother Willow - Ancient Advisor for 1
+T5 P0: plays Pluto - Friendly Pooch for 0
+T5 P0: plays Pluto - Friendly Pooch for 1
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 0/2, inked=True, hand 2, inkable in hand 0
+T6 P1:   [state P1] lore 0, ink 2, hand 7, deck 50
+T6 P1:   [board P1] 
+T6 P1:   [state P0] lore 4, ink 2, hand 2, deck 51
+T6 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-2dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T6 P1:   [hand] Elsa - Exploring the Unknown (3i); Aladdin & Genie - Mischievous Pals (5i); Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Prince Phillip - Vanquisher of Foes (9i); Buzz Lightyear - Jungle Ranger (7); Prince Phillip - Vanquisher of Foes (9i)
+T6 P1: plays Elsa - Exploring the Unknown for 3
+T6 P1:   Elsa - Exploring the Unknown: CLOSER LOOK
+T6 P1: inks Above the Crowd
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 1/3, inked=True, hand 6, inkable in hand 5
+T7 P0:   [state P0] lore 4, ink 2, hand 3, deck 50
+T7 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-2dmg L2]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T7 P0:   [state P1] lore 0, ink 3, hand 6, deck 49
+T7 P0:   [board P1] Elsa - Exploring the Unknown [1/3-0dmg L1]
+T7 P0:   [hand] Elinor - Renowned Diplomat (4); Pluto - Friendly Pooch (1); Finnick - Tiny Terror (1i)
+T7 P0: plays Elinor - Renowned Diplomat for 3
+T7 P0: inks Finnick - Tiny Terror
+T7 P0: plays Pluto - Friendly Pooch for 1
+T7 P0: quests with Aurora - Holding Court (+1, now 5)
+T7 P0:   Aurora - Holding Court: ROYAL WELCOME
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 7)
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 8)
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 9)
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 10)
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 0/3, inked=True, hand 0, inkable in hand 0
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1:   [state P1] lore 0, ink 3, hand 7, deck 48
+T8 P1:   [board P1] Elsa - Exploring the Unknown [1/3-1dmg L1]
+T8 P1:   [state P0] lore 11, ink 3, hand 1, deck 49
+T8 P1:   [board P0] Aurora - Holding Court [1/2-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-2dmg L2]*ex; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Pluto - Friendly Pooch [0/2-0dmg L1]*ex; Elinor - Renowned Diplomat [3/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T8 P1:   [hand] Aladdin & Genie - Mischievous Pals (5i); Luisa Madrigal - Confident Climber (5i); Luisa Madrigal - Confident Climber (5i); Prince Phillip - Vanquisher of Foes (9i); Buzz Lightyear - Jungle Ranger (7); Prince Phillip - Vanquisher of Foes (9i); Everyone Knows Juanita (5)
+T8 P1: inks Luisa Madrigal - Confident Climber
+T8 P1: Elsa - Exploring the Unknown challenges Mickey Mouse - Best in Town: deals 1, takes 0
+T8 P1: plays Everyone Knows Juanita for 5
+T8 P1:   Everyone Knows Juanita: effect
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/4, inked=True, hand 7, inkable in hand 6
+T9 P0:   [state P0] lore 11, ink 3, hand 2, deck 48
+T9 P0:   [board P0] Aurora - Holding Court [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-3dmg L2]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]; Elinor - Renowned Diplomat [3/4-0dmg L1]; Pluto - Friendly Pooch [0/2-0dmg L1]
+T9 P0:   [state P1] lore 0, ink 4, hand 7, deck 46
+T9 P0:   [board P1] Elsa - Exploring the Unknown [1/3-1dmg L1]*ex
+T9 P0:   [hand] Thomas - Wide-Eyed Recruit (1i); Grandmother Willow - Ancient Advisor (2)
+T9 P0: inks Thomas - Wide-Eyed Recruit
+T9 P0: plays Grandmother Willow - Ancient Advisor for 1
+T9 P0: quests with Aurora - Holding Court (+1, now 12)
+T9 P0:   Aurora - Holding Court: ROYAL WELCOME
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 14)
+T9 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 15)
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 16)
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 17)
+T9 P0: quests with Elinor - Renowned Diplomat (+1, now 18)
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 19)
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 4/4, inked=True, hand 0, inkable in hand 0
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: GAME OVER: P0 wins

@@ -1,0 +1,251 @@
+# P0 = Megatron (princess-aggro-worlds), P1 = Optimus (emerald-ruby-worlds), first = optimus
+T0 P1: P1 mulligans 3
+T0 P1: P0 mulligans 6
+T1 P1:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P1:   [board P1] 
+T1 P1:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P1:   [board P0] 
+T1 P1:   [hand] Lyle Tiberius Rourke - Adventurer for Hire (2i); Improvise (1i); Inner Strength (1i); Lyle Tiberius Rourke - Adventurer for Hire (2i); Inner Strength (1i); Retro Evolution Device (3i); Improvise (1i)
+T1 P1: inks Inner Strength
+T1 P1: plays Inner Strength for 1
+T1 P1:   Inner Strength: effect
+T1 P1:   [left] 
+T1 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 6
+T2 P0:   [state P0] lore 0, ink 0, hand 8, deck 52
+T2 P0:   [board P0] 
+T2 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T2 P0:   [board P1] 
+T2 P0:   [hand] Mike Wazowski - Heroic Climber (2); Thomas - Wide-Eyed Recruit (1i); Pocahontas - Guiding the Tribe (2i); Mickey Mouse - Best in Town (1i); Dale - Ready for His Shot (4i); Mickey Mouse - Amber Champion (4i); Nani - Stage Manager (3i); Mickey Mouse - Best in Town (1i)
+T2 P0: inks Nani - Stage Manager
+T2 P0: plays Mickey Mouse - Best in Town for 1
+T2 P0:   [left] 
+T2 P0:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 5
+T3 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T3 P1:   [board P1] 
+T3 P1:   [state P0] lore 0, ink 1, hand 6, deck 52
+T3 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T3 P1:   [hand] Lyle Tiberius Rourke - Adventurer for Hire (2i); Improvise (1i); Lyle Tiberius Rourke - Adventurer for Hire (2i); Retro Evolution Device (3i); Improvise (1i); Piercing Attack (2i); Strange Things (4i)
+T3 P1: plays Improvise for 1
+T3 P1:   Improvise: effect
+T3 P1: inks Improvise
+T3 P1:   [left] 
+T3 P1:   [end] unspent ink 1/2, inked=True, hand 6, inkable in hand 5
+T4 P0:   [state P0] lore 0, ink 1, hand 7, deck 51
+T4 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]
+T4 P0:   [state P1] lore 0, ink 2, hand 6, deck 50
+T4 P0:   [board P1] 
+T4 P0:   [hand] Mike Wazowski - Heroic Climber (2); Thomas - Wide-Eyed Recruit (1i); Pocahontas - Guiding the Tribe (2i); Dale - Ready for His Shot (4i); Mickey Mouse - Amber Champion (4i); Mickey Mouse - Best in Town (1i); Finnick - Tiny Terror (1i)
+T4 P0: plays Finnick - Tiny Terror for 1
+T4 P0: inks Thomas - Wide-Eyed Recruit
+T4 P0: plays Mickey Mouse - Best in Town for 1
+T4 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0:   [left] 
+T4 P0:   [end] unspent ink 0/2, inked=True, hand 4, inkable in hand 3
+T5 P1:   [state P1] lore 0, ink 2, hand 7, deck 49
+T5 P1:   [board P1] 
+T5 P1:   [state P0] lore 2, ink 2, hand 4, deck 51
+T5 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Finnick - Tiny Terror [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T5 P1:   [hand] Lyle Tiberius Rourke - Adventurer for Hire (2i); Lyle Tiberius Rourke - Adventurer for Hire (2i); Retro Evolution Device (3i); Piercing Attack (2i); Strange Things (4i); The Leviathan - Guardian of Atlantis (10); Piercing Attack (2i)
+T5 P1: plays Lyle Tiberius Rourke - Adventurer for Hire for 2
+T5 P1:   Lyle Tiberius Rourke - Adventurer for Hire: EYE FOR VALUE
+T5 P1:   P1 discards Piercing Attack
+T5 P1: inks Piercing Attack
+T5 P1: plays Lyle Tiberius Rourke - Adventurer for Hire for 2
+T5 P1:   Lyle Tiberius Rourke - Adventurer for Hire: EYE FOR VALUE
+T5 P1:   P1 discards Inner Strength
+T5 P1:   [left] 
+T5 P1:   [end] unspent ink 0/3, inked=True, hand 4, inkable in hand 3
+T5 P1:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T5 P1:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T6 P0:   [state P0] lore 0, ink 2, hand 5, deck 50
+T6 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]; Finnick - Tiny Terror [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T6 P0:   [state P1] lore 0, ink 3, hand 4, deck 47
+T6 P0:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T6 P0:   [hand] Mike Wazowski - Heroic Climber (2); Pocahontas - Guiding the Tribe (2i); Dale - Ready for His Shot (4i); Mickey Mouse - Amber Champion (4i); Mickey Mouse - Best in Town (1i)
+T6 P0: inks Mickey Mouse - Amber Champion
+T6 P0: plays Mike Wazowski - Heroic Climber for 2
+T6 P0:   P0 takes revealed Aurora - Holding Court
+T6 P0:   P1 takes revealed Tod - Clever Fox
+T6 P0: quests with Finnick - Tiny Terror (+1, now 1)
+T6 P0: plays Aurora - Holding Court for 1
+T6 P0: plays Mickey Mouse - Best in Town for 1
+T6 P0: quests with Mickey Mouse - Best in Town (+2, now 3)
+T6 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T6 P0:   [left] 
+T6 P0:   [end] unspent ink 0/3, inked=True, hand 2, inkable in hand 2
+T7 P1:   [state P1] lore 0, ink 3, hand 6, deck 45
+T7 P1:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]
+T7 P1:   [state P0] lore 5, ink 3, hand 2, deck 49
+T7 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Finnick - Tiny Terror [1/2-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Aurora - Holding Court [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T7 P1:   [hand] Retro Evolution Device (3i); Strange Things (4i); The Leviathan - Guardian of Atlantis (10); Strike a Good Match (2i); Tod - Clever Fox (3i); Tod - Clever Fox (3i)
+T7 P1: inks Strike a Good Match
+T7 P1: Lyle Tiberius Rourke - Adventurer for Hire challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T7 P1: Lyle Tiberius Rourke - Adventurer for Hire challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T7 P1: Mickey Mouse - Best in Town is banished
+T7 P1: plays Tod - Clever Fox for 3
+T7 P1:   discards Rivera Family Photo
+T7 P1: plays Tod - Clever Fox for 3
+T7 P1:   discards Improvise
+T7 P1:   [left] 
+T7 P1:   [end] unspent ink 0/4, inked=True, hand 5, inkable in hand 4
+T7 P1:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T7 P1:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T8 P0:   [state P0] lore 3, ink 3, hand 3, deck 48
+T8 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]; Finnick - Tiny Terror [1/2-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Aurora - Holding Court [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]
+T8 P0:   [state P1] lore 0, ink 4, hand 5, deck 41
+T8 P0:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex; Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T8 P0:   [hand] Pocahontas - Guiding the Tribe (2i); Dale - Ready for His Shot (4i); Ursula - Deceiver (2i)
+T8 P0: inks Pocahontas - Guiding the Tribe
+T8 P0: quests with Aurora - Holding Court (+1, now 4)
+T8 P0:   Aurora - Holding Court: ROYAL WELCOME
+T8 P0: plays Dale - Ready for His Shot for 3
+T8 P0: plays Ursula - Deceiver for 2
+T8 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T8 P0: quests with Mickey Mouse - Best in Town (+2, now 6)
+T8 P0: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T8 P0:   P0 takes revealed Mickey Mouse - Expedition Leader
+T8 P0: Finnick - Tiny Terror challenges Lyle Tiberius Rourke - Adventurer for Hire: deals 2, takes 2
+T8 P0: Finnick - Tiny Terror is banished
+T8 P0: Lyle Tiberius Rourke - Adventurer for Hire is banished
+T8 P0: quests with Mickey Mouse - Best in Town (+2, now 9)
+T8 P0:   [left] 
+T8 P0:   [end] unspent ink 1/4, inked=True, hand 1, inkable in hand 1
+T9 P1:   [state P1] lore 0, ink 4, hand 5, deck 40
+T9 P1:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T9 P1:   [state P0] lore 9, ink 4, hand 1, deck 47
+T9 P1:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]*ex; Aurora - Holding Court [1/2-0dmg L1]*ex; Mickey Mouse - Best in Town [0/4-0dmg L2]*ex; Dale - Ready for His Shot [0/4-0dmg L2]; Ursula - Deceiver [1/3-0dmg L1]
+T9 P1:   [hand] Retro Evolution Device (3i); The Leviathan - Guardian of Atlantis (10); Strike a Good Match (2i); Tod - Clever Fox (3i); The Torn Corner (3i)
+T9 P1: plays Strike a Good Match for 2
+T9 P1:   discards Retro Evolution Device
+T9 P1: inks The Torn Corner
+T9 P1: plays Tod - Clever Fox for 3
+T9 P1:   discards Malicious, Mean, and Scary
+T9 P1:   [left] challenge:Lyle Tiberius Rourke - Adventurer for Hire; challenge:Tod - Clever Fox; quest:Lyle Tiberius Rourke - Adventurer for Hire; quest:Tod - Clever Fox
+T9 P1:   [end] unspent ink 2/5, inked=True, hand 4, inkable in hand 3
+T9 P1:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T10 P0:   [state P0] lore 8, ink 4, hand 2, deck 46
+T10 P0:   [board P0] Mickey Mouse - Best in Town [0/4-0dmg L2]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Aurora - Holding Court [1/2-0dmg L1]; Mickey Mouse - Best in Town [0/4-0dmg L2]; Dale - Ready for His Shot [0/4-0dmg L2]; Ursula - Deceiver [1/3-0dmg L1]
+T10 P0:   [state P1] lore 0, ink 5, hand 4, deck 36
+T10 P0:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T10 P0:   [hand] Mickey Mouse - Expedition Leader (4i); Thomas - Wide-Eyed Recruit (1i)
+T10 P0: quests with Mickey Mouse - Best in Town (+2, now 10)
+T10 P0: inks Mickey Mouse - Expedition Leader
+T10 P0: quests with Dale - Ready for His Shot (+2, now 12)
+T10 P0: quests with Mike Wazowski - Heroic Climber (+1, now 13)
+T10 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T10 P0: quests with Ursula - Deceiver (+1, now 14)
+T10 P0: plays Thomas - Wide-Eyed Recruit for 1
+T10 P0: quests with Mickey Mouse - Best in Town (+2, now 16)
+T10 P0: plays Mickey Mouse - Amber Champion for 4
+T10 P0:   [left] quest:Aurora - Holding Court
+T10 P0:   [end] unspent ink 3/5, inked=True, hand 0, inkable in hand 0
+T11 P1:   [state P1] lore 0, ink 5, hand 5, deck 35
+T11 P1:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]
+T11 P1:   [state P0] lore 16, ink 5, hand 0, deck 45
+T11 P1:   [board P0] Mickey Mouse - Best in Town [0/6-0dmg L2]*ex; Mike Wazowski - Heroic Climber [0/6-0dmg L1]*ex; Aurora - Holding Court [1/4-0dmg L1]; Mickey Mouse - Best in Town [0/6-0dmg L2]*ex; Dale - Ready for His Shot [0/6-0dmg L2]*ex; Ursula - Deceiver [1/3-0dmg L1]*ex; Thomas - Wide-Eyed Recruit [0/6-0dmg L1]; Mickey Mouse - Amber Champion [2/5-0dmg L1]
+T11 P1:   [hand] The Leviathan - Guardian of Atlantis (10); Strange Things (4i); Roller Bob - Sid's Toy (3i); Prince Phillip - Vanquisher of Foes (9i); Inner Strength (1i)
+T11 P1: inks Inner Strength
+T11 P1: Tod - Clever Fox challenges Dale - Ready for His Shot: deals 1, takes 6
+T11 P1: Tod - Clever Fox is banished
+T11 P1: Tod - Clever Fox challenges Dale - Ready for His Shot: deals 1, takes 6
+T11 P1: Tod - Clever Fox is banished
+T11 P1: plays The Leviathan - Guardian of Atlantis for 10
+T11 P1:   The Leviathan - Guardian of Atlantis: IT'S A MACHINE!
+T11 P1: Dale - Ready for His Shot is banished
+T11 P1: Mickey Mouse - Best in Town is banished
+T11 P1: Mickey Mouse - Best in Town is banished
+T11 P1: Mickey Mouse - Amber Champion is banished
+T11 P1: Mike Wazowski - Heroic Climber is banished
+T11 P1: Thomas - Wide-Eyed Recruit is banished
+T11 P1: Aurora - Holding Court is banished
+T11 P1: Ursula - Deceiver is banished
+T11 P1: quests with Tod - Clever Fox (+1, now 1)
+T11 P1: quests with Lyle Tiberius Rourke - Adventurer for Hire (+1, now 2)
+T11 P1:   [left] 
+T11 P1:   [end] unspent ink 0/6, inked=True, hand 3, inkable in hand 3
+T11 P1:   Lyle Tiberius Rourke - Adventurer for Hire: DIRTY TRICKS
+T12 P0:   [state P0] lore 15, ink 5, hand 1, deck 44
+T12 P0:   [board P0] 
+T12 P0:   [state P1] lore 2, ink 6, hand 3, deck 35
+T12 P0:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T12 P0:   [hand] Mike Wazowski - Heroic Climber (2)
+T12 P0: plays Mike Wazowski - Heroic Climber for 2
+T12 P0:   P0 takes revealed Nani - Stage Manager
+T12 P0:   P1 takes revealed The Leviathan - Guardian of Atlantis
+T12 P0: plays Nani - Stage Manager for 3
+T12 P0: plays Aladdin - Doing His Part for 2
+T12 P0:   [left] 
+T12 P0:   [end] unspent ink 3/5, inked=False, hand 0, inkable in hand 0
+T13 P1:   [state P1] lore 2, ink 6, hand 5, deck 33
+T13 P1:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]
+T13 P1:   [state P0] lore 15, ink 5, hand 0, deck 42
+T13 P1:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T13 P1:   [hand] Strange Things (4i); Roller Bob - Sid's Toy (3i); Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); The Leviathan - Guardian of Atlantis (10)
+T13 P1: plays Strange Things for 4
+T13 P1:   Strange Things: effect
+T13 P1: inks The Torn Corner
+T13 P1: quests with The Leviathan - Guardian of Atlantis (+3, now 5)
+T13 P1: plays Roller Bob - Sid's Toy for 3
+T13 P1:   Roller Bob - Sid's Toy: TIME TO MOVE
+T13 P1:   [left] quest:Lyle Tiberius Rourke - Adventurer for Hire; quest:Tod - Clever Fox
+T13 P1:   [end] unspent ink 0/7, inked=True, hand 3, inkable in hand 1
+T14 P0:   [state P0] lore 15, ink 5, hand 1, deck 41
+T14 P0:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T14 P0:   [state P1] lore 5, ink 7, hand 3, deck 34
+T14 P0:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]
+T14 P0:   [hand] Mike Wazowski - Heroic Climber (2)
+T14 P0:   [left] challenge:Aladdin - Doing His Part; challenge:Mike Wazowski - Heroic Climber; challenge:Nani - Stage Manager; play:Mike Wazowski - Heroic Climber; quest:Mike Wazowski - Heroic Climber
+T14 P0:   [end] unspent ink 8/5, inked=False, hand 1, inkable in hand 0
+T15 P1:   [state P1] lore 5, ink 7, hand 4, deck 33
+T15 P1:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; Tod - Clever Fox [1/2-0dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; Roller Bob - Sid's Toy [4/3-0dmg L1]
+T15 P1:   [state P0] lore 15, ink 5, hand 1, deck 41
+T15 P1:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T15 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); The Leviathan - Guardian of Atlantis (10); Prince Phillip - Vanquisher of Foes (9i)
+T15 P1: quests with The Leviathan - Guardian of Atlantis (+3, now 8)
+T15 P1: quests with Lyle Tiberius Rourke - Adventurer for Hire (+1, now 9)
+T15 P1: quests with Tod - Clever Fox (+1, now 10)
+T15 P1: quests with Roller Bob - Sid's Toy (+1, now 11)
+T15 P1:   [left] ink:Prince Phillip - Vanquisher of Foes
+T15 P1:   [end] unspent ink 7/7, inked=False, hand 4, inkable in hand 2
+T16 P0:   [state P0] lore 15, ink 5, hand 2, deck 40
+T16 P0:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Nani - Stage Manager [3/3-0dmg L1]; Aladdin - Doing His Part [3/2-0dmg L1]
+T16 P0:   [state P1] lore 11, ink 7, hand 4, deck 33
+T16 P0:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]*ex; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]*ex
+T16 P0:   [hand] Mike Wazowski - Heroic Climber (2); Grandmother Willow - Ancient Advisor (2)
+T16 P0: plays Mike Wazowski - Heroic Climber for 2
+T16 P0:   P0 takes revealed Grandmother Willow - Ancient Advisor
+T16 P0:   P1 takes revealed Roller Bob - Sid's Toy
+T16 P0: quests with Aladdin - Doing His Part (+1, now 16)
+T16 P0: Nani - Stage Manager challenges Tod - Clever Fox: deals 3, takes 1
+T16 P0: Tod - Clever Fox is banished
+T16 P0: plays Grandmother Willow - Ancient Advisor for 2
+T16 P0: plays Grandmother Willow - Ancient Advisor for 1
+T16 P0:   [left] challenge:Mike Wazowski - Heroic Climber; quest:Mike Wazowski - Heroic Climber
+T16 P0:   [end] unspent ink 3/5, inked=False, hand 0, inkable in hand 0
+T17 P1:   [state P1] lore 11, ink 7, hand 6, deck 31
+T17 P1:   [board P1] Lyle Tiberius Rourke - Adventurer for Hire [2/2-0dmg L1]; The Leviathan - Guardian of Atlantis [10/10-0dmg L3]; Roller Bob - Sid's Toy [4/3-0dmg L1]
+T17 P1:   [state P0] lore 16, ink 5, hand 0, deck 39
+T17 P1:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Nani - Stage Manager [3/3-1dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]*ex; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T17 P1:   [hand] Prince Phillip - Vanquisher of Foes (9i); The Leviathan - Guardian of Atlantis (10); The Leviathan - Guardian of Atlantis (10); Prince Phillip - Vanquisher of Foes (9i); Roller Bob - Sid's Toy (3i); Stegmutt - Clumsy Dinosaur (8i)
+T17 P1: The Leviathan - Guardian of Atlantis challenges Nani - Stage Manager: deals 10, takes 3
+T17 P1: Nani - Stage Manager is banished
+T17 P1: Lyle Tiberius Rourke - Adventurer for Hire challenges Aladdin - Doing His Part: deals 2, takes 3
+T17 P1: Aladdin - Doing His Part is banished
+T17 P1: Lyle Tiberius Rourke - Adventurer for Hire is banished
+T17 P1: plays Stegmutt - Clumsy Dinosaur for 6
+T17 P1:   Stegmutt - Clumsy Dinosaur: COLLATERAL DAMAGE
+T17 P1: quests with Roller Bob - Sid's Toy (+1, now 12)
+T17 P1:   [left] ink:Prince Phillip - Vanquisher of Foes; ink:Roller Bob - Sid's Toy
+T17 P1:   [end] unspent ink 1/7, inked=False, hand 5, inkable in hand 3
+T18 P0:   [state P0] lore 16, ink 5, hand 1, deck 38
+T18 P0:   [board P0] Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Mike Wazowski - Heroic Climber [0/4-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]; Grandmother Willow - Ancient Advisor [1/2-0dmg L1]
+T18 P0:   [state P1] lore 12, ink 7, hand 5, deck 31
+T18 P0:   [board P1] The Leviathan - Guardian of Atlantis [10/10-3dmg L3]*ex; Roller Bob - Sid's Toy [4/3-0dmg L1]*ex; Stegmutt - Clumsy Dinosaur [7/7-0dmg L2]
+T18 P0:   [hand] Mickey Mouse - Expedition Leader (4i)
+T18 P0: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T18 P0:   P0 takes revealed Dale - Ready for His Shot
+T18 P0: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T18 P0:   P0 takes revealed Pocahontas - Guiding the Tribe
+T18 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 19)
+T18 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 20)
+T18 P0: GAME OVER: P0 wins

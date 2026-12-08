@@ -11,3 +11,11 @@ results/series-v2/features.jsonl
 results/series-v2/run.out
 /az/
 /az-*/
+results/deep-bo3/logs/
+data/nets/
+results/bank/*.parts/
+results/expert/gen*/data/
+data/human/
+data/replays/
+results/long-sim-500/*.partial
+results/long-sim-500/*-progress.txt

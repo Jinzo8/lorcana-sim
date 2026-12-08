@@ -1,0 +1,8 @@
+4496 games. Row deck's win rate vs column deck (%)
+
+                amber-steel lilo-stitch-      porfiry   porfiry-v1 circle-of-li   overall  on play  on draw
+amber-steel               -    73.3±5       64.8±5       69.7±5       78.0±5         71.5     82.0     60.9
+lilo-stitch-      26.7±5               -    62.0±5       62.7±5       71.0±5         55.6     63.7     47.5
+porfiry           35.2±5       38.0±5               -    52.0±6       65.7±5         47.7     52.3     43.1
+porfiry-v1        30.3±5       37.3±5       48.0±6               -    67.0±5         45.7     52.4     38.9
+circle-of-li      22.0±5       29.0±5       34.3±5       33.0±5               -      29.6     34.7     24.5

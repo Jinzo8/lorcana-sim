@@ -77,3 +77,16 @@ def test_group_softmax():
     spec.loader.exec_module(az)
     p = az.group_softmax(np.array([0.0, 1.0, 5.0, 2.0, 2.0, 2.0]), np.array([0, 2, 3]))
     assert np.allclose([p[:2].sum(), p[2], p[3:].sum()], 1.0) and np.allclose(p[3:], 1 / 3)
+
+
+def test_ismcts_takes_card_level_nets():
+    """lorcana/nets.py nets (value_net_cards.json, policy_net_rules.json) plug in as value and prior."""
+    import os
+    from lorcana.ismcts import _CardsPrior, _CardsValue
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lorcana")
+    v, pr = os.path.join(root, "value_net_cards.json"), os.path.join(root, "policy_net_rules.json")
+    pols = [ISMCTSPolicy(1, iters=12, mull_iters=2, value=v, prior=pr), ISMCTSPolicy(2, iters=12, mull_iters=2)]
+    assert isinstance(pols[0].value[0], _CardsValue) and isinstance(pols[0].pnet, _CardsPrior)
+    g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], pols, seed=8, first=0)
+    g.play_game()
+    assert g.ended

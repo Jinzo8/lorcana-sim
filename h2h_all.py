@@ -3,6 +3,7 @@
 python h2h_all.py NEW OLD --games 800
 python h2h_all.py NEW OLD --target 3 --games 2000     # stop once the 95% interval is within +/-3 points
 python h2h_all.py megatron optimus --games 240        # the independent rival (Megatron) vs the main AI (Optimus)
+python h2h_all.py NEW OLD --sprt 0,3 --games 2000     # stop as soon as the evidence says "no gain" or "+3 points"
 Each config: {"ai": "lookahead"|"greedy"|"mcts", "kw": {policy options}, "w": {evaluation weights} | "base" | "path.json"}.
 (Default weights come from lorcana/eval_weights.json; "base" = the PR #2 hand-picked set.)
 
@@ -13,7 +14,7 @@ once going second, so the same shuffled deck and the same opening hand are playe
 computed from block scores (paired) instead of treating games as independent coin flips.
 The naive (unpaired) interval is also printed for comparison.
 """
-import argparse, itertools, json, math, multiprocessing as mp
+import argparse, itertools, json, math, multiprocessing as mp, os
 from collections import defaultdict
 from lorcana.ai import BASE_W, GreedyPolicy, LookaheadPolicy, load_weights
 from lorcana.decks import DECKS
@@ -48,8 +49,12 @@ def weights(w):
 
 
 def config(s):
-    """A JSON config, or a nickname: optimus / megatron."""
-    return dict(ALIASES[s.lower()]) if s.lower() in ALIASES else json.loads(s)
+    """A JSON config, or a nickname: optimus / megatron / greedy / lookahead / mcts."""
+    if s.lower() in ALIASES:
+        return dict(ALIASES[s.lower()])
+    if s.lower() in AIS:
+        return {"ai": s.lower()}
+    return json.loads(s)
 
 
 def ai_name(s):
@@ -105,6 +110,24 @@ def summarize(r):
     return m, paired, naive, len(full)
 
 
+def sprt_llr(scores, p0, p1):
+    """Log-likelihood ratio of H1 (mean block score p1) vs H0 (p0), normal approximation over block scores.
+    The same generalized SPRT that chess-engine test farms run on paired game results: block scores
+    (0, .25, .5, .75, 1) are roughly normal with a variance estimated from the data."""
+    n = len(scores)
+    if n < 2:
+        return 0.0
+    m = sum(scores) / n
+    var = sum((x - m) ** 2 for x in scores) / (n - 1)
+    var = max(var, 1e-4)   # all blocks equal (e.g. an A/A test) would divide by zero
+    return n * (p1 - p0) * (2 * m - p0 - p1) / (2 * var)
+
+
+def sprt_bounds(alpha, beta):
+    """Wald's stopping bounds: accept H0 below lo, accept H1 above hi."""
+    return math.log(beta / (1 - alpha)), math.log((1 - beta) / alpha)
+
+
 def report(r, label):
     m, paired, naive, nb = summarize(r)
     print(f"{ai_name(A.new)} vs {ai_name(A.old)}: {ai_name(A.new).split()[0]} scores {100*m:.1f}% +/- {100*paired:.1f} (paired, {nb} blocks of 4)"
@@ -135,6 +158,13 @@ def main():
     ap.add_argument("--target", type=float, default=0.0,
                     help="stop early once the paired 95%% half-width is at most this many points")
     ap.add_argument("--chunk", type=int, default=120, help="games per round with --target (multiple of 4)")
+    ap.add_argument("--sprt", help="P0,P1 in points above 50%%: stop once a sequential test decides between "
+                    "'NEW scores 50+P0%%' (no gain) and '50+P1%%' (a real gain), e.g. 0,3. --games is the cap")
+    ap.add_argument("--alpha", type=float, default=0.05, help="SPRT false-positive rate")
+    ap.add_argument("--beta", type=float, default=0.05, help="SPRT false-negative rate")
+    ap.add_argument("--sprt-step", type=int, default=0,
+                    help="SPRT: blocks between decisions (default: one full rotation of deck pairings, so every "
+                         "decision rests on the same mix of matchups)")
     ap.add_argument("--out", help="write one JSON line per game here")
     ap.add_argument("--only", help="only deck pairings that include this deck")
     ap.add_argument("--decks", help="comma-separated deck pool (default: every deck)")
@@ -146,7 +176,51 @@ def main():
         PAIRS[:] = [x for x in PAIRS if A.only in x]
     r = []
     with mp.Pool(initializer=_init, initargs=(A,)) as p:
-        if A.target:
+        if A.sprt:
+            p0, p1 = (0.5 + float(x) / 100 for x in A.sprt.split(","))
+            lo, hi = sprt_bounds(A.alpha, A.beta)
+            step = A.sprt_step or max(len(PAIRS), 10)
+            blocks, verdict = defaultdict(list), None
+            done = []   # complete block scores, in block order (games arrive in order with imap)
+            # resumable: with --out, finished games are saved as they arrive and skipped on the next run
+            prior = []
+            if A.out and os.path.exists(A.out + ".partial"):
+                with open(A.out + ".partial") as f:
+                    prior = [json.loads(x) for x in f if x.strip()]
+                print(f"  resuming after {len(prior)} saved games", flush=True)
+            part = open(A.out + ".partial", "a") if A.out else None
+
+            def stream():
+                yield from prior
+                for x in p.imap(one, range(len(prior), A.games), chunksize=2):
+                    if part:
+                        part.write(json.dumps(x) + "\n")
+                        part.flush()
+                    yield x
+            for x in stream():
+                r.append(x)
+                blocks[x["block"]].append(x["score"])
+                if len(blocks[x["block"]]) < 4:
+                    continue
+                done.append(sum(blocks[x["block"]]) / 4)
+                if len(done) % step:
+                    continue
+                llr = sprt_llr(done, p0, p1)
+                print(f"  ...{len(r)} games: LLR {llr:+.2f} (bounds {lo:.2f}, {hi:.2f})", flush=True)
+                if llr >= hi or llr <= lo:
+                    verdict = "H1" if llr >= hi else "H0"
+                    p.terminate()
+                    break
+            llr = sprt_llr(done, p0, p1)
+            if verdict == "H1":
+                msg = f"accept: NEW is better (evidence favours +{100*(p1-0.5):g} points over +{100*(p0-0.5):g})"
+            elif verdict == "H0":
+                msg = f"reject: no gain shown (evidence favours +{100*(p0-0.5):g} points over +{100*(p1-0.5):g})"
+            else:
+                msg = "inconclusive: hit the --games cap before the test decided"
+            print(f"SPRT [{100*(p0-0.5):g}, {100*(p1-0.5):g}] alpha {A.alpha} beta {A.beta}: {msg}; "
+                  f"LLR {llr:+.2f} after {len(r)} games", flush=True)
+        elif A.target:
             start = 0
             while start < A.games:
                 n = min(A.chunk, A.games - start)
@@ -163,6 +237,8 @@ def main():
         with open(A.out, "w") as f:
             for x in r:
                 f.write(json.dumps(x) + "\n")
+        if os.path.exists(A.out + ".partial"):
+            os.remove(A.out + ".partial")
 
 
 if __name__ == "__main__":

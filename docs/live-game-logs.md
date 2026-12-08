@@ -10,6 +10,7 @@ Written by `advisor/server.py` to `data/live-games/<game_id>.jsonl` (override wi
 | `advice` | `state` (as sent, incl. chosen decklists), `advice` (best move, ranking, plan) | each suggestion |
 | `result` | `winner`, `me`, `state` | when the game data reports a winner / game over |
 | `end` | `last_state` | a new game started on the same page (game ended without a result message) |
+| `players` | `queue`, `average_elo`, `players` ([{name, mmr, peak, games, wins, losses, inks}] for seats 0 and 1) | spectated games, at the start (from duels.ink's live games list) |
 | `flag` | `note` | you pressed "This looks wrong" (the full moment goes to `data/flagged/flags.jsonl`) |
 
 `state` is the advisor format described at the top of `advisor/state.py`, so any snapshot can
@@ -23,3 +24,32 @@ What you can do with them later:
 - **Tuning:** use positions from real games (and their outcomes) as a test set for `tune.py`-style
   weight changes, alongside self-play.
 - **Opponent modelling:** opponents' revealed cards per game, to build better guessed decklists.
+
+## Spectating for data (human-opponent model)
+
+Tick **Spectating (log only)** under the overlay's "Settings & capture" and open a game from duels.ink's live-games
+spectator list. The overlay then logs the game like your own (same files, `start` lines carry `"spectate": true`)
+but never asks for advice. `tools/human_model.py` reads both players' turns from spectated games (only the
+opponent's from your own games, since your turns are yours) and writes `lorcana/data/human_style.json`, the
+"human" style in Optimus's opponent pool (`lorcana/styles.py`).
+
+- Background tabs update less often, so a turn may have only one snapshot. The model is built to cope: it reads
+  each turn from the last snapshot before it and the last one during it (exerted characters, lore gained, our
+  characters damaged or banished).
+- Untested on a real spectated game yet: if the overlay shows "no game state recognised" while spectating, use
+  "Download capture" and share the file so the reader can be taught the spectator format.
+- Watch games through the site's own spectator page; don't script clicking through games.
+## Importing them as a dataset
+
+`python tools/human_games.py` reads every log in `data/live-games/` (and duels.ink replays in `data/replays/`),
+merges files of the same game, and writes `data/human/games.jsonl` (one `human-game/v1` record per game),
+`data/human/decisions.jsonl` (each move with the position before it) and `data/human/report.md`. It also replays
+every exactly-logged move in the sim and lists where the sim and duels.ink disagree. Notes:
+
+- The exact move behind each snapshot is duels.ink's `lastAction`: in the raw snapshot (`duels.lastAction`) from
+  overlay 0.7, in `state._meta.lastAction` in older logs. Spectated games log it too from overlay 0.7 (source
+  `duels.ink-spectate`, from the spectator feed's `takenAction`); older spectate logs (source `generic`) don't,
+  so their moves are worked out from snapshot diffs. A move followed by the old position with no move is
+  duels.ink's free undo and is dropped.
+- `result.winner` is a seat (0/1) from the duels.ink reader but duels.ink's player id (1/2) from the generic reader.
+- First run and findings: `results/human-games/FINDINGS.md`.

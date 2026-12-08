@@ -1,0 +1,11 @@
+Optimus (emerald-ruby-worlds) vs Megatron: 160 games in 494s
+  vs porfiry                   4/20  (on the play 3/10)
+  vs porfiry-v1                5/20  (on the play 2/10)
+  vs amber-steel-worlds        2/20  (on the play 0/10)
+  vs circle-of-life-worlds     4/20  (on the play 2/10)
+  vs detectives-worlds         2/20  (on the play 1/10)
+  vs princess-aggro-worlds     5/20  (on the play 4/10)
+  vs emerald-ruby-worlds      12/20  (on the play 6/10)
+  vs emerald-amethyst-red      5/20  (on the play 2/10)
+  total 39/160 = 24.4%
+  missed lethal: 0, missed lethal defense: 0

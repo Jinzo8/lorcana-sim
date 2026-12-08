@@ -1,0 +1,170 @@
+{
+ "decks": [
+  "porfiry",
+  "porfiry-v1",
+  "amber-steel-worlds",
+  "circle-of-life-worlds",
+  "detectives-worlds",
+  "princess-aggro-worlds",
+  "emerald-ruby-worlds",
+  "emerald-amethyst-red"
+ ],
+ "win": {
+  "porfiry": {
+   "porfiry": 0.5,
+   "porfiry-v1": 0.43125,
+   "amber-steel-worlds": 0.24375,
+   "circle-of-life-worlds": 0.825,
+   "detectives-worlds": 0.675,
+   "princess-aggro-worlds": 0.43125,
+   "emerald-ruby-worlds": 0.9875,
+   "emerald-amethyst-red": 0.75625
+  },
+  "porfiry-v1": {
+   "porfiry-v1": 0.5,
+   "porfiry": 0.56875,
+   "amber-steel-worlds": 0.20625,
+   "circle-of-life-worlds": 0.775,
+   "detectives-worlds": 0.5875,
+   "princess-aggro-worlds": 0.30625,
+   "emerald-ruby-worlds": 0.99375,
+   "emerald-amethyst-red": 0.74375
+  },
+  "amber-steel-worlds": {
+   "amber-steel-worlds": 0.5,
+   "porfiry": 0.75625,
+   "porfiry-v1": 0.79375,
+   "circle-of-life-worlds": 0.925,
+   "detectives-worlds": 0.775,
+   "princess-aggro-worlds": 0.55625,
+   "emerald-ruby-worlds": 0.99375,
+   "emerald-amethyst-red": 0.9375
+  },
+  "circle-of-life-worlds": {
+   "circle-of-life-worlds": 0.5,
+   "porfiry": 0.175,
+   "porfiry-v1": 0.225,
+   "amber-steel-worlds": 0.075,
+   "detectives-worlds": 0.15,
+   "princess-aggro-worlds": 0.13125,
+   "emerald-ruby-worlds": 0.90625,
+   "emerald-amethyst-red": 0.29375
+  },
+  "detectives-worlds": {
+   "detectives-worlds": 0.5,
+   "porfiry": 0.325,
+   "porfiry-v1": 0.4125,
+   "amber-steel-worlds": 0.225,
+   "circle-of-life-worlds": 0.85,
+   "princess-aggro-worlds": 0.3125,
+   "emerald-ruby-worlds": 1.0,
+   "emerald-amethyst-red": 0.775
+  },
+  "princess-aggro-worlds": {
+   "princess-aggro-worlds": 0.5,
+   "porfiry": 0.56875,
+   "porfiry-v1": 0.69375,
+   "amber-steel-worlds": 0.44375,
+   "circle-of-life-worlds": 0.86875,
+   "detectives-worlds": 0.6875,
+   "emerald-ruby-worlds": 1.0,
+   "emerald-amethyst-red": 0.83125
+  },
+  "emerald-ruby-worlds": {
+   "emerald-ruby-worlds": 0.5,
+   "porfiry": 0.0125,
+   "porfiry-v1": 0.00625,
+   "amber-steel-worlds": 0.00625,
+   "circle-of-life-worlds": 0.09375,
+   "detectives-worlds": 0.0,
+   "princess-aggro-worlds": 0.0,
+   "emerald-amethyst-red": 0.0375
+  },
+  "emerald-amethyst-red": {
+   "emerald-amethyst-red": 0.5,
+   "porfiry": 0.24375,
+   "porfiry-v1": 0.25625,
+   "amber-steel-worlds": 0.0625,
+   "circle-of-life-worlds": 0.70625,
+   "detectives-worlds": 0.225,
+   "princess-aggro-worlds": 0.16875,
+   "emerald-ruby-worlds": 0.9625
+  }
+ },
+ "first_edge": {
+  "porfiry": {
+   "porfiry-v1": -8.7,
+   "amber-steel-worlds": 23.8,
+   "circle-of-life-worlds": 5.0,
+   "detectives-worlds": 0.0,
+   "princess-aggro-worlds": 36.3,
+   "emerald-ruby-worlds": -2.5,
+   "emerald-amethyst-red": -1.2
+  },
+  "porfiry-v1": {
+   "porfiry": -8.8,
+   "amber-steel-worlds": 26.2,
+   "circle-of-life-worlds": 0.0,
+   "detectives-worlds": -7.5,
+   "princess-aggro-worlds": 28.7,
+   "emerald-ruby-worlds": 1.2,
+   "emerald-amethyst-red": 16.2
+  },
+  "amber-steel-worlds": {
+   "porfiry": 23.8,
+   "porfiry-v1": 26.3,
+   "circle-of-life-worlds": 5.0,
+   "detectives-worlds": 30.0,
+   "princess-aggro-worlds": 41.2,
+   "emerald-ruby-worlds": 1.2,
+   "emerald-amethyst-red": 5.0
+  },
+  "circle-of-life-worlds": {
+   "porfiry": 5.0,
+   "porfiry-v1": 0.0,
+   "amber-steel-worlds": 5.0,
+   "detectives-worlds": 2.5,
+   "princess-aggro-worlds": 11.2,
+   "emerald-ruby-worlds": 1.2,
+   "emerald-amethyst-red": 8.8
+  },
+  "detectives-worlds": {
+   "porfiry": 0.0,
+   "porfiry-v1": -7.5,
+   "amber-steel-worlds": 30.0,
+   "circle-of-life-worlds": 2.5,
+   "princess-aggro-worlds": 27.5,
+   "emerald-ruby-worlds": 0.0,
+   "emerald-amethyst-red": 2.5
+  },
+  "princess-aggro-worlds": {
+   "porfiry": 36.2,
+   "porfiry-v1": 28.7,
+   "amber-steel-worlds": 41.2,
+   "circle-of-life-worlds": 11.3,
+   "detectives-worlds": 27.5,
+   "emerald-ruby-worlds": 0.0,
+   "emerald-amethyst-red": 21.3
+  },
+  "emerald-ruby-worlds": {
+   "porfiry": -2.5,
+   "porfiry-v1": 1.2,
+   "amber-steel-worlds": 1.2,
+   "circle-of-life-worlds": 1.3,
+   "detectives-worlds": 0.0,
+   "princess-aggro-worlds": 0.0,
+   "emerald-amethyst-red": -5.0
+  },
+  "emerald-amethyst-red": {
+   "porfiry": -1.3,
+   "porfiry-v1": 16.3,
+   "amber-steel-worlds": 5.0,
+   "circle-of-life-worlds": 8.8,
+   "detectives-worlds": 2.5,
+   "princess-aggro-worlds": 21.3,
+   "emerald-ruby-worlds": -5.0
+  }
+ },
+ "games": 40,
+ "ai": "{\"ai\":\"greedy\"}"
+}

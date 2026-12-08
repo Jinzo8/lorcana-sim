@@ -27,7 +27,27 @@ Open a game on duels.ink. The overlay (top right, drag it by its title) shows:
 - "Other options" with the score of each alternative;
 - a warning when the game has cards the sim doesn't know yet (they're played as plain stand-ins);
 - during your mulligan, a keep / put back call for every card with the numbers behind it, and the
-  next-best mulligan choices with their estimated win chance;
+  next-best mulligan choices with their estimated win chance. The same call is also shown as a green
+  **Keep** or red **Put back** badge on each card of your hand on the page, with the win-chance change
+  from putting back only that card (turn off under Settings; try it with the third button on /demo);
+- **Hover info**: hover a card, a deck or a discard pile on the page for counts that are hard to keep
+  track of (from `advisor/facts.py`, counting only):
+  - a card: copies left in its owner's deck, the chance the next draw is one, and copies in its owner's discard;
+  - a deck: inkable vs uninkable cards left and the chance the next draw is inkable, plus songs left when
+    that deck's original list has more than 7 songs;
+  - a discard pile: how many characters, actions, items and locations are in it.
+  - the opponent's inkwell: every card they've been seen inking this game. duels.ink shows a card face up
+    the turn it's inked; the overlay remembers it after it turns face down (this also sharpens the
+    opponent's deck estimates).
+  Your deck is exact (duels.ink sends its order). The opponent's is an estimate from their deck list
+  (picked in Settings or guessed from the cards seen) and is labelled as one. Turn it off under Settings;
+  try it with the "Mid-game board" button on /demo;
+- **Warnings** at the top of the panel: you have lethal this turn, the opponent has lethal next turn
+  (their lore plus what their characters can quest for), and you haven't inked yet this turn;
+- **Opponent's mulligan**: how many cards they put back, shown until both players have taken a turn
+  (read from duels.ink's game log entries);
+- **Cards to expect next turn**: the opponent's cards they could afford next turn, with the chance
+  they already hold one (an estimate from their deck list);
 - **What I'm thinking**: the AI's live reasoning for this position (lethal-on-board checks, rollout scores of its
   pick vs the runner-up, what its line leaves exposed, their questers, what they may play next);
 - **Matchup tips**: what the sims already learned about your deck and this matchup (from
@@ -51,14 +71,49 @@ sends it to the local server, which maps it into the sim in `advisor/duels.py`. 
 mapping only needs a server restart, not a new extension.
 
 If duels.ink's live socket turns out to wrap things differently from its replays, the generic
-reader in `adapter.js` is the fallback. If the overlay says "no game state recognised", click
-**Save capture** after a few turns and share the file (it holds the raw frames; no passwords).
+reader in `adapter.js` is the fallback. If the overlay says "no game state recognised", or the
+badges or hover info don't find the cards, click **Save capture** after a few turns and share the file
+(it holds the raw frames and an outline of the page's card elements; no passwords).
 
 What the overlay handles: your mulligan (the learned per-deck mulligan model), every main-phase
 decision, "finish the choice on screen" while duels.ink waits on a target or trigger choice, and
 the opponent's turn. It dims a suggestion once the board has changed since it was made.
 Items and locations aren't simulated yet, and cards the sim doesn't implement are played as
 plain characters with their printed stats and keywords (the overlay lists them).
+
+## Watching other players' games (spectate)
+
+Open any live game from duels.ink's home page (Live Games). On a `/spectate/` page the overlay never gives advice;
+it logs the game with every move exactly as duels.ink reports it (both players), the players' ratings, and the
+result, to `data/live-games/<game id>.jsonl`. It watches player 1's seat, or the player named in `?focus=`, or
+the seat picked under "I am player".
+
+**Auto-watch top games** (Settings & capture, off by default): when a spectated game ends, the overlay opens the
+highest-rated live game at or above **min rating** (default 2200) that has just started, else one still far from
+the end, about 4 seconds after the result (before duels.ink's own 10-second "next game" countdown). If none
+qualifies it looks again every 30 seconds; duels.ink's own countdown may move you first. Leave a tab open on a
+spectate page with the advice server running and it keeps collecting games.
+
+**Start without picking games:** open `https://duels.ink/?autowatch`. The tab turns Auto-watch on and opens the
+best live game (at or above min rating) that no other tab is watching. Open it in several tabs to watch several
+games; the plain home page never navigates by itself.
+
+**Format:** Auto-watch only picks games whose duels.ink queue starts with the "format" box (default `S14`, Core
+Set 14: S14-BO1 / S14-BO3). Clear the box to watch any format. To build the dataset from S14 games only, run
+`python tools/human_games.py --queue S14`. Downloaded replays (`data/replays/**`) get their format, first
+player and ratings from `match-history.json` there; S14 includes ranked BO1/BO3 and Core + Set 14 quick play (S14-QP).
+
+**Several games at once:** open a few spectate tabs (different games), or several `?autowatch` tabs, with Auto-watch on. Each tab claims the game
+it shows (shared through the extension's storage, renewed every minute, dropped 5 minutes after the tab closes or
+moves on), and a tab looking for its next game skips games another tab holds, so tabs never pile onto the same
+game. Every game has its own log file. duels.ink limits how many games one account may spectate
+(`SPECTATE_LIMIT_REACHED`); start with 3 tabs. Turn the dataset into training data
+with `python tools/human_games.py`.
+
+**Background tabs:** watched tabs keep running while they are not in front. On spectate pages and the `?autowatch`
+tab the overlay tells the page it is always visible and keeps its animation frames running on a timer while the
+tab is hidden (your own games are left alone). If Chrome's Memory Saver is on, add `duels.ink` under
+Settings > Performance > "Always keep these sites active", or Chrome may unload watched tabs.
 
 ## Replay review
 
@@ -73,3 +128,7 @@ Every game the overlay sees is logged by the server to `data/live-games/<game>.j
 snapshots as the game goes, every piece of advice with the position it was given for, and the
 result when the page reports one. See `docs/live-game-logs.md`. Commit or upload these files to
 let the sim learn from real games.
+
+## Spectator mode (data only)
+
+"Settings & capture" -> **Spectating (log only)**: when watching someone else's game, the overlay logs both players for the human-opponent model and never asks for advice. See `docs/live-game-logs.md`.

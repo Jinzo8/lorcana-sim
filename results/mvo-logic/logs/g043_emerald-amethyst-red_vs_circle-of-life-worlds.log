@@ -1,0 +1,266 @@
+# P0 = Megatron (emerald-amethyst-red), P1 = Optimus (circle-of-life-worlds), first = megatron
+T0 P0: P0 mulligans 1
+T0 P0: P1 mulligans 4
+T1 P0:   [state P0] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P0] 
+T1 P0:   [state P1] lore 0, ink 0, hand 7, deck 53
+T1 P0:   [board P1] 
+T1 P0:   [hand] Aladdin - Doing His Part (2i); Above the Crowd (5i); Retro Evolution Device (3i); Retro Evolution Device (3i); Junior Woodchuck Guidebook (2i); Tod - Clever Fox (3i); Aladdin - Doing His Part (2i)
+T1 P0: inks Retro Evolution Device
+T1 P0:   [left] 
+T1 P0:   [end] unspent ink 1/1, inked=True, hand 6, inkable in hand 6
+T2 P1:   [state P1] lore 0, ink 0, hand 8, deck 52
+T2 P1:   [board P1] 
+T2 P1:   [state P0] lore 0, ink 1, hand 6, deck 53
+T2 P1:   [board P0] 
+T2 P1:   [hand] Ursula - Vanessa (2i); Tod - Clever Fox (3i); Angel - Siren Singer (2i); Circle of Life (8i); Max Goof - Rebellious Teen (3i); Angel - Siren Singer (2i); Ursula - Vanessa (2i); Meilin Lee - Losing Control (3i)
+T2 P1: inks Circle of Life
+T2 P1: plays Angel - Siren Singer for 1
+T2 P1:   [left] 
+T2 P1:   [end] unspent ink 0/1, inked=True, hand 6, inkable in hand 6
+T3 P0:   [state P0] lore 0, ink 1, hand 7, deck 52
+T3 P0:   [board P0] 
+T3 P0:   [state P1] lore 0, ink 1, hand 6, deck 52
+T3 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]
+T3 P0:   [hand] Aladdin - Doing His Part (2i); Above the Crowd (5i); Retro Evolution Device (3i); Junior Woodchuck Guidebook (2i); Tod - Clever Fox (3i); Aladdin - Doing His Part (2i); Junior Woodchuck Guidebook (2i)
+T3 P0: inks Retro Evolution Device
+T3 P0: plays Aladdin - Doing His Part for 2
+T3 P0:   [left] 
+T3 P0:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 5
+T4 P1:   [state P1] lore 0, ink 1, hand 7, deck 51
+T4 P1:   [board P1] Angel - Siren Singer [2/2-0dmg L1]
+T4 P1:   [state P0] lore 0, ink 2, hand 5, deck 52
+T4 P1:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]
+T4 P1:   [hand] Ursula - Vanessa (2i); Tod - Clever Fox (3i); Max Goof - Rebellious Teen (3i); Angel - Siren Singer (2i); Ursula - Vanessa (2i); Meilin Lee - Losing Control (3i); Circle of Life (8i)
+T4 P1: inks Circle of Life
+T4 P1: plays Ursula - Vanessa for 2
+T4 P1: quests with Angel - Siren Singer (+1, now 1)
+T4 P1:   [left] 
+T4 P1:   [end] unspent ink 0/2, inked=True, hand 5, inkable in hand 5
+T5 P0:   [state P0] lore 0, ink 2, hand 6, deck 51
+T5 P0:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]
+T5 P0:   [state P1] lore 1, ink 2, hand 5, deck 51
+T5 P0:   [board P1] Angel - Siren Singer [2/2-0dmg L1]*ex; Ursula - Vanessa [1/4-0dmg L1]
+T5 P0:   [hand] Above the Crowd (5i); Junior Woodchuck Guidebook (2i); Tod - Clever Fox (3i); Aladdin - Doing His Part (2i); Junior Woodchuck Guidebook (2i); Prince Phillip - Vanquisher of Foes (9i)
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: plays Aladdin - Doing His Part for 2
+T5 P0: quests with Aladdin - Doing His Part (+1, now 1)
+T5 P0:   [left] 
+T5 P0:   [end] unspent ink 1/3, inked=True, hand 4, inkable in hand 4
+T6 P1:   [state P1] lore 1, ink 2, hand 6, deck 50
+T6 P1:   [board P1] Angel - Siren Singer [2/2-0dmg L1]; Ursula - Vanessa [1/4-0dmg L1]
+T6 P1:   [state P0] lore 1, ink 3, hand 4, deck 51
+T6 P1:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]
+T6 P1:   [hand] Tod - Clever Fox (3i); Max Goof - Rebellious Teen (3i); Angel - Siren Singer (2i); Ursula - Vanessa (2i); Meilin Lee - Losing Control (3i); Akood et Emuti (3)
+T6 P1: sings Akood et Emuti with Ursula - Vanessa
+T6 P1: inks Malicious, Mean, and Scary
+T6 P1: Angel - Siren Singer challenges Aladdin - Doing His Part: deals 2, takes 3
+T6 P1: Aladdin - Doing His Part is banished
+T6 P1: Angel - Siren Singer is banished
+T6 P1: plays Ursula - Vanessa for 0
+T6 P1: plays Meilin Lee - Losing Control for 3
+T6 P1:   [left] 
+T6 P1:   [end] unspent ink 0/3, inked=True, hand 3, inkable in hand 3
+T7 P0:   [state P0] lore 1, ink 3, hand 5, deck 50
+T7 P0:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]
+T7 P0:   [state P1] lore 1, ink 3, hand 3, deck 49
+T7 P0:   [board P1] Ursula - Vanessa [1/4-0dmg L1]*ex; Ursula - Vanessa [1/4-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T7 P0:   [hand] Above the Crowd (5i); Tod - Clever Fox (3i); Junior Woodchuck Guidebook (2i); Prince Phillip - Vanquisher of Foes (9i); Aladdin - Doing His Part (2i)
+T7 P0: inks Prince Phillip - Vanquisher of Foes
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:   discards Junior Woodchuck Guidebook
+T7 P0: quests with Aladdin - Doing His Part (+1, now 2)
+T7 P0:   [left] 
+T7 P0:   [end] unspent ink 1/4, inked=True, hand 4, inkable in hand 4
+T8 P1:   [state P1] lore 1, ink 3, hand 4, deck 48
+T8 P1:   [board P1] Ursula - Vanessa [1/4-0dmg L1]; Ursula - Vanessa [1/4-0dmg L1]; Meilin Lee - Losing Control [2/3-0dmg L1]
+T8 P1:   [state P0] lore 2, ink 4, hand 4, deck 48
+T8 P1:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]*ex; Tod - Clever Fox [1/2-0dmg L1]
+T8 P1:   [hand] Tod - Clever Fox (3i); Max Goof - Rebellious Teen (3i); Angel - Siren Singer (2i); Chernabog - Unnatural Force (5)
+T8 P1: inks Tod - Clever Fox
+T8 P1: plays Max Goof - Rebellious Teen for 3
+T8 P1:   pays 1 to return Akood et Emuti
+T8 P1: sings Akood et Emuti with Ursula - Vanessa
+T8 P1: quests with Ursula - Vanessa (+1, now 2)
+T8 P1: plays Angel - Siren Singer for 0
+T8 P1: Meilin Lee - Losing Control challenges Aladdin - Doing His Part: deals 2, takes 3
+T8 P1: Aladdin - Doing His Part is banished
+T8 P1: Meilin Lee - Losing Control is banished
+T8 P1:   [left] 
+T8 P1:   [end] unspent ink 0/4, inked=True, hand 2, inkable in hand 0
+T9 P0:   [state P0] lore 2, ink 4, hand 5, deck 47
+T9 P0:   [board P0] Tod - Clever Fox [1/2-0dmg L1]
+T9 P0:   [state P1] lore 2, ink 4, hand 2, deck 47
+T9 P0:   [board P1] Ursula - Vanessa [1/4-0dmg L1]*ex; Ursula - Vanessa [1/4-0dmg L1]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]; Angel - Siren Singer [2/2-0dmg L1]
+T9 P0:   [hand] Above the Crowd (5i); Aladdin - Doing His Part (2i); Tod - Clever Fox (3i); Piercing Attack (2i); Taran - Magically Armed (5)
+T9 P0: inks Piercing Attack
+T9 P0: plays Taran - Magically Armed for 5
+T9 P0:   Taran - Magically Armed: WEAKEN THE CAULDRON
+T9 P0: quests with Tod - Clever Fox (+1, now 3)
+T9 P0: Taran - Magically Armed challenges Ursula - Vanessa: deals 5, takes 1
+T9 P0: Ursula - Vanessa is banished
+T9 P0:   [left] 
+T9 P0:   [end] unspent ink 0/5, inked=True, hand 3, inkable in hand 3
+T10 P1:   [state P1] lore 2, ink 4, hand 3, deck 48
+T10 P1:   [board P1] Ursula - Vanessa [1/4-0dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]; Angel - Siren Singer [2/2-0dmg L1]
+T10 P1:   [state P0] lore 3, ink 5, hand 3, deck 47
+T10 P1:   [board P0] Tod - Clever Fox [1/2-0dmg L1]*ex; Taran - Magically Armed [5/5-1dmg L1]*ex
+T10 P1:   [hand] Chernabog - Unnatural Force (5); Chernabog - Unnatural Force (5); Angel - Siren Singer (2i)
+T10 P1: inks Angel - Siren Singer
+T10 P1: Angel - Siren Singer challenges Tod - Clever Fox: deals 2, takes 1
+T10 P1: Tod - Clever Fox is banished
+T10 P1: plays Chernabog - Unnatural Force for 5
+T10 P1:   shuffles Taran - Magically Armed into P0's deck
+T10 P1:   P0 plays Tod - Clever Fox from discard for free
+T10 P1:   discards Piercing Attack
+T10 P1: quests with Ursula - Vanessa (+1, now 3)
+T10 P1: quests with Max Goof - Rebellious Teen (+1, now 4)
+T10 P1:   [left] 
+T10 P1:   [end] unspent ink 0/5, inked=True, hand 1, inkable in hand 0
+T11 P0:   [state P0] lore 3, ink 5, hand 5, deck 45
+T11 P0:   [board P0] Tod - Clever Fox [1/2-0dmg L1]
+T11 P0:   [state P1] lore 4, ink 5, hand 1, deck 48
+T11 P0:   [board P1] Ursula - Vanessa [1/4-0dmg L1]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]*ex; Angel - Siren Singer [2/2-1dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T11 P0:   [hand] Above the Crowd (5i); Aladdin - Doing His Part (2i); Tod - Clever Fox (3i); Hades - Looking for a Deal (5i); Buzz Lightyear - Jungle Ranger (7)
+T11 P0: plays Hades - Looking for a Deal for 5
+T11 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T11 P0:   P1 puts Chernabog - Unnatural Force on the bottom of their deck
+T11 P0: inks Above the Crowd
+T11 P0: Tod - Clever Fox challenges Ursula - Vanessa: deals 1, takes 1
+T11 P0:   [left] 
+T11 P0:   [end] unspent ink 1/6, inked=True, hand 3, inkable in hand 2
+T12 P1:   [state P1] lore 4, ink 5, hand 2, deck 48
+T12 P1:   [board P1] Ursula - Vanessa [1/4-1dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]; Angel - Siren Singer [2/2-1dmg L1]
+T12 P1:   [state P0] lore 3, ink 6, hand 3, deck 45
+T12 P1:   [board P0] Tod - Clever Fox [1/2-1dmg L1]*ex; Hades - Looking for a Deal [3/4-0dmg L1]
+T12 P1:   [hand] Chernabog - Unnatural Force (5); Malicious, Mean, and Scary (3i)
+T12 P1: Ursula - Vanessa challenges Tod - Clever Fox: deals 1, takes 1
+T12 P1: Tod - Clever Fox is banished
+T12 P1: plays Chernabog - Unnatural Force for 5
+T12 P1:   shuffles Hades - Looking for a Deal into P0's deck
+T12 P1:   P0 plays Aladdin - Doing His Part from discard for free
+T12 P1: sings Malicious, Mean, and Scary with Angel - Siren Singer
+T12 P1: quests with Max Goof - Rebellious Teen (+1, now 5)
+T12 P1:   [left] 
+T12 P1:   [end] unspent ink 0/5, inked=False, hand 0, inkable in hand 0
+T13 P0:   [state P0] lore 3, ink 6, hand 4, deck 45
+T13 P0:   [board P0] Aladdin - Doing His Part [3/2-1dmg L1]
+T13 P0:   [state P1] lore 5, ink 5, hand 0, deck 48
+T13 P0:   [board P1] Ursula - Vanessa [1/4-2dmg L1]*ex; Max Goof - Rebellious Teen [2/2-0dmg L1]*ex; Angel - Siren Singer [2/2-1dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T13 P0:   [hand] Aladdin - Doing His Part (2i); Tod - Clever Fox (3i); Buzz Lightyear - Jungle Ranger (7); Everyone Knows Juanita (5)
+T13 P0: quests with Aladdin - Doing His Part (+1, now 4)
+T13 P0: plays Aladdin - Doing His Part for 2
+T13 P0: inks Tod - Clever Fox
+T13 P0: plays Everyone Knows Juanita for 5
+T13 P0:   Everyone Knows Juanita: effect
+T13 P0:   [left] 
+T13 P0:   [end] unspent ink 0/7, inked=True, hand 3, inkable in hand 2
+T14 P1:   [state P1] lore 5, ink 5, hand 1, deck 47
+T14 P1:   [board P1] Ursula - Vanessa [1/4-2dmg L1]; Max Goof - Rebellious Teen [2/2-0dmg L1]; Angel - Siren Singer [2/2-1dmg L1]; Chernabog - Unnatural Force [5/4-0dmg L2]
+T14 P1:   [state P0] lore 4, ink 7, hand 3, deck 43
+T14 P1:   [board P0] Aladdin - Doing His Part [3/2-1dmg L1]*ex; Aladdin - Doing His Part [3/2-0dmg L1]
+T14 P1:   [hand] Chernabog - Unnatural Force (5)
+T14 P1: Ursula - Vanessa challenges Aladdin - Doing His Part: deals 1, takes 3
+T14 P1: Aladdin - Doing His Part is banished
+T14 P1: Ursula - Vanessa is banished
+T14 P1: plays Chernabog - Unnatural Force for 5
+T14 P1: quests with Chernabog - Unnatural Force (+2, now 7)
+T14 P1: quests with Angel - Siren Singer (+1, now 8)
+T14 P1:   [left] quest:Max Goof - Rebellious Teen
+T14 P1:   [end] unspent ink 0/5, inked=False, hand 0, inkable in hand 0
+T15 P0:   [state P0] lore 4, ink 7, hand 4, deck 42
+T15 P0:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]
+T15 P0:   [state P1] lore 8, ink 5, hand 0, deck 47
+T15 P0:   [board P1] Max Goof - Rebellious Teen [2/2-0dmg L1]; Angel - Siren Singer [2/2-1dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]
+T15 P0:   [hand] Buzz Lightyear - Jungle Ranger (7); Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Retro Evolution Device (3i)
+T15 P0: plays Buzz Lightyear - Jungle Ranger for 7
+T15 P0:   Buzz Lightyear - Jungle Ranger: TAKE CHARGE
+T15 P0:   returns Piercing Attack to hand
+T15 P0: inks Piercing Attack
+T15 P0: quests with Aladdin - Doing His Part (+1, now 5)
+T15 P0:   [left] 
+T15 P0:   [end] unspent ink 1/8, inked=True, hand 3, inkable in hand 3
+T16 P1:   [state P1] lore 8, ink 5, hand 1, deck 46
+T16 P1:   [board P1] Max Goof - Rebellious Teen [2/2-0dmg L1]; Angel - Siren Singer [2/2-1dmg L1]; Chernabog - Unnatural Force [5/4-0dmg L2]; Chernabog - Unnatural Force [5/4-0dmg L2]
+T16 P1:   [state P0] lore 5, ink 8, hand 3, deck 42
+T16 P1:   [board P0] Aladdin - Doing His Part [3/2-0dmg L1]*ex; Buzz Lightyear - Jungle Ranger [7/5-0dmg L2]
+T16 P1:   [hand] Strike a Good Match (2i)
+T16 P1: Angel - Siren Singer challenges Aladdin - Doing His Part: deals 2, takes 3
+T16 P1: Aladdin - Doing His Part is banished
+T16 P1: Angel - Siren Singer is banished
+T16 P1: sings Strike a Good Match with Max Goof - Rebellious Teen
+T16 P1:   discards To Wither a Flower
+T16 P1: plays Ursula - Vanessa for 2
+T16 P1: quests with Chernabog - Unnatural Force (+2, now 10)
+T16 P1: quests with Chernabog - Unnatural Force (+2, now 12)
+T16 P1:   [left] 
+T16 P1:   [end] unspent ink 3/5, inked=False, hand 0, inkable in hand 0
+T17 P0:   [state P0] lore 5, ink 8, hand 4, deck 41
+T17 P0:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-0dmg L2]
+T17 P0:   [state P1] lore 12, ink 5, hand 0, deck 44
+T17 P0:   [board P1] Max Goof - Rebellious Teen [2/2-0dmg L1]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Chernabog - Unnatural Force [5/4-0dmg L2]*ex; Ursula - Vanessa [1/4-0dmg L1]
+T17 P0:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i); Retro Evolution Device (3i); Malicious, Mean, and Scary (3i)
+T17 P0: sings Malicious, Mean, and Scary with Buzz Lightyear - Jungle Ranger
+T17 P0:   Buzz Lightyear - Jungle Ranger: ADVANCED TRAINING
+T17 P0: inks Retro Evolution Device
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Max Goof - Rebellious Teen is banished
+T17 P0: Chernabog - Unnatural Force is banished
+T17 P0: Chernabog - Unnatural Force is banished
+T17 P0: Ursula - Vanessa is banished
+T17 P0:   [left] 
+T17 P0:   [end] unspent ink 0/9, inked=True, hand 1, inkable in hand 1
+T18 P1:   [state P1] lore 12, ink 5, hand 1, deck 43
+T18 P1:   [board P1] 
+T18 P1:   [state P0] lore 5, ink 9, hand 1, deck 41
+T18 P1:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-0dmg L2]*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T18 P1:   [hand] Malicious, Mean, and Scary (3i)
+T18 P1: plays Malicious, Mean, and Scary for 3
+T18 P1:   [left] 
+T18 P1:   [end] unspent ink 2/5, inked=False, hand 0, inkable in hand 0
+T19 P0:   [state P0] lore 5, ink 9, hand 2, deck 40
+T19 P0:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-1dmg L2]; Prince Phillip - Vanquisher of Foes [6/6-1dmg L3]
+T19 P0:   [state P1] lore 12, ink 5, hand 0, deck 43
+T19 P0:   [board P1] 
+T19 P0:   [hand] Prince Phillip - Vanquisher of Foes (9i); Prince Phillip - Vanquisher of Foes (9i)
+T19 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T19 P0: inks Prince Phillip - Vanquisher of Foes
+T19 P0: quests with Buzz Lightyear - Jungle Ranger (+2, now 7)
+T19 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 10)
+T19 P0:   [left] 
+T19 P0:   [end] unspent ink 1/10, inked=True, hand 0, inkable in hand 0
+T20 P1:   [state P1] lore 12, ink 5, hand 1, deck 42
+T20 P1:   [board P1] 
+T20 P1:   [state P0] lore 10, ink 10, hand 0, deck 40
+T20 P1:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-1dmg L2]*ex; Prince Phillip - Vanquisher of Foes [6/6-1dmg L3]*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T20 P1:   [hand] Max Goof - Chart Topper (6i)
+T20 P1: inks Max Goof - Chart Topper
+T20 P1:   [left] 
+T20 P1:   [end] unspent ink 6/6, inked=True, hand 0, inkable in hand 0
+T21 P0:   [state P0] lore 10, ink 10, hand 1, deck 39
+T21 P0:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-1dmg L2]; Prince Phillip - Vanquisher of Foes [6/6-1dmg L3]; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T21 P0:   [state P1] lore 12, ink 6, hand 0, deck 42
+T21 P0:   [board P1] 
+T21 P0:   [hand] Piercing Attack (2i)
+T21 P0: inks Piercing Attack
+T21 P0: quests with Buzz Lightyear - Jungle Ranger (+2, now 12)
+T21 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 15)
+T21 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 18)
+T21 P0:   [left] 
+T21 P0:   [end] unspent ink 11/11, inked=True, hand 0, inkable in hand 0
+T22 P1:   [state P1] lore 12, ink 6, hand 1, deck 41
+T22 P1:   [board P1] 
+T22 P1:   [state P0] lore 18, ink 11, hand 0, deck 39
+T22 P1:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-1dmg L2]*ex; Prince Phillip - Vanquisher of Foes [6/6-1dmg L3]*ex; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]*ex
+T22 P1:   [hand] Milo Thatch - Getting His Hands Dirty (7i)
+T22 P1: inks Milo Thatch - Getting His Hands Dirty
+T22 P1:   [left] 
+T22 P1:   [end] unspent ink 7/7, inked=True, hand 0, inkable in hand 0
+T23 P0:   [state P0] lore 18, ink 11, hand 1, deck 38
+T23 P0:   [board P0] Buzz Lightyear - Jungle Ranger [7/5-1dmg L2]; Prince Phillip - Vanquisher of Foes [6/6-1dmg L3]; Prince Phillip - Vanquisher of Foes [6/6-0dmg L3]
+T23 P0:   [state P1] lore 12, ink 7, hand 0, deck 41
+T23 P0:   [board P1] 
+T23 P0:   [hand] Retro Evolution Device (3i)
+T23 P0: inks Retro Evolution Device
+T23 P0: quests with Buzz Lightyear - Jungle Ranger (+2, now 20)
+T23 P0: GAME OVER: P0 wins
