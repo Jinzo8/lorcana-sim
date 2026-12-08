@@ -146,6 +146,14 @@ def challenge_factor(g, att, dfn, cache=None):
     return 0.15 if dies else 0.4
 
 
+def _value(g, u):
+    """Rules-only worth of a character for trades: ink cost + 2 x the lore it quests for."""
+    try:
+        return g.cr(u).d.cost + 2 * g.lore_value(u)
+    except Exception:
+        return 0
+
+
 def playout(h, p, pol, horizon=None, board=0.0, deny=1.0):
     """Play h to the end (or `horizon` more turns) with pol for both players. Returns p's result in [0, 1]."""
     h.policies = [pol, pol]
@@ -186,7 +194,7 @@ class MCTSPolicy:
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, mull_iters=24, weights=None,
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
-                 deny=1.0, my_weights=None, root_bonus=None, safe_bonus=0.0, **_ignored):
+                 deny=1.0, my_weights=None, root_bonus=None, safe_bonus=0.0, trade_bonus=0.0, **_ignored):
         # "deny lore" style: deny > 1 weighs the opponent's lore more than its own; my_weights changes only
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
@@ -195,6 +203,9 @@ class MCTSPolicy:
         self.root_bonus = root_bonus or {}
         # milder deny style: a bonus only for challenges that banish the defender and leave the attacker alive
         self.safe_bonus = safe_bonus
+        # trades: a challenge where both characters are banished gets trade_bonus when the defender is worth
+        # more than the attacker (value = ink cost + 2 x lore it quests for, both from the rules)
+        self.trade_bonus = trade_bonus
         self.mull = mull   # "duels-hand" (default) | "duels" (real players' keeps, per card) | "playouts" | "duels+playouts" (adds that hand as a candidate)
         self.prune, self.prune_min, self.z, self.eps, self.ink_frac = prune, prune_min, z, eps, ink_frac
         self.smart, self.board = smart, board
@@ -225,11 +236,16 @@ class MCTSPolicy:
         # common random numbers: the k-th playout of every move uses the same seed (same re-dealt hidden
         # cards, same playout dice), so moves are compared on the same luck and differences show sooner
         bonus = [self.root_bonus.get(a[0], 0.0) for a in actions]
-        if self.safe_bonus:
+        if self.safe_bonus or self.trade_bonus:
             cache = {}
             for j, a in enumerate(actions):
-                if a[0] == "challenge" and challenge_factor(g, a[1], a[2], cache) == 5.0:
+                if a[0] != "challenge":
+                    continue
+                f = challenge_factor(g, a[1], a[2], cache)
+                if f == 5.0:
                     bonus[j] += self.safe_bonus
+                elif f == 1.5 and self.trade_bonus and _value(g, a[2]) > _value(g, a[1]):
+                    bonus[j] += self.trade_bonus
         seeds = []
         used = 0
         while used < budget:
