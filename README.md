@@ -141,6 +141,22 @@ The smarter search uses about 40% fewer playouts per move with no loss of streng
 with Amber/Steel (70%) and worst with Circle of Life (27 to 38%), whose combo plan random playouts rarely
 find. (On the old 5-deck pool, with Lilo & Stitch Songs, the first version scored 32.9% ± 5.3.)
 Results: `results/rival/`.
+## Optimus upgrade (2026-12-08): race-aware look-ahead is now the default
+
+Screened against Megatron on Detectives vs Amber/Steel with `tools/swap_sim.py` (decks and play order swapped every
+game, 160 games per option on the same 40 seed blocks, compared with `tools/swap_compare.py`; files in `results/swap/screens/`):
+
+| Optimus option | Optimus vs Megatron | Change vs current Optimus (paired) | Cost |
+| --- | --- | --- | --- |
+| current (round 3) | 53.8% | | 1x |
+| `extra_turns: 1` (look one more turn ahead) | 55.6% | +1.9 ± 5.4 | 1.4x |
+| `samples: 4, top_k: 8` (wider search) | 55.6% | +1.9 ± 5.7 | ~7x |
+| `winprob: 25, desperate: 0.3` (choose by chance to win; look 2 turns further when losing) | 60.0% | **+6.2 ± 3.8** | ~1x |
+
+`winprob: 25, desperate: 0.3` is now the `LookaheadPolicy` default. Against the old Optimus (round 4, above) the same
+pair scored 50.0%, so the gain shows up against an outside opponent rather than in self-play. Set `winprob: 0, desperate: 0`
+for the old behaviour.
+
 ## Mulligans from duels.ink players (2026-12-07, the default for both AIs)
 
 `lorcana/data/duels_openers.json` holds duels.ink's opening-hand stats (Core Set 14 BO1, all time) for our
