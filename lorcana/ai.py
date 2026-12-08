@@ -774,7 +774,7 @@ class GreedyPolicy:
                 if g.c(u).owner != p:
                     continue
                 c = g.c(u)
-                if c.exerted or not g.is_dry(u) or c.d.cant_challenge:
+                if c.exerted or not g.can_challenge_now(u) or c.d.cant_challenge:
                     continue
                 for t in g.challenge_targets(u):
                     need = g.willpower(t) - g.c(t).damage + g.resist(t)
