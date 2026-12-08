@@ -33,7 +33,7 @@ def questers(g, p):
 def would_be_threatened(g, u):
     from lorcana.ai import threatened
     h = g.clone()
-    h.cr(u).exerted = True
+    h.c(u).exerted = True   # c(): copy-on-write, so the position we were given stays as it is
     return threatened(h, u)
 
 
