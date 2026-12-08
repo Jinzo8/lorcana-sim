@@ -1392,12 +1392,10 @@ class LookaheadPolicy(GreedyPolicy):
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
                  beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
-                 clock_int=True, initiative=True, combat=None, hard=True):
+                 clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
+                 styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, hard=True):
         super().__init__(seed, w, feat)
         self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
-                 clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
-                 styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None):
-        super().__init__(seed, w, feat)
         # TCG-dynamics additions (doc "Lorcana vs chess, go and poker", 2026-12-08). tcg=True turns on the opt-in ones
         # with their default strengths, tcg=False turns every one of them off (including the default-on ones).
         if tcg is not None:
