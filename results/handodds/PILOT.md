@@ -115,7 +115,7 @@ Human numbers come from 3,000 to 19,000 Bo1 games per matchup (±1-2 pts).
   - Porfiry/Detectives vs Circle of Life: human 50%, sim 82-88% (Optimus: 66%).
   - Emerald/Ruby: human 35-61% depending on matchup, sim 0-9%. This deck is broken in the sim.
   - Circle of Life vs Emerald/Amethyst: human 48%, sim 27%.
-- Human play/draw: going first wins 51-60% depending on colours (duels.ink), much less than the sim's Porfiry 44% vs 13% by itself.
+- Play/draw: in human play, going first wins 51-60% of games depending on colours (duels.ink). In the sim, Porfiry vs Amber/Steel is 44% on the play and 13% on the draw, a far bigger gap.
 
 Takeaway: use human matchup numbers as the matchup anchors. Use the sim for *relative* comparisons within a matchup
 (which hand, which line), after fixing the decks whose direction is wrong.
