@@ -71,3 +71,17 @@ AI plays each deck, going first and second). `python tools/mvo_sim.py --games 50
 - **Leviathan** (Emerald/Ruby) fills the discard with cheap cantrips (Improvise, Inner Strength, Strike a Good
   Match) so Olaf costs 0 to 4 and drains 2 lore, then Device turns Olaf into The Leviathan, which banishes up to
   10 strength of opposing characters. Average winning turn 24.3.
+
+## Follow-up: 100 more games on main after PR 32 (`r3`, games 1000-1099)
+
+Megatron 52.0% ± 9.8. Leviathan 2/16 vs Princess Aggro and 2/16 vs Retro Device; Retro Device 5/16 vs Princess
+Aggro. The PR 32 fixes hold: Olaf averaged 3.7 ink over 120 plays, all 50 Retro Evolution Device uses played
+a character, and no character challenged under a shifted Pocahontas's CALMING WORDS (the two "CALMING WORDS"
+lines followed by a challenge were hard-cast Pocahontas, where it correctly does nothing).
+
+New fix: **Luisa Madrigal - Confident Climber's I CAN TAKE IT** was only offered when another of your characters
+was damaged. Moving "up to 1" damage can move none, so with 3+ damage on Luisa herself (say, after she challenges
+and survives) you can pay 1 and move all of it to an opposing character. Now offered then too.
+
+Known simplification, not changed: ink-only activated abilities (I CAN TAKE IT among them) are limited to once a
+turn in `generic.activated_actions` to keep the AI search finite; the card has no such limit.
