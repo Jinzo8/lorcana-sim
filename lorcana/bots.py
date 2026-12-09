@@ -23,6 +23,11 @@ BOTS = {
                                      "all_challenges": False, "human_prior": 8.0, "human_cap": None}},
 }
 
+# How each bot uses the opponent's ink colours at the mulligan when a runner shows them (Game.reveal_colors,
+# lorcana/matchup.py): CODY notices half the time, MOOO makes the textbook adjustment, MATT plays for tempo,
+# ZACH folds the guess into his whole-hand search.
+MULL_STYLE = {"cody": "casual", "mooo": "steady", "matt": "racer", "zach": "thinker"}
+
 ABOUT = {
     "cody": "casual: samples moves by real players' odds",
     "mooo": "steady: always the most common human move",
@@ -36,4 +41,5 @@ def bot_config(name):
     c = BOTS.get(str(name).lower())
     if c is None:
         return None
-    return {"ai": c["ai"], "kw": {k: (dict(v) if isinstance(v, dict) else v) for k, v in c["kw"].items()}}
+    return {"ai": c["ai"], "kw": {k: (dict(v) if isinstance(v, dict) else v) for k, v in c["kw"].items()},
+            "mull_style": MULL_STYLE.get(str(name).lower())}
