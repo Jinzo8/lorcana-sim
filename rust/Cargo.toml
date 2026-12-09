@@ -1,0 +1,14 @@
+[package]
+name = "lorcana"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of the lorcana-sim rules engine (trial: Porfiry vs Amber/Steel hand-written cards)"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
