@@ -12,7 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rules_audit as RA
 from lorcana.ai import LookaheadPolicy
 from lorcana.mcts import MCTSPolicy
-from lorcana.decks import DECKS
+from lorcana.decks import DECKS, EXTRA_DECKS
+ALL_DECKS = dict(DECKS, **EXTRA_DECKS)   # --decks may name an extra deck; random picks use DECKS only
 from lorcana.engine import Game
 
 NAMES = ("Optimus", "Megatron")   # seat 0 = Optimus, seat 1 = Megatron for every game
@@ -20,7 +21,7 @@ NAMES = ("Optimus", "Megatron")   # seat 0 = Optimus, seat 1 = Megatron for ever
 
 def play(deck_names, seed, first):
     RA.ISSUES.clear(); RA.EX.clear()
-    g = Game([DECKS[deck_names[0]], DECKS[deck_names[1]]], [LookaheadPolicy(seed), MCTSPolicy(seed + 1)],
+    g = Game([ALL_DECKS[deck_names[0]], ALL_DECKS[deck_names[1]]], [LookaheadPolicy(seed), MCTSPolicy(seed + 1)],
              seed=seed, first=first, log=True)
     g._audit = True
     g.play_game()
