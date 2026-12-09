@@ -53,12 +53,19 @@ BOTS = {
                                            "human_policy": NET},
                    "w": {"p_bodies": 1.0, "p_clock": 1.5, "p_threat": 0.6, "p_flip": 0.3,
                          "threat_ahead": 0.5, "threat_behind": 0.35}},
+    # ZACH-P (2026-12-09): ZACH plus the start-of-turn principles assessment (lorcana/principles.py): before each
+    # turn he works out both clocks, who has the initiative, each character's threat value, which questers are
+    # safe and whether this is the turn to flip to scoring; the best principled challenge and quest join his
+    # 2-candidate search, and every candidate is nudged by its principles bonus (1 lore = one close call)
+    "zachp": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
+                                      "all_challenges": False, "human_prior": 8.0, "human_cap": None,
+                                      "human_policy": NET, "principles": 1.0}},
 }
 
 # How each bot uses the opponent's ink colours at the mulligan when a runner shows them (Game.reveal_colors,
 # lorcana/matchup.py): CODY notices half the time, MOOO makes the textbook adjustment, MATT plays for tempo,
 # ZACH folds the guess into his whole-hand search.
-MULL_STYLE = {"cody": "casual", "mooo": "steady", "matt": "racer", "zach": "thinker", "starscreen": "thinker"}
+MULL_STYLE = {"cody": "casual", "mooo": "steady", "matt": "racer", "zach": "thinker", "starscreen": "thinker", "zachp": "thinker"}
 # CODY, MOOO and MATT mulligan like duels.ink players (duels_mulligan.human_bottom: each card kept as often as
 # people keep it), at their move temperatures: CODY samples like players, MOOO keeps a card when people mostly do,
 # MATT in between. Their old checklist put back 0-1 cards a hand; people put back 3-4 (results/human-style/).
@@ -70,6 +77,7 @@ ABOUT = {
     "mooo": "steady: always the most common human move",
     "matt": "racer: human model, slight lean to quests",
     "zach": "thinker: small look-ahead + human instincts",
+    "zachp": "ZACH + start-of-turn principles assessment",
     "starscreen": "ZACH + six fundamentals: tempo, clocks, threat life, clean kills, safe quests, flip turn",
 }
 

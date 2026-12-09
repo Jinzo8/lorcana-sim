@@ -1944,8 +1944,14 @@ class LookaheadPolicy(GreedyPolicy):
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
                  futile_pen=3.0, er_plan=True, human_prior=2.0, human_policy="data/human_policy3.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
-                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
+                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast", principles=0.0):
         super().__init__(seed, w, feat)
+        # principles (2026-12-09, lorcana/principles.py): at the start of every turn assess all six fundamentals
+        # (initiative, clocks, threat values, challenge exchanges, quest safety, flip turn), add the principled
+        # challenge and quest to the candidates, and nudge each candidate by principles x its bonus (lore units,
+        # 1 lore = one close call). 0 = off
+        self.principles = principles
+        self._assess = self._assess_key = None
         # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
         # fast rollout from that leaf to the end. Here the "value" is our evaluation after the opponent's reply
         # (as a chance to win, win_prob) and the fast rollout is roll_n of Megatron's rules-only playouts for
@@ -2104,6 +2110,18 @@ class LookaheadPolicy(GreedyPolicy):
         self.w["_ctx"] = {p: context(g, p, self.deck_prior, self.mtg_ctx)}
         W["_ctx"] = self.w["_ctx"]
 
+    def _turn_assessment(self, g, p):
+        """Hayden's rule: weigh every principle at the start of each turn (lorcana/principles.py). Computed at our
+        first decision of the turn and kept for the rest of it; logged when the game keeps a log."""
+        key = (id(g), p, g.turn)
+        if self._assess is not None and self._assess_key == key:
+            return self._assess
+        from .principles import Assessment
+        self._assess, self._assess_key = Assessment(g, p), key
+        if getattr(g, "logging", False):
+            g.log(self._assess.summary(g), p)
+        return self._assess
+
     def _futile_pens(self, g, p, top):
         """Soft penalty (not a ban) on suicide chip challenges: the attacker is banished, the defender survives, and
         no other character can finish the defender this turn (sanity.futile_challenge). The look-ahead still picks
@@ -2134,6 +2152,8 @@ class LookaheadPolicy(GreedyPolicy):
             return GreedyPolicy._choose_action(self, g, p, actions)
         if self._hand0[:2] != (p, g.turn):
             self._hand0 = (p, g.turn, len(g.players[p].hand))   # hand at our first decision of the turn (ink_when)
+        if self.principles:
+            self._turn_assessment(g, p)   # every principle, weighed before the turn's first move
         if self.hard:
             # hard rules (lorcana/hardrules.py): take on-board lethal; stop the opponent's lethal with challenges
             from .hardrules import hard_rule
@@ -2210,8 +2230,23 @@ class LookaheadPolicy(GreedyPolicy):
             if lp is not None:
                 order_h = sorted(range(len(rest)), key=lambda j: -lp[j])
                 top += [rest[j] for j in order_h[:self.human_k]]
+        pb = {}
+        if self.principles:
+            # principles: the best exchange and the best quest by the turn's assessment are always looked ahead on
+            from .principles import bonus
+            A = self._assess
+            for a in cands:
+                if a[0] in ("challenge", "quest") or a in top:
+                    pb[a] = bonus(g, p, a, A, actions)
+            for kind in ("challenge", "quest"):
+                best = max((a for a in pb if a[0] == kind), key=lambda a: pb[a], default=None)
+                if best is not None and pb[best] > 0 and best not in top:
+                    top.append(best)
         if ("end",) in actions:
             top.append(("end",))
+            if self.principles:
+                from .principles import bonus
+                pb[("end",)] = bonus(g, p, ("end",), self._assess, actions)
         if len(top) == 1:
             return top[0]
         # losing: look further ahead so the search can see its outs (a combo next turn, a lore race it
@@ -2272,6 +2307,12 @@ class LookaheadPolicy(GreedyPolicy):
                     adj = adj / (4.0 * self._wp)
                 if adj:
                     totals[k] = [x + adj for x in totals[k]]
+        if self.principles:
+            unit = self.close / (4.0 * self._wp) if self._wp else self.close   # one lore = one close call
+            for k, a in enumerate(top):
+                b = pb.get(a, 0.0)
+                if b:
+                    totals[k] = [x + self.principles * unit * b for x in totals[k]]
         if self.planner:
             from .planner import plan_bonus
             for k, a in enumerate(top):
