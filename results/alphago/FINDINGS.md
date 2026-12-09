@@ -21,3 +21,10 @@ that leaf, in chance-to-win space: `(1 - λ) · win_prob(evaluate) + λ · z`, c
   the net as the leaf value and `roll_mix` 0.25 to 0.5 over a greedy (or human-policy) continuation.
 
 Files: `h2h-mix05-n4.jsonl`, `h2h-greedymix05-t2.jsonl` (one line per game), `*-sprt.txt` (full reports).
+
+## Retest with the baseline value net (2026-12-09, stopped)
+
+`roll_value` (LookaheadPolicy): the leaf value is 0.5 × win_prob(evaluate) + 0.5 × the net's win chance
+(`results/baseline/value.json`), and fast playouts that don't finish are scored by the net. Net + rollout mix
+(`roll_mix` 0.5, `roll_n` 4) vs net alone: about 50% after ~450 paired games (LLR -0.63 at 432), no measurable
+gain. Stopped before the SPRT decided (Hayden's call: fix known AI flaws first). `h2h-netmix-vs-net-stopped.jsonl`.

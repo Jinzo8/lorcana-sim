@@ -1467,7 +1467,8 @@ class LookaheadPolicy(GreedyPolicy):
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
                  er_plan=True, human_prior=2.0, human_policy="data/human_policy.json", human_k=0, human_floor=None, human_roll=0.0, human_roll_both=False,
-                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
+                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast",
+                 roll_value=None, roll_vblend=0.5):
         super().__init__(seed, w, feat)
         # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
         # fast rollout from that leaf to the end. Here the "value" is our evaluation after the opponent's reply
@@ -1478,6 +1479,11 @@ class LookaheadPolicy(GreedyPolicy):
         # (a TD(lambda)-style mix of the value at two depths) instead of Megatron's playouts and lore-race score
         self.roll_mix, self.roll_turns, self.roll_n, self.roll_hand = roll_mix, roll_turns, roll_n, roll_hand
         self.roll_pol = roll_pol
+        # roll_value: a value net file (e.g. results/baseline/value.json, lorcana/nets.py). The leaf value becomes
+        # (1 - roll_vblend) * win_prob(evaluate) + roll_vblend * net win chance, and fast playouts that don't finish
+        # are scored by the net instead of the lore race (AlphaGo: value net at the leaf, rollouts beyond it)
+        self.roll_value, self.roll_vblend = roll_value, roll_vblend
+        self._vnet = None
         # play like real players (tools/human_policy.py): add human_prior * close * log P_human(move) to each
         # looked-ahead move's mean, so near-ties go the way players usually go (default 2: held-out agreement 41% -> 50%, h2h 53% +- 7 vs 0). 0 = off
         self.human_prior = human_prior
@@ -1982,15 +1988,29 @@ class LookaheadPolicy(GreedyPolicy):
                 if h.can_ready(u):
                     h.c(u).exerted = False
         v = evaluate(h, p, mover=h.active if self.turn_aware else None)
-        if z is not None and -1e5 < v < 1e5:
+        if (z is not None or self.roll_value) and -1e5 < v < 1e5:
             # AlphaGo's mix, in chance-to-win space, then back to evaluation units (inverse of win_prob)
             T = self._wp or 25.0
-            q = (1.0 - self.roll_mix) * win_prob(v, T) + self.roll_mix * z
+            q = win_prob(v, T)
+            if self.roll_value:
+                q = (1.0 - self.roll_vblend) * q + self.roll_vblend * self._net_win(h, p)
+            if z is not None:
+                q = (1.0 - self.roll_mix) * q + self.roll_mix * z
             if self._wp:
                 return q
             q = min(1.0 - 1e-4, max(1e-4, q))
             return T * (math.log(q / (1.0 - q)) - 0.6)
         return win_prob(v, self._wp) if self._wp else v
+
+    def _net_win(self, g, p):
+        if self._vnet is None:
+            from . import nets
+            path = self.roll_value
+            if not _os.path.exists(path):
+                path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), path)
+            self._vnet = nets.load(path)
+        from .nets import sigmoid
+        return float(sigmoid(self._vnet.logit(g, p)))
 
     def _fast_playouts(self, h, p, rng):
         """Mean result in [0, 1] of roll_n fast rules-only playouts (Megatron's playout policy) from h, roll_turns
@@ -2028,6 +2048,9 @@ class LookaheadPolicy(GreedyPolicy):
                     pass
                 if x.ended:
                     tot += 0.5 if x.winner is None else (1.0 if x.winner == p else 0.0)
+                    continue
+                if self.roll_value:
+                    tot += self._net_win(x, p)
                     continue
                 o = 1 - p
                 lead = x.players[p].lore - x.players[o].lore + m_board_lore(x, p) - m_board_lore(x, o)
