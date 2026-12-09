@@ -14,7 +14,8 @@ Each iteration:
      (result - baseline), result +1 win / -1 loss / 0 draw, baseline = the learner's mean result against that
      opponent in this iteration (cuts variance; ZACH losses don't push every move down);
   3. every --snap-every iterations, the net joins the pool; every --eval-every, it plays MOOO in h2h_all.py's
-     paired format at temp 0 (the bot it started as), and the result goes to LOG.md.
+     paired format at temp 0, and the result goes to LOG.md. Row 0 of LOG.md is the starting net's own score, the
+     mark to beat (MOOO has had extra rules on top of the same net since 2026-12-09, so it is not 50%).
 
 Inking and mulligans stay the human-like rules every bot uses (GreedyPolicy with the human ink model, MOOO's
 mulligan), so only the move choice learns. Hidden information is handled the way people handle it: the net only
@@ -145,8 +146,8 @@ def _play(job):
 
 
 # ---------------------------------------------------------------- learner
-def pg_update(net, games, adam, lr, l2, anchor, batch=512):
-    """One pass of REINFORCE over this iteration's decisions. Returns (decisions, mean |advantage|)."""
+def pg_update(net, games, adam, lr, l2, anchor, batch=512, temp=1.0):
+    """One pass of REINFORCE over this iteration's decisions (sampled at temp). Returns (decisions, mean |advantage|)."""
     by = {}
     for r in games:
         by.setdefault(r["spec"], []).append(r["z"])
@@ -166,7 +167,7 @@ def pg_update(net, games, adam, lr, l2, anchor, batch=512):
     P = net.P
     for st in range(0, n, batch):
         idx = order[st:st + batch]
-        gr = net._grads([items[i] for i in idx], adv[idx] / len(idx), l2, anchor)
+        gr = net._grads([items[i] for i in idx], adv[idx] / len(idx), l2, anchor, temp=temp)
         adam["t"] += 1
         t = adam["t"]
         for k in P:
@@ -193,6 +194,16 @@ def evaluate_vs(snap, opp, games, seed):
     if not m:
         return None, None, line
     return float(m.group(1)), m.group(2), line
+
+
+def run_evals(snap, A, it):
+    """Every --eval-vs opponent, as one LOG cell."""
+    parts = []
+    for opp in A.eval_vs.split(","):
+        sc, ci, line = evaluate_vs(snap, opp, A.eval_games, 777000 + it)
+        print("  " + line, flush=True)
+        parts.append(f"vs {opp.upper()} {sc:.1f}% ± {ci}" if sc is not None else f"vs {opp}: failed")
+    return "; ".join(parts)
 
 
 def main():
@@ -243,6 +254,10 @@ def main():
         with open(log_f, "w") as f:
             f.write(f"# RL self-play run `{A.out}`\n\nStart: `{os.path.relpath(A.start, ROOT)}`. Args: `{json.dumps(vars(A))}`\n\n"
                     "| Iter | Games | Win vs pool | Win vs bots | Decisions | Min | Eval |\n|---|---|---|---|---|---|---|\n")
+            # iteration 0: the starting net itself, so later evals have a mark to beat (the human bots have their
+            # own extras since 2026-12-09, so the plain start net no longer scores 50% against MOOO)
+            if A.eval_games > 0:
+                f.write(f"| 0 | - | - | - | - | - | {run_evals(snap0, A, 0)} |\n")
     anchor = HumanNet.from_json(start_json).P if A.l2 > 0 else None
     names = A.decks.split(",") if A.decks else list(ALL_DECKS)
     pairs = [(a, b) for i, a in enumerate(names) for b in names[i:]]
@@ -263,7 +278,7 @@ def main():
             jobs.append((A.seed * 10_000_000 + it * 10_000 + k, spec, da, db, rng.randrange(2), rng.randrange(2)))
         with mp.Pool(A.workers, initializer=_winit, initargs=(net.to_json(), A.temp)) as pool:
             games = pool.map(_play, jobs, chunksize=1)
-        n, madv = pg_update(net, games, adam, A.lr, A.l2, anchor)
+        n, madv = pg_update(net, games, adam, A.lr, A.l2, anchor, temp=A.temp)
         vb = [r["z"] for r in games if bot_config(r["spec"]) is not None]
         vp = [r["z"] for r in games if bot_config(r["spec"]) is None]
         pct = lambda v: f"{50 * (1 + sum(v) / len(v)):.1f}% ({len(v)})" if v else "-"
@@ -277,19 +292,16 @@ def main():
             save_net(net, snap)
             if it % A.snap_every == 0:
                 st["pool"] = (st["pool"] + [snap])[-A.pool_max:]
+        # save the iteration before the (slow) evaluation: stopping during it used to resume this iteration again
+        # on the already-updated net (a second update) instead of the next one
+        with open(state_f, "w") as f:
+            json.dump(st, f)
         ev = ""
         if snap and (it % A.eval_every == 0 or it == A.iters):
-            parts = []
-            for opp in A.eval_vs.split(","):
-                sc, ci, line = evaluate_vs(snap, opp, A.eval_games, 777000 + it)
-                print("  " + line, flush=True)
-                parts.append(f"vs {opp.upper()} {sc:.1f}% ± {ci}" if sc is not None else f"vs {opp}: failed")
-            ev = "; ".join(parts)
+            ev = run_evals(snap, A, it)
         mins = (time.time() - t0) / 60
         with open(log_f, "a") as f:
             f.write(f"| {it} | {len(games)} | {pct(vp)} | {pct(vb)} | {n} | {mins:.1f} | {ev} |\n")
-        with open(state_f, "w") as f:
-            json.dump(st, f)
         print(f"iter {it}: vs pool {pct(vp)}, vs bots {pct(vb)}, {n} decisions, |adv| {madv:.2f}, "
               f"{mins:.1f} min {ev}", flush=True)
 
