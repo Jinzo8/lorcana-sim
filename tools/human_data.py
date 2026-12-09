@@ -13,6 +13,9 @@ legal moves can't be rebuilt), it saves:
 - a policy row: (dense, one (kind, card, target, 0.0) row per legal sim move, index of the move the human made,
   result). The greedy-gain column is 0, so train the policy net with --no-gain (a rules-only net, which ISMCTS
   and Megatron can use without ai.py).
+- an opponent-side value row ("value_opp", kept apart so training can use or drop them: train_nets.py --opp):
+  the same position from the other seat, with that seat's hand left out of the card bag (only its size is known),
+  result 1 if the other seat won.
 Moves the sim can't reproduce (illegal, unknown cards, unmatched) are skipped; "diverged" moves (legal, but the
 result differs a little, usually a choice inside an ability) are kept. Turn ends are included.
 
@@ -44,6 +47,16 @@ def _init(args, paths, history):
     A, PATHS, HISTORY = args, paths, history
 
 
+def opp_value_row(g, p, res):
+    """The position seen from the other seat (not p), labelled with its result. Its hand isn't visible in the
+    replay (the sim fills it with guesses), so its hand cards are left out of the bag; only the hand size is kept
+    (in the dense part), as for the hidden side everywhere else."""
+    from lorcana import encode as E
+    dense, sparse = E.encode(g, 1 - p)
+    nc = len(E.vocab()) + 1   # zone 0 ("my_hand") is indices [0, nc)
+    return dense, [i for i in sparse if i >= nc], 1.0 - res
+
+
 def rows_for_game(path):
     import human_games as H
     from advisor.state import build_game
@@ -57,7 +70,7 @@ def rows_for_game(path):
     if rec.get("winner") not in (0, 1):
         return None, Counter({"skipped: no result": 1})
     ratings = [p.get("rating") for p in rec["players"]]
-    val, pol, st = [], [], Counter()
+    val, pol, opp_val, st = [], [], [], Counter()
     for d in ds:
         if not d.get("focus") or d["seat"] not in (0, 1):
             continue
@@ -98,20 +111,25 @@ def rows_for_game(path):
             st["skipped: encode failed"] += 1
             continue
         val.append((dense, sparse, res))
+        if A.opp:
+            try:
+                opp_val.append(opp_value_row(g, p, res))
+            except Exception:
+                st["opp row: encode failed"] += 1
         if len(legal) >= 2 and a in legal:
             rows = [(E.action_kind(x), *E.action_cards(g, x), 0.0) for x in legal]
             pol.append((dense, rows, legal.index(a), res))
         st[f"kept: {d.get('sim_check', 'end')}"] += 1
     meta = {"game_id": rec["game_id"], "file": os.path.basename(path), "queue": rec.get("queue"),
-            "ratings": ratings, "winner": rec["winner"], "value_rows": len(val), "policy_rows": len(pol)}
-    return (val, pol, meta), st
+            "ratings": ratings, "winner": rec["winner"], "value_rows": len(val), "policy_rows": len(pol), "opp_value_rows": len(opp_val)}
+    return (val, pol, opp_val, meta), st
 
 
 def part(k):
     path = os.path.join(A.out, f"part{k:04d}.pkl.gz")
     if os.path.exists(path):
         return k, None, Counter()
-    val, pol, meta, st = [], [], [], Counter()
+    val, pol, opp, meta, st = [], [], [], [], Counter()
     for p in PATHS[k * A.chunk:(k + 1) * A.chunk]:
         try:
             r, s = rows_for_game(p)
@@ -121,11 +139,12 @@ def part(k):
         if r:
             val += r[0]
             pol += r[1]
-            meta.append(r[2])
+            opp += r[2]
+            meta.append(r[3])
     with gzip.open(path + ".tmp", "wb") as f:
-        pickle.dump({"value": val, "policy": pol, "ai": "human", "meta": meta}, f)
+        pickle.dump({"value": val, "policy": pol, "value_opp": opp, "ai": "human", "meta": meta}, f)
     os.replace(path + ".tmp", path)
-    return k, (len(meta), len(val), len(pol)), st
+    return k, (len(meta), len(val), len(pol), len(opp)), st
 
 
 def main():
@@ -138,6 +157,9 @@ def main():
     ap.add_argument("--chunk", type=int, default=25, help="replays per saved part")
     ap.add_argument("--limit", type=int, default=0, help="first N replays only (testing)")
     ap.add_argument("--procs", type=int, default=0)
+    ap.add_argument("--no-opp", dest="opp", action="store_false",
+                    help="don't save opponent-side value rows (value_opp: each kept position seen from the other "
+                         "seat, its hand left out, labelled with that seat's result)")
     A = ap.parse_args()
     import human_games as H
     paths = sorted(set(glob.glob(os.path.join(A.replays, "**", "*.replay.gz"), recursive=True) +
@@ -150,16 +172,16 @@ def main():
     os.makedirs(A.out, exist_ok=True)
     n = (len(paths) + A.chunk - 1) // A.chunk
     print(f"{len(paths)} replays, {n} parts of {A.chunk}", flush=True)
-    tot, games, nv, npol = Counter(), 0, 0, 0
+    tot, games, nv, npol, nopp = Counter(), 0, 0, 0, 0
     with mp.Pool(A.procs or None, initializer=_init, initargs=(A, paths, history)) as pool:
         for k, r, st in pool.imap_unordered(part, range(n)):
             tot.update(st)
             if r is None:
                 print(f"  part {k}: already done", flush=True)
                 continue
-            games += r[0]; nv += r[1]; npol += r[2]
-            print(f"  part {k}: {r[0]} games, {r[1]} positions, {r[2]} decisions", flush=True)
-    print(f"done: {games} games, {nv} value rows, {npol} policy rows (new parts only)")
+            games += r[0]; nv += r[1]; npol += r[2]; nopp += r[3]
+            print(f"  part {k}: {r[0]} games, {r[1]} positions, {r[2]} decisions, {r[3]} opponent-side", flush=True)
+    print(f"done: {games} games, {nv} value rows, {npol} policy rows, {nopp} opponent-side value rows (new parts only)")
     for k, v in sorted(tot.items()):
         print(f"  {k}: {v}")
 

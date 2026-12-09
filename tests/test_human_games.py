@@ -283,3 +283,57 @@ def test_granted_ability_logged_on_the_character_using_it():
     move = {"kind": "ability", "seat": 0, "cards": ["14-47"], "refs": [None], "names": ["Peter Pan's Shadow"]}
     status, detail, _ = hg.sim_check(export_state(g, 0), move, export_state(used, 0))
     assert status == "ok", detail
+
+
+def _replay_file(tmp_path, frames_fn):
+    """A tiny duels.ink replay: base snapshot from the sim game (player 1's view), then frames_fn's frames."""
+    import gzip
+    base = {"viewingAs": 1, "currentPlayer": 1, "firstPlayer": 1, "turnNumber": 3, "status": "playing",
+            "myPlayer": {"hand": [], "field": [], "inkwell": [], "discard": [], "lore": 0, "deckCount": 20},
+            "opponent": {"handCount": 0, "deckCount": 20, "field": [], "inkwell": [], "discard": [], "lore": 0}}
+    rep = {"gameId": "g1", "winner": 1, "baseSnapshot": base, "baseSnapshotLogCount": 0}
+    rep["frames"], rep["logs"] = frames_fn(base)
+    path = tmp_path / "g1_p1.replay.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        json.dump(rep, f)
+    return str(path)
+
+
+def test_card_named_only_in_the_answering_frames_log(tmp_path):
+    """A play that opens a choice first logs CARD_PLAYED with the answer (the next RESPOND_TO_PROMPT frame);
+    the move still gets its card."""
+    def frames(base):
+        logs = [{"id": "l1", "type": "CARD_PLAYED", "player": 1, "cardRefs": [{"id": POOCH, "name": "Pooch"}]}]
+        return [
+            {"seq": 1, "actionType": "PLAY_CARD", "player": 1, "logCountAfter": 0,
+             "patch": [{"op": "add", "path": "/pendingPrompts", "value": [{"player": 1, "type": "choose"}]}]},
+            {"seq": 2, "actionType": "RESPOND_TO_PROMPT", "player": 1, "logCountAfter": 1,
+             "patch": [{"op": "replace", "path": "/pendingPrompts", "value": []}]},
+        ], logs
+    rec, ds = hg.build_replay_game(_replay_file(tmp_path, frames), sim=False)
+    (d,) = ds
+    assert d["action"]["kind"] == "play" and d["action"]["cards"] == [POOCH]
+
+
+def test_opponent_side_value_row_leaves_out_the_hidden_hand():
+    import human_data as hd
+    from lorcana import encode as E
+    g = make_game(p0_play=[JUDY], p1_play=[POOCH], p0_hand=[POOCH], p1_hand=[JUDY])
+    nc = len(E.vocab()) + 1
+    dense, sparse = E.encode(g, 1)
+    assert any(i < nc for i in sparse)          # seat 1's own hand is in its normal encoding
+    row = hd.opp_value_row(g, 0, 1.0)
+    assert row[2] == 0.0 and row[0] == dense
+    assert all(i >= nc for i in row[1]) and sorted(row[1]) == sorted(i for i in sparse if i >= nc)
+
+
+def test_item_ability_that_logs_only_draws_is_named_by_the_item_that_left_play(tmp_path):
+    def frames(base):
+        base["myPlayer"]["items"] = [{"id": "1-200", "instanceId": "i1", "type": "item"}]
+        logs = [{"id": "l1", "type": "CARD_DRAWN", "player": 1, "cardRefs": [{"id": JUDY}]}]
+        return [{"seq": 1, "actionType": "ACTIVATE_ABILITY", "player": 1, "logCountAfter": 1,
+                 "patch": [{"op": "remove", "path": "/myPlayer/items/0"},
+                           {"op": "add", "path": "/myPlayer/discard/-", "value": {"id": "1-200"}}]}], logs
+    rec, ds = hg.build_replay_game(_replay_file(tmp_path, frames), sim=False)
+    (d,) = ds
+    assert d["action"]["cards"] == ["1-200"] and d["action"]["refs"] == ["i1"]

@@ -27,11 +27,15 @@ def parts(dirs):
 EVERY = 1
 
 
+OPP = False
+
+
 def load(files, key):
     rows = []
     for path in files:
         with gzip.open(path) as f:
-            x = pickle.load(f)[key]
+            d = pickle.load(f)
+        x = d[key] + (d.get("value_opp", []) if key == "value" and OPP else [])
         rows += x[::EVERY] if key == "value" else x
     return rows
 
@@ -60,10 +64,11 @@ def main():
     ap.add_argument("--hold", type=float, default=0.1)
     ap.add_argument("--no-gain", action="store_true", help="policy: no greedy-score input (rules-only, for Megatron)")
     ap.add_argument("--max", type=int, default=0, help="use at most this many training rows")
+    ap.add_argument("--opp", action="store_true", help="value: add the opponent-side rows (tools/human_data.py value_opp)")
     ap.add_argument("--every", type=int, default=1, help="value: keep every n-th position (neighbours are near copies)")
     A = ap.parse_args()
-    global EVERY
-    EVERY = A.every
+    global EVERY, OPP
+    EVERY, OPP = A.every, A.opp
     if A.what == "value":
         tr, te = split(A.dirs, "value", A.hold)
         if A.max:
