@@ -35,7 +35,7 @@ nets trained on those targets. Treat it as a screen, then confirm with games.
 
 Inputs: Megatron's 52 totals plus a learned vector per (zone, card) over 11 zones (hand, ready / exerted /
 damaged characters, other cards in play, both discards). 128-64 MLP. Targets: half game result, half Monte Carlo
-value. Trained on 36k positions from 1,200 greedy games and 6k from 80 Optimus/Megatron games (search games
+value. Trained on 39k positions from 1,200 greedy games and 2.7k from 80 Optimus/Megatron games (search games
 weighted 3x); data in project files `eval-work/cardnet-data/`.
 Held out: 83.9% accuracy, log loss 0.356 (Megatron's net on the same positions: 82.6%, 0.362).
 
