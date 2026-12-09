@@ -461,3 +461,12 @@ Support-on-an-opponent was for, Retro Evolution Device and Taran's WEAKEN THE CA
 Megatron only shuffles away with Chernabog when the opponent can't replay something better. Details, logs before and
 after: [results/mvo-2026-12-09/FINDINGS.md](results/mvo-2026-12-09/FINDINGS.md). Not yet measured head to head.
 
+
+## Playing like people: scorecard, human mulligan, Megatron human prior (2026-12-09, off by default)
+
+`tools/style_card.py` prints the same play-style numbers for people (S14 replays) and the AIs. Biggest gaps: the
+AIs end turns with about 2.6 cards in hand vs people's 1.5, quest 1.05 times per turn vs 0.64, challenge before
+playing in about half of turns vs 22%, and Optimus inks on only 34% of its 6th turns vs people's 64%.
+`mull="human"` (both AIs) keeps each card as often as duels.ink players do: per-card keep-rate gap 25-30 points
+→ 5-9. `MCTSPolicy(human_prior=4, human_cap=2)` nudges Megatron's near-ties toward the human move net:
+same move as people 42% → 52% on held-out positions. Strength and details: [results/human-style/README.md](results/human-style/README.md).

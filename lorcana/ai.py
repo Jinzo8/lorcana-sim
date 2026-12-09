@@ -1831,7 +1831,7 @@ class LookaheadPolicy(GreedyPolicy):
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=2, close=3.0, ink_search=True, mull="duels-hand", duels_lam=0.5,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
-                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01, mull_temp=1.0,
                  opp_model=True, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=("sing", "shift"), endgame_turns=1, lethal_defense=True, feat=(),
                  endgame_budget=48, beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
@@ -1969,6 +1969,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.duels_lam = duels_lam   # weight of duels.ink card preferences in the "duels-hand" mulligan
         self.mull = mull   # "duels-hand" (default: whole hands, learned model + duels.ink) | "duels" (per card) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
         self.mull = mull   # "duels" (real players, duels.ink; default) | "blend" (learned model + duels.ink panel prior) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
+        self.mull_temp = mull_temp   # mull="human": 1 = sample like players, < 1 sharper, 0 = keep if players keep half the time
         self.extra_turns = extra_turns
         self.top_k = top_k
         self.samples = samples
@@ -2291,6 +2292,8 @@ class LookaheadPolicy(GreedyPolicy):
             return duels_mulligan(self, g, p, hand)
         if self.mull == "duels-hand":
             return duels_hand_mulligan(self, g, p, hand)
+        if self.mull == "human":
+            return human_mulligan(self, g, p, hand, getattr(self, "mull_temp", 1.0))
         if self.mull in ("blend", "blend-blind"):
             # learned hand model + mull_lam * players' keep log-odds (duels.ink panel, data/duels_panel.json)
             return model_mulligan(self, g, p, hand, blind=(self.mull == "blend-blind"), lam=self.mull_lam)
@@ -2486,6 +2489,17 @@ def model_mulligan(policy, g, p, hand, blind=False, lam=0.0):
     ids = [g.c(u).def_id for u in hand]
     back, _ = M.choose_bottom(ids, [g.c(u).def_id for u in me.deck], int(g.first == p), deck, opp,
                               rng=policy.rng, lam=lam)
+    return [hand[i] for i in back]
+
+
+def human_mulligan(policy, g, p, hand, temp=1.0):
+    """Mulligan like duels.ink players (lorcana/duels_mulligan.human_bottom): each card kept with the probability
+    players keep it, so the AI's keep rates and put-back counts match people's (2026-12-09, opt-in:
+    mull="human"; mull_temp < 1 sharpens toward the common choice)."""
+    from . import duels_mulligan as DM
+    me = g.players[p]
+    ids = [g.c(u).def_id for u in hand]
+    back = DM.human_bottom(ids, [g.c(u).def_id for u in me.deck] + ids, g.first == p, policy.rng, temp)
     return [hand[i] for i in back]
 
 

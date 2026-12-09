@@ -186,3 +186,63 @@ def panel_values(deck_ids):
         if st:
             out[c] = st.get("keep1", st.get("keep")) + st.get("delta", 0.0) / 100 - 0.5
     return out
+
+
+def keep_prob(deck, cid, on_play, copy=1, deck_ids=None):
+    """Share of opening hands in which duels.ink players kept this card (play or draw), or None.
+    Full data (duels_openers.json) first, then the archetype panel's keep / keep-both rates."""
+    if deck is not None:
+        v = load().get(deck, {}).get(cid)
+        if v:
+            n, kept = (v[1], v[2]) if on_play else (v[7], v[8])
+            if n >= MIN_N:
+                return kept / n
+    if deck_ids:
+        from .cards import CARDS
+        full = lambda c: CARDS[c].name + (" - " + CARDS[c].version if CARDS[c].version else "")
+        names = {full(c) for c in set(deck_ids)}
+        arch = max(_panel().values(), key=lambda a: len(names & set(a["cards"])))
+        if len(names & set(arch["cards"])) >= 5 and cid in CARDS:
+            st = arch["cards"].get(full(cid))
+            if st:
+                p1 = st.get("keep1", st.get("keep"))
+                if copy >= 2 and "keep2" in st:
+                    return min(1.0, st["keep2"] / max(p1, .05))
+                return p1
+    return None
+
+
+def deck_keep_rate(deck):
+    """Share of all opener cards players kept with this deck (the default for cards with no data)."""
+    cards = load().get(deck) or {}
+    n = sum(v[1] + v[7] for v in cards.values())
+    k = sum(v[2] + v[8] for v in cards.values())
+    return k / n if n else 0.55
+
+
+def human_bottom(hand_ids, deck_ids, on_play, rng, temp=1.0):
+    """Mulligan like duels.ink players: each card is kept with the probability players keep it (on the play or
+    on the draw), so over many hands the AI keeps each card as often as people do, hand to hand varied as
+    theirs are. temp < 1 sharpens toward the more common choice (temp 0: keep when players keep it half the
+    time or more). Cards with no data use the deck's overall keep rate. Never bottoms all 7: if every card
+    came up "bottom", the one players keep most stays. Returns indices to bottom."""
+    import math
+    from collections import Counter
+    deck = deck_key(deck_ids)
+    base = deck_keep_rate(deck) if deck else 0.55
+    seen = Counter()
+    probs = []
+    for c in hand_ids:
+        seen[c] += 1
+        pk = keep_prob(deck, c, on_play, seen[c], deck_ids)
+        pk = base if pk is None else min(0.99, max(0.01, pk))
+        if temp <= 0:
+            pk = 1.0 if pk >= 0.5 else 0.0
+        elif temp != 1.0:
+            z = math.log(pk / (1 - pk)) / temp
+            pk = 1 / (1 + math.exp(-z))
+        probs.append(pk)
+    back = [i for i, pk in enumerate(probs) if rng.random() >= pk]
+    if len(back) == len(hand_ids):
+        back.remove(max(back, key=lambda i: probs[i]))
+    return back
