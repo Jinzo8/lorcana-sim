@@ -15,10 +15,22 @@ def pool(name):
         ids = sorted(HANDWRITTEN)
     elif name == "core":
         ids = sorted({d.id for d in CARDS.values() if d.id not in LEGACY})
+    elif name == "ported":
+        import subprocess
+        here = os.path.dirname(os.path.abspath(__file__))
+        miss = subprocess.run([os.path.join(here, "..", "target", "release", "missing")], capture_output=True,
+                              text=True, check=True).stdout.split()
+        ids = sorted(set(pool("custom")) - set(miss[0::2]))
+    elif name in ("generic", "custom"):
+        import json
+        ab = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "abilities.json")))
+        want_fn = name == "custom"
+        ids = sorted({d.id for d in CARDS.values() if d.id not in LEGACY and d.id not in HANDWRITTEN
+                      and (('"$fn"' in json.dumps(ab.get(d.id, {}))) == want_fn)})
     elif name == "legacy":
         ids = sorted({d.id for d in CARDS.values() if d.id in LEGACY})
     else:
-        raise SystemExit("pool: handwritten | core | legacy")
+        raise SystemExit("pool: handwritten | core | generic | custom | ported | legacy")
     return ids
 
 

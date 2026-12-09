@@ -12,12 +12,14 @@
 pub mod abilities;
 pub mod cards;
 pub mod game;
+pub mod custom;
 pub mod generic;
 pub mod ids;
 pub mod policy;
 pub mod rng;
 pub mod state;
 pub mod trace;
+pub mod val;
 
 pub use game::{Action, Game};
 pub use state::{GameOver, Res, Uid};
