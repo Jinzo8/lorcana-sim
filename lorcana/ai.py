@@ -458,6 +458,11 @@ def evaluate(g, p, mover=None):
         from . import valuenet
         z = float(valuenet.get(W.get("vnet_file")).logit_batch([valuenet.features(g, p)])[0])
         s += W["vnet_blend"] * 10.0 * max(-30.0, min(30.0, z))
+    if W.get("cnet_blend"):
+        # shared card-level value net (lorcana/cardnet.py), logit scaled like the learned model
+        from . import cardnet
+        z = cardnet.get(W.get("cnet_file")).logit(g, p)
+        s += W["cnet_blend"] * 10.0 * max(-30.0, min(30.0, z))
     if W.get("learned_blend"):
         # add the learned win-chance model (lorcana/learned.py, logit scaled like evaluate_learned) as one more term
         from .learned import win_logit

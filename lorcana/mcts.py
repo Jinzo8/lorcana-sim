@@ -380,8 +380,11 @@ class MCTSPolicy:
         self.value = None
         if value:
             try:
-                from . import valuenet
-                self.value = (valuenet.get(None if value is True else value), vmix)
+                from . import valuenet, cardnet
+                if value is not True and cardnet.is_cardnet(value):   # the shared card-level net (lorcana/cardnet.py)
+                    self.value = (cardnet.get(value), vmix)
+                else:
+                    self.value = (valuenet.get(None if value is True else value), vmix)
             except ImportError:
                 self.value = None
         # "raw": the first version (coin-flip effect choices, see default_options)
