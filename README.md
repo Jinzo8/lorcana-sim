@@ -479,4 +479,6 @@ CODY (casual, samples moves by real players' odds), MOOO (always the most common
 toward questing) and ZACH (Optimus with a strong human tie-break). `python tools/bot_league.py` plays every bot against
 every other and compares their per-turn habits with 1,031 real Set 14 games. First 960-game league: ZACH 73.7%,
 MOOO 39.8%, MATT 38.0%, CODY 25.3%; CODY plays most like real players (8% off on habits vs 13% for Optimus).
+Round 2 (smaller-search ZACH, milder MATT, CCQ and Glasgow decks): ZACH 57.8% (33% vs Optimus), MOOO 43.5%, MATT 42.4%,
+CODY 31.5%. `python tools/bot_tournament.py` runs a double-elimination event between them.
 Details: [results/bots/README.md](results/bots/README.md).

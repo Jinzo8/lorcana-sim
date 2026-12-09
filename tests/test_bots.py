@@ -48,3 +48,11 @@ def test_league_plays_and_reports():
     assert len(games) == 4 and all(sorted(r["bots"]) == ["cody", "mooo"] for r in games)
     out = bot_league.report(games, ["cody", "mooo"])
     assert "Realism vs real players" in out and "CODY" in out and "MOOO" in out
+
+
+def test_tournament_crowns_a_bot():
+    import bot_tournament as T
+    pool = ["porfiry", "amber-steel-worlds", "detectives-worlds", "emerald-ruby-worlds"]
+    seeds, decks, rounds, champ, runner, log = T.run(["cody", "mooo", "matt", "zach"], pool, 1, 3)
+    assert champ in seeds and runner in seeds and champ != runner
+    assert len(rounds) in (6, 7) and all(m["score"][0] != m["score"][1] for m in log)
