@@ -87,6 +87,12 @@ plain characters with their printed stats and keywords (the overlay lists them).
 
 ## Watching other players' games (spectate)
 
+**Not usable since 2026-12-08:** duels.ink now sends spectators decoy game states (made-up `decoy-...` card ids,
+turn numbers that jump around, no live updates), so spectated games look paused and are not the real game. The
+server no longer logs them (it writes one `"type": "decoy"` line per game instead), `tools/human_games.py` skips any
+such game, and the overlay says so on the page. Keep Auto-watch off and use downloaded replays (`data/replays/`)
+for real games. The rest of this section describes how it worked before.
+
 Open any live game from duels.ink's home page (Live Games). On a `/spectate/` page the overlay never gives advice;
 it logs the game with every move exactly as duels.ink reports it (both players), the players' ratings, and the
 result, to `data/live-games/<game id>.jsonl`. It watches player 1's seat, or the player named in `?focus=`, or

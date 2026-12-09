@@ -80,6 +80,8 @@
     }
     if (s.duels) rememberOppInk(s.duels);
     const key = JSON.stringify(s.duels ? slim(s.duels) : s);
+    // duels.ink sends spectators decoy states (fake "decoy-..." card ids, no live updates) since 2026-12-08
+    if (spectating() && /"decoy-[0-9]/.test(key)) decoySeen = true;
     if (key === lastKey) return;
     lastKey = key;
     lastState = s;
@@ -98,7 +100,7 @@
     // spectator mode: log both players for the human-opponent model (tools/human_model.py), never ask for advice
     if (settings.auto && mine && !spectating()) requestAdvice();
   }
-  let loggedResult = false;
+  let loggedResult = false, decoySeen = false;
 
   // ---------------------------------------------------------------- spectating: who is playing, and Auto-watch
   // duels.ink lists its live games at /api/spectate/games (the page's own "next game" picker reads the same list).
@@ -664,6 +666,7 @@
   <div class="hdr"><span>Lorcana advisor</span><span><button id="smaller" title="Smaller text">A−</button><button id="bigger" title="Bigger text">A+</button><button id="col">${settings.collapsed ? "▸" : "▾"}</button></span></div>
   ${settings.collapsed ? "" : `<div class="c">
     <div class="muted">${spectating() ? "Spectating: logging both players, no advice. " : ""}${status}</div>
+    ${decoySeen ? `<div class="note">duels.ink is showing spectators a decoy of this game (fake cards, no live updates), so it isn't logged. Use replay downloads for real games.</div>` : ""}
     ${nextNote ? `<div class="note">${esc(nextNote)}</div>` : ""}
     ${body}
     <div class="row"><button class="b" id="go">Suggest move</button>
