@@ -13,6 +13,16 @@ Every generation:
   python tools/alphazero.py --gens 10                       # everything under az/
   python tools/alphazero.py --gens 1 --games 8 --gate 8 --iters 30 --out az-smoke   # quick smoke test
 
+Run 3 options (all off by default, so run 1/2 commands and resumes behave as before; see results/az-run3/PLAN.md):
+  --qmix 0.5             value target = (1 - qmix) * who won + qmix * the search's own root value (KataGo-style;
+                         far less noisy than win/loss alone). Held-out checks still score against who won.
+  --full-iters 600 --full-frac 0.25   playout cap randomization: a quarter of self-play decisions get a deep
+                         search and only those train the policy net; the rest use --iters (cheap, value data only)
+  --dirichlet 0.3        AlphaZero root noise in self-play (needs a prior), --noise-frac 0.25
+  --gate-sprt 0,3        gate by h2h_all.py's sequential test (stops early; --gate is the cap). Kept only if the
+                         test accepts; if it hits the cap undecided, the --accept score rule decides
+  --bench-vs optimus     yardstick for accepted generations (default megatron)
+
 Outputs, in --out: state.json (best nets, history), gen_N/selfplay.jsonl, gen_N/value.json, gen_N/policy.json,
 gen_N/gate.txt, and LOG.md (one line per generation). To use a generation's nets elsewhere:
   python h2h_all.py '{"ai":"ismcts","kw":{"value":"az/gen_3/value.json","prior":"az/gen_3/policy.json"}}' megatron
@@ -51,6 +61,29 @@ def agent_kw(best, args):
         kw["prior"] = best["prior"]
         kw["cpuct"] = args.cpuct
     return kw
+
+
+def selfplay_kw(best, args):
+    """agent_kw plus the self-play-only search options (deep-search share, root noise). Gates play agent_kw."""
+    kw = agent_kw(best, args)
+    if getattr(args, "full_iters", None):
+        kw.update(full_iters=args.full_iters, full_frac=args.full_frac)
+    if getattr(args, "dirichlet", 0) and best.get("prior"):
+        kw.update(dirichlet=args.dirichlet, noise_frac=args.noise_frac)
+    return kw
+
+
+def value_target(r, qmix):
+    """Training target for the mover's side of a logged decision: who won, mixed with the root search value."""
+    y = float(r["y"])
+    if qmix and "q" in r:
+        return (1.0 - qmix) * y + qmix * float(r["q"])
+    return y
+
+
+def policy_rows(rows):
+    """Decisions that train the policy net: 2+ moves, some visits, and (with playout cap randomization) deep ones."""
+    return [r for r in rows if len(r["a"]) > 1 and sum(r["pi"]) > 0 and r.get("full", True)]
 
 
 # ------------------------------------------------------------------ 1. self-play
@@ -158,14 +191,15 @@ def train_value(rows, base_path, out_path, args):
     mean, std = np.array(base["mean"]), np.array(base["std"])
     L = [[np.array(W), np.array(b)] for W, b in base["layers"]]
 
-    def xy(rs):
+    def xy(rs, qmix=0.0):
         X = [r["f"] for r in rs] + [r["fo"] for r in rs]
-        y = [r["y"] for r in rs] + [1 - r["y"] for r in rs]
+        t = [value_target(r, qmix) for r in rs]
+        y = t + [1 - x for x in t]
         return (np.array(X, float) - mean) / std, np.array(y, float)
 
     tr, te = split_games(rows, args.seed)
-    Z, y = xy(tr)
-    Zt, yt = xy(te)
+    Z, y = xy(tr, getattr(args, "qmix", 0.0))
+    Zt, yt = xy(te)   # held out: scored against who won
 
     def loss(L_):
         p = np.clip(1 / (1 + np.exp(-forward(L_, Zt)[0])), 1e-6, 1 - 1e-6)
@@ -222,10 +256,11 @@ def train_value_cards(rows, base_path, out_path, args):
     net = ValueNet.from_json(json.load(open(base_path)))
     tr, te = split_games([r for r in rows if "vd" in r], args.seed)
 
-    def side_rows(rs):
-        return [(r["vd"], r["vs"], float(r["y"])) for r in rs] + [(r["vdo"], r["vso"], 1.0 - r["y"]) for r in rs]
+    def side_rows(rs, qmix=0.0):
+        t = [value_target(r, qmix) for r in rs]
+        return [(r["vd"], r["vs"], y) for r, y in zip(rs, t)] + [(r["vdo"], r["vso"], 1.0 - y) for r, y in zip(rs, t)]
 
-    trv, tev = side_rows(tr), side_rows(te)
+    trv, tev = side_rows(tr, getattr(args, "qmix", 0.0)), side_rows(te)   # held out: scored against who won
     if args.human and _HUMAN is None:
         _HUMAN = load_human_value(args.human)
         print(f"  human games: {len(_HUMAN[0])} training positions, {len(_HUMAN[1])} held out", flush=True)
@@ -284,7 +319,7 @@ def group_softmax(z, starts):
 
 def train_policy(rows, base_path, value_base, out_path, args):
     """Policy net: cross-entropy between softmax over each decision's legal moves and the root visit shares."""
-    rows = [r for r in rows if len(r["a"]) > 1 and sum(r["pi"]) > 0]
+    rows = policy_rows(rows)
     vb = json.load(open(value_base))
     if base_path:
         base = json.load(open(base_path))
@@ -345,18 +380,33 @@ def train_policy(rows, base_path, value_base, out_path, args):
 
 
 # ------------------------------------------------------------------ 3. gate
-def h2h(new_kw, old_kw, games, seed, out, procs_note=""):
+def h2h(new_kw, old_kw, games, seed, out, sprt=None):
+    """Paired games new vs old: (score, 95% half-width, SPRT verdict "H1" / "H0" / "none", or None without sprt)."""
     cmd = [sys.executable, os.path.join(ROOT, "h2h_all.py"), json.dumps({"ai": "ismcts", "kw": new_kw}),
            json.dumps(old_kw) if isinstance(old_kw, dict) and "ai" in old_kw else
            (old_kw if isinstance(old_kw, str) else json.dumps({"ai": "ismcts", "kw": old_kw})),
            "--games", str(games), "--seed", str(seed), "--out", out + ".jsonl"]
+    if sprt:
+        cmd += ["--sprt", sprt]
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     open(out + ".txt", "w").write(r.stdout + r.stderr)
     m = re.search(r"scores ([\d.]+)% \+/- ([\d.na]+)", r.stdout)
     if not m:
         raise RuntimeError("h2h_all.py failed:\n" + r.stdout[-2000:] + r.stderr[-2000:])
     ci = float(m.group(2)) if m.group(2) != "nan" else float("nan")
-    return float(m.group(1)) / 100.0, ci / 100.0
+    verdict = None
+    if sprt:
+        verdict = "H1" if "accept: NEW is better" in r.stdout else "H0" if "reject: no gain" in r.stdout else "none"
+    return float(m.group(1)) / 100.0, ci / 100.0, verdict
+
+
+def gate_keeps(score, verdict, accept):
+    """SPRT verdict decides when there is one; undecided (or no SPRT): the score must reach --accept."""
+    if verdict == "H1":
+        return True
+    if verdict == "H0":
+        return False
+    return score >= accept
 
 
 # ------------------------------------------------------------------ loop
@@ -388,6 +438,17 @@ def main():
     ap.add_argument("--human", nargs="*", default=[], help="tools/human_data.py folders: human positions added to "
                     "every card-level value net training (and its held-out check)")
     ap.add_argument("--human-max", type=int, default=0, help="at most this many human training positions per generation")
+    ap.add_argument("--qmix", type=float, default=0.0, help="value target: share of the root search value mixed "
+                    "with who won (0 = game result only, as runs 1-2; KataGo-style 0.5 suggested)")
+    ap.add_argument("--full-iters", type=int, default=0, help="playout cap randomization: deep search budget for "
+                    "a random --full-frac of self-play decisions; only those train the policy net (0 = off)")
+    ap.add_argument("--full-frac", type=float, default=0.25)
+    ap.add_argument("--dirichlet", type=float, default=0.0, help="root Dirichlet noise alpha in self-play (0 = off; "
+                    "needs a policy prior)")
+    ap.add_argument("--noise-frac", type=float, default=0.25, help="share of the root prior replaced by the noise")
+    ap.add_argument("--gate-sprt", help="P0,P1 (points over 50%%): gate with h2h_all.py's sequential test, --gate "
+                    "games at most; kept if it accepts, the --accept rule decides if it ends undecided")
+    ap.add_argument("--bench-vs", default="megatron", help="opponent for --bench: megatron or optimus (or a config)")
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
@@ -404,7 +465,7 @@ def main():
                  "history": []}
         open(os.path.join(out, "LOG.md"), "w").write(
             "| gen | decisions | value log loss (before -> after) | policy CE / top-1 (before -> after) | "
-            "gate vs best | kept | vs Megatron |\n|---|---|---|---|---|---|---|\n")
+            "gate vs best | kept | bench |\n|---|---|---|---|---|---|---|\n")
     while state["gen"] < args.gens:
         gen = state["gen"] + 1
         gd = os.path.join(out, f"gen_{gen}")
@@ -414,8 +475,8 @@ def main():
         t0 = time.time()
         print(f"=== generation {gen}: best = gen {best['gen']} ===", flush=True)
         cards = _is_cards_net(best["value"])
-        n = selfplay(os.path.join(gd, "selfplay.jsonl"), args.games, bkw, args.seed * 100 + gen, args.temp, args.procs,
-                     rec="cards" if cards else True)
+        n = selfplay(os.path.join(gd, "selfplay.jsonl"), args.games, selfplay_kw(best, args), args.seed * 100 + gen,
+                     args.temp, args.procs, rec="cards" if cards else True)
         paths = [os.path.join(out, f"gen_{k}", "selfplay.jsonl") for k in range(max(1, gen - args.window + 1), gen + 1)]
         rows = load_rows(paths)
         print(f"  training on {len(rows)} decisions from {len(paths)} generation(s)", flush=True)
@@ -428,20 +489,22 @@ def main():
         print(f"  policy net held-out CE {pb[0]:.3f} -> {pa[0]:.3f}, top-1 agreement {100*pb[1]:.1f}% -> {100*pa[1]:.1f}%", flush=True)
         cand = {"value": os.path.join(gd, "value.json"), "prior": os.path.join(gd, "policy.json"), "gen": gen}
         ckw = agent_kw(cand, args)
-        sc, ci = h2h(ckw, bkw, args.gate, 900000 + 1000 * args.seed + gen, os.path.join(gd, "gate"))
-        kept = sc >= args.accept
-        print(f"  gate: candidate scores {100*sc:.1f}% +/- {100*ci:.1f} vs gen {best['gen']} -> "
-              f"{'KEPT as new best' if kept else 'rejected'}", flush=True)
+        sc, ci, verdict = h2h(ckw, bkw, args.gate, 900000 + 1000 * args.seed + gen, os.path.join(gd, "gate"),
+                              sprt=args.gate_sprt)
+        kept = gate_keeps(sc, verdict, args.accept)
+        print(f"  gate: candidate scores {100*sc:.1f}% +/- {100*ci:.1f} vs gen {best['gen']}"
+              f"{f' (SPRT {verdict})' if verdict else ''} -> {'KEPT as new best' if kept else 'rejected'}", flush=True)
         bench = ""
         if kept:
             state["best"] = cand
             if args.bench:
-                bs, bci = h2h(ckw, "megatron", args.bench, 950000 + gen, os.path.join(gd, "bench-megatron"))
-                bench = f"{100*bs:.1f}% ± {100*bci:.1f}"
-                print(f"  bench vs Megatron: {bench}", flush=True)
+                bs, bci, _ = h2h(ckw, args.bench_vs, args.bench, 950000 + gen,
+                                 os.path.join(gd, "bench-" + re.sub(r"\W+", "_", args.bench_vs)[:20]))
+                bench = f"{100*bs:.1f}% ± {100*bci:.1f} vs {args.bench_vs}"
+                print(f"  bench: {bench}", flush=True)
         state["gen"] = gen
         state["history"].append({"gen": gen, "decisions": n, "value": [vb, va], "policy": [pb, pa],
-                                 "gate": [sc, ci], "kept": kept, "bench": bench, "minutes": round((time.time() - t0) / 60, 1)})
+                                 "gate": [sc, ci], "sprt": verdict, "kept": kept, "bench": bench, "minutes": round((time.time() - t0) / 60, 1)})
         json.dump(state, open(sp, "w"), indent=1)
         with open(os.path.join(out, "LOG.md"), "a") as fh:
             fh.write(f"| {gen} | {n} | {vb[0]:.3f} -> {va[0]:.3f} | {pb[0]:.2f}/{100*pb[1]:.0f}% -> {pa[0]:.2f}/{100*pa[1]:.0f}% | "

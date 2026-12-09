@@ -91,7 +91,8 @@ class ISMCTSPolicy(MCTSPolicy):
     name = "ismcts"
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, vmix=0.5, max_depth=12, prior=None,
-                 cpuct=1.0, fpu=0.05, record=False, temp_turns=0, **kw):
+                 cpuct=1.0, fpu=0.05, record=False, temp_turns=0, full_iters=None, full_frac=1.0, dirichlet=0.0,
+                 noise_frac=0.25, **kw):
         cards_value = _is_cards_net(kw.get("value"))
         if cards_value:
             vpath = kw.pop("value")
@@ -111,6 +112,13 @@ class ISMCTSPolicy(MCTSPolicy):
         # (position features, action features, root visit shares); temp_turns: up to this game turn the
         # move is drawn in proportion to visits instead of the most visited, for varied training games
         self.record, self.temp_turns, self.data = record, temp_turns, []
+        # self-play only (tools/alphazero.py run 3 options; all off by default, and off = the same games as before):
+        # full_iters / full_frac: playout cap randomization (KataGo). A random full_frac of decisions are searched
+        # with full_iters iterations and marked "full" (only those become policy targets); the rest use iters.
+        # dirichlet / noise_frac: AlphaZero root noise, prior = (1 - noise_frac) * prior + noise_frac * Dir(alpha),
+        # so self-play tries moves the policy net rates low (needs a prior).
+        self.full_iters, self.full_frac = full_iters, full_frac
+        self.dirichlet, self.noise_frac = dirichlet, noise_frac
         self.stats["nodes"] = 0
         self.stats["depth"] = 0
 
@@ -130,11 +138,18 @@ class ISMCTSPolicy(MCTSPolicy):
         self._deny = deny
         self.stats["decisions"] += 1
         budget = self.iters
+        full = True
+        if self.full_iters:
+            full = self.rng.random() < self.full_frac
+            if full:
+                budget = self.full_iters
         if self.ink_frac < 1.0 and all(a[0] in ("ink", "end") for a in actions):
             budget = int(budget * self.ink_frac)
         budget = max(budget, 2 * len(actions))
         root = Node()
         allowed = list(actions)
+        if self.dirichlet and self.pnet is not None:
+            self._noisy_root(g, p, root, allowed)
         choice_stats = {}
         for _ in range(budget):
             self._iterate(g, p, root, allowed, choice_stats)
@@ -148,7 +163,10 @@ class ISMCTSPolicy(MCTSPolicy):
             row = {"p": p, "t": g.turn, "f": [round(x, 3) for x in features(g, p)],
                               "fo": [round(x, 3) for x in features(g, 1 - p)],
                               "a": [[round(x, 3) for x in action_features(g, p, a)] for a in actions],
-                              "pi": [round(x / tot, 4) for x in vis]}
+                              "pi": [round(x / tot, 4) for x in vis],
+                              "q": round(root.w / root.n, 4) if root.n else 0.5}   # root search value, p's view
+            if self.full_iters:
+                row["full"] = full
             if self.record == "cards":   # also the card-level encoding (lorcana/encode.py) of both sides
                 from . import encode as E
                 d, sp = E.encode(g, p)
@@ -160,6 +178,16 @@ class ISMCTSPolicy(MCTSPolicy):
             best = self.rng.choices(actions, vis)[0]
         self.pending = choice_stats.get(best, {})
         return best
+
+    def _noisy_root(self, g, p, root, acts):
+        try:
+            pri = self.pnet.probs(g, p, acts)
+        except Exception:
+            pri = [1.0 / len(acts)] * len(acts)
+        noise = [self.rng.gammavariate(self.dirichlet, 1.0) for _ in acts]
+        t = sum(noise) or 1.0
+        e = self.noise_frac
+        root.prior = {a: (1 - e) * x + e * y / t for a, x, y in zip(acts, pri, noise)}
 
     def _root_filter(self, g, p, actions):
         from .sanity import wasted_challenge, zero_quest
