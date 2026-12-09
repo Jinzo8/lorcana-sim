@@ -734,6 +734,13 @@ class GreedyPolicy:
 
     # ---- mulligan (guides: can I ink every turn? do I have a play by turn 3?)
     def mulligan(self, g, p, hand):
+        if getattr(self, "mull_human", None) is not None:   # named bots (lorcana/bots.py MULL_HUMAN)
+            back = human_mulligan(self, g, p, hand, self.mull_human)
+            style = getattr(self, "mull_style", None)
+            if style in ("casual", "steady", "racer"):
+                from .matchup import adjust
+                back = adjust(self, g, p, hand, back, style)
+            return back
         on_play = (g.first == p)
         D = lambda u: g.c(u).d
         back = set()
