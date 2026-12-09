@@ -401,7 +401,8 @@ class MCTSPolicy:
                  hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=False,
                  dev_stop=False, quest_risk=0.0, futile=False, end_guard_ink=4,
                  root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, order=True,
-                 human_prior=0.0, human_policy="data/human_policy3_nogain.json", human_cap=1.0, mull_temp=1.0, **_ignored):
+                 human_prior=4.0, human_policy="data/human_policy3_nogain.json", human_cap=2.0, mull_temp=1.0, play_first=True,
+                 quest_home=4.0, quest_home_cap=2.0, **_ignored):
         # 2026-12-08 logic review fixes (results/mvo-logic/REPORT.md), each measured before becoming a default:
         #   end_guard   never end the turn while a card can still be inked and the inkwell is below end_guard_ink (4)
         #   dev_stop    root plays/inks/shifts/songs are also scored as "do it, then end the turn" (the better of the
@@ -453,6 +454,14 @@ class MCTSPolicy:
         # Ink moves are not scored by the net and get no nudge.
         self.human_prior, self.human_policy, self.human_cap = human_prior, human_policy, human_cap
         self.mull_temp = mull_temp
+        # play_first (2026-12-09, opt-in): when the search picks a challenge and a card play scores within eps of it
+        # and the two orders leave the same position, play the card first, as people do (sanity.play_before_challenge)
+        self.play_first = play_first
+        # quest_home (2026-12-09, opt-in): quest moves get quest_home x eps x (log P(people quest with it) - log
+        # P(people's usual choice)), at most quest_home_cap x eps (lorcana/quest_home.py), so near-ties keep a
+        # character home when people would
+        self.quest_home, self.quest_home_cap = quest_home, quest_home_cap
+        self._hand0 = (None, -1, 0)   # (player, turn, cards in hand at our first decision of the turn)
         self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
         # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
         # hand_w=0, zero_quest=True; new vs old 54.5% +/- 3.6 over 400 paired games): ink_cap (playouts ink rarely past this inkwell size),
@@ -498,6 +507,8 @@ class MCTSPolicy:
 
     # --------------------------------------------------------------- main phase
     def choose_action(self, g, p, actions):
+        if self._hand0[:2] != (p, g.turn):
+            self._hand0 = (p, g.turn, len(g.players[p].hand))
         a = self._choose_root(g, p, actions)
         if self.order and len(actions) > 1:
             # an action that banishes more after a challenge (To Wither a Flower): make the challenge first,
@@ -563,6 +574,14 @@ class MCTSPolicy:
         used = 0
         qrisk = {}
         hb = self._human_bias(g, p, actions)
+        if self.quest_home:
+            from .quest_home import quest_p_sim, nudge
+            for i, a in enumerate(actions):
+                if a[0] == "quest":
+                    try:
+                        hb[i] += nudge(quest_p_sim(g, p, a[1]), self.quest_home, self.eps, self.quest_home_cap)
+                    except Exception:
+                        pass
         if self.root == "halving":
             return self._halving(g, p, actions, budget, tot, cnt, choice_stats, seeds, hb)
         while used < budget:
@@ -616,6 +635,14 @@ class MCTSPolicy:
                     break
         self.stats["playouts"] += used
         best = max(active, key=lambda j: (cnt[j], tot[j]))
+        if self.play_first and actions[best][0] == "challenge":
+            from .sanity import play_before_challenge
+            mean = lambda j: tot[j] / cnt[j] if cnt[j] else -1e9
+            m0 = mean(best)
+            idx = {a: j for j, a in enumerate(actions)}
+            b = play_before_challenge(g, p, actions[best], actions, lambda a: mean(idx[a]) >= m0 - self.eps)
+            if b is not None:
+                best = idx[b]
         if self.outs and max(tot[j] / cnt[j] for j in range(n_a)) < 0.03:
             # play to your outs: every move loses almost always; the one whose playouts last longest gives
             # the most draws to find a way back
@@ -629,11 +656,31 @@ class MCTSPolicy:
         if not self.human_prior or n < 2:
             return [0.0] * n
         idx = [i for i, a in enumerate(actions) if a[0] != "ink"]
-        if len(idx) < 2:
+        inks = [i for i, a in enumerate(actions) if a[0] == "ink"]
+        if len(idx) < 2 and not inks:
             return [0.0] * n
-        net = self._human_net()
+        net = self._human_net() if len(idx) >= 2 else None
+        if net is None and not inks:
+            return [0.0] * n
+        out = [0.0] * n
+        cap = -self.human_cap * self.eps
+        ink_end = None
+        if inks:
+            # ink or not this turn, the way people decide it (lorcana/ink_when.py): ink moves get the nudge of
+            # log P(ink), ending the turn without inking that of log P(no ink). Without this, ink moves had no nudge
+            # while every other move had a negative one, so the prior pushed Megatron to ink more than people
+            from .ink_when import p_ink
+            hand0 = self._hand0[2] if self._hand0[:2] == (p, g.turn) else len(g.players[p].hand)
+            pi = min(0.99, max(0.01, p_ink(len(g.players[p].inkwell), hand0)))
+            top_i = math.log(max(pi, 1 - pi))
+            for i in inks:
+                out[i] = max(self.human_prior * self.eps * (math.log(pi) - top_i), cap)
+            ink_end = max(self.human_prior * self.eps * (math.log(1 - pi) - top_i), cap)
         if net is None:
-            return [0.0] * n
+            for i in idx:
+                if actions[i][0] == "end" and ink_end is not None:
+                    out[i] = ink_end
+            return out
         # the net's move features are relative to every legal non-ink move (as in training): score them all
         acts = [actions[i] for i in idx]
         full = [a for a in g.legal_actions() if a[0] != "ink"] if g.active == p else []
@@ -645,9 +692,10 @@ class MCTSPolicy:
         lse = m + math.log(sum(math.exp(x - m) for x in z))
         lp = [x - lse for x in z]
         top = max(lp)
-        out = [0.0] * n
         for i, x in zip(idx, lp):
-            out[i] = max(self.human_prior * self.eps * (float(x) - top), -self.human_cap * self.eps)
+            out[i] = max(self.human_prior * self.eps * (float(x) - top), cap)
+            if actions[i][0] == "end" and ink_end is not None:
+                out[i] = ink_end   # ending now = not inking this turn
         return out
 
     def _human_net(self):

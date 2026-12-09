@@ -116,6 +116,9 @@ class GameOver(Exception):
 
 
 class Game:
+    reveal_colors = False   # True: ink colours of both decks are shown before the mulligan (lorcana/matchup.py)
+    public_colors = None    # [colours of P0's deck, of P1's deck] once revealed
+
     def __init__(self, decks, policies, seed=None, first=None, log=False):
         self.rng = random.Random(seed)
         self.policies = policies
@@ -552,6 +555,9 @@ class Game:
     def setup(self):
         for p in (self.first, self.opp(self.first)):
             self.draw(p, 7)
+        if self.reveal_colors:   # both decks' ink colours are public before the mulligan (lorcana/matchup.py)
+            from .matchup import reveal
+            reveal(self)
         for p in (self.first, self.opp(self.first)):
             pl = self.players[p]
             dealt = list(pl.hand)

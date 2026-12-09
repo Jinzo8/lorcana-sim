@@ -1,0 +1,85 @@
+"""tools/rl_policy.py: the REINFORCE gradient and the in-memory human-net player."""
+import os
+import sys
+import unittest
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+
+from lorcana.decks import DECKS  # noqa: E402
+from lorcana.engine import Game  # noqa: E402
+from lorcana.humannet import N_PHI, HumanNet, load_human  # noqa: E402
+import rl_policy as R  # noqa: E402
+
+
+def toy(seed=0):
+    rng = np.random.default_rng(seed)
+    net = HumanNet(["a", "b", "c"], n_dense=5, hidden=4, seed=seed)
+    for k in net.P:
+        net.P[k] = rng.normal(0, 0.3, net.P[k].shape)
+    items = []
+    for _ in range(6):
+        n = int(rng.integers(2, 5))
+        rows = [(int(rng.integers(0, 3)), ["a", "b", None][int(rng.integers(0, 3))], None,
+                 list(rng.normal(0, 1, N_PHI))) for _ in range(n)]
+        items.append((list(rng.normal(0, 1, 5)), rows, int(rng.integers(0, n))))
+    return net, items
+
+
+def loss(net, items, w):
+    zs = net._logits_all(items)
+    return sum(wi * (np.log(np.exp(z - z.max()).sum()) + z.max() - z[t]) for wi, z, (_, _, t) in zip(w, zs, items))
+
+
+class TestRL(unittest.TestCase):
+    def test_grad_matches_finite_difference(self):
+        net, items = toy()
+        w = np.array([0.5, -1.0, 0.3, 1.0, -0.2, 0.7])
+        gr = net._grads(items, w)
+        eps = 1e-6
+        for k in ("Wk", "Wc", "Wp", "H", "v"):
+            idx = tuple(int(i) for i in np.argwhere(np.abs(gr[k]) > 1e-4)[0])
+            old = net.P[k][idx]
+            net.P[k][idx] = old + eps
+            up = loss(net, items, w)
+            net.P[k][idx] = old - eps
+            dn = loss(net, items, w)
+            net.P[k][idx] = old
+            self.assertAlmostEqual(gr[k][idx], (up - dn) / (2 * eps), places=5, msg=k)
+
+    def test_positive_advantage_raises_the_chosen_move(self):
+        net, items = toy(1)
+        before = [np.exp(z[t] - np.log(np.exp(z).sum())) for z, (_, _, t) in zip(net._logits_all(items), items)]
+        games = [{"spec": "x", "z": 1.0, "traj": items}, {"spec": "x", "z": -1.0, "traj": []}]
+        adam = {"t": 0, "m": {k: np.zeros_like(v) for k, v in net.P.items()},
+                "s": {k: np.zeros_like(v) for k, v in net.P.items()}}
+        R.pg_update(net, games, adam, lr=1e-2, l2=0.0, anchor=None)
+        after = [np.exp(z[t] - np.log(np.exp(z).sum())) for z, (_, _, t) in zip(net._logits_all(items), items)]
+        self.assertGreater(sum(after), sum(before))
+
+    def test_greedy_learner_plays_like_mooo(self):
+        """At temp 0 the in-memory player on human_policy4 makes MOOO's moves: same seeded game, same result."""
+        import h2h_all as H
+        from lorcana.bots import bot_config
+        net = load_human(os.path.join(ROOT, "lorcana", "data", "human_policy4.json"))
+        ends = []
+        for mine in (True, False):
+            pols = []
+            for s in (11, 12):
+                if mine:
+                    p = R.RLPolicy(s, net, temp=0.0, record=True)
+                    p.mull_style, p.mull_human = "steady", 0.0
+                else:
+                    p = H.make(bot_config("mooo"), s)
+                pols.append(p)
+            g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], pols, seed=5, first=0)
+            ends.append((g.play_game(), g.turn, g.players[0].lore, g.players[1].lore))
+            if mine:
+                self.assertTrue(pols[0].traj)
+        self.assertEqual(ends[0], ends[1])
+
+
+if __name__ == "__main__":
+    unittest.main()
