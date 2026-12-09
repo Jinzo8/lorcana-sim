@@ -1,0 +1,3 @@
+  ...144 games: LLR -0.44 (bounds -2.94, 2.94)
+  ...288 games: LLR -0.13 (bounds -2.94, 2.94)
+  ...432 games: LLR -1.36 (bounds -2.94, 2.94)
