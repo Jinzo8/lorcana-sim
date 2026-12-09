@@ -88,7 +88,10 @@ def _board(g, p, skip):
     pls = tuple((q.lore, len(q.deck), q.ink_drops, tuple(q.play), len(q.discounts), tuple(sorted(q.type_discounts.items())),
                  q.no_actions_until, q.no_challenges_until) for q in g.players) + \
         ((len(o.hand), len(o.discard), len(o.inkwell)),)
-    cs = tuple((u, c.damage, c.exerted if u not in skip else None, tuple(sorted(c.tmp.items())) if c.tmp else (),
+    # the source's per-turn use counters ("acts0", generic.activated_actions) only record paying for it
+    cs = tuple((u, c.damage, c.exerted if u not in skip else None,
+                tuple(sorted((k, v) for k, v in c.tmp.items() if not (u in skip and k.startswith("acts"))))
+                if c.tmp else (),
                 len(c.mods) if c.mods else 0, c.at, len(c.under))
                for q in g.players for u in q.play for c in (g.cards[u],))
     return pls, cs, len(g.turn_fx) if g.turn_fx else 0, len(g.players[p].hand) - 1
