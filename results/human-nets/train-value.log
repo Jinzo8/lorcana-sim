@@ -1,0 +1,11 @@
+﻿value: 105370 training positions, 8985 held out
+  current logistic model: held-out log loss 0.8636, accuracy 0.636
+  epoch 1: train log loss 0.5148, held-out log loss 0.6126, accuracy 0.661
+  epoch 2: train log loss 0.4872, held-out log loss 0.6136, accuracy 0.663
+  epoch 3: train log loss 0.4573, held-out log loss 0.6320, accuracy 0.653
+  epoch 4: train log loss 0.4363, held-out log loss 0.6545, accuracy 0.645
+  epoch 5: train log loss 0.4156, held-out log loss 0.6481, accuracy 0.657
+  epoch 6: train log loss 0.3988, held-out log loss 0.6526, accuracy 0.661
+  epoch 7: train log loss 0.3831, held-out log loss 0.6737, accuracy 0.659
+  epoch 8: train log loss 0.3888, held-out log loss 0.7115, accuracy 0.651
+saved C:\Users\letha\lorcana overlay\human-nets\value.json
