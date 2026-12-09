@@ -3,3 +3,9 @@
 //! the human move model (humannet.py), the human ink and mulligan models, and HumanPolicy itself.
 pub mod eval;
 pub mod probe;
+pub mod greedy;
+pub mod nets;
+pub mod hardrules;
+pub mod human;
+pub mod mulligan;
+pub mod sanity;

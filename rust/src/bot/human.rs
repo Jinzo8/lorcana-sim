@@ -1,0 +1,288 @@
+//! ai.HumanPolicy and the named bots of lorcana/bots.py: the human move model (log P_human over the legal moves)
+//! with a play-style lean, a nudge toward the move's one-step gain, a "count the damage" challenge term and the
+//! hard rules, sampled at the bot's temperature. Inking and effect choices are GreedyPolicy's.
+
+use super::eval::evaluate;
+use super::greedy::Greedy;
+use super::{hardrules, mulligan, nets, sanity};
+use crate::abilities as ab;
+use crate::game::{Action, Game};
+use crate::policy::{AskInfo, Choice, Policy};
+use crate::rng::PyRandom;
+use crate::state::Uid;
+
+#[derive(Clone, Debug)]
+pub struct BotConfig {
+    pub name: &'static str,
+    pub temp: f64,
+    pub guard: bool,
+    pub gain: f64,
+    pub trade: f64,
+    pub floor: f64,
+    /// (move kind, logit)
+    pub bias: Vec<(&'static str, f64)>,
+    /// bots.MULL_HUMAN: mulligan like duels.ink players at this temperature (None: GreedyPolicy's checklist)
+    pub mull_human: Option<f64>,
+}
+
+/// bots.BOTS (without ZACH, which needs the look-ahead search)
+pub fn bot_config(name: &str) -> Option<BotConfig> {
+    let base = |name, temp, bias: Vec<(&'static str, f64)>, mull| BotConfig {
+        name,
+        temp,
+        guard: true,
+        gain: 0.3,
+        trade: 2.0,
+        floor: 0.0,
+        bias,
+        mull_human: Some(mull),
+    };
+    match name.to_ascii_lowercase().as_str() {
+        "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0)),
+        "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0)),
+        "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5)),
+        _ => None,
+    }
+}
+
+pub struct HumanPolicy {
+    pub cfg: BotConfig,
+    pub rng: PyRandom,
+    pub gr: Greedy,
+    /// [moves that were the human model's top pick, moves chosen among 2+ options]
+    pub agree: [u64; 2],
+}
+
+impl HumanPolicy {
+    /// Python: HumanPolicy(seed) with random.Random(seed) for an int seed
+    pub fn new(cfg: BotConfig, seed: u64) -> Self {
+        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0] }
+    }
+
+    /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
+    fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        let actions = if actions.len() > 1 { sanity::prune(g, p, actions, !self.gr.simulating) } else { actions.to_vec() };
+        let mut a = self.choose_action_inner(g, p, &actions);
+        if !self.gr.simulating && actions.len() > 1 {
+            if let Some(b) = self.gr.follow_support_plan(g, p, &actions) {
+                a = b;
+            }
+            if let Some(b) = sanity::challenge_first(g, p, &a, &actions) {
+                a = b;
+            }
+        }
+        a
+    }
+
+    /// HumanPolicy._choose_action
+    fn choose_action_inner(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        let inks: Vec<Action> = actions.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
+        if !inks.is_empty() {
+            return self.choose_ink(g, p, inks, actions);
+        }
+        if actions.len() == 1 {
+            return actions[0].clone();
+        }
+        self.pick(g, p, actions)
+    }
+
+    /// GreedyPolicy.choose_ink
+    fn choose_ink(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Action {
+        let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
+        if self.gr.ink_stop(g, p) && !rest.is_empty() {
+            return self.choose_action_py(g, p, &rest);
+        }
+        let hand = g.pl(p).hand.clone();
+        let avail = g.ink_available(p);
+        let playable: Vec<Uid> = actions
+            .iter()
+            .filter_map(|a| match a {
+                Action::Play(u) | Action::Shift(u, ..) => Some(*u),
+                _ => None,
+            })
+            .collect();
+        let only_play = |u: Uid| playable.contains(&u) && !hand.iter().any(|&v| v != u && g.c(v).d.cost <= avail + 1);
+        let keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
+        if keep.is_empty() {
+            if !rest.is_empty() {
+                return self.choose_action_py(g, p, &rest);
+            }
+        } else if keep.len() < inks.len() {
+            inks = keep;
+        }
+        let i = self.gr.ink_pick(g, p, &inks);
+        inks[i].clone()
+    }
+
+    /// HumanPolicy._trade_logit
+    fn trade_logit(&self, g: &Game, a: &Action) -> f64 {
+        let Action::Challenge(att, tgt) = a else { return 0.0 };
+        let (att, tgt) = (*att, *tgt);
+        let (ca, ct) = (g.c(att), g.c(tgt));
+        let mut kills =
+            (ab::challenge_damage(g, att, true) - ab::resist(g, tgt)).max(0) >= ab::willpower(g, tgt) - ct.damage;
+        let dies = (ab::challenge_damage(g, tgt, false) - ab::resist(g, att)).max(0) >= ab::willpower(g, att) - ca.damage;
+        if ct.tmp.get("shield") != 0 {
+            kills = false;
+        }
+        if kills && !dies {
+            return self.cfg.trade;
+        }
+        if dies && !kills {
+            return -2.0 * self.cfg.trade;
+        }
+        0.0
+    }
+
+    /// HumanPolicy._pick
+    fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        if self.cfg.guard {
+            if let Some(a) = hardrules::hard_rule(g, p, actions) {
+                self.agree[1] += 1;
+                let lp = human_logp(&self.gr, g, p, actions, None);
+                if actions[argmax(&lp)] == a {
+                    self.agree[0] += 1;
+                }
+                return a;
+            }
+        }
+        let mut gains: Option<Vec<f64>> = None;
+        if self.cfg.gain != 0.0 {
+            let base = evaluate(g, p);
+            gains = Some(
+                actions
+                    .iter()
+                    .map(|a| if matches!(a, Action::End) { 0.0 } else { self.gr.score_action(g, p, a) - base })
+                    .collect(),
+            );
+        }
+        let mut lp = human_logp(&self.gr, g, p, actions, gains.as_deref());
+        let top = argmax(&lp);
+        self.agree[1] += 1;
+        if !self.cfg.bias.is_empty() {
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += self.cfg.bias.iter().find(|b| b.0 == a.kind()).map(|b| b.1).unwrap_or(0.0);
+            }
+        }
+        if let Some(gs) = &gains {
+            for i in 0..lp.len() {
+                lp[i] += self.cfg.gain * gs[i];
+            }
+        }
+        if self.cfg.trade != 0.0 {
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += self.trade_logit(g, a);
+            }
+        }
+        if self.cfg.temp > 0.0 {
+            let lmax = lp.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            let z: Vec<f64> = lp
+                .iter()
+                .map(|&x| {
+                    let v = x / self.cfg.temp;
+                    if self.cfg.floor > 0.0 && !(x >= lmax + self.cfg.floor.ln()) {
+                        f64::NEG_INFINITY
+                    } else {
+                        v
+                    }
+                })
+                .collect();
+            let zmax = z.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            let mut pr: Vec<f64> = z.iter().map(|&x| (x - zmax).exp()).collect();
+            let mut s = 0.0;
+            for &q in &pr {
+                s += q;
+            }
+            for q in pr.iter_mut() {
+                *q /= s;
+            }
+            let r = self.rng.random();
+            let mut acc = 0.0;
+            for (j, &q) in pr.iter().enumerate() {
+                acc += q;
+                if r <= acc {
+                    if j == top {
+                        self.agree[0] += 1;
+                    }
+                    return actions[j].clone();
+                }
+            }
+        }
+        let j = argmax(&lp);
+        if j == top {
+            self.agree[0] += 1;
+        }
+        actions[j].clone()
+    }
+}
+
+/// np.argmax: the first largest
+pub fn argmax(v: &[f64]) -> usize {
+    let mut best = 0;
+    for i in 1..v.len() {
+        if v[i] > v[best] {
+            best = i;
+        }
+    }
+    best
+}
+
+/// ai.human_logp(pol, NET, g, p, acts, gains): log P_human over acts, normalised over acts. The v2 model scores
+/// every legal non-ink move (its move features compare each move with all the others), then keeps acts.
+pub fn human_logp(gr: &Greedy, g: &Game, p: u8, acts: &[Action], gains: Option<&[f64]>) -> Vec<f64> {
+    let net = nets::human_net();
+    let mut full: Vec<Action> =
+        if g.active == p { g.legal_actions().into_iter().filter(|a| !matches!(a, Action::Ink(_))).collect() } else { vec![] };
+    if full.is_empty() || acts.iter().any(|a| !full.contains(a)) {
+        full = acts.to_vec();
+    }
+    let pos: Vec<usize> = acts.iter().map(|a| full.iter().position(|b| b == a).unwrap()).collect();
+    let gs: Option<Vec<f64>> = if net.no_gain {
+        None
+    } else {
+        let mut base: Option<f64> = None;
+        let mut out = vec![];
+        for (j, a) in full.iter().enumerate() {
+            let given = gains.and_then(|gv| pos.iter().position(|&x| x == j).map(|k| gv[k]));
+            let v = match given {
+                Some(v) => v,
+                None => {
+                    if matches!(a, Action::End) {
+                        0.0
+                    } else {
+                        let b = *base.get_or_insert_with(|| evaluate(g, p));
+                        gr.score_action(g, p, a) - b
+                    }
+                }
+            };
+            out.push(v);
+        }
+        Some(out)
+    };
+    let z = net.scores(g, p, &full, gs.as_deref());
+    let mut z: Vec<f64> = pos.iter().map(|&j| z[j]).collect();
+    let m = z.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+    for x in z.iter_mut() {
+        *x -= m;
+    }
+    let mut s = 0.0;
+    for &x in &z {
+        s += x.exp();
+    }
+    let ls = s.ln();
+    z.iter().map(|x| x - ls).collect()
+}
+
+impl Policy for HumanPolicy {
+    fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
+        let temp = self.cfg.mull_human.expect("bot without mull_human");
+        mulligan::human_mulligan(g, p, hand, &mut self.rng, temp)
+    }
+    fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
+        let a = self.choose_action_py(g, p, actions);
+        actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
+    }
+    fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        self.gr.choose(g, p, kind, options, info)
+    }
+}
