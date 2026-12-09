@@ -48,4 +48,5 @@ most moves and the prior only breaks near-ties. `HumanPolicy` now uses v3 by def
 
 ## Strength
 
-Optimus with v3 vs Optimus with v2: `h2h-v3-vs-v2.txt` (SPRT [-3, 0], "no loss").
+Optimus with v3 vs Optimus with v2: **53.0% ± 3.5 over 432 paired games**, SPRT [-3, 0] accepted "no loss"
+(`h2h-v3-vs-v2.txt`, games in `h2h-v3-vs-v2.jsonl`). v3 is now Optimus's default (`human_policy="data/human_policy3.json"`).
