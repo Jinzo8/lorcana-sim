@@ -515,8 +515,7 @@ def _effect(g, src, p, e, ctx):
     elif k == "banish":
         targets = _targets(g, p, e[1], src, ctx, "banish")
         ctx["did"] = bool(targets)
-        for u in targets:
-            g.banish(u)
+        g.banish_together(targets)
         ctx["prev"] = targets
     elif k == "bounce":
         targets = _targets(g, p, e[1], src, ctx, "bounce")
@@ -805,17 +804,38 @@ def on_banished(g, uid, in_challenge, by=None):
         if in_challenge:
             _fire_others(g, c.owner, "your_banished_ch", uid, {"prev": [uid]},
                          lambda u, ab: u != uid and (not ab.trigger[1] or c.d.has_class(ab.trigger[1])))
-        for u in list(g.players[c.owner].play):
-            a2 = abil(g.cr(u).def_id)
-            if a2 is not None:
-                for ab in a2.by_trigger.get("your_banished", ()):
-                    run(g, u, ab, {"prev": [uid]})
+        your_banished(g, uid)
         if in_challenge:
             for u in list(g.players[g.opp(c.owner)].play):
                 a2 = abil(g.cr(u).def_id)
                 if a2 is not None:
                     for ab in a2.by_trigger.get("opp_banished_challenge", ()):
                         run(g, u, ab, {"prev": [uid]})
+
+
+def your_banished(g, uid):
+    """Character uid was just banished: run its owner's "whenever one of your characters is banished" abilities.
+    Called for every banished character, also hand-written ones (on_banished only runs for those in a challenge)."""
+    c = g.cr(uid)
+    for u in list(g.players[c.owner].play):
+        a2 = abil(g.cr(u).def_id)
+        if a2 is not None:
+            for ab in a2.by_trigger.get("your_banished", ()):
+                run(g, u, ab, {"prev": [uid]})
+    # an ability that triggers as its card leaves play sees its own event: "whenever one of your characters is
+    # banished" (not "other") triggers for the card itself, and for the characters banished in the same event
+    # after it (Belle - Snowfield Strategist under The Leviathan); the ones before it found it in play
+    batch = getattr(g, "banish_batch", ())
+    gone = [x for x in batch[:batch.index(uid)] if x != uid] if uid in batch else []
+    for u in [uid] + gone:
+        x = g.cr(u)
+        if x.owner != c.owner or x.zone == "play":
+            continue
+        a2 = abil(x.def_id)
+        if a2 is not None:
+            for ab in a2.by_trigger.get("your_banished", ()):
+                if " other " not in f" {ab.text.lower()} ":
+                    run(g, u, ab, {"prev": [uid]})
 
 
 def start_of_turn(g, p):

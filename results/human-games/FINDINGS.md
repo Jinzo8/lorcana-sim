@@ -107,3 +107,15 @@ characters at once, Belle - Snowfield Strategist's WINTER STOCKPILE should trigg
 
 Where to look next: diverged Roller Bob (85), Circle of Life / Belle (75), Aurora - Delightful Musician (70),
 Max Goof - Karaoke Star (68), Lenny - Toy Binoculars (64), Dangerous Plan (55), Retro Evolution Device (54).
+
+## Engine fix: characters banished together (2026-12-09)
+
+"Whenever one of your characters is banished" (Belle - Snowfield Strategist's WINTER STOCKPILE, David Xanatos) now:
+- sees every character banished in one event (`Game.banish_together`: The Leviathan's IT'S A MACHINE!, generic
+  "banish ..." effects), including the ones banished after the card itself;
+- triggers for its own card (an ability that triggers as its card leaves play sees that event; "other" versions
+  don't);
+- also fires for hand-written characters banished outside a challenge (it only ran for them in challenges).
+
+Set 14 check: 59,385 ok of 61,383 (96.7% → 96.7%; 58 moves went from diverged to ok, none the other way). The
+Circle of Life moves still diverging are mostly which characters sing it together and the song MASH-UP reveals.

@@ -122,11 +122,13 @@ def _its_a_machine(g, src, p, ctx):
     o = g.opp(p)
     opts = sorted(choosable(g, p, g.chars(o)), key=lambda u: -char_value(g, u))
     budget = 10
+    chosen = []
     for u in opts:
         s = g.strength(u)
         if s <= budget:
             budget -= s
-            g.banish(u)
+            chosen.append(u)
+    g.banish_together(chosen)        # one event: each of their "when banished" abilities sees all of them
 
 
 # ---------------------------------------------------------------- The Torn Corner
