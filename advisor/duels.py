@@ -163,11 +163,11 @@ def to_state(snap):
         # spectating: neither hand is visible, only its size
         del mine["hand"]
         mine["hand_count"] = mp.get("handCount", 0)
+    # characters the player whose turn it is has played this turn (a shifted one shows as justPlayed too), for
+    # "if you've played 2+ characters this turn" (Judy Hopps - Always Vigilant, Day Camp Instructor)
+    played = lambda pp: sum(1 for c in pp.get("field") or [] if c.get("type") in ("character", None) and c.get("justPlayed"))
     if current == me_id:
-        # characters that entered play this turn (a shifted one shows as justPlayed too), for
-        # "if you've played 2+ characters this turn" (Judy Hopps - Always Vigilant)
-        mine["chars_played"] = sum(1 for c in mp.get("field") or []
-                                   if c.get("type") in ("character", None) and c.get("justPlayed"))
+        mine["chars_played"] = played(mp)
     if mp.get("deckOrder"):
         # exact remaining deck: duels.ink lists it bottom first (a draw removes the last entry)
         mine["deck"] = list(reversed(mp["deckOrder"]))
@@ -176,6 +176,13 @@ def to_state(snap):
               "play": [field_card(c) for c in op.get("field") or [] if c.get("type") in ("character", "location", None)]
             + [field_card(c) for c in op.get("items") or [] if card_id(c)],
               "discard": discard(op), **ink(op)}
+    if current == opp_id:
+        theirs["chars_played"] = played(op)
+    # cards put into each discard this turn (The Leviathan, Milo Thatch's PRACTICAL KNOWLEDGE)
+    gate = (snap.get("turnGateState") or {}).get("cardsPutIntoDiscardThisTurn") or {}
+    for pid, side in ((me_id, mine), (opp_id, theirs)):
+        if gate.get(str(pid)):
+            side["discarded_turn"] = int(gate[str(pid)])
     for pid, side in ((me_id, mine), (opp_id, theirs)):
         d = (snap.get("_discounts") or {}).get(str(pid))
         if d:

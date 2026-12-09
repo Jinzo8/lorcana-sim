@@ -24,7 +24,8 @@ needs to know about duels.ink. Format (fields marked ? are optional):
      "discard": ["13-34", ...],
      "deck": ["10-5", ...],              # ? exact remaining deck, top first (duels.ink gives ours)
      "ink_drops": 0,                     # ? extra ink from effects this turn
-     "discounts": [1]}                   # ? pending "next character costs N less" (Grandmother Willow)
+     "discounts": [1],                   # ? pending "next character costs N less" (Grandmother Willow)
+     "discarded_turn": 2}                # ? cards put into this discard this turn (The Leviathan)
   ]
 }
 Card ids are duels.ink ids ("14-9", "10-D23-14"); every card entry may also be an object
@@ -221,6 +222,7 @@ def build_game(state, policies, seed=0):
         pl = g.players[p]
         pl.ink_drops = int(ps.get("ink_drops", 0) or 0)
         pl.discounts = [int(x) for x in ps.get("discounts") or []]   # pending "next character costs N less"
+        pl.discarded_turn = int(ps.get("discarded_turn", 0) or 0)    # cards put into this discard this turn
         if ps.get("deck") and not (0 if ps.get("hand") else int(ps.get("hand_count", 0))):
             # exact remaining deck (duels.ink tells us our own deck order)
             for cid in ps["deck"]:

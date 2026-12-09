@@ -263,3 +263,14 @@ def test_replay_next_character_discounts_follow_the_log():
                  {"message": "Your turn begins"}]}
     states = [to_state(a) for _, _, a, _ in replay_steps(rep)]
     assert [s["players"][1].get("discounts") for s in states] == [[2], None, None]
+
+
+def test_duels_turn_counters_for_either_player():
+    from .duels import to_state
+    snap = duels_snapshot()
+    snap["currentPlayer"] = 1                             # the opponent's turn
+    snap["opponent"]["field"] = [_card("14-23", justPlayed=True)]
+    snap["turnGateState"] = {"cardsPutIntoDiscardThisTurn": {"1": 2, "2": 0}}
+    st = to_state(snap)
+    opp = st["players"][0]
+    assert opp["chars_played"] == 1 and opp["discarded_turn"] == 2 and "discarded_turn" not in st["players"][1]

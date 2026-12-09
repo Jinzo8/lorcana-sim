@@ -82,6 +82,28 @@ Photo 1,318 (52 diverged). 1,992 moves match only with an answer the AI wouldn't
 
 Plays now: Milo Thatch 278 ok (29 diverged), Cinderella 290 ok (7 illegal), Hades 309 ok (2 diverged).
 
-Where to look next: illegal abilities of Peter Pan's Shadow - Elusive Prankster (30), Retro Evolution Device (17),
-Jebidiah Farnsworth (17); diverged Judy Hopps - Day Camp Instructor (143), Circle of Life (97), Cheshire Cat boost (87),
-Roller Bob (85), Firefly Swarm (72), Aurora - Delightful Musician (70).
+### Fourth pass: exact ids, granted abilities, choices from the log
+
+- **Exact moves:** newer replays carry each move as `takenAction`, with instance ids; the importer now uses it
+  (copies of a card in hand stay interchangeable, since the sim offers one move per card name).
+- **Peter Pan's Shadow** "abilities" were Dumbo - Ninth Wonder's MAKING HISTORY, which duels.ink logs on the
+  Evasive character that exerts for it and the sim lists on Dumbo. An ability with no match on its own card is now
+  matched to the abilities in play, with the logged character as the answer.
+- **Judy Hopps - Day Camp Instructor:** "if you played another character this turn" was only counted on our own
+  turns; `chars_played` now covers the opponent's turn too.
+- **Circle of Life:** the cards picked while answering prompts ("You chose {card:0}") are used as the sim's answers,
+  and duels.ink's count of cards put into each discard this turn (`turnGateState`) carries over as `discarded_turn`
+  (The Leviathan's "if 2 or more cards were put into your discard this turn").
+
+| | Checked | ok | diverged | illegal | unknown card | unmatched |
+| --- | --- | --- | --- | --- | --- | --- |
+| third pass | 60,590 | 57,916 (95.6%) | 2,324 | 192 | 11 | 147 |
+| fourth pass | 61,383 | 59,327 (96.7%) | 1,832 | 144 | 11 | 69 |
+
+Peter Pan's Shadow ability 28 ok (2 diverged), Judy Hopps - Day Camp Instructor 170 ok (2), Circle of Life 173 ok
+(75 diverged, 11 illegal). Most of the Circle of Life rest is a rules gap: when The Leviathan banishes several
+characters at once, Belle - Snowfield Strategist's WINTER STOCKPILE should trigger for all of them, Belle included
+(she sees the event she leaves play in); the sim skips it.
+
+Where to look next: diverged Roller Bob (85), Circle of Life / Belle (75), Aurora - Delightful Musician (70),
+Max Goof - Karaoke Star (68), Lenny - Toy Binoculars (64), Dangerous Plan (55), Retro Evolution Device (54).

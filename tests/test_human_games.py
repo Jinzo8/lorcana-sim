@@ -253,3 +253,15 @@ def test_hades_deal_answer_can_be_overridden():
     tucked = hg._run_scripted(g, act, {n: True}, [])
     kept = hg._run_scripted(g, act, {n: False}, [])
     assert len(tucked.players[1].play) == 0 and len(kept.players[1].play) == 1
+
+
+def test_granted_ability_logged_on_the_character_using_it():
+    """duels.ink logs Dumbo - Ninth Wonder's MAKING HISTORY on the Evasive character that exerts for it."""
+    g = make_game(p0_play=["9-45", "14-47"])
+    shadow = find(g, 0, "14-47")
+    runs = [hg._run_scripted(g, a, {}, [], {"14-47"}) for a in g.legal_actions()
+            if a[0] in ("ability", "gen_ability") and g.c(a[1]).def_id == "9-45"]
+    used = next(h for h in runs if h.c(shadow).exerted)      # MAKING HISTORY, not Dumbo's own BREAKING RECORDS
+    move = {"kind": "ability", "seat": 0, "cards": ["14-47"], "refs": [None], "names": ["Peter Pan's Shadow"]}
+    status, detail, _ = hg.sim_check(export_state(g, 0), move, export_state(used, 0))
+    assert status == "ok", detail

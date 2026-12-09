@@ -443,7 +443,12 @@ def sim_check(before, action, after, seed=0):
         ref = action["refs"][i] if i < len(action["refs"]) else None
         u = rev.get(ref) if ref else None
         if u is not None:
-            slots.append([u])
+            if i == 0 and kind in HAND_MOVES and g.c(u).zone == "hand":
+                # the sim offers one move per card name in hand, on one of the copies
+                same = canon(g.c(u).def_id)
+                slots.append([u] + [x for x in g.players[seat].hand if x != u and canon(g.c(x).def_id) == same])
+            else:
+                slots.append([u])
             continue
         if i == 0 and kind in HAND_MOVES:
             hand = g.players[seat].hand
@@ -481,6 +486,10 @@ def sim_check(before, action, after, seed=0):
         if kind in ("challenge", "move") and (len(a) < 3 or len(slots) < 2 or a[2] not in slots[1]):
             continue
         cands.append(a)
+    if kind == "ability" and not cands:
+        # an ability another card grants, which duels.ink logs on the character using it (Dumbo - Ninth Wonder's
+        # MAKING HISTORY: "{E}, 1 {I}" on your other Evasive characters); the sim lists it on the granting card
+        cands = [a for a in legal if a[0] in want]
     if kind == "ink" and not cands and uids:
         # the sim offers one ink action per card name; any copy in hand will do
         same = [a for a in legal if a[0] == "ink" and canon(g.c(a[1]).def_id) == canon(g.c(uids[0]).def_id)]
@@ -509,11 +518,18 @@ def sim_check(before, action, after, seed=0):
     if best_diffs:
         # the sim's AI made the choices inside the move (a mode, a target, a "may"); try the other answers to
         # the first two questions and keep the first that ends where duels.ink did
+        # cards the log names besides the first (Circle of Life's character from the discard, the character
+        # using a granted ability) are the likely answers
+        hints = {canon(c) for c in action["cards"][1:] + action.get("chosen", []) if c}
+        if kind == "ability" and slots and not any(a[1] in slots[0] for a in cands):
+            hints.add(canon(action["cards"][0]))
         for a in cands[:3]:
             probe = []
-            _run_scripted(g, a, {}, probe)
-            for script in _alt_scripts(probe):
-                h = _run_scripted(g, a, script, [])
+            _run_scripted(g, a, {}, probe, hints)
+            tries = [(sc, hints) for sc in [{}] + _alt_scripts(probe)] if hints else []
+            tries += [(sc, ()) for sc in _alt_scripts(probe)]
+            for script, hint in tries:
+                h = _run_scripted(g, a, script, [], hint)
                 if h is None:
                     continue
                 d = compare_move(sim_before, sim_view(h, hidden), before, after)
@@ -530,8 +546,8 @@ class _Scripted:
     """A policy that answers the n-th question of the move from `script` ({n: option index, or True/False})
     and leaves the rest to the real policy; every question asked is appended to `log` as (kind, options)."""
 
-    def __init__(self, base, script, log):
-        self.base, self.script, self.log = base, script, log
+    def __init__(self, base, script, log, hints=()):
+        self.base, self.script, self.log, self.hints = base, script, log, hints
 
     def choose(self, g, p, kind, options, info):
         n = len(self.log)
@@ -540,6 +556,11 @@ class _Scripted:
         if isinstance(options, (list, tuple)) and options:
             if isinstance(pick, int) and not isinstance(pick, bool) and pick < len(options):
                 return options[pick]
+            if pick is None and self.hints:
+                for o in options:
+                    if isinstance(o, int) and not isinstance(o, bool) and o in g.cards \
+                            and canon(g.c(o).def_id) in self.hints:
+                        return o
         elif isinstance(pick, bool):
             return pick
         return self.base.choose(g, p, kind, options, info)
@@ -554,10 +575,10 @@ class _Scripted:
         return getattr(self.base, k)
 
 
-def _run_scripted(g, action, script, log):
+def _run_scripted(g, action, script, log, hints=()):
     from lorcana.engine import GameOver
     h = g.clone()
-    h.policies = [_Scripted(pol, script, log) for pol in h.policies]
+    h.policies = [_Scripted(pol, script, log, hints) for pol in h.policies]
     try:
         h.do(action)
     except GameOver:
@@ -737,16 +758,22 @@ def build_replay_game(path, sim=True):
         while j + 1 < len(steps) and (steps[j + 1][0].get("actionType") or "").startswith("RESPOND_TO_PROMPT"):
             j += 1
         resolved = to_state(steps[j][2]) if j > k else sa
+        # the cards picked while answering ("You chose {card:0}"): the check prefers them for the sim's choices
+        chosen = [r.get("id") or r.get("cardId") for st in steps[k + 1:j + 1] for line in st[3]
+                  if "chose" in (line.get("message") or "") for r in line.get("cardRefs") or []]
         states.append(sb)
         for p, d in enumerate(seen_cards(sb)):
             seen[p].update(d)
         t = f.get("actionType") or ""
         if f.get("seq") in undone or t.startswith(("FREE_UNDO", "UNDO", "RESPOND_TO_PROMPT", "GAME_FINISH", "CONCEDE")):
             continue
-        raw = f.get("action") if isinstance(f.get("action"), dict) else dict(f, type=t)
+        # newer replays carry the exact move, with instance ids, as takenAction
+        raw = next((x for x in (f.get("action"), f.get("takenAction")) if isinstance(x, dict)), None) or dict(f, type=t)
         raw.setdefault("player", f.get("player"))
         a = action_from_duels(raw)
         a["source"] = "replay"
+        if chosen:
+            a["chosen"] = [c for c in chosen if c]
         if not a["refs"]:
             # older replays only name the cards in the log lines
             refs = [r for l in logs if l.get("player") == f.get("player") for r in (l.get("cardRefs") or [])]
