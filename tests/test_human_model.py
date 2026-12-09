@@ -57,3 +57,8 @@ def test_human_ink_weight_changes_keep_values(monkeypatch):
     finally:
         W.clear(); W.update(old)
     assert with_pref[0] == base[0] - 5.0 and with_pref[1] == base[1] + 5.0
+
+
+def test_human_ink_is_on_by_default():
+    from lorcana.ai import DEFAULT_W
+    assert DEFAULT_W.get("human_ink") == 1.0
