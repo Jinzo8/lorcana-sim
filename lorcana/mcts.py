@@ -398,11 +398,15 @@ class MCTSPolicy:
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
-                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=False,
+                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=True,
                  dev_stop=False, quest_risk=0.0, futile=False, end_guard_ink=4,
                  root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, order=True,
                  human_prior=4.0, human_policy="data/human_policy3_nogain.json", human_cap=2.0, mull_temp=1.0, play_first=True,
-                 quest_home=4.0, quest_home_cap=2.0, **_ignored):
+                 quest_home=4.0, quest_home_cap=2.0, human_ink=True, free_quest=True, **_ignored):
+        # play like people (2026-12-09, lorcana/humanlike.py, tools/human_gap.py): human_ink inks first each turn
+        # until the inkwell reaches the deck's curve top (ink_target), and end_guard forces the ink up to it;
+        # free_quest quests a ready character no opposing character could punish rather than end the turn
+        self.human_ink, self.free_quest = human_ink, free_quest
         # 2026-12-08 logic review fixes (results/mvo-logic/REPORT.md), each measured before becoming a default:
         #   end_guard   never end the turn while a card can still be inked and the inkwell is below end_guard_ink (4)
         #   dev_stop    root plays/inks/shifts/songs are also scored as "do it, then end the turn" (the better of the
@@ -411,8 +415,10 @@ class MCTSPolicy:
         #               turn (rules arithmetic only), unless the lore puts us within one turn of 20
         #   futile      also drop challenges where the attacker dies, the defender survives, and our other ready
         #               characters can't finish the defender this turn
-        #   play_guard  never end the turn while a character card can still be played (characters enter ready, so
-        #               they can't be challenged on the opponent's next turn)
+        #   play_guard  never end the turn while a character or item card can still be played (characters enter
+        #               ready, so they can't be challenged on the opponent's next turn). On by default since
+        #               2026-12-09: Megatron passed with a castable card 55 times in 40 Amethyst/Steel vs
+        #               Amethyst/Ruby games (Hayden: "that should almost never happen")
         self.play_guard = play_guard
         self.order = order   # sanity.challenge_first: challenge before a sweeper it sets up (2026-12-09); order=False = old
         # end_guard_ink (2026-12-09 audit): end_guard only forces inking below this many cards in the inkwell
@@ -510,6 +516,12 @@ class MCTSPolicy:
         if self._hand0[:2] != (p, g.turn):
             self._hand0 = (p, g.turn, len(g.players[p].hand))
         a = self._choose_root(g, p, actions)
+        if a[0] == "end" and self.free_quest and len(actions) > 1:
+            from .humanlike import instead_of_end
+            q = instead_of_end(g, p, actions)
+            if q is not None:
+                self.pending, self._ord = None, {}
+                return q
         if self.order and len(actions) > 1:
             # an action that banishes more after a challenge (To Wither a Flower): make the challenge first,
             # the action stays available (lorcana/sanity.challenge_first)
@@ -534,11 +546,18 @@ class MCTSPolicy:
         if len(actions) > 1 and self.futile:
             from .sanity import futile_challenge
             actions = [a for a in actions if not futile_challenge(g, p, a)] or actions
-        if len(actions) > 1 and self.end_guard and len(g.players[p].inkwell) < min(self.ink_cap or 99, self.end_guard_ink) \
-                and any(a[0] == "ink" for a in actions):
-            actions = [a for a in actions if a[0] != "end"]
+        if len(actions) > 1 and self.human_ink:
+            from .humanlike import ink_first
+            actions = ink_first(g, p, actions)
+        if len(actions) > 1 and self.end_guard and any(a[0] == "ink" for a in actions):
+            cap = self.end_guard_ink
+            if self.human_ink:
+                from .humanlike import ink_target
+                cap = max(cap, ink_target(g, p))
+            if len(g.players[p].inkwell) < min(self.ink_cap or 99, cap):
+                actions = [a for a in actions if a[0] != "end"]
         if len(actions) > 1 and self.play_guard and any(
-                a[0] in ("play", "shift") and g.cr(a[1]).d.type == "character" for a in actions):
+                a[0] in ("play", "shift") and g.cr(a[1]).d.type in ("character", "item") for a in actions):
             actions = [a for a in actions if a[0] != "end"]
         if len(actions) == 1:
             return actions[0]
@@ -646,7 +665,11 @@ class MCTSPolicy:
         if self.outs and max(tot[j] / cnt[j] for j in range(n_a)) < 0.03:
             # play to your outs: every move loses almost always; the one whose playouts last longest gives
             # the most draws to find a way back
-            best = max(range(n_a), key=lambda j: (surv[j] / cnt[j], tot[j] / cnt[j]))
+            # within half a turn of the longest survival, prefer doing something over ending the turn (a
+            # lost position scores every move ~0, so "end" used to win on noise, e.g. Demona left in hand)
+            sv = [surv[j] / cnt[j] for j in range(n_a)]
+            near = [j for j in range(n_a) if sv[j] >= max(sv) - 0.5]
+            best = max(near, key=lambda j: (actions[j][0] != "end", sv[j], tot[j] / cnt[j]))
         self.pending = choice_stats[best]
         return actions[best]
 

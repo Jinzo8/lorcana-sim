@@ -806,6 +806,10 @@ class GreedyPolicy:
             actions = prune(g, p, actions, challenges=not self.simulating,
                             futile="futile" in self.feat)   # opt-in hard ban on suicide chips (default: soft, _futile_pens)
         a = self._with_w(self._choose_action, g, p, actions)
+        if a[0] == "end" and not self.simulating and len(actions) > 1 and getattr(self, "free_quest", False):
+            # play like people (lorcana/humanlike.py): quest with a character nobody can punish before ending
+            from .humanlike import instead_of_end
+            a = instead_of_end(g, p, actions) or a
         if not self.simulating and len(actions) > 1:
             a = self._follow_support_plan(g, p, actions) or a
             if "no_order" not in self.feat:
@@ -1927,8 +1931,12 @@ class LookaheadPolicy(GreedyPolicy):
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
                  futile_pen=3.0, er_plan=True, human_prior=2.0, human_policy="data/human_policy3.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
-                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
+                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast", human_ink=True, free_quest=True):
         super().__init__(seed, w, feat)
+        # play like people (2026-12-09, lorcana/humanlike.py, tools/human_gap.py): human_ink keeps inking (no
+        # "skip the ink" candidate) until the inkwell reaches the deck's curve top; free_quest quests a ready
+        # character no opposing character could punish rather than end the turn
+        self.human_ink, self.free_quest = human_ink, free_quest
         # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
         # fast rollout from that leaf to the end. Here the "value" is our evaluation after the opponent's reply
         # (as a chance to win, win_prob) and the fast rollout is roll_n of Megatron's rules-only playouts for
@@ -2404,7 +2412,11 @@ class LookaheadPolicy(GreedyPolicy):
         opponent reply. Candidates: the heuristic's card, the 3 cheapest-to-lose others, and (from NOINK_FROM
         ink on) skipping the ink, the way players keep their cards once they have enough ink."""
         pick = self.choose_ink(g, p, inks, actions, force=True)
-        skip_ok = len(g.players[p].inkwell) >= self.NOINK_FROM and any(a[0] != "ink" for a in actions)
+        floor = self.NOINK_FROM
+        if self.human_ink:
+            from .humanlike import ink_target
+            floor = max(floor, ink_target(g, p))
+        skip_ok = len(g.players[p].inkwell) >= floor and any(a[0] != "ink" for a in actions)
         heur = self.NOINK if (skip_ok and self.ink_stop(g, p)) else pick
         hand_vals = sorted(inks, key=lambda a: char_value_static(g.c(a[1]).d))
         cands = [pick] + [a for a in hand_vals if a != pick][:3] + ([self.NOINK] if skip_ok else [])

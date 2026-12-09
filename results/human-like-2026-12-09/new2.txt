@@ -1,0 +1,31 @@
+120 games
+  Megatron on amethyst-steel-ccq (seat 0) vs the other: 18/60 = 30%
+  Optimus on amethyst-steel-ccq (seat 0) vs the other: 7/60 = 12%
+
+Megatron: by own turn  (n, ink, hand, skipped an ink it could make, idle questers, of them unpunishable, castable left, ink left)
+  t1:  120  ink 1.00  hand 5.74  skip   0%  idle 0.00  free 0.00  cast   0%  left 0.24
+  t2:  120  ink 2.00  hand 4.73  skip   0%  idle 0.31  free 0.00  cast   1%  left 0.17
+  t3:  120  ink 3.00  hand 3.67  skip   0%  idle 0.38  free 0.00  cast   0%  left 0.26
+  t4:  120  ink 3.97  hand 2.64  skip   0%  idle 0.18  free 0.00  cast   0%  left 0.29
+  t5:  120  ink 4.93  hand 1.71  skip   0%  idle 0.12  free 0.00  cast   1%  left 0.48
+  t6:  120  ink 5.78  hand 1.19  skip   0%  idle 0.12  free 0.00  cast   2%  left 1.18
+  t7:  120  ink 6.24  hand 0.86  skip   8%  idle 0.07  free 0.00  cast   1%  left 1.57
+  t8:  119  ink 6.67  hand 0.85  skip   9%  idle 0.10  free 0.00  cast   2%  left 1.90
+  t9:  115  ink 7.09  hand 0.66  skip   3%  idle 0.07  free 0.00  cast   0%  left 2.26
+  quest share 0.685  ink left/turn 0.92  chars/turn 1.03  idle lore/turn 0.16
+  most often left home: [('Luisa Madrigal', 66), ('Rafiki', 44), ('Pepita', 33), ('Jafar', 5), ('Hades', 5), ('Mulan', 3)]
+
+Optimus: by own turn  (n, ink, hand, skipped an ink it could make, idle questers, of them unpunishable, castable left, ink left)
+  t1:  120  ink 1.00  hand 5.79  skip   0%  idle 0.00  free 0.00  cast   0%  left 0.29
+  t2:  120  ink 2.00  hand 4.85  skip   0%  idle 0.50  free 0.00  cast   4%  left 0.20
+  t3:  120  ink 3.00  hand 3.85  skip   0%  idle 0.70  free 0.00  cast   1%  left 0.22
+  t4:  120  ink 4.00  hand 2.67  skip   0%  idle 0.52  free 0.00  cast   4%  left 0.26
+  t5:  120  ink 4.96  hand 1.56  skip   0%  idle 0.40  free 0.00  cast   4%  left 0.60
+  t6:  120  ink 5.89  hand 1.02  skip   0%  idle 0.43  free 0.00  cast   4%  left 1.73
+  t7:  120  ink 6.14  hand 0.92  skip  22%  idle 0.26  free 0.00  cast   5%  left 1.80
+  t8:  119  ink 6.47  hand 0.68  skip  19%  idle 0.19  free 0.00  cast   5%  left 1.90
+  t9:  115  ink 6.66  hand 0.77  skip  25%  idle 0.17  free 0.00  cast   3%  left 2.03
+  quest share 0.559  ink left/turn 1.00  chars/turn 0.99  idle lore/turn 0.39
+  most often left home: [('Luisa Madrigal', 151), ('Rafiki', 59), ('Toulouse', 43), ('Pepita', 40), ('Benja', 33), ("Peter Pan's Shadow", 12)]
+
+humans (S14, lorcana/data/human_style.json): quest share 0.664, ink left/turn 0.87, chars/turn 0.94
