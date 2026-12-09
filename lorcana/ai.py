@@ -976,6 +976,9 @@ class GreedyPolicy:
                 return None
             best = max(theirs, key=lambda u: char_value(g, u) + 0.3 * g.c(u).d.cost + 0.5 * len(g.c(u).under))
             return best if (char_value(g, best) + 0.3 * g.c(best).d.cost) >= 3.0 else None
+        if kind == "bounce_own":
+            doomed = self._doomed_this_turn(g, p, options)
+            return max(doomed, key=lambda u: char_value(g, u) + 0.3 * g.c(u).d.cost) if doomed else None
         if kind == "shuffle_away":
             # they get to play their best character from discard for free afterwards
             back = [u for u in g.players[o].discard if g.c(u).d.type == "character"]
@@ -1045,12 +1048,35 @@ class GreedyPolicy:
         return options[0]
 
 
+    def _doomed_this_turn(self, g, p, options):
+        """Our characters among options that the opponent, on their turn, can still banish with a challenge by a
+        ready character (returning one to hand saves the card; anything else only costs its ink again)."""
+        o = g.opp(p)
+        if g.active != o:
+            return []
+        atts = [a for a in g.chars(o) if not g.cr(a).exerted and g.can_challenge_now(a)
+                and not g.cr(a).d.cant_challenge and g.can_challenge(a)]
+        out = []
+        for u in options:
+            if g.cr(u).owner != p or g.cr(u).zone != "play":
+                continue
+            left = g.willpower(u) - g.cr(u).damage
+            if any(u in g.challenge_targets(a) and g.strength(a, challenging=True) - g.resist(u) >= left
+                   for a in atts):
+                out.append(u)
+        return out
+
     def _may_choice(self, g, p, kind, info):
         """Optional effects and costs ("you may ...", "you may pay N ink to ...", "you may discard a card to ..."):
         players decline these when the effect isn't worth it or the ink is needed for a better play this turn.
         Try the effect on a copy of the game (paying the cost first) and take it only if the position is better
         than without it, counting ink as the best card in hand it would stop us casting this turn. In rollouts, or
         when the effect can't be tried (no effect list), pay only if the ink doesn't cost us a play."""
+        effects = info.get("effects")
+        if kind == "may_effect" and effects and effects[0][0] == "bounce" and effects[0][1].get("side") == "own":
+            # "you may return chosen character of yours to your hand" (Olaf - Helping Hand): the static evaluation
+            # always prefers the board, so decide by whether a character of ours is about to be banished
+            return bool(self._doomed_this_turn(g, p, g.chars(p)))
         amount = info.get("amount", 0) if kind == "may_pay" else 0
         blocked = self._blocked_play_value(g, p, amount) if amount else 0.0
         effects = info.get("effects")

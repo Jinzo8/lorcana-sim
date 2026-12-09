@@ -519,7 +519,10 @@ def _effect(g, src, p, e, ctx):
         g.banish_together(targets)
         ctx["prev"] = targets
     elif k == "bounce":
-        targets = _targets(g, p, e[1], src, ctx, "bounce")
+        # "return chosen character of yours to your hand" saves your own character: a choice of its own kind,
+        # so the AIs don't treat it as removal aimed at the opponent (Olaf - Helping Hand)
+        kind = "bounce_own" if e[1].get("side") == "own" else "bounce"
+        targets = _targets(g, p, e[1], src, ctx, kind)
         ctx["did"] = bool(targets)
         for u in targets:
             _leave_play(g, u, "hand")

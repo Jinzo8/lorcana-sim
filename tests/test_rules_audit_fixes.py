@@ -31,7 +31,7 @@ def test_challenged_and_banished_does_not_fire_for_the_attacker():
 def test_leaves_play_fires_when_returned_to_hand():
     pick_olaf = lambda g, o: next(u for u in o if g.c(u).def_id == OLAF)
     pick_stitch = lambda g, o: next((u for u in o if g.c(u).def_id == STITCH_1WP), None)
-    pols = [Pick(1, bounce=pick_olaf), Pick(2, bounce=pick_stitch, may_effect=lambda g, o: True)]
+    pols = [Pick(1, bounce=pick_olaf), Pick(2, bounce_own=pick_stitch, may_effect=lambda g, o: True)]
     g = game(p0=["9-21"], hand0=[MILO, "13-180"], p1=[OLAF, STITCH_1WP], pols=pols)
     g.players[1].hand = []
     g.do(("play", one(g, 0, MILO, "hand")))
@@ -40,7 +40,7 @@ def test_leaves_play_fires_when_returned_to_hand():
 
 
 def test_leaves_play_still_fires_when_banished():
-    pols = [GreedyPolicy(1), Pick(2, bounce=lambda g, o: next((u for u in o if g.c(u).def_id == STITCH_1WP), None),
+    pols = [GreedyPolicy(1), Pick(2, bounce_own=lambda g, o: next((u for u in o if g.c(u).def_id == STITCH_1WP), None),
                                   may_effect=lambda g, o: True)]
     g = game(p0=["9-21"], p1=[{"id": OLAF, "damage": 0}, "11-7"], pols=pols)
     g.players[1].hand = []
@@ -99,7 +99,7 @@ def _pick_stitch(g, o):
 
 
 def test_doomed_characters_are_banished_together():
-    pols = [GreedyPolicy(1), Pick(2, bounce=_pick_stitch, may_effect=lambda g, o: True)]
+    pols = [GreedyPolicy(1), Pick(2, bounce_own=_pick_stitch, may_effect=lambda g, o: True)]
     g = game(hand0=["14-88"], p1=[OLAF, STITCH_1WP], pols=pols)    # Don Karnage: 1 damage to each opposing
     g.players[1].hand = []
     g.do(("play", one(g, 0, "14-88", "hand")))
@@ -109,7 +109,7 @@ def test_doomed_characters_are_banished_together():
 
 
 def test_doomed_characters_are_banished_together_in_either_order():
-    pols = [GreedyPolicy(1), Pick(2, bounce=_pick_stitch, may_effect=lambda g, o: True)]
+    pols = [GreedyPolicy(1), Pick(2, bounce_own=_pick_stitch, may_effect=lambda g, o: True)]
     g = game(hand0=["14-88"], p1=[STITCH_1WP, OLAF], pols=pols)
     g.players[1].hand = []
     g.do(("play", one(g, 0, "14-88", "hand")))
@@ -128,3 +128,25 @@ def test_check_repeats_after_a_banish_changes_willpower():
     g.c(mickey).damage = 5
     g.state_check()
     assert g.cr(mickey).zone == "discard" and g.cr(small).zone == "discard"
+
+
+# ------------------------------------------------ Olaf - Helping Hand: the AI uses SECOND CHANCE to save a character
+def _olaf_game(stitch_exerted):
+    from lorcana.ai import LookaheadPolicy
+    g = game(p0=["11-7", "11-7"], p1=[{"id": OLAF, "exerted": True}, {"id": "11-7", "damage": 2, "exerted": stitch_exerted}],
+             pols=[GreedyPolicy(1), LookaheadPolicy(2)])
+    g.players[1].hand = []
+    g.do(("challenge", g.chars(0)[0], one(g, 1, OLAF)))
+    return g
+
+
+def test_olaf_saves_a_character_the_opponent_can_still_banish():
+    g = _olaf_game(stitch_exerted=True)      # exerted, 3 willpower left, a ready 4-strength challenger
+    assert names(g, 1, "play") == []
+    assert names(g, 1, "hand") == ["Stitch - Carefree Snowboarder"]
+
+
+def test_olaf_keeps_a_safe_character_in_play():
+    g = _olaf_game(stitch_exerted=False)     # ready: it can't be challenged
+    assert names(g, 1, "play") == ["Stitch - Carefree Snowboarder"]
+    assert names(g, 1, "hand") == []
