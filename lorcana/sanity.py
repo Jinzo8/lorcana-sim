@@ -85,7 +85,7 @@ def wasted_challenge(g, p, a):
 def _board(g, p, skip):
     """Everything an action can change except the caster's hand, discard and ink (paying for it moves those)."""
     o = g.players[1 - p]
-    pls = tuple((q.lore, len(q.deck), q.ink_drops, tuple(q.play), len(q.discounts), tuple(sorted(q.type_discounts.items())),
+    pls = tuple((q.lore, len(q.deck), q.ink_drops, tuple(q.play), len(q.discounts), len(q.class_discounts), tuple(sorted(q.type_discounts.items())),
                  q.no_actions_until, q.no_challenges_until) for q in g.players) + \
         ((len(o.hand), len(o.discard), len(o.inkwell)),)
     # the source's per-turn use counters ("acts0", generic.activated_actions) only record paying for it

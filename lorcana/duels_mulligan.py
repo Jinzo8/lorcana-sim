@@ -80,7 +80,7 @@ def card_value(deck, cid, on_play):
 
 
 def choose_bottom_hand(hand_ids, library_ids, on_play, deck, model_deck=None, lam=0.5, samples=48, rng=None,
-                       margin=0.003, values=None):
+                       margin=0.003, values=None, model=None, extra=None):
     """Score whole hands: for every way to bottom part of the hand (all 128 subsets), draw the
     replacements from the library (same draws for every option) and score each resulting 7 as
 
@@ -90,13 +90,14 @@ def choose_bottom_hand(hand_ids, library_ids, on_play, deck, model_deck=None, la
     big uninkables. duels.ink says which cards real players want. A bottomed card only helps if what
     replaces it is expected to be better, so the cut is relative to this deck, not a fixed 50%.
     values: card values to use instead of the full data (panel_values, for decks with only the panel).
+    model: a hand model to use instead of the deck's own (lorcana/matchup.py: averaged over the guessed opponent).
+    extra: f(hand ids) -> logits added to each hand's score (lorcana/matchup.py's hand-shape term).
     Returns indices to bottom, or None when the deck has no duels.ink data."""
     import math
     import random
     if values is None and deck not in load():
         return None
-    model = None
-    if model_deck:
+    if model is None and model_deck:
         from . import mulligan as M
         if model_deck in M.load_models():
             model = M.HandModel(model_deck)
@@ -123,6 +124,8 @@ def choose_bottom_hand(hand_ids, library_ids, on_play, deck, model_deck=None, la
             if model:
                 p = min(max(model.win_prob(list(k), int(on_play)), 1e-6), 1 - 1e-6)
                 v += math.log(p / (1 - p))
+            if extra is not None:
+                v += extra(k)
             cache[k] = v
         return cache[k]
 

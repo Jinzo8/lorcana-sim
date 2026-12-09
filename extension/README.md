@@ -39,8 +39,11 @@ Open a game on duels.ink. The overlay (top right, drag it by its title) shows:
   - the opponent's inkwell: every card they've been seen inking this game. duels.ink shows a card face up
     the turn it's inked; the overlay remembers it after it turns face down (this also sharpens the
     opponent's deck estimates).
-  Your deck is exact (duels.ink sends its order). The opponent's is an estimate from their deck list
-  (picked in Settings or guessed from the cards seen) and is labelled as one. Turn it off under Settings;
+  Your deck comes from your real 60-card list: duels.ink sends it once, in the game's first snapshot
+  (`roomView.mySetup.deckCardIds`), and the server remembers it for the rest of the game (also across a
+  server restart, from the game's log). Live games don't send your deck order, so your counts are your
+  list minus every card of yours seen; they are exact only from a replay (`deckOrder`). The opponent's is
+  an estimate from their deck list (picked in Settings or guessed from the cards seen) and is labelled as one. Turn it off under Settings;
   try it with the "Mid-game board" button on /demo;
 - **Warnings** at the top of the panel: you have lethal this turn, the opponent has lethal next turn
   (their lore plus what their characters can quest for), and you haven't inked yet this turn;
@@ -58,8 +61,9 @@ Open a game on duels.ink. The overlay (top right, drag it by its title) shows:
 
 **A− / A+** in the title bar change the overlay's size (remembered).
 
-Under **Settings & capture** pick your deck and your opponent's (it fills in your library and
-guesses their hand from the list), or which seat is yours if it guesses wrong.
+Your own decklist is read from duels.ink automatically (see Hover info above), so "My deck" under
+**Settings & capture** is only a fallback for when the game started before the overlay was loaded.
+Pick your opponent's deck there (it guesses their hand from the list), or which seat is yours if it guesses wrong.
 
 ## Reading duels.ink's game data
 
