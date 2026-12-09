@@ -92,7 +92,8 @@ def load_rows(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="data/human")
-    ap.add_argument("--queue", default="S14")
+    ap.add_argument("--queue", default="S14", help="formats to featurize and train on ('' = every game)")
+    ap.add_argument("--eval-queue", default="S14", help="formats the validation and held-out scores use")
     ap.add_argument("--rows", default=None)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
@@ -109,9 +110,16 @@ def main():
     import numpy as np
     from lorcana.humannet import HumanNet
     rows = load_rows(args)
-    te = [r for r in rows if held_out(r[0])]
+    qof = {}
+    with open(os.path.join(args.data, "games.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            g = json.loads(line)
+            qof[g["game_id"]] = g.get("queue")
+    ev = lambda gid: queue_ok(qof.get(gid), args.eval_queue)
+    rows = [r for r in rows if queue_ok(qof.get(r[0]), args.queue)]   # a cached rows file may hold more formats
+    te = [r for r in rows if held_out(r[0]) and ev(r[0])]
     # epochs are picked on a separate 10% of games, so the held-out score is untouched by training choices
-    va = [r for r in rows if held_out(r[0], 0.2) and not held_out(r[0])]
+    va = [r for r in rows if held_out(r[0], 0.2) and not held_out(r[0]) and ev(r[0])]
     tr = [r for r in rows if not held_out(r[0], 0.2)]
     print(f"{len(rows)} positions: {len(tr)} train, {len(va)} validation, {len(te)} held out", file=sys.stderr)
     res = {"positions": len(rows), "train": len(tr), "validation": len(va), "held_out": len(te),
@@ -133,7 +141,7 @@ def main():
             return v2[0], [(k, c, t, [0.0] * 4 + list(phi[4:])) for k, c, t, phi in v2[1]]
         rows = [(r[0], r[1], strip(r[2]), r[3], r[4]) for r in rows]
         tr = [r for r in rows if not held_out(r[0], 0.2)]
-        va = [r for r in rows if held_out(r[0], 0.2) and not held_out(r[0])]
+        va = [r for r in rows if held_out(r[0], 0.2) and not held_out(r[0]) and ev(r[0])]
         te = [r for r in rows if held_out(r[0])]
         res["no_gain"] = True
     cnt = Counter(c for r in tr for _, c, t, _ in r[2][1] for c in (c, t) if c)
