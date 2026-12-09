@@ -259,24 +259,7 @@ class HumanNet:
             order = rng.permutation(len(data))
             for st in range(0, len(order), batch):
                 items = [data[i] for i in order[st:st + batch]]
-                X, seg, kk, cc, tt, Phi = self.batch(items)
-                nb = len(items)
-                z, (Xb, Z, A) = self._forward(X, seg, kk, cc, tt, Phi)
-                pr = self._seg_softmax(z, seg, nb)
-                tgt = np.zeros(len(seg))
-                starts = np.searchsorted(seg, np.arange(nb))
-                tgt[starts + np.asarray([it[2] for it in items])] = 1.0
-                dz = (pr - tgt) / nb
-                gr = {k: l2 * v for k, v in P.items()}
-                np.add.at(gr["Wk"], kk, dz[:, None] * Xb)
-                np.add.at(gr["Wc"], (kk, cc), dz)
-                np.add.at(gr["Wt"], tt, dz)
-                gr["Wp"] += Phi.T @ dz
-                if self.hidden:
-                    gr["v"] += A.T @ dz
-                    dA = dz[:, None] * P["v"][None, :] * (1 - A * A)
-                    gr["H"] += Z.T @ dA
-                    gr["b"] += dA.sum(0)
+                gr = self._grads(items, np.full(len(items), 1.0 / len(items)), l2)
                 t += 1
                 for k in P:
                     m[k] = 0.9 * m[k] + 0.1 * gr[k]
@@ -291,6 +274,32 @@ class HumanNet:
             log(msg)
         if best[1] is not None:
             self.P = best[1]
+
+    def _grads(self, items, wts, l2=0.0, anchor=None, temp=1.0):
+        """Gradient of sum_i wts[i] * (-log P(items[i] target)) + l2/2 * |P - anchor|^2 (anchor None = 0), with
+        P = softmax(logits / temp). wts = 1/n: the cross-entropy fit; wts = advantage/n: a REINFORCE step
+        (tools/rl_policy.py; descending this raises log P of moves with a positive advantage), with temp = the
+        temperature the moves were sampled at."""
+        P = self.P
+        X, seg, kk, cc, tt, Phi = self.batch(items)
+        nb = len(items)
+        z, (Xb, Z, A) = self._forward(X, seg, kk, cc, tt, Phi)
+        pr = self._seg_softmax(z / temp, seg, nb)
+        tgt = np.zeros(len(seg))
+        starts = np.searchsorted(seg, np.arange(nb))
+        tgt[starts + np.asarray([it[2] for it in items])] = 1.0
+        dz = (pr - tgt) * np.asarray(wts, dtype=float)[seg] / temp
+        gr = {k: l2 * (v if anchor is None else v - anchor[k]) for k, v in P.items()}
+        np.add.at(gr["Wk"], kk, dz[:, None] * Xb)
+        np.add.at(gr["Wc"], (kk, cc), dz)
+        np.add.at(gr["Wt"], tt, dz)
+        gr["Wp"] += Phi.T @ dz
+        if self.hidden:
+            gr["v"] += A.T @ dz
+            dA = dz[:, None] * P["v"][None, :] * (1 - A * A)
+            gr["H"] += Z.T @ dA
+            gr["b"] += dA.sum(0)
+        return gr
 
     def _logits_all(self, data):
         out = []

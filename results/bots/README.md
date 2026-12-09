@@ -107,3 +107,25 @@ points per pairing at 95%).
 - Going first won 277 of 504 (55.0% ± 4.3), a small edge. No draws, stalls or crashes; 8 to 38 player turns, mean 17.0.
 - Realism: MOOO 10% off real players' habits, MATT 11%, CODY 14%, ZACH 17%. MATT's milder lean shows: his quest share
   is 0.76, down from 0.83 in league 1.
+
+## Round 3: human model v4 (PR 137), four bots only, all 12 decks
+
+`python tools/bot_league.py --games 192 --decks <DECKS + EXTRA_DECKS>` (`league3-v4-192.md`, `.jsonl`), 1,152 games,
+±7 points per pairing. Optimus left out (not comparable with round 2's overall win rates).
+
+| | CODY | MOOO | MATT | ZACH | Overall |
+| --- | --- | --- | --- | --- | --- |
+| CODY | | 44% | 41% | 27% | 37.2% |
+| MOOO | 56% | | 52% | 34% | 47.2% |
+| MATT | 59% | 48% | | 39% | 48.8% |
+| ZACH | 73% | 66% | 61% | | 66.8% |
+
+| Player | Quest share | Ink left / turn | Characters / turn | Player turns / game | Off by |
+| --- | --- | --- | --- | --- | --- |
+| Real players | 0.664 | 0.86 | 0.94 | 17.6 | |
+| MOOO | 0.690 | 0.92 | 1.06 | 18.7 | 7% |
+| MATT | 0.735 | 0.89 | 1.07 | 18.2 | 8% |
+| CODY | 0.687 | 1.00 | 1.07 | 18.5 | 9% |
+| ZACH | 0.757 | 0.93 | 1.12 | 18.0 | 11% |
+
+With v4 every bot is closer to real players (7-11% off, was 8-16%); characters per turn fell from ~1.16 to ~1.07.

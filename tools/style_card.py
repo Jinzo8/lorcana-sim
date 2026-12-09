@@ -113,6 +113,18 @@ def make_policy(name, seed):
         return MCTSPolicy(seed, human_prior=float(name[len("megatron-hp"):] or 2))
     if name == "megatron-human":           # human mulligan
         return MCTSPolicy(seed, mull="human")
+    if name.startswith("optimus-hl"):      # optimus-hl[<ink_when>[-<cap>]]: human ink timing + play before challenging
+        parts = name[len("optimus-hl"):].split("-") if name != "optimus-hl" else []
+        iw = float(parts[0]) if parts and parts[0] else 2.0
+        cap = float(parts[1]) if len(parts) > 1 else 2.0
+        return LookaheadPolicy(seed, ink_when=iw, ink_when_cap=cap, play_first=True)
+    if name.startswith("optimus-q"):        # optimus-q<ink_when>: human ink timing, play first, quest-or-home nudge (4)
+        iw = float(name[len("optimus-q"):] or 4)
+        return LookaheadPolicy(seed, ink_when=iw, ink_when_cap=iw, play_first=True, quest_home=4.0)
+    if name == "megatron-q":               # megatron-hl + quest-or-home nudge (4)
+        return MCTSPolicy(seed, human_prior=4, human_cap=2, mull="human", play_first=True, quest_home=4.0)
+    if name == "megatron-hl":              # every Megatron human option + play before challenging
+        return MCTSPolicy(seed, human_prior=4, human_cap=2, mull="human", play_first=True)
     if name == "human":
         return HumanPolicy(seed)
     if name == "greedy":

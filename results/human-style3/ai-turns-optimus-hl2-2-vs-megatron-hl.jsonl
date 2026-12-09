@@ -1,0 +1,1008 @@
+{"src": "optimus-hl2-2", "game": 0, "deck": "porfiry", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 15, "ready": 0}
+{"src": "megatron-hl", "game": 0, "deck": "princess-aggro-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 15, "ready": 0}
+{"src": "optimus-hl2-2", "game": 0, "deck": "porfiry", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "ability", "play", "play"], "unspent": 0, "hand": 3, "len": 15, "ready": 1}
+{"src": "megatron-hl", "game": 0, "deck": "princess-aggro-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["play", "ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 15, "ready": 1}
+{"src": "optimus-hl2-2", "game": 0, "deck": "porfiry", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "challenge", "quest"], "unspent": 0, "hand": 3, "len": 15, "ready": 3}
+{"src": "megatron-hl", "game": 0, "deck": "princess-aggro-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "play", "quest", "quest"], "unspent": 0, "hand": 1, "len": 15, "ready": 2}
+{"src": "optimus-hl2-2", "game": 0, "deck": "porfiry", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play", "play", "challenge", "quest", "challenge", "quest"], "unspent": 0, "hand": 1, "len": 15, "ready": 4}
+{"src": "megatron-hl", "game": 0, "deck": "princess-aggro-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "play", "quest", "quest", "quest"], "unspent": 4, "hand": 0, "len": 15, "ready": 3}
+{"src": "optimus-hl2-2", "game": 0, "deck": "porfiry", "turn": 9, "seat": 0, "own": 5, "kinds": ["challenge", "quest", "challenge", "play", "play", "challenge", "quest", "play"], "unspent": 1, "hand": 0, "len": 15, "ready": 5}
+{"src": "megatron-hl", "game": 0, "deck": "princess-aggro-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["play", "ability", "quest"], "unspent": 5, "hand": 0, "len": 15, "ready": 2}
+{"src": "optimus-hl2-2", "game": 0, "deck": "porfiry", "turn": 11, "seat": 0, "own": 6, "kinds": ["challenge", "play", "quest", "challenge", "quest", "quest", "quest"], "unspent": 5, "hand": 0, "len": 15, "ready": 7}
+{"src": "megatron-hl", "game": 0, "deck": "princess-aggro-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["ink", "ability"], "unspent": 7, "hand": 0, "len": 15, "ready": 1}
+{"src": "optimus-hl2-2", "game": 0, "deck": "porfiry", "turn": 13, "seat": 0, "own": 7, "kinds": ["challenge", "quest", "quest", "quest", "quest", "quest", "quest", "quest"], "unspent": 6, "hand": 1, "len": 15, "ready": 8}
+{"src": "megatron-hl", "game": 0, "deck": "princess-aggro-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink"], "unspent": 8, "hand": 0, "len": 15, "ready": 0}
+{"src": "megatron-hl", "game": 2, "deck": "princess-aggro-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 2, "deck": "porfiry", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 2, "deck": "princess-aggro-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 2, "deck": "porfiry", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "quest", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 2, "deck": "princess-aggro-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "play", "quest", "quest", "quest"], "unspent": 2, "hand": 0, "len": 11, "ready": 3}
+{"src": "optimus-hl2-2", "game": 2, "deck": "porfiry", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "challenge", "play", "quest", "play", "play"], "unspent": 0, "hand": 2, "len": 11, "ready": 2}
+{"src": "megatron-hl", "game": 2, "deck": "princess-aggro-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "quest", "quest", "quest", "quest", "quest"], "unspent": 6, "hand": 0, "len": 11, "ready": 5}
+{"src": "optimus-hl2-2", "game": 2, "deck": "porfiry", "turn": 8, "seat": 0, "own": 4, "kinds": ["challenge", "challenge", "challenge", "challenge", "play", "ink", "quest", "play"], "unspent": 2, "hand": 1, "len": 11, "ready": 5}
+{"src": "megatron-hl", "game": 2, "deck": "princess-aggro-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["play", "quest", "quest", "quest"], "unspent": 9, "hand": 0, "len": 11, "ready": 3}
+{"src": "optimus-hl2-2", "game": 2, "deck": "porfiry", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "challenge", "challenge", "quest", "challenge", "quest", "quest", "quest", "play"], "unspent": 0, "hand": 1, "len": 11, "ready": 7}
+{"src": "optimus-hl2-2", "game": 4, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 17, "ready": 0}
+{"src": "megatron-hl", "game": 4, "deck": "porfiry", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 17, "ready": 0}
+{"src": "optimus-hl2-2", "game": 4, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest", "play"], "unspent": 0, "hand": 2, "len": 17, "ready": 1}
+{"src": "megatron-hl", "game": 4, "deck": "porfiry", "turn": 4, "seat": 1, "own": 2, "kinds": ["play", "ink", "play", "challenge"], "unspent": 0, "hand": 4, "len": 17, "ready": 1}
+{"src": "optimus-hl2-2", "game": 4, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "challenge", "quest", "play", "play", "quest", "quest"], "unspent": 1, "hand": 0, "len": 17, "ready": 4}
+{"src": "megatron-hl", "game": 4, "deck": "porfiry", "turn": 6, "seat": 1, "own": 3, "kinds": ["challenge", "play", "challenge", "ink"], "unspent": 1, "hand": 3, "len": 17, "ready": 2}
+{"src": "optimus-hl2-2", "game": 4, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "quest", "quest", "challenge", "challenge"], "unspent": 7, "hand": 0, "len": 17, "ready": 4}
+{"src": "megatron-hl", "game": 4, "deck": "porfiry", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "challenge", "ink", "play"], "unspent": 0, "hand": 1, "len": 17, "ready": 1}
+{"src": "optimus-hl2-2", "game": 4, "deck": "amber-steel-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["quest", "quest"], "unspent": 8, "hand": 1, "len": 17, "ready": 2}
+{"src": "megatron-hl", "game": 4, "deck": "porfiry", "turn": 10, "seat": 1, "own": 5, "kinds": ["challenge", "challenge", "challenge", "play"], "unspent": 0, "hand": 2, "len": 17, "ready": 3}
+{"src": "optimus-hl2-2", "game": 4, "deck": "amber-steel-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["play"], "unspent": 5, "hand": 1, "len": 17, "ready": 0}
+{"src": "megatron-hl", "game": 4, "deck": "porfiry", "turn": 12, "seat": 1, "own": 6, "kinds": ["play", "ink", "quest", "quest", "quest", "play"], "unspent": 0, "hand": 1, "len": 17, "ready": 3}
+{"src": "optimus-hl2-2", "game": 4, "deck": "amber-steel-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["play", "play", "quest"], "unspent": 2, "hand": 0, "len": 17, "ready": 1}
+{"src": "megatron-hl", "game": 4, "deck": "porfiry", "turn": 14, "seat": 1, "own": 7, "kinds": ["challenge", "challenge", "play", "quest", "quest", "ink", "play"], "unspent": 0, "hand": 1, "len": 17, "ready": 4}
+{"src": "optimus-hl2-2", "game": 4, "deck": "amber-steel-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["quest", "play"], "unspent": 5, "hand": 0, "len": 17, "ready": 1}
+{"src": "megatron-hl", "game": 4, "deck": "porfiry", "turn": 16, "seat": 1, "own": 8, "kinds": ["play", "quest", "challenge", "quest", "quest"], "unspent": 0, "hand": 2, "len": 17, "ready": 4}
+{"src": "megatron-hl", "game": 1, "deck": "porfiry", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 17, "ready": 0}
+{"src": "optimus-hl2-2", "game": 1, "deck": "princess-aggro-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 17, "ready": 0}
+{"src": "megatron-hl", "game": 1, "deck": "porfiry", "turn": 3, "seat": 0, "own": 2, "kinds": ["quest", "ink", "play"], "unspent": 0, "hand": 4, "len": 17, "ready": 1}
+{"src": "optimus-hl2-2", "game": 1, "deck": "princess-aggro-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 17, "ready": 1}
+{"src": "megatron-hl", "game": 1, "deck": "porfiry", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "challenge", "challenge", "play"], "unspent": 1, "hand": 3, "len": 17, "ready": 2}
+{"src": "optimus-hl2-2", "game": 1, "deck": "princess-aggro-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "challenge", "quest"], "unspent": 0, "hand": 3, "len": 17, "ready": 2}
+{"src": "megatron-hl", "game": 1, "deck": "porfiry", "turn": 7, "seat": 0, "own": 4, "kinds": ["challenge", "ink", "play", "challenge"], "unspent": 0, "hand": 2, "len": 17, "ready": 2}
+{"src": "optimus-hl2-2", "game": 1, "deck": "princess-aggro-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 1, "len": 17, "ready": 1}
+{"src": "megatron-hl", "game": 1, "deck": "porfiry", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play", "play", "quest", "quest"], "unspent": 0, "hand": 0, "len": 17, "ready": 2}
+{"src": "optimus-hl2-2", "game": 1, "deck": "princess-aggro-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["quest", "play", "play", "quest", "quest"], "unspent": 1, "hand": 0, "len": 17, "ready": 3}
+{"src": "megatron-hl", "game": 1, "deck": "porfiry", "turn": 11, "seat": 0, "own": 6, "kinds": ["challenge", "challenge", "ink", "play", "quest"], "unspent": 0, "hand": 0, "len": 17, "ready": 4}
+{"src": "optimus-hl2-2", "game": 1, "deck": "princess-aggro-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["quest", "play", "quest", "quest", "play"], "unspent": 0, "hand": 0, "len": 17, "ready": 3}
+{"src": "megatron-hl", "game": 1, "deck": "porfiry", "turn": 13, "seat": 0, "own": 7, "kinds": ["play", "play", "challenge", "challenge", "challenge", "quest", "quest"], "unspent": 1, "hand": 0, "len": 17, "ready": 5}
+{"src": "optimus-hl2-2", "game": 1, "deck": "princess-aggro-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["play", "quest"], "unspent": 2, "hand": 0, "len": 17, "ready": 2}
+{"src": "megatron-hl", "game": 1, "deck": "porfiry", "turn": 15, "seat": 0, "own": 8, "kinds": ["quest", "challenge", "play", "play", "play", "quest", "quest", "quest", "quest"], "unspent": 3, "hand": 0, "len": 17, "ready": 6}
+{"src": "optimus-hl2-2", "game": 1, "deck": "princess-aggro-worlds", "turn": 16, "seat": 1, "own": 8, "kinds": ["play", "challenge", "challenge", "quest"], "unspent": 3, "hand": 0, "len": 17, "ready": 3}
+{"src": "megatron-hl", "game": 5, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 18, "ready": 0}
+{"src": "optimus-hl2-2", "game": 5, "deck": "porfiry", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 18, "ready": 0}
+{"src": "megatron-hl", "game": 5, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["play", "ink", "play", "quest"], "unspent": 0, "hand": 3, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 5, "deck": "porfiry", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "play", "challenge"], "unspent": 0, "hand": 4, "len": 18, "ready": 1}
+{"src": "megatron-hl", "game": 5, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 18, "ready": 3}
+{"src": "optimus-hl2-2", "game": 5, "deck": "porfiry", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "quest", "play", "play", "challenge", "challenge"], "unspent": 0, "hand": 2, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 5, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "play", "play", "challenge", "ink"], "unspent": 1, "hand": 0, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 5, "deck": "porfiry", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 18, "ready": 4}
+{"src": "megatron-hl", "game": 5, "deck": "amber-steel-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "play", "quest", "challenge", "quest"], "unspent": 0, "hand": 0, "len": 18, "ready": 3}
+{"src": "optimus-hl2-2", "game": 5, "deck": "porfiry", "turn": 10, "seat": 1, "own": 5, "kinds": ["challenge", "play", "challenge", "quest", "challenge"], "unspent": 0, "hand": 1, "len": 18, "ready": 4}
+{"src": "megatron-hl", "game": 5, "deck": "amber-steel-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["play", "challenge"], "unspent": 2, "hand": 0, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 5, "deck": "porfiry", "turn": 12, "seat": 1, "own": 6, "kinds": ["quest", "quest", "play", "quest"], "unspent": 0, "hand": 2, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 5, "deck": "amber-steel-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["play", "quest"], "unspent": 1, "hand": 0, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 5, "deck": "porfiry", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink", "quest", "play", "quest", "challenge", "quest"], "unspent": 1, "hand": 1, "len": 18, "ready": 4}
+{"src": "megatron-hl", "game": 5, "deck": "amber-steel-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["challenge", "play"], "unspent": 3, "hand": 0, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 5, "deck": "porfiry", "turn": 16, "seat": 1, "own": 8, "kinds": ["challenge", "quest", "quest"], "unspent": 5, "hand": 2, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 5, "deck": "amber-steel-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["ink", "challenge"], "unspent": 6, "hand": 0, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 8, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 8, "deck": "circle-of-life-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 8, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 8, "deck": "circle-of-life-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 8, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "quest", "play", "quest", "quest"], "unspent": 1, "hand": 2, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 8, "deck": "circle-of-life-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["play", "ink", "quest"], "unspent": 2, "hand": 5, "len": 11, "ready": 2}
+{"src": "optimus-hl2-2", "game": 8, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "challenge", "quest", "quest", "quest", "play", "play", "play"], "unspent": 0, "hand": 0, "len": 11, "ready": 4}
+{"src": "megatron-hl", "game": 8, "deck": "circle-of-life-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "ink", "quest", "quest", "play"], "unspent": 0, "hand": 4, "len": 11, "ready": 2}
+{"src": "optimus-hl2-2", "game": 8, "deck": "amber-steel-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["quest", "quest", "quest", "quest", "quest"], "unspent": 5, "hand": 2, "len": 11, "ready": 5}
+{"src": "megatron-hl", "game": 8, "deck": "circle-of-life-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["play", "challenge", "challenge", "ink", "challenge"], "unspent": 3, "hand": 5, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 6, "deck": "porfiry", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 18, "ready": 0}
+{"src": "optimus-hl2-2", "game": 6, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 5, "len": 18, "ready": 0}
+{"src": "megatron-hl", "game": 6, "deck": "porfiry", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 6, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "quest", "play", "play"], "unspent": 0, "hand": 3, "len": 18, "ready": 2}
+{"src": "megatron-hl", "game": 6, "deck": "porfiry", "turn": 5, "seat": 1, "own": 3, "kinds": ["play", "challenge", "ink"], "unspent": 2, "hand": 3, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 6, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "challenge", "quest", "quest"], "unspent": 0, "hand": 1, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 6, "deck": "porfiry", "turn": 7, "seat": 1, "own": 4, "kinds": ["quest", "challenge", "ink", "play"], "unspent": 1, "hand": 3, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 6, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "ink", "play", "challenge", "quest", "quest"], "unspent": 1, "hand": 0, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 6, "deck": "porfiry", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "challenge", "challenge", "play"], "unspent": 1, "hand": 1, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 6, "deck": "amber-steel-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "quest", "quest", "quest"], "unspent": 6, "hand": 0, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 6, "deck": "porfiry", "turn": 11, "seat": 1, "own": 6, "kinds": ["challenge", "play", "challenge", "challenge"], "unspent": 1, "hand": 1, "len": 18, "ready": 3}
+{"src": "optimus-hl2-2", "game": 6, "deck": "amber-steel-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["play", "quest", "quest"], "unspent": 2, "hand": 0, "len": 18, "ready": 2}
+{"src": "megatron-hl", "game": 6, "deck": "porfiry", "turn": 13, "seat": 1, "own": 7, "kinds": ["challenge", "challenge", "ink", "quest", "challenge", "play"], "unspent": 5, "hand": 0, "len": 18, "ready": 4}
+{"src": "optimus-hl2-2", "game": 6, "deck": "amber-steel-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["play", "challenge"], "unspent": 4, "hand": 0, "len": 18, "ready": 1}
+{"src": "megatron-hl", "game": 6, "deck": "porfiry", "turn": 15, "seat": 1, "own": 8, "kinds": ["play", "challenge", "quest", "quest"], "unspent": 1, "hand": 0, "len": 18, "ready": 3}
+{"src": "optimus-hl2-2", "game": 6, "deck": "amber-steel-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["play", "quest"], "unspent": 1, "hand": 0, "len": 18, "ready": 1}
+{"src": "megatron-hl", "game": 6, "deck": "porfiry", "turn": 17, "seat": 1, "own": 9, "kinds": ["play", "challenge", "quest", "quest", "quest"], "unspent": 3, "hand": 0, "len": 18, "ready": 4}
+{"src": "megatron-hl", "game": 9, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 9, "deck": "circle-of-life-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 9, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 9, "deck": "circle-of-life-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 6, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 9, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest"], "unspent": 1, "hand": 3, "len": 11, "ready": 2}
+{"src": "optimus-hl2-2", "game": 9, "deck": "circle-of-life-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["play", "ink", "quest", "quest"], "unspent": 1, "hand": 6, "len": 11, "ready": 2}
+{"src": "megatron-hl", "game": 9, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 11, "ready": 3}
+{"src": "optimus-hl2-2", "game": 9, "deck": "circle-of-life-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "play", "quest", "quest"], "unspent": 2, "hand": 5, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 9, "deck": "amber-steel-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play", "play", "play", "challenge", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 0, "len": 11, "ready": 5}
+{"src": "optimus-hl2-2", "game": 9, "deck": "circle-of-life-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play", "quest", "quest"], "unspent": 0, "hand": 4, "len": 11, "ready": 2}
+{"src": "optimus-hl2-2", "game": 7, "deck": "porfiry", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 14, "ready": 0}
+{"src": "megatron-hl", "game": 7, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 5, "len": 14, "ready": 0}
+{"src": "optimus-hl2-2", "game": 7, "deck": "porfiry", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 3, "len": 14, "ready": 1}
+{"src": "megatron-hl", "game": 7, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 3, "len": 14, "ready": 2}
+{"src": "optimus-hl2-2", "game": 7, "deck": "porfiry", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 2, "hand": 2, "len": 14, "ready": 3}
+{"src": "megatron-hl", "game": 7, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 3, "len": 14, "ready": 4}
+{"src": "optimus-hl2-2", "game": 7, "deck": "porfiry", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "challenge", "play", "challenge", "challenge", "challenge"], "unspent": 1, "hand": 1, "len": 14, "ready": 4}
+{"src": "megatron-hl", "game": 7, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "play", "ink"], "unspent": 1, "hand": 2, "len": 14, "ready": 3}
+{"src": "optimus-hl2-2", "game": 7, "deck": "porfiry", "turn": 9, "seat": 1, "own": 5, "kinds": ["play", "quest", "quest", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 14, "ready": 5}
+{"src": "megatron-hl", "game": 7, "deck": "amber-steel-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "challenge", "ink", "challenge", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 14, "ready": 5}
+{"src": "optimus-hl2-2", "game": 7, "deck": "porfiry", "turn": 11, "seat": 1, "own": 6, "kinds": ["play", "challenge", "quest", "quest", "challenge"], "unspent": 1, "hand": 1, "len": 14, "ready": 4}
+{"src": "megatron-hl", "game": 7, "deck": "amber-steel-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["play", "challenge", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 14, "ready": 4}
+{"src": "optimus-hl2-2", "game": 7, "deck": "porfiry", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "play", "challenge", "quest", "quest"], "unspent": 1, "hand": 0, "len": 14, "ready": 3}
+{"src": "optimus-hl2-2", "game": 12, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 12, "deck": "detectives-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 7, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 12, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 12, "deck": "detectives-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 12, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "play", "quest", "quest"], "unspent": 0, "hand": 1, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 12, "deck": "detectives-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["play", "challenge", "ink", "play"], "unspent": 0, "hand": 4, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 12, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "quest", "challenge", "play", "quest"], "unspent": 3, "hand": 0, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 12, "deck": "detectives-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "challenge", "ink"], "unspent": 1, "hand": 3, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 12, "deck": "amber-steel-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "quest", "quest", "quest"], "unspent": 2, "hand": 0, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 12, "deck": "detectives-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["challenge", "play", "challenge"], "unspent": 0, "hand": 4, "len": 11, "ready": 2}
+{"src": "optimus-hl2-2", "game": 3, "deck": "princess-aggro-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 18, "ready": 0}
+{"src": "megatron-hl", "game": 3, "deck": "porfiry", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 18, "ready": 0}
+{"src": "optimus-hl2-2", "game": 3, "deck": "princess-aggro-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 18, "ready": 1}
+{"src": "megatron-hl", "game": 3, "deck": "porfiry", "turn": 4, "seat": 0, "own": 2, "kinds": ["play", "ink", "challenge", "play"], "unspent": 0, "hand": 4, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 3, "deck": "princess-aggro-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 3, "deck": "porfiry", "turn": 6, "seat": 0, "own": 3, "kinds": ["challenge", "ink", "play", "challenge", "challenge"], "unspent": 0, "hand": 3, "len": 18, "ready": 3}
+{"src": "optimus-hl2-2", "game": 3, "deck": "princess-aggro-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "play", "play", "challenge"], "unspent": 0, "hand": 2, "len": 18, "ready": 2}
+{"src": "megatron-hl", "game": 3, "deck": "porfiry", "turn": 8, "seat": 0, "own": 4, "kinds": ["challenge", "ink", "play", "quest", "quest", "play"], "unspent": 0, "hand": 2, "len": 18, "ready": 3}
+{"src": "optimus-hl2-2", "game": 3, "deck": "princess-aggro-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "challenge", "quest", "play", "play", "quest", "quest", "play"], "unspent": 0, "hand": 1, "len": 18, "ready": 4}
+{"src": "megatron-hl", "game": 3, "deck": "porfiry", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "challenge", "play", "challenge", "challenge", "challenge", "play", "play"], "unspent": 0, "hand": 2, "len": 18, "ready": 4}
+{"src": "optimus-hl2-2", "game": 3, "deck": "princess-aggro-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["ink", "quest", "play", "play", "quest", "quest", "quest"], "unspent": 2, "hand": 1, "len": 18, "ready": 4}
+{"src": "megatron-hl", "game": 3, "deck": "porfiry", "turn": 12, "seat": 0, "own": 6, "kinds": ["challenge", "challenge", "quest", "challenge", "challenge", "ink", "quest", "quest", "play", "play", "play"], "unspent": 1, "hand": 1, "len": 18, "ready": 7}
+{"src": "optimus-hl2-2", "game": 3, "deck": "princess-aggro-worlds", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "challenge", "challenge"], "unspent": 2, "hand": 1, "len": 18, "ready": 2}
+{"src": "megatron-hl", "game": 3, "deck": "porfiry", "turn": 14, "seat": 0, "own": 7, "kinds": ["play", "play", "challenge", "ink", "challenge", "quest", "quest", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 18, "ready": 7}
+{"src": "optimus-hl2-2", "game": 3, "deck": "princess-aggro-worlds", "turn": 15, "seat": 1, "own": 8, "kinds": ["play", "ink", "quest"], "unspent": 3, "hand": 0, "len": 18, "ready": 1}
+{"src": "megatron-hl", "game": 3, "deck": "porfiry", "turn": 16, "seat": 0, "own": 8, "kinds": ["challenge", "play", "quest", "quest", "quest", "quest", "quest", "quest", "quest"], "unspent": 3, "hand": 4, "len": 18, "ready": 8}
+{"src": "optimus-hl2-2", "game": 3, "deck": "princess-aggro-worlds", "turn": 17, "seat": 1, "own": 9, "kinds": ["play", "challenge"], "unspent": 1, "hand": 0, "len": 18, "ready": 1}
+{"src": "megatron-hl", "game": 14, "deck": "detectives-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 12, "ready": 0}
+{"src": "optimus-hl2-2", "game": 14, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 12, "ready": 0}
+{"src": "megatron-hl", "game": 14, "deck": "detectives-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 12, "ready": 0}
+{"src": "optimus-hl2-2", "game": 14, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 4, "len": 12, "ready": 1}
+{"src": "megatron-hl", "game": 14, "deck": "detectives-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 12, "ready": 1}
+{"src": "optimus-hl2-2", "game": 14, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "challenge", "quest", "play"], "unspent": 1, "hand": 2, "len": 12, "ready": 3}
+{"src": "megatron-hl", "game": 14, "deck": "detectives-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "ink", "play", "challenge"], "unspent": 0, "hand": 2, "len": 12, "ready": 1}
+{"src": "optimus-hl2-2", "game": 14, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "challenge", "play", "challenge", "quest"], "unspent": 0, "hand": 1, "len": 12, "ready": 3}
+{"src": "megatron-hl", "game": 14, "deck": "detectives-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 2, "len": 12, "ready": 1}
+{"src": "optimus-hl2-2", "game": 14, "deck": "amber-steel-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["quest", "challenge", "quest", "quest", "play"], "unspent": 0, "hand": 1, "len": 12, "ready": 4}
+{"src": "megatron-hl", "game": 14, "deck": "detectives-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 0, "len": 12, "ready": 1}
+{"src": "optimus-hl2-2", "game": 11, "deck": "circle-of-life-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 16, "ready": 0}
+{"src": "megatron-hl", "game": 11, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 16, "ready": 0}
+{"src": "optimus-hl2-2", "game": 11, "deck": "circle-of-life-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 16, "ready": 0}
+{"src": "megatron-hl", "game": 11, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 4, "len": 16, "ready": 1}
+{"src": "optimus-hl2-2", "game": 11, "deck": "circle-of-life-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["play", "ink", "challenge"], "unspent": 1, "hand": 5, "len": 16, "ready": 1}
+{"src": "megatron-hl", "game": 11, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 4, "len": 16, "ready": 3}
+{"src": "optimus-hl2-2", "game": 11, "deck": "circle-of-life-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "challenge", "challenge"], "unspent": 0, "hand": 4, "len": 16, "ready": 2}
+{"src": "megatron-hl", "game": 11, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 4, "len": 16, "ready": 2}
+{"src": "optimus-hl2-2", "game": 11, "deck": "circle-of-life-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["play", "ink", "play", "challenge"], "unspent": 0, "hand": 3, "len": 16, "ready": 3}
+{"src": "megatron-hl", "game": 11, "deck": "amber-steel-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "play", "play", "quest", "quest"], "unspent": 0, "hand": 3, "len": 16, "ready": 3}
+{"src": "optimus-hl2-2", "game": 11, "deck": "circle-of-life-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["ink", "quest", "challenge", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 16, "ready": 5}
+{"src": "megatron-hl", "game": 11, "deck": "amber-steel-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["ink", "play", "quest", "play", "play", "play", "challenge", "quest", "quest"], "unspent": 0, "hand": 0, "len": 16, "ready": 4}
+{"src": "optimus-hl2-2", "game": 11, "deck": "circle-of-life-worlds", "turn": 13, "seat": 1, "own": 7, "kinds": ["challenge", "challenge", "challenge", "challenge", "ink", "play", "quest"], "unspent": 0, "hand": 1, "len": 16, "ready": 5}
+{"src": "megatron-hl", "game": 11, "deck": "amber-steel-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["play", "play", "quest", "quest"], "unspent": 0, "hand": 1, "len": 16, "ready": 3}
+{"src": "optimus-hl2-2", "game": 11, "deck": "circle-of-life-worlds", "turn": 15, "seat": 1, "own": 8, "kinds": ["play", "ink", "quest", "play", "play", "challenge"], "unspent": 1, "hand": 1, "len": 16, "ready": 3}
+{"src": "megatron-hl", "game": 13, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 15, "ready": 0}
+{"src": "optimus-hl2-2", "game": 13, "deck": "detectives-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 7, "len": 15, "ready": 0}
+{"src": "megatron-hl", "game": 13, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 15, "ready": 0}
+{"src": "optimus-hl2-2", "game": 13, "deck": "detectives-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 15, "ready": 0}
+{"src": "megatron-hl", "game": 13, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 15, "ready": 1}
+{"src": "optimus-hl2-2", "game": 13, "deck": "detectives-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 4, "len": 15, "ready": 1}
+{"src": "megatron-hl", "game": 13, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play"], "unspent": 0, "hand": 3, "len": 15, "ready": 2}
+{"src": "optimus-hl2-2", "game": 13, "deck": "detectives-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play"], "unspent": 0, "hand": 3, "len": 15, "ready": 2}
+{"src": "megatron-hl", "game": 13, "deck": "amber-steel-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "ink", "play", "play"], "unspent": 0, "hand": 1, "len": 15, "ready": 3}
+{"src": "optimus-hl2-2", "game": 13, "deck": "detectives-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["play", "ink", "quest", "quest", "quest"], "unspent": 1, "hand": 3, "len": 15, "ready": 3}
+{"src": "megatron-hl", "game": 13, "deck": "amber-steel-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["play", "play", "challenge", "challenge", "challenge", "quest", "quest"], "unspent": 0, "hand": 1, "len": 15, "ready": 6}
+{"src": "optimus-hl2-2", "game": 13, "deck": "detectives-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["ink", "play", "challenge", "play"], "unspent": 1, "hand": 3, "len": 15, "ready": 1}
+{"src": "megatron-hl", "game": 13, "deck": "amber-steel-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["quest", "play", "play", "play", "play", "quest", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 0, "len": 15, "ready": 6}
+{"src": "optimus-hl2-2", "game": 13, "deck": "detectives-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink", "play", "play", "challenge", "challenge"], "unspent": 0, "hand": 2, "len": 15, "ready": 2}
+{"src": "optimus-hl2-2", "game": 16, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 9, "ready": 0}
+{"src": "megatron-hl", "game": 16, "deck": "princess-aggro-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 9, "ready": 0}
+{"src": "optimus-hl2-2", "game": 16, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 9, "ready": 1}
+{"src": "megatron-hl", "game": 16, "deck": "princess-aggro-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 9, "ready": 1}
+{"src": "optimus-hl2-2", "game": 16, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 9, "ready": 3}
+{"src": "megatron-hl", "game": 16, "deck": "princess-aggro-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "challenge", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 9, "ready": 4}
+{"src": "optimus-hl2-2", "game": 16, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "challenge", "play", "quest", "quest", "quest", "quest", "quest"], "unspent": 5, "hand": 0, "len": 9, "ready": 6}
+{"src": "megatron-hl", "game": 16, "deck": "princess-aggro-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "play", "ink", "challenge", "quest", "challenge", "quest", "quest", "quest"], "unspent": 2, "hand": 0, "len": 9, "ready": 6}
+{"src": "megatron-hl", "game": 10, "deck": "circle-of-life-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 14, "ready": 0}
+{"src": "optimus-hl2-2", "game": 10, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 14, "ready": 0}
+{"src": "megatron-hl", "game": 10, "deck": "circle-of-life-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 14, "ready": 0}
+{"src": "optimus-hl2-2", "game": 10, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 4, "len": 14, "ready": 1}
+{"src": "megatron-hl", "game": 10, "deck": "circle-of-life-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 1, "hand": 5, "len": 14, "ready": 1}
+{"src": "optimus-hl2-2", "game": 10, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["play", "ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 4, "len": 14, "ready": 3}
+{"src": "megatron-hl", "game": 10, "deck": "circle-of-life-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "challenge", "play"], "unspent": 0, "hand": 5, "len": 14, "ready": 2}
+{"src": "optimus-hl2-2", "game": 10, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "ink", "play", "challenge", "quest", "quest", "quest"], "unspent": 0, "hand": 3, "len": 14, "ready": 4}
+{"src": "megatron-hl", "game": 10, "deck": "circle-of-life-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "challenge", "play", "challenge", "play", "play"], "unspent": 0, "hand": 3, "len": 14, "ready": 2}
+{"src": "optimus-hl2-2", "game": 10, "deck": "amber-steel-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "quest", "play", "challenge", "play", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 14, "ready": 5}
+{"src": "megatron-hl", "game": 10, "deck": "circle-of-life-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["challenge", "challenge", "challenge", "ink", "challenge", "play", "play"], "unspent": 0, "hand": 3, "len": 14, "ready": 4}
+{"src": "optimus-hl2-2", "game": 10, "deck": "amber-steel-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["quest", "play", "play", "quest", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 14, "ready": 5}
+{"src": "megatron-hl", "game": 10, "deck": "circle-of-life-worlds", "turn": 13, "seat": 1, "own": 7, "kinds": ["ink", "quest", "play", "play"], "unspent": 4, "hand": 3, "len": 14, "ready": 4}
+{"src": "megatron-hl", "game": 18, "deck": "princess-aggro-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 9, "ready": 0}
+{"src": "optimus-hl2-2", "game": 18, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 9, "ready": 0}
+{"src": "megatron-hl", "game": 18, "deck": "princess-aggro-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 9, "ready": 1}
+{"src": "optimus-hl2-2", "game": 18, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 4, "len": 9, "ready": 1}
+{"src": "megatron-hl", "game": 18, "deck": "princess-aggro-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest", "play"], "unspent": 0, "hand": 1, "len": 9, "ready": 3}
+{"src": "optimus-hl2-2", "game": 18, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest", "play", "quest", "play"], "unspent": 0, "hand": 1, "len": 9, "ready": 3}
+{"src": "megatron-hl", "game": 18, "deck": "princess-aggro-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "quest", "play", "ink", "quest", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 9, "ready": 5}
+{"src": "optimus-hl2-2", "game": 18, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "challenge", "play", "play", "challenge", "challenge", "quest", "quest"], "unspent": 0, "hand": 1, "len": 9, "ready": 5}
+{"src": "optimus-hl2-2", "game": 19, "deck": "princess-aggro-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 19, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 19, "deck": "princess-aggro-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 19, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "play", "quest", "quest"], "unspent": 0, "hand": 2, "len": 11, "ready": 2}
+{"src": "optimus-hl2-2", "game": 19, "deck": "princess-aggro-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "challenge", "challenge", "quest"], "unspent": 0, "hand": 2, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 19, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "quest", "quest", "quest"], "unspent": 1, "hand": 0, "len": 11, "ready": 3}
+{"src": "optimus-hl2-2", "game": 19, "deck": "princess-aggro-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "quest", "quest", "play", "quest", "quest"], "unspent": 0, "hand": 2, "len": 11, "ready": 4}
+{"src": "megatron-hl", "game": 19, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["challenge", "challenge", "play", "play", "challenge", "quest", "quest"], "unspent": 2, "hand": 0, "len": 11, "ready": 5}
+{"src": "optimus-hl2-2", "game": 19, "deck": "princess-aggro-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "quest", "quest", "quest", "quest", "play", "play"], "unspent": 0, "hand": 1, "len": 11, "ready": 4}
+{"src": "megatron-hl", "game": 19, "deck": "amber-steel-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "play", "challenge", "challenge", "quest"], "unspent": 0, "hand": 0, "len": 11, "ready": 4}
+{"src": "optimus-hl2-2", "game": 20, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 20, "deck": "emerald-ruby-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 7, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 20, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 20, "deck": "emerald-ruby-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 20, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 20, "deck": "emerald-ruby-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["challenge", "ink", "play", "play"], "unspent": 0, "hand": 4, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 20, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play", "play", "quest", "challenge", "quest"], "unspent": 0, "hand": 0, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 20, "deck": "emerald-ruby-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["challenge", "play", "ink"], "unspent": 2, "hand": 4, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 20, "deck": "amber-steel-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "quest", "quest", "quest"], "unspent": 4, "hand": 0, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 20, "deck": "emerald-ruby-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["play", "play", "play", "play"], "unspent": 0, "hand": 2, "len": 11, "ready": 2}
+{"src": "megatron-hl", "game": 22, "deck": "emerald-ruby-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 10, "ready": 0}
+{"src": "optimus-hl2-2", "game": 22, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 10, "ready": 0}
+{"src": "megatron-hl", "game": 22, "deck": "emerald-ruby-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 6, "len": 10, "ready": 0}
+{"src": "optimus-hl2-2", "game": 22, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 4, "len": 10, "ready": 1}
+{"src": "megatron-hl", "game": 22, "deck": "emerald-ruby-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 1, "hand": 5, "len": 10, "ready": 0}
+{"src": "optimus-hl2-2", "game": 22, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest", "play"], "unspent": 2, "hand": 2, "len": 10, "ready": 3}
+{"src": "megatron-hl", "game": 22, "deck": "emerald-ruby-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "ink", "ability"], "unspent": 0, "hand": 3, "len": 10, "ready": 0}
+{"src": "optimus-hl2-2", "game": 22, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "quest", "play", "play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 0, "len": 10, "ready": 5}
+{"src": "megatron-hl", "game": 22, "deck": "emerald-ruby-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["challenge", "ink", "play", "play", "play"], "unspent": 0, "hand": 1, "len": 10, "ready": 1}
+{"src": "megatron-hl", "game": 21, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 9, "ready": 0}
+{"src": "optimus-hl2-2", "game": 21, "deck": "emerald-ruby-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 7, "len": 9, "ready": 0}
+{"src": "megatron-hl", "game": 21, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 9, "ready": 1}
+{"src": "optimus-hl2-2", "game": 21, "deck": "emerald-ruby-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["play", "play", "ink"], "unspent": 1, "hand": 7, "len": 9, "ready": 0}
+{"src": "megatron-hl", "game": 21, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "quest", "quest"], "unspent": 0, "hand": 3, "len": 9, "ready": 2}
+{"src": "optimus-hl2-2", "game": 21, "deck": "emerald-ruby-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 7, "len": 9, "ready": 0}
+{"src": "megatron-hl", "game": 21, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 9, "ready": 4}
+{"src": "optimus-hl2-2", "game": 21, "deck": "emerald-ruby-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 5, "len": 9, "ready": 1}
+{"src": "optimus-hl2-2", "game": 24, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play", "play", "play"], "unspent": 0, "hand": 3, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 24, "deck": "emerald-amethyst-red", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 7, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 24, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "quest", "quest", "quest", "play"], "unspent": 0, "hand": 1, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 24, "deck": "emerald-amethyst-red", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 24, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 0, "len": 11, "ready": 5}
+{"src": "megatron-hl", "game": 24, "deck": "emerald-amethyst-red", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 24, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "quest", "quest", "quest", "quest", "quest"], "unspent": 4, "hand": 0, "len": 11, "ready": 5}
+{"src": "megatron-hl", "game": 24, "deck": "emerald-amethyst-red", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "ink", "play"], "unspent": 1, "hand": 3, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 24, "deck": "amber-steel-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "quest", "quest", "quest", "quest"], "unspent": 4, "hand": 0, "len": 11, "ready": 4}
+{"src": "megatron-hl", "game": 24, "deck": "emerald-amethyst-red", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "challenge", "play", "challenge"], "unspent": 0, "hand": 2, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 17, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 9, "ready": 0}
+{"src": "optimus-hl2-2", "game": 17, "deck": "princess-aggro-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 9, "ready": 0}
+{"src": "megatron-hl", "game": 17, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["play", "ink", "play", "quest"], "unspent": 0, "hand": 3, "len": 9, "ready": 1}
+{"src": "optimus-hl2-2", "game": 17, "deck": "princess-aggro-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest", "play", "play"], "unspent": 0, "hand": 3, "len": 9, "ready": 1}
+{"src": "megatron-hl", "game": 17, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "play", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 9, "ready": 3}
+{"src": "optimus-hl2-2", "game": 17, "deck": "princess-aggro-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 0, "len": 9, "ready": 4}
+{"src": "megatron-hl", "game": 17, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "play", "play", "challenge", "challenge", "quest", "quest", "quest", "quest"], "unspent": 1, "hand": 0, "len": 9, "ready": 6}
+{"src": "optimus-hl2-2", "game": 17, "deck": "princess-aggro-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "play", "play", "challenge", "challenge", "quest", "quest", "quest", "quest"], "unspent": 4, "hand": 0, "len": 9, "ready": 6}
+{"src": "optimus-hl2-2", "game": 23, "deck": "emerald-ruby-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 12, "ready": 0}
+{"src": "megatron-hl", "game": 23, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 12, "ready": 0}
+{"src": "optimus-hl2-2", "game": 23, "deck": "emerald-ruby-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 6, "len": 12, "ready": 0}
+{"src": "megatron-hl", "game": 23, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 5, "len": 12, "ready": 1}
+{"src": "optimus-hl2-2", "game": 23, "deck": "emerald-ruby-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 12, "ready": 0}
+{"src": "megatron-hl", "game": 23, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "play"], "unspent": 1, "hand": 3, "len": 12, "ready": 2}
+{"src": "optimus-hl2-2", "game": 23, "deck": "emerald-ruby-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 5, "len": 12, "ready": 0}
+{"src": "megatron-hl", "game": 23, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "play", "play", "quest", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 12, "ready": 5}
+{"src": "optimus-hl2-2", "game": 23, "deck": "emerald-ruby-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "ability"], "unspent": 1, "hand": 3, "len": 12, "ready": 0}
+{"src": "megatron-hl", "game": 23, "deck": "amber-steel-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "play", "quest", "quest", "quest", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 0, "len": 12, "ready": 7}
+{"src": "optimus-hl2-2", "game": 23, "deck": "emerald-ruby-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["ink", "challenge", "play"], "unspent": 6, "hand": 2, "len": 12, "ready": 1}
+{"src": "megatron-hl", "game": 26, "deck": "emerald-amethyst-red", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 10, "ready": 0}
+{"src": "optimus-hl2-2", "game": 26, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play", "play", "play"], "unspent": 0, "hand": 4, "len": 10, "ready": 0}
+{"src": "megatron-hl", "game": 26, "deck": "emerald-amethyst-red", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink"], "unspent": 2, "hand": 6, "len": 10, "ready": 0}
+{"src": "optimus-hl2-2", "game": 26, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "quest", "quest", "quest", "play"], "unspent": 0, "hand": 2, "len": 10, "ready": 3}
+{"src": "megatron-hl", "game": 26, "deck": "emerald-amethyst-red", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 10, "ready": 0}
+{"src": "optimus-hl2-2", "game": 26, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 10, "ready": 5}
+{"src": "megatron-hl", "game": 26, "deck": "emerald-amethyst-red", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "quest", "play", "ability"], "unspent": 0, "hand": 4, "len": 10, "ready": 1}
+{"src": "optimus-hl2-2", "game": 26, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "quest", "quest", "quest", "quest", "quest"], "unspent": 2, "hand": 1, "len": 10, "ready": 5}
+{"src": "megatron-hl", "game": 26, "deck": "emerald-amethyst-red", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 3, "len": 10, "ready": 1}
+{"src": "optimus-hl2-2", "game": 27, "deck": "emerald-amethyst-red", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 10, "ready": 0}
+{"src": "megatron-hl", "game": 27, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play", "play", "play"], "unspent": 0, "hand": 4, "len": 10, "ready": 0}
+{"src": "optimus-hl2-2", "game": 27, "deck": "emerald-amethyst-red", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink"], "unspent": 2, "hand": 6, "len": 10, "ready": 0}
+{"src": "megatron-hl", "game": 27, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["play", "ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 10, "ready": 3}
+{"src": "optimus-hl2-2", "game": 27, "deck": "emerald-amethyst-red", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 10, "ready": 0}
+{"src": "megatron-hl", "game": 27, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest", "quest", "quest"], "unspent": 1, "hand": 2, "len": 10, "ready": 5}
+{"src": "optimus-hl2-2", "game": 27, "deck": "emerald-amethyst-red", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play"], "unspent": 1, "hand": 6, "len": 10, "ready": 1}
+{"src": "megatron-hl", "game": 27, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "quest", "play", "quest", "quest", "quest", "quest", "quest"], "unspent": 2, "hand": 2, "len": 10, "ready": 6}
+{"src": "optimus-hl2-2", "game": 27, "deck": "emerald-amethyst-red", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 5, "len": 10, "ready": 1}
+{"src": "megatron-hl", "game": 25, "deck": "amber-steel-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play", "play", "play"], "unspent": 0, "hand": 3, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 25, "deck": "emerald-amethyst-red", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 7, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 25, "deck": "amber-steel-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 3, "len": 11, "ready": 3}
+{"src": "optimus-hl2-2", "game": 25, "deck": "emerald-amethyst-red", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 1, "hand": 6, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 25, "deck": "amber-steel-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 11, "ready": 4}
+{"src": "optimus-hl2-2", "game": 25, "deck": "emerald-amethyst-red", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 7, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 25, "deck": "amber-steel-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 11, "ready": 4}
+{"src": "optimus-hl2-2", "game": 25, "deck": "emerald-amethyst-red", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "challenge", "ability", "challenge"], "unspent": 0, "hand": 6, "len": 11, "ready": 2}
+{"src": "megatron-hl", "game": 25, "deck": "amber-steel-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play", "quest", "play", "quest", "quest"], "unspent": 2, "hand": 1, "len": 11, "ready": 3}
+{"src": "optimus-hl2-2", "game": 25, "deck": "emerald-amethyst-red", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play", "challenge", "challenge", "quest"], "unspent": 0, "hand": 5, "len": 11, "ready": 2}
+{"src": "optimus-hl2-2", "game": 15, "deck": "detectives-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 16, "ready": 0}
+{"src": "megatron-hl", "game": 15, "deck": "amber-steel-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 16, "ready": 0}
+{"src": "optimus-hl2-2", "game": 15, "deck": "detectives-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 16, "ready": 0}
+{"src": "megatron-hl", "game": 15, "deck": "amber-steel-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 16, "ready": 1}
+{"src": "optimus-hl2-2", "game": 15, "deck": "detectives-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 16, "ready": 1}
+{"src": "megatron-hl", "game": 15, "deck": "amber-steel-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["play", "ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 16, "ready": 2}
+{"src": "optimus-hl2-2", "game": 15, "deck": "detectives-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "play", "challenge", "challenge", "quest"], "unspent": 0, "hand": 2, "len": 16, "ready": 3}
+{"src": "megatron-hl", "game": 15, "deck": "amber-steel-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "ink", "play", "quest", "challenge", "quest"], "unspent": 0, "hand": 2, "len": 16, "ready": 3}
+{"src": "optimus-hl2-2", "game": 15, "deck": "detectives-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "quest", "play", "challenge"], "unspent": 0, "hand": 1, "len": 16, "ready": 2}
+{"src": "megatron-hl", "game": 15, "deck": "amber-steel-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "play", "quest", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 16, "ready": 4}
+{"src": "optimus-hl2-2", "game": 15, "deck": "detectives-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["ink", "quest", "challenge", "play", "play", "play", "quest", "challenge"], "unspent": 0, "hand": 0, "len": 16, "ready": 4}
+{"src": "megatron-hl", "game": 15, "deck": "amber-steel-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["play", "play", "quest", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 16, "ready": 4}
+{"src": "optimus-hl2-2", "game": 15, "deck": "detectives-worlds", "turn": 13, "seat": 1, "own": 7, "kinds": ["challenge", "challenge", "challenge", "challenge", "challenge", "play", "play", "play", "play"], "unspent": 0, "hand": 1, "len": 16, "ready": 5}
+{"src": "megatron-hl", "game": 15, "deck": "amber-steel-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["quest", "quest", "ink", "quest", "quest", "play", "play", "play"], "unspent": 1, "hand": 0, "len": 16, "ready": 4}
+{"src": "optimus-hl2-2", "game": 15, "deck": "detectives-worlds", "turn": 15, "seat": 1, "own": 8, "kinds": ["play", "play", "challenge", "challenge", "challenge", "play", "quest", "quest", "challenge", "quest", "quest"], "unspent": 1, "hand": 2, "len": 16, "ready": 8}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 20, "ready": 0}
+{"src": "optimus-hl2-2", "game": 29, "deck": "porfiry", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 20, "ready": 0}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 20, "ready": 0}
+{"src": "optimus-hl2-2", "game": 29, "deck": "porfiry", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 20, "ready": 1}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 4, "len": 20, "ready": 1}
+{"src": "optimus-hl2-2", "game": 29, "deck": "porfiry", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 20, "ready": 1}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "ink", "play", "quest"], "unspent": 1, "hand": 3, "len": 20, "ready": 2}
+{"src": "optimus-hl2-2", "game": 29, "deck": "porfiry", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "play", "challenge"], "unspent": 0, "hand": 2, "len": 20, "ready": 1}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play"], "unspent": 3, "hand": 2, "len": 20, "ready": 1}
+{"src": "optimus-hl2-2", "game": 29, "deck": "porfiry", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play", "quest", "quest"], "unspent": 0, "hand": 1, "len": 20, "ready": 2}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 0, "len": 20, "ready": 2}
+{"src": "optimus-hl2-2", "game": 29, "deck": "porfiry", "turn": 12, "seat": 1, "own": 6, "kinds": ["play", "play", "challenge", "quest"], "unspent": 0, "hand": 0, "len": 20, "ready": 2}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": [], "unspent": 6, "hand": 1, "len": 20, "ready": 2}
+{"src": "optimus-hl2-2", "game": 29, "deck": "porfiry", "turn": 14, "seat": 1, "own": 7, "kinds": ["quest", "play", "quest", "quest"], "unspent": 0, "hand": 0, "len": 20, "ready": 3}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": [], "unspent": 6, "hand": 2, "len": 20, "ready": 1}
+{"src": "optimus-hl2-2", "game": 29, "deck": "porfiry", "turn": 16, "seat": 1, "own": 8, "kinds": ["play", "quest", "quest", "quest", "quest"], "unspent": 1, "hand": 0, "len": 20, "ready": 4}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["ink", "challenge", "play"], "unspent": 3, "hand": 1, "len": 20, "ready": 1}
+{"src": "optimus-hl2-2", "game": 29, "deck": "porfiry", "turn": 18, "seat": 1, "own": 9, "kinds": ["challenge", "quest", "quest", "quest", "quest"], "unspent": 5, "hand": 1, "len": 20, "ready": 5}
+{"src": "megatron-hl", "game": 29, "deck": "circle-of-life-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": ["play", "ink", "play", "play"], "unspent": 4, "hand": 0, "len": 20, "ready": 1}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 25, "ready": 0}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 25, "ready": 0}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 25, "ready": 0}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 5, "len": 25, "ready": 1}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["play", "play", "ink"], "unspent": 1, "hand": 4, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 4, "len": 25, "ready": 1}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "ink", "play"], "unspent": 1, "hand": 3, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "ink", "challenge", "play"], "unspent": 0, "hand": 2, "len": 25, "ready": 1}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play"], "unspent": 0, "hand": 2, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play"], "unspent": 0, "hand": 2, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["ink", "play", "play"], "unspent": 1, "hand": 0, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 12, "seat": 1, "own": 6, "kinds": ["play", "challenge"], "unspent": 0, "hand": 2, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["quest", "quest"], "unspent": 6, "hand": 1, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink", "play", "challenge", "play"], "unspent": 1, "hand": 0, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 0, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 16, "seat": 1, "own": 8, "kinds": ["play", "challenge"], "unspent": 4, "hand": 1, "len": 25, "ready": 3}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["play", "quest", "ability"], "unspent": 3, "hand": 0, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 18, "seat": 1, "own": 9, "kinds": ["play", "play"], "unspent": 2, "hand": 1, "len": 25, "ready": 3}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": ["play", "play", "quest", "quest", "quest"], "unspent": 2, "hand": 0, "len": 25, "ready": 3}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 20, "seat": 1, "own": 10, "kinds": ["challenge", "play", "quest"], "unspent": 2, "hand": 1, "len": 25, "ready": 4}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 21, "seat": 0, "own": 11, "kinds": ["quest", "quest", "quest"], "unspent": 7, "hand": 1, "len": 25, "ready": 3}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 22, "seat": 1, "own": 11, "kinds": ["challenge", "challenge", "challenge", "play", "ink", "quest"], "unspent": 2, "hand": 1, "len": 25, "ready": 4}
+{"src": "optimus-hl2-2", "game": 28, "deck": "circle-of-life-worlds", "turn": 23, "seat": 0, "own": 12, "kinds": ["play", "quest"], "unspent": 5, "hand": 1, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 28, "deck": "porfiry", "turn": 24, "seat": 1, "own": 12, "kinds": ["challenge", "play", "play", "quest"], "unspent": 2, "hand": 0, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 30, "deck": "porfiry", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 19, "ready": 0}
+{"src": "optimus-hl2-2", "game": 30, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 19, "ready": 0}
+{"src": "megatron-hl", "game": 30, "deck": "porfiry", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 1, "hand": 4, "len": 19, "ready": 1}
+{"src": "optimus-hl2-2", "game": 30, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["play", "ink", "play", "play"], "unspent": 0, "hand": 4, "len": 19, "ready": 1}
+{"src": "megatron-hl", "game": 30, "deck": "porfiry", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 3, "len": 19, "ready": 2}
+{"src": "optimus-hl2-2", "game": 30, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["play", "ink", "play", "quest"], "unspent": 0, "hand": 3, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 30, "deck": "porfiry", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "ink", "play", "challenge", "quest"], "unspent": 0, "hand": 1, "len": 19, "ready": 2}
+{"src": "optimus-hl2-2", "game": 30, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "play", "ink", "play"], "unspent": 1, "hand": 2, "len": 19, "ready": 1}
+{"src": "megatron-hl", "game": 30, "deck": "porfiry", "turn": 9, "seat": 1, "own": 5, "kinds": ["play", "challenge", "quest", "quest"], "unspent": 0, "hand": 2, "len": 19, "ready": 3}
+{"src": "optimus-hl2-2", "game": 30, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink"], "unspent": 5, "hand": 2, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 30, "deck": "porfiry", "turn": 11, "seat": 1, "own": 6, "kinds": ["play", "quest", "ink", "quest", "quest", "quest"], "unspent": 1, "hand": 2, "len": 19, "ready": 4}
+{"src": "optimus-hl2-2", "game": 30, "deck": "circle-of-life-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["ink", "play", "challenge", "quest"], "unspent": 0, "hand": 1, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 30, "deck": "porfiry", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "quest", "ink", "challenge", "quest"], "unspent": 1, "hand": 3, "len": 19, "ready": 3}
+{"src": "optimus-hl2-2", "game": 30, "deck": "circle-of-life-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["play", "quest", "quest"], "unspent": 2, "hand": 1, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 30, "deck": "porfiry", "turn": 15, "seat": 1, "own": 8, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 2, "len": 19, "ready": 1}
+{"src": "optimus-hl2-2", "game": 30, "deck": "circle-of-life-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["ink", "play", "quest", "quest"], "unspent": 0, "hand": 0, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 30, "deck": "porfiry", "turn": 17, "seat": 1, "own": 9, "kinds": ["ink", "play", "play", "quest", "quest", "quest"], "unspent": 2, "hand": 0, "len": 19, "ready": 3}
+{"src": "optimus-hl2-2", "game": 30, "deck": "circle-of-life-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["play", "challenge", "challenge", "challenge"], "unspent": 4, "hand": 1, "len": 19, "ready": 3}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 21, "ready": 0}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 21, "ready": 0}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 21, "ready": 1}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["play", "ink", "play", "play"], "unspent": 0, "hand": 4, "len": 21, "ready": 1}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "challenge", "quest"], "unspent": 0, "hand": 3, "len": 21, "ready": 2}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 2, "len": 21, "ready": 2}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "challenge", "play"], "unspent": 0, "hand": 2, "len": 21, "ready": 1}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "play"], "unspent": 2, "hand": 1, "len": 21, "ready": 1}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 2, "len": 21, "ready": 1}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "play"], "unspent": 0, "hand": 0, "len": 21, "ready": 2}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 11, "seat": 1, "own": 6, "kinds": ["ink", "play", "play", "quest", "quest"], "unspent": 2, "hand": 0, "len": 21, "ready": 2}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["play", "quest", "quest", "quest"], "unspent": 2, "hand": 1, "len": 21, "ready": 3}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "challenge", "challenge", "quest", "challenge"], "unspent": 3, "hand": 0, "len": 21, "ready": 4}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["ink", "play"], "unspent": 0, "hand": 0, "len": 21, "ready": 0}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 15, "seat": 1, "own": 8, "kinds": ["play", "quest", "play", "quest"], "unspent": 0, "hand": 0, "len": 21, "ready": 2}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["play"], "unspent": 4, "hand": 0, "len": 21, "ready": 0}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 17, "seat": 1, "own": 9, "kinds": ["play", "quest", "quest", "quest"], "unspent": 3, "hand": 1, "len": 21, "ready": 3}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["play", "play"], "unspent": 2, "hand": 1, "len": 21, "ready": 1}
+{"src": "optimus-hl2-2", "game": 31, "deck": "porfiry", "turn": 19, "seat": 1, "own": 10, "kinds": ["challenge", "quest", "quest", "quest", "play"], "unspent": 5, "hand": 2, "len": 21, "ready": 4}
+{"src": "megatron-hl", "game": 31, "deck": "circle-of-life-worlds", "turn": 20, "seat": 0, "own": 10, "kinds": ["ink", "quest", "play"], "unspent": 4, "hand": 1, "len": 21, "ready": 1}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 22, "ready": 0}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 22, "ready": 0}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink"], "unspent": 2, "hand": 6, "len": 22, "ready": 0}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 5, "len": 22, "ready": 1}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play"], "unspent": 1, "hand": 4, "len": 22, "ready": 0}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["play", "ink"], "unspent": 1, "hand": 4, "len": 22, "ready": 2}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play", "play"], "unspent": 1, "hand": 2, "len": 22, "ready": 1}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 22, "ready": 0}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play"], "unspent": 2, "hand": 1, "len": 22, "ready": 1}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 22, "ready": 1}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 0, "len": 22, "ready": 1}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["ink", "play", "quest", "play", "quest"], "unspent": 0, "hand": 2, "len": 22, "ready": 3}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["play", "challenge", "play", "quest"], "unspent": 0, "hand": 1, "len": 22, "ready": 2}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink", "play", "challenge", "quest", "play", "quest"], "unspent": 0, "hand": 2, "len": 22, "ready": 4}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["challenge", "play", "play"], "unspent": 2, "hand": 1, "len": 22, "ready": 3}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 16, "seat": 1, "own": 8, "kinds": ["ink", "play", "play", "challenge", "quest"], "unspent": 3, "hand": 1, "len": 22, "ready": 3}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["play", "challenge", "challenge"], "unspent": 4, "hand": 2, "len": 22, "ready": 2}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 18, "seat": 1, "own": 9, "kinds": ["play", "play", "quest", "quest"], "unspent": 0, "hand": 1, "len": 22, "ready": 3}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": ["play", "play"], "unspent": 1, "hand": 1, "len": 22, "ready": 0}
+{"src": "megatron-hl", "game": 32, "deck": "detectives-worlds", "turn": 20, "seat": 1, "own": 10, "kinds": ["play", "quest", "quest", "quest", "quest"], "unspent": 3, "hand": 2, "len": 22, "ready": 4}
+{"src": "optimus-hl2-2", "game": 32, "deck": "circle-of-life-worlds", "turn": 21, "seat": 0, "own": 11, "kinds": ["play"], "unspent": 3, "hand": 2, "len": 22, "ready": 0}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 23, "ready": 0}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 7, "len": 23, "ready": 0}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["play", "ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink"], "unspent": 2, "hand": 7, "len": 23, "ready": 0}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "ability", "play"], "unspent": 0, "hand": 3, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 23, "ready": 0}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "quest", "quest", "quest", "play"], "unspent": 0, "hand": 1, "len": 23, "ready": 3}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "play", "ink"], "unspent": 1, "hand": 4, "len": 23, "ready": 1}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["quest", "play", "play"], "unspent": 1, "hand": 0, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "challenge", "ink"], "unspent": 1, "hand": 3, "len": 23, "ready": 1}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["play", "quest", "quest"], "unspent": 0, "hand": 0, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["play", "play", "ink", "play"], "unspent": 0, "hand": 1, "len": 23, "ready": 1}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "play", "challenge", "quest", "quest"], "unspent": 0, "hand": 1, "len": 23, "ready": 3}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["play", "challenge", "challenge"], "unspent": 3, "hand": 2, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 15, "seat": 1, "own": 8, "kinds": ["quest", "play", "play"], "unspent": 3, "hand": 0, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["challenge", "ink"], "unspent": 7, "hand": 2, "len": 23, "ready": 1}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 17, "seat": 1, "own": 9, "kinds": ["quest", "quest"], "unspent": 6, "hand": 1, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["play", "ink", "play"], "unspent": 2, "hand": 2, "len": 23, "ready": 0}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 19, "seat": 1, "own": 10, "kinds": ["play", "quest", "quest"], "unspent": 2, "hand": 2, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 20, "seat": 0, "own": 10, "kinds": ["challenge", "challenge", "ink", "play"], "unspent": 6, "hand": 2, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 35, "deck": "detectives-worlds", "turn": 21, "seat": 1, "own": 11, "kinds": ["ink", "quest", "play"], "unspent": 3, "hand": 2, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 35, "deck": "circle-of-life-worlds", "turn": 22, "seat": 0, "own": 11, "kinds": ["play"], "unspent": 0, "hand": 1, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 23, "ready": 0}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 7, "len": 23, "ready": 0}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 23, "ready": 1}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink"], "unspent": 2, "hand": 7, "len": 23, "ready": 0}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "quest", "quest"], "unspent": 1, "hand": 3, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 23, "ready": 0}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 3, "len": 23, "ready": 3}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 5, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["play", "quest", "quest", "challenge", "ink", "play"], "unspent": 0, "hand": 3, "len": 23, "ready": 3}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "play", "play"], "unspent": 1, "hand": 3, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["ink", "play", "play", "quest", "quest"], "unspent": 0, "hand": 2, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["ink", "challenge", "quest"], "unspent": 6, "hand": 2, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "ink", "quest", "play", "quest", "quest"], "unspent": 0, "hand": 1, "len": 23, "ready": 3}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["ink", "play", "challenge", "challenge"], "unspent": 0, "hand": 0, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 15, "seat": 1, "own": 8, "kinds": ["play", "challenge"], "unspent": 2, "hand": 2, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["play", "quest"], "unspent": 1, "hand": 0, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 17, "seat": 1, "own": 9, "kinds": ["play", "challenge", "quest"], "unspent": 2, "hand": 2, "len": 23, "ready": 3}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["play", "quest", "ability", "challenge"], "unspent": 3, "hand": 1, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 19, "seat": 1, "own": 10, "kinds": ["play", "play", "challenge", "challenge"], "unspent": 2, "hand": 1, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 20, "seat": 0, "own": 10, "kinds": ["play"], "unspent": 0, "hand": 0, "len": 23, "ready": 0}
+{"src": "megatron-hl", "game": 34, "deck": "detectives-worlds", "turn": 21, "seat": 1, "own": 11, "kinds": ["play", "quest", "quest", "quest"], "unspent": 2, "hand": 3, "len": 23, "ready": 3}
+{"src": "optimus-hl2-2", "game": 34, "deck": "circle-of-life-worlds", "turn": 22, "seat": 0, "own": 11, "kinds": ["play", "challenge"], "unspent": 5, "hand": 0, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 37, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 16, "ready": 0}
+{"src": "optimus-hl2-2", "game": 37, "deck": "princess-aggro-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 16, "ready": 0}
+{"src": "megatron-hl", "game": 37, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 16, "ready": 0}
+{"src": "optimus-hl2-2", "game": 37, "deck": "princess-aggro-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 16, "ready": 1}
+{"src": "megatron-hl", "game": 37, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 16, "ready": 1}
+{"src": "optimus-hl2-2", "game": 37, "deck": "princess-aggro-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["play", "ink", "play", "quest", "quest"], "unspent": 0, "hand": 3, "len": 16, "ready": 3}
+{"src": "megatron-hl", "game": 37, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "ink", "challenge", "play", "play"], "unspent": 1, "hand": 3, "len": 16, "ready": 2}
+{"src": "optimus-hl2-2", "game": 37, "deck": "princess-aggro-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "challenge", "quest", "quest", "quest", "challenge"], "unspent": 0, "hand": 3, "len": 16, "ready": 5}
+{"src": "megatron-hl", "game": 37, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["challenge", "challenge", "ink", "play", "play"], "unspent": 1, "hand": 2, "len": 16, "ready": 3}
+{"src": "optimus-hl2-2", "game": 37, "deck": "princess-aggro-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play", "challenge", "play", "play", "play"], "unspent": 0, "hand": 1, "len": 16, "ready": 1}
+{"src": "megatron-hl", "game": 37, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 1, "len": 16, "ready": 2}
+{"src": "optimus-hl2-2", "game": 37, "deck": "princess-aggro-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["ink", "play", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 16, "ready": 3}
+{"src": "megatron-hl", "game": 37, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["challenge", "play", "challenge", "ink"], "unspent": 1, "hand": 2, "len": 16, "ready": 2}
+{"src": "optimus-hl2-2", "game": 37, "deck": "princess-aggro-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["play", "quest", "quest", "quest", "play"], "unspent": 0, "hand": 1, "len": 16, "ready": 3}
+{"src": "megatron-hl", "game": 37, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["ink", "challenge", "challenge", "quest", "play", "play"], "unspent": 3, "hand": 2, "len": 16, "ready": 3}
+{"src": "optimus-hl2-2", "game": 36, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 16, "ready": 0}
+{"src": "megatron-hl", "game": 36, "deck": "princess-aggro-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 16, "ready": 0}
+{"src": "optimus-hl2-2", "game": 36, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 16, "ready": 0}
+{"src": "megatron-hl", "game": 36, "deck": "princess-aggro-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 4, "len": 16, "ready": 1}
+{"src": "optimus-hl2-2", "game": 36, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["play", "play", "ink"], "unspent": 1, "hand": 4, "len": 16, "ready": 1}
+{"src": "megatron-hl", "game": 36, "deck": "princess-aggro-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["play", "ink", "quest", "quest", "play", "quest"], "unspent": 0, "hand": 4, "len": 16, "ready": 3}
+{"src": "optimus-hl2-2", "game": 36, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "play", "play", "ink", "challenge"], "unspent": 1, "hand": 5, "len": 16, "ready": 2}
+{"src": "megatron-hl", "game": 36, "deck": "princess-aggro-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "quest", "play", "challenge", "quest", "quest"], "unspent": 0, "hand": 3, "len": 16, "ready": 4}
+{"src": "optimus-hl2-2", "game": 36, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play", "challenge", "challenge", "play", "ability", "play"], "unspent": 0, "hand": 4, "len": 16, "ready": 3}
+{"src": "megatron-hl", "game": 36, "deck": "princess-aggro-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play", "play", "challenge", "quest", "play", "quest"], "unspent": 0, "hand": 2, "len": 16, "ready": 3}
+{"src": "optimus-hl2-2", "game": 36, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["play", "ink", "challenge", "challenge", "play", "quest"], "unspent": 1, "hand": 3, "len": 16, "ready": 4}
+{"src": "megatron-hl", "game": 36, "deck": "princess-aggro-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["ink", "quest", "play", "play", "quest", "quest"], "unspent": 0, "hand": 2, "len": 16, "ready": 3}
+{"src": "optimus-hl2-2", "game": 36, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["challenge", "challenge", "challenge", "challenge", "challenge", "play", "ink"], "unspent": 3, "hand": 2, "len": 16, "ready": 5}
+{"src": "megatron-hl", "game": 36, "deck": "princess-aggro-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink", "quest", "play", "play"], "unspent": 3, "hand": 0, "len": 16, "ready": 1}
+{"src": "optimus-hl2-2", "game": 36, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["play"], "unspent": 1, "hand": 2, "len": 16, "ready": 0}
+{"src": "optimus-hl2-2", "game": 39, "deck": "princess-aggro-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 39, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 39, "deck": "princess-aggro-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 3, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 39, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["play", "ink", "play", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 39, "deck": "princess-aggro-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "challenge", "quest", "quest"], "unspent": 0, "hand": 2, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 39, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["challenge", "ink", "play"], "unspent": 0, "hand": 4, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 39, "deck": "princess-aggro-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "quest", "quest", "play", "play", "play"], "unspent": 1, "hand": 1, "len": 11, "ready": 2}
+{"src": "megatron-hl", "game": 39, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "play"], "unspent": 1, "hand": 4, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 39, "deck": "princess-aggro-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["quest", "quest", "quest", "quest", "quest"], "unspent": 6, "hand": 3, "len": 11, "ready": 5}
+{"src": "megatron-hl", "game": 39, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "play"], "unspent": 1, "hand": 3, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 20, "ready": 0}
+{"src": "optimus-hl2-2", "game": 33, "deck": "detectives-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 20, "ready": 0}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 20, "ready": 0}
+{"src": "optimus-hl2-2", "game": 33, "deck": "detectives-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 5, "len": 20, "ready": 1}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 5, "len": 20, "ready": 1}
+{"src": "optimus-hl2-2", "game": 33, "deck": "detectives-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "quest", "challenge"], "unspent": 0, "hand": 3, "len": 20, "ready": 2}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 20, "ready": 1}
+{"src": "optimus-hl2-2", "game": 33, "deck": "detectives-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 20, "ready": 3}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play", "challenge", "quest"], "unspent": 1, "hand": 3, "len": 20, "ready": 2}
+{"src": "optimus-hl2-2", "game": 33, "deck": "detectives-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["play", "ink", "challenge", "quest", "quest"], "unspent": 1, "hand": 1, "len": 20, "ready": 3}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["ink", "play", "play", "quest", "play", "play"], "unspent": 0, "hand": 1, "len": 20, "ready": 2}
+{"src": "optimus-hl2-2", "game": 33, "deck": "detectives-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["quest", "play", "play", "quest", "challenge", "quest"], "unspent": 1, "hand": 0, "len": 20, "ready": 4}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["play", "play", "quest", "challenge", "play", "challenge"], "unspent": 0, "hand": 1, "len": 20, "ready": 4}
+{"src": "optimus-hl2-2", "game": 33, "deck": "detectives-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["play", "challenge", "challenge", "play", "quest", "challenge"], "unspent": 3, "hand": 0, "len": 20, "ready": 4}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["ink", "play", "quest", "challenge"], "unspent": 4, "hand": 1, "len": 20, "ready": 3}
+{"src": "optimus-hl2-2", "game": 33, "deck": "detectives-worlds", "turn": 16, "seat": 1, "own": 8, "kinds": ["play", "quest", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 0, "len": 20, "ready": 4}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["challenge", "challenge", "play"], "unspent": 0, "hand": 0, "len": 20, "ready": 3}
+{"src": "optimus-hl2-2", "game": 33, "deck": "detectives-worlds", "turn": 18, "seat": 1, "own": 9, "kinds": ["ink", "play", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 20, "ready": 3}
+{"src": "megatron-hl", "game": 33, "deck": "circle-of-life-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": ["play", "challenge", "quest", "ink", "challenge"], "unspent": 2, "hand": 0, "len": 20, "ready": 3}
+{"src": "megatron-hl", "game": 38, "deck": "princess-aggro-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 18, "ready": 0}
+{"src": "optimus-hl2-2", "game": 38, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 18, "ready": 0}
+{"src": "megatron-hl", "game": 38, "deck": "princess-aggro-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["play", "ink"], "unspent": 1, "hand": 4, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 38, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["play", "play", "ink"], "unspent": 1, "hand": 6, "len": 18, "ready": 1}
+{"src": "megatron-hl", "game": 38, "deck": "princess-aggro-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["play", "quest", "ink", "play", "quest"], "unspent": 0, "hand": 2, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 38, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["play", "ink", "play", "challenge"], "unspent": 0, "hand": 5, "len": 18, "ready": 2}
+{"src": "megatron-hl", "game": 38, "deck": "princess-aggro-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "quest", "ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 18, "ready": 4}
+{"src": "optimus-hl2-2", "game": 38, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "challenge", "play", "challenge", "play", "play"], "unspent": 0, "hand": 2, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 38, "deck": "princess-aggro-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "play", "quest", "quest"], "unspent": 1, "hand": 0, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 38, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "challenge", "play", "challenge", "quest", "quest", "quest"], "unspent": 2, "hand": 1, "len": 18, "ready": 5}
+{"src": "megatron-hl", "game": 38, "deck": "princess-aggro-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["play", "play", "quest", "quest"], "unspent": 3, "hand": 0, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 38, "deck": "circle-of-life-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["challenge", "ink", "play", "challenge", "quest"], "unspent": 1, "hand": 1, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 38, "deck": "princess-aggro-worlds", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "quest", "play", "challenge"], "unspent": 4, "hand": 0, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 38, "deck": "circle-of-life-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["challenge", "ink", "quest", "play", "play"], "unspent": 1, "hand": 0, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 38, "deck": "princess-aggro-worlds", "turn": 15, "seat": 1, "own": 8, "kinds": ["play"], "unspent": 6, "hand": 0, "len": 18, "ready": 0}
+{"src": "optimus-hl2-2", "game": 38, "deck": "circle-of-life-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["quest", "quest", "quest", "quest", "play", "play"], "unspent": 4, "hand": 0, "len": 18, "ready": 4}
+{"src": "megatron-hl", "game": 38, "deck": "princess-aggro-worlds", "turn": 17, "seat": 1, "own": 9, "kinds": ["play", "quest", "play"], "unspent": 3, "hand": 0, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 40, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 19, "ready": 0}
+{"src": "megatron-hl", "game": 40, "deck": "emerald-ruby-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 7, "len": 19, "ready": 0}
+{"src": "optimus-hl2-2", "game": 40, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink"], "unspent": 2, "hand": 6, "len": 19, "ready": 0}
+{"src": "megatron-hl", "game": 40, "deck": "emerald-ruby-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 19, "ready": 0}
+{"src": "optimus-hl2-2", "game": 40, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 19, "ready": 0}
+{"src": "megatron-hl", "game": 40, "deck": "emerald-ruby-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 19, "ready": 1}
+{"src": "optimus-hl2-2", "game": 40, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "play", "ink", "play", "play"], "unspent": 0, "hand": 5, "len": 19, "ready": 1}
+{"src": "megatron-hl", "game": 40, "deck": "emerald-ruby-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "play", "challenge"], "unspent": 0, "hand": 4, "len": 19, "ready": 1}
+{"src": "optimus-hl2-2", "game": 40, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "ink"], "unspent": 3, "hand": 5, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 40, "deck": "emerald-ruby-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 4, "len": 19, "ready": 1}
+{"src": "optimus-hl2-2", "game": 40, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 40, "deck": "emerald-ruby-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["ink", "play", "play", "quest", "quest", "ability", "play"], "unspent": 0, "hand": 3, "len": 19, "ready": 2}
+{"src": "optimus-hl2-2", "game": 40, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 2, "hand": 3, "len": 19, "ready": 3}
+{"src": "megatron-hl", "game": 40, "deck": "emerald-ruby-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 3, "len": 19, "ready": 0}
+{"src": "optimus-hl2-2", "game": 40, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["quest", "play", "play", "play", "play"], "unspent": 1, "hand": 3, "len": 19, "ready": 4}
+{"src": "megatron-hl", "game": 40, "deck": "emerald-ruby-worlds", "turn": 16, "seat": 1, "own": 8, "kinds": ["ink", "challenge", "play", "play"], "unspent": 3, "hand": 2, "len": 19, "ready": 1}
+{"src": "optimus-hl2-2", "game": 40, "deck": "circle-of-life-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["ink", "quest", "play", "quest", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 19, "ready": 6}
+{"src": "megatron-hl", "game": 40, "deck": "emerald-ruby-worlds", "turn": 18, "seat": 1, "own": 9, "kinds": ["play", "play"], "unspent": 3, "hand": 1, "len": 19, "ready": 0}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 25, "ready": 0}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 7, "len": 25, "ready": 0}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 25, "ready": 0}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 25, "ready": 0}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["play", "ink"], "unspent": 1, "hand": 4, "len": 25, "ready": 1}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 5, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "quest", "quest", "ink"], "unspent": 1, "hand": 4, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "challenge", "quest"], "unspent": 1, "hand": 4, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "challenge", "quest", "ink"], "unspent": 1, "hand": 3, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["play", "ink"], "unspent": 1, "hand": 4, "len": 25, "ready": 0}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 2, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["ink", "play"], "unspent": 1, "hand": 3, "len": 25, "ready": 0}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["ink", "play", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 25, "ready": 3}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink", "challenge", "play", "challenge"], "unspent": 4, "hand": 2, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["play", "ink", "play", "play", "quest"], "unspent": 0, "hand": 2, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 16, "seat": 1, "own": 8, "kinds": ["play", "quest"], "unspent": 4, "hand": 2, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["play", "quest", "challenge"], "unspent": 4, "hand": 2, "len": 25, "ready": 3}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 18, "seat": 1, "own": 9, "kinds": ["play", "quest"], "unspent": 4, "hand": 2, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": ["quest"], "unspent": 8, "hand": 3, "len": 25, "ready": 3}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 20, "seat": 1, "own": 10, "kinds": ["play"], "unspent": 4, "hand": 2, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 21, "seat": 0, "own": 11, "kinds": ["quest", "ink", "play", "quest", "quest"], "unspent": 0, "hand": 2, "len": 25, "ready": 3}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 22, "seat": 1, "own": 11, "kinds": ["challenge", "play", "challenge", "ability"], "unspent": 1, "hand": 1, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 41, "deck": "circle-of-life-worlds", "turn": 23, "seat": 0, "own": 12, "kinds": ["play", "quest", "quest"], "unspent": 2, "hand": 1, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 41, "deck": "emerald-ruby-worlds", "turn": 24, "seat": 1, "own": 12, "kinds": [], "unspent": 7, "hand": 3, "len": 25, "ready": 0}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 22, "ready": 0}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 22, "ready": 0}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 22, "ready": 0}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 6, "len": 22, "ready": 1}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 22, "ready": 1}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["play", "play", "ink"], "unspent": 2, "hand": 6, "len": 22, "ready": 1}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "ink", "quest"], "unspent": 1, "hand": 5, "len": 22, "ready": 2}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "challenge", "challenge", "play"], "unspent": 2, "hand": 5, "len": 22, "ready": 2}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "challenge", "quest"], "unspent": 0, "hand": 4, "len": 22, "ready": 2}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "play", "challenge", "quest"], "unspent": 0, "hand": 4, "len": 22, "ready": 2}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["play"], "unspent": 0, "hand": 4, "len": 22, "ready": 1}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["ink", "play", "play"], "unspent": 2, "hand": 2, "len": 22, "ready": 2}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "quest"], "unspent": 0, "hand": 4, "len": 22, "ready": 1}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["ink", "play", "play", "play", "quest"], "unspent": 0, "hand": 0, "len": 22, "ready": 3}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 15, "seat": 1, "own": 8, "kinds": ["challenge", "ink", "play", "play"], "unspent": 0, "hand": 2, "len": 22, "ready": 1}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["play", "challenge", "quest", "quest"], "unspent": 0, "hand": 0, "len": 22, "ready": 3}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 17, "seat": 1, "own": 9, "kinds": ["play", "play", "ink", "quest"], "unspent": 3, "hand": 2, "len": 22, "ready": 1}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["play", "challenge", "play", "quest", "quest"], "unspent": 0, "hand": 1, "len": 22, "ready": 3}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 19, "seat": 1, "own": 10, "kinds": ["play", "play"], "unspent": 4, "hand": 3, "len": 22, "ready": 1}
+{"src": "optimus-hl2-2", "game": 42, "deck": "circle-of-life-worlds", "turn": 20, "seat": 0, "own": 10, "kinds": ["play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 22, "ready": 4}
+{"src": "megatron-hl", "game": 42, "deck": "emerald-ruby-worlds", "turn": 21, "seat": 1, "own": 11, "kinds": ["quest", "ink", "play", "play", "play", "play"], "unspent": 2, "hand": 2, "len": 22, "ready": 1}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 26, "ready": 0}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 26, "ready": 0}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 26, "ready": 0}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 1, "hand": 5, "len": 26, "ready": 1}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["play", "challenge", "ink"], "unspent": 1, "hand": 4, "len": 26, "ready": 1}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "challenge", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 26, "ready": 2}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "ink", "play", "challenge"], "unspent": 0, "hand": 3, "len": 26, "ready": 1}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "challenge", "play", "challenge", "quest"], "unspent": 2, "hand": 2, "len": 26, "ready": 3}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 1, "len": 26, "ready": 1}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 1, "len": 26, "ready": 1}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["play"], "unspent": 2, "hand": 1, "len": 26, "ready": 1}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 12, "seat": 1, "own": 6, "kinds": ["quest"], "unspent": 5, "hand": 2, "len": 26, "ready": 2}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 0, "len": 26, "ready": 1}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink", "play", "challenge"], "unspent": 1, "hand": 1, "len": 26, "ready": 1}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["play"], "unspent": 4, "hand": 0, "len": 26, "ready": 0}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 16, "seat": 1, "own": 8, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 0, "len": 26, "ready": 1}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": [], "unspent": 6, "hand": 1, "len": 26, "ready": 1}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 18, "seat": 1, "own": 9, "kinds": ["play", "quest", "quest"], "unspent": 6, "hand": 0, "len": 26, "ready": 2}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": [], "unspent": 6, "hand": 2, "len": 26, "ready": 1}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 20, "seat": 1, "own": 10, "kinds": ["quest", "quest", "quest"], "unspent": 7, "hand": 1, "len": 26, "ready": 3}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 21, "seat": 0, "own": 11, "kinds": ["play", "ink", "challenge"], "unspent": 3, "hand": 2, "len": 26, "ready": 1}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 22, "seat": 1, "own": 11, "kinds": ["quest", "quest", "quest", "play"], "unspent": 2, "hand": 1, "len": 26, "ready": 3}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 23, "seat": 0, "own": 12, "kinds": ["challenge", "play"], "unspent": 0, "hand": 1, "len": 26, "ready": 2}
+{"src": "optimus-hl2-2", "game": 45, "deck": "emerald-amethyst-red", "turn": 24, "seat": 1, "own": 12, "kinds": ["play", "quest", "quest"], "unspent": 0, "hand": 2, "len": 26, "ready": 2}
+{"src": "megatron-hl", "game": 45, "deck": "circle-of-life-worlds", "turn": 25, "seat": 0, "own": 13, "kinds": ["ink", "challenge", "challenge", "challenge"], "unspent": 8, "hand": 1, "len": 26, "ready": 3}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink"], "unspent": 1, "hand": 6, "len": 29, "ready": 0}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 29, "ready": 0}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 29, "ready": 0}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 29, "ready": 1}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 29, "ready": 1}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 4, "len": 29, "ready": 2}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play"], "unspent": 2, "hand": 4, "len": 29, "ready": 1}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "play"], "unspent": 1, "hand": 2, "len": 29, "ready": 2}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play", "quest", "quest"], "unspent": 0, "hand": 3, "len": 29, "ready": 2}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play", "challenge", "challenge", "challenge"], "unspent": 0, "hand": 1, "len": 29, "ready": 3}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 2, "len": 29, "ready": 1}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 12, "seat": 1, "own": 6, "kinds": ["ink", "challenge", "play", "quest"], "unspent": 1, "hand": 0, "len": 29, "ready": 2}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["play"], "unspent": 0, "hand": 2, "len": 29, "ready": 0}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 14, "seat": 1, "own": 7, "kinds": ["play", "quest"], "unspent": 3, "hand": 0, "len": 29, "ready": 2}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["play", "quest"], "unspent": 0, "hand": 2, "len": 29, "ready": 1}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 16, "seat": 1, "own": 8, "kinds": [], "unspent": 6, "hand": 1, "len": 29, "ready": 2}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["quest", "quest"], "unspent": 6, "hand": 3, "len": 29, "ready": 2}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 18, "seat": 1, "own": 9, "kinds": [], "unspent": 6, "hand": 2, "len": 29, "ready": 1}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": ["ink", "quest", "quest", "play"], "unspent": 4, "hand": 2, "len": 29, "ready": 2}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 20, "seat": 1, "own": 10, "kinds": ["play", "ink", "play", "challenge"], "unspent": 0, "hand": 0, "len": 29, "ready": 1}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 21, "seat": 0, "own": 11, "kinds": ["play", "play", "quest"], "unspent": 2, "hand": 3, "len": 29, "ready": 1}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 22, "seat": 1, "own": 11, "kinds": ["play", "ink"], "unspent": 1, "hand": 0, "len": 29, "ready": 0}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 23, "seat": 0, "own": 12, "kinds": ["ink", "play", "quest", "quest"], "unspent": 0, "hand": 2, "len": 29, "ready": 2}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 24, "seat": 1, "own": 12, "kinds": ["play", "challenge"], "unspent": 3, "hand": 0, "len": 29, "ready": 1}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 25, "seat": 0, "own": 13, "kinds": ["play", "play", "quest"], "unspent": 1, "hand": 2, "len": 29, "ready": 1}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 26, "seat": 1, "own": 13, "kinds": ["play", "ability", "challenge", "ability", "ability", "quest"], "unspent": 0, "hand": 0, "len": 29, "ready": 2}
+{"src": "optimus-hl2-2", "game": 44, "deck": "circle-of-life-worlds", "turn": 27, "seat": 0, "own": 14, "kinds": ["play", "play", "ink", "play", "quest"], "unspent": 0, "hand": 1, "len": 29, "ready": 1}
+{"src": "megatron-hl", "game": 44, "deck": "emerald-amethyst-red", "turn": 28, "seat": 1, "own": 14, "kinds": ["play", "challenge", "ability", "quest", "quest"], "unspent": 0, "hand": 0, "len": 29, "ready": 3}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 25, "ready": 0}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 25, "ready": 0}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 25, "ready": 1}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 5, "seat": 1, "own": 3, "kinds": ["quest", "ink", "play"], "unspent": 0, "hand": 4, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "play"], "unspent": 0, "hand": 2, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "ink"], "unspent": 2, "hand": 3, "len": 25, "ready": 0}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "play", "quest", "quest"], "unspent": 2, "hand": 1, "len": 25, "ready": 3}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 2, "len": 25, "ready": 1}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "challenge", "quest"], "unspent": 2, "hand": 1, "len": 25, "ready": 3}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 11, "seat": 1, "own": 6, "kinds": ["play", "ink", "play", "quest"], "unspent": 0, "hand": 2, "len": 25, "ready": 1}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["quest", "quest"], "unspent": 4, "hand": 2, "len": 25, "ready": 3}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 13, "seat": 1, "own": 7, "kinds": ["ink", "play", "challenge", "challenge"], "unspent": 0, "hand": 0, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["ink", "play"], "unspent": 3, "hand": 2, "len": 25, "ready": 1}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 15, "seat": 1, "own": 8, "kinds": ["play", "play", "quest", "quest"], "unspent": 0, "hand": 1, "len": 25, "ready": 3}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["ink", "quest", "play"], "unspent": 0, "hand": 1, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 17, "seat": 1, "own": 9, "kinds": ["ability", "play", "play", "challenge", "quest"], "unspent": 1, "hand": 2, "len": 25, "ready": 3}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["quest", "play", "quest"], "unspent": 0, "hand": 1, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 19, "seat": 1, "own": 10, "kinds": ["ink", "play", "play", "play", "play"], "unspent": 0, "hand": 2, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 20, "seat": 0, "own": 10, "kinds": ["play", "quest", "quest"], "unspent": 1, "hand": 1, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 21, "seat": 1, "own": 11, "kinds": ["ink", "play", "play", "quest", "quest", "quest"], "unspent": 2, "hand": 1, "len": 25, "ready": 3}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 22, "seat": 0, "own": 11, "kinds": ["challenge", "play", "play"], "unspent": 0, "hand": 1, "len": 25, "ready": 2}
+{"src": "megatron-hl", "game": 46, "deck": "emerald-amethyst-red", "turn": 23, "seat": 1, "own": 12, "kinds": ["play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 25, "ready": 4}
+{"src": "optimus-hl2-2", "game": 46, "deck": "circle-of-life-worlds", "turn": 24, "seat": 0, "own": 12, "kinds": ["challenge", "play", "challenge", "play"], "unspent": 0, "hand": 1, "len": 25, "ready": 2}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 28, "ready": 0}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 28, "ready": 0}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 28, "ready": 1}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["challenge", "ink", "play"], "unspent": 0, "hand": 5, "len": 28, "ready": 1}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "challenge", "play"], "unspent": 0, "hand": 2, "len": 28, "ready": 2}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play"], "unspent": 1, "hand": 4, "len": 28, "ready": 0}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "quest"], "unspent": 1, "hand": 1, "len": 28, "ready": 1}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 2, "len": 28, "ready": 1}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 0, "len": 28, "ready": 2}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "ink"], "unspent": 1, "hand": 1, "len": 28, "ready": 1}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 11, "seat": 1, "own": 6, "kinds": ["play", "quest", "play"], "unspent": 0, "hand": 1, "len": 28, "ready": 3}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["ink", "play"], "unspent": 0, "hand": 0, "len": 28, "ready": 1}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "quest", "quest"], "unspent": 2, "hand": 1, "len": 28, "ready": 2}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["play", "challenge", "challenge"], "unspent": 3, "hand": 1, "len": 28, "ready": 2}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 15, "seat": 1, "own": 8, "kinds": [], "unspent": 5, "hand": 2, "len": 28, "ready": 0}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["play", "play"], "unspent": 3, "hand": 1, "len": 28, "ready": 3}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 17, "seat": 1, "own": 9, "kinds": ["ink"], "unspent": 6, "hand": 2, "len": 28, "ready": 0}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["play", "ink", "quest", "quest", "quest", "quest"], "unspent": 4, "hand": 1, "len": 28, "ready": 4}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 19, "seat": 1, "own": 10, "kinds": ["play", "ability"], "unspent": 2, "hand": 2, "len": 28, "ready": 0}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 20, "seat": 0, "own": 10, "kinds": ["play", "quest", "quest", "quest"], "unspent": 0, "hand": 0, "len": 28, "ready": 3}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 21, "seat": 1, "own": 11, "kinds": ["play", "ink", "ability"], "unspent": 1, "hand": 0, "len": 28, "ready": 0}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 22, "seat": 0, "own": 11, "kinds": ["play", "play", "quest", "quest"], "unspent": 2, "hand": 1, "len": 28, "ready": 2}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 23, "seat": 1, "own": 12, "kinds": ["play", "ability", "quest"], "unspent": 1, "hand": 0, "len": 28, "ready": 1}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 24, "seat": 0, "own": 12, "kinds": ["play", "play", "quest", "quest", "quest"], "unspent": 1, "hand": 2, "len": 28, "ready": 3}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 25, "seat": 1, "own": 13, "kinds": ["challenge", "challenge", "play", "ability"], "unspent": 3, "hand": 0, "len": 28, "ready": 2}
+{"src": "megatron-hl", "game": 47, "deck": "circle-of-life-worlds", "turn": 26, "seat": 0, "own": 13, "kinds": ["ink", "play", "quest", "quest"], "unspent": 0, "hand": 2, "len": 28, "ready": 2}
+{"src": "optimus-hl2-2", "game": 47, "deck": "emerald-amethyst-red", "turn": 27, "seat": 1, "own": 14, "kinds": ["challenge", "challenge", "play", "ability"], "unspent": 3, "hand": 0, "len": 28, "ready": 2}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 27, "ready": 0}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 27, "ready": 0}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["play", "ink", "play"], "unspent": 0, "hand": 4, "len": 27, "ready": 1}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 27, "ready": 1}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play"], "unspent": 1, "hand": 3, "len": 27, "ready": 2}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 27, "ready": 2}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play"], "unspent": 0, "hand": 2, "len": 27, "ready": 3}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "quest", "quest", "quest", "quest"], "unspent": 0, "hand": 3, "len": 27, "ready": 4}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["ink", "play", "challenge", "challenge", "challenge", "challenge"], "unspent": 1, "hand": 1, "len": 27, "ready": 4}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 10, "seat": 1, "own": 5, "kinds": ["quest", "play", "play", "ink", "play"], "unspent": 0, "hand": 1, "len": 27, "ready": 1}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["challenge", "play", "challenge", "quest", "quest"], "unspent": 1, "hand": 1, "len": 27, "ready": 4}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 12, "seat": 1, "own": 6, "kinds": ["play", "challenge", "challenge"], "unspent": 0, "hand": 1, "len": 27, "ready": 3}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["play", "play", "challenge", "quest", "quest"], "unspent": 0, "hand": 0, "len": 27, "ready": 3}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 14, "seat": 1, "own": 7, "kinds": ["challenge", "play"], "unspent": 1, "hand": 2, "len": 27, "ready": 2}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["quest", "challenge", "quest", "play", "quest"], "unspent": 1, "hand": 0, "len": 27, "ready": 4}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 16, "seat": 1, "own": 8, "kinds": ["ink", "play", "play", "challenge"], "unspent": 0, "hand": 0, "len": 27, "ready": 2}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["challenge", "play", "quest"], "unspent": 1, "hand": 0, "len": 27, "ready": 2}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 18, "seat": 1, "own": 9, "kinds": ["play", "quest", "challenge", "quest"], "unspent": 5, "hand": 0, "len": 27, "ready": 3}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": ["challenge", "play"], "unspent": 1, "hand": 0, "len": 27, "ready": 1}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 20, "seat": 1, "own": 10, "kinds": ["play", "challenge", "quest", "quest"], "unspent": 3, "hand": 0, "len": 27, "ready": 3}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 21, "seat": 0, "own": 11, "kinds": ["play", "challenge"], "unspent": 0, "hand": 0, "len": 27, "ready": 1}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 22, "seat": 1, "own": 11, "kinds": ["play", "quest"], "unspent": 6, "hand": 0, "len": 27, "ready": 2}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 23, "seat": 0, "own": 12, "kinds": ["play", "challenge", "quest"], "unspent": 0, "hand": 1, "len": 27, "ready": 2}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 24, "seat": 1, "own": 12, "kinds": ["play", "quest"], "unspent": 6, "hand": 0, "len": 27, "ready": 2}
+{"src": "optimus-hl2-2", "game": 48, "deck": "detectives-worlds", "turn": 25, "seat": 0, "own": 13, "kinds": ["ink", "play", "quest", "quest"], "unspent": 0, "hand": 0, "len": 27, "ready": 2}
+{"src": "megatron-hl", "game": 48, "deck": "porfiry", "turn": 26, "seat": 1, "own": 13, "kinds": ["play", "quest", "quest", "quest"], "unspent": 3, "hand": 0, "len": 27, "ready": 3}
+{"src": "optimus-hl2-2", "game": 43, "deck": "emerald-ruby-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 19, "ready": 0}
+{"src": "megatron-hl", "game": 43, "deck": "circle-of-life-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 19, "ready": 0}
+{"src": "optimus-hl2-2", "game": 43, "deck": "emerald-ruby-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 19, "ready": 0}
+{"src": "megatron-hl", "game": 43, "deck": "circle-of-life-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 19, "ready": 1}
+{"src": "optimus-hl2-2", "game": 43, "deck": "emerald-ruby-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 19, "ready": 1}
+{"src": "megatron-hl", "game": 43, "deck": "circle-of-life-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 19, "ready": 2}
+{"src": "optimus-hl2-2", "game": 43, "deck": "emerald-ruby-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "ability"], "unspent": 2, "hand": 4, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 43, "deck": "circle-of-life-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["play", "ink", "quest", "quest"], "unspent": 1, "hand": 4, "len": 19, "ready": 3}
+{"src": "optimus-hl2-2", "game": 43, "deck": "emerald-ruby-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "ability", "quest", "play", "quest"], "unspent": 1, "hand": 4, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 43, "deck": "circle-of-life-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "ink", "play", "challenge", "challenge", "quest", "quest"], "unspent": 0, "hand": 3, "len": 19, "ready": 4}
+{"src": "optimus-hl2-2", "game": 43, "deck": "emerald-ruby-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["play", "ink", "ability"], "unspent": 2, "hand": 4, "len": 19, "ready": 1}
+{"src": "megatron-hl", "game": 43, "deck": "circle-of-life-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["play", "ink", "quest", "quest", "quest", "quest", "quest"], "unspent": 2, "hand": 2, "len": 19, "ready": 5}
+{"src": "optimus-hl2-2", "game": 43, "deck": "emerald-ruby-worlds", "turn": 13, "seat": 1, "own": 7, "kinds": ["ink", "play", "ability", "quest"], "unspent": 0, "hand": 3, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 43, "deck": "circle-of-life-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["ink", "play", "play", "challenge", "quest", "quest", "quest", "quest", "quest"], "unspent": 2, "hand": 1, "len": 19, "ready": 6}
+{"src": "optimus-hl2-2", "game": 43, "deck": "emerald-ruby-worlds", "turn": 15, "seat": 1, "own": 8, "kinds": ["challenge", "challenge", "play", "play", "challenge", "ability"], "unspent": 0, "hand": 1, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 43, "deck": "circle-of-life-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": [], "unspent": 7, "hand": 2, "len": 19, "ready": 0}
+{"src": "optimus-hl2-2", "game": 43, "deck": "emerald-ruby-worlds", "turn": 17, "seat": 1, "own": 9, "kinds": ["ability", "play", "quest", "quest"], "unspent": 3, "hand": 1, "len": 19, "ready": 2}
+{"src": "megatron-hl", "game": 43, "deck": "circle-of-life-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["ink", "play", "play", "play"], "unspent": 2, "hand": 1, "len": 19, "ready": 0}
+{"src": "megatron-hl", "game": 49, "deck": "detectives-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 18, "ready": 0}
+{"src": "optimus-hl2-2", "game": 49, "deck": "porfiry", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 18, "ready": 0}
+{"src": "megatron-hl", "game": 49, "deck": "detectives-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 49, "deck": "porfiry", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "play"], "unspent": 0, "hand": 4, "len": 18, "ready": 1}
+{"src": "megatron-hl", "game": 49, "deck": "detectives-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "quest", "quest"], "unspent": 1, "hand": 2, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 49, "deck": "porfiry", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "quest", "challenge", "quest"], "unspent": 0, "hand": 2, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 49, "deck": "detectives-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play", "challenge", "challenge"], "unspent": 0, "hand": 1, "len": 18, "ready": 3}
+{"src": "optimus-hl2-2", "game": 49, "deck": "porfiry", "turn": 8, "seat": 1, "own": 4, "kinds": ["ink", "play", "play", "quest", "challenge"], "unspent": 0, "hand": 1, "len": 18, "ready": 2}
+{"src": "megatron-hl", "game": 49, "deck": "detectives-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["challenge"], "unspent": 4, "hand": 2, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 49, "deck": "porfiry", "turn": 10, "seat": 1, "own": 5, "kinds": ["play", "quest", "quest"], "unspent": 0, "hand": 3, "len": 18, "ready": 2}
+{"src": "megatron-hl", "game": 49, "deck": "detectives-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["ink", "play"], "unspent": 0, "hand": 1, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 49, "deck": "porfiry", "turn": 12, "seat": 1, "own": 6, "kinds": ["ink", "play", "quest", "play", "quest", "quest"], "unspent": 0, "hand": 3, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 49, "deck": "detectives-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["challenge", "play", "challenge"], "unspent": 1, "hand": 1, "len": 18, "ready": 2}
+{"src": "optimus-hl2-2", "game": 49, "deck": "porfiry", "turn": 14, "seat": 1, "own": 7, "kinds": ["ink", "challenge", "quest", "quest", "play", "play"], "unspent": 2, "hand": 1, "len": 18, "ready": 3}
+{"src": "megatron-hl", "game": 49, "deck": "detectives-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["play", "quest", "ink", "play"], "unspent": 0, "hand": 0, "len": 18, "ready": 1}
+{"src": "optimus-hl2-2", "game": 49, "deck": "porfiry", "turn": 16, "seat": 1, "own": 8, "kinds": ["quest", "quest", "quest", "quest"], "unspent": 8, "hand": 2, "len": 18, "ready": 4}
+{"src": "megatron-hl", "game": 49, "deck": "detectives-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["challenge", "ink", "challenge", "quest", "play"], "unspent": 6, "hand": 0, "len": 18, "ready": 3}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 21, "ready": 0}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 21, "ready": 0}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "ability", "play", "play"], "unspent": 0, "hand": 3, "len": 21, "ready": 1}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 4, "len": 21, "ready": 1}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 2, "len": 21, "ready": 3}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["play", "ink", "play", "quest", "play", "quest", "quest"], "unspent": 0, "hand": 1, "len": 21, "ready": 3}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["play", "ink", "ability", "play", "challenge", "quest", "challenge"], "unspent": 0, "hand": 0, "len": 21, "ready": 4}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["play", "challenge", "challenge", "quest", "quest"], "unspent": 0, "hand": 1, "len": 21, "ready": 4}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "challenge", "quest", "challenge", "quest"], "unspent": 5, "hand": 0, "len": 21, "ready": 4}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 21, "ready": 3}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["challenge", "challenge", "play", "challenge", "quest", "quest"], "unspent": 0, "hand": 0, "len": 21, "ready": 5}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["challenge", "ink", "play", "play", "challenge"], "unspent": 1, "hand": 2, "len": 21, "ready": 2}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["challenge", "challenge", "quest", "quest", "play"], "unspent": 4, "hand": 0, "len": 21, "ready": 4}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["challenge", "ink", "play", "play", "challenge"], "unspent": 1, "hand": 0, "len": 21, "ready": 2}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["play", "quest", "quest"], "unspent": 3, "hand": 0, "len": 21, "ready": 2}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 16, "seat": 1, "own": 8, "kinds": ["challenge", "challenge", "play", "challenge"], "unspent": 5, "hand": 0, "len": 21, "ready": 3}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["quest", "play"], "unspent": 1, "hand": 0, "len": 21, "ready": 1}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 18, "seat": 1, "own": 9, "kinds": ["challenge", "play"], "unspent": 5, "hand": 0, "len": 21, "ready": 1}
+{"src": "optimus-hl2-2", "game": 52, "deck": "detectives-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": ["quest", "play"], "unspent": 1, "hand": 0, "len": 21, "ready": 1}
+{"src": "megatron-hl", "game": 52, "deck": "princess-aggro-worlds", "turn": 20, "seat": 1, "own": 10, "kinds": ["play", "ink", "quest", "quest"], "unspent": 7, "hand": 0, "len": 21, "ready": 2}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 32, "ready": 0}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 32, "ready": 0}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 32, "ready": 1}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 32, "ready": 1}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play"], "unspent": 1, "hand": 3, "len": 32, "ready": 2}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "play", "play", "play"], "unspent": 0, "hand": 3, "len": 32, "ready": 2}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 3, "len": 32, "ready": 3}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 2, "len": 32, "ready": 4}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 9, "seat": 1, "own": 5, "kinds": ["play", "ink", "quest", "quest"], "unspent": 1, "hand": 3, "len": 32, "ready": 3}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["play", "ink", "challenge", "play", "challenge"], "unspent": 0, "hand": 1, "len": 32, "ready": 4}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 11, "seat": 1, "own": 6, "kinds": ["ink", "play", "play", "challenge"], "unspent": 0, "hand": 1, "len": 32, "ready": 2}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["ink", "play"], "unspent": 0, "hand": 0, "len": 32, "ready": 4}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 13, "seat": 1, "own": 7, "kinds": ["play", "ink", "play", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 32, "ready": 3}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["quest", "play", "play", "quest", "challenge"], "unspent": 0, "hand": 0, "len": 32, "ready": 4}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 15, "seat": 1, "own": 8, "kinds": ["play", "play", "challenge", "challenge", "quest"], "unspent": 0, "hand": 1, "len": 32, "ready": 3}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["play", "ink", "ability", "play", "quest", "challenge"], "unspent": 0, "hand": 1, "len": 32, "ready": 3}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 17, "seat": 1, "own": 9, "kinds": ["play", "play", "challenge", "quest", "quest", "quest"], "unspent": 1, "hand": 0, "len": 32, "ready": 4}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["challenge", "ability", "play", "play", "challenge", "challenge"], "unspent": 0, "hand": 1, "len": 32, "ready": 4}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 19, "seat": 1, "own": 10, "kinds": ["play", "play", "challenge"], "unspent": 2, "hand": 0, "len": 32, "ready": 2}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 20, "seat": 0, "own": 10, "kinds": ["play", "play", "quest", "quest", "quest"], "unspent": 4, "hand": 0, "len": 32, "ready": 3}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 21, "seat": 1, "own": 11, "kinds": ["play", "play", "challenge", "quest", "quest"], "unspent": 5, "hand": 0, "len": 32, "ready": 3}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 22, "seat": 0, "own": 11, "kinds": ["challenge", "play", "challenge", "challenge", "quest"], "unspent": 3, "hand": 0, "len": 32, "ready": 4}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 23, "seat": 1, "own": 12, "kinds": ["play", "play", "challenge"], "unspent": 5, "hand": 0, "len": 32, "ready": 2}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 24, "seat": 0, "own": 12, "kinds": ["play", "quest", "quest", "quest"], "unspent": 5, "hand": 0, "len": 32, "ready": 3}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 25, "seat": 1, "own": 13, "kinds": ["play", "challenge", "quest", "challenge"], "unspent": 9, "hand": 0, "len": 32, "ready": 3}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 26, "seat": 0, "own": 13, "kinds": ["challenge", "play", "quest"], "unspent": 5, "hand": 0, "len": 32, "ready": 2}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 27, "seat": 1, "own": 14, "kinds": ["play", "quest", "quest", "quest"], "unspent": 7, "hand": 0, "len": 32, "ready": 3}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 28, "seat": 0, "own": 14, "kinds": ["challenge", "challenge", "challenge", "play"], "unspent": 6, "hand": 0, "len": 32, "ready": 3}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 29, "seat": 1, "own": 15, "kinds": ["challenge", "play", "ink"], "unspent": 8, "hand": 0, "len": 32, "ready": 1}
+{"src": "optimus-hl2-2", "game": 50, "deck": "detectives-worlds", "turn": 30, "seat": 0, "own": 15, "kinds": ["quest", "quest", "quest", "play"], "unspent": 3, "hand": 1, "len": 32, "ready": 3}
+{"src": "megatron-hl", "game": 50, "deck": "porfiry", "turn": 31, "seat": 1, "own": 16, "kinds": ["play", "play", "play"], "unspent": 0, "hand": 0, "len": 32, "ready": 0}
+{"src": "megatron-hl", "game": 54, "deck": "princess-aggro-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 13, "ready": 0}
+{"src": "optimus-hl2-2", "game": 54, "deck": "detectives-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 13, "ready": 0}
+{"src": "megatron-hl", "game": 54, "deck": "princess-aggro-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ability", "ink", "play"], "unspent": 0, "hand": 5, "len": 13, "ready": 1}
+{"src": "optimus-hl2-2", "game": 54, "deck": "detectives-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "challenge"], "unspent": 0, "hand": 5, "len": 13, "ready": 1}
+{"src": "megatron-hl", "game": 54, "deck": "princess-aggro-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "challenge"], "unspent": 0, "hand": 2, "len": 13, "ready": 1}
+{"src": "optimus-hl2-2", "game": 54, "deck": "detectives-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ink", "challenge", "play", "play"], "unspent": 0, "hand": 3, "len": 13, "ready": 1}
+{"src": "megatron-hl", "game": 54, "deck": "princess-aggro-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 13, "ready": 3}
+{"src": "optimus-hl2-2", "game": 54, "deck": "detectives-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "play", "play", "challenge"], "unspent": 0, "hand": 2, "len": 13, "ready": 1}
+{"src": "megatron-hl", "game": 54, "deck": "princess-aggro-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["play", "ink", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 13, "ready": 3}
+{"src": "optimus-hl2-2", "game": 54, "deck": "detectives-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["challenge", "challenge", "challenge"], "unspent": 6, "hand": 3, "len": 13, "ready": 3}
+{"src": "megatron-hl", "game": 54, "deck": "princess-aggro-worlds", "turn": 11, "seat": 1, "own": 6, "kinds": ["ink", "play", "quest", "quest", "quest"], "unspent": 3, "hand": 1, "len": 13, "ready": 3}
+{"src": "optimus-hl2-2", "game": 54, "deck": "detectives-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["ink", "play", "play", "play", "quest"], "unspent": 1, "hand": 0, "len": 13, "ready": 1}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 24, "ready": 0}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 24, "ready": 0}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 24, "ready": 1}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["play", "challenge", "ink", "play"], "unspent": 0, "hand": 4, "len": 24, "ready": 1}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 2, "len": 24, "ready": 1}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["ability", "play", "ink", "play"], "unspent": 0, "hand": 2, "len": 24, "ready": 2}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 7, "seat": 1, "own": 4, "kinds": ["ink", "play", "play", "challenge", "quest"], "unspent": 1, "hand": 0, "len": 24, "ready": 3}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["ink", "play", "challenge", "challenge"], "unspent": 0, "hand": 2, "len": 24, "ready": 3}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 9, "seat": 1, "own": 5, "kinds": ["play", "quest", "quest", "quest"], "unspent": 5, "hand": 0, "len": 24, "ready": 3}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["ink", "play", "quest", "play", "challenge"], "unspent": 0, "hand": 1, "len": 24, "ready": 2}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 11, "seat": 1, "own": 6, "kinds": ["play", "challenge"], "unspent": 4, "hand": 0, "len": 24, "ready": 3}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 12, "seat": 0, "own": 6, "kinds": ["play", "quest"], "unspent": 1, "hand": 2, "len": 24, "ready": 3}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 13, "seat": 1, "own": 7, "kinds": ["play"], "unspent": 3, "hand": 1, "len": 24, "ready": 3}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 14, "seat": 0, "own": 7, "kinds": ["play", "quest", "ink", "play", "quest", "quest"], "unspent": 0, "hand": 2, "len": 24, "ready": 4}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 15, "seat": 1, "own": 8, "kinds": ["play", "play", "challenge", "quest"], "unspent": 0, "hand": 1, "len": 24, "ready": 3}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 16, "seat": 0, "own": 8, "kinds": ["play", "ink", "play", "quest", "challenge", "quest", "quest", "quest"], "unspent": 1, "hand": 1, "len": 24, "ready": 5}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 17, "seat": 1, "own": 9, "kinds": ["challenge", "play", "play", "challenge", "challenge"], "unspent": 2, "hand": 0, "len": 24, "ready": 3}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 18, "seat": 0, "own": 9, "kinds": ["ink", "quest", "play", "play", "challenge", "quest", "quest"], "unspent": 1, "hand": 1, "len": 24, "ready": 4}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 19, "seat": 1, "own": 10, "kinds": ["play", "challenge", "quest", "challenge"], "unspent": 3, "hand": 1, "len": 24, "ready": 4}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 20, "seat": 0, "own": 10, "kinds": ["play", "play", "play", "challenge", "quest", "quest"], "unspent": 2, "hand": 1, "len": 24, "ready": 3}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 21, "seat": 1, "own": 11, "kinds": ["challenge", "challenge", "play"], "unspent": 1, "hand": 1, "len": 24, "ready": 2}
+{"src": "megatron-hl", "game": 51, "deck": "detectives-worlds", "turn": 22, "seat": 0, "own": 11, "kinds": ["play", "quest", "quest", "quest", "quest"], "unspent": 3, "hand": 2, "len": 24, "ready": 4}
+{"src": "optimus-hl2-2", "game": 51, "deck": "porfiry", "turn": 23, "seat": 1, "own": 12, "kinds": ["challenge", "quest", "play"], "unspent": 3, "hand": 3, "len": 24, "ready": 2}
+{"src": "optimus-hl2-2", "game": 55, "deck": "princess-aggro-worlds", "turn": 1, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 11, "ready": 0}
+{"src": "megatron-hl", "game": 55, "deck": "detectives-worlds", "turn": 2, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 11, "ready": 0}
+{"src": "optimus-hl2-2", "game": 55, "deck": "princess-aggro-worlds", "turn": 3, "seat": 1, "own": 2, "kinds": ["ink", "play", "play", "quest"], "unspent": 0, "hand": 3, "len": 11, "ready": 1}
+{"src": "megatron-hl", "game": 55, "deck": "detectives-worlds", "turn": 4, "seat": 0, "own": 2, "kinds": ["ink", "play", "challenge"], "unspent": 1, "hand": 5, "len": 11, "ready": 1}
+{"src": "optimus-hl2-2", "game": 55, "deck": "princess-aggro-worlds", "turn": 5, "seat": 1, "own": 3, "kinds": ["ink", "play", "quest", "quest", "play", "quest"], "unspent": 0, "hand": 1, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 55, "deck": "detectives-worlds", "turn": 6, "seat": 0, "own": 3, "kinds": ["challenge", "ink", "play", "challenge"], "unspent": 2, "hand": 4, "len": 11, "ready": 2}
+{"src": "optimus-hl2-2", "game": 55, "deck": "princess-aggro-worlds", "turn": 7, "seat": 1, "own": 4, "kinds": ["play", "ink", "quest", "challenge", "quest"], "unspent": 2, "hand": 1, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 55, "deck": "detectives-worlds", "turn": 8, "seat": 0, "own": 4, "kinds": ["challenge", "play", "ink", "play", "challenge"], "unspent": 0, "hand": 2, "len": 11, "ready": 2}
+{"src": "optimus-hl2-2", "game": 55, "deck": "princess-aggro-worlds", "turn": 9, "seat": 1, "own": 5, "kinds": ["ink", "quest", "play", "play", "play", "quest"], "unspent": 1, "hand": 0, "len": 11, "ready": 2}
+{"src": "megatron-hl", "game": 55, "deck": "detectives-worlds", "turn": 10, "seat": 0, "own": 5, "kinds": ["challenge", "play", "challenge", "play", "quest", "ink"], "unspent": 1, "hand": 1, "len": 11, "ready": 3}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 1, "seat": 0, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 5, "len": 23, "ready": 0}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 2, "seat": 1, "own": 1, "kinds": ["ink", "play"], "unspent": 0, "hand": 6, "len": 23, "ready": 0}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 3, "seat": 0, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 23, "ready": 1}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 4, "seat": 1, "own": 2, "kinds": ["ink", "play", "quest"], "unspent": 0, "hand": 4, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 5, "seat": 0, "own": 3, "kinds": ["quest", "challenge", "ink", "play"], "unspent": 1, "hand": 3, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 6, "seat": 1, "own": 3, "kinds": ["ink", "play", "play", "quest", "challenge"], "unspent": 0, "hand": 1, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 7, "seat": 0, "own": 4, "kinds": ["ink", "play", "play", "challenge", "quest", "play"], "unspent": 0, "hand": 1, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 8, "seat": 1, "own": 4, "kinds": ["challenge", "play", "challenge", "quest", "quest", "quest"], "unspent": 0, "hand": 1, "len": 23, "ready": 5}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 9, "seat": 0, "own": 5, "kinds": ["play", "play", "challenge", "challenge", "challenge", "quest", "ink"], "unspent": 1, "hand": 0, "len": 23, "ready": 4}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 10, "seat": 1, "own": 5, "kinds": ["ink", "challenge", "play", "challenge", "challenge"], "unspent": 1, "hand": 1, "len": 23, "ready": 3}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 11, "seat": 0, "own": 6, "kinds": ["play", "ink", "play", "challenge", "challenge"], "unspent": 0, "hand": 1, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 12, "seat": 1, "own": 6, "kinds": ["play", "play", "challenge"], "unspent": 0, "hand": 2, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 13, "seat": 0, "own": 7, "kinds": ["play", "challenge", "quest", "play"], "unspent": 1, "hand": 0, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 14, "seat": 1, "own": 7, "kinds": ["play", "ink", "challenge", "quest", "quest"], "unspent": 2, "hand": 2, "len": 23, "ready": 3}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 15, "seat": 0, "own": 8, "kinds": ["quest", "play", "quest", "challenge"], "unspent": 2, "hand": 1, "len": 23, "ready": 3}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 16, "seat": 1, "own": 8, "kinds": ["play", "challenge", "quest"], "unspent": 1, "hand": 2, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 17, "seat": 0, "own": 9, "kinds": ["play", "challenge", "challenge", "quest"], "unspent": 3, "hand": 1, "len": 23, "ready": 3}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 18, "seat": 1, "own": 9, "kinds": ["play", "play", "quest"], "unspent": 0, "hand": 1, "len": 23, "ready": 1}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 19, "seat": 0, "own": 10, "kinds": ["challenge", "play", "play", "quest", "quest"], "unspent": 1, "hand": 0, "len": 23, "ready": 3}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 20, "seat": 1, "own": 10, "kinds": ["challenge", "quest", "play"], "unspent": 2, "hand": 1, "len": 23, "ready": 2}
+{"src": "megatron-hl", "game": 53, "deck": "detectives-worlds", "turn": 21, "seat": 0, "own": 11, "kinds": ["challenge", "play", "play", "quest", "quest"], "unspent": 1, "hand": 2, "len": 23, "ready": 4}
+{"src": "optimus-hl2-2", "game": 53, "deck": "princess-aggro-worlds", "turn": 22, "seat": 1, "own": 11, "kinds": ["challenge", "quest", "play"], "unspent": 2, "hand": 1, "len": 23, "ready": 2}
+{"src": "optimus-hl2-2", "deck": "porfiry", "n": 4}
+{"src": "megatron-hl", "deck": "princess-aggro-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "porfiry", "n": 4}
+{"src": "megatron-hl", "deck": "princess-aggro-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "porfiry", "n": 4}
+{"src": "megatron-hl", "deck": "porfiry", "n": 2}
+{"src": "optimus-hl2-2", "deck": "princess-aggro-worlds", "n": 1}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 2}
+{"src": "optimus-hl2-2", "deck": "porfiry", "n": 5}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 4}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 2}
+{"src": "megatron-hl", "deck": "porfiry", "n": 4}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 2}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 5}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 2}
+{"src": "optimus-hl2-2", "deck": "porfiry", "n": 5}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 4}
+{"src": "megatron-hl", "deck": "detectives-worlds", "n": 6}
+{"src": "megatron-hl", "deck": "porfiry", "n": 2}
+{"src": "optimus-hl2-2", "deck": "princess-aggro-worlds", "n": 1}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 4}
+{"src": "megatron-hl", "deck": "detectives-worlds", "n": 6}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 2}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 5}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 5}
+{"src": "optimus-hl2-2", "deck": "detectives-worlds", "n": 5}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 1}
+{"src": "megatron-hl", "deck": "princess-aggro-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 4}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 1}
+{"src": "megatron-hl", "deck": "princess-aggro-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "princess-aggro-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 6}
+{"src": "megatron-hl", "deck": "emerald-ruby-worlds", "n": 1}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 6}
+{"src": "megatron-hl", "deck": "emerald-ruby-worlds", "n": 1}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 6}
+{"src": "optimus-hl2-2", "deck": "emerald-ruby-worlds", "n": 2}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 4}
+{"src": "megatron-hl", "deck": "emerald-amethyst-red", "n": 5}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "princess-aggro-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 6}
+{"src": "optimus-hl2-2", "deck": "emerald-ruby-worlds", "n": 2}
+{"src": "optimus-hl2-2", "deck": "amber-steel-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "emerald-amethyst-red", "n": 5}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 5}
+{"src": "optimus-hl2-2", "deck": "emerald-amethyst-red", "n": 4}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 5}
+{"src": "optimus-hl2-2", "deck": "emerald-amethyst-red", "n": 4}
+{"src": "megatron-hl", "deck": "amber-steel-worlds", "n": 5}
+{"src": "optimus-hl2-2", "deck": "detectives-worlds", "n": 5}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "porfiry", "n": 6}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 2}
+{"src": "megatron-hl", "deck": "porfiry", "n": 5}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 2}
+{"src": "megatron-hl", "deck": "porfiry", "n": 5}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "porfiry", "n": 6}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 4}
+{"src": "megatron-hl", "deck": "detectives-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "detectives-worlds", "n": 1}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 6}
+{"src": "megatron-hl", "deck": "detectives-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "princess-aggro-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "princess-aggro-worlds", "n": 2}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "princess-aggro-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 3}
+{"src": "optimus-hl2-2", "deck": "detectives-worlds", "n": 1}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "princess-aggro-worlds", "n": 2}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 6}
+{"src": "megatron-hl", "deck": "emerald-ruby-worlds", "n": 1}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "emerald-ruby-worlds", "n": 2}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 5}
+{"src": "megatron-hl", "deck": "emerald-ruby-worlds", "n": 1}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "emerald-amethyst-red", "n": 1}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 2}
+{"src": "megatron-hl", "deck": "emerald-amethyst-red", "n": 4}
+{"src": "optimus-hl2-2", "deck": "circle-of-life-worlds", "n": 2}
+{"src": "megatron-hl", "deck": "emerald-amethyst-red", "n": 4}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "emerald-amethyst-red", "n": 1}
+{"src": "optimus-hl2-2", "deck": "detectives-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "porfiry", "n": 3}
+{"src": "megatron-hl", "deck": "circle-of-life-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "emerald-ruby-worlds", "n": 2}
+{"src": "megatron-hl", "deck": "detectives-worlds", "n": 5}
+{"src": "optimus-hl2-2", "deck": "porfiry", "n": 5}
+{"src": "optimus-hl2-2", "deck": "detectives-worlds", "n": 2}
+{"src": "megatron-hl", "deck": "princess-aggro-worlds", "n": 5}
+{"src": "optimus-hl2-2", "deck": "detectives-worlds", "n": 3}
+{"src": "megatron-hl", "deck": "porfiry", "n": 3}
+{"src": "optimus-hl2-2", "deck": "detectives-worlds", "n": 2}
+{"src": "megatron-hl", "deck": "princess-aggro-worlds", "n": 5}
+{"src": "megatron-hl", "deck": "detectives-worlds", "n": 5}
+{"src": "optimus-hl2-2", "deck": "porfiry", "n": 5}
+{"src": "megatron-hl", "deck": "detectives-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "princess-aggro-worlds", "n": 5}
+{"src": "megatron-hl", "deck": "detectives-worlds", "n": 4}
+{"src": "optimus-hl2-2", "deck": "princess-aggro-worlds", "n": 5}

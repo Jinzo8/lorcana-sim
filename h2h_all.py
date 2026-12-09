@@ -77,6 +77,8 @@ def make(cfg, seed):
     pol = AIS[cfg.get("ai", "lookahead")](seed, w=weights(cfg.get("w")), **cfg.get("kw", {}))
     if cfg.get("mull_style"):   # named bots: how they read the opponent's colours at the mulligan (lorcana/matchup.py)
         pol.mull_style = cfg["mull_style"]
+    if cfg.get("mull_human") is not None:   # named bots: mulligan like duels.ink players at this temperature
+        pol.mull_human = cfg["mull_human"]
     return pol
 
 

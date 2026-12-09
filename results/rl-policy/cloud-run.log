@@ -1,0 +1,12 @@
+iter 1: vs pool 41.8% (67), vs bots 39.3% (61), 4019 decisions, |adv| 0.98, 0.6 min 
+iter 2: vs pool 55.7% (61), vs bots 37.3% (67), 4158 decisions, |adv| 0.96, 0.3 min 
+iter 3: vs pool 56.9% (72), vs bots 53.6% (56), 4389 decisions, |adv| 0.95, 6.3 min 
+iter 4: vs pool 63.2% (57), vs bots 54.9% (71), 4474 decisions, |adv| 0.94, 0.2 min 
+  Human-net {"kw": {"net_file": "rl-cloud/snap_0005.json", "temp": 0.0}, "mull_style": "steady", "mull_human": 0.0} vs MOOO: Human-net scores 57.5% +/- 3.2 (paired, 100 blocks of 4) [naive +/- 4.9] over 400 games, avg 19.0 turns
+iter 5: vs pool 45.3% (64), vs bots 56.2% (64), 4078 decisions, |adv| 0.96, 1.2 min vs MOOO 57.5% ± 3.2
+iter 6: vs pool 50.8% (59), vs bots 50.7% (69), 4279 decisions, |adv| 0.98, 0.6 min 
+iter 7: vs pool 44.1% (59), vs bots 49.3% (69), 4089 decisions, |adv| 0.97, 0.3 min 
+iter 8: vs pool 69.4% (62), vs bots 48.5% (66), 4276 decisions, |adv| 0.87, 0.6 min 
+iter 9: vs pool 51.6% (64), vs bots 45.3% (64), 4145 decisions, |adv| 0.91, 0.9 min 
+  Human-net {"kw": {"net_file": "rl-cloud/snap_0010.json", "temp": 0.0}, "mull_style": "steady", "mull_human": 0.0} vs MOOO: Human-net scores 55.0% +/- 3.0 (paired, 100 blocks of 4) [naive +/- 4.9] over 400 games, avg 18.4 turns
+iter 10: vs pool 55.4% (65), vs bots 50.8% (63), 4249 decisions, |adv| 0.96, 0.8 min vs MOOO 55.0% ± 3.0

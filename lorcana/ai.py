@@ -734,6 +734,13 @@ class GreedyPolicy:
 
     # ---- mulligan (guides: can I ink every turn? do I have a play by turn 3?)
     def mulligan(self, g, p, hand):
+        if getattr(self, "mull_human", None) is not None:   # named bots (lorcana/bots.py MULL_HUMAN)
+            back = human_mulligan(self, g, p, hand, self.mull_human)
+            style = getattr(self, "mull_style", None)
+            if style in ("casual", "steady", "racer"):
+                from .matchup import adjust
+                back = adjust(self, g, p, hand, back, style)
+            return back
         on_play = (g.first == p)
         D = lambda u: g.c(u).d
         back = set()
@@ -1689,12 +1696,30 @@ class HumanPolicy(GreedyPolicy):
     P_human ** (1 / temp) instead of taking the top move, for varied self-play games. bias: {move kind: logit}
     added to log P_human before choosing (e.g. {"quest": 0.8} leans toward questing), for play-style personas
     (lorcana/bots.py).
+    Optional skill on top of the human model (off by default):
+    gain: weight on the move's one-step evaluation gain, added to log P_human, so among moves people make about
+        equally often the one that looks better on the board wins (a nudge, not a search).
+    guard: the checks every decent player makes, the same hard rules Optimus and Megatron use (lorcana/hardrules.py):
+        quest for the win when the ready characters reach 20, and when the opponent's board quests to 20 next turn,
+        play the cheapest challenges or removal that keep them below 20.
+    trade: logit for reading a challenge's outcome the way players count damage: + trade for a challenge that banishes
+        the target and keeps the attacker, - 2 * trade for one that loses the attacker and leaves the target alive
+        (the real players' data rarely shows those; the model alone under-rates free banishes).
+    floor: with temp > 0, moves the human model gives under this share of its top move's odds are never sampled:
+        the bot still makes the small slips people make, not the rare blunders.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
-    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None, **kw):
+    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None,
+                 gain=0.0, guard=False, floor=0.0, trade=0.0, **kw):
         super().__init__(seed, w, feat)
         self.net_file = _net_path(net_file)
         self.temp = temp
         self.bias = dict(bias or {})
+        self.gain, self.guard, self.floor, self.trade = gain, guard, floor, trade
+        self.agree = [0, 0]   # [moves that were the human model's top pick, moves chosen among 2+ options]
+
+    def _guard_move(self, g, p, actions):
+        from .hardrules import hard_rule
+        return hard_rule(g, p, actions)
 
     def _choose_action(self, g, p, actions):
         import numpy as np
@@ -1703,19 +1728,65 @@ class HumanPolicy(GreedyPolicy):
             return self.choose_ink(g, p, inks, actions)
         if len(actions) == 1:
             return actions[0]
-        lp = human_logp(self, self.net_file, g, p, actions)
+        return self._pick(g, p, actions)
+
+    def _pick(self, g, p, actions):
+        import numpy as np
+        if self.guard:
+            a = self._guard_move(g, p, actions)
+            if a is not None:
+                self._tally(g, p, actions, a)
+                return a
+        gains = None
+        if self.gain:
+            base = evaluate(g, p)
+            gains = [0.0 if a[0] == "end" else self.score_action(g, p, a) - base for a in actions]
+        lp = human_logp(self, self.net_file, g, p, actions, gains)
+        top = actions[int(np.argmax(lp))]
+        self.agree[1] += 1
         if self.bias:
             lp = lp + np.array([self.bias.get(a[0], 0.0) for a in actions])
+        if self.gain:
+            lp = lp + self.gain * np.asarray(gains)
+        if self.trade:
+            lp = lp + np.array([self._trade_logit(g, a) for a in actions])
         if self.temp > 0:
             z = lp / self.temp
+            if self.floor > 0:
+                z = np.where(lp >= lp.max() + np.log(self.floor), z, -np.inf)
             pr = np.exp(z - z.max())
             pr /= pr.sum()
             r, acc = self.rng.random(), 0.0
             for j, q in enumerate(pr):
                 acc += q
                 if r <= acc:
+                    self.agree[0] += actions[j] == top
                     return actions[j]
-        return actions[int(np.argmax(lp))]
+        a = actions[int(np.argmax(lp))]
+        self.agree[0] += a == top
+        return a
+
+    def _trade_logit(self, g, a):
+        if a[0] != "challenge":
+            return 0.0
+        att, tgt = a[1], a[2]
+        ca, ct = g.cr(att), g.cr(tgt)
+        kills = max(0, challenge_damage(g, att, challenging=True) - g.resist(tgt)) >= g.willpower(tgt) - ct.damage
+        dies = max(0, challenge_damage(g, tgt) - g.resist(att)) >= g.willpower(att) - ca.damage
+        if ct.tmp.get("shield"):
+            kills = False
+        if kills and not dies:
+            return self.trade
+        if dies and not kills:
+            return -2.0 * self.trade
+        return 0.0
+
+    def _tally(self, g, p, actions, a):
+        """Agreement bookkeeping for a guard move: was it also the human model's top pick?"""
+        import numpy as np
+        lp = human_logp(self, self.net_file, g, p, actions)
+        self.agree[1] += 1
+        self.agree[0] += actions[int(np.argmax(lp))] == a
 
 
 class NoisyGreedy(GreedyPolicy):
@@ -1770,12 +1841,17 @@ def lethal_defense_challenge(g, p, actions):
     att = list(kills)
     need = olore + opot - WIN_LORE + 1   # lore we must banish
 
+    memo = {}   # (attacker index, targets used, lore still to remove): without it a wide board took minutes
+
     def best(i, used, rem):
         """(works, -lore of our attackers spent, lore removed) of the best assignment from attacker i on that must
         still remove rem lore, and its first challenge. Like a player, use as little as is enough instead of the
         biggest overkill."""
-        if i == len(att):
+        if i == len(att) or rem <= 0:   # enough removed: sending more attackers only spends lore
             return (rem <= 0, 0, 0), None
+        key = (i, used, rem)
+        if key in memo:
+            return memo[key]
         r, ra = best(i + 1, used, rem)
         cost = g.lore_value(att[i])
         for t, a in kills[att[i]]:
@@ -1785,6 +1861,7 @@ def lethal_defense_challenge(g, p, actions):
                 sc = (ok2, c2 - cost, v2 + lt)
                 if sc > r:
                     r, ra = sc, a
+        memo[key] = (r, ra)
         return r, ra
 
     (ok, _, _), first = best(0, frozenset(), need)
@@ -1846,7 +1923,7 @@ class LookaheadPolicy(GreedyPolicy):
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=2, close=3.0, ink_search=True, mull="duels-hand", duels_lam=0.5,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
-                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01, mull_temp=1.0,
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01, mull_temp=1.0, ink_when=4.0, ink_when_cap=4.0, play_first=True, quest_home=4.0, quest_home_cap=2.0,
                  opp_model=True, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=("sing", "shift"), endgame_turns=1, lethal_defense=True, feat=(),
                  endgame_budget=48, beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
@@ -1989,6 +2066,15 @@ class LookaheadPolicy(GreedyPolicy):
         self.duels_lam = duels_lam   # weight of duels.ink card preferences in the "duels-hand" mulligan
         self.mull = mull   # "duels-hand" (default: whole hands, learned model + duels.ink) | "duels" (per card) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
         self.mull = mull   # "duels" (real players, duels.ink; default) | "blend" (learned model + duels.ink panel prior) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
+        # ink_when (2026-12-09, opt-in): nudge the ink-or-not choice toward how often people ink with this inkwell and
+        # hand (lorcana/ink_when.py): ink_when x close x (log P - log P(people's usual choice)), at most
+        # ink_when_cap x close. play_first: play a card before a challenge when the search rates it within `close`
+        # and the order changes nothing (sanity.play_before_challenge), as people do
+        self.ink_when, self.ink_when_cap, self.play_first = ink_when, ink_when_cap, play_first
+        # quest_home: quest moves nudged by how often people quest with that character there (lorcana/quest_home.py),
+        # quest_home x close x (log P - log P(usual choice)), at most quest_home_cap x close
+        self.quest_home, self.quest_home_cap = quest_home, quest_home_cap
+        self._hand0 = (None, -1, 0)
         self.mull_temp = mull_temp   # mull="human": 1 = sample like players, < 1 sharper, 0 = keep if players keep half the time
         self.extra_turns = extra_turns
         self.top_k = top_k
@@ -2037,6 +2123,8 @@ class LookaheadPolicy(GreedyPolicy):
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
+        if self._hand0[:2] != (p, g.turn):
+            self._hand0 = (p, g.turn, len(g.players[p].hand))   # hand at our first decision of the turn (ink_when)
         if self.hard:
             # hard rules (lorcana/hardrules.py): take on-board lethal; stop the opponent's lethal with challenges
             from .hardrules import hard_rule
@@ -2192,6 +2280,16 @@ class LookaheadPolicy(GreedyPolicy):
                     if self.human_cap is not None:
                         b = max(b, -self.human_cap * close)
                     totals[k] = [x + b for x in totals[k]]
+        if self.quest_home:
+            from .quest_home import quest_p_sim, nudge
+            unit = self.close / (4.0 * self._wp) if self._wp else self.close
+            for k in totals:
+                if top[k][0] == "quest":
+                    try:
+                        b = nudge(quest_p_sim(g, p, top[k][1]), self.quest_home, unit, self.quest_home_cap)
+                    except Exception:
+                        b = 0.0
+                    totals[k] = [x + b for x in totals[k]]
         pens = self._futile_pens(g, p, top)
         mean = lambda k: sum(totals[k]) / len(totals[k]) - pens.get(k, 0.0)
         order = sorted(totals, key=mean, reverse=True)
@@ -2218,6 +2316,14 @@ class LookaheadPolicy(GreedyPolicy):
             outs = {k: sum(self._outs_score(g, p, top[k], seeds[s] if self.crn else None) for s in range(n_s))
                     for k in order}
             return top[max(order, key=lambda k: outs[k])]
+        if self.play_first and top[order[0]][0] == "challenge":
+            from .sanity import play_before_challenge
+            m0 = mean(order[0])
+            pos = {a: k for k, a in enumerate(top) if k in totals}
+            b = play_before_challenge(g, p, top[order[0]], [top[k] for k in order],
+                                      lambda a: mean(pos[a]) >= m0 - close)
+            if b is not None:
+                return b
         return top[order[0]]
 
     def _human_logp(self, g, p, acts):
@@ -2290,6 +2396,17 @@ class LookaheadPolicy(GreedyPolicy):
     NOINK = ("noink",)   # search candidate: don't ink this turn
     NOINK_FROM = 4       # skipping the ink is a candidate from this many cards in the inkwell
 
+    def _ink_when_nudge(self, g, p):
+        """(nudge for inking, nudge for not inking) this turn, from how often people ink (lorcana/ink_when.py)."""
+        import math
+        from .ink_when import p_ink
+        hand0 = self._hand0[2] if self._hand0[:2] == (p, g.turn) else len(g.players[p].hand)
+        pi = min(0.99, max(0.01, p_ink(len(g.players[p].inkwell), hand0)))
+        close = self.close / (4.0 * self._wp) if self._wp else self.close
+        top = math.log(max(pi, 1 - pi))
+        f = lambda x: max(self.ink_when * close * (x - top), -self.ink_when_cap * close)
+        return f(math.log(pi)), f(math.log(1 - pi))
+
     def search_ink(self, g, p, inks, actions):
         """Pick the ink card, or no ink this turn, by simulation: do it, finish the turn greedily, let the
         opponent reply. Candidates: the heuristic's card, the 3 cheapest-to-lose others, and (from NOINK_FROM
@@ -2307,8 +2424,11 @@ class LookaheadPolicy(GreedyPolicy):
             return pick
         seeds = [self.rng.random() for _ in range(self.samples)]
         best, best_v = heur, -1e18
+        nudge = self._ink_when_nudge(g, p) if (self.ink_when and skip_ok) else None
         for a in cands:
             v = sum(self.rollout(g, p, a, s) for s in seeds) / len(seeds)
+            if nudge:
+                v += nudge[1] if a == self.NOINK else nudge[0]
             if v > best_v + (0 if a != heur else -1e-9):
                 best, best_v = a, v
         if best == self.NOINK:

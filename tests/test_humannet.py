@@ -22,7 +22,8 @@ def test_featurizes_a_logged_quest(tmp_path):
     d = _position(tmp_path)
     r = hp2.featurize(d)
     assert r is not None
-    gid, (dense1, rows1), (dense2, rows2), target, turn = r
+    gid, (dense1, rows1), (dense2, rows2), target, turn, partial = r
+    assert partial is False
     from lorcana import encode as E
     from lorcana.humannet import N_PHI
     assert len(rows1) == len(rows2) >= 2 and 0 <= target < len(rows2)

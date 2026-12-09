@@ -617,6 +617,15 @@ def _same_state(a, b):
     return _drop_meta(a) == _drop_meta(b)
 
 
+DECOY_RE = re.compile(r'"decoy-[0-9]')
+
+
+def is_decoy_game(g):
+    """Since 2026-12-08 duels.ink sends spectators decoy states (card ids like "decoy-498896618-3", turn numbers
+    that jump around, no live updates). Such a game is not the real one, so it is left out of the dataset."""
+    return any(r.get("type") == "decoy" or DECOY_RE.search(json.dumps(r)) for r in g["records"])
+
+
 def build_live_game(gid, g, sim=True):
     sources = {s for s in g["sources"] if s}
     snaps, results, pending_flags, info = [], [], 0, None
@@ -1029,11 +1038,17 @@ def main():
     args = ap.parse_args()
     games, decisions = [], []
     live = group_live(glob.glob(os.path.join(args.live, "*.jsonl")))
+    decoys = 0
     for gid, g in live.items():
+        if is_decoy_game(g):
+            decoys += 1
+            continue
         rec, ds = build_live_game(gid, g, sim=not args.no_sim)
         if rec:
             games.append(rec)
             decisions += ds
+    if decoys:
+        print(f"live logs skipped: {decoys} spectated games with duels.ink decoy (fake) data", file=sys.stderr)
     history = load_history(args.replays)
     paths = sorted(set(glob.glob(os.path.join(args.replays, "**", "*.replay.gz"), recursive=True) +
                        glob.glob(os.path.join(args.replays, "*.json"))))
