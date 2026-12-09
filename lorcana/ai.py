@@ -758,6 +758,11 @@ class GreedyPolicy:
 
     def score_action(self, g, p, a):
         sc = self._score_single(g, p, a)
+        if W.get("er_plan") and W.get("er_seat") == p:
+            # Emerald/Ruby plan: Malicious, Mean, and Scary alone that banishes nothing wastes the wipe set-up
+            # (its line with Phillip / To Wither a Flower is still scored below at full value)
+            from .leviathan import mms_hold
+            sc -= W["er_plan"] * mms_hold(g, p, a)
         if "combo" in self.feat and is_combo_setup(g, a):
             sc = max(sc, self._score_combo(g, p, a))
         if "combo14" in self.feat:

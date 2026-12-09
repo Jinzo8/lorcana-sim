@@ -31,7 +31,7 @@ import random
 
 from .engine import GameOver
 
-OLAF, LEVIATHAN, RETRO, PHILLIP, MMS = "11-122", "12-125", "11-100", "9-73", "10-97"
+OLAF, LEVIATHAN, RETRO, PHILLIP, MMS, WITHER = "11-122", "12-125", "11-100", "9-73", "10-97", "13-101"
 RIVERA, TORN, KARAOKE = "14-132", "14-133", "14-89"
 PIECES = (OLAF, LEVIATHAN, RETRO)
 
@@ -69,7 +69,7 @@ def _branch(h, p, actions, ink_pick):
         inks = [a for a in actions if a[0] == "ink"]
         if inks:
             out.append(min(inks, key=lambda a: ink_pick(a[1])))
-    prio = {RETRO: 0, LEVIATHAN: 0, PHILLIP: 1, OLAF: 1, MMS: 2}
+    prio = {RETRO: 0, LEVIATHAN: 0, PHILLIP: 1, OLAF: 1, MMS: 2, WITHER: 2}
 
     def key(a):
         if a[0] == "ink":
@@ -101,6 +101,8 @@ def combo_turn(policy, g, p, actions, budget=500, depth=6, min_gain=5.0):
     # nothing that can wipe this turn: skip the search (Leviathan with the Device or 10 ink, Phillip, or
     # Malicious, Mean, and Scary with a ready character to finish what it damages)
     sweep = MMS in ids and any(not g.cr(u).exerted for u in g.chars(p))
+    # (or To Wither a Flower after it: everything with 3 or less willpower)
+    sweep = sweep or (MMS in ids and WITHER in ids)
     if not (LEVIATHAN in ids and (RETRO in ids or len(pl.inkwell) + (not pl.inked) >= 10) or PHILLIP in ids or sweep):
         return None
     before = {u: char_value(g, u) for u in theirs}
@@ -174,33 +176,67 @@ def combo_turn(policy, g, p, actions, budget=500, depth=6, min_gain=5.0):
 
 
 # ------------------------------------------------------------------ 2. keep values (ink / discard choices)
+def leviathan_cover(g, p):
+    """Share of the opposing board (by char_value) that one Leviathan could banish now: it picks characters by
+    total strength 10 or less, so low-strength boards (Amber/Steel's 0-1 strength walls, Dale) are nearly all
+    of it. 0 with no opposing characters."""
+    from .ai import char_value
+    theirs = [(max(0, g.strength(u)), char_value(g, u)) for u in g.chars(g.opp(p))]
+    total = sum(v for _, v in theirs)
+    if total <= 0:
+        return 0.0
+    # greedy by value per strength point (0-strength characters are free)
+    left, got = 10, 0.0
+    for s_, v in sorted(theirs, key=lambda t: -t[1] / max(t[0], 0.5)):
+        if s_ <= left:
+            left -= s_
+            got += v
+    return got / total
+
+
 def keep_bonus(g, p, u, hand):
-    """Extra keep value for card u in hand: engine and combo pieces stay out of the inkwell and the discard."""
+    """Extra keep value for card u in hand: engine and combo pieces stay out of the inkwell and the discard.
+    The Leviathan pieces count for more when Leviathan would clear most of the opposing board."""
     d = g.cr(u).d
     pl = g.players[p]
     in_play = {g.cr(x).def_id for x in pl.play}
     dup = max(1, sum(1 for x in hand if g.cr(x).def_id == d.id))
+    lev = 1.0 + (leviathan_cover(g, p) if d.id in (RETRO, OLAF, LEVIATHAN) else 0.0)
     if d.id == RETRO:
-        return (6.0 if RETRO not in in_play else 1.0) / dup
+        return lev * (6.0 if RETRO not in in_play else 1.0) / dup
     if d.id == RIVERA:
         return (4.0 if RIVERA not in in_play else 0.5) / dup
     if d.id == TORN:
         return (2.0 if TORN not in in_play else 0.5) / dup
     if d.id == OLAF:
-        return 4.0 / dup
+        return lev * 4.0 / dup
     if d.id == LEVIATHAN:
-        return 5.0 / dup
+        return lev * 5.0 / dup
     if d.id == PHILLIP:
         return 2.5 / dup
     if d.id == MMS:
         return 2.0 / dup
+    if d.id == WITHER:
+        # Malicious, Mean, and Scary's follow-up: finishes everything with 3 or less willpower
+        return (2.0 if any(g.cr(x).def_id == MMS for x in hand) else 1.0) / dup
     return 0.0
 
 
 def discard_bonus(g, p, u):
     """Discarding an action or song fuels Olaf (one less ink each) and Max Goof's playlist: prefer those."""
     d = g.cr(u).d
-    return -1.0 if d.type == "action" and d.id != MMS else 0.0
+    return -1.0 if d.type == "action" and d.id not in (MMS, WITHER) else 0.0
+
+
+def mms_hold(g, p, a):
+    """Soft cost of singing / casting Malicious, Mean, and Scary on its own when it banishes nothing: it is the
+    set-up for Prince Phillip or To Wither a Flower (whose line is scored separately), so spending it early
+    wastes the wipe. Fades with the opponent's clock, like the rest of the plan. 0 for any other action."""
+    if a[0] not in ("play", "sing") or g.cr(a[1]).def_id != MMS:
+        return 0.0
+    if any(g.willpower(u) - g.cr(u).damage <= 1 for u in g.chars(g.opp(p))):
+        return 0.0   # it kills something now
+    return 2.0 * clock_scale(g, p)
 
 
 # ------------------------------------------------------------------ 3. discard fuel (evaluation)
@@ -225,4 +261,13 @@ def fuel(g, p):
     # the engine on the board: the Device ready to turn Olaf into Leviathan, the Photo milling (then lore)
     out = {g.cr(u).def_id for u in pl.play}
     v += 1.0 * (RETRO in out) + 1.0 * (RIVERA in out) + 0.5 * (TORN in out)
+    # unspent wipe pieces in hand (2026-12-09 match: inked the only Retro Device, cast Malicious, Mean, and Scary
+    # into a board it couldn't hurt, discarded To Wither a Flower). Worth more when one Leviathan would clear
+    # most of the opposing board (low-strength boards such as Amber/Steel). Spending them on a real wipe still
+    # wins: the banished characters are worth far more than this.
+    held = {g.cr(u).def_id for u in pl.hand}
+    cover = leviathan_cover(g, p)
+    v += (1.0 + cover) * (0.8 * (RETRO in held and RETRO not in out) + 0.6 * (LEVIATHAN in held)
+                          + 0.4 * (OLAF in held))
+    v += 0.8 * (MMS in held) + 0.4 * (WITHER in held) + 0.4 * (PHILLIP in held)
     return v
