@@ -36,7 +36,10 @@ EXTRA_TURNS = 5       # turns played after time is called (after the current tur
 MEMORY = True   # players remember the opponent's deck from earlier games of the match (--no-memory turns off)
 
 BASE_KW = {"all_challenges": True, "top_k": 6, "samples": 4, "feat": "all"}
-DECK_KW = {"circle-of-life-worlds": {"w": {"race": 5.5}}}   # tuned in the Circle of Life thread
+# Per-deck AI settings. Empty: every deck plays with the same AI. Circle of Life used to get race 5.5 (tuned when
+# the default was 4.0); tools/deck_weights.py tuned race for all 8 decks and none gains from moving it off the
+# default 6.0 (results/deck-weights/README.md), so no deck gets its own setting.
+DECK_KW = {}
 
 
 def kw_for(deck):
