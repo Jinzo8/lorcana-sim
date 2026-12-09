@@ -43,13 +43,22 @@ def _enter_exerted_for(g, s, p, worth):
 
 
 # 12-123 Hercules - Young Rescuer
-def _heroic_sacrifice(g, s, p, ctx):
-    pl = g.players[p]
-    if len(pl.hand) > 1 or not pl.discard:
+def _heroic_sacrifice_do(g, p, yes):
+    if not yes or not g.players[p].discard:
         return
-    for u in list(pl.hand):
+    for u in list(g.players[p].hand):
         g.move(u, "discard")
     discard_to_hand(g, p)
+
+
+def _heroic_sacrifice(g, s, p, ctx):
+    # "you may discard your hand": the old fixed rule (only with 1 card or fewer in hand) is the default;
+    # an AI with decide() compares discarding and keeping on copies of the game
+    pl = g.players[p]
+    if not pl.discard:
+        return
+    if g.decide(p, "heroic_sacrifice", len(pl.hand) <= 1, apply=lambda h, yes: _heroic_sacrifice_do(h, p, yes)):
+        _heroic_sacrifice_do(g, p, True)
 
 
 # 12-126 Sid Phillips - Toy Surgeon

@@ -35,12 +35,14 @@ Roller Bob, Taran, Buzz, Ariel's once-per-turn draw, Rivera Family Photo and The
 Finnick, Junior Woodchuck Guidebook, Another Tale to Spin, Everyone Knows Juanita, Phillip, To Wither a Flower,
 Strength of a Raging Fire, The Horseman Strikes!, deck-out at end of turn (CR 1.8.1.2).
 
-## Not changed (choices made by fixed rules, not by the player)
+## Choices made by fixed rules, not by the player (changed later the same day)
 
-- Hades - Looking for a Deal: the opponent's answer (bottom the character or let you draw 2) is a fixed value
-  rule (`Game.decide`), not the opponent's AI.
-- Hercules - Young Rescuer discards only with 1 card in hand; Belle always inks; Aladdin & Genie bottoms cards
-  costing more than ink + 3. "May" choices hard-coded in the card code.
+- Hades - Looking for a Deal (the opponent's tuck-or-let-them-draw answer), Hercules - Young Rescuer's discard,
+  Belle - Snowfield Strategist's inking and Aladdin & Genie's bottoming used to be fixed rules. They now go through
+  `Game.decide(..., apply=...)`: the deciding player's AI tries each answer on copies of the game (its hidden
+  information re-dealt) and keeps the old rule unless another answer is better by `decide_margin` (0.5).
+  Aladdin & Genie picks among: nothing, cards it can't cast for 1-4+ turns, every uninkable card.
+  `feat: ["fixed_choices"]` restores the old rules. AIs without `decide()` (Megatron) still use the old rules.
 - Elinor and Lyle log their trigger at the end of every turn, even when the condition fails and nothing happens.
 
 ## Round 2: cards the benchmark decks don't play
