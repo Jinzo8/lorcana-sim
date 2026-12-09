@@ -1,0 +1,300 @@
+{"i": 1, "meg_won": false, "turns": 21, "events": []}
+{"i": 3, "meg_won": false, "turns": 26, "events": [{"turn": 19, "lore": [9, 4], "ink": 8, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 2, "meg_won": false, "turns": 23, "events": []}
+{"i": 4, "meg_won": false, "turns": 24, "events": []}
+{"i": 6, "meg_won": false, "turns": 21, "events": []}
+{"i": 0, "meg_won": true, "turns": 27, "events": []}
+{"i": 9, "meg_won": false, "turns": 19, "events": []}
+{"i": 5, "meg_won": false, "turns": 31, "events": []}
+{"i": 8, "meg_won": true, "turns": 29, "events": [{"turn": 19, "lore": [3, 3], "ink": 7, "plays": []}, {"turn": 21, "lore": [5, 3], "ink": 7, "plays": []}]}
+{"i": 10, "meg_won": true, "turns": 28, "events": []}
+{"i": 13, "meg_won": false, "turns": 25, "events": []}
+{"i": 11, "meg_won": false, "turns": 28, "events": []}
+{"i": 14, "meg_won": false, "turns": 27, "events": []}
+{"i": 12, "meg_won": true, "turns": 33, "events": []}
+{"i": 15, "meg_won": false, "turns": 26, "events": []}
+{"i": 7, "meg_won": false, "turns": 24, "events": []}
+{"i": 18, "meg_won": false, "turns": 21, "events": []}
+{"i": 16, "meg_won": false, "turns": 22, "events": []}
+{"i": 17, "meg_won": false, "turns": 29, "events": []}
+{"i": 20, "meg_won": false, "turns": 20, "events": []}
+{"i": 23, "meg_won": true, "turns": 21, "events": []}
+{"i": 19, "meg_won": true, "turns": 19, "events": []}
+{"i": 22, "meg_won": true, "turns": 28, "events": []}
+{"i": 24, "meg_won": false, "turns": 24, "events": []}
+{"i": 26, "meg_won": false, "turns": 23, "events": []}
+{"i": 25, "meg_won": false, "turns": 33, "events": []}
+{"i": 27, "meg_won": false, "turns": 22, "events": []}
+{"i": 30, "meg_won": true, "turns": 32, "events": []}
+{"i": 29, "meg_won": false, "turns": 25, "events": [{"turn": 24, "lore": [8, 18], "ink": 8, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 28, "meg_won": true, "turns": 19, "events": []}
+{"i": 31, "meg_won": false, "turns": 28, "events": [{"turn": 17, "lore": [9, 6], "ink": 6, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 32, "meg_won": false, "turns": 32, "events": []}
+{"i": 33, "meg_won": false, "turns": 23, "events": []}
+{"i": 35, "meg_won": true, "turns": 13, "events": []}
+{"i": 34, "meg_won": false, "turns": 19, "events": []}
+{"i": 36, "meg_won": false, "turns": 26, "events": []}
+{"i": 38, "meg_won": true, "turns": 30, "events": []}
+{"i": 37, "meg_won": false, "turns": 29, "events": []}
+{"i": 39, "meg_won": false, "turns": 28, "events": []}
+{"i": 21, "meg_won": true, "turns": 42, "events": []}
+{"i": 41, "meg_won": false, "turns": 21, "events": []}
+{"i": 40, "meg_won": false, "turns": 28, "events": [{"turn": 23, "lore": [15, 13], "ink": 4, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 42, "meg_won": false, "turns": 19, "events": []}
+{"i": 43, "meg_won": false, "turns": 28, "events": []}
+{"i": 44, "meg_won": false, "turns": 24, "events": [{"turn": 19, "lore": [6, 11], "ink": 9, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 46, "meg_won": true, "turns": 22, "events": [{"turn": 16, "lore": [5, 7], "ink": 5, "plays": []}]}
+{"i": 48, "meg_won": false, "turns": 24, "events": []}
+{"i": 47, "meg_won": true, "turns": 33, "events": []}
+{"i": 45, "meg_won": false, "turns": 27, "events": []}
+{"i": 52, "meg_won": false, "turns": 22, "events": []}
+{"i": 53, "meg_won": false, "turns": 23, "events": []}
+{"i": 49, "meg_won": true, "turns": 42, "events": [{"turn": 16, "lore": [4, 1], "ink": 6, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 54, "meg_won": false, "turns": 21, "events": []}
+{"i": 50, "meg_won": false, "turns": 29, "events": []}
+{"i": 56, "meg_won": false, "turns": 22, "events": []}
+{"i": 51, "meg_won": false, "turns": 30, "events": []}
+{"i": 58, "meg_won": true, "turns": 28, "events": []}
+{"i": 59, "meg_won": false, "turns": 22, "events": []}
+{"i": 60, "meg_won": false, "turns": 18, "events": []}
+{"i": 57, "meg_won": false, "turns": 37, "events": [{"turn": 34, "lore": [19, 13], "ink": 10, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 61, "meg_won": false, "turns": 23, "events": []}
+{"i": 62, "meg_won": false, "turns": 17, "events": []}
+{"i": 63, "meg_won": true, "turns": 19, "events": []}
+{"i": 64, "meg_won": false, "turns": 30, "events": []}
+{"i": 65, "meg_won": false, "turns": 27, "events": []}
+{"i": 67, "meg_won": false, "turns": 24, "events": []}
+{"i": 69, "meg_won": false, "turns": 21, "events": []}
+{"i": 68, "meg_won": false, "turns": 20, "events": []}
+{"i": 55, "meg_won": false, "turns": 36, "events": []}
+{"i": 70, "meg_won": false, "turns": 29, "events": []}
+{"i": 71, "meg_won": true, "turns": 19, "events": []}
+{"i": 66, "meg_won": true, "turns": 26, "events": [{"turn": 18, "lore": [8, 4], "ink": 8, "plays": []}]}
+{"i": 73, "meg_won": false, "turns": 33, "events": []}
+{"i": 76, "meg_won": false, "turns": 22, "events": []}
+{"i": 74, "meg_won": false, "turns": 33, "events": []}
+{"i": 77, "meg_won": false, "turns": 23, "events": []}
+{"i": 79, "meg_won": false, "turns": 28, "events": []}
+{"i": 72, "meg_won": false, "turns": 22, "events": []}
+{"i": 75, "meg_won": false, "turns": 28, "events": []}
+{"i": 81, "meg_won": false, "turns": 19, "events": []}
+{"i": 78, "meg_won": true, "turns": 28, "events": []}
+{"i": 83, "meg_won": false, "turns": 22, "events": []}
+{"i": 84, "meg_won": false, "turns": 22, "events": []}
+{"i": 85, "meg_won": false, "turns": 25, "events": []}
+{"i": 80, "meg_won": true, "turns": 27, "events": []}
+{"i": 82, "meg_won": false, "turns": 29, "events": []}
+{"i": 87, "meg_won": false, "turns": 26, "events": []}
+{"i": 88, "meg_won": false, "turns": 36, "events": [{"turn": 27, "lore": [9, 5], "ink": 7, "plays": ["Can't Hold It Back Anymore - "]}, {"turn": 29, "lore": [9, 7], "ink": 7, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 91, "meg_won": false, "turns": 20, "events": []}
+{"i": 86, "meg_won": false, "turns": 29, "events": []}
+{"i": 93, "meg_won": false, "turns": 25, "events": []}
+{"i": 94, "meg_won": false, "turns": 23, "events": []}
+{"i": 92, "meg_won": false, "turns": 30, "events": []}
+{"i": 90, "meg_won": false, "turns": 39, "events": []}
+{"i": 96, "meg_won": false, "turns": 24, "events": []}
+{"i": 89, "meg_won": true, "turns": 30, "events": []}
+{"i": 99, "meg_won": false, "turns": 26, "events": []}
+{"i": 95, "meg_won": false, "turns": 32, "events": []}
+{"i": 98, "meg_won": false, "turns": 27, "events": []}
+{"i": 97, "meg_won": false, "turns": 27, "events": [{"turn": 12, "lore": [2, 4], "ink": 5, "plays": []}]}
+{"i": 101, "meg_won": false, "turns": 19, "events": []}
+{"i": 100, "meg_won": false, "turns": 36, "events": []}
+{"i": 104, "meg_won": false, "turns": 30, "events": []}
+{"i": 103, "meg_won": false, "turns": 28, "events": []}
+{"i": 102, "meg_won": false, "turns": 23, "events": []}
+{"i": 106, "meg_won": false, "turns": 23, "events": []}
+{"i": 109, "meg_won": false, "turns": 21, "events": []}
+{"i": 107, "meg_won": false, "turns": 30, "events": []}
+{"i": 110, "meg_won": false, "turns": 29, "events": []}
+{"i": 111, "meg_won": false, "turns": 22, "events": []}
+{"i": 105, "meg_won": false, "turns": 35, "events": []}
+{"i": 108, "meg_won": false, "turns": 24, "events": []}
+{"i": 114, "meg_won": false, "turns": 27, "events": []}
+{"i": 112, "meg_won": false, "turns": 18, "events": []}
+{"i": 113, "meg_won": false, "turns": 23, "events": []}
+{"i": 115, "meg_won": true, "turns": 25, "events": []}
+{"i": 117, "meg_won": false, "turns": 23, "events": []}
+{"i": 116, "meg_won": false, "turns": 20, "events": []}
+{"i": 118, "meg_won": false, "turns": 45, "events": [{"turn": 18, "lore": [7, 0], "ink": 5, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 121, "meg_won": false, "turns": 23, "events": []}
+{"i": 123, "meg_won": false, "turns": 22, "events": []}
+{"i": 120, "meg_won": true, "turns": 23, "events": []}
+{"i": 119, "meg_won": false, "turns": 26, "events": []}
+{"i": 126, "meg_won": false, "turns": 21, "events": []}
+{"i": 124, "meg_won": false, "turns": 24, "events": []}
+{"i": 127, "meg_won": false, "turns": 20, "events": [{"turn": 7, "lore": [2, 0], "ink": 4, "plays": []}]}
+{"i": 125, "meg_won": false, "turns": 21, "events": []}
+{"i": 122, "meg_won": true, "turns": 34, "events": []}
+{"i": 129, "meg_won": false, "turns": 25, "events": []}
+{"i": 128, "meg_won": true, "turns": 29, "events": []}
+{"i": 130, "meg_won": false, "turns": 17, "events": []}
+{"i": 132, "meg_won": false, "turns": 34, "events": []}
+{"i": 131, "meg_won": false, "turns": 28, "events": []}
+{"i": 136, "meg_won": false, "turns": 26, "events": []}
+{"i": 135, "meg_won": false, "turns": 34, "events": []}
+{"i": 133, "meg_won": false, "turns": 31, "events": []}
+{"i": 137, "meg_won": true, "turns": 40, "events": []}
+{"i": 139, "meg_won": false, "turns": 38, "events": [{"turn": 23, "lore": [10, 7], "ink": 8, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 134, "meg_won": true, "turns": 28, "events": []}
+{"i": 140, "meg_won": false, "turns": 26, "events": []}
+{"i": 138, "meg_won": false, "turns": 45, "events": []}
+{"i": 141, "meg_won": false, "turns": 25, "events": []}
+{"i": 142, "meg_won": true, "turns": 22, "events": []}
+{"i": 143, "meg_won": true, "turns": 25, "events": []}
+{"i": 146, "meg_won": true, "turns": 28, "events": []}
+{"i": 147, "meg_won": false, "turns": 22, "events": []}
+{"i": 144, "meg_won": false, "turns": 26, "events": []}
+{"i": 148, "meg_won": false, "turns": 30, "events": [{"turn": 11, "lore": [3, 0], "ink": 4, "plays": []}]}
+{"i": 151, "meg_won": false, "turns": 22, "events": []}
+{"i": 145, "meg_won": false, "turns": 27, "events": []}
+{"i": 153, "meg_won": false, "turns": 25, "events": []}
+{"i": 150, "meg_won": false, "turns": 47, "events": [{"turn": 10, "lore": [2, 0], "ink": 4, "plays": []}, {"turn": 16, "lore": [4, 2], "ink": 5, "plays": []}, {"turn": 18, "lore": [4, 3], "ink": 5, "plays": []}, {"turn": 22, "lore": [6, 4], "ink": 6, "plays": []}]}
+{"i": 152, "meg_won": false, "turns": 26, "events": []}
+{"i": 156, "meg_won": false, "turns": 28, "events": []}
+{"i": 155, "meg_won": true, "turns": 29, "events": [{"turn": 13, "lore": [5, 0], "ink": 5, "plays": []}]}
+{"i": 154, "meg_won": true, "turns": 26, "events": []}
+{"i": 149, "meg_won": true, "turns": 40, "events": []}
+{"i": 157, "meg_won": false, "turns": 27, "events": []}
+{"i": 159, "meg_won": false, "turns": 28, "events": []}
+{"i": 160, "meg_won": false, "turns": 22, "events": []}
+{"i": 162, "meg_won": false, "turns": 25, "events": [{"turn": 16, "lore": [1, 2], "ink": 5, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 158, "meg_won": false, "turns": 25, "events": []}
+{"i": 161, "meg_won": false, "turns": 27, "events": []}
+{"i": 164, "meg_won": false, "turns": 26, "events": []}
+{"i": 163, "meg_won": true, "turns": 31, "events": []}
+{"i": 166, "meg_won": false, "turns": 39, "events": []}
+{"i": 167, "meg_won": false, "turns": 22, "events": []}
+{"i": 165, "meg_won": true, "turns": 28, "events": []}
+{"i": 168, "meg_won": false, "turns": 28, "events": []}
+{"i": 170, "meg_won": true, "turns": 22, "events": []}
+{"i": 169, "meg_won": true, "turns": 28, "events": []}
+{"i": 172, "meg_won": false, "turns": 28, "events": []}
+{"i": 171, "meg_won": false, "turns": 26, "events": []}
+{"i": 174, "meg_won": false, "turns": 25, "events": []}
+{"i": 173, "meg_won": false, "turns": 29, "events": []}
+{"i": 178, "meg_won": false, "turns": 19, "events": []}
+{"i": 176, "meg_won": false, "turns": 26, "events": []}
+{"i": 177, "meg_won": false, "turns": 23, "events": []}
+{"i": 175, "meg_won": true, "turns": 27, "events": []}
+{"i": 179, "meg_won": false, "turns": 28, "events": []}
+{"i": 181, "meg_won": false, "turns": 21, "events": []}
+{"i": 184, "meg_won": false, "turns": 22, "events": []}
+{"i": 185, "meg_won": false, "turns": 31, "events": []}
+{"i": 183, "meg_won": true, "turns": 31, "events": []}
+{"i": 186, "meg_won": false, "turns": 23, "events": [{"turn": 10, "lore": [1, 0], "ink": 4, "plays": []}]}
+{"i": 187, "meg_won": true, "turns": 15, "events": []}
+{"i": 189, "meg_won": false, "turns": 25, "events": []}
+{"i": 180, "meg_won": true, "turns": 35, "events": []}
+{"i": 188, "meg_won": true, "turns": 25, "events": []}
+{"i": 182, "meg_won": false, "turns": 31, "events": []}
+{"i": 192, "meg_won": false, "turns": 26, "events": [{"turn": 11, "lore": [4, 0], "ink": 5, "plays": ["Can't Hold It Back Anymore - "]}, {"turn": 19, "lore": [4, 5], "ink": 7, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 191, "meg_won": false, "turns": 24, "events": []}
+{"i": 194, "meg_won": false, "turns": 19, "events": []}
+{"i": 190, "meg_won": true, "turns": 36, "events": []}
+{"i": 193, "meg_won": false, "turns": 31, "events": [{"turn": 22, "lore": [15, 8], "ink": 7, "plays": ["Strength of a Raging Fire - "]}, {"turn": 24, "lore": [15, 10], "ink": 7, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 197, "meg_won": false, "turns": 21, "events": []}
+{"i": 198, "meg_won": false, "turns": 23, "events": []}
+{"i": 199, "meg_won": false, "turns": 20, "events": []}
+{"i": 200, "meg_won": false, "turns": 26, "events": [{"turn": 15, "lore": [6, 0], "ink": 4, "plays": ["Can't Hold It Back Anymore - "]}, {"turn": 19, "lore": [6, 7], "ink": 4, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 196, "meg_won": false, "turns": 42, "events": []}
+{"i": 195, "meg_won": false, "turns": 30, "events": []}
+{"i": 203, "meg_won": false, "turns": 24, "events": []}
+{"i": 202, "meg_won": false, "turns": 35, "events": []}
+{"i": 204, "meg_won": false, "turns": 30, "events": [{"turn": 11, "lore": [6, 0], "ink": 5, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 205, "meg_won": false, "turns": 33, "events": []}
+{"i": 201, "meg_won": false, "turns": 29, "events": []}
+{"i": 209, "meg_won": false, "turns": 21, "events": []}
+{"i": 206, "meg_won": false, "turns": 29, "events": []}
+{"i": 211, "meg_won": false, "turns": 28, "events": [{"turn": 13, "lore": [6, 1], "ink": 5, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 210, "meg_won": false, "turns": 23, "events": []}
+{"i": 212, "meg_won": false, "turns": 30, "events": [{"turn": 21, "lore": [5, 6], "ink": 7, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 207, "meg_won": false, "turns": 36, "events": []}
+{"i": 208, "meg_won": false, "turns": 36, "events": []}
+{"i": 216, "meg_won": false, "turns": 22, "events": []}
+{"i": 215, "meg_won": false, "turns": 24, "events": [{"turn": 19, "lore": [13, 11], "ink": 7, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 217, "meg_won": false, "turns": 19, "events": []}
+{"i": 218, "meg_won": true, "turns": 26, "events": []}
+{"i": 214, "meg_won": false, "turns": 25, "events": []}
+{"i": 219, "meg_won": false, "turns": 30, "events": [{"turn": 17, "lore": [4, 3], "ink": 4, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 220, "meg_won": false, "turns": 20, "events": []}
+{"i": 222, "meg_won": false, "turns": 23, "events": []}
+{"i": 213, "meg_won": false, "turns": 25, "events": []}
+{"i": 221, "meg_won": false, "turns": 27, "events": []}
+{"i": 223, "meg_won": false, "turns": 20, "events": []}
+{"i": 225, "meg_won": false, "turns": 25, "events": []}
+{"i": 224, "meg_won": false, "turns": 28, "events": [{"turn": 17, "lore": [7, 0], "ink": 5, "plays": []}]}
+{"i": 227, "meg_won": false, "turns": 18, "events": []}
+{"i": 229, "meg_won": false, "turns": 23, "events": []}
+{"i": 228, "meg_won": true, "turns": 25, "events": []}
+{"i": 230, "meg_won": false, "turns": 25, "events": []}
+{"i": 231, "meg_won": true, "turns": 19, "events": []}
+{"i": 232, "meg_won": true, "turns": 17, "events": []}
+{"i": 234, "meg_won": false, "turns": 27, "events": []}
+{"i": 236, "meg_won": false, "turns": 22, "events": []}
+{"i": 235, "meg_won": false, "turns": 22, "events": []}
+{"i": 233, "meg_won": false, "turns": 23, "events": []}
+{"i": 239, "meg_won": false, "turns": 22, "events": []}
+{"i": 226, "meg_won": false, "turns": 29, "events": [{"turn": 24, "lore": [15, 10], "ink": 7, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 238, "meg_won": false, "turns": 35, "events": []}
+{"i": 237, "meg_won": false, "turns": 27, "events": []}
+{"i": 240, "meg_won": true, "turns": 23, "events": []}
+{"i": 241, "meg_won": false, "turns": 29, "events": []}
+{"i": 243, "meg_won": false, "turns": 22, "events": []}
+{"i": 244, "meg_won": false, "turns": 22, "events": []}
+{"i": 245, "meg_won": false, "turns": 21, "events": []}
+{"i": 242, "meg_won": false, "turns": 25, "events": []}
+{"i": 246, "meg_won": true, "turns": 34, "events": []}
+{"i": 247, "meg_won": true, "turns": 27, "events": []}
+{"i": 248, "meg_won": false, "turns": 26, "events": []}
+{"i": 250, "meg_won": false, "turns": 21, "events": []}
+{"i": 251, "meg_won": false, "turns": 28, "events": []}
+{"i": 252, "meg_won": false, "turns": 32, "events": []}
+{"i": 255, "meg_won": false, "turns": 24, "events": []}
+{"i": 254, "meg_won": false, "turns": 29, "events": []}
+{"i": 257, "meg_won": false, "turns": 23, "events": []}
+{"i": 258, "meg_won": false, "turns": 19, "events": []}
+{"i": 256, "meg_won": false, "turns": 22, "events": []}
+{"i": 253, "meg_won": false, "turns": 35, "events": []}
+{"i": 260, "meg_won": false, "turns": 20, "events": []}
+{"i": 249, "meg_won": false, "turns": 37, "events": [{"turn": 10, "lore": [1, 2], "ink": 4, "plays": []}]}
+{"i": 259, "meg_won": true, "turns": 25, "events": []}
+{"i": 261, "meg_won": false, "turns": 33, "events": []}
+{"i": 264, "meg_won": false, "turns": 26, "events": []}
+{"i": 262, "meg_won": true, "turns": 24, "events": []}
+{"i": 267, "meg_won": false, "turns": 28, "events": []}
+{"i": 266, "meg_won": false, "turns": 25, "events": [{"turn": 18, "lore": [6, 5], "ink": 5, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 269, "meg_won": false, "turns": 21, "events": []}
+{"i": 265, "meg_won": false, "turns": 23, "events": []}
+{"i": 263, "meg_won": true, "turns": 31, "events": [{"turn": 5, "lore": [0, 0], "ink": 3, "plays": ["Strength of a Raging Fire - "]}]}
+{"i": 268, "meg_won": false, "turns": 26, "events": []}
+{"i": 273, "meg_won": false, "turns": 23, "events": []}
+{"i": 271, "meg_won": true, "turns": 25, "events": []}
+{"i": 272, "meg_won": false, "turns": 32, "events": []}
+{"i": 275, "meg_won": false, "turns": 26, "events": []}
+{"i": 276, "meg_won": false, "turns": 28, "events": [{"turn": 13, "lore": [5, 0], "ink": 5, "plays": []}]}
+{"i": 270, "meg_won": false, "turns": 37, "events": []}
+{"i": 279, "meg_won": false, "turns": 20, "events": [{"turn": 13, "lore": [6, 1], "ink": 6, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 274, "meg_won": true, "turns": 30, "events": []}
+{"i": 277, "meg_won": true, "turns": 40, "events": []}
+{"i": 280, "meg_won": false, "turns": 30, "events": []}
+{"i": 278, "meg_won": false, "turns": 39, "events": []}
+{"i": 281, "meg_won": false, "turns": 25, "events": []}
+{"i": 282, "meg_won": false, "turns": 31, "events": []}
+{"i": 284, "meg_won": false, "turns": 22, "events": []}
+{"i": 283, "meg_won": false, "turns": 32, "events": []}
+{"i": 285, "meg_won": false, "turns": 19, "events": []}
+{"i": 286, "meg_won": false, "turns": 35, "events": [{"turn": 12, "lore": [2, 2], "ink": 5, "plays": ["Can't Hold It Back Anymore - "]}]}
+{"i": 287, "meg_won": false, "turns": 26, "events": []}
+{"i": 288, "meg_won": false, "turns": 22, "events": []}
+{"i": 289, "meg_won": false, "turns": 19, "events": []}
+{"i": 290, "meg_won": true, "turns": 28, "events": []}
+{"i": 292, "meg_won": false, "turns": 24, "events": []}
+{"i": 291, "meg_won": false, "turns": 32, "events": []}
+{"i": 296, "meg_won": false, "turns": 26, "events": []}
+{"i": 293, "meg_won": true, "turns": 24, "events": []}
+{"i": 295, "meg_won": true, "turns": 39, "events": []}
+{"i": 294, "meg_won": true, "turns": 32, "events": []}
+{"i": 299, "meg_won": true, "turns": 21, "events": []}
+{"i": 297, "meg_won": false, "turns": 35, "events": []}
+{"i": 298, "meg_won": true, "turns": 34, "events": []}
