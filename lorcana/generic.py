@@ -858,8 +858,13 @@ def start_of_turn(g, p):
 
 
 def end_of_turn(g, p):
+    """'At the end of your turn' triggers of p's cards, with a game state check after each one resolves
+    (a character the first trigger leaves with lethal damage is banished before the next trigger chooses)."""
     for u in list(g.players[p].play):
+        if g.cr(u).zone != "play":
+            continue
         fire(g, u, "end")
+        g.state_check()
 
 
 def activated_actions(g, p):

@@ -634,9 +634,14 @@ class Game:
         self.players[p].skipped_ink_last = not self.players[p].inked and bool(self.players[p].hand)
         pl_ = self.players[p]
         pl_.turn_stats = pl_.turn_stats + [(pl_.quested_turn, pl_.challenged_turn, pl_.chars_played, pl_.unspent_last)]
+        # The active player's end-of-turn triggers resolve first, then the other player's (Goliath is the only
+        # Core card that triggers at the end of an opponent's turn), with a game state check after each one.
         end_of_turn(self, p)
+        self.state_check()
         generic = _G
         generic.end_of_turn(self, p)
+        _A.goliath_end(self, p, self.opp(p))
+        self.state_check()
         for u in list(self.players[p].play):
             if self.cards[u].d.temp_shift and self.cards[u].tmp.get("temp_shift"):
                 self._unshift(u)
