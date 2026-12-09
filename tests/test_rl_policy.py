@@ -75,6 +75,21 @@ class TestRL(unittest.TestCase):
         after = [np.exp(z[t] - np.log(np.exp(z).sum())) for z, (_, _, t) in zip(net._logits_all(items), items)]
         self.assertGreater(sum(after), sum(before))
 
+    def test_ppo_epochs_and_margin_run(self):
+        """PPO passes (ratio-clipped reuse) and the lore-margin reward still raise the moves of a won game."""
+        net, items = toy(2)
+        zs = net._logits_all(items)
+        old = [float(z[t] - z.max() - np.log(np.exp(z - z.max()).sum())) for z, (_, _, t) in zip(zs, items)]
+        before = sum(np.exp(o) for o in old)
+        games = [{"spec": "x", "z": 1.0, "margin": 0.5, "traj": items, "logp": old},
+                 {"spec": "x", "z": -1.0, "margin": -0.5, "traj": [], "logp": []}]
+        adam = {"t": 0, "m": {k: np.zeros_like(v) for k, v in net.P.items()},
+                "s": {k: np.zeros_like(v) for k, v in net.P.items()}}
+        R.pg_update(net, games, adam, lr=1e-2, l2=0.0, anchor=None, epochs=4, margin=0.5)
+        after = [np.exp(z[t] - np.log(np.exp(z).sum())) for z, (_, _, t) in zip(net._logits_all(items), items)]
+        self.assertGreater(sum(after), before)
+        self.assertEqual(adam["t"], 4)
+
     def test_greedy_learner_plays_like_the_plain_net(self):
         """At temp 0 the in-memory player on human_policy4 makes the plain human net's moves (MOOO before its
         2026-12-09 extras: guard, gain, trade, challenge lean): same seeded game, same result."""
