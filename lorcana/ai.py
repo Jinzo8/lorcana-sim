@@ -23,7 +23,8 @@ BASE_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "th
           "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5,
           "lore_lin": 3.0, "lore_sq": 0.08, "race_cap": 4.0, "race_future": 0.6,
           "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15, "combo": 0.0,
-          "combo14": 1.0, "retro": 0.0, "retro_keep": 0.0}
+          "combo14": 1.0, "retro": 0.0, "retro_keep": 0.0,
+          "combo_value": 0.0}
 
 
 def load_weights(path=WEIGHTS_FILE):
@@ -441,6 +442,10 @@ def evaluate(g, p, mover=None):
         s += W["combo"] * combo_potential(g, p)
     if W.get("retro"):
         s += W["retro"] * retro_potential(g, p)
+    if W.get("combo_value"):
+        # soft multi-card combo value (lorcana/combo_value.py): chance to assemble x what it would do now
+        from .combo_value import potential
+        s += W["combo_value"] * potential(g, p, char_value)
     if W.get("er_plan") and W.get("er_seat") in (p, o):
         # Emerald/Ruby Leviathan plan: the discard pile is the engine's fuel (lorcana/leviathan.py)
         from .leviathan import fuel
