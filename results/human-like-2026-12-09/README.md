@@ -47,3 +47,20 @@ see (damage from actions and abilities, Shere Khan letting characters challenge 
 Still unlike people, not changed here: Optimus challenges more than people (quest share 0.56 vs 0.66), and
 both AIs leave 0-strength challengers (Luisa Madrigal - Pushing Through, Rafiki) at home most turns, which the
 exposure check says is right (anything with 2+ strength banishes them).
+
+## Re-measured on top of main after #142 (`m_off`, `m_new`)
+
+Main gained data-fitted human nudges for both AIs (#142: ink timing, `quest_home`, `play_first`) while this was
+running. Same 120 paired games, main alone (this PR's two flags off) vs main plus this PR:
+
+| | main alone | main + this PR | people |
+|---|---|---|---|
+| Megatron quest share | 0.38 | 0.61 | 0.66 |
+| Optimus quest share | 0.51 | 0.55 | 0.66 |
+| characters left home per turn, Megatron (turns 4-9) | 1.17-1.42 | 0.26-0.55 | |
+| of them unpunishable, Megatron / Optimus (turns 4-9) | 0.47-0.75 / 0.33-0.44 | 0 / 0 | |
+| skipped an ink it could make, turn 6 (Megatron / Optimus) | 18% / 20% | 0% / 0% | |
+| Megatron's win rate vs Optimus | 54.2% | 65.8% | |
+
+`quest_home` on its own keeps far more characters home than people do (quest share 0.38); the free-quest guard
+brings Megatron back to 0.61. As before, the guards help Megatron and cost Optimus.
