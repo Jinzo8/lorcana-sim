@@ -128,6 +128,7 @@ class Game:
         self.banished_turn = 0      # characters banished this turn (card conditions)
         self.banished_ids = ()
         self.challenge_ctx = None   # (attacker, defender) while a challenge resolves
+        self.banish_batch = ()      # cards banished in the same event as the one being banished (banish_together)
         self.singers = ()           # characters singing the song that is resolving
         self.left_discard_turn = 0  # cards that left a discard this turn
         self.turn_fx = ()           # (player, effect) for 'for the rest of this turn' effects of actions
@@ -368,6 +369,19 @@ class Game:
         if (p, "got_drop") not in self.turn_fx:
             self.turn_fx = self.turn_fx + ((p, "got_drop"),)
 
+    def banish_together(self, uids):
+        """Banish several cards in one event ("banish all ...", "any number of chosen ..."): a card that triggers on
+        your characters being banished sees every one of them, also when it is banished in the same event."""
+        uids = [u for u in uids]
+        before = self.banish_batch
+        self.banish_batch = tuple(uids)
+        try:
+            for u in uids:
+                if self.cards[u].zone == "play":
+                    self.banish(u)
+        finally:
+            self.banish_batch = before
+
     def banish(self, uid):
         c = self.c(uid)
         if c.zone != "play":
@@ -404,6 +418,8 @@ class Game:
             on_banished = _G.on_banished
             ctx = self.challenge_ctx
             on_banished(self, uid, True, ctx[1] if uid == ctx[0] else ctx[0])
+        elif c.d.type == "character":
+            _G.your_banished(self, uid)   # Belle - Snowfield Strategist & co. see hand-written characters too
         if self.ev_ids:
             emit = _G.emit
             ctx = self.challenge_ctx

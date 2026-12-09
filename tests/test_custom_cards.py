@@ -61,3 +61,25 @@ def test_quest_the_turn_played():
     u = find(g, 0, "12-61", "hand")
     g.do(("play", u))
     assert ("quest", u) in g.legal_actions()
+
+
+def test_belle_winter_stockpile_sees_characters_banished_with_her():
+    """The Leviathan banishes several characters at once: Belle - Snowfield Strategist puts each of them, herself
+    included, into the inkwell (an ability that triggers as its card leaves play sees its own event)."""
+    from tests.test_core_cards import make_game, find
+    g = make_game(p1_play=["9-21", "11-158", "14-206"])
+    belle = find(g, 1, "11-158")
+    others = [u for u in g.players[1].play if u != belle]
+    ink = len(g.players[1].inkwell)
+    g.banish_together([others[0], belle, others[1]])
+    assert len(g.players[1].inkwell) == ink + 3
+    assert not g.players[1].discard
+
+
+def test_belle_alone_banished_goes_to_the_inkwell():
+    from tests.test_core_cards import make_game, find
+    g = make_game(p1_play=["11-158"])
+    belle = find(g, 1, "11-158")
+    ink = len(g.players[1].inkwell)
+    g.banish(belle)
+    assert len(g.players[1].inkwell) == ink + 1 and g.c(belle).zone == "inkwell"
