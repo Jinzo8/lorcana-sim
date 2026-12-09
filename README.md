@@ -418,3 +418,8 @@ Findings and the proposed plan: https://claude.ai/artifact/JNifypH1EJbVNFkNmMPKA
   made a "safe" 19 into 20). Test: `tests/test_hardrules.py`.
 - `tests/test_exam.py`: positions with a known right answer. The first (quest with Mickey Mouse - Expedition Leader
   before the others) is a known Optimus failure, marked xfail.
+- Quest risk judged at the end of the turn (`combat: {"q_end": true}`, default): `combat.py` charged a quester
+  for being exposed right after its quest, so it couldn't see later plays that disarm the attacker (Mickey Mouse -
+  Expedition Leader quests first, then each other quest gives -2 strength). The charge is now taken where each
+  rollout's turn ends. 49.5% ± 1.4 vs the old charge (400 paired games): no loss, fixes a visible misplay.
+  The human-play prior still prefers the wrong order in that position, so `tests/test_exam.py` stays xfail for now.

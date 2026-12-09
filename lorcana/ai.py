@@ -1587,7 +1587,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.lethal_defense = lethal_defense   # opponent can quest to 20 next turn: challenge them below it first (default on, 2026-12-08)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
         # lorcana/combat.py soft combat preferences (default since 2026-12-08: 54.2% +/- 2.4 vs without, 400
         # paired games); combat={} turns them off
-        self.combat = {"q_risk": 1.0, "chip": 0.5, "clean": 0.5} if combat is None else combat
+        self.combat = {"q_risk": 1.0, "chip": 0.5, "clean": 0.5, "q_end": True} if combat is None else combat
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
         self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model (Bayesian hand read; default 2026-12-08)
@@ -1981,6 +1981,7 @@ class LookaheadPolicy(GreedyPolicy):
             h.policies[p] = mine
         prev = self.simulating
         self.simulating = True
+        q_charge = 0.0
         try:
             if a[0] != "end":
                 h.do(a)
@@ -1990,6 +1991,10 @@ class LookaheadPolicy(GreedyPolicy):
                     if nxt[0] == "end":
                         break
                     h.do(nxt)
+            if a[0] == "quest" and self.combat and self.combat.get("q_end") and self.combat.get("q_risk"):
+                # quest risk judged where our turn ends in this rollout, not right after the quest
+                from .combat import quest_risk
+                q_charge = quest_risk(h, p, a[1], self.combat)
             h.end_turn()
             h.policies[p] = greedy
             h.take_turn()   # opponent's full turn
@@ -2005,6 +2010,8 @@ class LookaheadPolicy(GreedyPolicy):
                 if h.can_ready(u):
                     h.c(u).exerted = False
         v = evaluate(h, p, mover=h.active if self.turn_aware else None)
+        if q_charge and -1e5 < v < 1e5:
+            v += q_charge
         if z is not None and -1e5 < v < 1e5:
             # AlphaGo's mix, in chance-to-win space, then back to evaluation units (inverse of win_prob)
             T = self._wp or 25.0
