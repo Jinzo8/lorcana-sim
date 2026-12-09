@@ -341,6 +341,8 @@ def evaluate(g, p, mover=None):
     hwm = W.get("hwm", 0.3)
     wipe_p = cx.get("wipe_p", 0.0) if cx else 0.0
     my_vals = [] if wipe_p > 0.05 else None
+    # characters with more willpower left than any wipe they might hold can clear aren't overextending into it
+    reach = cx.get("wipe_reach", 99) if cx else 99
     # per-character numbers used several times below: computed once here
     mine, theirs = g.chars(p), g.chars(o)
     lv_me = [g.lore_value(u) for u in mine]
@@ -383,7 +385,7 @@ def evaluate(g, p, mover=None):
                 if threatened(g, u, remaining, atk):
                     v *= threat_mult
             s += v
-            if my_vals is not None:
+            if my_vals is not None and remaining <= reach:
                 my_vals.append(v)
     else:
         for u, lv in zip(mine, lv_me):
@@ -396,7 +398,7 @@ def evaluate(g, p, mover=None):
                 kl *= 1.0 - hwm * kc_me[min(max(remaining, 0), len(kc_me) - 1)]
             v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
             s += v
-            if my_vals is not None:
+            if my_vals is not None and remaining <= reach:
                 my_vals.append(v)
     if W.get("initiative"):
         # initiative: a quester nothing on the other side can banish in one challenge forces them to react
@@ -412,7 +414,8 @@ def evaluate(g, p, mover=None):
                 if all(x[2] < rem or (ev and not x[1]) for x in atk_q):
                     s += sign * iw * lv
     if my_vals and len(my_vals) > W.get("wipe_keep", 3):
-        # playing around a board wipe: characters beyond the first few add little lore but are lost too
+        # playing around a board wipe: characters beyond the first few the wipe would clear add little lore but are
+        # lost too (characters that survive every wipe they might hold aren't counted, 2026-12-09 audit)
         my_vals.sort(reverse=True)
         s -= W.get("wipe", 0.5) * wipe_p * sum(my_vals[int(W.get("wipe_keep", 3)):])
     opp_threat = W.get("opp_threat", 0) if we_move else 0
@@ -1101,7 +1104,8 @@ class GreedyPolicy:
             if theirs and "ready" in cant:
                 # "can't ready at the start of their next turn" only bites on an exerted character
                 theirs = [u for u in theirs if g.cr(u).exerted] or theirs
-            elif theirs and any(w in cant for w in ("quest", "challenge", "quest or challenge")):
+            elif theirs and (info.get("exert") or any(w in cant for w in ("quest", "challenge", "quest or challenge"))):
+                # exerting an already exerted character does nothing (2026-12-09 audit)
                 theirs = [u for u in theirs if not g.cr(u).exerted] or theirs
             if theirs:
                 return max(theirs, key=val)
@@ -1120,11 +1124,16 @@ class GreedyPolicy:
         if kind in ("banish_own", "exert_own", "ink_own"):
             return min(options, key=val)
         if kind == "scry_top":
-            return max(options, key=lambda u: card_value_in_hand(g, u) + 0.1 * g.cr(u).d.lore)
+            # keep on top the card we'd most want to draw: the keep values the ink choice uses (curve, combo pieces)
+            hand = list(g.players[p].hand)
+            kv = self.keep_values(g, p, hand + list(options), len(g.players[p].inkwell))
+            return max(options, key=kv)
         if kind in ("play_free",):
             return max(options, key=lambda u: g.cr(u).d.cost)
         if kind == "ink_from_hand":
-            return min(options, key=lambda u: g.cr(u).d.cost)
+            # the card we least want to keep, as in the normal ink choice (was: the cheapest card)
+            kv = self.keep_values(g, p, list(g.players[p].hand), len(g.players[p].inkwell))
+            return min(options, key=kv)
         return options[0]
 
 
@@ -1695,7 +1704,7 @@ class LookaheadPolicy(GreedyPolicy):
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=True, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
-                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=(), endgame_turns=1, lethal_defense=True, feat=(),
+                 desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=("sing", "shift"), endgame_turns=1, lethal_defense=True, feat=(),
                  endgame_budget=48, beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
@@ -1917,8 +1926,16 @@ class LookaheadPolicy(GreedyPolicy):
             top += [a for _, _, a in scored[self.top_k:] if a[0] == "challenge"]
         if self.all_kinds:
             # shifts and songs often look worse one step deep than a plain play (one body instead of two,
-            # a song that taps a singer) but pay off later: always look ahead on them too
-            top += [a for _, _, a in scored[self.top_k:] if a[0] in self.all_kinds and a not in top]
+            # a song that taps a singer) but pay off later: always look ahead on them too. Default since the
+            # 2026-12-09 audit; only the best-scored way to sing or shift each card, so many singers or shift
+            # targets don't multiply the rollouts
+            have = {(a[0], g.c(a[1]).def_id) for a in top if a[0] in self.all_kinds}
+            for _, _, a in scored[self.top_k:]:
+                if a[0] in self.all_kinds and a not in top:
+                    k = (a[0], g.c(a[1]).def_id)
+                    if k not in have:
+                        have.add(k)
+                        top.append(a)
         if self.combos:
             # set-up plays (a song that damages everything, discarding a big character before
             # Circle of Life, ...) look poor one step deep: also rank each play by its best follow-up

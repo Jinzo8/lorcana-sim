@@ -89,12 +89,24 @@ def lethal_quest(g, p, actions):
 
 def opp_threat(g, p):
     """Lore the opponent of p can reach on their next turn with what is already in play: their lore, plus the
-    lore of every character they have in play (all ready and dry by then), plus their locations' start-of-turn lore."""
+    lore of every character they have in play (all ready and dry by then), plus their locations' start-of-turn lore.
+    Characters that won't quest then are left out (2026-12-09 audit): Reckless ones, ones under a "can't quest"
+    effect that lasts through their next turn, and exerted ones that can't ready."""
     o = g.opp(p)
     n = g.players[o].lore
     for u in g.players[o].play:
         c = g.cr(u)
-        if c.d.type in ("character", "location"):
+        if c.d.type == "location":
+            n += max(0, _lore(g, u))
+        elif c.d.type == "character":
+            if c.mods and any(m[2] != o and (m[0] == "cant_quest" or (m[0] == "cant_ready" and c.exerted))
+                              for m in c.mods):
+                continue
+            try:
+                if g.has_reckless(u):
+                    continue
+            except Exception:
+                pass
             n += max(0, _lore(g, u))
     return n
 
