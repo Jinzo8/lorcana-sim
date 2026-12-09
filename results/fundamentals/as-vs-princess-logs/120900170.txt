@@ -1,0 +1,131 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0: inks Hades - Looking for a Deal
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Thomas - Wide-Eyed Recruit
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Dumbo - Ninth Wonder of the Universe
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Aladdin - Doing His Part
+T4 P1: plays Aladdin - Doing His Part for 2
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: plays Strength of a Raging Fire for 3
+T5 P0:     P0 picks Aladdin - Doing His Part (P1's) [damage]
+T5 P0: Aladdin - Doing His Part is banished
+T5 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Mike Wazowski - Heroic Climber for 1
+T6 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T6 P1:   P0 takes revealed Benja - Guardian of the Dragon Gem
+T6 P1: plays Mickey Mouse - Best in Town for 1
+T7 P0: inks Benja - Guardian of the Dragon Gem
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T7 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T7 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T7 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T8 P1: inks Nani - Stage Manager
+T8 P1: plays Mickey Mouse - Best in Town for 0
+T8 P1: plays Elinor - Renowned Diplomat for 4
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T8 P1:   P1 takes revealed Finnick - Tiny Terror
+T8 P1:   P0 takes revealed Jafar - Royal Vizier
+T8 P1: quests with Mickey Mouse - Best in Town (+2, now 5)
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T9 P0: inks Jafar - Royal Vizier
+T9 P0: plays Mrs. Incredible - Super Stretchy for 5
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T9 P0: Jafar - Royal Vizier challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P0: Dumbo - Ninth Wonder of the Universe challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T9 P0: Mickey Mouse - Best in Town is banished
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Finnick - Tiny Terror for 1
+T10 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T10 P1:   returns Rafiki - Mystical Fighter to hand
+T10 P1: plays Aurora - Holding Court for 1
+T10 P1: plays Thomas - Wide-Eyed Recruit for 1
+T10 P1: quests with Mickey Mouse - Best in Town (+2, now 9)
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 10)
+T10 P1:   P1 takes revealed Pocahontas - Peacekeeper
+T10 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T10 P1: quests with Elinor - Renowned Diplomat (+1, now 11)
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T11 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T11 P0:     P0 chooses mode 2
+T11 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T11 P0: Mrs. Incredible - Super Stretchy challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T11 P0: plays Hades - Looking for a Deal for 5
+T11 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T11 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T11 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T11 P0: inks Toulouse - Rough and Tumble
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T11 P0: Mickey Mouse - Best in Town is banished
+T11 P0: plays Rafiki - Mystical Fighter for 1
+T11 P0: plays Luisa Madrigal - Pushing Through for 1
+T11 P0: sings Can't Hold It Back Anymore with Dumbo - Ninth Wonder of the Universe
+T11 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T11 P0:     P0 picks Thomas - Wide-Eyed Recruit (P1's) [debuff]
+T12 P1: inks Mickey Mouse - Expedition Leader
+T12 P1: quests with Aurora - Holding Court (+1, now 13)
+T12 P1:   Aurora - Holding Court: ROYAL WELCOME
+T12 P1: plays Mickey Mouse - Amber Champion for 4
+T12 P1: plays Pocahontas - Peacekeeper for 4
+T12 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T12 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 14)
+T12 P1: quests with Finnick - Tiny Terror (+1, now 15)
+T13 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T13 P0:     P0 chooses mode 2
+T13 P0: Jafar - Royal Vizier challenges Finnick - Tiny Terror: deals 3, takes 1
+T13 P0: Finnick - Tiny Terror is banished
+T13 P0: Dumbo - Ninth Wonder of the Universe challenges Thomas - Wide-Eyed Recruit: deals 3, takes 0
+T13 P0: Thomas - Wide-Eyed Recruit is banished
+T13 P0: plays Mrs. Incredible - Super Stretchy for 5
+T13 P0: Mrs. Incredible - Super Stretchy challenges Aurora - Holding Court: deals 5, takes 1
+T13 P0: Aurora - Holding Court is banished
+T13 P0: quests with Hades - Looking for a Deal (+1, now 2)
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 3)
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 4)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 5)
+T14 P1: plays Mike Wazowski - Heroic Climber for 2
+T14 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T14 P1: plays Mike Wazowski - Heroic Climber for 2
+T14 P1:   P1 takes revealed Ursula - Deceiver
+T14 P1:   P0 takes revealed Demona - Imperious Spellcaster
+T14 P1: plays Ursula - Deceiver for 2
+T14 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T14 P1: quests with Pocahontas - Peacekeeper (+2, now 17)
+T14 P1: quests with Mickey Mouse - Amber Champion (+1, now 18)
+T15 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T15 P0:     P0 chooses mode 2
+T15 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T15 P0:     P0 chooses mode 2
+T15 P0: inks Demona - Imperious Spellcaster
+T15 P0: plays Benja - Guardian of the Dragon Gem for 3
+T15 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T15 P0: Mrs. Incredible - Super Stretchy challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T15 P0: Mickey Mouse - Amber Champion is banished
+T15 P0: plays Cheshire Cat - Inexplicable for 3
+T15 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T15 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 8)
+T15 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 9)
+T15 P0: quests with Rafiki - Mystical Fighter (+1, now 10)
+T15 P0: quests with Rafiki - Mystical Fighter (+1, now 11)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 12)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 13)
+T16 P1: quests with Pocahontas - Peacekeeper (+2, now 20)
+T16 P1: GAME OVER: P1 wins

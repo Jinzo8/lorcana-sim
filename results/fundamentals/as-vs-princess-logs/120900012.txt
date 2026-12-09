@@ -1,0 +1,153 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0: inks Hades - Looking for a Deal
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Finnick - Tiny Terror
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Thomas - Wide-Eyed Recruit [play_free]
+T4 P1:   P1 plays Thomas - Wide-Eyed Recruit for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Demona - Imperious Spellcaster
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Cheshire Cat - Inexplicable for 3
+T6 P1: inks Ursula - Deceiver
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Pocahontas - Guiding the Tribe for 1
+T6 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T6 P1:     P1 picks Finnick - Tiny Terror [play_free]
+T6 P1:   P1 plays Finnick - Tiny Terror for free
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T7 P0: inks Benja - Guardian of the Dragon Gem
+T8 P1: inks Thomas - Wide-Eyed Recruit
+T8 P1: plays Mike Wazowski - Heroic Climber for 1
+T8 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T8 P1: plays Mickey Mouse - Expedition Leader for 4
+T9 P0: plays Sven - Leaping Reindeer for 4
+T9 P0: sings Can't Hold It Back Anymore with Dumbo - Ninth Wonder of the Universe
+T9 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T9 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T9 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Expedition Leader: deals 5, takes 2
+T9 P0: Mickey Mouse - Expedition Leader is banished
+T11 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T12 P1: plays Elinor - Renowned Diplomat for 3
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0: plays Sven - Leaping Reindeer for 4
+T14 P1: inks Mickey Mouse - Best in Town
+T14 P1: plays Lionheart - Incumbent Mayor for 5
+T14 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T14 P1:     P1 picks Elinor - Renowned Diplomat [buff]
+T14 P1:     P1 picks Pocahontas - Guiding the Tribe [buff]
+T14 P1: quests with Pocahontas - Guiding the Tribe (+2, now 4)
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T14 P1:   P1 takes revealed Aurora - Holding Court
+T14 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T14 P1: quests with Elinor - Renowned Diplomat (+2, now 7)
+T14 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 8)
+T14 P1: quests with Pocahontas - Guiding the Tribe (+1, now 9)
+T14 P1: quests with Finnick - Tiny Terror (+1, now 10)
+T14 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 11)
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T15 P0: Rafiki - Mystical Fighter is banished
+T15 P0: Pepita - Watchful Alebrije challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T15 P0: Pepita - Watchful Alebrije is banished
+T15 P0: Lionheart - Incumbent Mayor is banished
+T15 P0: Sven - Leaping Reindeer challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T15 P0: Sven - Leaping Reindeer is banished
+T15 P0: Elinor - Renowned Diplomat is banished
+T15 P0: inks Toulouse - Rough and Tumble
+T15 P0: plays Luisa Madrigal - Pushing Through for 1
+T15 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: Dumbo - Ninth Wonder of the Universe challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T15 P0: Pocahontas - Guiding the Tribe is banished
+T15 P0: Dumbo - Ninth Wonder of the Universe challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T15 P0: Pocahontas - Guiding the Tribe is banished
+T15 P0: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T16 P1: inks Aurora - Holding Court
+T16 P1: plays Mickey Mouse - Expedition Leader for 4
+T16 P1: plays Grandmother Willow - Ancient Advisor for 2
+T17 P0: inks Pepita - Watchful Alebrije
+T17 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T17 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Expedition Leader: deals 5, takes 2
+T17 P0: Mickey Mouse - Expedition Leader is banished
+T17 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T17 P0: Grandmother Willow - Ancient Advisor is banished
+T17 P0: Cheshire Cat - Inexplicable challenges Finnick - Tiny Terror: deals 3, takes 1
+T17 P0: Finnick - Tiny Terror is banished
+T17 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 1)
+T17 P0: Dumbo - Ninth Wonder of the Universe challenges Thomas - Wide-Eyed Recruit: deals 3, takes 0
+T18 P1: inks Mickey Mouse - Best in Town
+T18 P1: plays Pocahontas - Peacekeeper for 5
+T18 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T18 P1: plays Ursula - Deceiver for 2
+T18 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T18 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 13)
+T19 P0: inks Demona - Scourge of the Wyvern Clan
+T19 P0: Sven - Leaping Reindeer challenges Thomas - Wide-Eyed Recruit: deals 5, takes 0
+T19 P0: Thomas - Wide-Eyed Recruit is banished
+T19 P0: plays Angel - Experiment 624 for 4
+T19 P0: plays Luisa Madrigal - Pushing Through for 1
+T19 P0: plays Rafiki - Mystical Fighter for 1
+T19 P0:     P0 picks Dumbo - Ninth Wonder of the Universe [exert_own]
+T19 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P0: sings Can't Hold It Back Anymore with Dumbo - Ninth Wonder of the Universe
+T19 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T19 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T19 P0: Pocahontas - Peacekeeper is banished
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T19 P0: quests with Cheshire Cat - Inexplicable (+1, now 5)
+T19 P0: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T20 P1: plays Elinor - Renowned Diplomat for 4
+T20 P1: plays Mike Wazowski - Heroic Climber for 2
+T20 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T21 P0: inks Toulouse - Rough and Tumble
+T21 P0:     P0 picks Sven - Leaping Reindeer [exert_own]
+T21 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T21 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T21 P0:     P0 picks Dumbo - Ninth Wonder of the Universe [exert_own]
+T21 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T21 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T21 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T21 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T21 P0: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T21 P0: Elinor - Renowned Diplomat is banished
+T21 P0: Dumbo - Ninth Wonder of the Universe challenges Ursula - Deceiver: deals 3, takes 1
+T21 P0: Ursula - Deceiver is banished
+T21 P0: quests with Luisa Madrigal - Pushing Through (+1, now 9)
+T21 P0: quests with Angel - Experiment 624 (+1, now 10)
+T21 P0: quests with Luisa Madrigal - Pushing Through (+1, now 11)
+T21 P0: quests with Cheshire Cat - Inexplicable (+1, now 12)
+T21 P0: quests with Rafiki - Mystical Fighter (+1, now 13)
+T21 P0:     P0 picks Rafiki - Mystical Fighter [discard_own]
+T21 P0: Angel - Experiment 624: GOOD AIM, discards Rafiki - Mystical Fighter
+T21 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [damage]
+T22 P1: inks Nani - Stage Manager
+T22 P1: plays Pluto - Friendly Pooch for 1
+T22 P1: plays Pocahontas - Guiding the Tribe for 2
+T22 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T22 P1:     P1 picks Aurora - Holding Court [play_free]
+T22 P1:   P1 plays Aurora - Holding Court for free
+T22 P1: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T22 P1:   P1 takes revealed Pluto - Friendly Pooch
+T22 P1:   P0 takes revealed Jafar - Royal Vizier
+T22 P1: plays Pluto - Friendly Pooch for 1
+T23 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 15)
+T23 P0: quests with Cheshire Cat - Inexplicable (+1, now 16)
+T23 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 17)
+T23 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 18)
+T23 P0: quests with Sven - Leaping Reindeer (+1, now 19)
+T23 P0: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T23 P0: GAME OVER: P0 wins

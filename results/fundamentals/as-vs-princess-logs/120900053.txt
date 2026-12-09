@@ -1,0 +1,139 @@
+T0 P1: P1 mulligans 3
+T0 P0: P0 mulligans 1
+T1 P1: inks Lionheart - Incumbent Mayor
+T2 P0: inks Strength of a Raging Fire
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Nani - Stage Manager
+T3 P1: plays Pocahontas - Guiding the Tribe for 2
+T3 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P0: inks Strength of a Raging Fire
+T4 P0: plays Luisa Madrigal - Pushing Through for 1
+T5 P1: inks Pocahontas - Guiding the Tribe
+T5 P1: plays Grandmother Willow - Ancient Advisor for 2
+T5 P1: plays Mike Wazowski - Heroic Climber for 1
+T5 P1:   P1 takes revealed Ursula - Deceiver
+T5 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T6 P0: inks Cheshire Cat - Inexplicable
+T6 P0: plays Jafar - Royal Vizier for 2
+T6 P0: plays Luisa Madrigal - Pushing Through for 1
+T7 P1: inks Ursula - Deceiver
+T7 P1: plays Dale - Ready for His Shot for 3
+T7 P1: plays Pluto - Friendly Pooch for 1
+T7 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T7 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T8 P0: inks Dumbo - Ninth Wonder of the Universe
+T8 P0: plays Strength of a Raging Fire for 3
+T8 P0:     P0 picks Dale - Ready for His Shot (P1's) [damage]
+T8 P0: Dale - Ready for His Shot is banished
+T8 P0: Jafar - Royal Vizier challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T8 P0: Luisa Madrigal - Pushing Through challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T8 P0: Mike Wazowski - Heroic Climber is banished
+T9 P1: quests with Pluto - Friendly Pooch (+1, now 2)
+T9 P1: plays Mickey Mouse - Amber Champion for 3
+T9 P1: Pocahontas - Guiding the Tribe challenges Jafar - Royal Vizier: deals 2, takes 3
+T9 P1: Jafar - Royal Vizier is banished
+T10 P0: inks Mrs. Incredible - Super Stretchy
+T10 P0: plays Hades - Looking for a Deal for 5
+T10 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P0:     P0 picks Mickey Mouse - Amber Champion (P1's) [debuff]
+T10 P0:   P1 puts Mickey Mouse - Amber Champion on the bottom of their deck
+T10 P0: Pocahontas - Guiding the Tribe is banished
+T10 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T10 P0: Pluto - Friendly Pooch is banished
+T10 P0: quests with Rafiki - Mystical Fighter (+1, now 1)
+T11 P1: inks Pocahontas - Peacekeeper
+T11 P1: plays Elinor - Renowned Diplomat for 3
+T11 P1: plays Mike Wazowski - Heroic Climber for 2
+T11 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T11 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T11 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P0: inks Demona - Scourge of the Wyvern Clan
+T12 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T12 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T12 P0: Grandmother Willow - Ancient Advisor is banished
+T12 P0: Hades - Looking for a Deal challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T12 P0: Luisa Madrigal - Pushing Through challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T12 P0: Mike Wazowski - Heroic Climber is banished
+T12 P0: Luisa Madrigal - Pushing Through challenges Elinor - Renowned Diplomat: deals 2, takes 3
+T12 P0: Luisa Madrigal - Pushing Through is banished
+T13 P1: inks Finnick - Tiny Terror
+T13 P1: plays Pocahontas - Guiding the Tribe for 2
+T13 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T13 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T13 P1:   P1 plays Mickey Mouse - Best in Town for free
+T13 P1: plays Mike Wazowski - Heroic Climber for 2
+T13 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T13 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T13 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P0: inks Pepita - Watchful Alebrije
+T14 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T14 P0: Mickey Mouse - Best in Town is banished
+T14 P0: Hades - Looking for a Deal challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T14 P0: Elinor - Renowned Diplomat is banished
+T14 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T14 P0: Rafiki - Mystical Fighter challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T14 P0: Rafiki - Mystical Fighter is banished
+T14 P0: Pocahontas - Guiding the Tribe is banished
+T14 P0: plays Luisa Madrigal - Pushing Through for 1
+T14 P0: Luisa Madrigal - Pushing Through challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T15 P1: inks Lionheart - Incumbent Mayor
+T15 P1: plays Grandmother Willow - Ancient Advisor for 2
+T15 P1: plays Mickey Mouse - Expedition Leader for 3
+T15 P1: plays Aurora - Holding Court for 1
+T16 P0: inks Luisa Madrigal - Confident Climber
+T16 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 3)
+T16 P0: plays Cheshire Cat - Inexplicable for 3
+T16 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 5)
+T16 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T16 P0: Hades - Looking for a Deal challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T16 P0: Hades - Looking for a Deal is banished
+T16 P0: Mickey Mouse - Expedition Leader is banished
+T16 P0: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T16 P0: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T17 P1: quests with Aurora - Holding Court (+1, now 3)
+T17 P1:   Aurora - Holding Court: ROYAL WELCOME
+T17 P1: plays Mickey Mouse - Expedition Leader for 3
+T17 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T17 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T17 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T17 P1: plays Elinor - Renowned Diplomat for 3
+T17 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T18 P0: plays Shere Khan - Khan Industries CEO for 4
+T18 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T18 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T18 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Expedition Leader: deals 5, takes 2
+T18 P0: Mickey Mouse - Expedition Leader is banished
+T18 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P0: Demona - Scourge of the Wyvern Clan challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T18 P0: Mike Wazowski - Heroic Climber is banished
+T18 P0: Peter Pan's Shadow - Elusive Prankster challenges Aurora - Holding Court: deals 2, takes 1
+T18 P0: Aurora - Holding Court is banished
+T18 P0: plays Jafar - Royal Vizier for 2
+T18 P0: quests with Cheshire Cat - Inexplicable (+1, now 8)
+T18 P0: quests with Luisa Madrigal - Pushing Through (+1, now 9)
+T18 P0: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T19 P1: Elinor - Renowned Diplomat challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T19 P1: Luisa Madrigal - Pushing Through is banished
+T19 P1: plays Elinor - Renowned Diplomat for 3
+T19 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T20 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T20 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 14)
+T20 P0: quests with Shere Khan - Khan Industries CEO (+1, now 15)
+T21 P1: plays Aurora - Holding Court for 0
+T21 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T21 P1: quests with Elinor - Renowned Diplomat (+1, now 6)
+T21 P1: Elinor - Renowned Diplomat challenges Shere Khan - Khan Industries CEO: deals 3, takes 4
+T21 P1: Shere Khan - Khan Industries CEO is banished
+T21 P1: Elinor - Renowned Diplomat is banished
+T21 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T22 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T22 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 19)
+T22 P0: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T22 P0: GAME OVER: P0 wins
