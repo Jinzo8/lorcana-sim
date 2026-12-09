@@ -86,6 +86,9 @@ def make_policy(name, seed, w=None, ai=None):
     if name == "human":
         from lorcana.ai import HumanPolicy
         return HumanPolicy(seed, w=w, **(ai or {}))
+    if name == "megatron":
+        from lorcana.mcts import MCTSPolicy
+        return MCTSPolicy(seed, **(ai or {}))
     from advisor.advise import DEFAULT_AI
     pol = LookaheadPolicy(seed, **dict(DEFAULT_AI, w=w, **(ai or {})))
     pol.feat.add("peek_deck")   # the opponent's deck isn't known: keep build_game's stand-ins
@@ -201,7 +204,7 @@ def main():
     ap.add_argument("--out", default=None, help="where to write the report (default: --data)")
     ap.add_argument("--queue", default="S14", help="only games whose format starts with this; empty = any")
     ap.add_argument("--limit", type=int, default=300, help="positions to judge (random sample)")
-    ap.add_argument("--policy", choices=("lookahead", "greedy", "human"), default="lookahead")
+    ap.add_argument("--policy", choices=("lookahead", "greedy", "human", "megatron"), default="lookahead")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--holdout", type=int, default=0,
                     help="only the ~1 in N games that tools/human_ink.py --holdout N left out of its fit")
