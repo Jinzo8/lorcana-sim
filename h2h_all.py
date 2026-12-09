@@ -217,6 +217,8 @@ def main():
                 msg = "inconclusive: hit the --games cap before the test decided"
             print(f"SPRT [{100*(p0-0.5):g}, {100*(p1-0.5):g}] alpha {A.alpha} beta {A.beta}: {msg}; "
                   f"LLR {llr:+.2f} after {len(r)} games", flush=True)
+            if part:
+                part.close()   # Windows can't delete the .partial file below while it is still open
         elif A.target:
             start = 0
             while start < A.games:

@@ -797,6 +797,12 @@ class GreedyPolicy:
                 v += W["key_keep"] * KEY_CARDS.get(d.id, 0.0) / max(1, dup)
             return v
 
+        hi = W.get("human_ink", 0.0)
+        if hi:
+            # how readily real S14 players ink each card (tools/human_ink.py -> lorcana/data/human_ink.json)
+            from .human_ink import ink_pref
+            base = keep_value
+            return lambda u: base(u) - hi * ink_pref(D(u).id)
         return keep_value
 
     # ---- choices inside effects
