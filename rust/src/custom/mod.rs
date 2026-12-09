@@ -12,6 +12,7 @@ use crate::state::{Res, Uid};
 
 pub mod c0;
 pub mod c1;
+pub mod c2;
 pub mod kit;
 
 /// A ported Python callable, by the role it plays in the ability data.
@@ -49,7 +50,7 @@ fn registry() -> &'static HashMap<&'static str, Native> {
     static R: OnceLock<HashMap<&'static str, Native>> = OnceLock::new();
     R.get_or_init(|| {
         let mut m = HashMap::new();
-        for table in [c0::FNS, c1::FNS] {
+        for table in [c0::FNS, c1::FNS, c2::FNS] {
             for (k, f) in table.iter() {
                 assert!(m.insert(*k, *f).is_none(), "duplicate custom fn key {k}");
             }
