@@ -1618,7 +1618,7 @@ class HumanPolicy(GreedyPolicy):
     step. Inking and mulligans are GreedyPolicy's (which use the human ink model). temp > 0 samples from
     P_human ** (1 / temp) instead of taking the top move, for varied self-play games.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
-    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy2.json", temp=0.0, **kw):
+    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, **kw):
         super().__init__(seed, w, feat)
         self.net_file = _net_path(net_file)
         self.temp = temp

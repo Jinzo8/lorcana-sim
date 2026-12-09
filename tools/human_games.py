@@ -1038,6 +1038,7 @@ def main():
     paths = sorted(set(glob.glob(os.path.join(args.replays, "**", "*.replay.gz"), recursive=True) +
                        glob.glob(os.path.join(args.replays, "*.json"))))
     skipped = Counter()
+    seen = {g["game_id"] for g in games}
     for path in paths:
         name = os.path.basename(path)
         if name == "match-history.json":
@@ -1057,8 +1058,10 @@ def main():
             print(f"skipped {path}: {type(e).__name__}: {e}", file=sys.stderr)
             continue
         # a replay beats a live log of the same game
-        games = [g for g in games if g["game_id"] != rec["game_id"]]
-        decisions = [d for d in decisions if d["game_id"] != rec["game_id"]]
+        if rec["game_id"] in seen:   # only scan the lists when this game is already there (was quadratic)
+            games = [g for g in games if g["game_id"] != rec["game_id"]]
+            decisions = [d for d in decisions if d["game_id"] != rec["game_id"]]
+        seen.add(rec["game_id"])
         games.append(rec)
         decisions += ds
     if skipped:

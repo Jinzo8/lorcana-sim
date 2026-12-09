@@ -29,7 +29,8 @@ def main():
             m = re.match(r"\d+ (.+)$", ln.strip())
             if m:
                 in_top.add(m.group(1).strip().lower())
-    defs = {id(d): d for d in CARDS.values()}.values()
+    from lorcana.cards import LEGACY   # sets 1-8 cards for old replays only, not Core
+    defs = [d for d in {id(d): d for d in CARDS.values()}.values() if d.id not in LEGACY]
     rows = []
     for d in sorted(defs, key=lambda d: tuple(int(x) if x.isdigit() else 0 for x in re.split(r"-", d.id))):
         st, missing = card_status(d.id)
