@@ -960,6 +960,8 @@ def _who_ok(g, src, who, u):
         return False
     if who.get("name") and not _named(c.d, who["name"]):
         return False
+    if "str_min" in who and g.strength(u) < who["str_min"]:
+        return False   # Donald Duck - Ruby Champion: "with 7 {S} or more"
     return True
 
 

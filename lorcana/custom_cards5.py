@@ -474,6 +474,8 @@ def _twin_blades(g, s, p, ctx):
     if ctx.get("source") != s or not cc or s not in cc or not my_turn(g, p):
         return
     hit = prev(ctx)
+    if hit is None or g.cr(hit).d.type != "character":
+        return   # "deals damage to another character": not a location
     t = choose_char(g, p, "opp", lambda u: u != hit)
     if t is not None:
         damage(g, t, g.strength(s), None)
