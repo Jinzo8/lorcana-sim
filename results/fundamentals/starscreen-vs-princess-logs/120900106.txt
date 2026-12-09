@@ -1,0 +1,143 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 2
+T1 P0: inks Angel - Experiment 624
+T2 P1: inks Pocahontas - Peacekeeper
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T5 P0: inks Luisa Madrigal - Pushing Through
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T6 P1: inks Nani - Stage Manager
+T6 P1: plays Pluto - Friendly Pooch for 1
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T7 P0: inks Benja - Guardian of the Dragon Gem
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: inks Mickey Mouse - Best in Town
+T8 P1: plays Pluto - Friendly Pooch for 0
+T8 P1: quests with Aurora - Holding Court (+1, now 1)
+T8 P1:   Aurora - Holding Court: ROYAL WELCOME
+T8 P1: quests with Pluto - Friendly Pooch (+1, now 2)
+T8 P1: plays Dale - Ready for His Shot for 4
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T8 P1:   P1 takes revealed Finnick - Tiny Terror
+T8 P1:   P0 takes revealed Sven - Leaping Reindeer
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
+T9 P0: inks Pepita - Watchful Alebrije
+T9 P0: plays Luisa Madrigal - Confident Climber for 5
+T9 P0: Demona - Imperious Spellcaster challenges Grandmother Willow - Ancient Advisor: deals 4, takes 2
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P0: Dumbo - Ninth Wonder of the Universe challenges Aurora - Holding Court: deals 3, takes 2
+T9 P0: Aurora - Holding Court is banished
+T10 P1: inks Lionheart - Incumbent Mayor
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 5)
+T10 P1: plays Mickey Mouse - Expedition Leader for 4
+T10 P1: plays Finnick - Tiny Terror for 1
+T10 P1: Pluto - Friendly Pooch challenges Demona - Imperious Spellcaster: deals 2, takes 4
+T10 P1: Demona - Imperious Spellcaster is banished
+T10 P1: Pluto - Friendly Pooch is banished
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 6)
+T10 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T10 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T11 P0: inks Toulouse - Rough and Tumble
+T11 P0: plays Rafiki - Mystical Fighter for 1
+T11 P0: plays Sven - Leaping Reindeer for 4
+T11 P0: plays Rafiki - Mystical Fighter for 1
+T11 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 1)
+T11 P0: Sven - Leaping Reindeer challenges Pluto - Friendly Pooch: deals 5, takes 2
+T11 P0: Pluto - Friendly Pooch is banished
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1: inks Thomas - Wide-Eyed Recruit
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T12 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T12 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T12 P1: quests with Mickey Mouse - Expedition Leader (+2, now 9)
+T12 P1: quests with Finnick - Tiny Terror (+1, now 10)
+T12 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff_strength]
+T12 P1:   Luisa Madrigal - Confident Climber gets -2 strength
+T12 P1: quests with Dale - Ready for His Shot (+2, now 12)
+T12 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff_strength]
+T12 P1:   Luisa Madrigal - Confident Climber gets -2 strength
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff]
+T13 P0: Jafar - Royal Vizier challenges Mike Wazowski - Heroic Climber: deals 3, takes 4
+T13 P0: Jafar - Royal Vizier is banished
+T13 P0: Dumbo - Ninth Wonder of the Universe challenges Mickey Mouse - Expedition Leader: deals 3, takes 3
+T13 P0: Dumbo - Ninth Wonder of the Universe is banished
+T13 P0: Mickey Mouse - Expedition Leader is banished
+T13 P0: Sven - Leaping Reindeer challenges Dale - Ready for His Shot: deals 5, takes 4
+T13 P0: Sven - Leaping Reindeer is banished
+T13 P0: Dale - Ready for His Shot is banished
+T13 P0: plays Hades - Looking for a Deal for 5
+T13 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T13 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T13 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T13 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T13 P0: Rafiki - Mystical Fighter challenges Finnick - Tiny Terror: deals 3, takes 1
+T13 P0: Finnick - Tiny Terror is banished
+T13 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T13 P0: Rafiki - Mystical Fighter challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0: quests with Luisa Madrigal - Confident Climber (+1, now 2)
+T14 P1: inks Aladdin - Doing His Part
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T14 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T14 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T14 P1: plays Thomas - Wide-Eyed Recruit for 1
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: inks Jafar - Royal Vizier
+T15 P0: Luisa Madrigal - Confident Climber challenges Mike Wazowski - Heroic Climber: deals 6, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: plays Pepita - Watchful Alebrije for 2
+T15 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T15 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T15 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T15 P0: quests with Hades - Looking for a Deal (+1, now 3)
+T16 P1: plays Lionheart - Incumbent Mayor for 6
+T16 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T16 P1:     P1 picks Elinor - Renowned Diplomat [buff]
+T16 P1:     P1 picks Thomas - Wide-Eyed Recruit [buff]
+T16 P1: quests with Thomas - Wide-Eyed Recruit (+2, now 16)
+T16 P1: quests with Elinor - Renowned Diplomat (+2, now 18)
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff]
+T17 P0: Luisa Madrigal - Confident Climber challenges Lionheart - Incumbent Mayor: deals 6, takes 4
+T17 P0: Luisa Madrigal - Confident Climber is banished
+T17 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T17 P0: Rafiki - Mystical Fighter challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T17 P0: Rafiki - Mystical Fighter is banished
+T17 P0: Lionheart - Incumbent Mayor is banished
+T17 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T17 P0: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T17 P0: Rafiki - Mystical Fighter is banished
+T17 P0: Hades - Looking for a Deal challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T17 P0: Elinor - Renowned Diplomat is banished
+T17 P0: Pepita - Watchful Alebrije challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T17 P0: Thomas - Wide-Eyed Recruit is banished
+T17 P0: plays Benja - Guardian of the Dragon Gem for 3
+T17 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T18 P1: inks Mickey Mouse - Amber Champion
+T18 P1: plays Grandmother Willow - Ancient Advisor for 2
+T18 P1: plays Lionheart - Incumbent Mayor for 5
+T18 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T18 P1:     P1 picks Grandmother Willow - Ancient Advisor [buff]
+T18 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T18 P1: plays Aurora - Holding Court for 1
+T19 P0: plays Hades - Looking for a Deal for 5
+T19 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T19 P0:     P0 picks Lionheart - Incumbent Mayor (P1's) [debuff]
+T19 P0:   P1 puts Lionheart - Incumbent Mayor on the bottom of their deck
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T19 P0: quests with Pepita - Watchful Alebrije (+1, now 6)
+T19 P0: quests with Hades - Looking for a Deal (+1, now 7)
+T19 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 9)
+T20 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 20)
+T20 P1: GAME OVER: P1 wins

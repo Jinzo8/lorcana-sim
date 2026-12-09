@@ -1,0 +1,144 @@
+T0 P1: P1 mulligans 4
+T0 P0: P0 mulligans 0
+T1 P1: inks Pocahontas - Peacekeeper
+T1 P1: plays Pluto - Friendly Pooch for 1
+T2 P0: inks Rafiki - Mystical Fighter
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Pocahontas - Guiding the Tribe
+T3 P1: plays Pocahontas - Guiding the Tribe for 2
+T3 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T3 P1:   P1 plays Mickey Mouse - Best in Town for free
+T4 P0: inks Pepita - Watchful Alebrije
+T4 P0: plays Junior Woodchuck Guidebook for 2
+T5 P1: inks Nani - Stage Manager
+T5 P1: plays Grandmother Willow - Ancient Advisor for 2
+T5 P1: plays Grandmother Willow - Ancient Advisor for 1
+T5 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T5 P1: quests with Pocahontas - Guiding the Tribe (+1, now 4)
+T6 P0: inks Benja - Guardian of the Dragon Gem
+T6 P0: plays Demona - Imperious Spellcaster for 3
+T6 P0: plays Luisa Madrigal - Pushing Through for 1
+T6 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T6 P0: Pluto - Friendly Pooch is banished
+T6 P0:     P0 picks Can't Hold It Back Anymore [discard_own]
+T6 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T6 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T6 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T6 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T6 P0: Mickey Mouse - Best in Town is banished
+T7 P1: inks Aladdin - Doing His Part
+T7 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T7 P1: plays Mickey Mouse - Expedition Leader for 2
+T7 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T7 P1: Rafiki - Mystical Fighter is banished
+T7 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T8 P0: inks Dumbo - Ninth Wonder of the Universe
+T8 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P0: Demona - Imperious Spellcaster challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T8 P0: Pocahontas - Guiding the Tribe is banished
+T8 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T8 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P1: plays Aurora - Holding Court for 0
+T9 P1: Mickey Mouse - Expedition Leader challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T9 P1: Luisa Madrigal - Pushing Through is banished
+T9 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 7)
+T9 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff_strength]
+T9 P1:   Dumbo - Ninth Wonder of the Universe gets -2 strength
+T10 P0: inks Demona - Scourge of the Wyvern Clan
+T10 P0: plays Hades - Looking for a Deal for 5
+T10 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T10 P0:   P1 puts Mickey Mouse - Expedition Leader on the bottom of their deck
+T10 P0: Demona - Imperious Spellcaster challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T10 P0: Demona - Imperious Spellcaster is banished
+T10 P0: Grandmother Willow - Ancient Advisor is banished
+T10 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 1)
+T11 P1: plays Mickey Mouse - Amber Champion for 4
+T12 P0: inks Strength of a Raging Fire
+T12 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T12 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T12 P0: plays Toulouse - Rough and Tumble for 2
+T12 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T12 P0: Junior Woodchuck Guidebook is banished
+T12 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T12 P0: plays Pepita - Watchful Alebrije for 2
+T12 P0: quests with Hades - Looking for a Deal (+1, now 3)
+T14 P0: inks Demona - Scourge of the Wyvern Clan
+T14 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P0: plays Shere Khan - Khan Industries CEO for 4
+T14 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T14 P0:     P0 picks Hades - Looking for a Deal [buff]
+T14 P0: plays Luisa Madrigal - Pushing Through for 1
+T14 P0: quests with Hades - Looking for a Deal (+1, now 5)
+T14 P0: quests with Pepita - Watchful Alebrije (+1, now 6)
+T15 P1: inks Ursula - Deceiver
+T15 P1: plays Lionheart - Incumbent Mayor for 6
+T15 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T15 P1:     P1 picks Mickey Mouse - Amber Champion [buff]
+T15 P1:     P1 picks Aurora - Holding Court [buff]
+T15 P1: quests with Aurora - Holding Court (+2, now 9)
+T15 P1:   Aurora - Holding Court: ROYAL WELCOME
+T15 P1: quests with Mickey Mouse - Amber Champion (+2, now 11)
+T16 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P0: plays Rafiki - Mystical Fighter for 1
+T16 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 7)
+T16 P0: quests with Toulouse - Rough and Tumble (+1, now 8)
+T16 P0: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T16 P0: quests with Pepita - Watchful Alebrije (+1, now 10)
+T16 P0: quests with Hades - Looking for a Deal (+1, now 11)
+T16 P0: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T17 P1: Mickey Mouse - Amber Champion challenges Toulouse - Rough and Tumble: deals 2, takes 1
+T17 P1: Toulouse - Rough and Tumble is banished
+T17 P1: Lionheart - Incumbent Mayor challenges Hades - Looking for a Deal: deals 4, takes 3
+T17 P1: Hades - Looking for a Deal is banished
+T17 P1: inks Lionheart - Incumbent Mayor
+T17 P1: plays Pluto - Friendly Pooch for 1
+T17 P1: plays Dale - Ready for His Shot for 4
+T17 P1: plays Thomas - Wide-Eyed Recruit for 1
+T17 P1: quests with Aurora - Holding Court (+1, now 12)
+T17 P1:   Aurora - Holding Court: ROYAL WELCOME
+T18 P0: Dumbo - Ninth Wonder of the Universe challenges Lionheart - Incumbent Mayor: deals 3, takes 9
+T18 P0: Dumbo - Ninth Wonder of the Universe is banished
+T18 P0: Pepita - Watchful Alebrije challenges Lionheart - Incumbent Mayor: deals 4, takes 9
+T18 P0: Pepita - Watchful Alebrije is banished
+T18 P0: Lionheart - Incumbent Mayor is banished
+T18 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Amber Champion: deals 5, takes 5
+T18 P0: Mickey Mouse - Amber Champion is banished
+T18 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 2
+T18 P0: Aurora - Holding Court is banished
+T18 P0: plays Angel - Experiment 624 for 4
+T18 P0: quests with Shere Khan - Khan Industries CEO (+1, now 13)
+T18 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T18 P0: quests with Rafiki - Mystical Fighter (+1, now 14)
+T19 P1: Pluto - Friendly Pooch challenges Demona - Scourge of the Wyvern Clan: deals 2, takes 5
+T19 P1: Demona - Scourge of the Wyvern Clan is banished
+T19 P1: Pluto - Friendly Pooch is banished
+T19 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T19 P1: plays Mickey Mouse - Expedition Leader for 4
+T19 P1: Thomas - Wide-Eyed Recruit challenges Rafiki - Mystical Fighter: deals 4, takes 0
+T19 P1: Rafiki - Mystical Fighter is banished
+T19 P1: quests with Dale - Ready for His Shot (+2, now 14)
+T20 P0: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T20 P0: Shere Khan - Khan Industries CEO is banished
+T20 P0: Dale - Ready for His Shot is banished
+T20 P0: plays Strength of a Raging Fire for 3
+T20 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [damage]
+T20 P0: Mickey Mouse - Expedition Leader is banished
+T20 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P0: plays Sven - Leaping Reindeer for 4
+T20 P0: Sven - Leaping Reindeer challenges Thomas - Wide-Eyed Recruit: deals 5, takes 0
+T20 P0: Thomas - Wide-Eyed Recruit is banished
+T20 P0: quests with Luisa Madrigal - Pushing Through (+1, now 16)
+T20 P0: quests with Angel - Experiment 624 (+1, now 17)
+T21 P1: plays Dale - Ready for His Shot for 4
+T22 P0: quests with Luisa Madrigal - Pushing Through (+1, now 18)
+T22 P0: quests with Angel - Experiment 624 (+1, now 19)
+T22 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T22 P0: GAME OVER: P0 wins

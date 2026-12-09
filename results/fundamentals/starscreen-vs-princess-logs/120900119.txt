@@ -1,0 +1,115 @@
+T0 P1: P1 mulligans 2
+T0 P0: P0 mulligans 0
+T1 P1: inks Aurora - Holding Court
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0: inks Luisa Madrigal - Pushing Through
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Mickey Mouse - Expedition Leader
+T3 P1: plays Grandmother Willow - Ancient Advisor for 2
+T3 P1: plays Aurora - Holding Court for 0
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0: inks Cheshire Cat - Inexplicable
+T4 P0: plays Toulouse - Rough and Tumble for 2
+T4 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T4 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T4 P0: plays Luisa Madrigal - Pushing Through for 1
+T5 P1: inks Mickey Mouse - Expedition Leader
+T5 P1: quests with Aurora - Holding Court (+1, now 3)
+T5 P1:   Aurora - Holding Court: ROYAL WELCOME
+T5 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
+T5 P1: plays Pocahontas - Guiding the Tribe for 0
+T5 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T5 P1:   P1 plays Pluto - Friendly Pooch for free
+T5 P1: plays Mike Wazowski - Heroic Climber for 2
+T5 P1:   P1 takes revealed Aladdin - Doing His Part
+T5 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T5 P1: plays Aladdin - Doing His Part for 2
+T5 P1: quests with Mickey Mouse - Best in Town (+2, now 6)
+T6 P0: inks Junior Woodchuck Guidebook
+T6 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T6 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T6 P0: Mickey Mouse - Best in Town is banished
+T6 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T6 P0: Grandmother Willow - Ancient Advisor is banished
+T7 P1: inks Ursula - Deceiver
+T7 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T7 P1: Rafiki - Mystical Fighter is banished
+T7 P1: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T7 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T7 P1:   P0 takes revealed Hades - Looking for a Deal
+T7 P1: quests with Aurora - Holding Court (+1, now 8)
+T7 P1:   Aurora - Holding Court: ROYAL WELCOME
+T7 P1: quests with Pluto - Friendly Pooch (+1, now 9)
+T7 P1: plays Grandmother Willow - Ancient Advisor for 2
+T7 P1: quests with Aladdin - Doing His Part (+1, now 10)
+T8 P0: inks Junior Woodchuck Guidebook
+T8 P0: shifts Luisa Madrigal - Confident Climber onto Luisa Madrigal - Pushing Through for 3
+T8 P0: Dumbo - Ninth Wonder of the Universe challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T8 P0: Pocahontas - Guiding the Tribe is banished
+T8 P0: Luisa Madrigal - Confident Climber challenges Mike Wazowski - Heroic Climber: deals 6, takes 0
+T8 P0: Mike Wazowski - Heroic Climber is banished
+T8 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T8 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T9 P1: quests with Aurora - Holding Court (+1, now 11)
+T9 P1:   Aurora - Holding Court: ROYAL WELCOME
+T9 P1: quests with Pluto - Friendly Pooch (+1, now 12)
+T9 P1: plays Elinor - Renowned Diplomat for 2
+T9 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 13)
+T9 P1: Aladdin - Doing His Part challenges Luisa Madrigal - Confident Climber: deals 3, takes 6
+T9 P1: Luisa Madrigal - Confident Climber is banished
+T9 P1: Aladdin - Doing His Part is banished
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T10 P0: inks Jafar - Royal Vizier
+T10 P0: plays Hades - Looking for a Deal for 5
+T10 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T10 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T10 P0: Dumbo - Ninth Wonder of the Universe challenges Pluto - Friendly Pooch: deals 3, takes 0
+T10 P0: Pluto - Friendly Pooch is banished
+T11 P1: quests with Aurora - Holding Court (+1, now 15)
+T11 P1:   Aurora - Holding Court: ROYAL WELCOME
+T11 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 16)
+T11 P1: plays Mickey Mouse - Expedition Leader for 3
+T12 P0: Dumbo - Ninth Wonder of the Universe challenges Aurora - Holding Court: deals 3, takes 1
+T12 P0: Dumbo - Ninth Wonder of the Universe is banished
+T12 P0: Aurora - Holding Court is banished
+T12 P0: inks Rafiki - Mystical Fighter
+T12 P0: plays Luisa Madrigal - Confident Climber for 5
+T12 P0: Hades - Looking for a Deal challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T12 P0: Grandmother Willow - Ancient Advisor is banished
+T12 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T12 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P1: quests with Mickey Mouse - Expedition Leader (+2, now 18)
+T13 P1: plays Nani - Stage Manager for 3
+T13 P1:     P1 picks Mike Wazowski - Heroic Climber [look_take]
+T13 P1: plays Mike Wazowski - Heroic Climber for 2
+T13 P1:   P1 takes revealed Dale - Ready for His Shot
+T13 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T14 P0: inks Luisa Madrigal - Confident Climber
+T14 P0: Hades - Looking for a Deal challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T14 P0: Mickey Mouse - Expedition Leader is banished
+T14 P0: plays Toulouse - Rough and Tumble for 2
+T14 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T14 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T14 P0:     P0 picks Nani - Stage Manager (P1's) [debuff]
+T14 P0: Luisa Madrigal - Confident Climber challenges Nani - Stage Manager: deals 6, takes 3
+T14 P0: Luisa Madrigal - Confident Climber is banished
+T14 P0: Nani - Stage Manager is banished
+T14 P0: plays Pepita - Watchful Alebrije for 2
+T14 P0: quests with Toulouse - Rough and Tumble (+1, now 1)
+T15 P1: inks Finnick - Tiny Terror
+T15 P1: quests with Mike Wazowski - Heroic Climber (+1, now 19)
+T15 P1:   P1 takes revealed Pluto - Friendly Pooch
+T15 P1: plays Dale - Ready for His Shot for 4
+T15 P1: plays Thomas - Wide-Eyed Recruit for 1
+T16 P0: plays Mrs. Incredible - Super Stretchy for 5
+T16 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T16 P0: quests with Toulouse - Rough and Tumble (+1, now 3)
+T16 P0: quests with Pepita - Watchful Alebrije (+1, now 4)
+T16 P0: quests with Hades - Looking for a Deal (+1, now 5)
+T16 P0: quests with Toulouse - Rough and Tumble (+1, now 6)
+T17 P1: quests with Dale - Ready for His Shot (+2, now 21)
+T17 P1: GAME OVER: P1 wins

@@ -1,0 +1,144 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0: inks Hades - Looking for a Deal
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Nani - Stage Manager
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Nani - Stage Manager
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Demona - Imperious Spellcaster
+T5 P0: plays Sven - Leaping Reindeer for 4
+T5 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: quests with Jafar - Royal Vizier (+1, now 1)
+T6 P1: inks Ursula - Deceiver
+T6 P1: plays Elinor - Renowned Diplomat for 4
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0: inks Cheshire Cat - Inexplicable
+T7 P0: plays Rafiki - Mystical Fighter for 1
+T7 P0: plays Benja - Guardian of the Dragon Gem for 3
+T7 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P0: quests with Sven - Leaping Reindeer (+1, now 2)
+T7 P0: quests with Jafar - Royal Vizier (+1, now 3)
+T8 P1: inks Dale - Ready for His Shot
+T8 P1: plays Grandmother Willow - Ancient Advisor for 2
+T8 P1: plays Mike Wazowski - Heroic Climber for 1
+T8 P1:   P1 takes revealed Nani - Stage Manager
+T8 P1:   P0 takes revealed Dumbo - Ninth Wonder of the Universe
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T9 P0: inks Demona - Scourge of the Wyvern Clan
+T9 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T9 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T9 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T9 P0: quests with Sven - Leaping Reindeer (+1, now 5)
+T9 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 7)
+T10 P1: plays Grandmother Willow - Ancient Advisor for 1
+T10 P1: plays Nani - Stage Manager for 2
+T10 P1:     P1 picks Ursula - Deceiver [look_take]
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: inks Toulouse - Rough and Tumble
+T11 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T11 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T11 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T11 P0:     P0 picks Sven - Leaping Reindeer [exert_own]
+T11 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T11 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T11 P0: plays Cheshire Cat - Inexplicable for 3
+T11 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 10)
+T11 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 12)
+T12 P1: Elinor - Renowned Diplomat challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T12 P1: Benja - Guardian of the Dragon Gem is banished
+T12 P1: inks Ursula - Deceiver
+T12 P1: plays Grandmother Willow - Ancient Advisor for 0
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T12 P1: plays Elinor - Renowned Diplomat for 3
+T12 P1: quests with Pocahontas - Guiding the Tribe (+1, now 4)
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T12 P1:   P1 takes revealed Aurora - Holding Court
+T12 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T12 P1: plays Aurora - Holding Court for 1
+T12 P1: quests with Nani - Stage Manager (+1, now 6)
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 7)
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T13 P0: Sven - Leaping Reindeer challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T13 P0: Pocahontas - Guiding the Tribe is banished
+T13 P0: inks Pepita - Watchful Alebrije
+T13 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T13 P0: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T13 P0: Rafiki - Mystical Fighter is banished
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: Jafar - Royal Vizier challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: plays Can't Hold It Back Anymore for 4
+T13 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T13 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: Dumbo - Ninth Wonder of the Universe challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: Cheshire Cat - Inexplicable challenges Nani - Stage Manager: deals 3, takes 3
+T13 P0: Nani - Stage Manager is banished
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 13)
+T14 P1: inks Lionheart - Incumbent Mayor
+T14 P1: quests with Aurora - Holding Court (+1, now 10)
+T14 P1:   Aurora - Holding Court: ROYAL WELCOME
+T14 P1: plays Pocahontas - Guiding the Tribe for 0
+T14 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T14 P1:     P1 picks Finnick - Tiny Terror [play_free]
+T14 P1:   P1 plays Finnick - Tiny Terror for free
+T14 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T14 P1:     P1 picks Sven - Leaping Reindeer (P0's) [bounce]
+T14 P1:   returns Sven - Leaping Reindeer to hand
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 11)
+T14 P1:   P1 takes revealed Pluto - Friendly Pooch
+T14 P1:   P0 takes revealed Jafar - Royal Vizier
+T14 P1: Grandmother Willow - Ancient Advisor challenges Cheshire Cat - Inexplicable: deals 1, takes 3
+T14 P1: Cheshire Cat - Inexplicable is banished
+T14 P1: Grandmother Willow - Ancient Advisor is banished
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: inks Demona - Scourge of the Wyvern Clan
+T15 P0: plays Sven - Leaping Reindeer for 4
+T15 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: Dumbo - Ninth Wonder of the Universe challenges Aurora - Holding Court: deals 3, takes 1
+T15 P0: Aurora - Holding Court is banished
+T15 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T15 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0: plays Strength of a Raging Fire for 3
+T15 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T15 P0: Elinor - Renowned Diplomat is banished
+T15 P0: quests with Rafiki - Mystical Fighter (+1, now 15)
+T16 P1: plays Mickey Mouse - Amber Champion for 4
+T16 P1: plays Pluto - Friendly Pooch for 1
+T16 P1: Pocahontas - Guiding the Tribe challenges Jafar - Royal Vizier: deals 2, takes 3
+T16 P1: Jafar - Royal Vizier is banished
+T16 P1: quests with Finnick - Tiny Terror (+1, now 12)
+T17 P0: inks Luisa Madrigal - Confident Climber
+T17 P0: Sven - Leaping Reindeer challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T17 P0: Pocahontas - Guiding the Tribe is banished
+T17 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T17 P0: Rafiki - Mystical Fighter challenges Finnick - Tiny Terror: deals 3, takes 1
+T17 P0: Finnick - Tiny Terror is banished
+T17 P0: plays Can't Hold It Back Anymore for 4
+T17 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T17 P0:     P0 picks Mickey Mouse - Amber Champion (P1's) [debuff]
+T17 P0: Mickey Mouse - Amber Champion is banished
+T17 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P0: plays Sven - Leaping Reindeer for 4
+T18 P1: plays Aladdin - Doing His Part for 2
+T18 P1: Pluto - Friendly Pooch: GOOD DOG
+T19 P0: quests with Rafiki - Mystical Fighter (+1, now 17)
+T19 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 18)
+T19 P0: quests with Sven - Leaping Reindeer (+1, now 19)
+T19 P0: quests with Sven - Leaping Reindeer (+1, now 20)
+T19 P0: GAME OVER: P0 wins

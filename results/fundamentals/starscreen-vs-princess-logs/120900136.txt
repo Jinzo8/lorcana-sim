@@ -1,0 +1,203 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 3
+T1 P0: inks Luisa Madrigal - Confident Climber
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Aurora - Holding Court
+T2 P1: plays Pluto - Friendly Pooch for 1
+T3 P0: inks Cheshire Cat - Inexplicable
+T3 P0: plays Rafiki - Mystical Fighter for 1
+T3 P0: plays Rafiki - Mystical Fighter for 1
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T4 P1:   P1 plays Pluto - Friendly Pooch for free
+T5 P0: inks Mrs. Incredible - Super Stretchy
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T5 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P0: Rafiki - Mystical Fighter challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T5 P0: Rafiki - Mystical Fighter is banished
+T5 P0: Pocahontas - Guiding the Tribe is banished
+T6 P1: inks Nani - Stage Manager
+T6 P1: Pluto - Friendly Pooch: GOOD DOG
+T6 P1: plays Elinor - Renowned Diplomat for 3
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0: inks Hades - Looking for a Deal
+T7 P0: Peter Pan's Shadow - Elusive Prankster challenges Pluto - Friendly Pooch: deals 2, takes 0
+T7 P0: Pluto - Friendly Pooch is banished
+T7 P0: plays Sven - Leaping Reindeer for 4
+T8 P1: inks Finnick - Tiny Terror
+T8 P1: plays Elinor - Renowned Diplomat for 4
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T9 P0: Sven - Leaping Reindeer challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T9 P0: Sven - Leaping Reindeer is banished
+T9 P0: Elinor - Renowned Diplomat is banished
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1: inks Mickey Mouse - Best in Town
+T10 P1: Pluto - Friendly Pooch: GOOD DOG
+T10 P1: plays Grandmother Willow - Ancient Advisor for 1
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: plays Sven - Leaping Reindeer for 4
+T11 P0: Sven - Leaping Reindeer challenges Pluto - Friendly Pooch: deals 5, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T12 P1: plays Grandmother Willow - Ancient Advisor for 1
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0: plays Shere Khan - Khan Industries CEO for 4
+T13 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T13 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T14 P1: plays Mickey Mouse - Amber Champion for 2
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: plays Angel - Experiment 624 for 4
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0: inks Junior Woodchuck Guidebook
+T17 P0: plays Mrs. Incredible - Super Stretchy for 5
+T18 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 1)
+T18 P1: plays Nani - Stage Manager for 1
+T18 P1:     P1 picks Ursula - Deceiver [look_take]
+T18 P1: plays Pocahontas - Guiding the Tribe for 2
+T18 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T18 P1: plays Ursula - Deceiver for 2
+T18 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T19 P0:     P0 chooses mode 2
+T19 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T19 P0: Grandmother Willow - Ancient Advisor is banished
+T19 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T19 P0: plays Cheshire Cat - Inexplicable for 3
+T20 P1: plays Ursula - Deceiver for 1
+T20 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T20 P1: Pocahontas - Guiding the Tribe challenges Shere Khan - Khan Industries CEO: deals 2, takes 4
+T20 P1: Shere Khan - Khan Industries CEO is banished
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T21 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T21 P0:     P0 chooses mode 2
+T21 P0: Mrs. Incredible - Super Stretchy challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T21 P0: Pocahontas - Guiding the Tribe is banished
+T21 P0: plays Toulouse - Rough and Tumble for 2
+T22 P1: plays Nani - Stage Manager for 2
+T22 P1:     P1 picks Mike Wazowski - Heroic Climber [look_take]
+T22 P1: plays Mike Wazowski - Heroic Climber for 2
+T22 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T22 P1:   P0 takes revealed Benja - Guardian of the Dragon Gem
+T22 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T22 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T23 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T23 P0:     P0 chooses mode 2
+T23 P0: plays Benja - Guardian of the Dragon Gem for 3
+T23 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T23 P0: plays Luisa Madrigal - Pushing Through for 1
+T23 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 5)
+T24 P1: plays Mike Wazowski - Heroic Climber for 1
+T24 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T24 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T24 P1: plays Pocahontas - Guiding the Tribe for 2
+T24 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T24 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T24 P1:   P1 plays Mickey Mouse - Best in Town for free
+T24 P1: quests with Mike Wazowski - Heroic Climber (+1, now 2)
+T24 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T24 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T24 P1: quests with Ursula - Deceiver (+1, now 3)
+T24 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
+T24 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T24 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T24 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T24 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T25 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T25 P0:     P0 chooses mode 2
+T25 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T25 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T25 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T25 P0: Grandmother Willow - Ancient Advisor is banished
+T25 P0: Sven - Leaping Reindeer challenges Ursula - Deceiver: deals 5, takes 1
+T25 P0: Ursula - Deceiver is banished
+T25 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T25 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T25 P0: Mrs. Incredible - Super Stretchy challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T25 P0: Mickey Mouse - Amber Champion is banished
+T25 P0: Cheshire Cat - Inexplicable challenges Nani - Stage Manager: deals 3, takes 3
+T25 P0: Nani - Stage Manager is banished
+T25 P0: Angel - Experiment 624 challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T25 P0: Pocahontas - Guiding the Tribe is banished
+T25 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T25 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T25 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 9)
+T26 P1: Elinor - Renowned Diplomat challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T26 P1: Luisa Madrigal - Pushing Through is banished
+T26 P1: Elinor - Renowned Diplomat challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T26 P1: Rafiki - Mystical Fighter is banished
+T26 P1: Nani - Stage Manager challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T26 P1: Benja - Guardian of the Dragon Gem is banished
+T26 P1: inks Pocahontas - Peacekeeper
+T26 P1: plays Elinor - Renowned Diplomat for 4
+T26 P1: plays Mickey Mouse - Best in Town for 1
+T26 P1: plays Thomas - Wide-Eyed Recruit for 1
+T26 P1: quests with Mickey Mouse - Best in Town (+2, now 8)
+T26 P1: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T26 P1:   P1 takes revealed Aladdin - Doing His Part
+T26 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T26 P1: quests with Mike Wazowski - Heroic Climber (+1, now 10)
+T26 P1:   P1 takes revealed Dale - Ready for His Shot
+T26 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T26 P1: Ursula - Deceiver challenges Angel - Experiment 624: deals 1, takes 3
+T26 P1: Angel - Experiment 624 is banished
+T26 P1: Ursula - Deceiver is banished
+T26 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T26 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T26 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T26 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T26 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T26 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T27 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T27 P0:     P0 chooses mode 2
+T27 P0: Peter Pan's Shadow - Elusive Prankster challenges Elinor - Renowned Diplomat: deals 2, takes 3
+T27 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T27 P0: Peter Pan's Shadow - Elusive Prankster challenges Elinor - Renowned Diplomat: deals 2, takes 3
+T27 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T27 P0: Elinor - Renowned Diplomat is banished
+T27 P0: Sven - Leaping Reindeer challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T27 P0: Sven - Leaping Reindeer is banished
+T27 P0: Elinor - Renowned Diplomat is banished
+T27 P0: Mrs. Incredible - Super Stretchy challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T27 P0: Mike Wazowski - Heroic Climber is banished
+T27 P0: Cheshire Cat - Inexplicable challenges Nani - Stage Manager: deals 3, takes 3
+T27 P0: Cheshire Cat - Inexplicable is banished
+T27 P0: Nani - Stage Manager is banished
+T27 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T27 P0: Mickey Mouse - Best in Town is banished
+T27 P0: inks Pepita - Watchful Alebrije
+T27 P0: plays Shere Khan - Khan Industries CEO for 4
+T27 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T27 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T27 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T27 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T27 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T27 P0: quests with Toulouse - Rough and Tumble (+1, now 10)
+T28 P1: inks Aladdin - Doing His Part
+T28 P1: plays Aurora - Holding Court for 1
+T28 P1: plays Lionheart - Incumbent Mayor for 6
+T28 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T28 P1:     P1 picks Elinor - Renowned Diplomat [buff]
+T28 P1:     P1 picks Mickey Mouse - Best in Town [buff]
+T28 P1: quests with Mickey Mouse - Best in Town (+3, now 16)
+T28 P1: quests with Elinor - Renowned Diplomat (+2, now 18)
+T28 P1: quests with Mike Wazowski - Heroic Climber (+1, now 19)
+T28 P1:   P1 takes revealed Ursula - Deceiver
+T28 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 20)
+T28 P1: GAME OVER: P1 wins

@@ -1,0 +1,32 @@
+200 games, player 0 won 92 (46.0%)
+
+Lore after each player's own turn N (average), split by whether player 0 won
+| Own turn | P0 lore (P0 won) | P1 lore (P0 won) | P0 lore (P0 lost) | P1 lore (P0 lost) |
+| --- | --- | --- | --- | --- |
+| 1 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 2 | 0.0 | 1.2 | 0.0 | 1.0 |
+| 3 | 0.1 | 2.2 | 0.0 | 2.8 |
+| 4 | 0.3 | 3.5 | 0.0 | 5.2 |
+| 5 | 0.8 | 4.6 | 0.3 | 8.3 |
+| 6 | 1.8 | 5.7 | 0.8 | 11.9 |
+| 7 | 4.3 | 6.6 | 1.7 | 14.0 |
+| 8 | 8.3 | 7.7 | 2.9 | 15.6 |
+| 9 | 12.1 | 9.1 | 3.7 | 15.8 |
+| 10 | 15.2 | 10.9 | 5.1 | 14.9 |
+
+P0: first quest on own turn 6.4 on average (never quested in 32 games); lore after own turn 3: 0.1
+    quests 1784, challenges 1920, quest share 0.48; plays 2175
+    challenge outcomes: clean kill 1406 (73%), trade 304 (16%), no kill 143 (7%), lost attacker 67 (3%)
+    most lore from: Demona/Scourge of the Wyvern Clan 272, Benja/Guardian of the Dragon Gem 226, Peter Pan's Shadow/Elusive Prankster 211, Luisa Madrigal/Pushing Through 180, Hades/Looking for a Deal 179, Toulouse/Rough and Tumble 140
+    most banished (opponent's cards): Mickey Mouse/Best in Town 247, Mike Wazowski/Heroic Climber 214, Grandmother Willow/Ancient Advisor 204, Pluto/Friendly Pooch 195, Aurora/Holding Court 131, Pocahontas/Guiding the Tribe 110
+
+P1: first quest on own turn 3.0 on average (never quested in 1 games); lore after own turn 3: 2.5
+    quests 2316, challenges 360, quest share 0.87; plays 2753
+    challenge outcomes: clean kill 280 (78%), trade 75 (21%), no kill 4 (1%), lost attacker 1 (0%)
+    most lore from: Mickey Mouse/Best in Town 643, Mike Wazowski/Heroic Climber 366, Grandmother Willow/Ancient Advisor 276, Pluto/Friendly Pooch 244, Aurora/Holding Court 212, Thomas/Wide-Eyed Recruit 189
+    most banished (opponent's cards): Rafiki/Mystical Fighter 69, Luisa Madrigal/Pushing Through 49, Pepita/Watchful Alebrije 42, Benja/Guardian of the Dragon Gem 42, Jafar/Royal Vizier 30, Shere Khan/Khan Industries CEO 28
+
+Player 0 win rate by when player 0 first quested
+  turn 1-2: 2/4 (50%)
+  turn 3-4: 15/18 (83%)
+  turn 5+: 75/178 (42%)

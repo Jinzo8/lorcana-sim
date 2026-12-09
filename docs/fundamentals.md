@@ -76,3 +76,16 @@ Wyvern Clan (exert all opposing characters, quest for 2) it won 35%; games where
 
 *Principle:* when you are defending, plan the turn you switch to attacking. You need a play that creates a window
 the opponent can't answer, such as exerting their board or wiping it, then lore in that window.
+
+## STARSCREEN (2026-12-09): ZACH plus the six principles
+
+`starscreen` in `lorcana/bots.py`: ZACH's search and human prior unchanged, plus general evaluation terms (all
+off for every other bot): `p_bodies` (1, 4), `p_clock` (2), `p_threat` (3), lower `threat_ahead/behind` (5) and
+`p_flip` (6). See the comments there for how each maps to a principle.
+
+Same 200 seeds as the study 1 baseline, STARSCREEN on Amethyst/Steel vs ZACH on Princess Aggro:
+46.0% vs ZACH's 48.0%, a paired difference of -2.0 ± 6.2 points, so no measurable change. Only 40 of 200 games
+changed result (18 gained, 22 lost), and play habits barely moved (challenges 1,920 vs 1,853, quest share 0.48 vs
+0.50). ZACH's search looks at only 2 candidate moves and lets the human move model decide anything the search
+sees no clear edge in, so new terms in the position score rarely change the move. Files:
+`results/fundamentals/starscreen-vs-*`.

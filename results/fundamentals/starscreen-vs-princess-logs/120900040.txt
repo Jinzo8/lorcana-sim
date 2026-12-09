@@ -1,0 +1,139 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0: inks Strength of a Raging Fire
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Dale - Ready for His Shot
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T4 P1:   P0 takes revealed Jafar - Royal Vizier
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Jafar - Royal Vizier
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T6 P1: inks Mickey Mouse - Expedition Leader
+T6 P1: plays Dale - Ready for His Shot for 4
+T6 P1: Mike Wazowski - Heroic Climber challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T6 P1: Pepita - Watchful Alebrije is banished
+T7 P0: inks Toulouse - Rough and Tumble
+T7 P0: plays Hades - Looking for a Deal for 5
+T7 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T7 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T7 P0:   P1 puts Dale - Ready for His Shot on the bottom of their deck
+T7 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: inks Mickey Mouse - Expedition Leader
+T8 P1: plays Elinor - Renowned Diplomat for 4
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: inks Cheshire Cat - Inexplicable
+T9 P0: plays Mrs. Incredible - Super Stretchy for 5
+T9 P0: sings Strength of a Raging Fire with Hades - Looking for a Deal
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T10 P1: inks Finnick - Tiny Terror
+T10 P1: plays Pluto - Friendly Pooch for 1
+T10 P1: plays Pluto - Friendly Pooch for 1
+T10 P1: plays Ursula - Deceiver for 2
+T10 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T10 P1:     P1 picks Can't Hold It Back Anymore (P0's) [discard_from_opponent]
+T10 P1: plays Thomas - Wide-Eyed Recruit for 1
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T11 P0:     P0 chooses mode 2
+T11 P0: plays Luisa Madrigal - Confident Climber for 5
+T11 P0: plays Luisa Madrigal - Pushing Through for 1
+T11 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 2)
+T12 P1: plays Mickey Mouse - Amber Champion for 4
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T13 P0:     P0 chooses mode 2
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 4)
+T13 P0: quests with Hades - Looking for a Deal (+1, now 5)
+T13 P0: quests with Luisa Madrigal - Confident Climber (+1, now 6)
+T14 P1: plays Grandmother Willow - Ancient Advisor for 2
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T15 P0:     P0 chooses mode 2
+T15 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 8)
+T15 P0: plays Rafiki - Mystical Fighter for 1
+T16 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T16 P1: quests with Pluto - Friendly Pooch (+1, now 4)
+T16 P1: plays Ursula - Deceiver for 1
+T16 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T16 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 5)
+T16 P1: quests with Ursula - Deceiver (+1, now 6)
+T16 P1: quests with Elinor - Renowned Diplomat (+1, now 7)
+T16 P1: quests with Mickey Mouse - Amber Champion (+1, now 8)
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T17 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T17 P0:     P0 chooses mode 2
+T17 P0: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T17 P0: Pluto - Friendly Pooch is banished
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0: Luisa Madrigal - Confident Climber challenges Thomas - Wide-Eyed Recruit: deals 6, takes 0
+T17 P0: Thomas - Wide-Eyed Recruit is banished
+T17 P0: Luisa Madrigal - Confident Climber challenges Pluto - Friendly Pooch: deals 6, takes 0
+T17 P0: Pluto - Friendly Pooch is banished
+T17 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T17 P0: Rafiki - Mystical Fighter challenges Ursula - Deceiver: deals 3, takes 1
+T17 P0: Ursula - Deceiver is banished
+T17 P0: Hades - Looking for a Deal challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T17 P0: Elinor - Renowned Diplomat is banished
+T17 P0: Mrs. Incredible - Super Stretchy challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T17 P0: Mickey Mouse - Amber Champion is banished
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 9)
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:     P0 picks Ursula - Deceiver (P1's) [debuff]
+T17 P0: Ursula - Deceiver is banished
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [debuff]
+T17 P0: Grandmother Willow - Ancient Advisor is banished
+T18 P1: plays Ursula - Deceiver for 2
+T18 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T18 P1:     P1 picks Can't Hold It Back Anymore (P0's) [discard_from_opponent]
+T18 P1: plays Thomas - Wide-Eyed Recruit for 1
+T19 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T19 P0:     P0 chooses mode 2
+T19 P0: plays Luisa Madrigal - Pushing Through for 1
+T19 P0: quests with Luisa Madrigal - Confident Climber (+1, now 10)
+T19 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 12)
+T19 P0: quests with Shere Khan - Khan Industries CEO (+1, now 13)
+T19 P0: quests with Luisa Madrigal - Confident Climber (+1, now 14)
+T19 P0: quests with Hades - Looking for a Deal (+1, now 15)
+T19 P0: quests with Luisa Madrigal - Pushing Through (+1, now 16)
+T19 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0: quests with Rafiki - Mystical Fighter (+1, now 17)
+T19 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T20 P1: plays Elinor - Renowned Diplomat for 4
+T20 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 10)
+T20 P1: quests with Ursula - Deceiver (+1, now 11)
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T21 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T21 P0:     P0 chooses mode 2
+T21 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 19)
+T21 P0: quests with Shere Khan - Khan Industries CEO (+1, now 20)
+T21 P0: GAME OVER: P0 wins

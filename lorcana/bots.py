@@ -38,12 +38,27 @@ BOTS = {
     "zach": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
                                      "all_challenges": False, "human_prior": 8.0, "human_cap": None,
                                      "human_policy": NET}},
+    # STARSCREEN (2026-12-09): ZACH plus the six principles from docs/fundamentals.md, weighed in every position
+    # the search judges. General terms, no card or matchup rules:
+    #   1 initiative     p_bodies: more characters in play = you choose the exchanges (the search's existing
+    #                    "initiative" term, on for ZACH too, already rewards questers they can't banish)
+    #   2 clocks         p_clock: lore per turn on board, ours minus theirs, on top of the turns-to-20 race term
+    #   3 threat = life  p_threat: each opposing quester costs lore/turn x expected turns it keeps questing
+    #   4 clean kills    p_bodies again: banish-and-survive swings the body count by one, a trade by zero
+    #   5 earn quests    threat_ahead/behind lowered: an exerted character they can banish profitably is worth
+    #                    less, so the search quests only when it is safe or the lore is worth the character
+    #   6 flip to score  p_flip: the race counts more once their lore rate is no faster than ours, less before
+    "starscreen": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
+                                           "all_challenges": False, "human_prior": 8.0, "human_cap": None,
+                                           "human_policy": NET},
+                   "w": {"p_bodies": 1.0, "p_clock": 1.5, "p_threat": 0.6, "p_flip": 0.3,
+                         "threat_ahead": 0.5, "threat_behind": 0.35}},
 }
 
 # How each bot uses the opponent's ink colours at the mulligan when a runner shows them (Game.reveal_colors,
 # lorcana/matchup.py): CODY notices half the time, MOOO makes the textbook adjustment, MATT plays for tempo,
 # ZACH folds the guess into his whole-hand search.
-MULL_STYLE = {"cody": "casual", "mooo": "steady", "matt": "racer", "zach": "thinker"}
+MULL_STYLE = {"cody": "casual", "mooo": "steady", "matt": "racer", "zach": "thinker", "starscreen": "thinker"}
 # CODY, MOOO and MATT mulligan like duels.ink players (duels_mulligan.human_bottom: each card kept as often as
 # people keep it), at their move temperatures: CODY samples like players, MOOO keeps a card when people mostly do,
 # MATT in between. Their old checklist put back 0-1 cards a hand; people put back 3-4 (results/human-style/).
@@ -55,6 +70,7 @@ ABOUT = {
     "mooo": "steady: always the most common human move",
     "matt": "racer: human model, slight lean to quests",
     "zach": "thinker: small look-ahead + human instincts",
+    "starscreen": "ZACH + six fundamentals: tempo, clocks, threat life, clean kills, safe quests, flip turn",
 }
 
 
@@ -64,4 +80,5 @@ def bot_config(name):
     if c is None:
         return None
     return {"ai": c["ai"], "kw": {k: (dict(v) if isinstance(v, dict) else v) for k, v in c["kw"].items()},
+            **({"w": dict(c["w"])} if "w" in c else {}),
             "mull_style": MULL_STYLE.get(str(name).lower()), "mull_human": MULL_HUMAN.get(str(name).lower())}

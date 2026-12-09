@@ -1,0 +1,111 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0: inks Strength of a Raging Fire
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Dale - Ready for His Shot
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Rafiki - Mystical Fighter
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T4 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Strength of a Raging Fire
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T5 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Pluto - Friendly Pooch for 1
+T6 P1: plays Pocahontas - Guiding the Tribe for 2
+T6 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T6 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T6 P1:   P1 plays Mickey Mouse - Best in Town for free
+T6 P1: plays Aurora - Holding Court for 1
+T7 P0: inks Rafiki - Mystical Fighter
+T7 P0: plays Benja - Guardian of the Dragon Gem for 3
+T7 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P0: plays Pepita - Watchful Alebrije for 2
+T8 P1: inks Dale - Ready for His Shot
+T8 P1: plays Elinor - Renowned Diplomat for 4
+T8 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T8 P1: quests with Aurora - Holding Court (+1, now 5)
+T8 P1:   Aurora - Holding Court: ROYAL WELCOME
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 6)
+T8 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T8 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T8 P1: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T8 P1: quests with Pluto - Friendly Pooch (+1, now 8)
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T9 P0: inks Luisa Madrigal - Pushing Through
+T9 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T9 P0: Mickey Mouse - Best in Town is banished
+T9 P0: plays Cheshire Cat - Inexplicable for 3
+T9 P0: Jafar - Royal Vizier challenges Pluto - Friendly Pooch: deals 3, takes 0
+T9 P0: Pluto - Friendly Pooch is banished
+T9 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T9 P0: Aurora - Holding Court is banished
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T9 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Mickey Mouse - Amber Champion for 4
+T10 P1: plays Pluto - Friendly Pooch for 1
+T10 P1: Pocahontas - Guiding the Tribe challenges Benja - Guardian of the Dragon Gem: deals 2, takes 2
+T10 P1: Benja - Guardian of the Dragon Gem is banished
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: Demona - Imperious Spellcaster challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T11 P0: Pocahontas - Guiding the Tribe is banished
+T11 P0: plays Jafar - Royal Vizier for 2
+T11 P0: plays Pepita - Watchful Alebrije for 2
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T11 P0: quests with Jafar - Royal Vizier (+1, now 4)
+T11 P0: quests with Luisa Madrigal - Pushing Through (+1, now 5)
+T11 P0: quests with Pepita - Watchful Alebrije (+1, now 6)
+T11 P0: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T12 P1: plays Mickey Mouse - Best in Town for 1
+T12 P1: Pluto - Friendly Pooch: GOOD DOG
+T12 P1: plays Elinor - Renowned Diplomat for 3
+T12 P1: quests with Mickey Mouse - Amber Champion (+1, now 10)
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0: plays Toulouse - Rough and Tumble for 2
+T13 P0: Demona - Imperious Spellcaster challenges Pluto - Friendly Pooch: deals 4, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T13 P0: quests with Jafar - Royal Vizier (+1, now 8)
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T13 P0: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T13 P0: quests with Jafar - Royal Vizier (+1, now 11)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 13)
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 14)
+T14 P1: Elinor - Renowned Diplomat challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T14 P1: Luisa Madrigal - Pushing Through is banished
+T14 P1: Mickey Mouse - Amber Champion challenges Jafar - Royal Vizier: deals 2, takes 3
+T14 P1: Jafar - Royal Vizier is banished
+T14 P1: Elinor - Renowned Diplomat challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T14 P1: Pepita - Watchful Alebrije is banished
+T14 P1: plays Grandmother Willow - Ancient Advisor for 2
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 11)
+T14 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T14 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T14 P1: quests with Mickey Mouse - Best in Town (+2, now 13)
+T14 P1: plays Thomas - Wide-Eyed Recruit for 0
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T15 P0: quests with Demona - Imperious Spellcaster (+1, now 15)
+T15 P0: quests with Cheshire Cat - Inexplicable (+1, now 16)
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T15 P0: quests with Jafar - Royal Vizier (+1, now 18)
+T15 P0: quests with Pepita - Watchful Alebrije (+1, now 19)
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 20)
+T15 P0: GAME OVER: P0 wins

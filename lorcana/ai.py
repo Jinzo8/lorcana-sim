@@ -400,7 +400,15 @@ def evaluate(g, p, mover=None):
     if W.get("clock_int") and t_op:
         t_op = -(-t_op // 1)
     cap = W["race_cap"]
+    rate_me, rate_op = sum(lv_me), sum(lv_op)
+    if W.get("p_flip"):
+        # STARSCREEN principle 6, switch to scoring: once their lore rate is no faster than ours (we've
+        # stabilised), the race counts for more; while theirs is faster, slowing it comes first
+        w_race *= 1.0 + W["p_flip"] if rate_op <= rate_me else 1.0 - 0.5 * W["p_flip"]
     s += w_race * max(-cap, min(cap, t_op - t_me))
+    if W.get("p_clock"):
+        # STARSCREEN principle 2, clocks not totals: lore per turn on board, ours minus theirs
+        s += W["p_clock"] * (rate_me - opp_mult * rate_op)
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
     we_move = mover == p
@@ -456,6 +464,15 @@ def evaluate(g, p, mover=None):
                 ev = g.has_evasive(u)
                 if all(x[2] < rem or (ev and not x[1]) for x in atk_q):
                     s += sign * iw * lv
+    if W.get("p_threat"):
+        # STARSCREEN principle 3, a threat is worth what it makes while it lives: each opposing quester counts
+        # lore per turn x the turns it is expected to keep questing (the game's horizon, at least 1)
+        life = 1.0 + h
+        s -= opp_mult * W["p_threat"] * life * sum(lv_op)
+    if W.get("p_bodies"):
+        # STARSCREEN principles 1 and 4, initiative and clean exchanges: having more characters in play than
+        # the opponent means choosing which exchanges happen; a clean kill swings this by one, a trade by zero
+        s += W["p_bodies"] * (len(mine) - len(theirs))
     if my_vals and len(my_vals) > W.get("wipe_keep", 3):
         # playing around a board wipe: characters beyond the first few the wipe would clear add little lore but are
         # lost too (characters that survive every wipe they might hold aren't counted, 2026-12-09 audit)
