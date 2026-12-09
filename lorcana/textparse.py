@@ -255,7 +255,7 @@ def _parse_effect(s):
         return [("ink_self",)]
     m = re.match(r"Put chosen character of yours into your inkwell facedown and exerted$", s)
     if m:
-        return [("ink_target", {"scope": "chosen", "side": "own", "types": ("character",)})]
+        return [("ink_target", {"scope": "chosen", "side": "own", "types": ("character",)}, True)]
     m = re.match(r"(?:You may )?[Ll]ook at the top card of your deck\. Put it on either the top or the bottom of your deck$", s)
     if m:
         return [("scry", 1)]
@@ -272,7 +272,7 @@ def _parse_effect(s):
         return [("ink_top", "exerted" in s)]
     m = re.match(r"Put (?:a|an|any) (character |action |item |)?card from your hand into your inkwell facedown(?: and exerted)?$", s)
     if m:
-        return [("ink_from_hand", (m.group(1) or "").strip() or None)]
+        return [("ink_from_hand", (m.group(1) or "").strip() or None, s.endswith("and exerted"))]
     m = re.match(r"Each opponent chooses and discards (a|\d+|two) cards?$", s)
     if m:
         return [("discard", "opp", num(m.group(1)))]
@@ -345,11 +345,11 @@ def _parse_effect(s):
     m = re.match(r"(?:You may )?[Pp]ut the top card of your deck facedown under one of your characters or locations with Boost$", s)
     if m:
         return [("boost_free",)]
-    m = re.match(r"Put (chosen .*?) into (?:its|their) player's inkwell facedown(?: and exerted)?$", s)
+    m = re.match(r"Put (chosen .*?) into (?:its|their) player's inkwell facedown( and exerted)?$", s)
     if m:
         spec, rest = parse_target(m.group(1))
         _end(rest)
-        return [("ink_target", spec)]
+        return [("ink_target", spec, bool(m.group(2)))]
     m = re.match(r"Banish this (?:item|character|location)$", s)
     if m:
         return [("banish", {"scope": "self"})]
@@ -434,6 +434,7 @@ def _parse_effect(s):
         if dur is None:
             raise Unparsed("no duration: " + s)
         return [("mods", spec, _stat_changes(body), dur)]
+    must_quest = bool(re.search(r"can't challenge and must quest", rest))
     rest = re.sub(r"can't challenge and must quest(?: if able)?( during their next turn)?(?: if able)?$", r"can't challenge\1", rest)
     if rest == "can't challenge":
         rest = "can't challenge during their next turn"
@@ -444,7 +445,11 @@ def _parse_effect(s):
         what = m.group(1)
         dur = "turn" if ("this turn" in rest) else "next"
         ws = ["quest", "challenge"] if "quest" in what and "challenge" in what and "be" not in what else [what]
-        return [("cant", spec, tuple(w.replace(" ", "_") for w in ws), dur)]
+        out = [("cant", spec, tuple(w.replace(" ", "_") for w in ws), dur)]
+        if must_quest:
+            # "... can't challenge and must quest if able during their next turn" (Cobra Bubbles, Gaston)
+            out.append(("must_quest", {"scope": "prev"}))
+        return out
     m = re.match(r"(?:is|are) dealt (\d+) damage$", rest)
     raise Unparsed("effect: " + s)
 
@@ -676,7 +681,7 @@ _TRIGGERS = [
     (r"When this (?:item|location) is banished,? ", ("banished",)),
     (r"Whenever this character challenges another character,? ", ("challenges",)),
     (r"Whenever this character is challenged,? ", ("challenged",)),
-    (r"When this character is challenged and banished,? ", ("banished_challenge",)),
+    (r"When this character is challenged and banished,? ", ("banished_challenged",)),
     (r"(?:During your turn, )?[Ww]henever this character banishes another character in a challenge,? ", ("banishes",)),
     (r"At the start of your turn,? ", ("start",)),
     (r"At the end of your turn,? ", ("end",)),
@@ -689,7 +694,7 @@ _TRIGGERS = [
     (r"Whenever one of your other (?:(?P<cls>[A-Z][\w ]*?) )?characters quests,? ", ("your_quests", "cls", True)),
     (r"Whenever one of your (?:(?P<cls>[A-Z][\w ]*?) )?characters quests,? ", ("your_quests", "cls", False)),
     (r"Whenever an opposing character is banished in a challenge,? ", ("opp_banished_challenge",)),
-    (r"When this character leaves play,? ", ("banished",)),
+    (r"When this character leaves play,? ", ("leaves_play",)),
     (r"Whenever an opposing character is banished,? ", ("opp_banished",)),
     (r"Whenever (?:a|another) character is banished,? ", ("any_banished",)),
     (r"Whenever one of your other (?:(?P<cls>[A-Z][\w ]*?) )?characters is banished in a challenge,? ", ("your_banished_ch", "cls")),

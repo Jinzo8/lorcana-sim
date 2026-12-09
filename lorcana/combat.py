@@ -44,7 +44,15 @@ def quest_risk(h, p, u, w):
         lv = h.lore_value(u)
         need = max(1, 20 - h.players[p].lore)
         turns = min(3.0, need / max(1.0, sum(h.lore_value(x) for x in h.chars(p))))
-        return -w["q_risk"] * lv * turns
+        pen = w["q_risk"] * lv * turns
+        if w.get("q_race", True):
+            # behind on the race clock the character is worth less than the lore: fade the charge as the
+            # opponent's turns to 20 drop below ours (full while they are no faster than us)
+            from .ai import turns_to_win
+            t_me, t_op = turns_to_win(h, p), turns_to_win(h, 1 - p)
+            if t_op < t_me:
+                pen *= max(0.0, (t_op - 1.0) / max(1e-6, t_me - 1.0))
+        return -pen
     return 0.0
 
 

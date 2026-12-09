@@ -3,9 +3,10 @@
 1. Lethal: if questing with every character that can quest this turn reaches 20 lore, quest. Checked on a copy
    of the game, so quest triggers, lore changes and "can't quest" effects are all accounted for.
 2. Lethal defense: if the opponent can quest to 20 on their next turn and we can't win this turn, find the
-   sequence of challenges that leaves them furthest below 20 (searched on copies of the game, so Bodyguard,
-   Evasive, Resist, Ward-style restrictions, combined attacks on one defender and challenge triggers all count),
-   and play its first challenge.
+   cheapest sequence of challenges and removal (action cards and songs) that keeps them below 20 (searched on
+   copies of the game, so Bodyguard, Evasive, Resist, Ward-style restrictions, combined attacks on one defender
+   and challenge triggers all count), and play its first move. Cheapest = keeps the most of our questing lore
+   and cards in hand; 2026-12-09 audit: the first version only challenged and preferred overkill.
 
 Both rules use only the rules engine (no card text, no weights), so Megatron's "rules only" design is kept.
 Found in the 2026-12-08 logic review (results/mvo-logic/REPORT.md): both AIs challenged instead of questing for
@@ -88,14 +89,76 @@ def lethal_quest(g, p, actions):
 
 def opp_threat(g, p):
     """Lore the opponent of p can reach on their next turn with what is already in play: their lore, plus the
-    lore of every character they have in play (all ready and dry by then), plus their locations' start-of-turn lore."""
+    lore of every character they have in play (all ready and dry by then), plus their locations' start-of-turn lore.
+    Characters that won't quest then are left out (2026-12-09 audit): Reckless ones, ones under a "can't quest"
+    effect that lasts through their next turn, and exerted ones that can't ready."""
     o = g.opp(p)
     n = g.players[o].lore
     for u in g.players[o].play:
         c = g.cr(u)
-        if c.d.type in ("character", "location"):
+        if c.d.type == "location":
+            n += max(0, _lore(g, u))
+        elif c.d.type == "character":
+            if c.mods and any(m[2] != o and (m[0] == "cant_quest" or (m[0] == "cant_ready" and c.exerted))
+                              for m in c.mods):
+                continue
+            try:
+                if g.has_reckless(u):
+                    continue
+            except Exception:
+                pass
             n += max(0, _lore(g, u))
     return n
+
+
+class _Trial:
+    """Stand-in policy for lethal-defense trials that cast removal: rules-level target defaults (harmful effects go
+    to opposing characters, the one with the most lore first; helpful ones to our own), 'may' effects taken.
+    No card text, so Megatron's "rules only" design is kept."""
+    HOSTILE = {"damage", "debuff", "debuff_strength", "banish", "bounce", "banish_target"}
+
+    def choose(self, g, p, kind, options, info):
+        opts = [x for x in options if x is not None]
+        if not opts:
+            return None
+        if all(x is True or x is False for x in opts):
+            return True if True in opts else opts[0]
+        if kind in self.HOSTILE:
+            try:
+                theirs = [x for x in opts if g.cr(x).owner != p]
+                if theirs:
+                    return max(theirs, key=lambda x: _lore(g, x))
+            except Exception:
+                pass
+        from .mcts import default_options
+        pref = default_options(g, p, kind, opts)
+        return pref[0] if pref else opts[0]
+
+    def choose_action(self, g, p, actions):
+        return ("end",)
+
+    def mulligan(self, g, p, hand):
+        return []
+
+
+_TRIAL = _Trial()
+
+
+def _trial_copy(g):
+    h = g.clone()
+    h.policies = [_TRIAL, _TRIAL]
+    return h
+
+
+def _removal(h, a):
+    """An action that might lower the opponent's threat without a challenge: playing or singing an action card
+    (removal songs and spells). Rules only: the trial keeps it only if the threat actually drops."""
+    if a[0] not in ("play", "sing"):
+        return False
+    try:
+        return h.cr(a[1]).d.type == "action"
+    except Exception:
+        return False
 
 
 def sim_threat(g, p):
@@ -133,10 +196,12 @@ def threat(g, p, slack=4):
 
 
 def lethal_defense(g, p, actions, budget=2000, exact=True):
-    """First challenge of the plan that keeps the opponent below 20 next turn, or None when no challenge plan
-    is needed (they can't reach 20, or we win first) or none works. Among working plans it prefers the one
-    that leaves the opponent lowest, then the one that keeps the most of our own lore in play."""
-    if not any(a[0] == "challenge" for a in actions):
+    """First move of the cheapest plan that keeps the opponent below 20 next turn, or None when no plan is needed
+    (they can't reach 20, or we win first) or none works. A plan is a sequence of challenges and removal
+    (action cards and songs that lower the threat). Among plans that work it keeps the most of our own questing
+    lore in play and the most cards in hand, then leaves the opponent lowest: like a player, it answers lethal
+    with as little as it needs rather than trading away everything for overkill."""
+    if not any(a[0] == "challenge" or _removal(g, a) for a in actions):
         return None
     tf = threat if exact else opp_threat
     if tf(g, p) < WIN_LORE:
@@ -148,42 +213,46 @@ def lethal_defense(g, p, actions, budget=2000, exact=True):
 
     def key(h):
         return (tuple(sorted((u, h.cr(u).damage, h.cr(u).exerted) for u in h.players[o].play)),
-                tuple(sorted((u, h.cr(u).exerted) for u in h.players[p].play)))
+                tuple(sorted((u, h.cr(u).exerted) for u in h.players[p].play)),
+                len(h.players[p].hand), h.ink_available(p))
 
     def dfs(h, first):
         nodes[0] += 1
         threat = tf(h, p) if not h.ended else (WIN_LORE if h.winner == o else -1)
         mine = sum(max(0, _lore(h, u)) for u in h.chars(p) if not h.cr(u).exerted) if not h.ended else 0
-        sc = (-threat, mine)
-        if first is not None and (best[0] is None or sc > best[0]):
+        sc = (threat < WIN_LORE, mine, len(h.players[p].hand), -threat)
+        if first is not None and threat < WIN_LORE and (best[0] is None or sc > best[0]):
             best[0], best[1] = sc, first
-        if nodes[0] >= budget or h.ended:
-            return
+        if nodes[0] >= budget or h.ended or threat < WIN_LORE:
+            return   # a working plan needs nothing more: extra moves only cost us
         k = key(h)
         if seen.get(k, -1) >= 0:
             return
         seen[k] = 0
         for a in h.legal_actions():
-            if a[0] != "challenge":
+            if a[0] == "challenge":
+                t = a[2]
+                # only challenges that can change the threat: the defender quests for lore, or is a location,
+                # or is a Bodyguard standing in front of one that does
+                if _lore(h, t) <= 0 and h.cr(t).d.type != "location" and not h.has_bodyguard(t):
+                    continue
+            elif not _removal(h, a):
                 continue
-            t = a[2]
-            # only challenges that can change the threat: the defender quests for lore, or is a location,
-            # or is a Bodyguard standing in front of one that does
-            if _lore(h, t) <= 0 and h.cr(t).d.type != "location" and not h.has_bodyguard(t):
-                continue
-            x = _copy(h)
+            x = _trial_copy(h)
             try:
                 x.do(a)
                 x.state_check()
             except GameOver:
                 pass
+            except Exception:
+                continue
+            if a[0] != "challenge" and not x.ended and opp_threat(x, p) >= threat:
+                continue   # the spell didn't lower the threat: not part of a defense
             dfs(x, first if first is not None else a)
             if nodes[0] >= budget:
                 return
 
-    dfs(_copy(g), None)
-    if best[1] is None or -best[0][0] >= WIN_LORE:
-        return None
+    dfs(_trial_copy(g), None)
     return best[1]
 
 

@@ -340,13 +340,16 @@ def _icy_blast(g, s, p, ctx):
 # 11-61 Do You Want to Build A Snowman?
 def _snowman(g, s, p, ctx):
     o = g.opp(p)
-    mine = g.chars(o)
-    worst = min(mine, key=lambda u: char_val(g, u), default=None)
-    # the opponent gives up a character only if it is worth less than 3 lore to them
-    if worst is not None and char_val(g, worst) < 2.0:
-        to_bottom(g, worst)
-    else:
+    worst = min(g.chars(o), key=lambda u: char_val(g, u), default=None)
+    if worst is None:
         lore(g, p, 3)
+        return
+    # the opponent's own AI picks YES! (we gain 3 lore) or NO! (they bottom their least valuable character)
+    yes = [("py", lambda g2, s2, q, c: lore(g2, g2.opp(q), 3))]
+    no = [("py", lambda g2, s2, q, c: to_bottom(g2, worst) if g2.cr(worst).zone == "play" else None)]
+    i = g.ask(o, "choose_mode", [0, 1], may=False, modes=[yes, no], src=s)
+    from .generic import run_effects
+    run_effects(g, s, o, no if i == 1 else yes, dict(ctx or {}, prev=[]))
 
 
 # 11-64 Colors of the Wind
@@ -651,7 +654,7 @@ CARDS2 = {
     "11-85": {"FOUND YA": on("play", lambda g, s, p, c: g.players[g.opp(p)].known_hand.update(g.players[g.opp(p)].hand),
                              "FOUND YA")},
     "11-91": {"SLIPPERY SLOPE": [on("play", lambda g, s, p, c: discard_own(g, g.opp(p)), "SLIPPERY SLOPE"),
-                                 on("banished", lambda g, s, p, c: discard_own(g, g.opp(p)), "SLIPPERY SLOPE")]},
+                                 on("leaves_play", lambda g, s, p, c: discard_own(g, g.opp(p)), "SLIPPERY SLOPE")]},
     "11-92": {"IMPRESSIVE LEAPS": on("ev:chosen", _impressive_leaps, "IMPRESSIVE LEAPS")},
     "11-93": {"SPIRIT OF GIVING": on("ev:boost_used", _spirit_of_giving, "SPIRIT OF GIVING"),
               "WELL WISHES": on("ev:banished", _well_wishes, "WELL WISHES")},

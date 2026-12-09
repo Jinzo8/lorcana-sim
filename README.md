@@ -422,7 +422,22 @@ Findings and the proposed plan: https://claude.ai/artifact/JNifypH1EJbVNFkNmMPKA
   for being exposed right after its quest, so it couldn't see later plays that disarm the attacker (Mickey Mouse -
   Expedition Leader quests first, then each other quest gives -2 strength). The charge is now taken where each
   rollout's turn ends. 49.5% ± 1.4 vs the old charge (400 paired games): no loss, fixes a visible misplay.
-- Human-play prior at half weight (`human_prior` 2.0 -> 1.0, default): at 2.0 the duels.ink move preference (about
-  3.5 points) outweighed the search's own gap between moves (about 1 point) and flipped the Mickey line back.
-  51.5% ± 2.8 vs 2.0 (400 paired games). With both changes Optimus quests Mickey first 8 of 8 times
-  (`tests/test_exam.py`, now a normal test).
+- Human-play prior at half weight: with the v1 human net, `human_prior` 1.0 scored 51.5% ± 2.8 vs 2.0 (400 paired
+  games) and fixed the Mickey line. Main has since moved to the v2 net with `human_cap` 1.0 at `human_prior` 2.0,
+  which still flips the Mickey line (`tests/test_exam.py`, xfail), so 2.0 stays the default until 1.0 is re-tested on v2.
+
+## Human move model v2 (2026-12-09)
+
+`lorcana/humannet.py` (fit: `tools/human_policy2.py`): a small numpy net over 37 move features (cost and ink left,
+challenge outcomes, questing into a counter-attack, ...), a card vocabulary from the human games and one hidden layer.
+Picks the human's move in **58.0%** of held-out S14 positions (v1 net 53.4%, greedy 49.1%). Inside the look-ahead
+(`human_policy: "data/human_policy2.json"`) agreement with people rises from 53.8% to 56.5% on the same 658 held-out
+positions, with no loss of strength (50.7% ± 2.6 over 720 paired games vs the v1 net), so it is now the default.
+`'{"ai": "human"}'` plays the net alone (no search). Details and next steps: [results/human-v2/README.md](results/human-v2/README.md).
+
+## Self-play loop, run 3 options (2026-12-09): off by default
+
+`tools/alphazero.py` gains the fixes for why run 1 stalled: value targets mixed with the search's own root value
+(`--qmix`), playout cap randomization (`--full-iters`, `--full-frac`), root noise (`--dirichlet`), a sequential gate
+(`--gate-sprt 0,3`) and Optimus as the benchmark (`--bench-vs optimus`). Runs 1-2 are unchanged. Plan, offline check
+and the run 3 command: [results/az-run3/PLAN.md](results/az-run3/PLAN.md).

@@ -18,7 +18,3 @@ def _ink_pick(feat=()):
 
 def test_keeps_the_one_drop():
     assert _ink_pick() != JUDY1
-
-
-def test_old_behaviour_inks_it():
-    assert _ink_pick(feat=("no_keep_play",)) == JUDY1

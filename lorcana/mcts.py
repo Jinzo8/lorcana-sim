@@ -60,12 +60,22 @@ NO_DEFAULT = {"may_pay", "may_discard_for", "bodyguard_exert", "enter_exerted"} 
 SANE_P = 0.75     # playouts follow the default this often (they still explore the rest)
 SANE_MIN = 6      # playouts an option needs before search can overrule the default
 SANE_MARGIN = 0.03
+SHRINK = 2.0      # pseudo-playouts at 50% added to each option's record when search picks with no default
 
 
 DISCARD_KINDS = {"discard_own"}   # "choose and discard a card" from your own hand (Tod, Strike a Good Match, Lyle, ...)
 
 
-def default_options(g, p, kind, opts, discard=False):
+def always_yes(kind, info):
+    """'You may' effects with no downside, taken without search: putting a banished card into your inkwell
+    (Ichabod Crane - Scared Out of His Mind's CHILLING TALE; g01 round 2, Megatron declined it)."""
+    if kind != "may_effect" or not info:
+        return False
+    eff = info.get("effects") or ()
+    return bool(eff) and all(e and e[0] == "ink_self" for e in eff)
+
+
+def default_options(g, p, kind, opts, discard=False, info=None):
     """The options a rules-only player would pick by default (a list; empty = no preference).
     discard ("cheap" | "notmax" | False): a default for choosing a card to discard from your own hand. In the
     2026-12-08 100-game sim Megatron discarded 7+ cost cards 24 of 88 times (Optimus 2 of 70), but both
@@ -91,6 +101,28 @@ def default_options(g, p, kind, opts, discard=False):
             pref = [x for x in opts if x is not None and g.cr(x).owner == side]
         except Exception:
             return []
+        if pref and kind == "heal":
+            # heal a damaged character (g02 T13: Pluto healed itself at 0 damage, the hurt Woody died)
+            try:
+                hurt = [x for x in pref if g.cr(x).damage > 0]
+            except Exception:
+                hurt = []
+            if hurt:
+                top = max(g.cr(x).damage for x in hurt)
+                return [x for x in hurt if g.cr(x).damage == top]
+            return [None] if None in opts else pref
+        if pref and kind == "damage" and (info or {}).get("amount"):
+            # damage that banishes beats damage that doesn't; among kills, the costliest
+            try:
+                from .abilities import willpower, resist
+                n = info["amount"]
+                kills = [x for x in pref if g.cr(x).d.type == "character"
+                         and g.cr(x).damage + max(0, n - resist(g, x)) >= willpower(g, x)]
+                if kills:
+                    top = max(g.cr(x).d.cost for x in kills)
+                    return [x for x in kills if g.cr(x).d.cost == top]
+            except Exception:
+                pass
         if pref:
             return pref
         if None in opts:
@@ -179,12 +211,14 @@ class PlayoutPolicy:
         return self.rng.choices(actions, ws)[0]
 
     def choose(self, g, p, kind, options, info):
+        if True in options and always_yes(kind, info):
+            return True
         opts = list(options)
         if info.get("may") and None not in opts:
             opts.append(None)
         if not opts:
             return None
-        pref = default_options(g, p, kind, opts, self.discard) if self.sane else []
+        pref = default_options(g, p, kind, opts, self.discard, info) if self.sane else []
         x = self.rng.choice(pref if pref and self.rng.random() < SANE_P else opts)
         if self.record is not None:
             n = self._ord.get(kind, 0)
@@ -334,10 +368,10 @@ class MCTSPolicy:
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
                  hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=False,
-                 dev_stop=False, quest_risk=0.0, futile=False,
+                 dev_stop=False, quest_risk=0.0, futile=False, end_guard_ink=4,
                  root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, **_ignored):
         # 2026-12-08 logic review fixes (results/mvo-logic/REPORT.md), each measured before becoming a default:
-        #   end_guard   never end the turn while a card can still be inked and the inkwell is below ink_cap
+        #   end_guard   never end the turn while a card can still be inked and the inkwell is below end_guard_ink (4)
         #   dev_stop    root plays/inks/shifts/songs are also scored as "do it, then end the turn" (the better of the
         #               two counts), so "develop, then hold back" is a line the search can see
         #   quest_risk  subtracted from a root quest whose character an opposing character can banish for free next
@@ -347,6 +381,9 @@ class MCTSPolicy:
         #   play_guard  never end the turn while a character card can still be played (characters enter ready, so
         #               they can't be challenged on the opponent's next turn)
         self.play_guard = play_guard
+        # end_guard_ink (2026-12-09 audit): end_guard only forces inking below this many cards in the inkwell
+        # (was ink_cap, 6). From there skipping the ink is a move the search can pick, as players do to keep cards
+        self.end_guard_ink = end_guard_ink
         self.end_guard, self.dev_stop, self.quest_risk, self.futile = end_guard, dev_stop, quest_risk, futile
         self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
         self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
@@ -426,10 +463,15 @@ class MCTSPolicy:
             from .sanity import prune, zero_quest, wasted_challenge
             actions = [a for a in actions if not (not self.zero_quest and zero_quest(g, a))
                        and not (self.skip_waste and wasted_challenge(g, p, a))] or actions
+        if len(actions) > 1:
+            # play a castable card before a challenge that makes you discard (Peter Pan's CLEVER TRICK)
+            from .sanity import discard_first, back_and_forth
+            actions = [a for a in actions if not discard_first(g, p, a, actions)
+                       and not back_and_forth(g, a)] or actions
         if len(actions) > 1 and self.futile:
             from .sanity import futile_challenge
             actions = [a for a in actions if not futile_challenge(g, p, a)] or actions
-        if len(actions) > 1 and self.end_guard and len(g.players[p].inkwell) < (self.ink_cap or 99) \
+        if len(actions) > 1 and self.end_guard and len(g.players[p].inkwell) < min(self.ink_cap or 99, self.end_guard_ink) \
                 and any(a[0] == "ink" for a in actions):
             actions = [a for a in actions if a[0] != "end"]
         if len(actions) > 1 and self.play_guard and any(
@@ -601,6 +643,8 @@ class MCTSPolicy:
 
     # --------------------------------------------------------------- choices inside effects
     def choose(self, g, p, kind, options, info):
+        if True in options and always_yes(kind, info):
+            return True
         opts = list(options)
         may = info.get("may")
         if may and None not in opts:
@@ -610,7 +654,7 @@ class MCTSPolicy:
         n = self._ord.get(kind, 0)
         self._ord[kind] = n + 1
         st = self.pending.get((kind, n)) if self.pending else None
-        pref = default_options(g, p, kind, opts, self.discard) if self.sane else []
+        pref = default_options(g, p, kind, opts, self.discard, info) if self.sane else []
         if st:
             seen = [(st[_key(x)][0] / st[_key(x)][1], st[_key(x)][1], x) for x in opts if _key(x) in st]
             if seen and pref:
@@ -621,7 +665,10 @@ class MCTSPolicy:
                     return best[2]
                 return bp[2] if bp else self.rng.choice(pref)
             if seen:
-                return max(seen, key=lambda t: (t[0], t[1]))[2]
+                # no default to fall back on (e.g. Chernabog's "you may shuffle away", which lets the opponent
+                # play a character from their discard for free): rank by the win rate shrunk toward even, so an
+                # option seen in 1 playout can't beat one seen in 5 on luck alone
+                return max(seen, key=lambda t: ((t[0] * t[1] + SHRINK / 2) / (t[1] + SHRINK), t[1]))[2]
         if pref:
             return self.rng.choice(pref)
         # Not covered by search (a choice on the opponent's turn, or an option no playout tried):

@@ -89,6 +89,44 @@ def role_edge(g, p, prior=None, post=None):
     return sum(w * mine.get(k, 0.0) for k, w in post.items())
 
 
+_DMG_RE = re.compile(r"(\d+) DAMAGE(?: COUNTERS?)? (?:TO|ON) EACH OPPOSING (DAMAGED )?CHARACTER")
+_reach_cache = {}
+
+
+def wipe_reach(def_id):
+    """Remaining willpower a board wipe card can clear: N for "N damage to each opposing character" (N + 1 when it
+    only hits damaged characters, since it is cast after a ping), 99 for a wipe that banishes."""
+    v = _reach_cache.get(def_id)
+    if v is None:
+        t = (_cdef(def_id).text or "").upper()
+        m = _DMG_RE.search(t)
+        v = 99 if not m else int(m.group(1)) + (1 if m.group(2) else 0)
+        _reach_cache[def_id] = v
+    return v
+
+
+def max_wipe_reach(g, p, prior=None, post=None):
+    """The most willpower any board wipe the opponent could hold can clear (0 = none possible). A character with
+    more willpower left survives every wipe they might cast, so it isn't overextending into one."""
+    o = g.opp(p)
+    op = g.players[o]
+    best = 0
+    for u in op.hand:
+        if u in op.known_hand and is_wipe(g.cr(u).def_id):
+            best = max(best, wipe_reach(g.cr(u).def_id))
+    if len(op.known_hand & set(op.hand)) == len(op.hand):
+        return best
+    post = post or opp_posterior(g, p, prior)
+    seen = Counter(seen_cards(g, o))
+    for k, w in post.items():
+        if w < 0.01:
+            continue
+        for d, c in Counter(DECKS[k]).items():
+            if is_wipe(d) and c > seen.get(d, 0):
+                best = max(best, wipe_reach(d))
+    return best
+
+
 def wipe_prob(g, p, prior=None, post=None):
     """P(the opponent holds at least one board wipe now), from the cards they could hold."""
     o = g.opp(p)
@@ -155,6 +193,7 @@ def context(g, p, prior=None, want=("edge", "wipe", "kill")):
         ctx["edge"] = role_edge(g, p, post=post)
     if "wipe" in want:
         ctx["wipe_p"] = wipe_prob(g, p, post=post)
+        ctx["wipe_reach"] = max_wipe_reach(g, p, post=post) if ctx["wipe_p"] > 0.05 else 0
     if "kill" in want:
         ctx["kc_me"] = kill_curve(g, p, post=post)     # threat to our characters
         ctx["kc_op"] = my_kill_curve(g, p)            # our threat to theirs

@@ -106,3 +106,51 @@ def test_value_net_ignores_inputs_that_never_varied():
     g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], [ISMCTSPolicy(1, iters=4), ISMCTSPolicy(2, iters=4)], seed=9)
     g.setup()
     assert abs(net.logit(g, 0)) < 50 and abs(net.logit(g, 1)) < 50
+
+
+def _az():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("az", pathlib.Path(__file__).resolve().parent.parent / "tools" / "alphazero.py")
+    az = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(az)
+    return az
+
+
+def test_playout_cap_randomization_and_root_value_are_recorded():
+    """Run 3 self-play options: some decisions searched deeper and marked full; every row keeps the root value."""
+    import os
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lorcana")
+    pr = os.path.join(root, "policy_net_rules.json")
+    kw = dict(iters=8, mull_iters=2, record=True, full_iters=20, full_frac=0.5, prior=pr, dirichlet=0.3)
+    pols = [ISMCTSPolicy(1, **kw), ISMCTSPolicy(2, **kw)]
+    g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], pols, seed=10, first=0)
+    g.play_game()
+    rows = pols[0].data + pols[1].data
+    assert g.ended and rows
+    assert all(0.0 <= r["q"] <= 1.0 for r in rows)
+    full = [r["full"] for r in rows]
+    assert any(full) and not all(full)
+
+
+def test_root_noise_keeps_a_distribution():
+    import os
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lorcana")
+    from lorcana.ismcts import Node
+    pol = ISMCTSPolicy(1, iters=4, prior=os.path.join(root, "policy_net_rules.json"), dirichlet=0.3)
+    g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], [pol, ISMCTSPolicy(2, iters=4)], seed=11)
+    g.setup()
+    acts = g.legal_actions()
+    node = Node()
+    pol._noisy_root(g, 0, node, acts)
+    assert set(node.prior) == set(acts) and abs(sum(node.prior.values()) - 1) < 1e-6
+
+
+def test_run3_targets_and_gate_rules():
+    az = _az()
+    r = {"y": 1, "q": 0.4, "a": [[0], [1]], "pi": [0.5, 0.5]}
+    assert az.value_target(r, 0.0) == 1.0 and abs(az.value_target(r, 0.5) - 0.7) < 1e-9
+    assert az.value_target({"y": 0}, 0.5) == 0.0   # rows from runs 1-2 have no root value: game result only
+    rows = [dict(r, full=True), dict(r, full=False), dict(r)]
+    assert len(az.policy_rows(rows)) == 2
+    assert az.gate_keeps(0.505, "H1", 0.52) and not az.gate_keeps(0.56, "H0", 0.52)
+    assert az.gate_keeps(0.53, "none", 0.52) and not az.gate_keeps(0.51, None, 0.52)

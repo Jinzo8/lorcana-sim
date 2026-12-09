@@ -338,12 +338,12 @@ def run(g, src, ab, ctx=None):
     if cost and cost.get("optional"):
         if cost.get("ink"):
             if g.ink_available(p) < cost["ink"] or g.ask(p, "may_pay", [True, False], amount=cost["ink"],
-                                                         uid=src) is False:
+                                                         uid=src, effects=ab.effects, ctx=ctx) is False:
                 return
             g.pay_ink(p, cost["ink"])
         if cost.get("discard"):
             hand = g.players[p].hand
-            if not hand or g.ask(p, "may_discard_for", [True, False], uid=src) is False:
+            if not hand or g.ask(p, "may_discard_for", [True, False], uid=src, effects=ab.effects, ctx=ctx) is False:
                 return
             x = g.ask(p, "discard_own", list(hand), may=False) or hand[0]
             g.move(x, "discard")
@@ -367,7 +367,7 @@ def _effect(g, src, p, e, ctx):
     elif k == "ifelse":
         run_effects(g, src, p, e[2] if cond_ok(g, src, e[1], ctx) else e[3], ctx)
     elif k == "may":
-        if g.ask(p, "may_effect", [True, False], uid=src, effects=e[1]) is False:
+        if g.ask(p, "may_effect", [True, False], uid=src, effects=e[1], ctx=ctx) is False:
             ctx["did"] = False
             return
         ctx["did"] = True
@@ -437,13 +437,18 @@ def _effect(g, src, p, e, ctx):
             x = g.ask(p, "ink_from_hand", opts, may=True)
             if x is not None:
                 g.move(x, "inkwell")
-                g.c(x).exerted = True
+                if len(e) < 3 or e[2]:   # "facedown" alone is ready ink; "facedown and exerted" is exerted
+                    g.c(x).exerted = True
     elif k == "ink_target":
-        opts = candidates(g, p, e[1], src, ctx)
-        for u in pick(g, p, "debuff", opts, may=True):
+        # "put chosen character into their player's inkwell facedown [and exerted]": optional only under "you may"
+        kind = "ink_own" if e[1].get("side") == "own" else "debuff"
+        for u in _targets(g, p, e[1], src, ctx, kind):
             _leave_play(g, u, "inkwell")
             g.move(u, "inkwell")
-            g.c(u).exerted = True
+            g.c(u).exerted = len(e) < 3 or bool(e[2])
+    elif k == "must_quest":
+        for u in candidates(g, p, e[1], src, ctx):
+            g.c(u).mods.append(("must_quest", 1, p))
     elif k == "discard":
         who, n = e[1], e[2]
         for q in ((o,) if who == "opp" else (p,) if who == "you" else (p, o)):
@@ -518,7 +523,10 @@ def _effect(g, src, p, e, ctx):
         g.banish_together(targets)
         ctx["prev"] = targets
     elif k == "bounce":
-        targets = _targets(g, p, e[1], src, ctx, "bounce")
+        # "return chosen character of yours to your hand" saves your own character: a choice of its own kind,
+        # so the AIs don't treat it as removal aimed at the opponent (Olaf - Helping Hand)
+        kind = "bounce_own" if e[1].get("side") == "own" else "bounce"
+        targets = _targets(g, p, e[1], src, ctx, kind)
         ctx["did"] = bool(targets)
         for u in targets:
             _leave_play(g, u, "hand")
@@ -543,7 +551,7 @@ def _effect(g, src, p, e, ctx):
         ctx["did"] = healed > 0
         ctx["prev"] = targets
     elif k == "exert":
-        targets = _targets(g, p, e[1], src, ctx, "debuff")
+        targets = _targets(g, p, e[1], src, ctx, "debuff", exert=True)
         for u in targets:
             if not g.cr(u).exerted:
                 g.c(u).exerted = True
@@ -573,7 +581,7 @@ def _effect(g, src, p, e, ctx):
             apply_changes(g, u, changes, dur, p)
         ctx["prev"] = targets
     elif k == "cant":
-        targets = _targets(g, p, e[1], src, ctx, "debuff")
+        targets = _targets(g, p, e[1], src, ctx, "debuff", cant=tuple(e[2]))
         for u in targets:
             for w in e[2]:
                 if e[3] == "turn":
@@ -587,8 +595,13 @@ def _effect(g, src, p, e, ctx):
 def _targets(g, p, spec, src, ctx, kind, **info):
     opts = candidates(g, p, spec, src, ctx)
     if spec.get("scope") in ("chosen",):
-        return pick(g, p, kind, opts, may=bool(spec.get("upto")) or ctx.get("may", False),
-                    n=spec.get("upto", 1), **info)
+        if spec.get("other") and ctx.get("picked"):
+            # "another chosen character": not one already chosen by this ability (Three Arrows)
+            opts = [u for u in opts if u not in ctx["picked"]]
+        out = pick(g, p, kind, opts, may=bool(spec.get("upto")) or ctx.get("may", False),
+                   n=spec.get("upto", 1), **info)
+        ctx["picked"] = list(ctx.get("picked", ())) + list(out)
+        return out
     return opts
 
 
@@ -798,7 +811,13 @@ def on_banished(g, uid, in_challenge, by=None):
         if in_challenge:
             for ab in a.by_trigger.get("banished_challenge", ()):
                 run(g, uid, ab, {"controller": c.owner})
-    if in_challenge and by is not None and g.cr(by).zone == "play":
+            # "when this character is challenged and banished": only as the defender
+            cc = g.challenge_ctx
+            if cc is not None and cc[1] == uid:
+                for ab in a.by_trigger.get("banished_challenged", ()):
+                    run(g, uid, ab, {"controller": c.owner})
+    # the challenger still "banishes another character" when it is banished by the same damage
+    if in_challenge and by is not None and (g.cr(by).zone == "play" or by in g.banish_batch):
         fire(g, by, "banishes", {"prev": [uid]})
         _fire_others(g, g.cr(by).owner, "your_banishes", by, {"prev": [uid]}, _cls_ok(g, by))
     if c.d.type == "character":
@@ -827,10 +846,10 @@ def your_banished(g, uid):
             for ab in a2.by_trigger.get("your_banished", ()):
                 run(g, u, ab, {"prev": [uid]})
     # an ability that triggers as its card leaves play sees its own event: "whenever one of your characters is
-    # banished" (not "other") triggers for the card itself, and for the characters banished in the same event
-    # after it (Belle - Snowfield Strategist under The Leviathan); the ones before it found it in play
+    # banished" (not "other") triggers for the card itself, and for the other characters banished in the same
+    # event (Belle - Snowfield Strategist under The Leviathan); those still in play were covered above
     batch = getattr(g, "banish_batch", ())
-    gone = [x for x in batch[:batch.index(uid)] if x != uid] if uid in batch else []
+    gone = [x for x in batch if x != uid] if uid in batch else []
     for u in [uid] + gone:
         x = g.cr(u)
         if x.owner != c.owner or x.zone == "play":
@@ -880,8 +899,10 @@ def activated_actions(g, p):
                 continue
             if ab.once and ("once:" + ab.text[:24]) in c.used:
                 continue
-            if not cost.get("exert") and not cost.get("other_exert") and ("act%d" % i) in c.used:
-                continue   # ink-only abilities: once per turn here to keep the search finite
+            if not cost.get("exert") and not cost.get("other_exert") and not cost.get("ink") and ("act%d" % i) in c.used:
+                continue   # free abilities with no exert: once per turn to keep the search finite
+            if cost.get("ink") and c.tmp.get("acts%d" % i, 0) >= 4:
+                continue   # ink-cost abilities repeat while ink lasts, as the rules allow (cap 4 a turn, a safety net)
             acts.append(("gen_ability", u, i))
     return acts
 
@@ -910,6 +931,7 @@ def use_activated(g, act):
         c.used.add("act%d" % i)
     if cost.get("ink"):
         g.pay_ink(p, cost["ink"])
+        c.tmp["acts%d" % i] = c.tmp.get("acts%d" % i, 0) + 1
     if cost.get("discard"):
         hand = g.players[p].hand
         x = g.ask(p, "discard_own", list(hand), may=False) or hand[0]
@@ -950,6 +972,8 @@ def _who_ok(g, src, who, u):
         return False
     if who.get("name") and not _named(c.d, who["name"]):
         return False
+    if "str_min" in who and g.strength(u) < who["str_min"]:
+        return False   # Donald Duck - Ruby Champion: "with 7 {S} or more"
     return True
 
 

@@ -474,6 +474,8 @@ def _twin_blades(g, s, p, ctx):
     if ctx.get("source") != s or not cc or s not in cc or not my_turn(g, p):
         return
     hit = prev(ctx)
+    if hit is None or g.cr(hit).d.type != "character":
+        return   # "deals damage to another character": not a location
     t = choose_char(g, p, "opp", lambda u: u != hit)
     if t is not None:
         damage(g, t, g.strength(s), None)
@@ -759,9 +761,9 @@ CARDS5 = {
     "13-194": {"FILL THE RANKS": on("ev:banished", lambda g, s, p, c: draw(g, p) if g.active != p and
                                     _floodborn_banished(g, p, c) else None, "FILL THE RANKS")},
     "13-195": {"NO ESCAPE": [stat("NO ESCAPE", "kw:challenger", lambda g, s, u: 2 if u == s and
-                                  g.players[g.cr(s).owner].discarded_turn else 0),
+                                  g.players[g.cr(s).owner].hand_discarded_turn else 0),
                              A(("static",), [("flag", "challenge_ready", ("fn", lambda g, s, c:
-                                                                         g.players[g.cr(s).owner].discarded_turn > 0))],
+                                                                         g.players[g.cr(s).owner].hand_discarded_turn > 0))],
                                "NO ESCAPE")]},
     "13-196": {"RETURN ON INVESTMENT": on("play", _return_on_investment, "RETURN ON INVESTMENT")},
     "13-197": {"HOSTILE SWARM": on("ev:banished", lambda g, s, p, c: [damage(g, u, 1, s) for u in g.chars(g.opp(p))]
@@ -779,7 +781,7 @@ CARDS5 = {
     "13-203": {"Deal 1 damage to each opposing character and location": on("action", _windstorm, "Windstorm")},
     "13-204": {"FOUND EQUIPMENT": act(lambda g, s, p, c: [until(g, t, "kw:resist", 1, p) for t in [choose_char(g, p, "own")]
                                                           if t is not None], "FOUND EQUIPMENT", exert=True,
-                                      can=lambda g, u: g.players[g.cr(u).owner].discarded_turn > 0)},
+                                      can=lambda g, u: g.players[g.cr(u).owner].hand_discarded_turn > 0)},
     "13-206": {"METAMORPHOSIS": act(lambda g, s, p, c: draw(g, p), "METAMORPHOSIS", ink=1, exert=True,
                                     can=lambda g, u: _fx(g, 0, "ch_banished") or _fx(g, 1, "ch_banished"))},
     "13-207": {"ROOT OF POWER": on("ev:moved", _root_of_power, "ROOT OF POWER")},

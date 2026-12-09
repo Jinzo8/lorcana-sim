@@ -48,10 +48,16 @@ _KINDS = ("play", "sing", "ability", "gen_ability", "shift")
 
 
 def _branch(h, p, actions, ink_pick):
-    """The actions a combo line may use, most promising first: no quests, challenges or moves; one way to
-    sing each song; one ink (the card we least want to keep)."""
+    """The actions a combo line may use, most promising first: no quests or moves; one way to sing each song;
+    one ink (the card we least want to keep). Challenges only into damaged characters, so a sweep (Malicious,
+    Mean, and Scary) followed by challenges that finish its survivors counts as one line."""
     out, sung = [], set()
     for a in actions:
+        if a[0] == "challenge":
+            t = h.cr(a[2])
+            if t.d.type == "character" and t.damage > 0:
+                out.append(a)
+            continue
         if a[0] not in _KINDS:
             continue
         if a[0] == "sing":
@@ -68,6 +74,8 @@ def _branch(h, p, actions, ink_pick):
     def key(a):
         if a[0] == "ink":
             return 5
+        if a[0] == "challenge":
+            return 2
         d = h.cr(a[1]).d
         return prio.get(d.id, 3 if d.type == "action" or d.cost <= 3 else 4)
     out.sort(key=key)
@@ -90,12 +98,19 @@ def combo_turn(policy, g, p, actions, budget=500, depth=6, min_gain=5.0):
         return None
     pl = g.players[p]
     ids = {g.cr(u).def_id for u in pl.hand} | {g.cr(u).def_id for u in pl.play}
-    # nothing that can wipe this turn: skip the search (Leviathan with the Device or 10 ink, or Phillip)
-    if not (LEVIATHAN in ids and (RETRO in ids or len(pl.inkwell) + (not pl.inked) >= 10) or PHILLIP in ids):
+    # nothing that can wipe this turn: skip the search (Leviathan with the Device or 10 ink, Phillip, or
+    # Malicious, Mean, and Scary with a ready character to finish what it damages)
+    sweep = MMS in ids and any(not g.cr(u).exerted for u in g.chars(p))
+    if not (LEVIATHAN in ids and (RETRO in ids or len(pl.inkwell) + (not pl.inked) >= 10) or PHILLIP in ids or sweep):
         return None
     before = {u: char_value(g, u) for u in theirs}
     mine = {u: char_value(g, u) for u in g.chars(p)}
     lore0 = g.players[o].lore
+    total = sum(before.values())
+    # hold a small wipe (2026-12-09 audit): unless the opponent is close to 20, only force a line that clears at
+    # least half of their board; a smaller one is left to the normal search, which can still cast it
+    from .hardrules import opp_threat
+    urgent = opp_threat(g, p) >= 16
     root = g.clone()
     root.rng = random.Random(policy.rng.random())
     root.rng.shuffle(root.players[p].deck)   # we don't know our own deck order
@@ -110,8 +125,8 @@ def combo_turn(policy, g, p, actions, budget=500, depth=6, min_gain=5.0):
             return 1e6 if h.winner == p else -1e6
         left = set(h.chars(o))
         removed = sum(v for u, v in before.items() if u not in left)
-        if removed < 4.0:
-            return 0.0   # not a wipe: leave it to the normal search
+        if removed < 4.0 or (not urgent and removed < 0.5 * total):
+            return 0.0   # not a wipe worth forcing: leave it to the normal search
         now = h.chars(p)
         lost = sum(v for u, v in mine.items() if u not in now)   # e.g. the Olaf or Leviathan the Device banishes
         new_bodies = sum(char_value(h, u) for u in now if u not in mine)
@@ -189,6 +204,15 @@ def discard_bonus(g, p, u):
 
 
 # ------------------------------------------------------------------ 3. discard fuel (evaluation)
+def clock_scale(g, p, turns=3.0):
+    """How much the plan is still worth against the opponent's lore clock: 1 while they need more than
+    `turns` + 1 turns to reach 20 with their board, fading to 0 when they can win next turn. A combo that
+    comes too late is worth nothing, so near the end questing, blocking and trading win the search."""
+    from .ai import turns_to_win
+    t = turns_to_win(g, g.opp(p))
+    return min(1.0, max(0.0, (t - 1.0) / turns))
+
+
 def fuel(g, p):
     """Value of p's discard pile for the plan: actions / songs (Olaf discount, up to 9), the 10-card line for
     Rivera Family Photo's lore and The Torn Corner's draw, and the Photo itself on the board."""

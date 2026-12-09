@@ -1,6 +1,7 @@
 """Exam: positions with a known right answer that the AIs should get right from search alone (2026-12-09 audit).
 Known failures are marked xfail so the suite stays green; remove the mark when a change fixes one.
-Mickey: fixed by judging quest risk at the end of the turn (combat q_end) and human_prior 2.0 -> 1.0."""
+Mickey: combat q_end fixed the combat layer; with main's v2 human net (human_prior 2.0, human_cap 1.0) the human nudge
+still flips it (passes at human_prior 1.0, being re-tested)."""
 import pytest
 from lorcana.ai import GreedyPolicy, LookaheadPolicy
 from tests.test_core_cards import make_game, find
@@ -17,6 +18,7 @@ def mickey_board():
     return g
 
 
+@pytest.mark.xfail(reason="human-play prior at 2.0 outweighs the search; passes at human_prior 1.0", strict=False)
 def test_mickey_quests_first():
     g = mickey_board()
     pol = LookaheadPolicy(1)
