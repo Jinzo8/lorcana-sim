@@ -1117,7 +1117,7 @@ class GreedyPolicy:
             if mine:
                 return max(mine, key=lambda u: g.lore_value(u))
             return None if may else options[0]
-        if kind in ("banish_own", "exert_own"):
+        if kind in ("banish_own", "exert_own", "ink_own"):
             return min(options, key=val)
         if kind == "scry_top":
             return max(options, key=lambda u: card_value_in_hand(g, u) + 0.1 * g.cr(u).d.lore)

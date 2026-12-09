@@ -11,7 +11,9 @@
 - A challenge that makes you discard from hand (Peter Pan - Created by the Vine's CLEVER TRICK) while a
   character, item or location in hand is castable now: play it first (the challenge stays available after).
 - Playing (or singing) an action that changes nothing but moving itself to the discard, e.g. Petrify with no
-  opposing character to exert.
+  opposing character to exert. Likewise an activated ability that changes nothing but its own cost.
+- A 0-damage challenge on a location that changes nothing else, and moving a character back to a location it
+  left this turn.
 """
 import random
 
@@ -115,6 +117,63 @@ def empty_action(g, p, a):
         return False
 
 
+def empty_ability(g, p, a):
+    """Using an activated ability that does nothing: the board, both decks, the opponent's hand and the user's
+    hand are unchanged afterwards, apart from paying for it (exerting the source, the user's ink). E.g. Scream
+    Canister's ERRATIC SCREAMS with no opposing character of 2 strength or less (g03 round 2): it exerted the
+    whole inkwell for nothing."""
+    try:
+        if a[0] not in ("ability", "gen_ability"):
+            return False
+        # cards that care about your inkwell being exerted (Randall Boggs - Scary Smart's DEVIOUS PLAN)
+        if any("inkwell are exerted" in g.cr(u).d.text for u in g.players[p].play):
+            return False
+        skip = {a[1]}
+        before = _board(g, p, skip)
+        h = g.clone()
+        h.policies = [_Quiet(), _Quiet()]
+        h.rng = random.Random(0)
+        h.do(a)
+        after = _board(h, p, skip)
+        return after == before
+    except Exception:
+        return False
+
+
+def location_challenge_for_nothing(g, p, a):
+    """A challenge on a location by a character that deals it no damage (0 strength) and changes nothing else for
+    the attacker's side: it only exerts the attacker (g08 T23 round 2: Boo challenged Central Station for 0 instead
+    of questing for 1 lore)."""
+    if a[0] != "challenge":
+        return False
+    try:
+        dfn = a[2]
+        if g.c(dfn).d.type != "location":
+            return False
+        pl = g.players[p]
+        before = (len(pl.hand), len(pl.inkwell), pl.lore, pl.ink_drops, g.c(dfn).damage)
+        h = g.clone()
+        h.policies = [_Quiet(), _Quiet()]
+        h.rng = random.Random(0)
+        h.do(a)
+        q = h.players[p]
+        return (h.c(dfn).zone == "play" and h.c(dfn).damage <= before[4]
+                and (len(q.hand), len(q.inkwell), q.lore, q.ink_drops) == before[:4])
+    except Exception:
+        return False
+
+
+def back_and_forth(g, a):
+    """Moving a character to a location it already left, or to the one it moved from, this turn: it gains nothing
+    from the trip (g08 round 2: Scrooge moved between two Central Stations 7 times, 1 ink a move)."""
+    if a[0] != "move":
+        return False
+    try:
+        return ("moved_from", a[2]) in g.c(a[1]).used
+    except Exception:
+        return False
+
+
 def discard_first(g, p, a, actions):
     """A challenge that costs the challenger a card from hand while a permanent in hand could be played first."""
     if a[0] != "challenge":
@@ -135,7 +194,9 @@ def discard_first(g, p, a, actions):
 
 def prune(g, p, actions, challenges=True):
     keep = [a for a in actions if not zero_quest(g, a) and not (challenges and wasted_challenge(g, p, a))
-            and not empty_action(g, p, a) and not discard_first(g, p, a, actions)]
+            and not empty_action(g, p, a) and not discard_first(g, p, a, actions)
+            and not empty_ability(g, p, a) and not back_and_forth(g, a)
+            and not (challenges and location_challenge_for_nothing(g, p, a))]
     return keep or actions
 
 

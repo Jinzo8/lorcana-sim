@@ -66,7 +66,16 @@ SHRINK = 2.0      # pseudo-playouts at 50% added to each option's record when se
 DISCARD_KINDS = {"discard_own"}   # "choose and discard a card" from your own hand (Tod, Strike a Good Match, Lyle, ...)
 
 
-def default_options(g, p, kind, opts, discard=False):
+def always_yes(kind, info):
+    """'You may' effects with no downside, taken without search: putting a banished card into your inkwell
+    (Ichabod Crane - Scared Out of His Mind's CHILLING TALE; g01 round 2, Megatron declined it)."""
+    if kind != "may_effect" or not info:
+        return False
+    eff = info.get("effects") or ()
+    return bool(eff) and all(e and e[0] == "ink_self" for e in eff)
+
+
+def default_options(g, p, kind, opts, discard=False, info=None):
     """The options a rules-only player would pick by default (a list; empty = no preference).
     discard ("cheap" | "notmax" | False): a default for choosing a card to discard from your own hand. In the
     2026-12-08 100-game sim Megatron discarded 7+ cost cards 24 of 88 times (Optimus 2 of 70), but both
@@ -92,6 +101,28 @@ def default_options(g, p, kind, opts, discard=False):
             pref = [x for x in opts if x is not None and g.cr(x).owner == side]
         except Exception:
             return []
+        if pref and kind == "heal":
+            # heal a damaged character (g02 T13: Pluto healed itself at 0 damage, the hurt Woody died)
+            try:
+                hurt = [x for x in pref if g.cr(x).damage > 0]
+            except Exception:
+                hurt = []
+            if hurt:
+                top = max(g.cr(x).damage for x in hurt)
+                return [x for x in hurt if g.cr(x).damage == top]
+            return [None] if None in opts else pref
+        if pref and kind == "damage" and (info or {}).get("amount"):
+            # damage that banishes beats damage that doesn't; among kills, the costliest
+            try:
+                from .abilities import willpower, resist
+                n = info["amount"]
+                kills = [x for x in pref if g.cr(x).d.type == "character"
+                         and g.cr(x).damage + max(0, n - resist(g, x)) >= willpower(g, x)]
+                if kills:
+                    top = max(g.cr(x).d.cost for x in kills)
+                    return [x for x in kills if g.cr(x).d.cost == top]
+            except Exception:
+                pass
         if pref:
             return pref
         if None in opts:
@@ -180,12 +211,14 @@ class PlayoutPolicy:
         return self.rng.choices(actions, ws)[0]
 
     def choose(self, g, p, kind, options, info):
+        if True in options and always_yes(kind, info):
+            return True
         opts = list(options)
         if info.get("may") and None not in opts:
             opts.append(None)
         if not opts:
             return None
-        pref = default_options(g, p, kind, opts, self.discard) if self.sane else []
+        pref = default_options(g, p, kind, opts, self.discard, info) if self.sane else []
         x = self.rng.choice(pref if pref and self.rng.random() < SANE_P else opts)
         if self.record is not None:
             n = self._ord.get(kind, 0)
@@ -432,8 +465,9 @@ class MCTSPolicy:
                        and not (self.skip_waste and wasted_challenge(g, p, a))] or actions
         if len(actions) > 1:
             # play a castable card before a challenge that makes you discard (Peter Pan's CLEVER TRICK)
-            from .sanity import discard_first
-            actions = [a for a in actions if not discard_first(g, p, a, actions)] or actions
+            from .sanity import discard_first, back_and_forth
+            actions = [a for a in actions if not discard_first(g, p, a, actions)
+                       and not back_and_forth(g, a)] or actions
         if len(actions) > 1 and self.futile:
             from .sanity import futile_challenge
             actions = [a for a in actions if not futile_challenge(g, p, a)] or actions
@@ -609,6 +643,8 @@ class MCTSPolicy:
 
     # --------------------------------------------------------------- choices inside effects
     def choose(self, g, p, kind, options, info):
+        if True in options and always_yes(kind, info):
+            return True
         opts = list(options)
         may = info.get("may")
         if may and None not in opts:
@@ -618,7 +654,7 @@ class MCTSPolicy:
         n = self._ord.get(kind, 0)
         self._ord[kind] = n + 1
         st = self.pending.get((kind, n)) if self.pending else None
-        pref = default_options(g, p, kind, opts, self.discard) if self.sane else []
+        pref = default_options(g, p, kind, opts, self.discard, info) if self.sane else []
         if st:
             seen = [(st[_key(x)][0] / st[_key(x)][1], st[_key(x)][1], x) for x in opts if _key(x) in st]
             if seen and pref:
