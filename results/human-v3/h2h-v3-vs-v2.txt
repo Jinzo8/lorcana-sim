@@ -1,0 +1,7 @@
+python h2h_all.py '{"kw":{"human_policy":"data/human_policy3.json"}}' optimus --sprt=-3,0 --games 1500
+(the run's own log was lost; numbers below recomputed from h2h-v3-vs-v2.jsonl with h2h_all.sprt_llr)
+  ...144 games: LLR +0.45 (bounds -2.94, 2.94)
+  ...288 games: LLR +2.59 (bounds -2.94, 2.94)
+  ...432 games: LLR +4.21 (bounds -2.94, 2.94)
+SPRT [-3, 0] alpha 0.05 beta 0.05: accept: no loss (evidence favours +0 points over -3); LLR +4.21 after 432 games
+Optimus with human_policy3 vs Optimus (human_policy2): 53.0% +/- 3.5 (paired, 108 blocks of 4) over 432 games
