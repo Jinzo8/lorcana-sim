@@ -225,6 +225,49 @@ KEY_CARDS = {
 }
 
 
+# Combo pieces and the cards that make them pay off (ink_v2): a piece is worth more in hand while a partner is
+# in hand or in play. Only the first copy gets the full bonus; spare copies are good ink.
+COMBO_PARTNERS = {
+    CIRCLE: {PHILLIP, "12-82", "11-122", "12-125"},          # Circle of Life -> free Phillip / Milo / big character
+    PHILLIP: {MMS, WITHER, CIRCLE, "14-88"},                 # Phillip banishes what MMS / Wither / Karnage damaged
+    MMS: {PHILLIP, WITHER, "12-125"},                        # MMS damages everything -> Phillip / Wither
+    WITHER: {MMS, "14-88"},                                  # Wither finishes damaged characters
+    "14-88": {PHILLIP, WITHER},                              # Don Karnage pings every opposing character
+    "11-100": {"11-122", "12-125", "12-82", PHILLIP},        # Retro Evolution Device upgrades into a big character
+    "12-125": {"11-100", "11-122"},                          # Leviathan from Olaf + Retro Device
+    "11-122": {"11-100", "12-125"},
+    CHART_TOPPER: {MMS, WITHER, "11-94", "14-96", "12-95"},  # Chart Topper replays songs from the discard
+}
+
+
+def ink_card_value(d, w=None):
+    """Static keep value of a card when choosing what to ink (ink_v2). Characters keep their stat-based value; an
+    action, song, item or location is valued like an average character of the same cost (in our decks characters
+    run about 1.6 + 1.0 x cost). The old 1.0 + 0.3 x cost made every non-character look like the cheapest card
+    in hand, so removal, card draw, songs and combo pieces were inked first (results/action-ink/)."""
+    if d.type == "character":
+        return char_value_static(d)
+    w = W if w is None else w
+    return w.get("act_a", 1.6) + w.get("act_b", 1.0) * d.cost
+
+
+def combo_keep_bonus(g, p, u, hand):
+    """Extra keep value for a combo piece or key card (KEY_CARDS weights): full while a partner is in hand or in
+    play, half while the partners are only in the deck, split across copies so a spare copy is still fine to ink.
+    A soft bonus, not a ban: when every other card is worth keeping more, the piece is still inked."""
+    d = g.cr(u).d
+    base = KEY_CARDS.get(d.id, 0.0)
+    partners = COMBO_PARTNERS.get(d.id)
+    if not base and not partners:
+        return 0.0
+    if partners:
+        base = base or 2.0
+        seen = {g.cr(x).def_id for x in hand if x != u} | {g.cr(x).def_id for x in g.players[p].play}
+        base *= 1.0 if seen & partners else 0.5
+    dup = sum(1 for x in hand if g.cr(x).def_id == d.id)
+    return base * (1.0 if dup <= 1 else 1.0 / (2 * dup - 1))   # 2 copies: each 1/3, so inking one keeps the other
+
+
 def card_value_in_hand(g, u):
     d = g.cr(u).d
     return 0.6 + 0.1 * d.cost
@@ -507,7 +550,11 @@ def evaluate(g, p, mover=None):
 
 def _net_path(name):
     """A net file name: absolute, relative to the working directory, or next to this module (lorcana/)."""
-    return name if _os.path.isabs(name) or _os.path.exists(name) else _os.path.join(_os.path.dirname(__file__), name)
+    if _os.path.isabs(name) or _os.path.exists(name):
+        return name
+    here = _os.path.join(_os.path.dirname(__file__), name)
+    root = _os.path.join(_os.path.dirname(_os.path.dirname(__file__)), name)   # repo-relative, e.g. results/baseline/
+    return here if _os.path.exists(here) or not _os.path.exists(root) else root
 
 
 def _load_human_net(path):
@@ -659,7 +706,10 @@ class GreedyPolicy:
     #            by simulating each one instead of by printed stats
     #   combo14  set 14 (Hyperia City) combos: score a set-up play by its best payoff play this turn
     #            (combo14_payoff), plus Toulouse's action lock and Stone by Day in the evaluation
-    DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "keep_play")
+    #   ink_v2   value actions, songs and items like a card of their cost (not 1 + 0.3 x cost), keep combo pieces
+    #            next to their partners (soft bonus, split across copies), add the value net's view of each ink
+    #            (w["ink_vnet"]), and use the same values for Tod / Strike a Good Match discards (results/action-ink/)
+    DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "ink_v2", "keep_play")
 
     def __init__(self, seed=None, w=None, feat=()):
         feat = (set(self.ALL_FEATURES) if feat == "all" else
@@ -847,10 +897,11 @@ class GreedyPolicy:
                     return self.choose_action(g, p, rest)
             elif len(keep) < len(inks):
                 inks = keep
-        keep_value = self.keep_values(g, p, hand, ink_now)
+        keep_value = self.keep_values(g, p, hand, ink_now, v2=True)
         hide = getattr(self, "hide_info", 0.0)
         cv = W.get("card_values", 0.0)
-        if (hide or cv or W.get("planner")) and not self.simulating:
+        vn = W.get("ink_vnet", 0.0) if "ink_v2" in self.feat else 0.0
+        if (hide or cv or vn or W.get("planner")) and not self.simulating:
             # P6: inking reveals the card; P11: matchup value of the card; P14: combo pieces we are assembling
             extra = {}
             if cv:
@@ -860,6 +911,16 @@ class GreedyPolicy:
             if hide:
                 for a in inks:
                     extra[a] = extra.get(a, 0.0) + hide * info_cost(g, p, a)
+            if vn and len(inks) > 1:
+                # value net (human-trained baseline, results/baseline/value.json): how much our chance to win drops
+                # when this card leaves the hand for the inkwell, on the same scale as learned_blend (10 x logit)
+                from .nets import load as load_net
+                net = load_net(_net_path(W.get("ink_vnet_file", "results/baseline/value.json")))
+                z0 = net.logit(g, p)
+                for a in inks:
+                    h = g.clone()
+                    h.move(a[1], "inkwell")
+                    extra[a] = extra.get(a, 0.0) + vn * 10.0 * (z0 - net.logit(h, p))
             if W.get("planner"):
                 from .planner import keep_bonus
                 for a in inks:
@@ -868,8 +929,11 @@ class GreedyPolicy:
         return min(inks, key=lambda a: keep_value(a[1]))
 
 
-    def keep_values(self, g, p, hand, ink_now):
-        """How much we want to keep each card in hand (lowest = best to ink or discard)."""
+    def keep_values(self, g, p, hand, ink_now, v2=False):
+        """How much we want to keep each card in hand (lowest = best to ink or discard).
+        v2: with the ink_v2 feature, value actions, songs and items like a card of their cost and keep combo pieces
+        next to their partners (used for ink and discard choices)."""
+        v2 = v2 and "ink_v2" in self.feat
         D = lambda u: g.c(u).d
         # plan a curve for the next turns: for ink levels ink_now+1 .. ink_now+4, the best card
         # that costs exactly that (or shift into what we have) is "needed"
@@ -890,8 +954,10 @@ class GreedyPolicy:
 
         def keep_value(u):
             d = D(u)
-            v = char_value_static(d)
-            if d.song and "song_ink" in self.feat:
+            v = ink_card_value(d) if v2 else char_value_static(d)
+            if v2 and not (W.get("er_plan") and W.get("er_seat") == p):   # the Leviathan plan has its own keep_bonus
+                v += combo_keep_bonus(g, p, u, hand) * W.get("combo_ink_w", 1.0)
+            elif d.song and "song_ink" in self.feat:
                 v = 2.4 + 0.3 * d.cost   # songs are usually played for free by a singer
             if u in needed:
                 v += 4
@@ -901,7 +967,7 @@ class GreedyPolicy:
                 # a card we can't cast for several turns is worth less than a play for this turn or the next
                 # (songs are often sung for free, so only count their ink cost for big songs)
                 ink_after = ink_now + 1
-                if not (d.song and d.cost <= 4):
+                if not (d.song and (d.cost <= 4 or (v2 and d.sing_together))):   # v2: Sing Together songs too
                     v -= W.get("ink_far", 0.8) * min(6, max(0, d.cost - ink_after - 1))
                 dup = sum(1 for h in hand if D(h).id == d.id)
                 v -= 0.6 * (dup - 1)
@@ -992,7 +1058,10 @@ class GreedyPolicy:
             return max(options, key=lambda u: g.c(u).d.cost)
         if kind == "discard_own" and "choice_v2" in self.feat:
             hand = g.players[p].hand
-            kv = self.keep_values(g, p, list(hand), len(g.players[p].inkwell))
+            # ink_v2 values (actions and songs worth a card of their cost, combo pieces kept with their partners),
+            # except for the Leviathan plan, which wants actions in the discard (leviathan.discard_bonus)
+            er = W.get("er_plan") and W.get("er_seat") == p
+            kv = self.keep_values(g, p, list(hand), len(g.players[p].inkwell), v2=not er)
             circle = any(g.c(u).def_id == CIRCLE for u in hand)
 
             def disc_val(u):
@@ -1556,7 +1625,7 @@ class HumanPolicy(GreedyPolicy):
     step. Inking and mulligans are GreedyPolicy's (which use the human ink model). temp > 0 samples from
     P_human ** (1 / temp) instead of taking the top move, for varied self-play games.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
-    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy2.json", temp=0.0, **kw):
+    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, **kw):
         super().__init__(seed, w, feat)
         self.net_file = _net_path(net_file)
         self.temp = temp

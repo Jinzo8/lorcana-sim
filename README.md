@@ -424,7 +424,7 @@ Findings and the proposed plan: https://claude.ai/artifact/JNifypH1EJbVNFkNmMPKA
   rollout's turn ends. 49.5% ± 1.4 vs the old charge (400 paired games): no loss, fixes a visible misplay.
 - Human-play prior at half weight: with the v1 human net, `human_prior` 1.0 scored 51.5% ± 2.8 vs 2.0 (400 paired
   games) and fixed the Mickey line. Main has since moved to the v2 net with `human_cap` 1.0 at `human_prior` 2.0,
-  which still flips the Mickey line (`tests/test_exam.py`, xfail), so 2.0 stays the default until 1.0 is re-tested on v2.
+  which still flips the Mickey line (`tests/test_exam.py`, xfail), so 2.0 stays the default: 1.0 on the v2 net scored 49.2% ± 2.0 (400 paired games), no gain.
 
 ## Human move model v2 (2026-12-09)
 
@@ -441,3 +441,14 @@ positions, with no loss of strength (50.7% ± 2.6 over 720 paired games vs the v
 (`--qmix`), playout cap randomization (`--full-iters`, `--full-frac`), root noise (`--dirichlet`), a sequential gate
 (`--gate-sprt 0,3`) and Optimus as the benchmark (`--bench-vs optimus`). Runs 1-2 are unchanged. Plan, offline check
 and the run 3 command: [results/az-run3/PLAN.md](results/az-run3/PLAN.md).
+
+## Actions, songs and combo pieces (2026-12-09, default on)
+
+When choosing what to ink or discard, the AI valued every action, song and item at 1 + 0.3 x cost against about
+1.6 + 1.0 x cost for a character, so removal, card draw, songs and combo pieces went into the inkwell first. Now
+(`ink_v2` in `lorcana/ai.py`): non-characters are valued like a character of their cost; combo pieces get a soft
+bonus while a partner is in hand or play, split across copies (never a ban); the human-trained value net
+(`results/baseline/value.json`, weight `ink_vnet`) scores each ink; Sing Together songs aren't priced as hard casts. Same 144 deals: Circle of
+Life inked 35 → 13 times and cast 25 → 40; Strength of a Raging Fire inked 9 → 2. Head-to-head vs the old AI: 49.7% ± 2.6 over 576 paired games (same strength, better card use).
+`python tools/card_fate.py CONFIG` counts what happens to each card. Details: [results/action-ink/FINDINGS.md](results/action-ink/FINDINGS.md).
+Old AI: `{"kw": {"feat": ["no_ink_v2"]}}`.

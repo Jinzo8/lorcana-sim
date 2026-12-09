@@ -250,6 +250,41 @@ for _a, _c in ALIASES.items():
     CARDS.setdefault(_a, CARDS[_c])
 
 
+LEGACY = set()   # ids of sets 1-8 cards loaded from legacy_cards.json (not Core; abilities only as the generic parser reads them)
+
+
+def _load_legacy():
+    """Sets 1-8 cards that Core never reprinted (lorcana/data/legacy_cards.json, tools/build_card_db.py --legacy):
+    real stats and generic abilities, so older-season duels.ink replays rebuild without stand-ins. No deck uses them,
+    and an id the sim already knows is never replaced."""
+    path = os.path.join(os.path.dirname(__file__), "data", "legacy_cards.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        raw = json.load(f)
+    db = raw["cards"]
+    by_name = {d.full_name.lower(): cid for cid, d in CARDS.items()}
+    for old, full in raw.get("reprints", {}).items():   # old printings of cards Core reprinted
+        cid = by_name.get(full.lower())
+        if cid is not None and old not in CARDS:
+            CARDS[old] = CARDS[cid]
+            ALIASES[old] = cid
+    for e in db:
+        if e["id"] in CARDS:
+            continue
+        d = _from_db(e)
+        CARDS[d.id] = d
+        LEGACY.add(d.id)
+        for i in e["alt"]:
+            if i not in CARDS:
+                CARDS[i] = d
+                ALIASES[i] = d.id
+                LEGACY.add(i)
+
+
+_load_legacy()
+
+
 def canon(id):
     return ALIASES.get(id, id)
 
