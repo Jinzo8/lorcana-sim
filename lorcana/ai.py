@@ -1837,7 +1837,7 @@ class LookaheadPolicy(GreedyPolicy):
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=2, close=3.0, ink_search=True, mull="duels-hand", duels_lam=0.5,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
-                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01, mull_temp=1.0,
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01, mull_temp=1.0, ink_when=0.0, ink_when_cap=1.0, play_first=False, quest_home=0.0, quest_home_cap=2.0,
                  opp_model=True, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=("sing", "shift"), endgame_turns=1, lethal_defense=True, feat=(),
                  endgame_budget=48, beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
@@ -1976,6 +1976,15 @@ class LookaheadPolicy(GreedyPolicy):
         self.duels_lam = duels_lam   # weight of duels.ink card preferences in the "duels-hand" mulligan
         self.mull = mull   # "duels-hand" (default: whole hands, learned model + duels.ink) | "duels" (per card) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
         self.mull = mull   # "duels" (real players, duels.ink; default) | "blend" (learned model + duels.ink panel prior) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
+        # ink_when (2026-12-09, opt-in): nudge the ink-or-not choice toward how often people ink with this inkwell and
+        # hand (lorcana/ink_when.py): ink_when x close x (log P - log P(people's usual choice)), at most
+        # ink_when_cap x close. play_first: play a card before a challenge when the search rates it within `close`
+        # and the order changes nothing (sanity.play_before_challenge), as people do
+        self.ink_when, self.ink_when_cap, self.play_first = ink_when, ink_when_cap, play_first
+        # quest_home: quest moves nudged by how often people quest with that character there (lorcana/quest_home.py),
+        # quest_home x close x (log P - log P(usual choice)), at most quest_home_cap x close
+        self.quest_home, self.quest_home_cap = quest_home, quest_home_cap
+        self._hand0 = (None, -1, 0)
         self.mull_temp = mull_temp   # mull="human": 1 = sample like players, < 1 sharper, 0 = keep if players keep half the time
         self.extra_turns = extra_turns
         self.top_k = top_k
@@ -2024,6 +2033,8 @@ class LookaheadPolicy(GreedyPolicy):
     def _choose_action(self, g, p, actions):
         if self.simulating:
             return GreedyPolicy._choose_action(self, g, p, actions)
+        if self._hand0[:2] != (p, g.turn):
+            self._hand0 = (p, g.turn, len(g.players[p].hand))   # hand at our first decision of the turn (ink_when)
         if self.hard:
             # hard rules (lorcana/hardrules.py): take on-board lethal; stop the opponent's lethal with challenges
             from .hardrules import hard_rule
@@ -2179,6 +2190,16 @@ class LookaheadPolicy(GreedyPolicy):
                     if self.human_cap is not None:
                         b = max(b, -self.human_cap * close)
                     totals[k] = [x + b for x in totals[k]]
+        if self.quest_home:
+            from .quest_home import quest_p_sim, nudge
+            unit = self.close / (4.0 * self._wp) if self._wp else self.close
+            for k in totals:
+                if top[k][0] == "quest":
+                    try:
+                        b = nudge(quest_p_sim(g, p, top[k][1]), self.quest_home, unit, self.quest_home_cap)
+                    except Exception:
+                        b = 0.0
+                    totals[k] = [x + b for x in totals[k]]
         pens = self._futile_pens(g, p, top)
         mean = lambda k: sum(totals[k]) / len(totals[k]) - pens.get(k, 0.0)
         order = sorted(totals, key=mean, reverse=True)
@@ -2205,6 +2226,14 @@ class LookaheadPolicy(GreedyPolicy):
             outs = {k: sum(self._outs_score(g, p, top[k], seeds[s] if self.crn else None) for s in range(n_s))
                     for k in order}
             return top[max(order, key=lambda k: outs[k])]
+        if self.play_first and top[order[0]][0] == "challenge":
+            from .sanity import play_before_challenge
+            m0 = mean(order[0])
+            pos = {a: k for k, a in enumerate(top) if k in totals}
+            b = play_before_challenge(g, p, top[order[0]], [top[k] for k in order],
+                                      lambda a: mean(pos[a]) >= m0 - close)
+            if b is not None:
+                return b
         return top[order[0]]
 
     def _human_logp(self, g, p, acts):
@@ -2277,6 +2306,17 @@ class LookaheadPolicy(GreedyPolicy):
     NOINK = ("noink",)   # search candidate: don't ink this turn
     NOINK_FROM = 4       # skipping the ink is a candidate from this many cards in the inkwell
 
+    def _ink_when_nudge(self, g, p):
+        """(nudge for inking, nudge for not inking) this turn, from how often people ink (lorcana/ink_when.py)."""
+        import math
+        from .ink_when import p_ink
+        hand0 = self._hand0[2] if self._hand0[:2] == (p, g.turn) else len(g.players[p].hand)
+        pi = min(0.99, max(0.01, p_ink(len(g.players[p].inkwell), hand0)))
+        close = self.close / (4.0 * self._wp) if self._wp else self.close
+        top = math.log(max(pi, 1 - pi))
+        f = lambda x: max(self.ink_when * close * (x - top), -self.ink_when_cap * close)
+        return f(math.log(pi)), f(math.log(1 - pi))
+
     def search_ink(self, g, p, inks, actions):
         """Pick the ink card, or no ink this turn, by simulation: do it, finish the turn greedily, let the
         opponent reply. Candidates: the heuristic's card, the 3 cheapest-to-lose others, and (from NOINK_FROM
@@ -2290,8 +2330,11 @@ class LookaheadPolicy(GreedyPolicy):
             return pick
         seeds = [self.rng.random() for _ in range(self.samples)]
         best, best_v = heur, -1e18
+        nudge = self._ink_when_nudge(g, p) if (self.ink_when and skip_ok) else None
         for a in cands:
             v = sum(self.rollout(g, p, a, s) for s in seeds) / len(seeds)
+            if nudge:
+                v += nudge[1] if a == self.NOINK else nudge[0]
             if v > best_v + (0 if a != heur else -1e-9):
                 best, best_v = a, v
         if best == self.NOINK:

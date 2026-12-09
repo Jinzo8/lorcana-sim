@@ -306,3 +306,40 @@ def challenge_first(g, p, a, actions):
         return best
     except Exception:
         return None
+
+
+def _sig(h):
+    """What a turn's moves leave behind, for comparing two orders of the same moves."""
+    out = []
+    for q in h.players:
+        out.append((q.lore, len(q.hand), len(q.discard), len(q.inkwell), h.ink_available(h.players.index(q)),
+                    tuple(sorted((h.c(u).def_id, h.c(u).damage, h.c(u).exerted) for u in q.play))))
+    return tuple(out), h.ended, h.winner
+
+
+def order_free(g, p, first, second):
+    """True when doing `first` then `second` leaves exactly the same position as the other order (lore, hands,
+    discards, ink, every card in play with its damage and exerted state), on copies with the same dice."""
+    a, b = _seq(g, p, first, second), _seq(g, p, second, first)
+    if a is None or b is None:
+        return False
+    # both moves must have happened in both orders
+    if g.c(second[1]).zone == "hand" and (a.c(second[1]).zone == "hand" or b.c(second[1]).zone == "hand"):
+        return False
+    return _sig(a) == _sig(b)
+
+
+def play_before_challenge(g, p, a, actions, close_enough):
+    """People play their cards first and challenge after (78% of S14 turns with both). When the search picked a
+    challenge, return a play the search rates within its margin of it (close_enough(play) is True) and whose order
+    with the challenge changes nothing (order_free), so the AI plays first; else None (2026-12-09, opt-in)."""
+    try:
+        if a[0] != "challenge":
+            return None
+        plays = [b for b in actions if b[0] == "play" and close_enough(b)]
+        for b in plays:
+            if order_free(g, p, b, a):
+                return b
+    except Exception:
+        return None
+    return None

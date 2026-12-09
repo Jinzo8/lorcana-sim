@@ -57,5 +57,70 @@ def test_megatron_human_bias_off_by_default_and_bounded():
     pol = MCTSPolicy(1, human_prior=2.0)
     hb = pol._human_bias(g, g.active, acts)
     assert all(-pol.eps - 1e-9 <= b <= 0.0 for b in hb)
-    assert all(b == 0.0 for a, b in zip(acts, hb) if a[0] == "ink")
     assert any(b < 0 for b in hb)
+
+
+def test_ink_when_table():
+    from lorcana.ink_when import p_ink
+    assert p_ink(3, 6) > 0.85 and p_ink(8, 1) < 0.2      # early with a full hand: ink; late with 1 card: keep it
+    assert p_ink(7, 4) > p_ink(7, 2)
+
+
+def test_megatron_ink_nudge_follows_people():
+    """With the human prior, ink moves are nudged by how often people ink (no longer always 0)."""
+    from lorcana.ink_when import p_ink
+    g = Game([DECKS["circle-of-life-worlds"], DECKS["amber-steel-worlds"]], [GreedyPolicy(1), GreedyPolicy(2)],
+             seed=7, first=0)
+    g.setup()
+    g.begin_turn()
+    acts = g.legal_actions()
+    pol = MCTSPolicy(1, human_prior=2.0)
+    p = g.active
+    pl = g.players[p]
+    hb = pol._human_bias(g, p, acts)
+    ink_b = [b for a, b in zip(acts, hb) if a[0] == "ink"]
+    end_b = [b for a, b in zip(acts, hb) if a[0] == "end"]
+    assert p_ink(len(pl.inkwell), len(pl.hand)) > 0.5
+    assert all(b == 0.0 for b in ink_b) and end_b and end_b[0] < 0
+
+
+def test_order_free_and_play_first():
+    from lorcana.sanity import order_free, play_before_challenge
+    g = Game([DECKS["amber-steel-worlds"], DECKS["detectives-worlds"]], [GreedyPolicy(1), GreedyPolicy(2)],
+             seed=11, first=0)
+    g.setup()
+    found = False
+    for _ in range(14):
+        g.begin_turn()
+        acts = g.legal_actions()
+        inks = [a for a in acts if a[0] == "ink"]
+        if inks:
+            g.do(inks[0])
+            acts = g.legal_actions()
+        chals = [a for a in acts if a[0] == "challenge"]
+        plays = [a for a in acts if a[0] == "play"]
+        if chals and plays:
+            b = play_before_challenge(g, g.active, chals[0], acts, lambda a: True)
+            if b is not None:
+                assert b[0] == "play" and order_free(g, g.active, b, chals[0])
+                found = True
+                break
+        for a in plays[:2]:
+            if a in g.legal_actions():
+                g.do(a)
+        g.end_turn()
+        if g.ended:
+            break
+    assert play_before_challenge(g, 0, ("end",), [], lambda a: True) is None
+
+
+def test_quest_home_model_and_nudge():
+    from lorcana.quest_home import features, p_quest, nudge
+    me = {"lore": 2, "strength": 2, "willpower": 3, "damage": 0, "evasive": False, "bodyguard": False}
+    weak = dict(me, lore=1)
+    opp = [{"lore": 1, "strength": 4, "willpower": 4, "damage": 0, "evasive": False, "bodyguard": False,
+            "exerted": False, "alert": False}]
+    hi = p_quest(features(me, 2, [], 5, 5, 5))
+    lo = p_quest(features(weak, 2, opp * 3, 5, 5, 5))
+    assert 0 < lo < hi < 1
+    assert nudge(0.8, 4, 1.0, 2) == 0.0 and -2.0 <= nudge(0.2, 4, 1.0, 2) < 0
