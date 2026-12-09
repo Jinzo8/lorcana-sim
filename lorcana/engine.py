@@ -135,6 +135,7 @@ class Game:
         self.banish_info = None     # (uid, cards under it, its strength, exerted character there) of the last banish
         self.locks = ()             # (locked player, until start of this player's turn, what) e.g. "items"
         self.drop_used = 0          # ink drops used by the last payment ("if you removed an ink drop to play")
+        self.defer = None           # while a batch is banished: [(owner, banish_info, callback)] its triggers wait on
         uid = 0
         for p, deck in enumerate(decks):
             for def_id in deck:
@@ -179,6 +180,7 @@ class Game:
         g.logging = False
         g.log_lines = []
         g.track = None
+        g.defer = None     # a lookahead copy taken mid-batch resolves its own banishes at once
         return g
 
     @property
@@ -303,7 +305,11 @@ class Game:
             # "when this character leaves play": banished, returned to hand, put into a deck or an inkwell
             a = _G.abil(c.def_id)
             if a is not None and "leaves_play" in a.by_trigger:
-                _G.fire(self, uid, "leaves_play", {"controller": c.owner})
+                fn = lambda: _G.fire(self, uid, "leaves_play", {"controller": c.owner})
+                if self.defer is not None:
+                    self.defer.append((c.owner, self.banish_info, fn))
+                else:
+                    fn()
 
     def draw(self, p, n=1):
         pl = self.players[p]
@@ -378,14 +384,24 @@ class Game:
         """Banish several cards in one event ("banish all ...", "any number of chosen ..."): a card that triggers on
         your characters being banished sees every one of them, also when it is banished in the same event."""
         uids = [u for u in uids]
-        before = self.banish_batch
+        before, before_defer = self.banish_batch, self.defer
         self.banish_batch = tuple(uids)
+        self.defer = []
         try:
             for u in uids:
                 if self.cards[u].zone == "play":
                     self.banish(u)
+            queued = self.defer
+            self.defer = before_defer
+            # CR 1.8.2: the triggered abilities wait until every card of the event is gone; the active player's
+            # cards' abilities resolve first (CR 7.4.3, simplified: by the banished card's owner)
+            a = self.active
+            for owner, info, fn in sorted(queued, key=lambda x: x[0] != a):
+                self.banish_info = info
+                fn()
         finally:
             self.banish_batch = before
+            self.defer = before_defer
 
     def banish(self, uid):
         c = self.c(uid)
@@ -413,6 +429,14 @@ class Game:
         if c.d.type == "character":
             self.banished_turn += 1
             self.banished_ids = self.banished_ids + (c.def_id,)
+        if self.defer is not None:
+            self.defer.append((c.owner, self.banish_info, lambda: self._banished_triggers(uid, was_at)))
+        else:
+            self._banished_triggers(uid, was_at)
+
+    def _banished_triggers(self, uid, was_at):
+        """Abilities that trigger on uid being banished (it is in the discard now)."""
+        c = self.cr(uid)
         if not c.d.handwritten:
             on_banished = _G.on_banished
             ctx = self.challenge_ctx
@@ -484,13 +508,17 @@ class Game:
                 if self.players[p].lore >= WIN_LORE and not self.ended:
                     self.end_game(p)
             aura = self.aura_ids
+            doomed = []
             for uid in self.players[0].play + self.players[1].play:
                 c = self.cards[uid]
                 if c.damage == 0 and not aura and not c.mods and not c.tmp and c.d.willpower > 0:
                     continue   # fast path: willpower can only be its printed value or more here
                 if c.d.type in ("character", "location") and c.damage >= self.willpower(uid):
-                    self.banish(uid)
-                    changed = True
+                    doomed.append(uid)
+            if doomed:
+                # CR 1.8.4: everything one check finds is banished at once; triggered abilities wait (CR 1.8.2)
+                self.banish_together(doomed)
+                changed = True
 
     def end_game(self, winner):
         self.winner = winner

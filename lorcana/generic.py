@@ -519,7 +519,10 @@ def _effect(g, src, p, e, ctx):
         g.banish_together(targets)
         ctx["prev"] = targets
     elif k == "bounce":
-        targets = _targets(g, p, e[1], src, ctx, "bounce")
+        # "return chosen character of yours to your hand" saves your own character: a choice of its own kind,
+        # so the AIs don't treat it as removal aimed at the opponent (Olaf - Helping Hand)
+        kind = "bounce_own" if e[1].get("side") == "own" else "bounce"
+        targets = _targets(g, p, e[1], src, ctx, kind)
         ctx["did"] = bool(targets)
         for u in targets:
             _leave_play(g, u, "hand")
@@ -804,7 +807,8 @@ def on_banished(g, uid, in_challenge, by=None):
             if cc is not None and cc[1] == uid:
                 for ab in a.by_trigger.get("banished_challenged", ()):
                     run(g, uid, ab, {"controller": c.owner})
-    if in_challenge and by is not None and g.cr(by).zone == "play":
+    # the challenger still "banishes another character" when it is banished by the same damage
+    if in_challenge and by is not None and (g.cr(by).zone == "play" or by in g.banish_batch):
         fire(g, by, "banishes", {"prev": [uid]})
         _fire_others(g, g.cr(by).owner, "your_banishes", by, {"prev": [uid]}, _cls_ok(g, by))
     if c.d.type == "character":
@@ -833,10 +837,10 @@ def your_banished(g, uid):
             for ab in a2.by_trigger.get("your_banished", ()):
                 run(g, u, ab, {"prev": [uid]})
     # an ability that triggers as its card leaves play sees its own event: "whenever one of your characters is
-    # banished" (not "other") triggers for the card itself, and for the characters banished in the same event
-    # after it (Belle - Snowfield Strategist under The Leviathan); the ones before it found it in play
+    # banished" (not "other") triggers for the card itself, and for the other characters banished in the same
+    # event (Belle - Snowfield Strategist under The Leviathan); those still in play were covered above
     batch = getattr(g, "banish_batch", ())
-    gone = [x for x in batch[:batch.index(uid)] if x != uid] if uid in batch else []
+    gone = [x for x in batch if x != uid] if uid in batch else []
     for u in [uid] + gone:
         x = g.cr(u)
         if x.owner != c.owner or x.zone == "play":
