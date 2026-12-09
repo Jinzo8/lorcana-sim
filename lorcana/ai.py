@@ -467,9 +467,13 @@ def evaluate(g, p, mover=None):
         s += W["combo_value"] * potential(g, p, char_value)
     if W.get("er_plan") and W.get("er_seat") in (p, o):
         # Emerald/Ruby Leviathan plan: the discard pile is the engine's fuel (lorcana/leviathan.py)
-        from .leviathan import fuel
+        from .leviathan import fuel, clock_scale
         seat = W["er_seat"]
-        s += (1.0 if seat == p else -opp_mult) * W["er_plan"] * fuel(g, seat)
+        f = fuel(g, seat)
+        if W.get("er_clock", 3.0):
+            # the plan only counts while there is time for it (er_clock=0 turns this off)
+            f *= clock_scale(g, seat, W.get("er_clock", 3.0))
+        s += (1.0 if seat == p else -opp_mult) * W["er_plan"] * f
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
                              - stone_by_day_penalty(g, p) + opp_mult * stone_by_day_penalty(g, o))

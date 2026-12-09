@@ -157,9 +157,10 @@ class Game:
         self.aura_ids = frozenset(c.def_id for c in self.cards.values() if has_aura(c.def_id))
         self.ev_ids = frozenset(c.def_id for c in self.cards.values() if has_ev(c.def_id))
 
-    def log(self, msg):
+    def log(self, msg, p=None):
+        """p: the player the line is about, when it is not the active player (e.g. mulligans before turn 1)."""
         if self.logging:
-            self.log_lines.append(f"T{self.turn} P{self.active}: {msg}")
+            self.log_lines.append(f"T{self.turn} P{self.active if p is None else p}: {msg}")
 
     def clone(self):
         """Fast structural copy (much cheaper than deepcopy)."""
@@ -217,7 +218,22 @@ class Game:
         """Ask player p's policy to make a choice. Returns an element of options (or None if allowed)."""
         if not options and not info.get("allow_none", True):
             return None
-        return self.policies[p].choose(self, p, kind, options, info)
+        pick = self.policies[p].choose(self, p, kind, options, info)
+        if self.logging:
+            self._log_pick(p, kind, pick)
+        return pick
+
+    def _log_pick(self, p, kind, pick):
+        """Log which card(s) a choice picked, so effect lines show their targets."""
+        if kind == "choose_mode" and isinstance(pick, int):
+            self.log(f"    P{p} chooses mode {pick + 1}")
+            return
+        picks = pick if isinstance(pick, (list, tuple)) else [pick]
+        if not picks or any(isinstance(x, bool) or not isinstance(x, int) or x not in self.cards for x in picks):
+            return
+        names = ", ".join(self.name(x) + ("" if self.cards[x].owner == p else f" (P{self.cards[x].owner}'s)")
+                          for x in picks)
+        self.log(f"    P{p} picks {names} [{kind}]")
 
     def decide(self, p, kind, default, **info):
         """A yes/no the sim answers with a fixed rule (default), e.g. the opponent's side of Hades' deal. A policy
@@ -541,7 +557,7 @@ class Game:
                     pl.deck.append(u)
                 self.draw(p, len(back))
                 self.rng.shuffle(pl.deck)
-            self.log(f"P{p} mulligans {len(back)}")
+            self.log(f"P{p} mulligans {len(back)}", p)
             pl.mulligan_n = len(back)
             self.opening[p] = {"dealt": [self.c(u).def_id for u in dealt],
                                "bottomed": [self.c(u).def_id for u in back],
