@@ -240,10 +240,19 @@ def cost_modifier(g, p, uid):
     return 0
 
 
-def prevent_damage(g, uid):
+def prevent_take(g, uid):
+    """'Would take damage' replacements, which also cover damage put on or moved to a character
+    (CR 1.9.1.5: a character takes damage whenever damage is dealt to, put on, or moved to it)."""
     c = g.c(uid)
     if c.def_id == "11-195" and g.active != c.owner and "extra_layers" not in c.used:  # Lilo - Bundled Up
         c.used.add("extra_layers")
+        return True
+    return False
+
+
+def prevent_damage(g, uid):
+    c = g.c(uid)
+    if prevent_take(g, uid):
         return True
     if c.tmp.get("shield"):          # 'the next time they would be dealt damage, they take no damage'
         c.tmp["shield"] = 0
@@ -353,8 +362,16 @@ def on_play(g, uid, shifted=False):
     elif did == "10-207":   # The Horseman Strikes!
         g.draw(p)
         banish_chosen(g, p, lambda u: has_evasive(g, u), may=True)
-    elif did == "10-137":   # Judy On the Case: HIDDEN CLUES (items) - no items in supported decks
-        pass
+    elif did == "10-137":   # Judy On the Case: HIDDEN CLUES - another Detective: chosen item into its player's inkwell
+        if _others_with_class(g, p, "Detective", exclude=uid):
+            items = [u for q in (p, o) for u in g.players[q].play if g.c(u).d.type == "item"]
+            if items:
+                pick = g.ask(p, "debuff", items, may=True)
+                if pick is not None:
+                    G._leave_play(g, pick, "inkwell")
+                    g.move(pick, "inkwell")
+                    g.c(pick).exerted = True
+                    g.log(f"  puts {g.name(pick)} into P{g.c(pick).owner}'s inkwell")
     elif did == "9-174":    # Lilo Best Explorer Ever: other characters gain Challenger +2 this turn
         for u in g.chars(p):
             if u != uid:
@@ -387,8 +404,14 @@ def on_play(g, uid, shifted=False):
         look_and_take(g, p, 5, lambda cc: cc.d.type == "character", max_take=2)
 
     # ---- Emerald/Amber "Circle of Life" (Worlds 2026 #1)
-    elif did == "13-85":    # Aladdin Doing His Part: CLEAR IT OUT (items) - no items in supported decks
-        pass
+    elif did == "13-85":    # Aladdin Doing His Part: CLEAR IT OUT - may pay 1 to banish chosen item
+        items = [u for q in (p, o) for u in g.players[q].play if g.c(u).d.type == "item"]
+        if items and g.ink_available(p) >= 1:
+            pick = g.ask(p, "debuff", items, may=True)
+            if pick is not None:
+                g.pay_ink(p, 1)
+                g.log(f"  pays 1 to banish {g.name(pick)}")
+                g.banish(pick)
     elif did == "12-79":    # Lenny: TAKE A GOOD LOOK - opponent reveals hand, discard an action of your choice
         opts = [u for u in g.players[o].hand if g.c(u).d.type == "action"]
         g.players[o].known_hand.update(g.players[o].hand)   # hand revealed
@@ -425,9 +448,7 @@ def on_play(g, uid, shifted=False):
             if pick is not None:
                 pc = g.c(pick)
                 g.log(f"  shuffles {g.name(pick)} into P{o}'s deck")
-                for x in pc.under:
-                    g.move(x, "discard")
-                pc.under = []
+                G._leave_play(g, pick, "deck")     # the whole stack goes into the deck (CR 5.1.1.7)
                 g.move(pick, "deck")
                 g.rng.shuffle(g.players[o].deck)
                 _play_from_discard(g, o)
@@ -441,10 +462,7 @@ def on_play(g, uid, shifted=False):
             if pick is not None:
                 disc = g.ask(p, "discard_own", list(pl.hand), may=False) or pl.hand[0]
                 g.move(disc, "discard")
-                tc = g.c(pick)
-                for x in tc.under:
-                    g.move(x, "discard")
-                tc.under = []
+                G._leave_play(g, pick, "hand")     # the whole stack returns to hand (CR 5.1.1.7)
                 g.move(pick, "hand")
                 g.log(f"  discards {g.name(disc)}, returns {g.name(pick)} to hand")
     elif did == "9-73":     # Prince Phillip: SWIFT AND SURE
@@ -479,10 +497,12 @@ def replay_song_from_discard(g, p, u):
     pl.discard.remove(u)
     g.c(u).zone = "resolving"
     g.log(f"  plays {g.name(u)} from discard for free")
+    g._count_play(p, g.c(u).d)    # it is played: "whenever you play an action/song" triggers see it
     on_play(g, u)
     g.put_bottom(p, [u])
     after_song(g, u)
     on_action_played(g, p)
+    G.after_play_any(g, u)
 
 
 def on_action_played(g, p):
@@ -655,7 +675,7 @@ def use_ability(g, act):
     if name == "loose_change":
         c.exerted = True
         pl.discounts.append(1)
-        g.log(f"{g.name(uid)}: LOOSE CHANGE")
+        g.log(f"{g.name(uid)}: {'GOOD DOG' if c.def_id == '9-21' else 'LOOSE CHANGE'}")
     elif name == "discipline_and_strength":
         t = act[3]
         c.exerted = True

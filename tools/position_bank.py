@@ -142,6 +142,11 @@ def score_one(args):
     cfg = h2h_all.config(cfg_s)
     pol = h2h_all.make(cfg, 1000 + k)   # same seed for every config: differences come from the AI, not the dice
     g = pickle.loads(pos["snap"])
+    for pl in g.players:   # banks saved before newer PlayerState fields: fill them with their defaults
+        for f, v in (("revealed_ink", None), ("ink_log", []), ("skipped_ink_last", False),
+                     ("mulligan_n", 0), ("turn_stats", [])):
+            if not hasattr(pl, f):
+                setattr(pl, f, set(pl.inkwell) if f == "revealed_ink" else type(v)(v))
     g.policies = [pol, pol]
     choice = pol.choose_action(g, pos["p"], list(pos["actions"]))
     vals = pos["values"]

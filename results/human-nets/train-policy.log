@@ -1,0 +1,10 @@
+﻿policy: 90285 training decisions, 7409 held out
+  epoch 1: train top-1 0.451, held-out top-1 0.436, top-3 0.774
+  epoch 2: train top-1 0.451, held-out top-1 0.440, top-3 0.777
+  epoch 3: train top-1 0.454, held-out top-1 0.439, top-3 0.775
+  epoch 4: train top-1 0.449, held-out top-1 0.429, top-3 0.774
+  epoch 5: train top-1 0.455, held-out top-1 0.434, top-3 0.773
+  epoch 6: train top-1 0.451, held-out top-1 0.436, top-3 0.777
+  epoch 7: train top-1 0.453, held-out top-1 0.436, top-3 0.777
+  epoch 8: train top-1 0.451, held-out top-1 0.437, top-3 0.775
+saved C:\Users\letha\lorcana overlay\human-nets\policy.json

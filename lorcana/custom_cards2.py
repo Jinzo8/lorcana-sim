@@ -92,7 +92,7 @@ def _sudden_scare(g, s, p, ctx):
         return
     o = g.cr(t).owner
     from .generic import _leave_play
-    _leave_play(g, t)
+    _leave_play(g, t, "inkwell", exerted=False)
     to_ink(g, t, exerted=False)
     ink_top(g, o, exerted=False)
 
@@ -102,7 +102,7 @@ def _spooky_sight(g, s, p, ctx):
     from .generic import _leave_play
     for u in g.all_chars():
         if g.cr(u).d.cost <= 3:
-            _leave_play(g, u)
+            _leave_play(g, u, "inkwell")
             to_ink(g, u)
 
 

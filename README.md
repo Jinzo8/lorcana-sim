@@ -389,3 +389,11 @@ python tools/deck_tune.py --deck porfiry --rounds 5                   # P8: card
 python tools/human_model.py                                           # P12, after playing with the overlay
 python match.py --pairs porfiry:amber-steel-worlds --matches 20 --swiss --out results/bo3/swiss.jsonl   # P10
 ```
+
+## Beyond the human baseline, round 1 (2026-12-09): off by default
+
+Two options on top of the human-style AI (PR 76), each tested against it on every deck pairing:
+`human_k: 2` (the human policy net adds its top 2 moves to the search's candidates) scored 51.2% ± 1.6 over
+606 games, and `human_roll: 3` (rollout opponents reply like people, `HumanGreedy` in `lorcana/ai.py`) 51.3% ± 2.3
+over 536. Both about +1 point, neither a clear gain. `human_floor` clips the human prior (untested).
+Details: [results/strength/RESULTS.md](results/strength/RESULTS.md).

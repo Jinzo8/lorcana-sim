@@ -207,3 +207,79 @@ def test_sim_check_capture_gives_position_and_move(tmp_path):
     from lorcana import encode as E
     dense, sparse = E.encode(cap["game"], 0)
     assert len(dense) == E.N_DENSE
+
+
+def test_replay_moves_without_instance_ids_are_checked_by_card_id():
+    """duels.ink API replays name the card but not the instance: the check finds the copy itself."""
+    g = make_game(p0_play=[JUDY, JUDY], p1_play=[POOCH], p0_hand=[POOCH])
+    first = g.players[0].play[0]
+    g.c(first).exerted = True                # only the second Judy can quest
+    second = g.players[0].play[1]
+    before = export_state(g, 0)
+    h = g.clone()
+    h.do(("quest", second))
+    after = export_state(h, 0)
+    quest = {"kind": "quest", "seat": 0, "cards": [JUDY], "refs": [None], "names": ["Judy Hopps"]}
+    assert hg.sim_check(before, quest, after)[0] == "ok"
+    pooch = g.players[0].hand[0]
+    h = g.clone()
+    h.do(next(a for a in h.legal_actions() if a[0] == "play" and a[1] == pooch))
+    play = {"kind": "play", "seat": 0, "cards": [POOCH], "refs": [None], "names": ["Pooch"]}
+    assert hg.sim_check(before, play, export_state(h, 0))[0] == "ok"
+
+
+def test_moves_that_are_not_game_moves_or_name_no_card_are_skipped():
+    g = make_game(p0_play=[JUDY])
+    s = export_state(g, 0)
+    for a in ({"kind": "choose_starting_player", "seat": 0, "cards": [], "refs": []},
+              {"kind": "play", "seat": 0, "cards": [], "refs": []}):
+        assert hg.sim_check(s, a, s)[0] == "skipped"
+
+
+def test_a_choice_the_ai_would_make_differently_still_matches():
+    """Rivera Family Photo: the human mills 2 where the AI would gain 1 lore; the check tries the other mode."""
+    g = make_game(p0_play=["14-132"])
+    pl = g.players[0]
+    for _ in range(10):                                  # 10+ cards in discard: both modes do something
+        u = pl.deck.pop()
+        g.c(u).zone = "discard"
+        pl.discard.append(u)
+    photo = find(g, 0, "14-132")
+    act = next(a for a in g.legal_actions() if a[1] == photo and a[0] in ("ability", "gen_ability"))
+    probe = []
+    ai = hg._run_scripted(g, act, {}, probe)
+    other = next(h for h in (hg._run_scripted(g, act, {0: i}, []) for i in range(len(probe[0][1])))
+                 if h.players[0].lore != ai.players[0].lore)
+    before = export_state(g, 0)
+    before["players"][0]["deck"] = [g.c(u).def_id for u in pl.deck]   # our own deck order is known
+    after = export_state(other, 0)
+    move = {"kind": "ability", "seat": 0, "cards": ["14-132"], "refs": [None], "names": ["Rivera Family Photo"]}
+    status, detail, _ = hg.sim_check(before, move, after)
+    assert status == "ok", detail
+
+
+def test_hades_deal_answer_can_be_overridden():
+    """The opponent's side of Hades - Looking for a Deal is a fixed rule in the sim; the check may flip it."""
+    g = make_game(p0_hand=["10-56"], p1_play=[POOCH])
+    probe = []
+    hades = g.players[0].hand[0]
+    act = next(a for a in g.legal_actions() if a[0] == "play" and a[1] == hades)
+    hg._run_scripted(g, act, {}, probe)
+    kinds = [k for k, _ in probe]
+    assert "hades_tuck" in kinds
+    n = kinds.index("hades_tuck")
+    tucked = hg._run_scripted(g, act, {n: True}, [])
+    kept = hg._run_scripted(g, act, {n: False}, [])
+    assert len(tucked.players[1].play) == 0 and len(kept.players[1].play) == 1
+
+
+def test_granted_ability_logged_on_the_character_using_it():
+    """duels.ink logs Dumbo - Ninth Wonder's MAKING HISTORY on the Evasive character that exerts for it."""
+    g = make_game(p0_play=["9-45", "14-47"])
+    shadow = find(g, 0, "14-47")
+    runs = [hg._run_scripted(g, a, {}, [], {"14-47"}) for a in g.legal_actions()
+            if a[0] in ("ability", "gen_ability") and g.c(a[1]).def_id == "9-45"]
+    used = next(h for h in runs if h.c(shadow).exerted)      # MAKING HISTORY, not Dumbo's own BREAKING RECORDS
+    move = {"kind": "ability", "seat": 0, "cards": ["14-47"], "refs": [None], "names": ["Peter Pan's Shadow"]}
+    status, detail, _ = hg.sim_check(export_state(g, 0), move, export_state(used, 0))
+    assert status == "ok", detail

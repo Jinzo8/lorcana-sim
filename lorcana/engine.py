@@ -128,6 +128,7 @@ class Game:
         self.banished_turn = 0      # characters banished this turn (card conditions)
         self.banished_ids = ()
         self.challenge_ctx = None   # (attacker, defender) while a challenge resolves
+        self.banish_batch = ()      # cards banished in the same event as the one being banished (banish_together)
         self.singers = ()           # characters singing the song that is resolving
         self.left_discard_turn = 0  # cards that left a discard this turn
         self.turn_fx = ()           # (player, effect) for 'for the rest of this turn' effects of actions
@@ -215,6 +216,12 @@ class Game:
         if not options and not info.get("allow_none", True):
             return None
         return self.policies[p].choose(self, p, kind, options, info)
+
+    def decide(self, p, kind, default, **info):
+        """A yes/no the sim answers with a fixed rule (default), e.g. the opponent's side of Hades' deal. A policy
+        with a decide() method may answer it instead (the human-game check tries the other answer)."""
+        f = getattr(self.policies[p], "decide", None)
+        return default if f is None else f(self, p, kind, default, info)
 
     def chars(self, p):
         cards = self.cards
@@ -362,6 +369,19 @@ class Game:
         if (p, "got_drop") not in self.turn_fx:
             self.turn_fx = self.turn_fx + ((p, "got_drop"),)
 
+    def banish_together(self, uids):
+        """Banish several cards in one event ("banish all ...", "any number of chosen ..."): a card that triggers on
+        your characters being banished sees every one of them, also when it is banished in the same event."""
+        uids = [u for u in uids]
+        before = self.banish_batch
+        self.banish_batch = tuple(uids)
+        try:
+            for u in uids:
+                if self.cards[u].zone == "play":
+                    self.banish(u)
+        finally:
+            self.banish_batch = before
+
     def banish(self, uid):
         c = self.c(uid)
         if c.zone != "play":
@@ -398,6 +418,8 @@ class Game:
             on_banished = _G.on_banished
             ctx = self.challenge_ctx
             on_banished(self, uid, True, ctx[1] if uid == ctx[0] else ctx[0])
+        elif c.d.type == "character":
+            _G.your_banished(self, uid)   # Belle - Snowfield Strategist & co. see hand-written characters too
         if self.ev_ids:
             emit = _G.emit
             ctx = self.challenge_ctx
@@ -426,9 +448,12 @@ class Game:
         return amount
 
     def put_damage(self, uid, n):
-        """Put damage counters (not "dealt": Resist and damage prevention don't apply)."""
+        """Put or move damage counters (not "dealt": Resist and "dealt damage" shields don't apply, but the
+        character still takes the damage, so "would take damage" replacements like Lilo - Bundled Up do)."""
         c = self.c(uid)
         if c.zone == "play" and n > 0:
+            if _A.prevent_take(self, uid):
+                return
             c.damage += n
 
     def heal(self, uid, n):

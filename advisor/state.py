@@ -23,12 +23,16 @@ needs to know about duels.ink. Format (fields marked ? are optional):
      "play": [{"id": "14-206", "exerted": false, "damage": 1, "dry": true, "under": ["14-9"]}],
      "discard": ["13-34", ...],
      "deck": ["10-5", ...],              # ? exact remaining deck, top first (duels.ink gives ours)
-     "ink_drops": 0}                     # ? extra ink from effects this turn
+     "ink_drops": 0,                     # ? extra ink from effects this turn
+     "discounts": [1],                   # ? pending "next character costs N less" (Grandmother Willow)
+     "discarded_turn": 2}                # ? cards put into this discard this turn (The Leviathan)
   ]
 }
 Card ids are duels.ink ids ("14-9", "10-D23-14"); every card entry may also be an object
 {"id": ..., "ref": "<duels.ink instance id>"} so suggestions can point back at the card.
-Optional: a "play" entry's "str_mod" (strength gained/lost this turn, e.g. from Support) and the active
+Optional: a "play" entry's "str_mod" (strength gained/lost this turn, e.g. from Support), "at" (the ref of the
+location a character is at), "effects" ([{"key": "kw:rush", "value": 1, "until": seat or None}], keywords and
+flags other cards granted: until the start of that seat's next turn, or None for the end of this turn), and the active
 player's "chars_played" (characters played so far this turn, for "if you've played 2+ characters").
 """
 import random
@@ -147,6 +151,7 @@ def build_game(state, policies, seed=0):
         return uid
 
     known = [[], []]
+    at_refs = {}
     for p, ps in enumerate(state["players"]):
         pl = g.players[p]
         pl.lore = int(ps.get("lore", 0))
@@ -189,6 +194,15 @@ def build_game(state, policies, seed=0):
                 uu = add(p, ucid, "under")
                 c.under.append(uu)
                 known[p].append(ucid)
+            for e in info.get("effects") or []:
+                # a keyword or flag another card granted: until the end of this turn (tmp), or until the start
+                # of a player's next turn (mods, which the engine drops then)
+                if e.get("until") is None:
+                    c.tmp[e["key"]] = c.tmp.get(e["key"], 0) + int(e.get("value") or 1)
+                else:
+                    c.mods.append((e["key"], int(e.get("value") or 1), int(e["until"])))
+            if info.get("at") is not None:
+                at_refs[u] = info["at"]
             pl.play.append(u)
             known[p].append(cid)
         for x in ps.get("discard") or []:
@@ -196,10 +210,19 @@ def build_game(state, policies, seed=0):
             pl.discard.append(add(p, cid, "discard", info))
             known[p].append(cid)
 
+    # characters at a location ("at": the location's ref)
+    by_ref = {r: u for u, r in refs.items()}
+    for u, r in at_refs.items():
+        loc = by_ref.get(r)
+        if loc is not None and g.c(loc).d.type == "location":
+            g.c(u).at = loc
+
     # hidden zones: fill from the decklist minus what we've seen, else from seen cards
     for p, ps in enumerate(state["players"]):
         pl = g.players[p]
         pl.ink_drops = int(ps.get("ink_drops", 0) or 0)
+        pl.discounts = [int(x) for x in ps.get("discounts") or []]   # pending "next character costs N less"
+        pl.discarded_turn = int(ps.get("discarded_turn", 0) or 0)    # cards put into this discard this turn
         if ps.get("deck") and not (0 if ps.get("hand") else int(ps.get("hand_count", 0))):
             # exact remaining deck (duels.ink tells us our own deck order)
             for cid in ps["deck"]:

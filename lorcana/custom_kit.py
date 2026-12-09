@@ -180,7 +180,7 @@ def reveal_top(g, p):
 def to_hand(g, u):
     from .generic import _leave_play
     if g.cr(u).zone == "play":
-        _leave_play(g, u)
+        _leave_play(g, u, "hand")
     g.move(u, "hand")
 
 
@@ -188,7 +188,7 @@ def to_bottom(g, u):
     from .generic import _leave_play
     c = g.cr(u)
     if c.zone == "play":
-        _leave_play(g, u)
+        _leave_play(g, u, "deck")
     if c.zone != "deck":
         g.move(u, "deck")
     g.put_bottom(c.owner, [u])
@@ -198,7 +198,7 @@ def shuffle_into_deck(g, u):
     from .generic import _leave_play
     c = g.cr(u)
     if c.zone == "play":
-        _leave_play(g, u)
+        _leave_play(g, u, "deck")
     g.move(u, "deck")
     deck = g.players[c.owner].deck
     g.rng.shuffle(deck)

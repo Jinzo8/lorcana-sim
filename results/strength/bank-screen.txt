@@ -1,0 +1,4 @@
+{"kw":{"human_k":2}} paired: first minus second regret +0.04 +/- 0.07 points -> first is no clear difference
+{"kw":{"human_k":4}} paired: first minus second regret +0.04 +/- 0.07 points -> first is no clear difference
+{"kw":{"human_prior":0}} paired: first minus second regret +0.19 +/- 0.17 points -> first is worse
+{"kw":{"human_prior":1}} paired: first minus second regret +0.14 +/- 0.12 points -> first is worse
