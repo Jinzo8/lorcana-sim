@@ -14,7 +14,8 @@ Each iteration:
      (result - baseline), result +1 win / -1 loss / 0 draw, baseline = the learner's mean result against that
      opponent in this iteration (all snapshots pooled as one) (cuts variance; ZACH losses don't push every move down);
   3. every --snap-every iterations, the net joins the pool; every --eval-every, it plays MOOO in h2h_all.py's
-     paired format at temp 0 (the bot it started as), and the result goes to LOG.md.
+     paired format at temp 0, and the result goes to LOG.md. Row 0 of LOG.md is the starting net's own score, the
+     mark to beat (MOOO has had extra rules on top of the same net since 2026-12-09, so it is not 50%).
 
 Inking and mulligans stay the human-like rules every bot uses (GreedyPolicy with the human ink model, MOOO's
 mulligan), so only the move choice learns. Hidden information is handled the way people handle it: the net only
@@ -155,8 +156,8 @@ def _group(spec):
     return spec if bot_config(spec) is not None else "pool"
 
 
-def pg_update(net, games, adam, lr, l2, anchor, batch=512, epochs=1, clip=0.2, margin=0.0):
-    """REINFORCE over this iteration's decisions. Reward = result (+1/-1/0) + margin x final lore difference / 20;
+def pg_update(net, games, adam, lr, l2, anchor, batch=512, epochs=1, clip=0.2, margin=0.0, temp=1.0):
+    """REINFORCE over this iteration's decisions (sampled at temp). Reward = result (+1/-1/0) + margin x final lore difference / 20;
     advantage = reward - the mean reward against that opponent this iteration (all snapshots count as one opponent). epochs > 1: PPO-style, several passes
     over the same games with each move's probability ratio to the sampling policy clipped to 1 +/- clip (so the
     reused data can't push the net far from the policy that played it). Returns (decisions, mean |advantage|)."""
@@ -186,12 +187,13 @@ def pg_update(net, games, adam, lr, l2, anchor, batch=512, epochs=1, clip=0.2, m
             w = adv[idx] / len(idx)
             if epochs > 1:
                 zs = net._logits_all(its)
+                zs = [z / temp for z in zs]
                 lp = np.asarray([z[t] - z.max() - np.log(np.exp(z - z.max()).sum()) for z, (_, _, t) in zip(zs, its)])
                 ratio = np.exp(lp - old[idx])
                 # PPO: gradient of min(ratio A, clip(ratio) A); zero where the clipped term is the smaller one
                 live = np.where(adv[idx] > 0, ratio < 1 + clip, ratio > 1 - clip)
                 w = w * ratio * live
-            gr = net._grads(its, w, l2, anchor)
+            gr = net._grads(its, w, l2, anchor, temp=temp)
             adam["t"] += 1
             t = adam["t"]
             for k in P:
@@ -218,6 +220,16 @@ def evaluate_vs(snap, opp, games, seed):
     if not m:
         return None, None, line
     return float(m.group(1)), m.group(2), line
+
+
+def run_evals(snap, A, it):
+    """Every --eval-vs opponent, as one LOG cell."""
+    parts = []
+    for opp in A.eval_vs.split(","):
+        sc, ci, line = evaluate_vs(snap, opp, A.eval_games, 777000 + it)
+        print("  " + line, flush=True)
+        parts.append(f"vs {opp.upper()} {sc:.1f}% ± {ci}" if sc is not None else f"vs {opp}: failed")
+    return "; ".join(parts)
 
 
 def main():
@@ -272,6 +284,10 @@ def main():
         with open(log_f, "w") as f:
             f.write(f"# RL self-play run `{A.out}`\n\nStart: `{os.path.relpath(A.start, ROOT)}`. Args: `{json.dumps(vars(A))}`\n\n"
                     "| Iter | Games | Win vs pool | Win vs bots | Decisions | Min | Eval |\n|---|---|---|---|---|---|---|\n")
+            # iteration 0: the starting net itself, so later evals have a mark to beat (the human bots have their
+            # own extras since 2026-12-09, so the plain start net no longer scores 50% against MOOO)
+            if A.eval_games > 0:
+                f.write(f"| 0 | - | - | - | - | - | {run_evals(snap0, A, 0)} |\n")
     anchor = HumanNet.from_json(start_json).P if A.l2 > 0 else None
     names = A.decks.split(",") if A.decks else list(ALL_DECKS)
     pairs = [(a, b) for i, a in enumerate(names) for b in names[i:]]
@@ -292,7 +308,8 @@ def main():
             jobs.append((A.seed * 10_000_000 + it * 10_000 + k, spec, da, db, rng.randrange(2), rng.randrange(2)))
         with mp.Pool(A.workers, initializer=_winit, initargs=(net.to_json(), A.temp)) as pool:
             games = pool.map(_play, jobs, chunksize=1)
-        n, madv = pg_update(net, games, adam, A.lr, A.l2, anchor, epochs=A.epochs, clip=A.clip, margin=A.margin)
+        n, madv = pg_update(net, games, adam, A.lr, A.l2, anchor, epochs=A.epochs, clip=A.clip, margin=A.margin,
+                            temp=A.temp)
         vb = [r["z"] for r in games if bot_config(r["spec"]) is not None]
         vp = [r["z"] for r in games if bot_config(r["spec"]) is None]
         pct = lambda v: f"{50 * (1 + sum(v) / len(v)):.1f}% ({len(v)})" if v else "-"
@@ -306,19 +323,16 @@ def main():
             save_net(net, snap)
             if it % A.snap_every == 0:
                 st["pool"] = (st["pool"] + [snap])[-A.pool_max:]
+        # save the iteration before the (slow) evaluation: stopping during it used to resume this iteration again
+        # on the already-updated net (a second update) instead of the next one
+        with open(state_f, "w") as f:
+            json.dump(st, f)
         ev = ""
         if snap and (it % A.eval_every == 0 or it == A.iters):
-            parts = []
-            for opp in A.eval_vs.split(","):
-                sc, ci, line = evaluate_vs(snap, opp, A.eval_games, 777000 + it)
-                print("  " + line, flush=True)
-                parts.append(f"vs {opp.upper()} {sc:.1f}% ± {ci}" if sc is not None else f"vs {opp}: failed")
-            ev = "; ".join(parts)
+            ev = run_evals(snap, A, it)
         mins = (time.time() - t0) / 60
         with open(log_f, "a") as f:
             f.write(f"| {it} | {len(games)} | {pct(vp)} | {pct(vb)} | {n} | {mins:.1f} | {ev} |\n")
-        with open(state_f, "w") as f:
-            json.dump(st, f)
         print(f"iter {it}: vs pool {pct(vp)}, vs bots {pct(vb)}, {n} decisions, |adv| {madv:.2f}, "
               f"{mins:.1f} min {ev}", flush=True)
 

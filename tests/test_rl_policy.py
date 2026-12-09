@@ -28,8 +28,8 @@ def toy(seed=0):
     return net, items
 
 
-def loss(net, items, w):
-    zs = net._logits_all(items)
+def loss(net, items, w, temp=1.0):
+    zs = [z / temp for z in net._logits_all(items)]
     return sum(wi * (np.log(np.exp(z - z.max()).sum()) + z.max() - z[t]) for wi, z, (_, _, t) in zip(w, zs, items))
 
 
@@ -46,6 +46,22 @@ class TestRL(unittest.TestCase):
             up = loss(net, items, w)
             net.P[k][idx] = old - eps
             dn = loss(net, items, w)
+            net.P[k][idx] = old
+            self.assertAlmostEqual(gr[k][idx], (up - dn) / (2 * eps), places=5, msg=k)
+
+    def test_grad_at_a_sampling_temperature(self):
+        """Moves sampled at temp 0.5 come from softmax(z / 0.5): the REINFORCE gradient must be that policy's."""
+        net, items = toy(2)
+        w = np.array([0.5, -1.0, 0.3, 1.0, -0.2, 0.7])
+        gr = net._grads(items, w, temp=0.5)
+        eps = 1e-6
+        for k in ("Wk", "Wc", "Wp", "H", "v"):
+            idx = tuple(int(i) for i in np.argwhere(np.abs(gr[k]) > 1e-4)[0])
+            old = net.P[k][idx]
+            net.P[k][idx] = old + eps
+            up = loss(net, items, w, 0.5)
+            net.P[k][idx] = old - eps
+            dn = loss(net, items, w, 0.5)
             net.P[k][idx] = old
             self.assertAlmostEqual(gr[k][idx], (up - dn) / (2 * eps), places=5, msg=k)
 
@@ -74,10 +90,10 @@ class TestRL(unittest.TestCase):
         self.assertGreater(sum(after), before)
         self.assertEqual(adam["t"], 4)
 
-    def test_greedy_learner_plays_like_mooo(self):
-        """At temp 0 the in-memory player on human_policy4 makes MOOO's moves: same seeded game, same result."""
+    def test_greedy_learner_plays_like_the_plain_net(self):
+        """At temp 0 the in-memory player on human_policy4 makes the plain human net's moves (MOOO before its
+        2026-12-09 extras: guard, gain, trade, challenge lean): same seeded game, same result."""
         import h2h_all as H
-        from lorcana.bots import bot_config
         net = load_human(os.path.join(ROOT, "lorcana", "data", "human_policy4.json"))
         ends = []
         for mine in (True, False):
@@ -87,7 +103,8 @@ class TestRL(unittest.TestCase):
                     p = R.RLPolicy(s, net, temp=0.0, record=True)
                     p.mull_style, p.mull_human = "steady", 0.0
                 else:
-                    p = H.make(bot_config("mooo"), s)
+                    p = H.make({"ai": "human", "kw": {"temp": 0.0, "net_file": "data/human_policy4.json"},
+                                **R.LEARNER_MULL}, s)
                 pols.append(p)
             g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], pols, seed=5, first=0)
             ends.append((g.play_game(), g.turn, g.players[0].lore, g.players[1].lore))

@@ -43,6 +43,8 @@ AlphaZero run 1), then both nets into ISMCTS.
 
 Every run starts from the same net with the same seed, so iteration 1 is the same games in all of them, and the
 evaluations at a given iteration use the same 400 deals (paired vs MOOO, temp 0, 8 main decks). Logs: `short-runs/`.
+These runs used MOOO as it was before PR 142, i.e. the plain start net, so 50% = no gain. MOOO now has extra rules on
+top of the net, and the start net scores about 40% against it (row 0 of a new run's LOG.md).
 
 | Run | Change | Iter 5 | Iter 10 | Iter 15 | Iter 20 |
 | --- | --- | --- | --- | --- | --- |
@@ -51,7 +53,7 @@ evaluations at a given iteration use the same 400 deals (paired vs MOOO, temp 0,
 | `rv-ppo` | lr 3e-4, 4 PPO passes per batch (`--epochs 4`) | 53.2% ± 3.0 | 53.8% ± 2.7 | | |
 | `rv-margin` | lr 1e-3, reward + 0.5 x lore difference / 20 (`--margin 0.5`) | 57.8% ± 3.7 | 56.8% ± 3.1 | | |
 | **`rw-fix`** | **lr 1e-3, baseline fix (below)** | **60.0% ± 3.6** | **58.2% ± 3.1** | 56.8% ± 3.3 | 57.5% ± 3.7 |
-| `rw-t05` | baseline fix, self-play at temp 0.5 | 55.5% ± 3.8 | 54.2% ± 3.3 | 53.2% ± 3.7 | 54.2% ± 3.5 |
+| `rw-t05` | baseline fix, self-play at temp 0.5 (before the temp gradient fix in PR 146, so not a fair test) | 55.5% ± 3.8 | 54.2% ± 3.3 | 53.2% ± 3.7 | 54.2% ± 3.5 |
 | `rw-big` | baseline fix, 256 games/iter | 58.8% ± 3.7 | 56.8% ± 3.4 | | |
 
 Checks:
@@ -68,8 +70,8 @@ the few games played against it (128 pool games over up to 20 snapshots). That s
 share one baseline; each bot keeps its own. Same deals: 60.0 / 58.2% vs the first run's 57.5 / 55.0% (inside the error
 bars, but it can only help).
 
-What didn't help: a lower learning rate, PPO reuse of each batch, and less random self-play (temp 0.5: the policy that
-learns is further from the one evaluated). The lore margin is level with the fix (off by default). Twice the games per
+What didn't help: a lower learning rate and PPO reuse of each batch. The temp 0.5 run is void: its gradient ignored the
+temperature (fixed separately in PR 146), so it needs a rerun. The lore margin is level with the fix (off by default). Twice the games per
 iteration gives the same numbers.
 
 **The real limit: every run reaches about +7 points by iteration 5 and stays there** (55-60% through iteration 20, whatever
