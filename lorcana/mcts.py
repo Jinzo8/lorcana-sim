@@ -388,6 +388,9 @@ def exposed_quest(g, p, a):
     return False
 
 
+_HUMAN_NETS = {}
+
+
 class MCTSPolicy:
     name = "mcts"
 
@@ -397,7 +400,8 @@ class MCTSPolicy:
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
                  hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=True,
                  dev_stop=False, quest_risk=0.0, futile=False, end_guard_ink=4,
-                 root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, order=True, **_ignored):
+                 root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, order=True,
+                 human_prior=0.0, human_policy="data/human_policy3_nogain.json", human_cap=1.0, mull_temp=1.0, **_ignored):
         # 2026-12-08 logic review fixes (results/mvo-logic/REPORT.md), each measured before becoming a default:
         #   end_guard   never end the turn while a card can still be inked and the inkwell is below end_guard_ink (4)
         #   dev_stop    root plays/inks/shifts/songs are also scored as "do it, then end the turn" (the better of the
@@ -444,6 +448,13 @@ class MCTSPolicy:
             path = prior_file if _os.path.exists(prior_file) else _os.path.join(_os.path.dirname(__file__), prior_file)
             net = load_net(path)
             self.prior = lambda g, p, acts: list(net.scores(g, p, acts, [0.0] * len(acts)))
+        # play like real players (2026-12-09, off by default): each root move's playout results get
+        # human_prior * eps * (log P_human(move) - log P_human(players' favourite)), at most human_cap * eps below
+        # it, so moves the search finds within eps of each other go the way players usually go (as Optimus's
+        # human_prior). The rules-only net (no greedy gain) is used: Megatron has no one-step evaluation.
+        # Ink moves are not scored by the net and get no nudge.
+        self.human_prior, self.human_policy, self.human_cap = human_prior, human_policy, human_cap
+        self.mull_temp = mull_temp
         self.skip_waste = skip_waste   # drop challenges that lose the attacker for nothing (lorcana/sanity.py)
         # card economy and lore-aware fixes (2026-12-08, default; old Megatron = ink_cap=None, quest_lore=False,
         # hand_w=0, zero_quest=True; new vs old 54.5% +/- 3.6 over 400 paired games): ink_cap (playouts ink rarely past this inkwell size),
@@ -553,8 +564,9 @@ class MCTSPolicy:
         seeds = []
         used = 0
         qrisk = {}
+        hb = self._human_bias(g, p, actions)
         if self.root == "halving":
-            return self._halving(g, p, actions, budget, tot, cnt, choice_stats, seeds)
+            return self._halving(g, p, actions, budget, tot, cnt, choice_stats, seeds, hb)
         while used < budget:
             if used < n_a:
                 i = used
@@ -572,7 +584,7 @@ class MCTSPolicy:
                     r, rec = r2, rec2
             if self.quest_risk and actions[i][0] == "quest" and qrisk.setdefault(i, exposed_quest(g, p, actions[i])):
                 r -= self.quest_risk
-            r += self.root_bonus.get(actions[i][0], 0.0)
+            r += self.root_bonus.get(actions[i][0], 0.0) + hb[i]
             used += 1
             tot[i] += r
             cnt[i] += 1
@@ -617,7 +629,48 @@ class MCTSPolicy:
         self.pending = choice_stats[best]
         return actions[best]
 
-    def _halving(self, g, p, actions, budget, tot, cnt, choice_stats, seeds):
+    def _human_bias(self, g, p, actions):
+        """Per root move: the human-play nudge added to every playout result (0 for all when off)."""
+        n = len(actions)
+        if not self.human_prior or n < 2:
+            return [0.0] * n
+        idx = [i for i, a in enumerate(actions) if a[0] != "ink"]
+        if len(idx) < 2:
+            return [0.0] * n
+        net = self._human_net()
+        if net is None:
+            return [0.0] * n
+        # the net's move features are relative to every legal non-ink move (as in training): score them all
+        acts = [actions[i] for i in idx]
+        full = [a for a in g.legal_actions() if a[0] != "ink"] if g.active == p else []
+        if not full or any(a not in full for a in acts):
+            full = acts
+        z = net.scores(g, p, full, None)
+        z = [float(z[full.index(a)]) for a in acts]
+        m = max(z)
+        lse = m + math.log(sum(math.exp(x - m) for x in z))
+        lp = [x - lse for x in z]
+        top = max(lp)
+        out = [0.0] * n
+        for i, x in zip(idx, lp):
+            out[i] = max(self.human_prior * self.eps * (float(x) - top), -self.human_cap * self.eps)
+        return out
+
+    def _human_net(self):
+        """The rules-only human move net (lorcana/humannet.py, no greedy-gain inputs: Megatron shares no
+        evaluation code with Optimus), loaded once per file. None if the file is missing."""
+        import os as _os
+        path = self.human_policy
+        for cand in (path, _os.path.join(_os.path.dirname(__file__), path),
+                     _os.path.join(_os.path.dirname(_os.path.dirname(__file__)), path)):
+            if _os.path.exists(cand):
+                if cand not in _HUMAN_NETS:
+                    from .humannet import load_human
+                    _HUMAN_NETS[cand] = load_human(cand)
+                return _HUMAN_NETS[cand]
+        return None
+
+    def _halving(self, g, p, actions, budget, tot, cnt, choice_stats, seeds, hb=None):
         """Sequential halving over root moves with common random numbers (Karnin et al. 2013; the root of
         Gumbel AlphaZero, Danihelka et al. 2022). Every surviving move gets the same playouts each round, on the
         same seeds; the better half by mean survives; the best of the last round is played."""
@@ -637,7 +690,7 @@ class MCTSPolicy:
                     while len(seeds) <= k:
                         seeds.append(self.rng.random())
                     r, rec = self._simulate(g, p, actions[i], seeds[k])
-                    r += self.root_bonus.get(actions[i][0], 0.0)
+                    r += self.root_bonus.get(actions[i][0], 0.0) + (hb[i] if hb else 0.0)
                     used += 1
                     tot[i] += r
                     cnt[i] += 1
@@ -727,6 +780,13 @@ class MCTSPolicy:
     # --------------------------------------------------------------- mulligan
     def mulligan(self, g, p, hand):
         duels = None
+        if self.mull == "human":
+            # like duels.ink players, card by card (lorcana/duels_mulligan.human_bottom); opt-in
+            from . import duels_mulligan as DM
+            ids = [g.cr(u).def_id for u in hand]
+            back = DM.human_bottom(ids, [g.cr(u).def_id for u in g.players[p].deck] + ids, g.first == p, self.rng,
+                                   getattr(self, "mull_temp", 1.0))
+            return [hand[i] for i in back]
         if self.mull == "duels-hand":
             # whole-hand duels.ink scoring (duels_mulligan.choose_bottom_hand) without ai.py's learned model:
             # duels.ink card values, judged against the cards that would replace them

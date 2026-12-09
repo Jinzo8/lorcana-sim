@@ -1,0 +1,45 @@
+"""Named human-like bots: four personas built on the human move model (lorcana/humannet.py, data/human_policy3.json,
+fitted to real duels.ink players' moves), so human-style players can be played against each other.
+
+    python h2h_all.py cody zach --games 200
+    python tools/bot_league.py --games 96          # every bot vs every other bot + realism report
+
+- CODY  casual:  samples each move from the human model's odds (temp 1.0), so he makes the slips real players make
+- MOOO  steady:  always the move real players make most often in that spot (temp 0), the "typical" player
+- MATT  racer:   human model leaning a little toward questing and developing the board (temp 0.5)
+- ZACH  thinker: a small look-ahead (2 candidates, 1 sample) where the human move model decides anything the search
+                 sees no clear edge in: a good human, weaker than Optimus
+"""
+
+BOTS = {
+    "cody": {"ai": "human", "kw": {"temp": 1.0}},
+    "mooo": {"ai": "human", "kw": {"temp": 0.0}},
+    # MATT's lean halved on 2026-12-09 (quest 0.8 -> 0.25): quest share 0.85 -> 0.78 (real players 0.66, MOOO 0.71)
+    "matt": {"ai": "human", "kw": {"temp": 0.5, "bias": {"quest": 0.25, "play": 0.15, "challenge": -0.15}}},
+    # ZACH's search shrunk on 2026-12-09 so he is no longer Optimus: 2 candidates, 1 sample, no extra end-game or
+    # close-call search, and an uncapped human prior at 8, so the human move wins whenever the search sees no
+    # clear edge. Screen (48 games each): 35% vs Optimus, 71% vs MOOO.
+    "zach": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
+                                     "all_challenges": False, "human_prior": 8.0, "human_cap": None}},
+}
+
+# How each bot uses the opponent's ink colours at the mulligan when a runner shows them (Game.reveal_colors,
+# lorcana/matchup.py): CODY notices half the time, MOOO makes the textbook adjustment, MATT plays for tempo,
+# ZACH folds the guess into his whole-hand search.
+MULL_STYLE = {"cody": "casual", "mooo": "steady", "matt": "racer", "zach": "thinker"}
+
+ABOUT = {
+    "cody": "casual: samples moves by real players' odds",
+    "mooo": "steady: always the most common human move",
+    "matt": "racer: human model, slight lean to quests",
+    "zach": "thinker: small look-ahead + human instincts",
+}
+
+
+def bot_config(name):
+    """The h2h_all.py config for a bot name (any case), or None."""
+    c = BOTS.get(str(name).lower())
+    if c is None:
+        return None
+    return {"ai": c["ai"], "kw": {k: (dict(v) if isinstance(v, dict) else v) for k, v in c["kw"].items()},
+            "mull_style": MULL_STYLE.get(str(name).lower())}

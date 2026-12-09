@@ -1,0 +1,83 @@
+3569 usable positions in 92 games; judging 800
+  25/800 (3 s)
+  50/800 (5 s)
+  75/800 (10 s)
+  100/800 (12 s)
+  125/800 (16 s)
+  150/800 (19 s)
+  175/800 (22 s)
+  200/800 (25 s)
+  225/800 (27 s)
+  250/800 (30 s)
+  275/800 (34 s)
+  300/800 (39 s)
+  325/800 (40 s)
+  350/800 (43 s)
+  375/800 (45 s)
+  400/800 (47 s)
+  425/800 (50 s)
+  450/800 (55 s)
+  475/800 (57 s)
+  500/800 (62 s)
+  525/800 (65 s)
+  550/800 (68 s)
+  575/800 (71 s)
+  600/800 (75 s)
+  625/800 (76 s)
+  650/800 (80 s)
+  675/800 (82 s)
+  700/800 (85 s)
+  725/800 (90 s)
+  750/800 (93 s)
+  775/800 (97 s)
+  800/800 (99 s)
+# AI vs human moves
+
+656 positions judged (megatron AI, {"human_prior": 8}) out of 3569 usable ones in S14 games; sample of 800.
+Not judged: 115 only one choice, 29 human move not legal in the sim.
+
+**Same move as the human: 323/656 (49%).** Same kind of move: 79%. Average choices per position: 5.0.
+
+## By the human's move
+
+| Human did | Positions | AI agreed | AI did instead (most often) |
+| --- | --- | --- | --- |
+| play | 264 | 53% | play 78, challenge 19, quest 11 |
+| ink | 143 | 40% | ink 86 |
+| quest | 110 | 55% | quest 18, play 18, end 7 |
+| challenge | 59 | 44% | play 11, challenge 9, quest 7 |
+| end | 52 | 52% | quest 13, play 6, challenge 5 |
+| ability | 28 | 43% | end 5, play 3, challenge 3 |
+
+## By turn
+
+| Turns | Positions | AI agreed |
+| --- | --- | --- |
+| 1-4 | 94 | 55% |
+| 5-8 | 142 | 51% |
+| 9-12 | 131 | 47% |
+| 13-+ | 284 | 48% |
+
+## Most common disagreements
+
+| Human | AI | Times |
+| --- | --- | --- |
+| ability The Torn Corner | end turn | 3 |
+| end turn | play Akood et Emuti | 3 |
+| ink Ursula - Vanessa | ink Circle of Life | 3 |
+| end turn | quest Rafiki - Mystical Fighter | 2 |
+| end turn | quest Grandmother Willow - Ancient Advisor | 2 |
+| play Lenny - Toy Binoculars | play 14-229 | 2 |
+| ability Rivera Family Photo | end turn | 2 |
+| play 14-238 | play Demona - Scourge of the Wyvern Clan | 2 |
+| ink Luisa Madrigal - Confident Climber | ink Strength of a Raging Fire | 2 |
+| ink Angel - Siren Singer | ink Tod - Clever Fox | 2 |
+| end turn | challenge Demona - Imperious Spellcaster -> Launchpad - Trusty Sidekick | 2 |
+| ink Lenny - Toy Binoculars | ink Malicious, Mean, and Scary | 2 |
+| ink Max Goof - Chart Topper | ink Circle of Life | 2 |
+| ink Casa Madrigal - Courtyard | ink Ohana Means Family | 2 |
+| ink Milo Thatch - Getting His Hands Dirty | ink Circle of Life | 2 |
+
+Agreement in positions of the eventual winner: 51% (n=354); of the loser: 47% (n=302).
+
+AI time per position: median 301 ms.

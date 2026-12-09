@@ -461,3 +461,24 @@ Support-on-an-opponent was for, Retro Evolution Device and Taran's WEAKEN THE CA
 Megatron only shuffles away with Chernabog when the opponent can't replay something better. Details, logs before and
 after: [results/mvo-2026-12-09/FINDINGS.md](results/mvo-2026-12-09/FINDINGS.md). Not yet measured head to head.
 
+
+## Playing like people: scorecard, human mulligan, Megatron human prior (2026-12-09, off by default)
+
+`tools/style_card.py` prints the same play-style numbers for people (S14 replays) and the AIs. Biggest gaps: the
+AIs quest 1.05 times per turn vs 0.64 (they keep fewer ready characters home: 10-13% vs 35%), challenge before
+playing in about half of turns vs 22%, and Optimus inks on only 34% of its 6th turns vs people's 64%.
+`mull="human"` (both AIs) keeps each card as often as duels.ink players do: per-card keep-rate gap 25-30 points
+→ 5-9. `MCTSPolicy(human_prior=4, human_cap=2)` nudges Megatron's near-ties toward the human move net:
+same move as people 42% → 52% on held-out positions. Strength vs the defaults: 48.3% ± 4.5 (Megatron prior, 288
+games) and 48.0% ± 5.9 (Optimus human mulligan, 200 games), no clear loss, so both stay opt-in. Details: [results/human-style/README.md](results/human-style/README.md).
+
+## Human-like bots: CODY, MOOO, MATT, ZACH (2026-12-09)
+
+Four named bots on the human move model (`lorcana/bots.py`), usable wherever a config goes (`python h2h_all.py cody zach`):
+CODY (casual, samples moves by real players' odds), MOOO (always the most common human move), MATT (human model leaning
+toward questing) and ZACH (Optimus with a strong human tie-break). `python tools/bot_league.py` plays every bot against
+every other and compares their per-turn habits with 1,031 real Set 14 games. First 960-game league: ZACH 73.7%,
+MOOO 39.8%, MATT 38.0%, CODY 25.3%; CODY plays most like real players (8% off on habits vs 13% for Optimus).
+Round 2 (smaller-search ZACH, milder MATT, CCQ and Glasgow decks): ZACH 57.8% (33% vs Optimus), MOOO 43.5%, MATT 42.4%,
+CODY 31.5%. `python tools/bot_tournament.py` runs a double-elimination event between them.
+Details: [results/bots/README.md](results/bots/README.md).

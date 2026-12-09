@@ -140,3 +140,18 @@ def test_lethal_defense_counts_end_of_turn_lore():
     assert opp_threat(g, 0) == 19 and sim_threat(g, 0) == 20
     a = lethal_defense(g, 0, g.legal_actions())
     assert a is not None and a[0] == "challenge"
+
+
+@pytest.mark.parametrize("make", [defense_board, combined_board])
+def test_defense_only_starts_with_an_allowed_move(make):
+    # the caller prunes moves that do nothing (sanity.wasted_challenge) before asking; the plan must not bring one
+    # back (2026-12-09: a 0-strength Pluto challenged Lilo & Stitch, Resist 1, dealt 0 and died)
+    g = make()
+    legal = g.legal_actions()
+    first = lethal_defense(g, 0, legal)
+    assert first is not None
+    rest = [a for a in legal if a != first]
+    again = lethal_defense(g, 0, rest)
+    assert again is None or again in rest
+    assert lethal_defense(g, 0, [a for a in legal if a[0] != "challenge"]) is None or \
+        lethal_defense(g, 0, [a for a in legal if a[0] != "challenge"])[0] != "challenge"
