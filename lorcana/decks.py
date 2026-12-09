@@ -48,11 +48,13 @@ PRINCESS_AGGRO_WORLDS = (
     ["12-86"] * 4 + ["10-23"] * 3 + ["12-26"] * 4 + ["11-22"] * 2 + ["14-18"] * 3
 )
 
-# Worlds 2026 (Fanfinity, Dec 4) #6 Saddler_hs, Emerald/Ruby Leviathan tempo (same 60 as #14 TT_Cav0)
+# Worlds 2026 (Fanfinity, Dec 4) #6 Saddler_hs, Emerald/Ruby Leviathan tempo (same 60 as #14 TT_Cav0),
+# with 2 Piercing Attack + 1 Sabotage swapped for 3 To Wither a Flower (Hayden, 2026-12-09): the SKY (Worlds 3-2)
+# and Portugal Open top-3 lists both run 3, and it finishes characters Malicious, Mean, and Scary only damages.
 EMERALD_RUBY_WORLDS = (
     ["12-123"] * 1 + ["12-87"] * 2 + ["14-89"] * 3 + ["12-113"] * 3 + ["13-81"] * 4 + ["11-79"] * 1 +
     ["11-122"] * 4 + ["9-73"] * 3 + ["12-125"] * 4 + ["9-96"] * 4 + ["12-129"] * 4 + ["14-96"] * 4 +
-    ["13-102"] * 2 + ["11-94"] * 4 + ["10-97"] * 4 + ["12-96"] * 1 + ["12-95"] * 2 + ["14-132"] * 2 +
+    ["13-101"] * 3 + ["11-94"] * 4 + ["10-97"] * 4 + ["12-95"] * 2 + ["14-132"] * 2 +
     ["11-100"] * 4 + ["14-133"] * 4
 )
 

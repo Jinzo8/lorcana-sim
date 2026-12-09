@@ -621,8 +621,16 @@ def end_of_turn(g, p):
         for u in g.chars(p):
             if g.c(u).def_id == "12-82":   # Milo Thatch: PRACTICAL KNOWLEDGE
                 g.draw(p)
-    for u in g.all_chars():
-        if g.c(u).def_id == "10-173":   # Goliath: DUSK TO DAWN (affects the player whose turn ends)
+    goliath_end(g, p, p)
+
+
+def goliath_end(g, p, controller):
+    """Goliath - Clan Leader: DUSK TO DAWN, for each Goliath `controller` has in play (affects p, whose turn ends).
+    The active player's end-of-turn triggers resolve before the other player's, so the engine runs the opponent's
+    Goliaths last."""
+    pl = g.players[p]
+    for u in g.chars(controller):
+        if g.c(u).def_id == "10-173":
             if len(pl.hand) > 2:
                 keep = []
                 for _ in range(2):

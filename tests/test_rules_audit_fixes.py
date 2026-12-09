@@ -150,3 +150,30 @@ def test_olaf_keeps_a_safe_character_in_play():
     g = _olaf_game(stitch_exerted=False)     # ready: it can't be challenged
     assert names(g, 1, "play") == ["Stitch - Carefree Snowboarder"]
     assert names(g, 1, "hand") == []
+
+
+# ------------------------------------------------ end of turn: a game state check after each trigger resolves,
+# and the active player's triggers resolve before the other player's
+ELINOR, HADES, GOLIATH = "12-86", "10-56", "10-173"
+
+
+def test_second_end_of_turn_trigger_cannot_hit_a_character_already_at_lethal_damage():
+    # Two Elinors and 3 exerted characters: the first ping finishes Hades (3/4 damage), so the second must go elsewhere
+    p0 = [{"id": ELINOR, "dry": True, "exerted": True}, {"id": ELINOR, "dry": True, "exerted": True},
+          {"id": "11-1", "dry": True, "exerted": True}]
+    pols = [Pick(1, debuff=lambda g, o: next((u for u in o if g.c(u).def_id == HADES), o[0])), GreedyPolicy(2)]
+    g = game(p0=p0, p1=[{"id": HADES, "dry": True, "damage": 3}, {"id": "13-81", "dry": True}], pols=pols)
+    g.players[0].lore = 0
+    g.end_turn()
+    assert names(g, 1, "discard") == ["Hades - Looking for a Deal"]
+    assert g.c(one(g, 1, "13-81")).damage == 1        # the second ping went to Tod
+    assert g.players[0].lore == 2
+
+
+def test_opponents_end_of_turn_trigger_resolves_after_the_active_players():
+    # P1's Goliath trims P0's hand to 2 at the end of P0's turn; P0's Elinor draws first, so the draw gets trimmed too
+    p0 = [{"id": ELINOR, "dry": True, "exerted": True}, {"id": "11-1", "dry": True, "exerted": True},
+          {"id": "9-21", "dry": True, "exerted": True}]
+    g = game(p0=p0, hand0=["11-1", "11-1"], p1=[GOLIATH, "13-81"])
+    g.end_turn()
+    assert len(g.players[0].hand) == 2
