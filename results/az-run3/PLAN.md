@@ -39,7 +39,22 @@ root value `q` with every recorded decision. With the options off, games are mov
 
 ## Offline check of `--qmix`
 
-OFFLINE_RESULTS
+400 ISMCTS self-play games made in the cloud with run 2's starting nets (250 iterations, 4-turn leaf, baseline value
+net, gen 4 prior; 32,892 decisions). Games split 280 train / 40 epoch selection / 80 test. The baseline value net
+fine-tuned with each target, scored on the 80 test games against who won (mean of 2 seeds; `tools/az_qmix_check.py`,
+output in `qmix-offline.txt`):
+
+| Training games | qmix 0 (runs 1-2) | 0.25 | **0.5** | 0.75 | 1.0 |
+| --- | --- | --- | --- | --- | --- |
+| 70 | 0.412 / 79.7% | 0.400 / 80.5% | 0.391 / 81.3% | 0.385 / 81.5% | 0.389 / 80.9% |
+| 280 | 0.390 / 80.8% | 0.384 / 81.3% | 0.372 / 82.2% | 0.371 / 81.9% | 0.370 / 81.4% |
+
+(held-out log loss / winner called; starting net 0.504 / 75.1%.)
+
+With qmix 0.5, 70 games train a value net as good as 280 games of win/loss labels (0.391 vs 0.390), so each
+self-play game is worth about 4 times as much for the value net at this size. The edge shrinks as data grows
+(0.390 -> 0.372 at 280 games). 0.5 called the most winners, so it's the suggested setting. This is offline only:
+whether the better net plays better still needs the run 3 gate.
 
 ## Run 3 command (Hayden's PC, its own git worktree, nothing else running)
 
@@ -58,10 +73,14 @@ would share the CPU.
 ## The road after run 3
 
 1. **Run 3** (above). Success = a generation that passes the SPRT gate and scores over 50% against Optimus.
-2. **Start from people.** When the human-imitation work produces a policy net that agrees with players clearly more
-   than today's 53%, use it as the starting prior (AlphaGo's order: imitate people, then improve by self-play).
-   Today's human policy net is too weak for that (-16 points as a prior).
+2. **Start from people.** AlphaGo's order: imitate people, then improve by self-play. The human-imitation work
+   (PR 97, not merged yet) has a v2 human move model at 58% top-1 on held-out games (v1: 53%), with a rules-only
+   version (`lorcana/data/human_policy2_nogain.json`, 56.7%) meant for search priors. Next step after it merges: a
+   small adapter so ISMCTS can load it as `prior`, then screen it against gen 4's prior (the v1 human net cost 16
+   points as a prior, so this needs a test before a run starts from it). Its `HumanPolicy` sampler can also make
+   self-play openings more varied.
 3. **League self-play.** Once a generation beats Optimus, play self-play games against a mix of past generations
    (`tools/league.py` already rates versions), so the loop can't chase its own tail.
-4. **Speed.** Self-play is bound by the rules engine (about 3 s per ISMCTS decision-turn on one core). A faster
-   `Game.clone()` and legal-move generation is the biggest lever on how many games each generation gets.
+4. **Speed.** Self-play is bound by the rules engine: about 25 core-seconds per game at 250 iterations (400 games
+   took about 45 minutes on 4 cloud cores). A faster `Game.clone()` and legal-move generation is the biggest lever
+   on how many games each generation gets.
