@@ -405,6 +405,14 @@ and rollouts. Fast Megatron playouts (`roll_n` 4, 3 more turns): 46.9% ± 3.5; O
 turns (`roll_pol: "greedy"`, `roll_turns` 2): 48.3% ± 3.4. Both SPRT-rejected over 288 paired games: the limit is
 the leaf value, not the horizon. Retest with a value net as the leaf. Details: [results/alphago/FINDINGS.md](results/alphago/FINDINGS.md).
 
+## Human move model v2 (2026-12-09)
+
+`lorcana/humannet.py` (fit: `tools/human_policy2.py`): a small numpy net over 37 move features (cost and ink left,
+challenge outcomes, questing into a counter-attack, ...), a card vocabulary from the human games and one hidden layer.
+Picks the human's move in **58.0%** of held-out S14 positions (v1 net 53.4%, greedy 49.1%). Inside the look-ahead
+(`human_policy: "data/human_policy2.json"`) agreement with people rises from 53.8% to 56.5% on the same 658 held-out
+positions. `'{"ai": "human"}'` plays the net alone (no search). Details and next steps: [results/human-v2/README.md](results/human-v2/README.md).
+
 ## Self-play loop, run 3 options (2026-12-09): off by default
 
 `tools/alphazero.py` gains the fixes for why run 1 stalled: value targets mixed with the search's own root value

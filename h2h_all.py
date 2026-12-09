@@ -16,7 +16,7 @@ The naive (unpaired) interval is also printed for comparison.
 """
 import argparse, itertools, json, math, multiprocessing as mp, os
 from collections import defaultdict
-from lorcana.ai import BASE_W, GreedyPolicy, LookaheadPolicy, load_weights
+from lorcana.ai import BASE_W, GreedyPolicy, HumanPolicy, LookaheadPolicy, load_weights
 from lorcana.decks import DECKS
 from lorcana.engine import Game
 from lorcana.mcts import MCTSPolicy
@@ -27,7 +27,9 @@ AIS = {"greedy": GreedyPolicy, "lookahead": LookaheadPolicy, "mcts": MCTSPolicy}
 AIS["optimus"], AIS["megatron"] = LookaheadPolicy, MCTSPolicy
 # ISMCTS: Megatron with a search tree over its own turn (lorcana/ismcts.py)
 AIS["ismcts"] = ISMCTSPolicy
-ALIASES = {"optimus": {"ai": "optimus"}, "megatron": {"ai": "megatron"}, "ismcts": {"ai": "ismcts"}}
+# human: no search, plays the human move model's top move (lorcana/humannet.py, tools/human_policy2.py)
+AIS["human"] = HumanPolicy
+ALIASES = {"optimus": {"ai": "optimus"}, "megatron": {"ai": "megatron"}, "ismcts": {"ai": "ismcts"}, "human": {"ai": "human"}}
 A = None
 
 
@@ -59,7 +61,7 @@ def config(s):
 
 def ai_name(s):
     c = config(s)
-    nick = {"optimus": "Optimus", "lookahead": "Optimus", "megatron": "Megatron", "mcts": "Megatron", "ismcts": "ISMCTS"}.get(c.get("ai", "lookahead"))
+    nick = {"optimus": "Optimus", "lookahead": "Optimus", "megatron": "Megatron", "mcts": "Megatron", "ismcts": "ISMCTS", "human": "Human-net"}.get(c.get("ai", "lookahead"))
     extra = {k: v for k, v in c.items() if k != "ai"}
     return nick + (" " + json.dumps(extra) if extra and nick else "") if nick else s
 

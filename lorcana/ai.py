@@ -23,7 +23,8 @@ BASE_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "th
           "hand": 0.8, "shield": 0.0, "ink": 0.7, "opp_threat": 0.5,
           "lore_lin": 3.0, "lore_sq": 0.08, "race_cap": 4.0, "race_future": 0.6,
           "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15, "combo": 0.0,
-          "combo14": 1.0, "retro": 0.0, "retro_keep": 0.0}
+          "combo14": 1.0, "retro": 0.0, "retro_keep": 0.0,
+          "combo_value": 0.5}
 
 
 def load_weights(path=WEIGHTS_FILE):
@@ -230,19 +231,27 @@ def card_value_in_hand(g, u):
 
 
 def _attackers(g, o):
-    """Opposing characters that could challenge next turn, as (uid, evasive-or-alert, damage dealt).
-    Computed once per evaluation instead of once per exerted defender."""
+    """Opposing characters that could challenge next turn, as (uid, evasive-or-alert, damage dealt,
+    willpower left, resist). Computed once per evaluation instead of once per exerted defender."""
     out = []
     for a in g.chars(o):
         ac = g.cr(a)
         if ac.d.cant_challenge:
             continue
-        out.append((a, g.has_evasive(a) or ac.d.alert, challenge_damage(g, a) + ac.d.challenger))
+        out.append((a, g.has_evasive(a) or ac.d.alert, challenge_damage(g, a) + ac.d.challenger,
+                    g.willpower(a) - ac.damage, ac.d.resist))
     return out
 
 
-def threatened(g, u, remaining=None, attackers=None):
-    """Can an opposing character kill this exerted character on their next turn?
+def threatened(g, u, remaining=None, attackers=None, old=False):
+    """Would the opponent banish this exerted character on their next turn because it pays for them?
+    That is: an opposing character can deal it lethal damage in a challenge and either survives the
+    challenge (a free kill) or is worth less than this character (a trade up). An even or worse trade
+    doesn't count: players quest into those, since the trade costs the opponent a character too.
+    An exerted Bodyguard on our side protects it (opposing challengers must pick the Bodyguard if able);
+    w={"bg_aware": 0} switches that off.
+    old=True: the first version (any character that can deal lethal damage, no Bodyguard), kept for the
+    learned model's features (lorcana/learned.py), which were fitted with it.
     remaining / attackers: precomputed by evaluate (same answer, less work)."""
     c = g.cr(u)
     if not c.exerted:
@@ -258,17 +267,28 @@ def threatened(g, u, remaining=None, attackers=None):
     # resist granted only during owner's turn (e.g. Lead Detective) does not apply on opponent's turn
     base_resist = c.d.resist + (2 if c.def_id == "11-191" and not g.players[c.owner].hand else 0)
     guards = []
-    if W.get("bg_aware", 0) and not c.d.bodyguard:
+    if not old and W.get("bg_aware", 1) and not c.d.bodyguard:
         # an opposing character that challenges must pick an exerted Bodyguard if it can
         guards = [b for b in g.chars(c.owner) if b != u and g.cr(b).exerted and g.cr(b).d.bodyguard]
     evasive = g.has_evasive(u)
-    for a, reach, dmg in attackers:
+    back = None    # damage u deals back as the defender
+    mine = None    # u's value, for the trade test
+    for a, reach, dmg, a_left, a_resist in attackers:
         if evasive and not reach:
             continue
         if guards and any(not g.has_evasive(b) or reach for b in guards):
             continue
         if dmg - base_resist >= remaining:
-            return True
+            if old:
+                return True
+            if back is None:
+                back = challenge_damage(g, u)
+            if back - a_resist < a_left:
+                return True        # free kill: the attacker survives
+            if mine is None:
+                mine = char_value(g, u)
+            if char_value(g, a) < mine:
+                return True        # the attacker dies too, but they trade up
     return False
 
 
@@ -389,7 +409,7 @@ def evaluate(g, p, mover=None):
                     continue
                 rem = g.willpower(u) - cards[u].damage + cards[u].d.resist
                 ev = g.has_evasive(u)
-                if all(dmg < rem or (ev and not reach) for _, reach, dmg in atk_q):
+                if all(x[2] < rem or (ev and not x[1]) for x in atk_q):
                     s += sign * iw * lv
     if my_vals and len(my_vals) > W.get("wipe_keep", 3):
         # playing around a board wipe: characters beyond the first few add little lore but are lost too
@@ -441,6 +461,10 @@ def evaluate(g, p, mover=None):
         s += W["combo"] * combo_potential(g, p)
     if W.get("retro"):
         s += W["retro"] * retro_potential(g, p)
+    if W.get("combo_value"):
+        # soft multi-card combo value (lorcana/combo_value.py): chance to assemble x what it would do now
+        from .combo_value import potential
+        s += W["combo_value"] * potential(g, p, char_value)
     if W.get("er_plan") and W.get("er_seat") in (p, o):
         # Emerald/Ruby Leviathan plan: the discard pile is the engine's fuel (lorcana/leviathan.py)
         from .leviathan import fuel
@@ -453,6 +477,17 @@ def evaluate(g, p, mover=None):
         # phase 3 value net with card features (lorcana/nets.py, tools/train_nets.py), added like the learned model
         from .nets import load as load_net
         s += W["value_blend"] * 10.0 * load_net(_net_path(W.get("value_file", "value_net_cards.json"))).logit(g, p)
+    if W.get("vnet_blend"):
+        # Megatron's MLP value net (lorcana/valuenet.py, 52 inputs, 82% held-out vs the learned model's 76%),
+        # logit scaled like the learned model; vnet_file picks another net in the same format (e.g. AZ gen 4)
+        from . import valuenet
+        z = float(valuenet.get(W.get("vnet_file")).logit_batch([valuenet.features(g, p)])[0])
+        s += W["vnet_blend"] * 10.0 * max(-30.0, min(30.0, z))
+    if W.get("cnet_blend"):
+        # shared card-level value net (lorcana/cardnet.py), logit scaled like the learned model
+        from . import cardnet
+        z = cardnet.get(W.get("cnet_file")).logit(g, p)
+        s += W["cnet_blend"] * 10.0 * max(-30.0, min(30.0, z))
     if W.get("learned_blend"):
         # add the learned win-chance model (lorcana/learned.py, logit scaled like evaluate_learned) as one more term
         from .learned import win_logit
@@ -466,6 +501,62 @@ def evaluate(g, p, mover=None):
 def _net_path(name):
     """A net file name: absolute, relative to the working directory, or next to this module (lorcana/)."""
     return name if _os.path.isabs(name) or _os.path.exists(name) else _os.path.join(_os.path.dirname(__file__), name)
+
+
+def _load_human_net(path):
+    """The human move model at path: v1 (lorcana/nets.PolicyNet, "kind": "policy") or v2 (lorcana/humannet.py)."""
+    net = _HUMAN_NETS.get(path)
+    if net is None:
+        import json as _json
+        with open(path) as f:
+            kind = _json.load(f).get("kind")
+        if kind == "human2":
+            from .humannet import load_human
+            net = load_human(path)
+        else:
+            from .nets import load as load_net
+            net = load_net(path)
+        _HUMAN_NETS[path] = net
+    return net
+
+
+_HUMAN_NETS = {}
+
+
+def human_logp(pol, path, g, p, acts, gains=None):
+    """log P_human(move) over acts (normalised over acts). pol supplies the one-step greedy gains.
+    The v2 model's move features are relative to every legal move (best gain, biggest castable card, ...), as in
+    training, so it scores all legal non-ink moves and then renormalises over acts."""
+    import numpy as np
+    from . import encode as E
+    net = _load_human_net(path)
+    base = None
+
+    def gain_of(a):
+        nonlocal base
+        if a[0] == "end":
+            return 0.0
+        if base is None:
+            base = evaluate(g, p)
+        return GreedyPolicy.score_action(pol, g, p, a) - base
+    if getattr(net, "P", None) is not None:   # v2
+        full = [a for a in g.legal_actions() if a[0] != "ink"] if g.active == p else []
+        if not full or any(a not in full for a in acts):
+            full = list(acts)
+        pos = [full.index(a) for a in acts]
+        if net.no_gain:
+            gs = None
+        else:
+            given = dict(zip(pos, gains)) if gains is not None else {}
+            gs = [given[j] if j in given else gain_of(a) for j, a in enumerate(full)]
+        z = net.scores(g, p, full, gs)
+        z = np.asarray([z[j] for j in pos])
+    else:
+        gs = list(gains) if gains is not None else [gain_of(a) for a in acts]
+        x = (np.asarray(E.dense(g, p)) - net.mean) / net.std
+        z = net.logits(x, [(E.action_kind(a), *_net_cards(net, g, a), gv) for a, gv in zip(acts, gs)])
+    z = z - z.max()
+    return z - np.log(np.exp(z).sum())
 
 
 # --------------------------------------------------------------- combo planning
@@ -707,25 +798,31 @@ class GreedyPolicy:
             self.simulating = prev
         return evaluate(h, p)
 
-    def choose_ink(self, g, p, inks, actions):
+    def ink_stop(self, g, p):
+        """True when the inking heuristic would skip inking this turn (inkwell at the cap, or nothing left to
+        ink toward). Same checks as choose_ink."""
         hand = g.players[p].hand
         ink_now = len(g.players[p].inkwell)
-        D = lambda u: g.c(u).d
-        # stop inking late when the hand has nothing that needs more ink
-        max_cost = max((D(u).cost for u in hand), default=0)
+        max_cost = max((g.c(u).d.cost for u in hand), default=0)
         stop_early = (ink_now >= W.get("ink_soft", 5) and max_cost <= ink_now and len(hand) <= W.get("ink_hand", 3)
                       and not W.get("ink_to7", 0))
         cap = W.get("ink_cap", 7)
         if W.get("ink_big", 0):
             # keep inking toward a big card we hold (e.g. a 9-cost Prince Phillip) as long as the hand
             # still has something else to ink
-            big = [D(u).cost for u in hand if not D(u).song and D(u).cost > ink_now]
+            big = [g.c(u).d.cost for u in hand if not g.c(u).d.song and g.c(u).d.cost > ink_now]
             if big and len(hand) >= 2:
                 cap = max(cap, min(max(big), 9))
         if "ink_more" in self.feat and max_cost > ink_now and len(hand) >= 2:
             stop_early = False   # keep inking toward an expensive card in hand (Phillip 9, Circle of Life 8)
             cap = max(cap, min(max_cost, 9))
-        if ink_now >= cap or stop_early:
+        return ink_now >= cap or stop_early
+
+    def choose_ink(self, g, p, inks, actions, force=False):
+        """The card to ink (force=True: always a card, skipping the 'stop inking' checks in ink_stop)."""
+        hand = g.players[p].hand
+        ink_now = len(g.players[p].inkwell)
+        if not force and self.ink_stop(g, p):
             rest = [a for a in actions if a[0] != "ink"]
             if rest:
                 return self.choose_action(g, p, rest)
@@ -825,7 +922,7 @@ class GreedyPolicy:
         if kind in ("may_draw", "may_ink_top"):
             return True
         if kind == "bodyguard_exert":
-            if not W.get("bg_aware", 0):
+            if not W.get("bg_aware", 1):
                 return False
             # a character played this turn can't quest anyway: enter exerted (so opposing challenges must
             # go into it) whenever it survives any challenge they can make
@@ -954,7 +1051,7 @@ class GreedyPolicy:
         o = g.opp(p)
         may = info.get("may", True)
         if kind in ("may_effect", "may_pay", "may_discard_for"):
-            return True
+            return self._may_choice(g, p, kind, info)
         if kind == "choose_mode":
             # try each mode on a copy of the game and keep the best one
             from . import generic
@@ -1003,6 +1100,61 @@ class GreedyPolicy:
             return min(options, key=lambda u: g.cr(u).d.cost)
         return options[0]
 
+
+    def _may_choice(self, g, p, kind, info):
+        """Optional effects and costs ("you may ...", "you may pay N ink to ...", "you may discard a card to ..."):
+        players decline these when the effect isn't worth it or the ink is needed for a better play this turn.
+        Try the effect on a copy of the game (paying the cost first) and take it only if the position is better
+        than without it, counting ink as the best card in hand it would stop us casting this turn. In rollouts, or
+        when the effect can't be tried (no effect list), pay only if the ink doesn't cost us a play."""
+        amount = info.get("amount", 0) if kind == "may_pay" else 0
+        blocked = self._blocked_play_value(g, p, amount) if amount else 0.0
+        effects = info.get("effects")
+        src = info.get("uid")
+        if self.simulating or not effects or src is None:
+            return blocked <= 0.0
+        from . import generic
+
+        def trial(yes):
+            h = g.clone()
+            h.policies = [self if q == p else _QuickPolicy() for q in range(2)]
+            prev = self.simulating
+            self.simulating = True
+            try:
+                if yes:
+                    if amount:
+                        h.pay_ink(p, amount)
+                    if kind == "may_discard_for":
+                        hand = h.players[p].hand
+                        x = self.choose(h, p, "discard_own", list(hand), {"may": False}) or hand[0]
+                        h.move(x, "discard")
+                    ctx = dict(info.get("ctx") or {})
+                    ctx["prev"] = list(ctx.get("prev", []))
+                    generic.run_effects(h, src, p, effects, ctx)
+                h.state_check()
+            except GameOver:
+                pass
+            finally:
+                self.simulating = prev
+            return evaluate(h, p)
+
+        try:
+            return trial(True) - blocked >= trial(False)
+        except Exception:
+            return blocked <= 0.0
+
+    def _blocked_play_value(self, g, p, amount):
+        """Value of the best card in hand we could cast this turn now but not after spending `amount` ink."""
+        ink = g.ink_available(p)
+        best = 0.0
+        for u in g.players[p].hand:
+            d = g.c(u).d
+            if d.song:
+                continue    # usually sung for free
+            cost = g.char_cost(p, u, d.cost) if d.type == "character" else g.other_cost(p, u)
+            if ink - amount < cost <= ink:
+                best = max(best, char_value_static(d))
+        return best
 
     def _support_for_removal(self, g, p, options, amount):
         """An opposing character to give Support's strength to, so that a "banish a character with
@@ -1316,8 +1468,7 @@ class HumanGreedy(GreedyPolicy):
     def __init__(self, seed=None, w=None, feat=(), c=3.0, net_file="data/human_policy.json"):
         super().__init__(seed, w, feat)
         self.c = c
-        from .nets import load as load_net
-        self.net = load_net(_net_path(net_file))
+        self.net_file = _net_path(net_file)
 
     def _choose_action(self, g, p, actions):
         import numpy as np
@@ -1329,12 +1480,39 @@ class HumanGreedy(GreedyPolicy):
             return actions[0]
         base = evaluate(g, p)
         gains = [0.0 if a[0] == "end" else self.score_action(g, p, a) - base for a in actions]
-        x = (np.asarray(E.dense(g, p)) - self.net.mean) / self.net.std
-        z = self.net.logits(x, [(E.action_kind(a), *_net_cards(self.net, g, a), gv) for a, gv in zip(actions, gains)])
-        z = z - z.max()
-        lp = z - np.log(np.exp(z).sum())
+        lp = human_logp(self, self.net_file, g, p, actions, gains)
         best = max(range(len(actions)), key=lambda j: gains[j] + self.c * lp[j])
         return actions[best]
+
+
+class HumanPolicy(GreedyPolicy):
+    """Plays the move the human move model rates most likely (behaviour cloning, no search): the AlphaGo "SL policy"
+    step. Inking and mulligans are GreedyPolicy's (which use the human ink model). temp > 0 samples from
+    P_human ** (1 / temp) instead of taking the top move, for varied self-play games.
+    h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
+    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy2.json", temp=0.0, **kw):
+        super().__init__(seed, w, feat)
+        self.net_file = _net_path(net_file)
+        self.temp = temp
+
+    def _choose_action(self, g, p, actions):
+        import numpy as np
+        inks = [a for a in actions if a[0] == "ink"]
+        if inks:
+            return self.choose_ink(g, p, inks, actions)
+        if len(actions) == 1:
+            return actions[0]
+        lp = human_logp(self, self.net_file, g, p, actions)
+        if self.temp > 0:
+            z = lp / self.temp
+            pr = np.exp(z - z.max())
+            pr /= pr.sum()
+            r, acc = self.rng.random(), 0.0
+            for j, q in enumerate(pr):
+                acc += q
+                if r <= acc:
+                    return actions[j]
+        return actions[int(np.argmax(lp))]
 
 
 class NoisyGreedy(GreedyPolicy):
@@ -1361,8 +1539,8 @@ class NoisyGreedy(GreedyPolicy):
 
 def lethal_defense_challenge(g, p, actions):
     """If the opponent can quest to 20 next turn with the characters already in play, and we can't win this
-    turn by questing, return the first challenge of the plan that banishes the most of their lore, when that
-    plan brings them below 20. One killing challenge per attacker; targets with a damage shield are skipped.
+    turn by questing, return the first challenge of the cheapest plan (least of our questing lore spent) that brings
+    them below 20. One killing challenge per attacker; targets with a damage shield are skipped.
     The look-ahead rarely finds these lines itself: after one challenge every sampled future is still a loss,
     so all moves look equally lost and it develops instead (seen in the post-merge 50-game sim)."""
     o = g.opp(p)
@@ -1387,21 +1565,27 @@ def lethal_defense_challenge(g, p, actions):
     if not kills:
         return None
     att = list(kills)
+    need = olore + opot - WIN_LORE + 1   # lore we must banish
 
-    def best(i, used):
+    def best(i, used, rem):
+        """(works, -lore of our attackers spent, lore removed) of the best assignment from attacker i on that must
+        still remove rem lore, and its first challenge. Like a player, use as little as is enough instead of the
+        biggest overkill."""
         if i == len(att):
-            return 0, None
-        r = best(i + 1, used)
+            return (rem <= 0, 0, 0), None
+        r, ra = best(i + 1, used, rem)
+        cost = g.lore_value(att[i])
         for t, a in kills[att[i]]:
             if t not in used:
-                v, _ = best(i + 1, used | {t})
-                v += g.lore_value(t)
-                if v > r[0]:
-                    r = (v, a)
-        return r
+                lt = g.lore_value(t)
+                (ok2, c2, v2), _ = best(i + 1, used | {t}, rem - lt)
+                sc = (ok2, c2 - cost, v2 + lt)
+                if sc > r:
+                    r, ra = sc, a
+        return r, ra
 
-    removed, first = best(0, frozenset())
-    if first is None or olore + opot - removed >= WIN_LORE:
+    (ok, _, _), first = best(0, frozenset(), need)
+    if first is None or not ok:
         return None
     return first
 
@@ -1457,7 +1641,7 @@ class LookaheadPolicy(GreedyPolicy):
     name = "lookahead"
 
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
-                 crn=True, ready_eval=False, adaptive=2, close=3.0, ink_search=False, mull="duels-hand", duels_lam=0.5,
+                 crn=True, ready_eval=False, adaptive=2, close=3.0, ink_search=True, mull="duels-hand", duels_lam=0.5,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
                  mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01,
                  opp_model=True, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
@@ -1586,7 +1770,10 @@ class LookaheadPolicy(GreedyPolicy):
         self.mull_cut = mull_cut
         self.mull_rollouts = mull_rollouts
         self.mull_turns = mull_turns
+        # ink_search (default since 2026-12-09 audit): the ink card, or no ink, is chosen by look-ahead instead of
+        # the keep-value heuristic alone; ink_search=False = heuristic only
         self.ink_search = ink_search
+        self._no_ink = None
         self.duels_lam = duels_lam   # weight of duels.ink card preferences in the "duels-hand" mulligan
         self.mull = mull   # "duels-hand" (default: whole hands, learned model + duels.ink) | "duels" (per card) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
         self.mull = mull   # "duels" (real players, duels.ink; default) | "blend" (learned model + duels.ink panel prior) | "model" (learned) | "model-blind" | "checklist" (old rules) | sim | keep7 | ...
@@ -1638,6 +1825,8 @@ class LookaheadPolicy(GreedyPolicy):
         if self.mtg_ctx:
             self._set_ctx(g, p)
         self._horizon = 0
+        if self._no_ink == (id(g.players[p]), g.turn):
+            actions = [a for a in actions if a[0] != "ink"] or actions   # the ink search chose not to ink this turn
         inks = [a for a in actions if a[0] == "ink"]
         if inks and self.ink_late:
             # sequencing: card draw first, then ink from the bigger hand (ink stays available all turn)
@@ -1794,21 +1983,12 @@ class LookaheadPolicy(GreedyPolicy):
 
     def _human_logp(self, g, p, acts):
         """log P(move) under the human policy net over acts (None if the net is missing)."""
-        import numpy as np
-        from .nets import load as load_net
-        from . import encode as E
         path = _net_path(self.human_policy)
         if not _os.path.exists(path):
             return None
-        net = load_net(path)
-        base = evaluate(g, p)
-        gains = [0.0 if a[0] == "end" else GreedyPolicy.score_action(self, g, p, a) - base for a in acts]
-        x = (np.asarray(E.dense(g, p)) - net.mean) / net.std
-        rows = [(E.action_kind(a), *_net_cards(net, g, a), gv) for a, gv in zip(acts, gains)]
-        z = net.logits(x, rows)
-        z = z - z.max()
-        lp = z - np.log(np.exp(z).sum())
+        lp = human_logp(self, path, g, p, acts)
         if self.human_floor is not None:
+            import numpy as np
             lp = np.maximum(lp, self.human_floor)
         return lp
 
@@ -1868,22 +2048,29 @@ class LookaheadPolicy(GreedyPolicy):
                 best = max(best, self.score_action(h, p, b))
         return best
 
+    NOINK = ("noink",)   # search candidate: don't ink this turn
+    NOINK_FROM = 4       # skipping the ink is a candidate from this many cards in the inkwell
+
     def search_ink(self, g, p, inks, actions):
-        """Pick the ink card by simulation: ink it, finish the turn greedily, let the opponent reply."""
-        heur = self.choose_ink(g, p, inks, actions)
-        if heur[0] != "ink":
-            return heur   # heuristic says don't ink this turn
-        # candidates: the heuristic pick plus the 3 cheapest-to-lose alternatives
+        """Pick the ink card, or no ink this turn, by simulation: do it, finish the turn greedily, let the
+        opponent reply. Candidates: the heuristic's card, the 3 cheapest-to-lose others, and (from NOINK_FROM
+        ink on) skipping the ink, the way players keep their cards once they have enough ink."""
+        pick = self.choose_ink(g, p, inks, actions, force=True)
+        skip_ok = len(g.players[p].inkwell) >= self.NOINK_FROM and any(a[0] != "ink" for a in actions)
+        heur = self.NOINK if (skip_ok and self.ink_stop(g, p)) else pick
         hand_vals = sorted(inks, key=lambda a: char_value_static(g.c(a[1]).d))
-        cands = [heur] + [a for a in hand_vals if a != heur][:3]
+        cands = [pick] + [a for a in hand_vals if a != pick][:3] + ([self.NOINK] if skip_ok else [])
         if len(cands) == 1:
-            return heur
+            return pick
         seeds = [self.rng.random() for _ in range(self.samples)]
         best, best_v = heur, -1e18
         for a in cands:
             v = sum(self.rollout(g, p, a, s) for s in seeds) / len(seeds)
-            if v > best_v + (0 if a is not heur else -1e-9):
+            if v > best_v + (0 if a != heur else -1e-9):
                 best, best_v = a, v
+        if best == self.NOINK:
+            self._no_ink = (id(g.players[p]), g.turn)
+            return self._choose_action(g, p, [a for a in actions if a[0] != "ink"])
         return best
 
     def mulligan(self, g, p, hand):
@@ -1959,8 +2146,13 @@ class LookaheadPolicy(GreedyPolicy):
         prev = self.simulating
         self.simulating = True
         try:
-            if a[0] != "end":
+            if self._no_ink == (id(g.players[p]), g.turn):
+                h.players[p].inked = True     # we chose not to ink this turn: the rest of the turn doesn't either
+            if a == self.NOINK:
+                h.players[p].inked = True
+            elif a[0] != "end":
                 h.do(a)
+            if a[0] != "end":
                 while cont:
                     acts = h.legal_actions()
                     nxt = mine.choose_action(h, p, acts)

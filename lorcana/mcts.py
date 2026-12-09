@@ -234,6 +234,15 @@ HAND = {"w": 0.0, "cap": 3}   # set per search by MCTSPolicy (cards in hand, cap
 # tempo early, cards late (MTG strategy, lorcana/strategy.py): ink counts up to `cap`, and cards in hand count
 # `early` times as much while the inkwell is below `cap`; w=0 = off. Set per search by MCTSPolicy.
 INK = {"w": 0.0, "cap": 5, "early": 1.0}
+# soft combo value (lorcana/combo_value.py) in lore units: chance to assemble a combo x the board it answers
+COMBO = {"w": 0.0}
+
+
+def _lore_val(h, u):
+    try:
+        return 1.0 + h.lore_value(u)
+    except Exception:
+        return 1.0
 
 
 def playout(h, p, pol, horizon=None, board=0.0, deny=1.0, value=None):
@@ -271,6 +280,9 @@ def score(h, p, board=0.0, deny=1.0, value=None):
     if INK["w"]:
         ic = INK["cap"]
         lead += INK["w"] * (min(len(h.players[p].inkwell), ic) - min(len(h.players[1 - p].inkwell), ic))
+    if COMBO["w"]:
+        from .combo_value import potential
+        lead += COMBO["w"] * potential(h, p, _lore_val)
     s = 0.5 + 0.5 * math.tanh(lead / 6.0)
     if value is not None:
         net, mix = value
@@ -322,10 +334,10 @@ class MCTSPolicy:
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
                  hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=False,
-                 dev_stop=False, quest_risk=0.0, futile=False,
-                 root="ucb", prior=None, gumbel_m=16, prior_file=None, **_ignored):
+                 dev_stop=False, quest_risk=0.0, futile=False, end_guard_ink=4,
+                 root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, **_ignored):
         # 2026-12-08 logic review fixes (results/mvo-logic/REPORT.md), each measured before becoming a default:
-        #   end_guard   never end the turn while a card can still be inked and the inkwell is below ink_cap
+        #   end_guard   never end the turn while a card can still be inked and the inkwell is below end_guard_ink (4)
         #   dev_stop    root plays/inks/shifts/songs are also scored as "do it, then end the turn" (the better of the
         #               two counts), so "develop, then hold back" is a line the search can see
         #   quest_risk  subtracted from a root quest whose character an opposing character can banish for free next
@@ -335,6 +347,9 @@ class MCTSPolicy:
         #   play_guard  never end the turn while a character card can still be played (characters enter ready, so
         #               they can't be challenged on the opponent's next turn)
         self.play_guard = play_guard
+        # end_guard_ink (2026-12-09 audit): end_guard only forces inking below this many cards in the inkwell
+        # (was ink_cap, 6). From there skipping the ink is a move the search can pick, as players do to keep cards
+        self.end_guard_ink = end_guard_ink
         self.end_guard, self.dev_stop, self.quest_risk, self.futile = end_guard, dev_stop, quest_risk, futile
         self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
         self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
@@ -370,6 +385,7 @@ class MCTSPolicy:
         # quest_lore (playout quest weight x lore gained), hand_w/hand_cap (cards in hand count in the score),
         # zero_quest=False drops quest actions worth 0 lore at the root (e.g. into Don Karnage)
         self.ink_cap, self.quest_lore, self.hand_w, self.hand_cap, self.zero_quest = ink_cap, quest_lore, hand_w, hand_cap, zero_quest
+        self.combo_w = combo_w   # soft combo value in the playout score (lorcana/combo_value.py), lore units
         # "deny lore" style: deny > 1 weighs the opponent's lore more than its own; my_weights changes only
         # its own seat's playout weights (e.g. challenge more, quest less); root_bonus adds a fixed bonus to
         # the search value of a root action type (e.g. {"challenge": 0.03}) so close calls go that way
@@ -380,8 +396,11 @@ class MCTSPolicy:
         self.value = None
         if value:
             try:
-                from . import valuenet
-                self.value = (valuenet.get(None if value is True else value), vmix)
+                from . import valuenet, cardnet
+                if value is not True and cardnet.is_cardnet(value):   # the shared card-level net (lorcana/cardnet.py)
+                    self.value = (cardnet.get(value), vmix)
+                else:
+                    self.value = (valuenet.get(None if value is True else value), vmix)
             except ImportError:
                 self.value = None
         # "raw": the first version (coin-flip effect choices, see default_options)
@@ -413,7 +432,7 @@ class MCTSPolicy:
         if len(actions) > 1 and self.futile:
             from .sanity import futile_challenge
             actions = [a for a in actions if not futile_challenge(g, p, a)] or actions
-        if len(actions) > 1 and self.end_guard and len(g.players[p].inkwell) < (self.ink_cap or 99) \
+        if len(actions) > 1 and self.end_guard and len(g.players[p].inkwell) < min(self.ink_cap or 99, self.end_guard_ink) \
                 and any(a[0] == "ink" for a in actions):
             actions = [a for a in actions if a[0] != "end"]
         if len(actions) > 1 and self.play_guard and any(
@@ -428,6 +447,7 @@ class MCTSPolicy:
             if a is not None:
                 return a
         HAND["w"], HAND["cap"] = self.hand_w, self.hand_cap
+        COMBO["w"] = self.combo_w
         INK["w"], INK["early"] = (self.ink_w, self.hand_early) if self.stage else (0.0, 1.0)
         deny = self.deny
         if self.role:

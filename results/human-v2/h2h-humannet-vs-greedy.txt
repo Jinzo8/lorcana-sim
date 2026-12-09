@@ -1,0 +1,1 @@
+Human-net vs greedy: Human-net scores 42.0% +/- 4.7 (paired, 100 blocks of 4) [naive +/- 4.9] over 400 games, avg 20.3 turns

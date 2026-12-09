@@ -299,6 +299,11 @@ class Game:
                 emit(self, "discard" if old == "hand" else "mill", {"prev": [uid], "player": c.owner})
             if old == "discard":
                 emit(self, "leave_discard", {"prev": [uid], "player": c.owner})
+        if old == "play" and zone != "play" and not c.d.handwritten:
+            # "when this character leaves play": banished, returned to hand, put into a deck or an inkwell
+            a = _G.abil(c.def_id)
+            if a is not None and "leaves_play" in a.by_trigger:
+                _G.fire(self, uid, "leaves_play", {"controller": c.owner})
 
     def draw(self, p, n=1):
         pl = self.players[p]
@@ -591,12 +596,14 @@ class Game:
         for u in list(self.players[p].play):
             if self.cards[u].d.temp_shift and self.cards[u].tmp.get("temp_shift"):
                 self._unshift(u)
+        # "this turn" effects end before the end-of-turn game state check, so a character kept alive only by
+        # a +willpower this turn is banished now, not after the next player's start-of-turn abilities
+        for u in self.players[0].play + self.players[1].play:
+            self.c(u).tmp = {}
         self.state_check()
         if not self.players[p].deck:
             self.log(f"P{p} ends turn with an empty deck and loses")
             self.end_game(self.opp(p))
-        for u in self.players[0].play + self.players[1].play:
-            self.c(u).tmp = {}
         if self.turn >= MAX_TURNS:
             self.end_game(None)
         self.active = self.opp(p)
@@ -740,9 +747,11 @@ class Game:
         acts += activated_abilities(self, p)
         activated_actions = _G.activated_actions
         acts += activated_actions(self, p)
-        # Adventurous: must quest each turn if able
+        # Adventurous: must quest each turn if able. Reckless: can't quest and must challenge each turn
+        # if able, so the turn can't end while a Reckless character can still challenge
         if not any(a[0] == "quest" and (self.cards[a[1]].d.adventurous or (self.cards[a[1]].mods and any(
-                m[0] == "must_quest" for m in self.cards[a[1]].mods))) for a in acts):
+                m[0] == "must_quest" for m in self.cards[a[1]].mods))) for a in acts) and \
+                not any(a[0] == "challenge" and self.has_reckless(a[1]) for a in acts):
             acts.append(("end",))
         return acts
 
@@ -764,15 +773,47 @@ class Game:
                 if self.cards[u].def_id not in seen:
                     seen.add(self.cards[u].def_id)
                     opts.append((u,))
-        if d.sing_together is not None and not singles:
-            chosen, total = [], 0
-            for u in sorted(ready, key=lambda u: -val(u)):
-                chosen.append(u)
-                total += val(u)
-                if total >= d.sing_together:
-                    opts.append(tuple(chosen))
-                    break
+        if d.sing_together is not None:
+            opts += self._sing_together_groups(ready, val, d.sing_together)
         return opts
+
+    SING_GROUPS = 6   # most Sing Together groups offered per song
+
+    def _sing_together_groups(self, ready, val, need):
+        """Sing Together (CR: any number of your characters with total cost N or more may exert to sing the
+        song): the groups of two or more ready characters that reach N with no member to spare (dropping any one
+        falls short), one per set of card defs, least lore exerted first, then least singing value, at most
+        SING_GROUPS of them. A lone character that reaches N is already a plain singer option."""
+        cards = self.cards
+        pool = sorted((u for u in ready if val(u) < need), key=lambda u: (-val(u), cards[u].d.lore, u))
+        if sum(val(u) for u in pool) < need:
+            return []
+        vals = [val(u) for u in pool]
+        suffix = [0] * (len(pool) + 1)
+        for i in range(len(pool) - 1, -1, -1):
+            suffix[i] = suffix[i + 1] + vals[i]
+        found = {}
+        budget = [4000]   # search nodes: a wide board can't stall legal_actions
+
+        def dfs(i, chosen, total):
+            budget[0] -= 1
+            if total >= need:
+                if len(chosen) >= 2 and total - min(vals[j] for j in chosen) < need:
+                    grp = tuple(pool[j] for j in chosen)
+                    key = tuple(sorted(cards[u].def_id for u in grp))
+                    rank = (sum(cards[u].d.lore for u in grp), total, len(grp))
+                    if key not in found or rank < found[key][0]:
+                        found[key] = (rank, grp)
+                return
+            if i == len(pool) or total + suffix[i] < need or budget[0] <= 0:
+                return
+            chosen.append(i)
+            dfs(i + 1, chosen, total + vals[i])
+            chosen.pop()
+            dfs(i + 1, chosen, total)
+
+        dfs(0, [], 0)
+        return [grp for _, grp in sorted(found.values())[:self.SING_GROUPS]]
 
     def challenge_targets(self, att):
         p = self.cards[att].owner
@@ -998,6 +1039,7 @@ class Game:
             c.zone = "play"
             c.tmp, c.used, c.mods = {}, set(), []
             c.exerted, c.damage, c.entered_turn = base.exerted, base.damage, base.entered_turn
+            c.at, base.at = base.at, -1    # the shifted character is wherever the card under it was
             c.under = base.under + [shift_onto]
             if c.d.temp_shift:
                 c.tmp["temp_shift"] = 1
