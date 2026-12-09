@@ -89,3 +89,21 @@ runs: it was here once as a yardstick for ZACH.
 `python tools/bot_tournament.py --seed 1209`: double elimination, best of 3, each bot one random deck for the event
 (`tournament-1209.md`). MOOO (Amber/Steel) won from the losers bracket, beating ZACH (CCQ Amethyst/Steel) 2-0 and
 2-1 in the grand final and reset. One event is mostly deck and shuffle luck; rerun with other seeds for more.
+
+## League 3: 504 games, the four round-2 bots only (2026-12-09)
+
+`python tools/bot_league.py --games 84 --seed 9000 --out results/bots/league3-504.jsonl` (full output: `league3-504.md`).
+The round-2 settings (smaller-search ZACH, milder MATT), no Optimus, 84 games per pairing on a fresh seed (about ±11
+points per pairing at 95%).
+
+| | CODY | MOOO | MATT | ZACH | Overall |
+| --- | --- | --- | --- | --- | --- |
+| CODY | | 45% | 39% | 24% | 36.1% |
+| MOOO | 55% | | 45% | 29% | 42.9% |
+| MATT | 61% | 55% | | 29% | 48.0% |
+| ZACH | 76% | 71% | 71% | | 73.0% |
+
+- Same order as league 2: ZACH well ahead (but now beatable, about 1 game in 4), MATT and MOOO close, CODY last.
+- Going first won 277 of 504 (55.0% ± 4.3), a small edge. No draws, stalls or crashes; 8 to 38 player turns, mean 17.0.
+- Realism: MOOO 10% off real players' habits, MATT 11%, CODY 14%, ZACH 17%. MATT's milder lean shows: his quest share
+  is 0.76, down from 0.83 in league 1.
