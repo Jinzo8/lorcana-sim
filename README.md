@@ -420,3 +420,14 @@ positions, with no loss of strength (50.7% ± 2.6 over 720 paired games vs the v
 (`--qmix`), playout cap randomization (`--full-iters`, `--full-frac`), root noise (`--dirichlet`), a sequential gate
 (`--gate-sprt 0,3`) and Optimus as the benchmark (`--bench-vs optimus`). Runs 1-2 are unchanged. Plan, offline check
 and the run 3 command: [results/az-run3/PLAN.md](results/az-run3/PLAN.md).
+
+## Actions, songs and combo pieces (2026-12-09, default on)
+
+When choosing what to ink or discard, the AI valued every action, song and item at 1 + 0.3 x cost against about
+1.6 + 1.0 x cost for a character, so removal, card draw, songs and combo pieces went into the inkwell first. Now
+(`ink_v2` in `lorcana/ai.py`): non-characters are valued like a character of their cost; combo pieces get a soft
+bonus while a partner is in hand or play, split across copies (never a ban); the human-trained value net
+(`results/baseline/value.json`, weight `ink_vnet`) scores each ink; Sing Together songs aren't priced as hard casts. Same 144 deals: Circle of
+Life inked 35 → 13 times and cast 25 → 40; Strength of a Raging Fire inked 9 → 2. Head-to-head vs the old AI: 49.7% ± 2.6 over 576 paired games (same strength, better card use).
+`python tools/card_fate.py CONFIG` counts what happens to each card. Details: [results/action-ink/FINDINGS.md](results/action-ink/FINDINGS.md).
+Old AI: `{"kw": {"feat": ["no_ink_v2"]}}`.

@@ -1,0 +1,49 @@
+{"kw":{"feat":["ink_v2"]},"w":{"ink_vnet":1.0}}: 144 games, decks circle-of-life-worlds,emerald-ruby-worlds,emerald-amethyst-red,amber-steel-worlds,porfiry,detectives-worlds
+deck                     kind        inked  played  in hand  ink %
+amber-steel-worlds       character     221     406       81    31%
+amber-steel-worlds       song            2      17        5     8%
+circle-of-life-worlds    character     328     407       69    41%
+circle-of-life-worlds    song           66     214       51    20%
+detectives-worlds        action         23      10        0    70%
+detectives-worlds        character     214     588      152    22%
+emerald-amethyst-red     action         48      34        9    53%
+emerald-amethyst-red     character     201     399       72    30%
+emerald-amethyst-red     item           62      64       15    44%
+emerald-amethyst-red     song           57      97       23    32%
+emerald-ruby-worlds      action         82     111        5    41%
+emerald-ruby-worlds      character     105     291       81    22%
+emerald-ruby-worlds      item           92      86       16    47%
+emerald-ruby-worlds      song          123      92        8    55%
+porfiry                  action         19       6        8    58%
+porfiry                  character     227     583       79    26%
+
+non-character cards:
+amber-steel-worlds       Strength of a Raging Fire             2 inked   17 played   5 hand  ink   8%
+circle-of-life-worlds    Malicious, Mean, and Scary           21 inked   42 played   6 hand  ink  30%
+circle-of-life-worlds    Akood et Emuti                        0 inked   72 played   9 hand  ink   0%
+circle-of-life-worlds    Strike a Good Match                  28 inked   32 played   5 hand  ink  43%
+circle-of-life-worlds    To Wither a Flower                    0 inked   35 played   9 hand  ink   0%
+circle-of-life-worlds    Circle of Life                       17 inked   33 played  22 hand  ink  24%
+circle-of-life-worlds    Prince Phillip - Vanquisher of Foe   46 inked   14 played  18 hand  ink  59%
+detectives-worlds        Besties, Assemble!                   23 inked   10 played   0 hand  ink  70%
+emerald-amethyst-red     Junior Woodchuck Guidebook           31 inked   38 played   5 hand  ink  42%
+emerald-amethyst-red     Malicious, Mean, and Scary           11 inked   53 played  11 hand  ink  15%
+emerald-amethyst-red     Retro Evolution Device               31 inked   26 played  10 hand  ink  46%
+emerald-amethyst-red     Piercing Attack                      32 inked   24 played   2 hand  ink  55%
+emerald-amethyst-red     Everyone Knows Juanita                0 inked   26 played   8 hand  ink   0%
+emerald-amethyst-red     Creative Inspiration                 16 inked   10 played   7 hand  ink  48%
+emerald-amethyst-red     Above the Crowd                      46 inked   18 played   4 hand  ink  68%
+emerald-amethyst-red     Prince Phillip - Vanquisher of Foe   17 inked   27 played  23 hand  ink  25%
+emerald-ruby-worlds      Malicious, Mean, and Scary           16 inked   35 played   4 hand  ink  29%
+emerald-ruby-worlds      Retro Evolution Device               50 inked   29 played   7 hand  ink  58%
+emerald-ruby-worlds      Strike a Good Match                  38 inked   34 played   1 hand  ink  52%
+emerald-ruby-worlds      Inner Strength                       19 inked   54 played   3 hand  ink  25%
+emerald-ruby-worlds      Strange Things                       34 inked    3 played   1 hand  ink  89%
+emerald-ruby-worlds      Sabotage                             12 inked    0 played   0 hand  ink 100%
+emerald-ruby-worlds      Piercing Attack                      17 inked   11 played   1 hand  ink  59%
+emerald-ruby-worlds      Rivera Family Photo                  12 inked   31 played   1 hand  ink  27%
+emerald-ruby-worlds      The Torn Corner                      30 inked   26 played   8 hand  ink  47%
+emerald-ruby-worlds      Another Tale to Spin                 35 inked   20 played   2 hand  ink  61%
+emerald-ruby-worlds      Prince Phillip - Vanquisher of Foe   13 inked   13 played  17 hand  ink  30%
+emerald-ruby-worlds      Improvise                            34 inked   46 played   1 hand  ink  42%
+porfiry                  The Horseman Strikes!                19 inked    6 played   8 hand  ink  58%

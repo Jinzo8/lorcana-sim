@@ -1,0 +1,49 @@
+optimus: 144 games, decks circle-of-life-worlds,emerald-ruby-worlds,emerald-amethyst-red,amber-steel-worlds,porfiry,detectives-worlds
+deck                     kind        inked  played  in hand  ink %  held castable  discarded
+amber-steel-worlds       character     220     421       81    30%             21          0
+amber-steel-worlds       song            9      11        5    36%              1          1
+circle-of-life-worlds    character     292     407       74    38%              2         74
+circle-of-life-worlds    song           93     200       47    27%             32         70
+detectives-worlds        action         25       6        1    78%              0          0
+detectives-worlds        character     205     577      151    22%             23          0
+emerald-amethyst-red     action         43      40        9    47%              0         13
+emerald-amethyst-red     character     187     400       87    28%              1         49
+emerald-amethyst-red     item           75      52       13    54%              1         15
+emerald-amethyst-red     song           66      92       17    38%             35         32
+emerald-ruby-worlds      action         80     122        3    39%              0         27
+emerald-ruby-worlds      character     118     290       78    24%              1         22
+emerald-ruby-worlds      item           95      85       12    49%              0         23
+emerald-ruby-worlds      song          105     111        9    47%             10         81
+porfiry                  action         21       6        3    70%              0          1
+porfiry                  character     233     569       89    26%              9          0
+
+non-character cards:
+amber-steel-worlds       Strength of a Raging Fire             9 inked   11 played   5 hand    1 held   1 disc  ink  36%
+circle-of-life-worlds    Malicious, Mean, and Scary           23 inked   41 played   5 hand    9 held   9 disc  ink  33%
+circle-of-life-worlds    Akood et Emuti                        0 inked   77 played   9 hand   16 held  18 disc  ink   0%
+circle-of-life-worlds    Strike a Good Match                  35 inked   25 played   6 hand    1 held  14 disc  ink  53%
+circle-of-life-worlds    To Wither a Flower                    0 inked   32 played   7 hand    6 held  17 disc  ink   0%
+circle-of-life-worlds    Circle of Life                       35 inked   25 played  20 hand    0 held  12 disc  ink  44%
+circle-of-life-worlds    Prince Phillip - Vanquisher of Foe   37 inked   12 played  22 hand    0 held  13 disc  ink  52%
+detectives-worlds        Besties, Assemble!                   25 inked    6 played   1 hand    0 held   0 disc  ink  78%
+emerald-amethyst-red     Junior Woodchuck Guidebook           41 inked   29 played   4 hand    0 held   5 disc  ink  55%
+emerald-amethyst-red     Malicious, Mean, and Scary           17 inked   52 played   5 hand   22 held   6 disc  ink  23%
+emerald-amethyst-red     Retro Evolution Device               34 inked   23 played   9 hand    1 held  10 disc  ink  52%
+emerald-amethyst-red     Piercing Attack                      28 inked   28 played   6 hand    0 held   6 disc  ink  45%
+emerald-amethyst-red     Everyone Knows Juanita                0 inked   28 played   9 hand   11 held  18 disc  ink   0%
+emerald-amethyst-red     Creative Inspiration                 15 inked   12 played   3 hand    0 held   7 disc  ink  50%
+emerald-amethyst-red     Above the Crowd                      49 inked   12 played   3 hand    2 held   8 disc  ink  77%
+emerald-amethyst-red     Prince Phillip - Vanquisher of Foe   21 inked   28 played  22 hand    0 held   5 disc  ink  30%
+emerald-ruby-worlds      Malicious, Mean, and Scary           14 inked   39 played   5 hand    8 held  21 disc  ink  24%
+emerald-ruby-worlds      Retro Evolution Device               58 inked   24 played   7 hand    0 held  11 disc  ink  65%
+emerald-ruby-worlds      Strike a Good Match                  33 inked   44 played   1 hand    0 held  21 disc  ink  42%
+emerald-ruby-worlds      Inner Strength                       18 inked   56 played   1 hand    0 held   8 disc  ink  24%
+emerald-ruby-worlds      Strange Things                       23 inked   10 played   3 hand    0 held  13 disc  ink  64%
+emerald-ruby-worlds      Sabotage                             12 inked    0 played   1 hand    0 held   2 disc  ink  92%
+emerald-ruby-worlds      Piercing Attack                      15 inked   17 played   0 hand    0 held   8 disc  ink  47%
+emerald-ruby-worlds      Rivera Family Photo                   6 inked   35 played   0 hand    0 held   1 disc  ink  15%
+emerald-ruby-worlds      The Torn Corner                      31 inked   26 played   5 hand    0 held  11 disc  ink  50%
+emerald-ruby-worlds      Another Tale to Spin                 35 inked   18 played   0 hand    2 held  26 disc  ink  66%
+emerald-ruby-worlds      Prince Phillip - Vanquisher of Foe   24 inked   12 played  10 hand    0 held   1 disc  ink  52%
+emerald-ruby-worlds      Improvise                            35 inked   49 played   1 hand    0 held   9 disc  ink  41%
+porfiry                  The Horseman Strikes!                21 inked    6 played   3 hand    0 held   1 disc  ink  70%
