@@ -10,6 +10,7 @@
 //! - `policy`    the `Policy` trait the engine asks for decisions, plus simple policies
 //! - `trace`     the text trace the parity harness compares against Python (parity/py_trace.py)
 pub mod abilities;
+pub mod bot;
 pub mod cards;
 pub mod game;
 pub mod custom;
