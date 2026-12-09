@@ -68,7 +68,23 @@ def _log_choose(n, k):
     return lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1)
 
 
+_POST_MEMO = {}
+
+
 def deck_posterior(seen, decks, prior=None):
+    """Memoised _deck_posterior: the answer depends only on the seen cards, the deck lists and the prior, and
+    ISMCTS asks the same question every iteration of a decision. Returns a fresh dict each call."""
+    key = (frozenset(Counter(seen).items()), tuple((k, tuple(v)) for k, v in decks.items()),
+           None if prior is None else tuple(prior.items()))
+    hit = _POST_MEMO.get(key)
+    if hit is None:
+        if len(_POST_MEMO) > 20000:
+            _POST_MEMO.clear()
+        hit = _POST_MEMO[key] = _deck_posterior(seen, decks, prior)
+    return dict(hit)
+
+
+def _deck_posterior(seen, decks, prior=None):
     """P(deck | seen cards); prior = P(deck) from earlier games of the match (default uniform); multivariate-hypergeometric likelihood. A deck that can't
     contain the seen cards gets a tiny floor so an off-list card doesn't zero everything."""
     s = Counter(seen)

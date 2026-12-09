@@ -394,8 +394,10 @@ def _set_card(g, uid, cid, defs):
     c.d = cdef(c.def_id)
 
 
-def sim_check(before, action, after, seed=0):
-    """(status, detail, mapping problems) for one exact move; see the module docstring."""
+def sim_check(before, action, after, seed=0, capture=None):
+    """(status, detail, mapping problems) for one exact move; see the module docstring.
+    capture: a dict that, when the move is legal in the sim (ok or diverged), receives the sim position before
+    the move ("game", untouched), the seat, the sim's legal actions and the one that matches the move ("action")."""
     from advisor.state import build_game
     from lorcana.engine import GameOver
     kind = action["kind"]
@@ -536,7 +538,11 @@ def sim_check(before, action, after, seed=0):
                 if len(d) < len(best_diffs):
                     best, best_diffs = a, d
                 if not d:
+                    if capture is not None:
+                        capture.update(game=g, seat=seat, legal=legal, action=a)
                     return "ok", f"{a[0]} (other choice)", mapping
+    if capture is not None:
+        capture.update(game=g, seat=seat, legal=legal, action=best)
     if not best_diffs:
         return "ok", best[0], mapping
     return "diverged", "; ".join(best_diffs), mapping
@@ -724,7 +730,7 @@ def build_live_game(gid, g, sim=True):
     return rec, decisions
 
 
-def build_replay_game(path, sim=True):
+def build_replay_game(path, sim=True, capture=False):
     """A duels.ink replay file -> (record, decisions). Uses advisor/duels.py's reader."""
     from advisor.duels import alias_by_name, load_replay, replay_steps, to_state
     from lorcana.cards import CARDS, REPRINTS
@@ -767,8 +773,9 @@ def build_replay_game(path, sim=True):
         t = f.get("actionType") or ""
         if f.get("seq") in undone or t.startswith(("FREE_UNDO", "UNDO", "RESPOND_TO_PROMPT", "GAME_FINISH", "CONCEDE")):
             continue
-        # newer replays carry the exact move, with instance ids, as takenAction
-        raw = next((x for x in (f.get("action"), f.get("takenAction")) if isinstance(x, dict)), None) or dict(f, type=t)
+        # current replays keep the move in "takenAction" (older ones in "action"); copy so setdefault below
+        # doesn't change the frame
+        raw = next((dict(f[k]) for k in ("action", "takenAction") if isinstance(f.get(k), dict)), None) or dict(f, type=t)
         raw.setdefault("player", f.get("player"))
         a = action_from_duels(raw)
         a["source"] = "replay"
@@ -784,7 +791,10 @@ def build_replay_game(path, sim=True):
              "focus": a["seat"] == sb.get("me"), "state": sb, "action": a}
         if sim:
             a2 = dict(a, source="duels")
-            d["sim_check"], d["sim_detail"], d["sim_mapping"] = sim_check(sb, a2, resolved, seed=len(decisions))
+            cap = {} if capture else None
+            d["sim_check"], d["sim_detail"], d["sim_mapping"] = sim_check(sb, a2, resolved, seed=len(decisions), capture=cap)
+            if cap:
+                d["_sim"] = cap   # in-memory only (tools/human_data.py); not JSON
         else:
             d["sim_check"], d["sim_detail"] = "skipped", "sim check off"
         decisions.append(d)

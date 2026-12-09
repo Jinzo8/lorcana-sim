@@ -63,10 +63,14 @@ class ValueNet:
         H = np.tanh(self.b1 + X @ self.Wd + S @ self.Ws)
         return H, H @ self.w2 + self.b2 + X @ self.wlin
 
-    def fit(self, dense_rows, sparse_rows, y, epochs=8, lr=3e-3, batch=256, l2=1e-4, val=None, log=print, seed=0):
+    def fit(self, dense_rows, sparse_rows, y, epochs=8, lr=3e-3, batch=256, l2=1e-4, val=None, log=print, seed=0,
+            keep_norm=False):
+        """keep_norm: fine-tune a trained net (keep its input standardisation instead of refitting it)."""
         X = np.asarray(dense_rows, dtype=float)
-        self.mean = X.mean(axis=0)
-        self.std = X.std(axis=0) + 1e-6
+        if not keep_norm:
+            self.mean = X.mean(axis=0)
+            self.std = X.std(axis=0) + 1e-6
+        self.std = _safe_std(self.std)
         X = (X - self.mean) / self.std
         y = np.asarray(y, dtype=float)
         n = len(y)
@@ -75,6 +79,7 @@ class ValueNet:
         v = {k: np.zeros_like(np.asarray(getattr(self, k), dtype=float)) for k in params}
         t = 0
         rng = np.random.default_rng(seed)
+        best = None   # (held-out log loss, params): with val, the best epoch is kept, not the last
         for ep in range(epochs):
             order = rng.permutation(n)
             for s in range(0, n, batch):
@@ -98,8 +103,15 @@ class ValueNet:
                     setattr(self, k, getattr(self, k) - step)
             msg = f"  epoch {ep + 1}: train log loss {self.log_loss(X, sparse_rows, y, standardised=True):.4f}"
             if val is not None:
-                msg += f", held-out log loss {self.log_loss(*val):.4f}, accuracy {self.accuracy(*val):.3f}"
+                vl = self.log_loss(*val)
+                msg += f", held-out log loss {vl:.4f}, accuracy {self.accuracy(*val):.3f}"
+                if best is None or vl < best[0]:
+                    best = (vl, {k: np.array(getattr(self, k), dtype=float, copy=True) for k in params})
             log(msg)
+        if best is not None:
+            for k, x in best[1].items():
+                setattr(self, k, float(x) if k == "b2" else x)
+            log(f"  kept the best epoch: held-out log loss {best[0]:.4f}")
 
     def predict(self, dense_rows, sparse_rows, standardised=False):
         X = np.asarray(dense_rows, dtype=float)
@@ -139,7 +151,16 @@ class ValueNet:
         for k in ("mean", "std", "Wd", "Ws", "b1", "w2", "wlin"):
             setattr(net, k, np.asarray(d[k], dtype=float))
         net.b2 = float(d["b2"])
+        net.std = _safe_std(net.std)
         return net
+
+
+def _safe_std(std):
+    """An input that never varied in training (e.g. "to move" in human games, where only the replay owner's own
+    decisions are kept) has std ~1e-6; any other value then reaches the net scaled by about a million and saturates
+    it. Such inputs are scaled by 1 instead (the weights learned nothing from them anyway)."""
+    std = np.asarray(std, dtype=float)
+    return np.where(std < 1e-3, 1.0, std)
 
 
 def _bag(sparse_rows, rows, width, offset=0):

@@ -191,6 +191,24 @@ def test_replay_attack_is_a_challenge():
     assert a["kind"] == "challenge" and a["refs"] == [5, 9] and a["seat"] == 1
 
 
+def test_sim_check_capture_gives_position_and_move(tmp_path):
+    """tools/human_data.py relies on sim_check(capture=...) for the sim position and the matched legal move."""
+    g = make_game(p0_play=[JUDY], p1_play=[POOCH], p0_hand=[POOCH])
+    judy = find(g, 0, JUDY)
+    before = export_state(g, 0)
+    g.do(("quest", judy))
+    after = export_state(g, 0)
+    a = hg.action_from_duels({"type": "QUEST", "player": 1, "cardId": JUDY, "cardInstanceId": f"c{judy}"})
+    a["source"] = "duels"
+    cap = {}
+    status, _, _ = hg.sim_check(before, a, after, capture=cap)
+    assert status == "ok"
+    assert cap["action"] in cap["legal"] and cap["action"][0] == "quest" and cap["seat"] == 0
+    from lorcana import encode as E
+    dense, sparse = E.encode(cap["game"], 0)
+    assert len(dense) == E.N_DENSE
+
+
 def test_replay_moves_without_instance_ids_are_checked_by_card_id():
     """duels.ink API replays name the card but not the instance: the check finds the copy itself."""
     g = make_game(p0_play=[JUDY, JUDY], p1_play=[POOCH], p0_hand=[POOCH])
