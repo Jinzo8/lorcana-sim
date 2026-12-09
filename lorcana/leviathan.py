@@ -106,6 +106,11 @@ def combo_turn(policy, g, p, actions, budget=500, depth=6, min_gain=5.0):
     before = {u: char_value(g, u) for u in theirs}
     mine = {u: char_value(g, u) for u in g.chars(p)}
     lore0 = g.players[o].lore
+    total = sum(before.values())
+    # hold a small wipe (2026-12-09 audit): unless the opponent is close to 20, only force a line that clears at
+    # least half of their board; a smaller one is left to the normal search, which can still cast it
+    from .hardrules import opp_threat
+    urgent = opp_threat(g, p) >= 16
     root = g.clone()
     root.rng = random.Random(policy.rng.random())
     root.rng.shuffle(root.players[p].deck)   # we don't know our own deck order
@@ -120,8 +125,8 @@ def combo_turn(policy, g, p, actions, budget=500, depth=6, min_gain=5.0):
             return 1e6 if h.winner == p else -1e6
         left = set(h.chars(o))
         removed = sum(v for u, v in before.items() if u not in left)
-        if removed < 4.0:
-            return 0.0   # not a wipe: leave it to the normal search
+        if removed < 4.0 or (not urgent and removed < 0.5 * total):
+            return 0.0   # not a wipe worth forcing: leave it to the normal search
         now = h.chars(p)
         lost = sum(v for u, v in mine.items() if u not in now)   # e.g. the Olaf or Leviathan the Device banishes
         new_bodies = sum(char_value(h, u) for u in now if u not in mine)

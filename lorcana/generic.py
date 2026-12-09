@@ -547,7 +547,7 @@ def _effect(g, src, p, e, ctx):
         ctx["did"] = healed > 0
         ctx["prev"] = targets
     elif k == "exert":
-        targets = _targets(g, p, e[1], src, ctx, "debuff")
+        targets = _targets(g, p, e[1], src, ctx, "debuff", exert=True)
         for u in targets:
             if not g.cr(u).exerted:
                 g.c(u).exerted = True
@@ -890,8 +890,10 @@ def activated_actions(g, p):
                 continue
             if ab.once and ("once:" + ab.text[:24]) in c.used:
                 continue
-            if not cost.get("exert") and not cost.get("other_exert") and ("act%d" % i) in c.used:
-                continue   # ink-only abilities: once per turn here to keep the search finite
+            if not cost.get("exert") and not cost.get("other_exert") and not cost.get("ink") and ("act%d" % i) in c.used:
+                continue   # free abilities with no exert: once per turn to keep the search finite
+            if cost.get("ink") and c.tmp.get("acts%d" % i, 0) >= 4:
+                continue   # ink-cost abilities repeat while ink lasts, as the rules allow (cap 4 a turn, a safety net)
             acts.append(("gen_ability", u, i))
     return acts
 
@@ -920,6 +922,7 @@ def use_activated(g, act):
         c.used.add("act%d" % i)
     if cost.get("ink"):
         g.pay_ink(p, cost["ink"])
+        c.tmp["acts%d" % i] = c.tmp.get("acts%d" % i, 0) + 1
     if cost.get("discard"):
         hand = g.players[p].hand
         x = g.ask(p, "discard_own", list(hand), may=False) or hand[0]
