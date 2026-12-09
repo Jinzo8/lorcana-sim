@@ -95,6 +95,34 @@ def default_options(g, p, kind, opts, discard=False, info=None):
             return []
     if all(x is None or x is True or x is False for x in opts):
         return [True] if True in opts and kind not in NO_DEFAULT else []
+    if kind == "shuffle_away":
+        # Chernabog - Unnatural Force: the opponent then plays a character from their discard for free, so only
+        # shuffle away something that costs more than the best character they can get back (2026-12-09 sim:
+        # Megatron shuffled a 1-cost Mickey and handed back a Lilo - Bundled Up banished that turn)
+        try:
+            cs = [x for x in opts if x is not None]
+            if not cs:
+                return []
+            val = lambda x: g.cr(x).d.cost + len(g.cr(x).under)
+            top = max(val(x) for x in cs)
+            back = max((g.cr(u).d.cost for u in g.players[g.cr(cs[0]).owner].discard
+                        if g.cr(u).d.type == "character"), default=-1)
+            if top > back:
+                return [x for x in cs if val(x) == top]
+            return [None] if None in opts else []
+        except Exception:
+            return []
+    if kind == "cauldron":
+        # Taran - Magically Armed: from the opponent's discard, their costliest characters first
+        try:
+            theirs = [x for x in opts if x is not None and g.cr(x).owner != p]
+            chars = [x for x in theirs if g.cr(x).d.type == "character"] or theirs
+            if not chars:
+                return [None] if None in opts else []
+            top = max(g.cr(x).d.cost for x in chars)
+            return [x for x in chars if g.cr(x).d.cost == top]
+        except Exception:
+            return []
     if kind in FRIENDLY or kind in HOSTILE:
         side = p if kind in FRIENDLY else 1 - p
         try:
@@ -369,7 +397,7 @@ class MCTSPolicy:
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
                  hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=False,
                  dev_stop=False, quest_risk=0.0, futile=False, end_guard_ink=4,
-                 root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, **_ignored):
+                 root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, order=True, **_ignored):
         # 2026-12-08 logic review fixes (results/mvo-logic/REPORT.md), each measured before becoming a default:
         #   end_guard   never end the turn while a card can still be inked and the inkwell is below end_guard_ink (4)
         #   dev_stop    root plays/inks/shifts/songs are also scored as "do it, then end the turn" (the better of the
@@ -381,6 +409,7 @@ class MCTSPolicy:
         #   play_guard  never end the turn while a character card can still be played (characters enter ready, so
         #               they can't be challenged on the opponent's next turn)
         self.play_guard = play_guard
+        self.order = order   # sanity.challenge_first: challenge before a sweeper it sets up (2026-12-09); order=False = old
         # end_guard_ink (2026-12-09 audit): end_guard only forces inking below this many cards in the inkwell
         # (was ink_cap, 6). From there skipping the ink is a move the search can pick, as players do to keep cards
         self.end_guard_ink = end_guard_ink
@@ -458,6 +487,18 @@ class MCTSPolicy:
 
     # --------------------------------------------------------------- main phase
     def choose_action(self, g, p, actions):
+        a = self._choose_root(g, p, actions)
+        if self.order and len(actions) > 1:
+            # an action that banishes more after a challenge (To Wither a Flower): make the challenge first,
+            # the action stays available (lorcana/sanity.challenge_first)
+            from .sanity import challenge_first
+            c = challenge_first(g, p, a, actions)
+            if c is not None:
+                self.pending, self._ord = None, {}
+                return c
+        return a
+
+    def _choose_root(self, g, p, actions):
         self.pending, self._ord = None, {}
         if len(actions) > 1 and (not self.zero_quest or self.skip_waste):
             from .sanity import prune, zero_quest, wasted_challenge

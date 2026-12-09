@@ -720,6 +720,7 @@ class GreedyPolicy:
         self.rng = random.Random(seed)
         self.simulating = False
         self.simulating_support = False
+        self._support_plan = None   # committed Support-for-removal line (_support_for_removal)
         self.w = dict(DEFAULT_W, **(w or {}))
         self.deck_prior = None   # P(opponent deck) from earlier games of a Bo3 (match.py sets it)
 
@@ -791,7 +792,14 @@ class GreedyPolicy:
             # never quest for 0 lore; outside search, never lose a character in a challenge for nothing
             from .sanity import prune
             actions = prune(g, p, actions, challenges=not self.simulating)
-        return self._with_w(self._choose_action, g, p, actions)
+        a = self._with_w(self._choose_action, g, p, actions)
+        if not self.simulating and len(actions) > 1:
+            a = self._follow_support_plan(g, p, actions) or a
+            if "no_order" not in self.feat:
+                # an action that banishes more after a challenge (To Wither a Flower): challenge first
+                from .sanity import challenge_first
+                a = challenge_first(g, p, a, actions) or a
+        return a
 
     def _choose_action(self, g, p, actions):
         inks = [a for a in actions if a[0] == "ink"]
@@ -1056,6 +1064,23 @@ class GreedyPolicy:
             return min(options, key=lambda u: g.c(u).damage)
         if kind == "discard_from_opponent":
             return max(options, key=lambda u: g.c(u).d.cost)
+        if kind == "dino_banish":
+            # Retro Evolution Device: the biggest upgrade we can get (Olaf -> Leviathan, Milo -> Phillip), giving up
+            # the least for it (the rule the effect itself used to apply)
+            pairs = [x for x in info.get("pairs") or () if x[0] in options]
+            if pairs:
+                return max(pairs, key=lambda x: (char_value_static(g.c(x[1]).d) - char_value(g, x[0]),
+                                                 g.c(x[1]).d.cost))[0]
+            return min(options, key=lambda u: char_value(g, u))
+        if kind == "dino_play":
+            return max(options, key=lambda u: (char_value_static(g.c(u).d), g.c(u).d.cost))
+        if kind == "cauldron":
+            # Taran - Magically Armed: the opponent's discard (their recursion fuel), biggest characters first
+            theirs = [u for u in options if g.c(u).owner == o]
+            if not theirs:
+                return None
+            chars = [u for u in theirs if g.c(u).d.type == "character"]
+            return max(chars or theirs, key=lambda u: g.c(u).d.cost)
         if kind == "discard_own" and "choice_v2" in self.feat:
             hand = g.players[p].hand
             # ink_v2 values (actions and songs worth a card of their cost, combo pieces kept with their partners),
@@ -1309,9 +1334,35 @@ class GreedyPolicy:
         for t in sorted(cands, key=lambda u: -char_value(g, u)):
             h = g.clone()
             h.c(t).tmp["str"] = h.c(t).tmp.get("str", 0) + amount
-            if self._can_banish_this_turn(h, p, t):
+            line = self._can_banish_this_turn(h, p, t)
+            if line:
+                if not self.simulating:
+                    # commit to the line that justified the buff (2026-12-09 sim: Support went on an opposing
+                    # Aladdin for Judy Always Vigilant, then the search played other cards and never banished it)
+                    self._support_plan = {"turn": g.turn, "p": p, "target": t, "line": list(line)}
                 return t
         return None
+
+    def _follow_support_plan(self, g, p, actions):
+        """The next step of the committed Support-for-removal line, or None (and drop the plan) once the target
+        is gone, the turn is over or a step is no longer legal."""
+        plan = getattr(self, "_support_plan", None)
+        if not plan:
+            return None
+        t = plan["target"]
+        if plan["turn"] != g.turn or plan["p"] != p or not plan["line"] or g.c(t).zone != "play" \
+                or g.strength(t) < STRENGTH_REMOVAL_MIN:
+            self._support_plan = None
+            return None
+        step = plan["line"].pop(0)
+        if step[0] == "ink":
+            inks = [a for a in actions if a[0] == "ink"]
+            nxt = step if step in inks else (min(inks, key=lambda a: g.c(a[1]).d.cost) if inks else None)
+        else:
+            nxt = step if step in actions else None
+        if nxt is None:
+            self._support_plan = None
+        return nxt
 
     def _can_banish_this_turn(self, h, p, t, depth=3):
         """Short search over our remaining plays this turn (ink a card, a cheap character to switch
@@ -1320,13 +1371,14 @@ class GreedyPolicy:
         prev, prev_s = self.simulating, self.simulating_support
         self.simulating = self.simulating_support = True
         try:
-            return self._banish_dfs(h, p, t, depth)
+            return self._banish_dfs(h, p, t, depth)   # the line (a list of actions), or None
         finally:
             self.simulating, self.simulating_support = prev, prev_s
 
     def _banish_dfs(self, h, p, t, depth):
+        """The actions (at most depth) that banish t this turn, or None."""
         if depth == 0 or h.ended:
-            return False
+            return None
         acts, inked = [], False
         for a in h.legal_actions():
             if a[0] == "ink":
@@ -1343,12 +1395,13 @@ class GreedyPolicy:
             try:
                 k.do(a)
             except GameOver:
-                return False
+                return None
             if t not in k.chars(k.opp(p)):
-                return True
-            if self._banish_dfs(k, p, t, depth - 1):
-                return True
-        return False
+                return [a]
+            rest = self._banish_dfs(k, p, t, depth - 1)
+            if rest:
+                return [a] + rest
+        return None
 
 
 # cards whose effect banishes a chosen character with this much strength or more
