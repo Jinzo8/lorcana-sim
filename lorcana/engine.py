@@ -764,14 +764,30 @@ class Game:
                 if self.cards[u].def_id not in seen:
                     seen.add(self.cards[u].def_id)
                     opts.append((u,))
-        if d.sing_together is not None and not singles:
-            chosen, total = [], 0
-            for u in sorted(ready, key=lambda u: -val(u)):
-                chosen.append(u)
-                total += val(u)
-                if total >= d.sing_together:
-                    opts.append(tuple(chosen))
-                    break
+        if d.sing_together is not None and len(ready) >= 2:
+            # Sing Together: offer the few cheapest groups, not just the biggest characters. A group is minimal
+            # (drop anyone and it falls short) and ranked by the lore it stops from questing, then by overshoot,
+            # so Circle of Life isn't sung with the two best questers when two 0-lore characters would do
+            # (results/combo-test/FINDINGS.md, flaw 1). One group per set of card defs.
+            from itertools import combinations
+            pool = sorted(ready, key=lambda u: (self.cards[u].d.lore, -val(u)))[:9]
+            groups, seen = [], set()
+            need = d.sing_together
+            for k in range(2, min(4, len(pool)) + 1):
+                for grp in combinations(pool, k):
+                    tot = sum(val(u) for u in grp)
+                    if tot < need or any(tot - val(u) >= need for u in grp):
+                        continue
+                    key = tuple(sorted(self.cards[u].def_id for u in grp))
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    groups.append((sum(self.lore_value(u) for u in grp), tot - need, k, grp))
+            groups.sort(key=lambda x: x[:3])
+            best_single = min((self.lore_value(u[0]) for u in opts), default=None)
+            for lost, _, _, grp in groups[:3]:
+                if best_single is None or lost < best_single:
+                    opts.append(tuple(grp))
         return opts
 
     def challenge_targets(self, att):
