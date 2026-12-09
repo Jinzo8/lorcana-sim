@@ -465,7 +465,7 @@ after: [results/mvo-2026-12-09/FINDINGS.md](results/mvo-2026-12-09/FINDINGS.md).
 ## Playing like people: scorecard, human mulligan, Megatron human prior (2026-12-09, off by default)
 
 `tools/style_card.py` prints the same play-style numbers for people (S14 replays) and the AIs. Biggest gaps: the
-AIs end turns with about 2.6 cards in hand vs people's 1.5, quest 1.05 times per turn vs 0.64, challenge before
+AIs quest 1.05 times per turn vs 0.64 (they keep fewer ready characters home: 10-13% vs 35%), challenge before
 playing in about half of turns vs 22%, and Optimus inks on only 34% of its 6th turns vs people's 64%.
 `mull="human"` (both AIs) keeps each card as often as duels.ink players do: per-card keep-rate gap 25-30 points
 → 5-9. `MCTSPolicy(human_prior=4, human_cap=2)` nudges Megatron's near-ties toward the human move net:
@@ -479,4 +479,6 @@ CODY (casual, samples moves by real players' odds), MOOO (always the most common
 toward questing) and ZACH (Optimus with a strong human tie-break). `python tools/bot_league.py` plays every bot against
 every other and compares their per-turn habits with 1,031 real Set 14 games. First 960-game league: ZACH 73.7%,
 MOOO 39.8%, MATT 38.0%, CODY 25.3%; CODY plays most like real players (8% off on habits vs 13% for Optimus).
+Round 2 (smaller-search ZACH, milder MATT, CCQ and Glasgow decks): ZACH 57.8% (33% vs Optimus), MOOO 43.5%, MATT 42.4%,
+CODY 31.5%. `python tools/bot_tournament.py` runs a double-elimination event between them.
 Details: [results/bots/README.md](results/bots/README.md).

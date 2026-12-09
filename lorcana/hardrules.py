@@ -207,6 +207,7 @@ def lethal_defense(g, p, actions, budget=2000, exact=True):
     if tf(g, p) < WIN_LORE:
         return None
     o = g.opp(p)
+    allowed = list(actions)
     nodes = [0]
     best = [None, None]   # (score, first action)
     seen = {}
@@ -229,7 +230,11 @@ def lethal_defense(g, p, actions, budget=2000, exact=True):
         if seen.get(k, -1) >= 0:
             return
         seen[k] = 0
-        for a in h.legal_actions():
+        # the plan's first move must be one the caller allows: it hands us its list after pruning moves that do
+        # nothing (sanity.wasted_challenge etc.); searching every legal move here brought those back (2026-12-09:
+        # a 0-strength Pluto challenged Lilo & Stitch, Resist 1, dealt 0 and died). Later moves stay free.
+        moves = h.legal_actions() if first is not None else [a for a in h.legal_actions() if a in allowed]
+        for a in moves:
             if a[0] == "challenge":
                 t = a[2]
                 # only challenges that can change the threat: the defender quests for lore, or is a location,

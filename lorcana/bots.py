@@ -6,23 +6,28 @@ fitted to real duels.ink players' moves), so human-style players can be played a
 
 - CODY  casual:  samples each move from the human model's odds (temp 1.0), so he makes the slips real players make
 - MOOO  steady:  always the move real players make most often in that spot (temp 0), the "typical" player
-- MATT  racer:   human model leaning toward questing and developing the board, away from challenges (temp 0.5)
-- ZACH  thinker: Optimus's look-ahead with a strong human tie-break (human_prior 4, the most human-agreeing Optimus
-                 setting in results/human-v3), so he plans like the AI but picks the human move among close options
+- MATT  racer:   human model leaning a little toward questing and developing the board (temp 0.5)
+- ZACH  thinker: a small look-ahead (2 candidates, 1 sample) where the human move model decides anything the search
+                 sees no clear edge in: a good human, weaker than Optimus
 """
 
 BOTS = {
     "cody": {"ai": "human", "kw": {"temp": 1.0}},
     "mooo": {"ai": "human", "kw": {"temp": 0.0}},
-    "matt": {"ai": "human", "kw": {"temp": 0.5, "bias": {"quest": 0.8, "play": 0.3, "challenge": -0.6}}},
-    "zach": {"ai": "optimus", "kw": {"human_prior": 4.0}},
+    # MATT's lean halved on 2026-12-09 (quest 0.8 -> 0.25): quest share 0.85 -> 0.78 (real players 0.66, MOOO 0.71)
+    "matt": {"ai": "human", "kw": {"temp": 0.5, "bias": {"quest": 0.25, "play": 0.15, "challenge": -0.15}}},
+    # ZACH's search shrunk on 2026-12-09 so he is no longer Optimus: 2 candidates, 1 sample, no extra end-game or
+    # close-call search, and an uncapped human prior at 8, so the human move wins whenever the search sees no
+    # clear edge. Screen (48 games each): 35% vs Optimus, 71% vs MOOO.
+    "zach": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
+                                     "all_challenges": False, "human_prior": 8.0, "human_cap": None}},
 }
 
 ABOUT = {
     "cody": "casual: samples moves by real players' odds",
     "mooo": "steady: always the most common human move",
-    "matt": "racer: human model leaning to quests and board",
-    "zach": "thinker: look-ahead + strong human tie-break",
+    "matt": "racer: human model, slight lean to quests",
+    "zach": "thinker: small look-ahead + human instincts",
 }
 
 

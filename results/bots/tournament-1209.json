@@ -1,0 +1,240 @@
+{
+ "seed": 1209,
+ "bo": 3,
+ "seeds": [
+  "zach",
+  "matt",
+  "mooo",
+  "cody"
+ ],
+ "decks": {
+  "zach": "amethyst-steel-ccq",
+  "matt": "emerald-ruby-worlds",
+  "mooo": "amber-steel-worlds",
+  "cody": "princess-aggro-worlds"
+ },
+ "champion": "mooo",
+ "matches": [
+  {
+   "a": "zach",
+   "b": "cody",
+   "score": [
+    2,
+    0
+   ],
+   "winner": "zach",
+   "games": [
+    {
+     "winner": "zach",
+     "first": "zach",
+     "lore": [
+      20,
+      4
+     ],
+     "turns": 17
+    },
+    {
+     "winner": "zach",
+     "first": "cody",
+     "lore": [
+      20,
+      13
+     ],
+     "turns": 20
+    }
+   ]
+  },
+  {
+   "a": "matt",
+   "b": "mooo",
+   "score": [
+    0,
+    2
+   ],
+   "winner": "mooo",
+   "games": [
+    {
+     "winner": "mooo",
+     "first": "mooo",
+     "lore": [
+      0,
+      20
+     ],
+     "turns": 13
+    },
+    {
+     "winner": "mooo",
+     "first": "matt",
+     "lore": [
+      0,
+      20
+     ],
+     "turns": 12
+    }
+   ]
+  },
+  {
+   "a": "zach",
+   "b": "mooo",
+   "score": [
+    2,
+    0
+   ],
+   "winner": "zach",
+   "games": [
+    {
+     "winner": "zach",
+     "first": "zach",
+     "lore": [
+      20,
+      18
+     ],
+     "turns": 17
+    },
+    {
+     "winner": "zach",
+     "first": "mooo",
+     "lore": [
+      21,
+      12
+     ],
+     "turns": 22
+    }
+   ]
+  },
+  {
+   "a": "cody",
+   "b": "matt",
+   "score": [
+    2,
+    0
+   ],
+   "winner": "cody",
+   "games": [
+    {
+     "winner": "cody",
+     "first": "matt",
+     "lore": [
+      20,
+      0
+     ],
+     "turns": 12
+    },
+    {
+     "winner": "cody",
+     "first": "matt",
+     "lore": [
+      20,
+      1
+     ],
+     "turns": 16
+    }
+   ]
+  },
+  {
+   "a": "mooo",
+   "b": "cody",
+   "score": [
+    2,
+    1
+   ],
+   "winner": "mooo",
+   "games": [
+    {
+     "winner": "mooo",
+     "first": "mooo",
+     "lore": [
+      21,
+      8
+     ],
+     "turns": 11
+    },
+    {
+     "winner": "cody",
+     "first": "cody",
+     "lore": [
+      16,
+      21
+     ],
+     "turns": 13
+    },
+    {
+     "winner": "mooo",
+     "first": "mooo",
+     "lore": [
+      20,
+      18
+     ],
+     "turns": 15
+    }
+   ]
+  },
+  {
+   "a": "zach",
+   "b": "mooo",
+   "score": [
+    0,
+    2
+   ],
+   "winner": "mooo",
+   "games": [
+    {
+     "winner": "mooo",
+     "first": "mooo",
+     "lore": [
+      0,
+      20
+     ],
+     "turns": 11
+    },
+    {
+     "winner": "mooo",
+     "first": "zach",
+     "lore": [
+      7,
+      21
+     ],
+     "turns": 14
+    }
+   ]
+  },
+  {
+   "a": "zach",
+   "b": "mooo",
+   "score": [
+    1,
+    2
+   ],
+   "winner": "mooo",
+   "games": [
+    {
+     "winner": "mooo",
+     "first": "mooo",
+     "lore": [
+      3,
+      21
+     ],
+     "turns": 17
+    },
+    {
+     "winner": "zach",
+     "first": "zach",
+     "lore": [
+      21,
+      0
+     ],
+     "turns": 21
+    },
+    {
+     "winner": "mooo",
+     "first": "mooo",
+     "lore": [
+      2,
+      22
+     ],
+     "turns": 11
+    }
+   ]
+  }
+ ]
+}
