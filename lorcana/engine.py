@@ -61,6 +61,7 @@ class PlayerState:
     no_actions_until: int = -1  # can't play actions until start of this player's turn (Toulouse)
     no_challenges_until: int = -1  # no character can challenge until start of this player's turn (Pocahontas)
     discarded_turn: int = 0  # cards put into this player's discard this turn (Milo Thatch)
+    hand_discarded_turn: int = 0  # cards this player discarded from hand this turn (Discarded Armor, Maximus)
     # public information for opponent modelling (see ai.OppModel)
     known_hand: set = field(default_factory=set)   # cards in hand the opponent has seen (bounced, returned, revealed)
     unspent_last: int = 0    # ink left unused at the end of this player's last turn
@@ -83,6 +84,7 @@ class PlayerState:
         q.idx, q.lore, q.chars_played, q.inked = self.idx, self.lore, self.chars_played, self.inked
         q.turns_taken, q.missed_ink, q.ink_drops = self.turns_taken, self.missed_ink, self.ink_drops
         q.no_actions_until, q.discarded_turn = self.no_actions_until, self.discarded_turn
+        q.hand_discarded_turn = self.hand_discarded_turn
         q.no_challenges_until = self.no_challenges_until
         q.deck, q.hand, q.play = list(self.deck), list(self.hand), list(self.play)
         q.inkwell, q.discard, q.discounts = list(self.inkwell), list(self.discard), list(self.discounts)
@@ -283,6 +285,8 @@ class Game:
             getattr(pl, zone).append(uid)
         if zone == "discard":
             pl.discarded_turn += 1
+            if old == "hand":
+                pl.hand_discarded_turn += 1
         if zone != "play":
             c.exerted = False
             c.damage = 0
@@ -596,6 +600,7 @@ class Game:
             self.locks = tuple(x for x in self.locks if x[1] != p)
         for q in self.players:
             q.discarded_turn = 0
+            q.hand_discarded_turn = 0
         for u in pl.play + pl.inkwell:
             c = self.c(u)
             if c.zone == "play" and not self.can_ready(u):
@@ -1021,6 +1026,8 @@ class Game:
         elif kind == "move":
             u, loc = act[1], act[2]
             self.pay_ink(p, self.move_cost(u, loc))
+            if self.c(u).at != -1:
+                self.c(u).used.add(("moved_from", self.c(u).at))   # sanity.back_and_forth
             self.c(u).at = loc
             self.log(f"moves {self.name(u)} to {self.name(loc)}")
             if self.ev_ids:

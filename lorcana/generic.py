@@ -440,11 +440,15 @@ def _effect(g, src, p, e, ctx):
                 if len(e) < 3 or e[2]:   # "facedown" alone is ready ink; "facedown and exerted" is exerted
                     g.c(x).exerted = True
     elif k == "ink_target":
-        opts = candidates(g, p, e[1], src, ctx)
-        for u in pick(g, p, "debuff", opts, may=True):
+        # "put chosen character into their player's inkwell facedown [and exerted]": optional only under "you may"
+        kind = "ink_own" if e[1].get("side") == "own" else "debuff"
+        for u in _targets(g, p, e[1], src, ctx, kind):
             _leave_play(g, u, "inkwell")
             g.move(u, "inkwell")
-            g.c(u).exerted = True
+            g.c(u).exerted = len(e) < 3 or bool(e[2])
+    elif k == "must_quest":
+        for u in candidates(g, p, e[1], src, ctx):
+            g.c(u).mods.append(("must_quest", 1, p))
     elif k == "discard":
         who, n = e[1], e[2]
         for q in ((o,) if who == "opp" else (p,) if who == "you" else (p, o)):
@@ -591,8 +595,13 @@ def _effect(g, src, p, e, ctx):
 def _targets(g, p, spec, src, ctx, kind, **info):
     opts = candidates(g, p, spec, src, ctx)
     if spec.get("scope") in ("chosen",):
-        return pick(g, p, kind, opts, may=bool(spec.get("upto")) or ctx.get("may", False),
-                    n=spec.get("upto", 1), **info)
+        if spec.get("other") and ctx.get("picked"):
+            # "another chosen character": not one already chosen by this ability (Three Arrows)
+            opts = [u for u in opts if u not in ctx["picked"]]
+        out = pick(g, p, kind, opts, may=bool(spec.get("upto")) or ctx.get("may", False),
+                   n=spec.get("upto", 1), **info)
+        ctx["picked"] = list(ctx.get("picked", ())) + list(out)
+        return out
     return opts
 
 

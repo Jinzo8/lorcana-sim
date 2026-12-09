@@ -340,13 +340,16 @@ def _icy_blast(g, s, p, ctx):
 # 11-61 Do You Want to Build A Snowman?
 def _snowman(g, s, p, ctx):
     o = g.opp(p)
-    mine = g.chars(o)
-    worst = min(mine, key=lambda u: char_val(g, u), default=None)
-    # the opponent gives up a character only if it is worth less than 3 lore to them
-    if worst is not None and char_val(g, worst) < 2.0:
-        to_bottom(g, worst)
-    else:
+    worst = min(g.chars(o), key=lambda u: char_val(g, u), default=None)
+    if worst is None:
         lore(g, p, 3)
+        return
+    # the opponent's own AI picks YES! (we gain 3 lore) or NO! (they bottom their least valuable character)
+    yes = [("py", lambda g2, s2, q, c: lore(g2, g2.opp(q), 3))]
+    no = [("py", lambda g2, s2, q, c: to_bottom(g2, worst) if g2.cr(worst).zone == "play" else None)]
+    i = g.ask(o, "choose_mode", [0, 1], may=False, modes=[yes, no], src=s)
+    from .generic import run_effects
+    run_effects(g, s, o, no if i == 1 else yes, dict(ctx or {}, prev=[]))
 
 
 # 11-64 Colors of the Wind
