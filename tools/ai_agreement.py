@@ -195,6 +195,9 @@ def main():
     ap.add_argument("--limit", type=int, default=300, help="positions to judge (random sample)")
     ap.add_argument("--policy", choices=("lookahead", "greedy"), default="lookahead")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--holdout", type=int, default=0,
+                    help="only the ~1 in N games that tools/human_ink.py --holdout N left out of its fit")
+    ap.add_argument("--kinds", default="", help="only these human move kinds, comma-separated (e.g. ink)")
     ap.add_argument("--ai", default=None, help='look-ahead AI options as JSON, e.g. \'{"human_prior": 1.0}\'')
     ap.add_argument("--w", default=None, help='AI weight overrides as JSON, e.g. \'{"human_ink": 1.0}\'')
     args = ap.parse_args()
@@ -204,12 +207,15 @@ def main():
         for line in f:
             g = json.loads(line)
             games[g["game_id"]] = g
-    keep = {gid for gid, g in games.items() if queue_ok(g.get("queue"), args.queue)}
+    from human_ink import held_out
+    keep = {gid for gid, g in games.items() if queue_ok(g.get("queue"), args.queue)
+            and (not args.holdout or held_out(gid, args.holdout))}
+    kinds = set(filter(None, args.kinds.split(",")))
     pool = []
     with open(os.path.join(args.data, "decisions.jsonl"), encoding="utf-8") as f:
         for line in f:
             d = json.loads(line)
-            if d["game_id"] in keep and usable(d):
+            if d["game_id"] in keep and usable(d) and (not kinds or d["action"]["kind"] in kinds):
                 pool.append(d)
     rng = random.Random(args.seed)
     sample = rng.sample(pool, min(args.limit, len(pool)))
