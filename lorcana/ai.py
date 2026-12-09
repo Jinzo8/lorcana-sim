@@ -1700,7 +1700,7 @@ class LookaheadPolicy(GreedyPolicy):
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
-                 er_plan=True, human_prior=2.0, human_policy="data/human_policy2.json", human_k=0, human_floor=None, human_roll=0.0, human_roll_both=False,
+                 er_plan=True, human_prior=2.0, human_policy="data/human_policy2.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
                  roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
         super().__init__(seed, w, feat)
         # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
@@ -1721,6 +1721,10 @@ class LookaheadPolicy(GreedyPolicy):
         # prior can break near-ties but can't veto a move the search clearly likes.
         self.human_k = human_k
         self.human_floor = human_floor
+        # the nudge only breaks near-ties: it moves a move's score by at most human_cap "close calls" below the
+        # human favourite (2026-12-09: uncapped it was 5-30 points and outvoted 4-point look-ahead edges for
+        # questing on control decks). None = uncapped (old behaviour)
+        self.human_cap = human_cap
         # human_roll: the rollout opponent is HumanGreedy with this weight on log P_human (0 = plain greedy);
         # human_roll_both: our own side in the rollouts too
         self.human_roll, self.human_roll_both = human_roll, human_roll_both
@@ -2001,9 +2005,14 @@ class LookaheadPolicy(GreedyPolicy):
         if self.human_prior:
             lp = self._human_logp(g, p, top)
             if lp is not None:
-                scale = self.human_prior * (self.close / (4.0 * self._wp) if self._wp else self.close)
+                close = self.close / (4.0 * self._wp) if self._wp else self.close
+                scale = self.human_prior * close
+                top_lp = max(lp)
                 for k in totals:
-                    totals[k] = [x + scale * lp[k] for x in totals[k]]
+                    b = scale * (lp[k] - top_lp)
+                    if self.human_cap is not None:
+                        b = max(b, -self.human_cap * close)
+                    totals[k] = [x + b for x in totals[k]]
         mean = lambda k: sum(totals[k]) / len(totals[k])
         order = sorted(totals, key=mean, reverse=True)
         if self.plans:
