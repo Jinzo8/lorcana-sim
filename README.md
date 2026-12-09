@@ -452,3 +452,12 @@ bonus while a partner is in hand or play, split across copies (never a ban); the
 Life inked 35 → 13 times and cast 25 → 40; Strength of a Raging Fire inked 9 → 2. Head-to-head vs the old AI: 49.7% ± 2.6 over 576 paired games (same strength, better card use).
 `python tools/card_fate.py CONFIG` counts what happens to each card. Details: [results/action-ink/FINDINGS.md](results/action-ink/FINDINGS.md).
 Old AI: `{"kw": {"feat": ["no_ink_v2"]}}`.
+
+## Megatron vs Optimus review fixes (2026-12-09, default on)
+
+32 logged games with the rules audit found no rules violations and five logic flaws, now fixed: challenge before a
+sweeper it sets up (To Wither a Flower; both AIs, `sanity.challenge_first`), Optimus plays out the banish its
+Support-on-an-opponent was for, Retro Evolution Device and Taran's WEAKEN THE CAULDRON choices are the player's, and
+Megatron only shuffles away with Chernabog when the opponent can't replay something better. Details, logs before and
+after: [results/mvo-2026-12-09/FINDINGS.md](results/mvo-2026-12-09/FINDINGS.md). Not yet measured head to head.
+

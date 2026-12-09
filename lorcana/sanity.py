@@ -225,3 +225,62 @@ def futile_challenge(g, p, a):
         return others < left
     except Exception:
         return False
+
+
+def _removed_cost(g, h, q):
+    """Total cost of player q's characters in play in g that are gone in h."""
+    return sum(g.c(u).d.cost for u in g.chars(q) if h.c(u).zone != "play")
+
+
+def _seq(g, p, first, second):
+    """Play `first`, then `second` if it is still legal, on a copy; None if `first` fails."""
+    h = g.clone()
+    h.policies = [_Quiet(), _Quiet()]
+    h.rng = random.Random(0)
+    try:
+        h.do(first)
+        h.state_check()
+        if not h.ended and second in h.legal_actions():
+            h.do(second)
+            h.state_check()
+    except Exception:
+        return None
+    return h
+
+
+def challenge_first(g, p, a, actions):
+    """Playing an action card (or singing it) whose effect banishes more if a challenge goes first: e.g. To Wither
+    a Flower ("deal 2 damage to each opposing damaged character") after a challenge that damages its target
+    (2026-12-09 sim: Megatron cast Wither, then challenged Dale with Meilin; Meilin died and Dale lived, the other
+    order banishes Dale). Returns the challenge to make first (the one that gains the most), or None.
+    Judged by the cost of characters banished on each side, then lore; card choices take the first option."""
+    try:
+        if a[0] not in ("play", "sing") or g.c(a[1]).d.type != "action":
+            return None
+        chals = [c for c in actions if c[0] == "challenge" and g.c(c[2]).d.type == "character"]
+        if not chals:
+            return None
+        o = 1 - p
+
+        def val(h):
+            return (_removed_cost(g, h, o) - _removed_cost(g, h, p), h.players[p].lore - h.players[o].lore)
+
+        alone = _seq(g, p, a, ("__none__",))
+        if alone is None:
+            return None
+        base = val(alone)
+        best, gain = None, (0, 0)
+        for c in chals:
+            ac, ca = _seq(g, p, a, c), _seq(g, p, c, a)
+            if ac is None or ca is None:
+                continue
+            # the action must still have been cast after the challenge
+            if g.c(a[1]).zone == "hand" and ca.c(a[1]).zone == "hand":
+                continue
+            va, vc = max(val(ac), base), val(ca)
+            d = (vc[0] - va[0], vc[1] - va[1])
+            if d > gain:
+                best, gain = c, d
+        return best
+    except Exception:
+        return None
