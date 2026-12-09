@@ -1,5 +1,5 @@
 {
- "_note": "Evaluation weights read by lorcana/ai.py (DEFAULT_W). Missing keys fall back to BASE_W (PR #2 hand-picked set). learned_blend 0.5 (learned win-chance model added to the score) since the 2026-12-07 sim-and-improve loop, results/loop/LOG.md. ink_big 1 (keep inking past 7 toward a big card in hand, up to 9) since 2026-12-08: 52.5% +/- 2.5 vs without, 200 paired games, results/sim100-fixes/.",
+ "_note": "Evaluation weights read by lorcana/ai.py (DEFAULT_W). Missing keys fall back to BASE_W (PR #2 hand-picked set). learned_blend 0.5 (learned win-chance model added to the score) since the 2026-12-07 sim-and-improve loop, results/loop/LOG.md. ink_big 1 (keep inking past 7 toward a big card in hand, up to 9) since 2026-12-08: 52.5% +/- 2.5 vs without, 200 paired games, results/sim100-fixes/. human_ink 8 (ink the cards real S14 players ink: lorcana/data/human_ink.json, card preference + position features) since 2026-12-09: on S14 games held out of the fit (tools/human_ink.py --holdout 4, tools/ai_agreement.py --holdout 4 --kinds ink) the AI's ink choice matches the human's 57% (37% without, 45% at weight 1); strength 51.7% +/- 3.4 vs without over 576 paired games (SPRT [-3,0] accepted no loss), results/human-ink/.",
  "lore_h": 2.0,
  "race": 6.0,
  "opp_mult": 1.0,
@@ -20,5 +20,6 @@
  "ink_drop": 0.4,
  "ink_over7": 0.15,
  "learned_blend": 0.5,
- "ink_big": 1
+ "ink_big": 1,
+ "human_ink": 8.0
 }

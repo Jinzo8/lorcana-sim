@@ -808,9 +808,10 @@ class GreedyPolicy:
         hi = W.get("human_ink", 0.0)
         if hi:
             # how readily real S14 players ink each card (tools/human_ink.py -> lorcana/data/human_ink.json)
-            from .human_ink import ink_pref
+            from .human_ink import ink_score
             base = keep_value
-            return lambda u: base(u) - hi * ink_pref(D(u).id)
+            ids = [D(h).id for h in hand]
+            return lambda u: base(u) - hi * ink_score(D(u).id, D(u).cost, ids.count(D(u).id), ink_now)
         return keep_value
 
     # ---- choices inside effects

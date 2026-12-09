@@ -45,6 +45,7 @@ def test_human_ink_weight_changes_keep_values(monkeypatch):
     hand = list(g.players[0].hand)
     ids = [g.c(u).def_id for u in hand]
     monkeypatch.setattr(human_ink, "_PREF", {ids[0]: 5.0, ids[1]: -5.0})
+    monkeypatch.setattr(human_ink, "_W", [0.0] * len(human_ink.FEATURES))
     pol = GreedyPolicy(1, w={"human_ink": 1.0})
     old = dict(W)
     W.clear(); W.update(pol.w)
@@ -57,3 +58,26 @@ def test_human_ink_weight_changes_keep_values(monkeypatch):
     finally:
         W.clear(); W.update(old)
     assert with_pref[0] == base[0] - 5.0 and with_pref[1] == base[1] + 5.0
+
+
+def test_human_ink_is_on_by_default():
+    from lorcana.ai import DEFAULT_W
+    assert DEFAULT_W.get("human_ink") == 8.0
+
+
+def test_human_ink_fit_learns_position_weights():
+    import human_ink as hi
+    # equal card preference, but players ink the card they hold a spare copy of
+    f = lambda spare: (spare, 0, 0.0, 0.0, 0.0, 0.0)
+    ch = [("a", ["a", "b"], {"a": f(1), "b": f(0)})] * 10 + [("b", ["a", "b"], {"a": f(0), "b": f(1)})] * 10
+    u, w = hi.fit(ch, with_features=True)
+    assert w[0] > 1.0 and abs(u["a"] - u["b"]) < 0.1
+    assert hi.agreement(ch, u, w) == 1.0
+
+
+def test_ink_score_adds_position_features(monkeypatch):
+    from lorcana import human_ink
+    monkeypatch.setattr(human_ink, "_PREF", {"x": 0.5})
+    monkeypatch.setattr(human_ink, "_W", [1.0, 0, 0, 0, 0, -2.0])
+    assert human_ink.ink_score("x", 3, 2, 2) == 1.5          # a spare copy
+    assert human_ink.ink_score("x", 8, 1, 2) == 0.5 - 2.0    # cost 7+
