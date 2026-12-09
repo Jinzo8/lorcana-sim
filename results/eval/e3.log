@@ -1,0 +1,14 @@
+A={"ai":"meg","kw":{"value":"results/az-run1/gen_4-value.json"}} B={"ai":"meg"}: 0 saved, 400 to play
+  40/400: A 42.5% ± 12.0
+  80/400: A 42.5% ± 6.0
+  120/400: A 45.0% ± 5.5
+  160/400: A 46.9% ± 5.8
+  200/400: A 47.0% ± 5.0
+  240/400: A 47.1% ± 4.5
+  280/400: A 48.6% ± 4.3
+  320/400: A 48.8% ± 4.1
+  360/400: A 49.7% ± 3.8
+  400/400: A 49.5% ± 3.5
+A score 49.5% ± 3.5 over 400 games (paired by block of 4)
+  A's score by A's deck: amber-steel-worlds 66% (44), circle-of-life-worlds 50% (48), detectives-worlds 53% (64), emerald-amethyst-red 48% (56), emerald-ruby-worlds 29% (38), porfiry 48% (44), porfiry-v1 52% (46), princess-aggro-worlds 47% (60)
+  mean secs/game 23.1, turns 19.8
