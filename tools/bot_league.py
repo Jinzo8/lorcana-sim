@@ -28,7 +28,9 @@ os.chdir(ROOT)
 
 import h2h_all as H  # noqa: E402
 from lorcana.bots import ABOUT, BOTS  # noqa: E402
-from lorcana.decks import DECKS  # noqa: E402
+from lorcana.decks import DECKS, EXTRA_DECKS  # noqa: E402
+
+ALL_DECKS = {**DECKS, **EXTRA_DECKS}
 from lorcana.engine import Game  # noqa: E402
 
 HUMAN_FILE = os.path.join(ROOT, "lorcana", "data", "human_style.json")
@@ -62,7 +64,7 @@ def play(job):
     names = [a, b]
     if a_seat == 1:
         pols, names = pols[::-1], names[::-1]
-    g = Game([DECKS[da], DECKS[db]], pols, seed=s, first=first)
+    g = Game([ALL_DECKS[da], ALL_DECKS[db]], pols, seed=s, first=first)
     w = g.play_game()
     return {"bots": names, "decks": [da, db], "first": first, "winner": w, "block": block,
             "turns": sum(len(p.turn_stats) for p in g.players), "lore": [p.lore for p in g.players],
@@ -134,7 +136,7 @@ def main():
     ap.add_argument("--bots", default=",".join(BOTS))
     ap.add_argument("--games", type=int, default=96, help="games per pairing (multiple of 4)")
     ap.add_argument("--seed", type=int, default=7000)
-    ap.add_argument("--decks", default="", help="comma-separated deck names (default: all)")
+    ap.add_argument("--decks", default="", help="comma-separated deck names (default: the DECKS pool); EXTRA_DECKS names work too")
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     ap.add_argument("--out", default="")
     ap.add_argument("--report-only", action="store_true", help="re-print the report from --out")
