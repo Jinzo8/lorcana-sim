@@ -41,7 +41,7 @@ def test_human_mulligan_runs_for_both_ais():
         assert set(back) <= set(hand) and len(back) < 7
 
 
-def test_megatron_human_bias_off_by_default_and_bounded():
+def test_megatron_human_bias_off_when_zero_and_bounded():
     g = Game([DECKS["circle-of-life-worlds"], DECKS["amber-steel-worlds"]], [GreedyPolicy(1), GreedyPolicy(2)],
              seed=7, first=0)
     g.setup()
@@ -53,10 +53,10 @@ def test_megatron_human_bias_off_by_default_and_bounded():
         if g.turn < 3:
             g.do(("end",))
     acts = g.legal_actions()
-    assert MCTSPolicy(1)._human_bias(g, g.active, acts) == [0.0] * len(acts)
+    assert MCTSPolicy(1, human_prior=0)._human_bias(g, g.active, acts) == [0.0] * len(acts)
     pol = MCTSPolicy(1, human_prior=2.0)
     hb = pol._human_bias(g, g.active, acts)
-    assert all(-pol.eps - 1e-9 <= b <= 0.0 for b in hb)
+    assert all(-pol.human_cap * pol.eps - 1e-9 <= b <= 0.0 for b in hb)
     assert any(b < 0 for b in hb)
 
 
