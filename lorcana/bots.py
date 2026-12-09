@@ -12,10 +12,21 @@ fitted to real duels.ink players' moves), so human-style players can be played a
 """
 
 BOTS = {
-    "cody": {"ai": "human", "kw": {"temp": 1.0}},
-    "mooo": {"ai": "human", "kw": {"temp": 0.0}},
-    # MATT's lean halved on 2026-12-09 (quest 0.8 -> 0.25): quest share 0.85 -> 0.78 (real players 0.66, MOOO 0.71)
-    "matt": {"ai": "human", "kw": {"temp": 0.5, "bias": {"quest": 0.25, "play": 0.15, "challenge": -0.15}}},
+    # 2026-12-09 skill round (results/bots/skill-round.md): all three human bots got the same three additions, each
+    # kept small enough that the human model still picks the move in most spots:
+    #   guard  - quest for the win when ready characters reach 20; challenge away a lethal board (they used to sit on
+    #            19 lore with a winning quest up, 28 games in the seed-60000 audit league)
+    #   gain   - 0.3 x the move's one-step board gain added to log P_human: between moves people pick about equally
+    #            often, the one that looks better wins
+    #   trade  - challenges read like players count damage: + for "banish it and survive", - for "lose my character
+    #            and leave theirs" (the audit saw CODY throw away 5.7% of his challenges)
+    # plus a challenge lean, because the bots quest far more than real players (quest share 0.78-0.83 vs 0.66).
+    "cody": {"ai": "human", "kw": {"temp": 1.0, "guard": True, "gain": 0.3, "trade": 2.0, "bias": {"challenge": 2.0}}},
+    "mooo": {"ai": "human", "kw": {"temp": 0.0, "guard": True, "gain": 0.3, "trade": 2.0, "bias": {"challenge": 1.0}}},
+    # MATT's lean halved on 2026-12-09 (quest 0.8 -> 0.25): quest share 0.85 -> 0.78 (real players 0.66, MOOO 0.71).
+    # Still the bot that leans most toward questing: his challenge lean is the smallest of the three.
+    "matt": {"ai": "human", "kw": {"temp": 0.5, "bias": {"quest": 0.25, "play": 0.15, "challenge": 0.5},
+                                   "guard": True, "gain": 0.3, "trade": 2.0}},
     # ZACH's search shrunk on 2026-12-09 so he is no longer Optimus: 2 candidates, 1 sample, no extra end-game or
     # close-call search, and an uncapped human prior at 8, so the human move wins whenever the search sees no
     # clear edge. Screen (48 games each): 35% vs Optimus, 71% vs MOOO.
