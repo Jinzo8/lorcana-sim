@@ -74,7 +74,10 @@ def ai_name(s):
 
 
 def make(cfg, seed):
-    return AIS[cfg.get("ai", "lookahead")](seed, w=weights(cfg.get("w")), **cfg.get("kw", {}))
+    pol = AIS[cfg.get("ai", "lookahead")](seed, w=weights(cfg.get("w")), **cfg.get("kw", {}))
+    if cfg.get("mull_style"):   # named bots: how they read the opponent's colours at the mulligan (lorcana/matchup.py)
+        pol.mull_style = cfg["mull_style"]
+    return pol
 
 
 def one(i):
