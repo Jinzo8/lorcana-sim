@@ -6,7 +6,7 @@ use lorcana::cards::deck;
 use lorcana::policy::{Policy, RandomPolicy};
 use lorcana::Game;
 
-fn run(a: &'static [u16], b: &'static [u16], seeds: std::ops::Range<u64>) -> (u64, u64, [u64; 3]) {
+fn run(a: &[u16], b: &[u16], seeds: std::ops::Range<u64>) -> (u64, u64, [u64; 3]) {
     let (mut turns, mut decisions, mut wins) = (0u64, 0u64, [0u64; 3]);
     for s in seeds {
         let pols: [Box<dyn Policy>; 2] = [
@@ -40,7 +40,12 @@ fn main() {
     let t0 = Instant::now();
     let per = n / threads;
     let handles: Vec<_> = (0..threads)
-        .map(|i| std::thread::spawn(move || run(a, b, 1 + i * per..1 + (i + 1) * per)))
+        .map(|i| {
+            std::thread::spawn({
+                let (a, b) = (a.clone(), b.clone());
+                move || run(&a, &b, 1 + i * per..1 + (i + 1) * per)
+            })
+        })
         .collect();
     let (mut turns, mut wins) = (0u64, [0u64; 3]);
     for h in handles {

@@ -20,7 +20,7 @@ fn main() {
             Box::new(RandomPolicy::new(s * 1000 + 1, Some(buf.clone()))),
             Box::new(RandomPolicy::new(s * 1000 + 2, Some(buf.clone()))),
         ];
-        let mut g = Game::new([a, b], pols, s, Some((s % 2) as u8));
+        let mut g = Game::new([&a, &b], pols, s, Some((s % 2) as u8));
         let w = g.play_game();
         out += &format!("GAME {s}\n");
         for line in buf.borrow().iter() {

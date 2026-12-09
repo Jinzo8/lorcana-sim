@@ -16,8 +16,8 @@ fn pols(a: u64, b: u64) -> [Box<dyn Policy>; 2] {
 fn main() {
     let mut g = Game::new(
         [
-            deck("porfiry").unwrap(),
-            deck("amber-steel-worlds").unwrap(),
+            &deck("porfiry").unwrap(),
+            &deck("amber-steel-worlds").unwrap(),
         ],
         pols(1, 2),
         5,

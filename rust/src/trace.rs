@@ -1,7 +1,8 @@
 //! Text snapshot of a game state. Must stay byte-identical to parity/py_trace.py:dump.
 
 use crate::abilities as ab;
-use crate::game::{Game, Uid};
+use crate::game::Game;
+use crate::state::Uid;
 
 pub fn join(v: &[Uid]) -> String {
     v.iter()
@@ -25,13 +26,15 @@ pub fn dump(g: &Game) -> String {
             .map(|&u| {
                 let c = g.c(u);
                 format!(
-                    "{}:{}:{}:{}/{}/{}",
+                    "{}:{}:{}:{}/{}/{}:{}:{}",
                     u,
                     c.exerted as u8,
                     c.damage,
                     ab::strength(g, u, false),
                     ab::willpower(g, u),
-                    ab::lore_value(g, u)
+                    ab::lore_value(g, u),
+                    join(&c.under),
+                    c.at
                 )
             })
             .collect();

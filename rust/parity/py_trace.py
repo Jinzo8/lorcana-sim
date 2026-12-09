@@ -29,7 +29,8 @@ def dump(g):
         pl = g.players[p]
         ink = ",".join(f"{u}:{int(g.cards[u].exerted)}" for u in pl.inkwell)
         play = ",".join(f"{u}:{int(g.cards[u].exerted)}:{g.cards[u].damage}:"
-                        f"{A.strength(g, u)}/{A.willpower(g, u)}/{A.lore_value(g, u)}" for u in pl.play)
+                        f"{A.strength(g, u)}/{A.willpower(g, u)}/{A.lore_value(g, u)}:{join(g.cards[u].under)}:"
+                        f"{g.cards[u].at}" for u in pl.play)
         s += (f" | P{p} L{pl.lore} D{pl.ink_drops} cp{pl.chars_played} dc{sum(pl.discounts)} h[{join(pl.hand)}]"
               f" d[{join(pl.deck)}] i[{ink}] x[{join(pl.discard)}] p[{play}]")
     return s
@@ -71,8 +72,20 @@ class ParityRandom:
         return x
 
 
+def resolve_deck(name):
+    """A deck name (lorcana/decks.py DECKS / EXTRA_DECKS / REVIEW_DECKS) or "ids:<id>*<n>,<id>*<n>,..."."""
+    if name.startswith("ids:"):
+        out = []
+        for part in name[4:].split(","):
+            cid, _, n = part.partition("*")
+            out += [cid] * int(n or 1)
+        return out
+    from lorcana.decks import EXTRA_DECKS, REVIEW_DECKS
+    return {**DECKS, **EXTRA_DECKS, **REVIEW_DECKS}[name]
+
+
 def play(deck_a, deck_b, seed, trace=None):
-    g = Game([DECKS[deck_a], DECKS[deck_b]],
+    g = Game([resolve_deck(deck_a), resolve_deck(deck_b)],
              [ParityRandom(seed * 1000 + 1, trace), ParityRandom(seed * 1000 + 2, trace)],
              seed=seed, first=seed % 2)
     w = g.play_game()

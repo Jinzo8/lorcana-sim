@@ -1,6 +1,6 @@
-//! The interface the engine uses to ask a player for decisions (Python: the policy objects in ai.py /
-//! mcts.py), and simple policies. Lookahead (Optimus) and MCTS (Megatron) policies would implement the same
-//! trait; they can clone the game with `Game::clone_with` and play it out with cheaper policies.
+//! The interface the engine uses to ask a player for decisions (Python: the policy objects in ai.py), and
+//! simple policies. A look-ahead or MCTS policy implements the same trait; it can copy the game with
+//! `Game::clone_with` and play it forward with cheaper policies.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -9,20 +9,46 @@ use crate::game::{Action, Game, Uid};
 use crate::rng::PyRandom;
 use crate::trace;
 
-/// One option of a choice (Python passes uids or True/False).
+/// One option of a choice (Python passes uids, True/False, or mode numbers).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Choice {
     Card(Uid),
     Bool(bool),
+    Int(i32),
 }
 
 impl Choice {
+    /// Python str() of the option.
     pub fn py(&self) -> String {
         match self {
             Choice::Card(u) => u.to_string(),
             Choice::Bool(true) => "True".into(),
             Choice::Bool(false) => "False".into(),
+            Choice::Int(i) => i.to_string(),
         }
+    }
+}
+
+/// The keyword arguments of Python's g.ask(p, kind, options, **info) that policies read.
+#[derive(Clone, Debug, Default)]
+pub struct AskInfo {
+    /// None is an acceptable answer ("you may")
+    pub may: bool,
+    /// Python allow_none=: Some(false) means an empty option list returns None without asking
+    pub allow_none: Option<bool>,
+    pub amount: Option<i32>,
+    /// the card the choice is about
+    pub uid: Option<Uid>,
+    /// the card whose ability asks
+    pub src: Option<Uid>,
+    /// ability index of the effects a "may" is about (generic abilities), for AIs that look at them
+    pub effects: Option<(u16, u32)>,
+}
+
+impl AskInfo {
+    /// Python: info.get("may") or info.get("allow_none")
+    pub fn noneable(&self) -> bool {
+        self.may || self.allow_none == Some(true)
     }
 }
 
@@ -31,15 +57,26 @@ pub trait Policy {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid>;
     /// Index into `actions` (always non-empty).
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize;
-    /// Index into `options`, or None to decline (only offered when `may` is true).
+    /// Index into `options`, or None to decline.
     fn choose(
         &mut self,
         g: &Game,
         p: u8,
         kind: &'static str,
         options: &[Choice],
-        may: bool,
+        info: &AskInfo,
     ) -> Option<usize>;
+    /// A yes/no the sim answers with a fixed rule unless the policy overrides it (Python Game.decide).
+    fn decide(
+        &mut self,
+        _g: &Game,
+        _p: u8,
+        _kind: &'static str,
+        default: bool,
+        _uid: Option<Uid>,
+    ) -> bool {
+        default
+    }
 }
 
 pub type TraceBuf = Rc<RefCell<Vec<String>>>;
@@ -95,9 +132,9 @@ impl Policy for RandomPolicy {
         p: u8,
         kind: &'static str,
         options: &[Choice],
-        may: bool,
+        info: &AskInfo,
     ) -> Option<usize> {
-        let n = options.len() + may as usize;
+        let n = options.len() + info.noneable() as usize;
         if n == 0 {
             return None;
         }
