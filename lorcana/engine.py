@@ -448,9 +448,12 @@ class Game:
         return amount
 
     def put_damage(self, uid, n):
-        """Put damage counters (not "dealt": Resist and damage prevention don't apply)."""
+        """Put or move damage counters (not "dealt": Resist and "dealt damage" shields don't apply, but the
+        character still takes the damage, so "would take damage" replacements like Lilo - Bundled Up do)."""
         c = self.c(uid)
         if c.zone == "play" and n > 0:
+            if _A.prevent_take(self, uid):
+                return
             c.damage += n
 
     def heal(self, uid, n):

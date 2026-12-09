@@ -105,7 +105,7 @@ def _unique_item(g, p, u):
 # 13-88 Kevin - Flightless Bird
 def _back_to_nest(g, s, p, ctx):
     from .generic import _leave_play
-    _leave_play(g, s)
+    _leave_play(g, s, "deck")
     g.move(s, "deck")
     deck = g.players[p].deck
     deck.remove(s)
