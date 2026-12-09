@@ -157,7 +157,12 @@ def facts(snap, my_deck=None, opp_deck=None, opp_inked=None):
     hand = _ids(defs, mp.get("hand"))
     my_seen = _seen_zones(defs, mp)
     order = _ids(defs, mp.get("deckOrder"))
-    my_list = list(DECKS[my_deck]) if my_deck in DECKS else None
+    if isinstance(my_deck, list):   # your real list from duels.ink (roomView.mySetup.deckCardIds)
+        my_list = [c for c in my_deck if isinstance(c, str)] or None
+        from .advise import nearest_deck
+        my_deck = nearest_deck(my_list or []) or "your deck list"
+    else:
+        my_list = list(DECKS[my_deck]) if my_deck in DECKS else None
     my_deck_count = mp.get("deckCount", len(order))
     if order:
         me = _side(defs, order, len(order), len(order), None, my_list, True, _ids(defs, mp.get("discard")), hand + my_seen)

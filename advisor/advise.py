@@ -144,7 +144,14 @@ def advise(state, ai=None, plan_steps=12, seed=1):
     # which decks: our own from what we can see (duels.ink gives our whole library), theirs by guess
     my_ids = ([c if isinstance(c, str) else c.get("id") for c in meps.get("hand") or []] + list(meps.get("deck") or [])
               + [c.get("id") for c in meps.get("play") or []] + list(meps.get("discard") or []))
-    my_deck = state.get("my_deck") if isinstance(state.get("my_deck"), str) else nearest_deck(my_ids)
+    real = state.get("my_deck") if isinstance(state.get("my_deck"), list) else None
+    if real:
+        # your actual list (duels.ink sends it at game start): it fills your deck; a known list close
+        # to it (or the one picked in settings) only names it, for the mulligan model and tips
+        my_deck = state.pop("my_deck_name", None) or nearest_deck(real)
+        out["my_deck_list"] = len(real)
+    else:
+        my_deck = state.get("my_deck") if isinstance(state.get("my_deck"), str) else nearest_deck(my_ids)
     if not state.get("my_deck") and my_deck and not meps.get("deck"):
         state["my_deck"] = my_deck
     opp_seen = [c.get("id") for c in opp.get("play") or []] + list(opp.get("discard") or [])
