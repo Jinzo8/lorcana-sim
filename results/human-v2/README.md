@@ -53,7 +53,9 @@ So swapping the net raises agreement by about 3 points; a bigger prior or extra 
 
 - v2 net alone (`'{"ai": "human"}'` in `h2h_all.py`, no search): **42.0% ± 4.7 vs greedy** (400 paired games).
   It plays like people move by move but has no plan, so it is a prior and a fast self-play opponent, not a player.
-- Look-ahead with the v2 net vs today's default: `h2h-v2prior-vs-default.txt` (SPRT for "no loss", [-3, 0]).
+- Look-ahead with the v2 net vs today's default: **50.7% ± 2.6 over 720 paired games** (every deck pairing and mirror),
+  SPRT [-3, 0] accepted "no loss" (`h2h-v2prior-vs-default.txt`). So the v2 net is now the look-ahead's default
+  (`human_policy="data/human_policy2.json"`; pass `"data/human_policy.json"` for the old one).
 
 ## How to use
 
