@@ -154,3 +154,21 @@ def test_run3_targets_and_gate_rules():
     assert len(az.policy_rows(rows)) == 2
     assert az.gate_keeps(0.505, "H1", 0.52) and not az.gate_keeps(0.56, "H0", 0.52)
     assert az.gate_keeps(0.53, "none", 0.52) and not az.gate_keeps(0.51, None, 0.52)
+
+
+def test_human_move_model_as_prior():
+    """lorcana/humannet.py files ("kind": "human2") plug in as PUCT priors; inking keeps a fixed share."""
+    import os
+    from lorcana.ismcts import _HumanPrior
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lorcana", "data")
+    pol = ISMCTSPolicy(1, iters=8, mull_iters=2, prior=os.path.join(root, "human_policy3_nogain.json"))
+    assert isinstance(pol.pnet, _HumanPrior)
+    g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], [pol, ISMCTSPolicy(2, iters=8, mull_iters=2)], seed=12, first=0)
+    g.setup()
+    acts = g.legal_actions()
+    pr = pol.pnet.probs(g, g.active, acts)
+    assert abs(sum(pr) - 1) < 1e-6 and all(x >= 0 for x in pr)
+    if any(a[0] == "ink" for a in acts) and any(a[0] != "ink" for a in acts):
+        assert abs(sum(x for a, x in zip(acts, pr) if a[0] == "ink") - 0.5) < 1e-6
+    g.play_game()
+    assert g.ended
