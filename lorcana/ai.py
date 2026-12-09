@@ -1701,12 +1701,17 @@ class HumanPolicy(GreedyPolicy):
     trade: logit for reading a challenge's outcome the way players count damage: + trade for a challenge that banishes
         the target and keeps the attacker, - 2 * trade for one that loses the attacker and leaves the target alive
         (the real players' data rarely shows those; the model alone under-rates free banishes).
+    fund: weight on the six fundamentals from the 2026-12-09 study (lorcana/fundamentals.py); fund_parts: which of
+        them (1-6, default all).
     floor: with temp > 0, moves the human model gives under this share of its top move's odds are never sampled:
         the bot still makes the small slips people make, not the rare blunders.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
     def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None,
-                 gain=0.0, guard=False, floor=0.0, trade=0.0, **kw):
+                 gain=0.0, guard=False, floor=0.0, trade=0.0, fund=0.0, fund_parts=None, **kw):
         super().__init__(seed, w, feat)
+        # fund: weight on the six fundamentals (lorcana/fundamentals.py: initiative, clocks, threat value, challenge
+        # exchanges, earning the quest, the defender's flip), added to log P_human in lore-equivalents
+        self.fund, self.fund_parts = fund, fund_parts
         self.net_file = _net_path(net_file)
         self.temp = temp
         self.bias = dict(bias or {})
@@ -1746,6 +1751,9 @@ class HumanPolicy(GreedyPolicy):
             lp = lp + self.gain * np.asarray(gains)
         if self.trade:
             lp = lp + np.array([self._trade_logit(g, a) for a in actions])
+        if self.fund:
+            from .fundamentals import logits as fund_logits
+            lp = lp + np.array(fund_logits(g, p, actions, self.fund, self.fund_parts))
         if self.temp > 0:
             z = lp / self.temp
             if self.floor > 0:
