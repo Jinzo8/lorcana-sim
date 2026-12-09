@@ -1,0 +1,127 @@
+2466
+ 1507  61.1%  top-1
+  461  18.7%  human move in model top-3
+  379  15.4%  same move later this turn
+   43   1.7%  miss: same kind, different card/target
+   14   0.6%  miss: model play vs human quest
+   11   0.4%  miss: model play vs human challenge
+    7   0.3%  miss: model challenge vs human play
+    6   0.2%  miss: model quest vs human end
+    5   0.2%  miss: model quest vs human challenge
+    4   0.2%  miss: model quest vs human play
+    4   0.2%  miss: model ability vs human play
+    4   0.2%  miss: model play vs human move
+    3   0.1%  miss: model play vs human end
+    2   0.1%  miss: model challenge vs human quest
+    2   0.1%  miss: model challenge vs human ability
+    2   0.1%  miss: model ability vs human challenge
+    2   0.1%  miss: model ability vs human end
+    2   0.1%  miss: model ability vs human move
+    2   0.1%  miss: model challenge vs human end
+    1   0.0%  miss: model play vs human ability
+    1   0.0%  miss: model ability vs human quest
+    1   0.0%  miss: model quest vs human ability
+    1   0.0%  miss: model move vs human quest
+    1   0.0%  miss: model quest vs human move
+    1   0.0%  miss: model move vs human play
+
+## miss: model play vs human quest
+  turn 12 | human: quest Cinderella - Dream Come True | model: play Hades - Infernal Schemer
+  turn 22 | human: quest Shere Khan - Khan Industries CEO | model: play Hades - Looking for a Deal
+  turn 18 | human: quest Hades - Looking for a Deal | model: play Rafiki - Mystical Fighter
+  turn 12 | human: quest Unknown card (1-206) | model: play Hades - Infernal Schemer
+
+## miss: same kind, different card/target
+  turn 9 | human: play Cheshire Cat - Inexplicable | model: play Wasabi - Called into Battle
+  turn 9 | human: play Unknown card (14-229) | model: play Elinor - Renowned Diplomat
+  turn 10 | human: play Akood et Emuti | model: play Meilin Lee - Losing Control
+  turn 10 | human: play Unknown card (14-229) | model: play Malicious, Mean, and Scary
+
+## miss: model play vs human end
+  turn 13 | human: end turn | model: play Olaf - Snowman of Action
+  turn 11 | human: end turn | model: play Unknown card (1-206)
+  turn 22 | human: end turn | model: play Hades - Looking for a Deal
+
+## miss: model play vs human challenge
+  turn 19 | human: challenge Goliath - Clan Leader -> Angel - Experiment 624 | model: play Cheshire Cat - Inexplicable
+  turn 21 | human: challenge Jebidiah Farnsworth - Cookie -> Stitch - Carefree Surfer | model: play Wasabi - Called into Battle
+  turn 7 | human: challenge Ursula - Vanessa -> Higgins - Undercover Officer | model: play Circle of Life
+  turn 22 | human: challenge Don Karnage - Debonair Pirate -> Demona - Scourge of the Wyvern Clan | model: play Milo Thatch - Getting His Hands Dirty
+
+## miss: model challenge vs human quest
+  turn 9 | human: quest Tod - All Alone | model: challenge Tod - All Alone -> Thomas - Wide-Eyed Recruit
+  turn 9 | human: quest Darkwing Duck - Crime Fighter | model: challenge Darkwing Duck - Crime Fighter -> Mickey Mouse - Best in Town
+
+## miss: model quest vs human play
+  turn 13 | human: play Circle of Life | model: quest Max Goof - Chart Topper
+  turn 16 | human: play I Find 'Em, I Flatten 'Em | model: quest Merlin - Profoundly Curious
+  turn 20 | human: play Hades - Infernal Schemer | model: quest Unknown card (1-206)
+  turn 9 | human: play Angel - Siren Singer | model: quest Tod - All Alone
+
+## miss: model play vs human ability
+  turn 11 | human: ability The Torn Corner | model: play Firefly Swarm
+
+## miss: model ability vs human play
+  turn 27 | human: play Unknown card (14-238) | model: ability Demona - Imperious Spellcaster
+  turn 24 | human: play Hercules - Young Rescuer | model: ability The Torn Corner
+  turn 15 | human: play Piercing Attack | model: ability Rivera Family Photo
+  turn 23 | human: play Another Tale to Spin | model: ability Rivera Family Photo
+
+## miss: model challenge vs human play
+  turn 14 | human: play Angel - Experiment 624 | model: challenge Demona - Scourge of the Wyvern Clan -> Roller Bob - Sid's Toy
+  turn 7 | human: play Luisa Madrigal - Confident Climber | model: challenge Luisa Madrigal - Pushing Through -> Mickey Mouse - Best in Town
+  turn 17 | human: play Lyle Tiberius Rourke - Adventurer for Hire | model: challenge Roller Bob - Sid's Toy -> Baloo - Freight Pilot
+  turn 16 | human: play Malicious, Mean, and Scary | model: challenge Milo Thatch - Getting His Hands Dirty -> Woolter & Jesse - Bellwether's Henchmen
+
+## miss: model challenge vs human ability
+  turn 12 | human: ability Angel - Experiment 624 | model: challenge Darkwing Duck - Crime Fighter -> Kida - Crystal Scion
+  turn 8 | human: ability Ancestral Guitar | model: challenge Unknown card (14-229) -> Pepita - Imelda's Right Hand
+
+## miss: model ability vs human challenge
+  turn 28 | human: challenge Roller Bob - Sid's Toy -> Shere Khan - Khan Industries CEO | model: ability The Torn Corner
+  turn 22 | human: challenge Launchpad - Trusty Sidekick -> Minnie Mouse - Urban Visionary | model: ability Launchpad - Trusty Sidekick
+
+## miss: model ability vs human quest
+  turn 22 | human: quest Olaf - Snowman of Action | model: ability The Torn Corner
+
+## miss: model ability vs human end
+  turn 17 | human: end turn | model: ability Demona - Imperious Spellcaster
+  turn 22 | human: end turn | model: ability The Torn Corner
+
+## miss: model quest vs human end
+  turn 15 | human: end turn | model: quest Hades - Looking for a Deal
+  turn 18 | human: end turn | model: quest Rapunzel - Outgoing Artist
+  turn 10 | human: end turn | model: quest Luisa Madrigal - Pushing Through
+  turn 15 | human: end turn | model: quest Don Karnage - Debonair Pirate
+
+## miss: model play vs human move
+  turn 12 | human: move Merlin - Profoundly Curious | model: play Shere Khan - Khan Industries CEO
+  turn 18 | human: move Unknown card (14-238) | model: play Lexington - Small in Stature
+  turn 26 | human: move Goliath - Clan Leader | model: play Lexington - Fearless Flier
+  turn 24 | human: move Merlin - Profoundly Curious | model: play Luisa Madrigal - Pushing Through
+
+## miss: model ability vs human move
+  turn 22 | human: move Luisa Madrigal - Confident Climber | model: ability Luisa Madrigal - Confident Climber
+  turn 27 | human: move Demona - Imperious Spellcaster | model: ability Demona - Imperious Spellcaster
+
+## miss: model quest vs human ability
+  turn 10 | human: ability Angel - Experiment 624 | model: quest Merlin - Profoundly Curious
+
+## miss: model move vs human quest
+  turn 9 | human: quest Rafiki - Mystical Fighter | model: move Jebidiah Farnsworth - Cookie
+
+## miss: model quest vs human move
+  turn 20 | human: move Rapunzel - Outgoing Artist | model: quest Rapunzel - Outgoing Artist
+
+## miss: model move vs human play
+  turn 19 | human: play Merlin's Shop and Smithy - Magical Market | model: move Peter Pan's Shadow - Elusive Prankster
+
+## miss: model quest vs human challenge
+  turn 14 | human: challenge Elinor - Renowned Diplomat -> Merlin's Shop and Smithy - Magical Market | model: quest Elinor - Renowned Diplomat
+  turn 16 | human: challenge Tod - Clever Fox -> Khan Industries - Greenway Landmark | model: quest Tod - Clever Fox
+  turn 11 | human: challenge Max Goof - Chart Topper -> Mike Wazowski - Heroic Climber | model: quest Max Goof - Chart Topper
+  turn 18 | human: challenge Unknown card (14-238) -> Demona - Scourge of the Wyvern Clan | model: quest Unknown card (14-238)
+
+## miss: model challenge vs human end
+  turn 4 | human: end turn | model: challenge Angel - Siren Singer -> Mickey Mouse - Best in Town
+  turn 12 | human: end turn | model: challenge Tod - Clever Fox -> Khan Industries - Greenway Landmark
