@@ -68,3 +68,45 @@ def test_twin_blades_fires_on_a_character():
     g = game(p0=[WASABI], p1=[{"id": TINK, "exerted": True}, QUEEN])
     g.do(("challenge", one(g, 0, WASABI), one(g, 1, TINK)))
     assert "Queen of Hearts - Wonderland Empress" in names(g, 1, "discard")
+
+
+# ------------------------------------------------ AI fixes
+from lorcana.ai import GreedyPolicy, LookaheadPolicy   # noqa: E402
+from lorcana.sanity import discard_first, empty_action   # noqa: E402
+
+PETRIFY, PETER_VINE, ALMA, KAA = "13-66", "13-89", "12-58", "10-79"
+
+
+def test_cant_ready_goes_on_an_exerted_character():
+    g = game(p1=[VIRANA, {"id": TINK, "exerted": True}])
+    pol = GreedyPolicy(1)
+    opts = list(g.chars(1))
+    pick = pol.choose(g, 0, "debuff", opts, {"may": False, "cant": ("ready",)})
+    assert g.cr(pick).def_id == TINK
+    assert g.cr(pol.choose(g, 0, "debuff", opts, {"may": False})).def_id == VIRANA   # other debuffs: best target
+
+
+def test_action_with_no_target_is_pruned():
+    g = game(hand0=[PETRIFY])
+    a = ("play", one(g, 0, PETRIFY, "hand"))
+    assert a in g.legal_actions()
+    assert empty_action(g, 0, a)
+    g2 = game(hand0=[PETRIFY], p1=[VIRANA])
+    assert not empty_action(g2, 0, ("play", one(g2, 0, PETRIFY, "hand")))
+
+
+def test_play_before_a_challenge_that_discards():
+    g = game(p0=[LI_SHANG_STEEL], hand0=[TINK], p1=[{"id": PETER_VINE, "exerted": True}])
+    acts = g.legal_actions()
+    ch = ("challenge", one(g, 0, LI_SHANG_STEEL), one(g, 1, PETER_VINE))
+    assert ch in acts and discard_first(g, 0, ch, acts)
+    g.do(("play", one(g, 0, TINK, "hand")))
+    assert not discard_first(g, 0, ch, g.legal_actions())    # nothing left to cast: the challenge is fine
+
+
+def test_does_not_ink_the_only_castable_card():
+    g = game(hand0=[ALMA, KAA], ink0=5)
+    acts = g.legal_actions()
+    inks = [a for a in acts if a[0] == "ink"]
+    pick = LookaheadPolicy(1).choose_ink(g, 0, inks, acts)
+    assert pick != ("ink", one(g, 0, ALMA, "hand"))

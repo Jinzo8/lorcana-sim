@@ -577,7 +577,7 @@ def _effect(g, src, p, e, ctx):
             apply_changes(g, u, changes, dur, p)
         ctx["prev"] = targets
     elif k == "cant":
-        targets = _targets(g, p, e[1], src, ctx, "debuff")
+        targets = _targets(g, p, e[1], src, ctx, "debuff", cant=tuple(e[2]))
         for u in targets:
             for w in e[2]:
                 if e[3] == "turn":
