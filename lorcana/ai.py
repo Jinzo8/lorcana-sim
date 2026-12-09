@@ -503,6 +503,62 @@ def _net_path(name):
     return name if _os.path.isabs(name) or _os.path.exists(name) else _os.path.join(_os.path.dirname(__file__), name)
 
 
+def _load_human_net(path):
+    """The human move model at path: v1 (lorcana/nets.PolicyNet, "kind": "policy") or v2 (lorcana/humannet.py)."""
+    net = _HUMAN_NETS.get(path)
+    if net is None:
+        import json as _json
+        with open(path) as f:
+            kind = _json.load(f).get("kind")
+        if kind == "human2":
+            from .humannet import load_human
+            net = load_human(path)
+        else:
+            from .nets import load as load_net
+            net = load_net(path)
+        _HUMAN_NETS[path] = net
+    return net
+
+
+_HUMAN_NETS = {}
+
+
+def human_logp(pol, path, g, p, acts, gains=None):
+    """log P_human(move) over acts (normalised over acts). pol supplies the one-step greedy gains.
+    The v2 model's move features are relative to every legal move (best gain, biggest castable card, ...), as in
+    training, so it scores all legal non-ink moves and then renormalises over acts."""
+    import numpy as np
+    from . import encode as E
+    net = _load_human_net(path)
+    base = None
+
+    def gain_of(a):
+        nonlocal base
+        if a[0] == "end":
+            return 0.0
+        if base is None:
+            base = evaluate(g, p)
+        return GreedyPolicy.score_action(pol, g, p, a) - base
+    if getattr(net, "P", None) is not None:   # v2
+        full = [a for a in g.legal_actions() if a[0] != "ink"] if g.active == p else []
+        if not full or any(a not in full for a in acts):
+            full = list(acts)
+        pos = [full.index(a) for a in acts]
+        if net.no_gain:
+            gs = None
+        else:
+            given = dict(zip(pos, gains)) if gains is not None else {}
+            gs = [given[j] if j in given else gain_of(a) for j, a in enumerate(full)]
+        z = net.scores(g, p, full, gs)
+        z = np.asarray([z[j] for j in pos])
+    else:
+        gs = list(gains) if gains is not None else [gain_of(a) for a in acts]
+        x = (np.asarray(E.dense(g, p)) - net.mean) / net.std
+        z = net.logits(x, [(E.action_kind(a), *_net_cards(net, g, a), gv) for a, gv in zip(acts, gs)])
+    z = z - z.max()
+    return z - np.log(np.exp(z).sum())
+
+
 # --------------------------------------------------------------- combo planning
 # Multi-turn combos the evaluation should "see coming": a combo's value is what it would destroy if it
 # went off next turn, times how close we are to having every piece. Only our own cards are used
@@ -1412,8 +1468,7 @@ class HumanGreedy(GreedyPolicy):
     def __init__(self, seed=None, w=None, feat=(), c=3.0, net_file="data/human_policy.json"):
         super().__init__(seed, w, feat)
         self.c = c
-        from .nets import load as load_net
-        self.net = load_net(_net_path(net_file))
+        self.net_file = _net_path(net_file)
 
     def _choose_action(self, g, p, actions):
         import numpy as np
@@ -1425,12 +1480,39 @@ class HumanGreedy(GreedyPolicy):
             return actions[0]
         base = evaluate(g, p)
         gains = [0.0 if a[0] == "end" else self.score_action(g, p, a) - base for a in actions]
-        x = (np.asarray(E.dense(g, p)) - self.net.mean) / self.net.std
-        z = self.net.logits(x, [(E.action_kind(a), *_net_cards(self.net, g, a), gv) for a, gv in zip(actions, gains)])
-        z = z - z.max()
-        lp = z - np.log(np.exp(z).sum())
+        lp = human_logp(self, self.net_file, g, p, actions, gains)
         best = max(range(len(actions)), key=lambda j: gains[j] + self.c * lp[j])
         return actions[best]
+
+
+class HumanPolicy(GreedyPolicy):
+    """Plays the move the human move model rates most likely (behaviour cloning, no search): the AlphaGo "SL policy"
+    step. Inking and mulligans are GreedyPolicy's (which use the human ink model). temp > 0 samples from
+    P_human ** (1 / temp) instead of taking the top move, for varied self-play games.
+    h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
+    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy2.json", temp=0.0, **kw):
+        super().__init__(seed, w, feat)
+        self.net_file = _net_path(net_file)
+        self.temp = temp
+
+    def _choose_action(self, g, p, actions):
+        import numpy as np
+        inks = [a for a in actions if a[0] == "ink"]
+        if inks:
+            return self.choose_ink(g, p, inks, actions)
+        if len(actions) == 1:
+            return actions[0]
+        lp = human_logp(self, self.net_file, g, p, actions)
+        if self.temp > 0:
+            z = lp / self.temp
+            pr = np.exp(z - z.max())
+            pr /= pr.sum()
+            r, acc = self.rng.random(), 0.0
+            for j, q in enumerate(pr):
+                acc += q
+                if r <= acc:
+                    return actions[j]
+        return actions[int(np.argmax(lp))]
 
 
 class NoisyGreedy(GreedyPolicy):
@@ -1901,21 +1983,12 @@ class LookaheadPolicy(GreedyPolicy):
 
     def _human_logp(self, g, p, acts):
         """log P(move) under the human policy net over acts (None if the net is missing)."""
-        import numpy as np
-        from .nets import load as load_net
-        from . import encode as E
         path = _net_path(self.human_policy)
         if not _os.path.exists(path):
             return None
-        net = load_net(path)
-        base = evaluate(g, p)
-        gains = [0.0 if a[0] == "end" else GreedyPolicy.score_action(self, g, p, a) - base for a in acts]
-        x = (np.asarray(E.dense(g, p)) - net.mean) / net.std
-        rows = [(E.action_kind(a), *_net_cards(net, g, a), gv) for a, gv in zip(acts, gains)]
-        z = net.logits(x, rows)
-        z = z - z.max()
-        lp = z - np.log(np.exp(z).sum())
+        lp = human_logp(self, path, g, p, acts)
         if self.human_floor is not None:
+            import numpy as np
             lp = np.maximum(lp, self.human_floor)
         return lp
 
