@@ -42,6 +42,7 @@ def _open(path):
 
 
 def human_turns(folder, queue=None):
+    from lorcana.cards import CARDS, REPRINTS
     games = {}
     for line in open(os.path.join(folder, "games.jsonl")):
         g = json.loads(line)
@@ -78,10 +79,15 @@ def human_turns(folder, queue=None):
             continue                    # turn not seen to its end
         g = games[gid]
         st = xs[-1][2]["state"]["players"][seat]
+        st0 = xs[0][2]["state"]["players"][seat]
+        ready = sum(1 for c in st0.get("play") or [] if isinstance(c, dict) and c.get("dry") and not c.get("exerted")
+                    and getattr(CARDS.get(REPRINTS.get(c.get("id"), c.get("id"))), "type", "") == "character")
         deck = (g["players"][seat].get("deck_label") or "").rstrip("?") or None
         out.append({"src": "people", "game": gid, "deck": deck, "turn": t, "seat": seat,
                     "own": seen[(gid, seat)], "kinds": [k for _, k, _ in xs[:-1]],
-                    "unspent": st.get("ink_ready", 0), "hand": st.get("hand_count", 0), "len": glen[gid]})
+                    "unspent": st.get("ink_ready", 0), "len": glen[gid], "ready": ready,
+                    # the replay owner's hand is a list of cards, the other player's only a count
+                    "hand": st["hand_count"] if "hand_count" in st else len(st.get("hand") or [])})
     return out
 
 
@@ -122,11 +128,20 @@ def _patch():
         return
     _do, _end = Game.do, Game.end_turn
 
+    def ready(self, p):
+        if getattr(self, "_style_seen", None) == (self.turn, p):
+            return None
+        self._style_seen = (self.turn, p)
+        return sum(1 for u in self.chars(p) if not self.c(u).exerted and self.c(u).entered_turn < self.turn)
+
     def do(self, act):
         rec = getattr(self, "_style_rec", None)
         if rec is not None and getattr(self, "_style_owner", None) is self:
             k = KIND.get(act[0])
             if k and k != "end":
+                r = ready(self, self.active)
+                if r is not None:
+                    rec.append((self.turn, self.active, "ready", r, None))
                 rec.append((self.turn, self.active, k, None, None))
         return _do(self, act)
 
@@ -134,6 +149,9 @@ def _patch():
         rec = getattr(self, "_style_rec", None)
         if rec is not None and getattr(self, "_style_owner", None) is self:
             p = self.active
+            r = ready(self, p)
+            if r is not None:
+                rec.append((self.turn, p, "ready", r, None))
             rec.append((self.turn, p, "end", self.ink_available(p), len(self.players[p].hand)))
         return _end(self)
     Game.do, Game.end_turn = do, end_turn
@@ -151,15 +169,19 @@ def one_game(args):
     w = g.play_game()
     by = collections.defaultdict(list)
     ends = {}
+    rdy = {}
     for t, p, k, ink, hand in g._style_rec:
-        if k == "end":
+        if k == "ready":
+            rdy[(t, p)] = ink
+        elif k == "end":
             ends[(t, p)] = (ink, hand)
         else:
             by[(t, p)].append(k)
     turns = []
     for (t, p), (ink, hand) in ends.items():
         turns.append({"src": names[p], "game": i, "deck": decks[p], "turn": t, "seat": p, "own": own_turn(t, p, first),
-                      "kinds": by.get((t, p), []), "unspent": ink, "hand": hand, "len": g.turn})
+                      "kinds": by.get((t, p), []), "unspent": ink, "hand": hand, "len": g.turn,
+                      "ready": rdy.get((t, p), 0)})
     mull = [{"src": names[p], "deck": decks[p], "n": len((g.opening[p] or {}).get("bottomed", []))}
             for p in (0, 1)]
     return turns, mull, w
@@ -292,6 +314,11 @@ def summarize(turns):
         s["unspent"] += t["unspent"] or 0
         s["up2"] += (t["unspent"] or 0) >= 2
         s["hand"] += t["hand"] or 0
+        if t.get("ready") is not None:
+            s["ready"] += t["ready"]
+            s["rq"] += min(ks.count("quest"), t["ready"])
+            s["rc"] += min(ks.count("challenge"), t["ready"])
+            s["rhome"] += max(0, t["ready"] - ks.count("quest") - ks.count("challenge"))
         g = (t["src"], t["game"])
         lens[g] = t["len"]
         if "challenge" in ks:
@@ -308,6 +335,10 @@ def summarize(turns):
     r["ink left when passing"] = s["unspent"] / n
     r["passed with 2+ ink"] = s["up2"] / n
     r["hand when passing"] = s["hand"] / n
+    r["ready characters at turn start"] = s["ready"] / n
+    r["of those: quested"] = s["rq"] / max(1, s["ready"])
+    r["of those: challenged"] = s["rc"] / max(1, s["ready"])
+    r["of those: stayed home"] = s["rhome"] / max(1, s["ready"])
     for b in range(1, 8):
         x, m = ink_by[b]
         r[f"ink rate turn {b}{'+' if b == 7 else ''}"] = x / m if m else None
@@ -316,7 +347,7 @@ def summarize(turns):
     return r
 
 
-PCT = {"quest share", "quest before play", "challenge before quest", "challenge before play", "passed with 2+ ink"}
+PCT = {"of those: quested", "of those: challenged", "of those: stayed home", "quest share", "quest before play", "challenge before quest", "challenge before play", "passed with 2+ ink"}
 
 
 def fmt(k, v):
