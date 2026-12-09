@@ -1692,12 +1692,30 @@ class HumanPolicy(GreedyPolicy):
     P_human ** (1 / temp) instead of taking the top move, for varied self-play games. bias: {move kind: logit}
     added to log P_human before choosing (e.g. {"quest": 0.8} leans toward questing), for play-style personas
     (lorcana/bots.py).
+    Optional skill on top of the human model (off by default):
+    gain: weight on the move's one-step evaluation gain, added to log P_human, so among moves people make about
+        equally often the one that looks better on the board wins (a nudge, not a search).
+    guard: the checks every decent player makes, the same hard rules Optimus and Megatron use (lorcana/hardrules.py):
+        quest for the win when the ready characters reach 20, and when the opponent's board quests to 20 next turn,
+        play the cheapest challenges or removal that keep them below 20.
+    trade: logit for reading a challenge's outcome the way players count damage: + trade for a challenge that banishes
+        the target and keeps the attacker, - 2 * trade for one that loses the attacker and leaves the target alive
+        (the real players' data rarely shows those; the model alone under-rates free banishes).
+    floor: with temp > 0, moves the human model gives under this share of its top move's odds are never sampled:
+        the bot still makes the small slips people make, not the rare blunders.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
-    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None, **kw):
+    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None,
+                 gain=0.0, guard=False, floor=0.0, trade=0.0, **kw):
         super().__init__(seed, w, feat)
         self.net_file = _net_path(net_file)
         self.temp = temp
         self.bias = dict(bias or {})
+        self.gain, self.guard, self.floor, self.trade = gain, guard, floor, trade
+        self.agree = [0, 0]   # [moves that were the human model's top pick, moves chosen among 2+ options]
+
+    def _guard_move(self, g, p, actions):
+        from .hardrules import hard_rule
+        return hard_rule(g, p, actions)
 
     def _choose_action(self, g, p, actions):
         import numpy as np
@@ -1706,19 +1724,65 @@ class HumanPolicy(GreedyPolicy):
             return self.choose_ink(g, p, inks, actions)
         if len(actions) == 1:
             return actions[0]
-        lp = human_logp(self, self.net_file, g, p, actions)
+        return self._pick(g, p, actions)
+
+    def _pick(self, g, p, actions):
+        import numpy as np
+        if self.guard:
+            a = self._guard_move(g, p, actions)
+            if a is not None:
+                self._tally(g, p, actions, a)
+                return a
+        gains = None
+        if self.gain:
+            base = evaluate(g, p)
+            gains = [0.0 if a[0] == "end" else self.score_action(g, p, a) - base for a in actions]
+        lp = human_logp(self, self.net_file, g, p, actions, gains)
+        top = actions[int(np.argmax(lp))]
+        self.agree[1] += 1
         if self.bias:
             lp = lp + np.array([self.bias.get(a[0], 0.0) for a in actions])
+        if self.gain:
+            lp = lp + self.gain * np.asarray(gains)
+        if self.trade:
+            lp = lp + np.array([self._trade_logit(g, a) for a in actions])
         if self.temp > 0:
             z = lp / self.temp
+            if self.floor > 0:
+                z = np.where(lp >= lp.max() + np.log(self.floor), z, -np.inf)
             pr = np.exp(z - z.max())
             pr /= pr.sum()
             r, acc = self.rng.random(), 0.0
             for j, q in enumerate(pr):
                 acc += q
                 if r <= acc:
+                    self.agree[0] += actions[j] == top
                     return actions[j]
-        return actions[int(np.argmax(lp))]
+        a = actions[int(np.argmax(lp))]
+        self.agree[0] += a == top
+        return a
+
+    def _trade_logit(self, g, a):
+        if a[0] != "challenge":
+            return 0.0
+        att, tgt = a[1], a[2]
+        ca, ct = g.cr(att), g.cr(tgt)
+        kills = max(0, challenge_damage(g, att, challenging=True) - g.resist(tgt)) >= g.willpower(tgt) - ct.damage
+        dies = max(0, challenge_damage(g, tgt) - g.resist(att)) >= g.willpower(att) - ca.damage
+        if ct.tmp.get("shield"):
+            kills = False
+        if kills and not dies:
+            return self.trade
+        if dies and not kills:
+            return -2.0 * self.trade
+        return 0.0
+
+    def _tally(self, g, p, actions, a):
+        """Agreement bookkeeping for a guard move: was it also the human model's top pick?"""
+        import numpy as np
+        lp = human_logp(self, self.net_file, g, p, actions)
+        self.agree[1] += 1
+        self.agree[0] += actions[int(np.argmax(lp))] == a
 
 
 class NoisyGreedy(GreedyPolicy):
@@ -1773,12 +1837,17 @@ def lethal_defense_challenge(g, p, actions):
     att = list(kills)
     need = olore + opot - WIN_LORE + 1   # lore we must banish
 
+    memo = {}   # (attacker index, targets used, lore still to remove): without it a wide board took minutes
+
     def best(i, used, rem):
         """(works, -lore of our attackers spent, lore removed) of the best assignment from attacker i on that must
         still remove rem lore, and its first challenge. Like a player, use as little as is enough instead of the
         biggest overkill."""
-        if i == len(att):
+        if i == len(att) or rem <= 0:   # enough removed: sending more attackers only spends lore
             return (rem <= 0, 0, 0), None
+        key = (i, used, rem)
+        if key in memo:
+            return memo[key]
         r, ra = best(i + 1, used, rem)
         cost = g.lore_value(att[i])
         for t, a in kills[att[i]]:
@@ -1788,6 +1857,7 @@ def lethal_defense_challenge(g, p, actions):
                 sc = (ok2, c2 - cost, v2 + lt)
                 if sc > r:
                     r, ra = sc, a
+        memo[key] = (r, ra)
         return r, ra
 
     (ok, _, _), first = best(0, frozenset(), need)

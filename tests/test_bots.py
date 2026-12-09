@@ -56,3 +56,34 @@ def test_tournament_crowns_a_bot():
     seeds, decks, rounds, champ, runner, log = T.run(["cody", "mooo", "matt", "zach"], pool, 1, 3)
     assert champ in seeds and runner in seeds and champ != runner
     assert len(rounds) in (6, 7) and all(m["score"][0] != m["score"][1] for m in log)
+
+
+def test_guard_takes_the_winning_quest():
+    """The human model alone sometimes ends the turn on 19 lore with a winning quest up (seed-60000 audit)."""
+    from tests.test_hardrules import lethal_board
+    for name in ("cody", "mooo", "matt"):
+        g = lethal_board()
+        pol = H.make(H.config(name), 1)
+        assert pol.choose_action(g, 0, g.legal_actions())[0] == "quest", name
+
+
+def test_trade_reads_challenge_outcomes():
+    """+trade for a challenge that banishes and survives, -2 * trade for one that dies and banishes nothing."""
+    from tests.test_core_cards import make_game, find
+    GASTON, HIGGINS = "13-15", "10-5"
+    g = make_game(p0_play=[GASTON, HIGGINS], p1_play=[HIGGINS, GASTON])
+    pol = HumanPolicy(1, trade=2.0)
+    big, small = find(g, 0, GASTON), find(g, 0, HIGGINS)
+    their_big, their_small = find(g, 1, GASTON), find(g, 1, HIGGINS)
+    clean = pol._trade_logit(g, ("challenge", big, their_small))
+    bad = pol._trade_logit(g, ("challenge", small, their_big))
+    assert clean == 2.0 and bad == -4.0
+    assert pol._trade_logit(g, ("quest", big)) == 0.0
+
+
+def test_agreement_is_tracked():
+    from lorcana.decks import DECKS
+    from lorcana.engine import Game
+    p = H.make(H.config("mooo"), 1)
+    Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], [p, HumanPolicy(2)], seed=3, first=0).play_game()
+    assert p.agree[1] > 10 and 0.4 < p.agree[0] / p.agree[1] < 1.0
