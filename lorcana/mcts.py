@@ -60,6 +60,7 @@ NO_DEFAULT = {"may_pay", "may_discard_for", "bodyguard_exert", "enter_exerted"} 
 SANE_P = 0.75     # playouts follow the default this often (they still explore the rest)
 SANE_MIN = 6      # playouts an option needs before search can overrule the default
 SANE_MARGIN = 0.03
+SHRINK = 2.0      # pseudo-playouts at 50% added to each option's record when search picks with no default
 
 
 DISCARD_KINDS = {"discard_own"}   # "choose and discard a card" from your own hand (Tod, Strike a Good Match, Lyle, ...)
@@ -624,7 +625,10 @@ class MCTSPolicy:
                     return best[2]
                 return bp[2] if bp else self.rng.choice(pref)
             if seen:
-                return max(seen, key=lambda t: (t[0], t[1]))[2]
+                # no default to fall back on (e.g. Chernabog's "you may shuffle away", which lets the opponent
+                # play a character from their discard for free): rank by the win rate shrunk toward even, so an
+                # option seen in 1 playout can't beat one seen in 5 on luck alone
+                return max(seen, key=lambda t: ((t[0] * t[1] + SHRINK / 2) / (t[1] + SHRINK), t[1]))[2]
         if pref:
             return self.rng.choice(pref)
         # Not covered by search (a choice on the opponent's turn, or an option no playout tried):
