@@ -24,6 +24,7 @@ from .engine import WIN_LORE
 HORIZON = 3.0     # turns a safe character is expected to keep questing (principle 3)
 Q5 = 0.0       # share of the lost future lore principle 5 charges a risky quest. 0 (off): at 0.5 it cost MOOO 1-2.5 points
 #                 head to head (results/bots/fundamentals-tuning.md); principle 5 acts through clearing threats instead
+CLOCK = 1.5      # lore-equivalents per turn of race lead (position score)
 CARD = 1.0        # a card's worth beyond its lore, in lore
 
 
@@ -146,3 +147,23 @@ def logits(g, p, actions, w=1.0, parts=None):
                 s += 0.3 * max(0, -race) * g.lore_value(tgt)   # 2: slower clock: slow theirs
         out.append(w * s)
     return out
+
+
+def position(g, p, mover=None):
+    """The principles as a position score for p, in lore-equivalents, for a search's evaluation (ZACH's `fund`).
+    mover: who acts next with readied characters (None = the opponent, as in ai.evaluate).
+      2  clocks: turns-to-20 lead, capped at 3 turns, worth CLOCK lore a turn
+      3  each character is worth lore x turns it stays alive + the card, for both sides
+      5  a character left exerted where the other side can cleanly banish it counts for one turn of lore, not three
+      1, 4, 6 follow from these: developing the board raises its worth, a challenge is scored by the worth each
+         side loses, and a safe board that has caught up in the race scores its quests at full value"""
+    o = g.opp(p)
+    nxt = o if mover is None else mover
+    s = CLOCK * max(-3, min(3, clock(g, o) - clock(g, p)))
+    for q, sign in ((p, 1.0), (o, -1.0)):
+        other = clock(g, g.opp(q))
+        for u in g.chars(q):
+            at_risk = q != nxt and g.cr(u).exerted and threatened(g, u)
+            turns = min(1.0 if at_risk else HORIZON, max(1, other))
+            s += sign * (g.lore_value(u) * turns + CARD)
+    return s

@@ -42,3 +42,15 @@ def test_clean_kill_beats_losing_the_attacker():
 def test_mooo_uses_the_fundamentals():
     from lorcana.bots import bot_config
     assert bot_config("mooo")["kw"]["fund"] > 0
+
+
+def test_position_counts_an_exposed_character_for_one_turn():
+    safe = game(p0=[URSULA], p1=[HADES])
+    exposed = game(p0=[{"id": URSULA, "dry": True, "exerted": True}], p1=[HADES])
+    assert F.position(exposed, 0) < F.position(safe, 0)     # Hades can banish the exerted Ursula next turn
+
+
+def test_zach_uses_the_fundamentals_and_looks_further():
+    from lorcana.bots import bot_config
+    kw = bot_config("zach")["kw"]
+    assert kw["fund"] > 0 and kw["extra_turns"] >= 1

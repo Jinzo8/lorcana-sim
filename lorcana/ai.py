@@ -520,6 +520,10 @@ def evaluate(g, p, mover=None):
             # the plan only counts while there is time for it (er_clock=0 turns this off)
             f *= clock_scale(g, seat, W.get("er_clock", 3.0))
         s += (1.0 if seat == p else -opp_mult) * W["er_plan"] * f
+    if W.get("fund"):
+        # the six fundamentals as a position score (lorcana/fundamentals.py), in lore-equivalents
+        from .fundamentals import position as fund_position
+        s += W["fund"] * fund_position(g, p, mover)
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
                              - stone_by_day_penalty(g, p) + opp_mult * stone_by_day_penalty(g, o))
@@ -1935,8 +1939,12 @@ class LookaheadPolicy(GreedyPolicy):
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
                  futile_pen=3.0, er_plan=True, human_prior=2.0, human_policy="data/human_policy3.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
-                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
+                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast", fund=0.0):
         super().__init__(seed, w, feat)
+        # fund: weight of the six fundamentals' position score (lorcana/fundamentals.position) in the evaluation,
+        # per lore-equivalent (one lore of score is W["lore_lin"] = 3)
+        if fund:
+            self.w["fund"] = float(fund)
         # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
         # fast rollout from that leaf to the end. Here the "value" is our evaluation after the opponent's reply
         # (as a chance to win, win_prob) and the fast rollout is roll_n of Megatron's rules-only playouts for

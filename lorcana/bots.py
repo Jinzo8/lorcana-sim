@@ -39,9 +39,12 @@ BOTS = {
     # ZACH's search shrunk on 2026-12-09 so he is no longer Optimus: 2 candidates, 1 sample, no extra end-game or
     # close-call search, and an uncapped human prior at 8, so the human move wins whenever the search sees no
     # clear edge. Screen (48 games each): 35% vs Optimus, 71% vs MOOO.
-    "zach": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
+    # 2026-12-09 (Hayden): deeper look-ahead (3 candidates, each played out 2 more turns: our next turn and their
+    # reply) and the six fundamentals as a position term (lorcana/fundamentals.position, weight 1), tested as one
+    # change: 53.8% +- 3.9 vs the previous ZACH over 320 games (results/bots/zach-deep-fund.md).
+    "zach": {"ai": "optimus", "kw": {"top_k": 3, "samples": 1, "adaptive": 0, "endgame_turns": 0, "extra_turns": 2,
                                      "all_challenges": False, "human_prior": 8.0, "human_cap": None,
-                                     "human_policy": NET}},
+                                     "human_policy": NET, "fund": 1.0}},
 }
 
 # How each bot uses the opponent's ink colours at the mulligan when a runner shows them (Game.reveal_colors,
