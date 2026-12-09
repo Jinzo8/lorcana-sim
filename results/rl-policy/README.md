@@ -38,3 +38,41 @@ the bots but losing to its own snapshots, raise `--pool-max`.
 
 Value net trained on the RL policy's games, one position per game (AlphaGo's fix for the memorising that stalled
 AlphaZero run 1), then both nets into ISMCTS.
+
+## Short runs looking for errors (2026-12-09, cloud, 4 cores)
+
+Every run starts from the same net with the same seed, so iteration 1 is the same games in all of them, and the
+evaluations at a given iteration use the same 400 deals (paired vs MOOO, temp 0, 8 main decks). Logs: `short-runs/`.
+
+| Run | Change | Iter 5 | Iter 10 | Iter 15 | Iter 20 |
+| --- | --- | --- | --- | --- | --- |
+| first run | lr 1e-3, 128 games/iter | 57.5% ± 3.2 | 55.0% ± 3.0 | | |
+| `rv-lr3e4` | lr 3e-4 | 54.5% ± 3.1 | 54.2% ± 2.6 | | |
+| `rv-ppo` | lr 3e-4, 4 PPO passes per batch (`--epochs 4`) | 53.2% ± 3.0 | 53.8% ± 2.7 | | |
+| `rv-margin` | lr 1e-3, reward + 0.5 x lore difference / 20 (`--margin 0.5`) | 57.8% ± 3.7 | 56.8% ± 3.1 | | |
+| **`rw-fix`** | **lr 1e-3, baseline fix (below)** | **60.0% ± 3.6** | **58.2% ± 3.1** | 56.8% ± 3.3 | 57.5% ± 3.7 |
+| `rw-t05` | baseline fix, self-play at temp 0.5 | 55.5% ± 3.8 | 54.2% ± 3.3 | 53.2% ± 3.7 | 54.2% ± 3.5 |
+| `rw-big` | baseline fix, 256 games/iter | 58.8% ± 3.7 | 56.8% ± 3.4 | | |
+
+Checks:
+- **The eval is clean.** The untrained start net vs MOOO scores exactly 50.0% ± 0.0 over the same 400 games: same moves, same games.
+- **The gain is learning, not noise in the weights.** The same-sized weight change in a random direction (each tensor's change
+  shuffled with random signs) scores 51.5% ± 2.4 on iteration 10's deals, where the learned net scores 58.2% ± 3.1. The
+  learned change is small (largest single weight change 0.03) and leans toward spending ink and the bigger greedy gain.
+- Recorded moves are on-policy: in 20 logged games no recorded choice was replaced afterwards by the support-plan or
+  challenge-first overrides (overridden choices are not learned from).
+
+**Error found and fixed: the baseline was per snapshot.** Each snapshot in the pool had its own baseline, the mean result of
+the few games played against it (128 pool games over up to 20 snapshots). That shrinks every pool game's advantage by
+(n - 1) / n and gives a game against a snapshot met only once an advantage of zero, so it teaches nothing. Snapshots now
+share one baseline; each bot keeps its own. Same deals: 60.0 / 58.2% vs the first run's 57.5 / 55.0% (inside the error
+bars, but it can only help).
+
+What didn't help: a lower learning rate, PPO reuse of each batch, and less random self-play (temp 0.5: the policy that
+learns is further from the one evaluated). The lore margin is level with the fix (off by default). Twice the games per
+iteration gives the same numbers.
+
+**The real limit: every run reaches about +7 points by iteration 5 and stays there** (55-60% through iteration 20, whatever
+the setting). The policy picks up the easy fixes fast, then the win/loss signal (one result for ~30 decisions) is too
+noisy to find more. That is what AlphaGo's step 3 is for: a value net trained on these games gives each decision its own
+baseline (actor-critic) instead of one per game, and later becomes the search's leaf value.

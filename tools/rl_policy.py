@@ -12,7 +12,7 @@ Each iteration:
      in --decks, both seats, random play order;
   2. REINFORCE on the learner's own decisions: raise the log-probability of each move in proportion to
      (result - baseline), result +1 win / -1 loss / 0 draw, baseline = the learner's mean result against that
-     opponent in this iteration (cuts variance; ZACH losses don't push every move down);
+     opponent in this iteration (all snapshots pooled as one) (cuts variance; ZACH losses don't push every move down);
   3. every --snap-every iterations, the net joins the pool; every --eval-every, it plays MOOO in h2h_all.py's
      paired format at temp 0 (the bot it started as), and the result goes to LOG.md.
 
@@ -61,7 +61,7 @@ class RLPolicy(HumanPolicy):
     def __init__(self, seed, net, temp=1.0, record=False):
         super().__init__(seed)
         self.net, self.temp, self.record = net, temp, record
-        self.traj = []
+        self.traj, self.logp = [], []
         self._pending = None
 
     def choose_action(self, g, p, actions):
@@ -71,6 +71,7 @@ class RLPolicy(HumanPolicy):
         # net actually chose are on-policy, so the rest are not learned from
         if self._pending is not None and self._pending[1] == a:
             self.traj.append(self._pending[0])
+            self.logp.append(self._pending[2])
         self._pending = None
         return a
 
@@ -103,7 +104,8 @@ class RLPolicy(HumanPolicy):
         else:
             j = int(np.argmax(z))
         if self.record:
-            self._pending = ((dense, rows, j), actions[j])
+            lz = z - z.max()
+            self._pending = ((dense, rows, j), actions[j], float(lz[j] - np.log(np.exp(lz).sum())))
         return actions[j]
 
 
@@ -141,38 +143,61 @@ def _play(job):
     g = Game([ALL_DECKS[da], ALL_DECKS[db]], pols, seed=seed, first=first)
     w = g.play_game()
     z = 0.0 if w is None else (1.0 if w == seat else -1.0)
-    return {"spec": spec, "z": z, "turns": g.turn, "traj": me.traj}
+    margin = (g.players[seat].lore - g.players[1 - seat].lore) / 20.0
+    return {"spec": spec, "z": z, "margin": margin, "turns": g.turn, "traj": me.traj, "logp": me.logp}
 
 
 # ---------------------------------------------------------------- learner
-def pg_update(net, games, adam, lr, l2, anchor, batch=512):
-    """One pass of REINFORCE over this iteration's decisions. Returns (decisions, mean |advantage|)."""
+def _group(spec):
+    """Baseline group of an opponent: each bot on its own, every snapshot together. A baseline per snapshot was
+    the mean of only the few games against that snapshot (128 pool games over up to 20 snapshots), which shrank
+    each advantage by (n - 1) / n and zeroed the games of any snapshot met only once."""
+    return spec if bot_config(spec) is not None else "pool"
+
+
+def pg_update(net, games, adam, lr, l2, anchor, batch=512, epochs=1, clip=0.2, margin=0.0):
+    """REINFORCE over this iteration's decisions. Reward = result (+1/-1/0) + margin x final lore difference / 20;
+    advantage = reward - the mean reward against that opponent this iteration (all snapshots count as one opponent). epochs > 1: PPO-style, several passes
+    over the same games with each move's probability ratio to the sampling policy clipped to 1 +/- clip (so the
+    reused data can't push the net far from the policy that played it). Returns (decisions, mean |advantage|)."""
+    rew = [r["z"] + margin * r.get("margin", 0.0) for r in games]
     by = {}
-    for r in games:
-        by.setdefault(r["spec"], []).append(r["z"])
+    for r, x in zip(games, rew):
+        by.setdefault(_group(r["spec"]), []).append(x)
     base = {k: sum(v) / len(v) for k, v in by.items()}
-    items, adv = [], []
-    for r in games:
-        a = r["z"] - base[r["spec"]]
+    items, adv, old = [], [], []
+    for r, x in zip(games, rew):
+        a = x - base[_group(r["spec"])]
         if a == 0.0:
             continue
         items += r["traj"]
         adv += [a] * len(r["traj"])
+        old += r.get("logp") or [0.0] * len(r["traj"])
     if not items:
         return 0, 0.0
     n = len(items)
-    adv = np.asarray(adv)
-    order = np.random.default_rng(adam["t"]).permutation(n)
+    adv, old = np.asarray(adv), np.asarray(old)
     P = net.P
-    for st in range(0, n, batch):
-        idx = order[st:st + batch]
-        gr = net._grads([items[i] for i in idx], adv[idx] / len(idx), l2, anchor)
-        adam["t"] += 1
-        t = adam["t"]
-        for k in P:
-            adam["m"][k] = 0.9 * adam["m"][k] + 0.1 * gr[k]
-            adam["s"][k] = 0.999 * adam["s"][k] + 0.001 * gr[k] ** 2
-            P[k] -= lr * (adam["m"][k] / (1 - 0.9 ** t)) / (np.sqrt(adam["s"][k] / (1 - 0.999 ** t)) + 1e-8)
+    for ep in range(epochs):
+        order = np.random.default_rng(adam["t"]).permutation(n)
+        for st in range(0, n, batch):
+            idx = order[st:st + batch]
+            its = [items[i] for i in idx]
+            w = adv[idx] / len(idx)
+            if epochs > 1:
+                zs = net._logits_all(its)
+                lp = np.asarray([z[t] - z.max() - np.log(np.exp(z - z.max()).sum()) for z, (_, _, t) in zip(zs, its)])
+                ratio = np.exp(lp - old[idx])
+                # PPO: gradient of min(ratio A, clip(ratio) A); zero where the clipped term is the smaller one
+                live = np.where(adv[idx] > 0, ratio < 1 + clip, ratio > 1 - clip)
+                w = w * ratio * live
+            gr = net._grads(its, w, l2, anchor)
+            adam["t"] += 1
+            t = adam["t"]
+            for k in P:
+                adam["m"][k] = 0.9 * adam["m"][k] + 0.1 * gr[k]
+                adam["s"][k] = 0.999 * adam["s"][k] + 0.001 * gr[k] ** 2
+                P[k] -= lr * (adam["m"][k] / (1 - 0.9 ** t)) / (np.sqrt(adam["s"][k] / (1 - 0.999 ** t)) + 1e-8)
     return n, float(np.abs(adv).mean())
 
 
@@ -203,6 +228,10 @@ def main():
     ap.add_argument("--games", type=int, default=256, help="games per iteration")
     ap.add_argument("--temp", type=float, default=1.0, help="move sampling temperature in self-play")
     ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--epochs", type=int, default=1, help="passes over each iteration's games (> 1: PPO clipping)")
+    ap.add_argument("--clip", type=float, default=0.2, help="PPO ratio clip with --epochs > 1")
+    ap.add_argument("--margin", type=float, default=0.0,
+                    help="reward += margin x (my lore - opponent lore) / 20 at the end of the game")
     ap.add_argument("--l2", type=float, default=0.0, help="pull toward the starting net's weights (0 = off)")
     ap.add_argument("--bots", default="cody,mooo,matt,zach", help="fixed opponents (the human bots)")
     ap.add_argument("--bot-frac", type=float, default=0.5, help="share of games against the bots, rest vs snapshots")
@@ -263,7 +292,7 @@ def main():
             jobs.append((A.seed * 10_000_000 + it * 10_000 + k, spec, da, db, rng.randrange(2), rng.randrange(2)))
         with mp.Pool(A.workers, initializer=_winit, initargs=(net.to_json(), A.temp)) as pool:
             games = pool.map(_play, jobs, chunksize=1)
-        n, madv = pg_update(net, games, adam, A.lr, A.l2, anchor)
+        n, madv = pg_update(net, games, adam, A.lr, A.l2, anchor, epochs=A.epochs, clip=A.clip, margin=A.margin)
         vb = [r["z"] for r in games if bot_config(r["spec"]) is not None]
         vp = [r["z"] for r in games if bot_config(r["spec"]) is None]
         pct = lambda v: f"{50 * (1 + sum(v) / len(v)):.1f}% ({len(v)})" if v else "-"
