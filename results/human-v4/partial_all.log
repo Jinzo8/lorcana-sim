@@ -1,0 +1,20 @@
+184887 of them have a partly rebuilt hand
+371123 usable non-ink positions in 6210 games; featurizing
+284366 positions: 236538 train, 2966 validation, 2498 held out
+  epoch 1: train top-1 0.657, validation top-1 0.581, top-3 0.894, nll 1.114
+  epoch 2: train top-1 0.671, validation top-1 0.581, top-3 0.896, nll 1.092
+  epoch 3: train top-1 0.672, validation top-1 0.581, top-3 0.895, nll 1.090
+  epoch 4: train top-1 0.673, validation top-1 0.595, top-3 0.901, nll 1.075
+  epoch 5: train top-1 0.673, validation top-1 0.595, top-3 0.906, nll 1.071
+  epoch 6: train top-1 0.680, validation top-1 0.590, top-3 0.901, nll 1.084
+  epoch 7: train top-1 0.672, validation top-1 0.590, top-3 0.901, nll 1.078
+  epoch 8: train top-1 0.684, validation top-1 0.594, top-3 0.900, nll 1.069
+  epoch 9: train top-1 0.685, validation top-1 0.598, top-3 0.899, nll 1.077
+  epoch 10: train top-1 0.679, validation top-1 0.593, top-3 0.899, nll 1.078
+  epoch 11: train top-1 0.683, validation top-1 0.597, top-3 0.900, nll 1.075
+  epoch 12: train top-1 0.685, validation top-1 0.601, top-3 0.903, nll 1.063
+{"positions": 284366, "train": 236538, "validation": 2966, "held_out": 2498, "avg_moves": 6.1, "greedy_top1": 0.496, "v1_shipped_top1": 0.488, "v1_shipped_top3": 0.856, "v2_top1": 0.605, "v2_top3": 0.914, "v2_nll": 0.995, "vocab": 1078, "hidden": 64, "rating_input": false, "min_rating": null, "eval_min_rating": null, "v2_by_kind": {"end": "250/370", "play": "749/1124", "quest": "254/467", "challenge": "140/277", "sing": "39/76", "shift": "7/10", "ability": "3/13", "gen_ability": "57/126", "move": "13/35"}, "partial_held_out": 14583, "partial_top1": 0.707, "partial_top3": 0.939, "partial_greedy_top1": 0.552}
+
+real	5m6.218s
+user	15m55.554s
+sys	0m5.828s

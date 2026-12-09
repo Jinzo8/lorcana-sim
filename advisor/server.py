@@ -32,6 +32,7 @@ from lorcana.decks import DECKS
 
 from .advise import advise
 from .duels import to_state
+from .mydeck import deck_for, remember
 
 HEAVY = {"imageUrl", "imageSmallUrl", "flavorText", "rulesText", "foil", "tcgplayer", "franchises",
          "specialAbilities", "preferences", "playerRanks", "triggerBagView"}
@@ -153,10 +154,13 @@ class Handler(BaseHTTPRequestHandler):
                 from .facts import facts
                 if not isinstance(body.get("duels"), dict):
                     return self._send(400, {"error": "needs a duels.ink snapshot"})
-                return self._send(200, facts(body["duels"], body.get("my_deck"), body.get("opp_deck"), body.get("opp_inked")))
+                remember(body["duels"])
+                my_deck = deck_for(body["duels"].get("id"), LOG_DIR) or body.get("my_deck")
+                return self._send(200, facts(body["duels"], my_deck, body.get("opp_deck"), body.get("opp_inked")))
             if self.path == "/log":
                 gid = body.pop("game_id", None)
                 if isinstance(body.get("duels"), dict):
+                    remember(body["duels"])
                     body["state"] = to_state(body["duels"])
                     body["duels"] = slim(body["duels"])
                 log_event(gid, body)
@@ -173,6 +177,13 @@ class Handler(BaseHTTPRequestHandler):
                 if body.get("me") in (0, 1):
                     state["me"] = body["me"]
                 gid = gid or state.get("game_id")
+                # your real list from duels.ink (sent once at game start) beats a deck picked in settings
+                remember(body["duels"])
+                real = deck_for(body["duels"].get("id") or gid, LOG_DIR)
+                if real:
+                    if isinstance(state.get("my_deck"), str):
+                        state["my_deck_name"] = state["my_deck"]
+                    state["my_deck"] = real
             else:
                 state = body
                 state.pop("_meta", None)
