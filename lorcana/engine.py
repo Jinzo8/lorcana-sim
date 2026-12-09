@@ -53,6 +53,7 @@ class PlayerState:
     inkwell: list = field(default_factory=list)
     discard: list = field(default_factory=list)
     discounts: list = field(default_factory=list)   # pending "next character costs N less"
+    class_discounts: list = field(default_factory=list)  # (N, classes): "next Princess or Queen character costs N less"
     chars_played: int = 0
     inked: bool = False
     turns_taken: int = 0
@@ -88,6 +89,7 @@ class PlayerState:
         q.no_challenges_until = self.no_challenges_until
         q.deck, q.hand, q.play = list(self.deck), list(self.hand), list(self.play)
         q.inkwell, q.discard, q.discounts = list(self.inkwell), list(self.discard), list(self.discounts)
+        q.class_discounts = list(self.class_discounts)
         q.known_hand, q.unspent_last = set(self.known_hand), self.unspent_last
         q.revealed_ink, q.ink_log = set(self.revealed_ink), list(self.ink_log)
         q.skipped_ink_last, q.mulligan_n = self.skipped_ink_last, self.mulligan_n
@@ -587,6 +589,7 @@ class Game:
         self.turn += 1
         pl.turns_taken += 1
         pl.discounts = []
+        pl.class_discounts = []
         pl.chars_played = 0
         pl.inked = False
         pl.played_types = {}
@@ -677,7 +680,20 @@ class Game:
     def char_cost(self, p, uid, base):
         cost_modifier = _A.cost_modifier
         pl = self.players[p]
-        return max(0, base - sum(pl.discounts) + cost_modifier(self, p, uid))
+        n = base - sum(pl.discounts) + cost_modifier(self, p, uid)
+        if pl.class_discounts:
+            n -= sum(k for k, cls in pl.class_discounts if self._discount_fits(uid, cls))
+        return max(0, n)
+
+    def _discount_fits(self, uid, classes):
+        d = self.cards[uid].d
+        return any(d.has_class(c) for c in classes)
+
+    def _use_discounts(self, pl, uid):
+        """A character was paid for: 'the next character' discounts are used up, and so are the class ones it fit."""
+        pl.discounts = []
+        if pl.class_discounts:
+            pl.class_discounts = [x for x in pl.class_discounts if not self._discount_fits(uid, x[1])]
 
     def other_cost(self, p, uid):
         """Cost of an action, item or location (type discounts and the card's own cost reductions)."""
@@ -930,7 +946,7 @@ class Game:
                 cost = self.char_cost(p, u, d.cost)
                 self.pay_ink(p, cost)
                 if d.cost + cost_modifier(self, p, u) > 0:   # a free play doesn't use up discounts
-                    pl.discounts = []
+                    self._use_discounts(pl, u)
                 self.log(f"plays {d.full_name} for {cost}")
                 from_discard = self.cards[u].zone == "discard"
                 self.enter_play(u)
@@ -961,7 +977,7 @@ class Game:
             if cost and not self.cards[t].d.handwritten and self.flag(t, "shift_discount"):
                 cost -= 1        # Belle - Always Reading: DREAMING OF MORE
             self.pay_ink(p, cost)
-            pl.discounts = []
+            self._use_discounts(pl, u)
             t2 = act[3] if len(act) > 3 else None
             self.log(f"shifts {d.full_name} onto {self.name(t)}" + (f" and {self.name(t2)}" if t2 is not None else "")
                      + f" for {cost}")

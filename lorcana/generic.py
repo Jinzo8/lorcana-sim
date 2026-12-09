@@ -470,7 +470,10 @@ def _effect(g, src, p, e, ctx):
             x = g.ask(o, "exert_own", opts, may=False) or opts[0]
             g.c(x).exerted = True
     elif k == "discount":
-        pl.discounts.append(e[1])
+        if e[2]:    # "the next Princess or Queen character": only a character with one of those classes
+            pl.class_discounts.append((e[1], tuple(c.strip() for c in e[2].split(" or "))))
+        else:
+            pl.discounts.append(e[1])
     elif k == "discount_type":
         pl.type_discounts[e[2]] = pl.type_discounts.get(e[2], 0) + e[1]
     elif k == "look":
