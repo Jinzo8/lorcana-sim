@@ -74,7 +74,7 @@ def sample_board_snapshot(turn=9, seed=5, decks=("circle-of-life-worlds", "emera
                "discard": [card(u) for u in pl.discard]}
         if mine:
             out["hand"] = [card(u) for u in pl.hand]
-            out["deckOrder"] = [g.c(u).def_id for u in pl.deck]
+            out["deckOrder"] = [g.c(u).def_id for u in reversed(pl.deck)]   # duels.ink: bottom first
         else:
             out["handCount"] = len(pl.hand)
         return out

@@ -48,7 +48,7 @@ def _hades_deal(g, src, p, ctx):
         return
     from .ai import char_value
     # opponent tucks it if it's worth more than 2 of our cards
-    if char_value(g, t) > 2 * 1.2:
+    if g.decide(o, "hades_tuck", char_value(g, t) > 2 * 1.2, uid=t):
         for x in g.cr(t).under:
             g.move(x, "discard")
         g.c(t).under = []

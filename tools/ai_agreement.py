@@ -79,24 +79,24 @@ def usable(d):
     return hand_known(s, d["seat"]) and human_key(a) is not None
 
 
-def make_policy(name, seed, w=None):
+def make_policy(name, seed, w=None, ai=None):
     from lorcana.ai import GreedyPolicy, LookaheadPolicy
     if name == "greedy":
         return GreedyPolicy(seed, w=w)
     from advisor.advise import DEFAULT_AI
-    pol = LookaheadPolicy(seed, **dict(DEFAULT_AI, w=w))
+    pol = LookaheadPolicy(seed, **dict(DEFAULT_AI, w=w, **(ai or {})))
     pol.feat.add("peek_deck")   # the opponent's deck isn't known: keep build_game's stand-ins
     return pol
 
 
-def judge(d, policy="lookahead", seed=1, w=None):
+def judge(d, policy="lookahead", seed=1, w=None, ai=None):
     """{human, ai, match, ...} for one decision, or {"skip": reason}."""
     from advisor.state import build_game
     from lorcana.ai import GreedyPolicy
     from lorcana.engine import GameOver
     state, seat = dict(d["state"]), d["seat"]
     hk = human_key(d["action"])
-    pol = make_policy(policy, seed, w)
+    pol = make_policy(policy, seed, w, ai)
     other = GreedyPolicy(seed + 1)
     pols = [pol, other] if seat == 0 else [other, pol]
     try:
@@ -147,7 +147,7 @@ def _fmt(k):
 def report(rows, args, n_pool, skips):
     L = ["# AI vs human moves", ""]
     judged = [r for r in rows if "match" in r]
-    L.append(f"{len(judged)} positions judged ({args.policy} AI{', w=' + args.w if args.w else ''}) out of {n_pool} usable ones"
+    L.append(f"{len(judged)} positions judged ({args.policy} AI{', w=' + args.w if args.w else ''}{', ' + args.ai if args.ai else ''}) out of {n_pool} usable ones"
              f"{' in ' + args.queue + ' games' if args.queue else ''}; sample of {len(rows)}.")
     if skips:
         L.append("Not judged: " + ", ".join(f"{v} {k}" for k, v in skips.most_common()) + ".")
@@ -195,6 +195,7 @@ def main():
     ap.add_argument("--limit", type=int, default=300, help="positions to judge (random sample)")
     ap.add_argument("--policy", choices=("lookahead", "greedy"), default="lookahead")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--ai", default=None, help='look-ahead AI options as JSON, e.g. \'{"human_prior": 1.0}\'')
     ap.add_argument("--w", default=None, help='AI weight overrides as JSON, e.g. \'{"human_ink": 1.0}\'')
     args = ap.parse_args()
     out = args.out or args.data
@@ -216,7 +217,8 @@ def main():
     rows, skips = [], Counter()
     t0 = time.time()
     for i, d in enumerate(sample):
-        r = judge(d, args.policy, seed=args.seed + i, w=json.loads(args.w) if args.w else None)
+        r = judge(d, args.policy, seed=args.seed + i, w=json.loads(args.w) if args.w else None,
+                  ai=json.loads(args.ai) if args.ai else None)
         r.update(game_id=d["game_id"], i=d["i"], turn=d.get("turn"), seat=d["seat"], won=d.get("won"))
         if "skip" in r:
             skips[r["skip"]] += 1

@@ -67,7 +67,7 @@ def test_duels_mapping():
     st = to_state(duels_snapshot())
     assert st["me"] == 1 and st["active"] == 1 and st["first"] == 0 and st["turn"] == 4
     me = st["players"][1]
-    assert me["inkwell_count"] == 3 and me["ink_ready"] == 2 and me["deck"] == ["10-7", "14-16", "10-235"]
+    assert me["inkwell_count"] == 3 and me["ink_ready"] == 2 and me["deck"] == ["10-235", "14-16", "10-7"]
     assert [c["dry"] for c in me["play"]] == [True, False]
     assert st["cards"]["99-T2"]["evasive"] is True
     out = advise(st)
@@ -203,3 +203,74 @@ def test_mulligan_badges_data():
     md = advise(st)["mulligan_detail"]
     assert [c["ref"] for c in md["cards"]] == [c["instanceId"] for c in snap["myPlayer"]["hand"]]
     assert all(isinstance(c["delta"], float) for c in md["cards"]), md["cards"]
+
+
+def test_replay_turns_are_counted():
+    """turnNumber counts rounds in some replays; the sim turn is counted from who is playing."""
+    from .duels import replay_steps, to_state
+    snap = duels_snapshot()
+    snap.update(status="coin_toss", firstPlayer=2, currentPlayer=1, turnNumber=1)
+    frames = [{"actionType": "CHOOSE_STARTING_PLAYER", "patch": [
+                  {"op": "replace", "path": "/status", "value": "playing"},
+                  {"op": "replace", "path": "/firstPlayer", "value": 1}]},
+              {"actionType": "END_TURN", "patch": [{"op": "replace", "path": "/currentPlayer", "value": 2}]},
+              {"actionType": "END_TURN", "patch": [{"op": "replace", "path": "/currentPlayer", "value": 1},
+                                                   {"op": "replace", "path": "/turnNumber", "value": 2}]}]
+    turns = [to_state(a)["turn"] for _, _, a, _ in replay_steps({"baseSnapshot": snap, "frames": frames})]
+    assert turns == [1, 2, 3]
+    st = to_state(list(replay_steps({"baseSnapshot": snap, "frames": frames}))[1][2])
+    assert st["first"] == 0 and st["active"] == 1      # player 2 (seat 1) is on their first turn
+
+
+def test_duels_locations_effects_and_enchanted_printings():
+    from lorcana.ai import GreedyPolicy
+    from lorcana.cards import CARDS
+    from .duels import to_state
+    from .state import build_game
+    snap = duels_snapshot()
+    merlin = _card("14-68", type="location", abilities=[])
+    demona = _card("14-56", justPlayed=True, abilities=[], locationInstanceId=merlin["instanceId"],
+                   appliedEffects=[{"type": "Rush", "duration": "until_start_of_next_turn", "expiresForPlayer": 2},
+                                   {"type": "Evasive", "duration": "until_start_of_next_turn", "expiresForPlayer": 2},
+                                   {"type": "Resist", "duration": "permanent", "value": 1}])
+    marie = _card("14-238", fullName="Marie - Caught in the Act")       # enchanted printing of 14-187
+    snap["myPlayer"]["field"] = [merlin, demona]
+    snap["myPlayer"]["hand"].append(marie)
+    st = to_state(snap)
+    me = st["players"][1]
+    assert [c["id"] for c in me["play"]] == ["14-68", "14-56"]
+    assert me["play"][1]["at"] == merlin["instanceId"]
+    assert [e["key"] for e in me["play"][1]["effects"]] == ["kw:rush", "kw:evasive"]   # permanent ones skipped
+    assert "14-238" not in st["cards"] and CARDS["14-187"]
+    g, refs, unknown = build_game(st, [GreedyPolicy(1), GreedyPolicy(2)])
+    d = next(u for u, r in refs.items() if r == demona["instanceId"])
+    loc = next(u for u, r in refs.items() if r == merlin["instanceId"])
+    assert g.c(d).at == loc and g.has_rush(d) and g.has_evasive(d)
+    assert "14-238" not in unknown
+
+
+def test_replay_next_character_discounts_follow_the_log():
+    """Grandmother Willow / Akood et Emuti: "pay N less for the next character" lives only in the log."""
+    from .duels import replay_steps, to_state
+    snap = duels_snapshot()
+    snap.update(status="playing", firstPlayer=2, currentPlayer=2, turnNumber=1)
+    rep = {"baseSnapshot": snap, "frames": [
+        {"actionType": "PLAY_CARD", "logCountAfter": 1, "patch": []},
+        {"actionType": "PLAY_CARD", "logCountAfter": 2, "patch": []},
+        {"actionType": "END_TURN", "logCountAfter": 3, "patch": [{"op": "replace", "path": "/currentPlayer", "value": 1}]}],
+        "logs": [{"message": "{card:0}'s AKOOD ET EMUTI you pay 2 less for the next character this turn"},
+                 {"message": "You played {card:0} (cost 7 → 5, AKOOD ET EMUTI)"},
+                 {"message": "Your turn begins"}]}
+    states = [to_state(a) for _, _, a, _ in replay_steps(rep)]
+    assert [s["players"][1].get("discounts") for s in states] == [[2], None, None]
+
+
+def test_duels_turn_counters_for_either_player():
+    from .duels import to_state
+    snap = duels_snapshot()
+    snap["currentPlayer"] = 1                             # the opponent's turn
+    snap["opponent"]["field"] = [_card("14-23", justPlayed=True)]
+    snap["turnGateState"] = {"cardsPutIntoDiscardThisTurn": {"1": 2, "2": 0}}
+    st = to_state(snap)
+    opp = st["players"][0]
+    assert opp["chars_played"] == 1 and opp["discarded_turn"] == 2 and "discarded_turn" not in st["players"][1]
