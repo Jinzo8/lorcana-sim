@@ -16,6 +16,10 @@ Both sides use the strongest look-ahead AI settings found so far.
 Usage:
     python match.py --plan default --out results/bo3/bo3-100.jsonl
     python match.py --pairs porfiry:circle-of-life-worlds --matches 20 --out results/bo3/x.jsonl
+    python match.py --random-pairs 200 --out results/bo3/random.jsonl
+
+--random-pairs N: N matches, each between two different decks drawn at random from DECKS (seeded by --seed),
+so the matchup changes every match. Games inside one Bo3 keep the same two decks, as in a real match.
 """
 import argparse
 import json
@@ -175,6 +179,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", default="default")
     ap.add_argument("--pairs", default=None, help="comma list deckA:deckB (overrides --plan)")
+    ap.add_argument("--random-pairs", type=int, default=0, help="N matches, each a random pairing of 2 decks")
     ap.add_argument("--matches", type=int, default=10, help="matches per pair with --pairs")
     ap.add_argument("--repeat", type=int, default=1, help="repeat the plan N times (bigger follow-up runs)")
     ap.add_argument("--seed", type=int, default=7)
@@ -194,7 +199,10 @@ def main():
     ROUND_TURNS = a.round_turns
     if a.learned:
         BASE_KW["w"] = {"learned": 1}
-    if a.pairs:
+    if a.random_pairs:
+        rng = random.Random(a.seed * 7919 + 17)
+        plan = [tuple(rng.sample(list(DECKS), 2)) for _ in range(a.random_pairs)]
+    elif a.pairs:
         plan = [tuple(p.split(":")) for p in a.pairs.split(",") for _ in range(a.matches)]
     else:
         plan = default_plan()

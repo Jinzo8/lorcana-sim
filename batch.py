@@ -1,12 +1,18 @@
 """Run many games in parallel and save per-game results as JSON lines.
 
 Usage: python batch.py --deck-a porfiry --deck-b amber-steel-worlds --games 1000 --ai lookahead --out results/x.jsonl
+
+--deck-pool changes the decks every game: each game draws two different decks at random from the pool
+("all" = every deck in DECKS, or a comma list), instead of replaying deck A vs deck B. The draw is seeded, so
+the same --seed gives the same sequence of matchups. Summary is then per deck.
+    python batch.py --deck-pool all --games 500 --out results/pool.jsonl
 """
 import argparse
 import json
 import math
 import multiprocessing as mp
 import os
+import random
 import time
 from collections import Counter
 
@@ -24,12 +30,35 @@ def play_one(args):
     # record opening hands after mulligan
     w = g.play_game()
     return {
-        "seed": seed, "first": first, "winner": w, "turns": g.turn,
+        "deck_a": deck_a, "deck_b": deck_b, "seed": seed, "first": first, "winner": w, "turns": g.turn,
         "lore": [g.players[0].lore, g.players[1].lore],
         "missed_ink": [g.players[0].missed_ink, g.players[1].missed_ink],
         "ink": [len(g.players[0].inkwell), len(g.players[1].inkwell)],
         "opening": g.opening,
     }
+
+
+def pick_pairs(pool, games, seed):
+    """A fresh random matchup (two different decks) for every game, reproducible from the seed."""
+    names = list(DECKS) if pool == "all" else [d.strip() for d in pool.split(",") if d.strip()]
+    for d in names:
+        if d not in DECKS:
+            raise SystemExit(f"unknown deck in --deck-pool: {d} (known: {', '.join(DECKS)})")
+    if len(names) < 2:
+        raise SystemExit("--deck-pool needs at least 2 decks")
+    rng = random.Random(seed * 7919 + 17)
+    return [tuple(rng.sample(names, 2)) for _ in range(games)]
+
+
+def pool_summary(res, dt):
+    games, wins = Counter(), Counter()
+    for r in res:
+        for s, d in enumerate((r["deck_a"], r["deck_b"])):
+            games[d] += 1
+            wins[d] += r["winner"] == s
+    print(f"{len(res)} games, random matchup every game, in {dt:.0f}s")
+    for d in sorted(games, key=lambda d: -wins[d] / games[d]):
+        print(f"  {d:28s} {100 * wins[d] / games[d]:5.1f}%  ({wins[d]}/{games[d]})")
 
 
 def main():
@@ -45,11 +74,15 @@ def main():
     ap.add_argument("--first", type=int, default=-1, help="-1 alternate, 0 deck A first, 1 deck B first")
     ap.add_argument("--kw-a", default="{}")
     ap.add_argument("--kw-b", default="{}")
+    ap.add_argument("--deck-pool", default=None,
+                    help='change decks every game: "all" or comma list of deck names; each game picks 2 at random')
     a = ap.parse_args()
-    validate(DECKS[a.deck_a]); validate(DECKS[a.deck_b])
     kw_a, kw_b = json.loads(a.kw_a), json.loads(a.kw_b)
-    jobs = [(a.deck_a, a.deck_b, a.ai_a, a.ai_b, a.seed * 100000 + i, i % 2 if a.first < 0 else a.first, kw_a, kw_b)
-            for i in range(a.games)]
+    pairs = pick_pairs(a.deck_pool, a.games, a.seed) if a.deck_pool else [(a.deck_a, a.deck_b)] * a.games
+    for d in {d for pr in pairs for d in pr}:
+        validate(DECKS[d])
+    jobs = [(x, y, a.ai_a, a.ai_b, a.seed * 100000 + i, i % 2 if a.first < 0 else a.first, kw_a, kw_b)
+            for i, (x, y) in enumerate(pairs)]
     t0 = time.time()
     out = None
     if a.out:
@@ -60,13 +93,18 @@ def main():
         for k, r in enumerate(pool.imap_unordered(play_one, jobs, chunksize=2)):
             res.append(r)
             if out:
-                out.write(json.dumps({"deck_a": a.deck_a, "deck_b": a.deck_b, "ai_a": a.ai_a, "ai_b": a.ai_b,
+                out.write(json.dumps({"ai_a": a.ai_a, "ai_b": a.ai_b,
                                       "kw_a": kw_a, "kw_b": kw_b, **r}) + "\n")
                 out.flush()
-            if (k + 1) % 250 == 0:
+            if (k + 1) % 250 == 0 and not a.deck_pool:
                 print(f"  {k+1} games, {a.deck_a} wins {sum(x['winner'] == 0 for x in res)}", flush=True)
     dt = time.time() - t0
     n = len(res)
+    if a.deck_pool:
+        pool_summary(res, dt)
+        if out:
+            out.close()
+        return
     wa = sum(r["winner"] == 0 for r in res)
     wb = sum(r["winner"] == 1 for r in res)
     p = wa / max(1, wa + wb)
