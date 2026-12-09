@@ -404,3 +404,10 @@ Details: [results/strength/RESULTS.md](results/strength/RESULTS.md).
 and rollouts. Fast Megatron playouts (`roll_n` 4, 3 more turns): 46.9% ± 3.5; Optimus's own greedy play for 2 more
 turns (`roll_pol: "greedy"`, `roll_turns` 2): 48.3% ± 3.4. Both SPRT-rejected over 288 paired games: the limit is
 the leaf value, not the horizon. Retest with a value net as the leaf. Details: [results/alphago/FINDINGS.md](results/alphago/FINDINGS.md).
+
+## Self-play loop, run 3 options (2026-12-09): off by default
+
+`tools/alphazero.py` gains the fixes for why run 1 stalled: value targets mixed with the search's own root value
+(`--qmix`), playout cap randomization (`--full-iters`, `--full-frac`), root noise (`--dirichlet`), a sequential gate
+(`--gate-sprt 0,3`) and Optimus as the benchmark (`--bench-vs optimus`). Runs 1-2 are unchanged. Plan, offline check
+and the run 3 command: [results/az-run3/PLAN.md](results/az-run3/PLAN.md).
