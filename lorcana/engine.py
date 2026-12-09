@@ -135,6 +135,7 @@ class Game:
         self.banish_info = None     # (uid, cards under it, its strength, exerted character there) of the last banish
         self.locks = ()             # (locked player, until start of this player's turn, what) e.g. "items"
         self.drop_used = 0          # ink drops used by the last payment ("if you removed an ink drop to play")
+        self.defer = None           # while a batch is banished: [(owner, banish_info, callback)] its triggers wait on
         uid = 0
         for p, deck in enumerate(decks):
             for def_id in deck:
@@ -156,9 +157,10 @@ class Game:
         self.aura_ids = frozenset(c.def_id for c in self.cards.values() if has_aura(c.def_id))
         self.ev_ids = frozenset(c.def_id for c in self.cards.values() if has_ev(c.def_id))
 
-    def log(self, msg):
+    def log(self, msg, p=None):
+        """p: the player the line is about, when it is not the active player (e.g. mulligans before turn 1)."""
         if self.logging:
-            self.log_lines.append(f"T{self.turn} P{self.active}: {msg}")
+            self.log_lines.append(f"T{self.turn} P{self.active if p is None else p}: {msg}")
 
     def clone(self):
         """Fast structural copy (much cheaper than deepcopy)."""
@@ -179,6 +181,7 @@ class Game:
         g.logging = False
         g.log_lines = []
         g.track = None
+        g.defer = None     # a lookahead copy taken mid-batch resolves its own banishes at once
         return g
 
     @property
@@ -215,7 +218,22 @@ class Game:
         """Ask player p's policy to make a choice. Returns an element of options (or None if allowed)."""
         if not options and not info.get("allow_none", True):
             return None
-        return self.policies[p].choose(self, p, kind, options, info)
+        pick = self.policies[p].choose(self, p, kind, options, info)
+        if self.logging:
+            self._log_pick(p, kind, pick)
+        return pick
+
+    def _log_pick(self, p, kind, pick):
+        """Log which card(s) a choice picked, so effect lines show their targets."""
+        if kind == "choose_mode" and isinstance(pick, int):
+            self.log(f"    P{p} chooses mode {pick + 1}")
+            return
+        picks = pick if isinstance(pick, (list, tuple)) else [pick]
+        if not picks or any(isinstance(x, bool) or not isinstance(x, int) or x not in self.cards for x in picks):
+            return
+        names = ", ".join(self.name(x) + ("" if self.cards[x].owner == p else f" (P{self.cards[x].owner}'s)")
+                          for x in picks)
+        self.log(f"    P{p} picks {names} [{kind}]")
 
     def decide(self, p, kind, default, **info):
         """A yes/no the sim answers with a fixed rule (default), e.g. the opponent's side of Hades' deal. A policy
@@ -299,6 +317,15 @@ class Game:
                 emit(self, "discard" if old == "hand" else "mill", {"prev": [uid], "player": c.owner})
             if old == "discard":
                 emit(self, "leave_discard", {"prev": [uid], "player": c.owner})
+        if old == "play" and zone != "play" and not c.d.handwritten:
+            # "when this character leaves play": banished, returned to hand, put into a deck or an inkwell
+            a = _G.abil(c.def_id)
+            if a is not None and "leaves_play" in a.by_trigger:
+                fn = lambda: _G.fire(self, uid, "leaves_play", {"controller": c.owner})
+                if self.defer is not None:
+                    self.defer.append((c.owner, self.banish_info, fn))
+                else:
+                    fn()
 
     def draw(self, p, n=1):
         pl = self.players[p]
@@ -373,14 +400,24 @@ class Game:
         """Banish several cards in one event ("banish all ...", "any number of chosen ..."): a card that triggers on
         your characters being banished sees every one of them, also when it is banished in the same event."""
         uids = [u for u in uids]
-        before = self.banish_batch
+        before, before_defer = self.banish_batch, self.defer
         self.banish_batch = tuple(uids)
+        self.defer = []
         try:
             for u in uids:
                 if self.cards[u].zone == "play":
                     self.banish(u)
+            queued = self.defer
+            self.defer = before_defer
+            # CR 1.8.2: the triggered abilities wait until every card of the event is gone; the active player's
+            # cards' abilities resolve first (CR 7.4.3, simplified: by the banished card's owner)
+            a = self.active
+            for owner, info, fn in sorted(queued, key=lambda x: x[0] != a):
+                self.banish_info = info
+                fn()
         finally:
             self.banish_batch = before
+            self.defer = before_defer
 
     def banish(self, uid):
         c = self.c(uid)
@@ -408,6 +445,14 @@ class Game:
         if c.d.type == "character":
             self.banished_turn += 1
             self.banished_ids = self.banished_ids + (c.def_id,)
+        if self.defer is not None:
+            self.defer.append((c.owner, self.banish_info, lambda: self._banished_triggers(uid, was_at)))
+        else:
+            self._banished_triggers(uid, was_at)
+
+    def _banished_triggers(self, uid, was_at):
+        """Abilities that trigger on uid being banished (it is in the discard now)."""
+        c = self.cr(uid)
         if not c.d.handwritten:
             on_banished = _G.on_banished
             ctx = self.challenge_ctx
@@ -479,13 +524,17 @@ class Game:
                 if self.players[p].lore >= WIN_LORE and not self.ended:
                     self.end_game(p)
             aura = self.aura_ids
+            doomed = []
             for uid in self.players[0].play + self.players[1].play:
                 c = self.cards[uid]
                 if c.damage == 0 and not aura and not c.mods and not c.tmp and c.d.willpower > 0:
                     continue   # fast path: willpower can only be its printed value or more here
                 if c.d.type in ("character", "location") and c.damage >= self.willpower(uid):
-                    self.banish(uid)
-                    changed = True
+                    doomed.append(uid)
+            if doomed:
+                # CR 1.8.4: everything one check finds is banished at once; triggered abilities wait (CR 1.8.2)
+                self.banish_together(doomed)
+                changed = True
 
     def end_game(self, winner):
         self.winner = winner
@@ -508,7 +557,7 @@ class Game:
                     pl.deck.append(u)
                 self.draw(p, len(back))
                 self.rng.shuffle(pl.deck)
-            self.log(f"P{p} mulligans {len(back)}")
+            self.log(f"P{p} mulligans {len(back)}", p)
             pl.mulligan_n = len(back)
             self.opening[p] = {"dealt": [self.c(u).def_id for u in dealt],
                                "bottomed": [self.c(u).def_id for u in back],
@@ -591,12 +640,14 @@ class Game:
         for u in list(self.players[p].play):
             if self.cards[u].d.temp_shift and self.cards[u].tmp.get("temp_shift"):
                 self._unshift(u)
+        # "this turn" effects end before the end-of-turn game state check, so a character kept alive only by
+        # a +willpower this turn is banished now, not after the next player's start-of-turn abilities
+        for u in self.players[0].play + self.players[1].play:
+            self.c(u).tmp = {}
         self.state_check()
         if not self.players[p].deck:
             self.log(f"P{p} ends turn with an empty deck and loses")
             self.end_game(self.opp(p))
-        for u in self.players[0].play + self.players[1].play:
-            self.c(u).tmp = {}
         if self.turn >= MAX_TURNS:
             self.end_game(None)
         self.active = self.opp(p)
@@ -740,9 +791,11 @@ class Game:
         acts += activated_abilities(self, p)
         activated_actions = _G.activated_actions
         acts += activated_actions(self, p)
-        # Adventurous: must quest each turn if able
+        # Adventurous: must quest each turn if able. Reckless: can't quest and must challenge each turn
+        # if able, so the turn can't end while a Reckless character can still challenge
         if not any(a[0] == "quest" and (self.cards[a[1]].d.adventurous or (self.cards[a[1]].mods and any(
-                m[0] == "must_quest" for m in self.cards[a[1]].mods))) for a in acts):
+                m[0] == "must_quest" for m in self.cards[a[1]].mods))) for a in acts) and \
+                not any(a[0] == "challenge" and self.has_reckless(a[1]) for a in acts):
             acts.append(("end",))
         return acts
 
@@ -764,31 +817,47 @@ class Game:
                 if self.cards[u].def_id not in seen:
                     seen.add(self.cards[u].def_id)
                     opts.append((u,))
-        if d.sing_together is not None and len(ready) >= 2:
-            # Sing Together: offer the few cheapest groups, not just the biggest characters. A group is minimal
-            # (drop anyone and it falls short) and ranked by the lore it stops from questing, then by overshoot,
-            # so Circle of Life isn't sung with the two best questers when two 0-lore characters would do
-            # (results/combo-test/FINDINGS.md, flaw 1). One group per set of card defs.
-            from itertools import combinations
-            pool = sorted(ready, key=lambda u: (self.cards[u].d.lore, -val(u)))[:9]
-            groups, seen = [], set()
-            need = d.sing_together
-            for k in range(2, min(4, len(pool)) + 1):
-                for grp in combinations(pool, k):
-                    tot = sum(val(u) for u in grp)
-                    if tot < need or any(tot - val(u) >= need for u in grp):
-                        continue
-                    key = tuple(sorted(self.cards[u].def_id for u in grp))
-                    if key in seen:
-                        continue
-                    seen.add(key)
-                    groups.append((sum(self.lore_value(u) for u in grp), tot - need, k, grp))
-            groups.sort(key=lambda x: x[:3])
-            best_single = min((self.lore_value(u[0]) for u in opts), default=None)
-            for lost, _, _, grp in groups[:3]:
-                if best_single is None or lost < best_single:
-                    opts.append(tuple(grp))
+        if d.sing_together is not None:
+            opts += self._sing_together_groups(ready, val, d.sing_together)
         return opts
+
+    SING_GROUPS = 6   # most Sing Together groups offered per song
+
+    def _sing_together_groups(self, ready, val, need):
+        """Sing Together (CR: any number of your characters with total cost N or more may exert to sing the
+        song): the groups of two or more ready characters that reach N with no member to spare (dropping any one
+        falls short), one per set of card defs, least lore exerted first, then least singing value, at most
+        SING_GROUPS of them. A lone character that reaches N is already a plain singer option."""
+        cards = self.cards
+        pool = sorted((u for u in ready if val(u) < need), key=lambda u: (-val(u), cards[u].d.lore, u))
+        if sum(val(u) for u in pool) < need:
+            return []
+        vals = [val(u) for u in pool]
+        suffix = [0] * (len(pool) + 1)
+        for i in range(len(pool) - 1, -1, -1):
+            suffix[i] = suffix[i + 1] + vals[i]
+        found = {}
+        budget = [4000]   # search nodes: a wide board can't stall legal_actions
+
+        def dfs(i, chosen, total):
+            budget[0] -= 1
+            if total >= need:
+                if len(chosen) >= 2 and total - min(vals[j] for j in chosen) < need:
+                    grp = tuple(pool[j] for j in chosen)
+                    key = tuple(sorted(cards[u].def_id for u in grp))
+                    rank = (sum(cards[u].d.lore for u in grp), total, len(grp))
+                    if key not in found or rank < found[key][0]:
+                        found[key] = (rank, grp)
+                return
+            if i == len(pool) or total + suffix[i] < need or budget[0] <= 0:
+                return
+            chosen.append(i)
+            dfs(i + 1, chosen, total + vals[i])
+            chosen.pop()
+            dfs(i + 1, chosen, total)
+
+        dfs(0, [], 0)
+        return [grp for _, grp in sorted(found.values())[:self.SING_GROUPS]]
 
     def challenge_targets(self, att):
         p = self.cards[att].owner
@@ -1014,6 +1083,7 @@ class Game:
             c.zone = "play"
             c.tmp, c.used, c.mods = {}, set(), []
             c.exerted, c.damage, c.entered_turn = base.exerted, base.damage, base.entered_turn
+            c.at, base.at = base.at, -1    # the shifted character is wherever the card under it was
             c.under = base.under + [shift_onto]
             if c.d.temp_shift:
                 c.tmp["temp_shift"] = 1

@@ -46,3 +46,22 @@ The AI follows the rules and agrees with a deeper version of itself on almost ev
 self-play changes keep landing at 50%. What remains wrong is what both AIs share (e.g. holding characters
 back instead of questing). Finding those needs real games: concrete moves from duels.ink where a human
 can see the AI is wrong.
+
+## Hard rules vs human play (2026-12-09)
+
+An audit of hard-coded rules that stop the AIs playing like people, with all nine findings fixed. None of
+these changes was measured head-to-head, at Hayden's request.
+
+| Finding | Fix |
+| --- | --- |
+| `threatened` treated any lethal challenge as a threat, even an even trade, and ignored Bodyguards | Threat = free kill or trade up; exerted Bodyguards protect (`bg_aware` on by default; `w={"bg_aware": 0}` = old). The learned model keeps the old features (`old=True`) |
+| Optimus never played a Bodyguard exerted | On by default through `bg_aware` |
+| Sing Together offered one group (biggest characters first), only when no single singer existed | Up to 6 minimal groups, least lore exerted first, also alongside single singers (`engine._sing_together_groups`) |
+| Ink card chosen by heuristic, never "no ink"; Megatron forced to ink below 6 | `ink_search` on by default, with a "no ink" candidate from 4 ink; Megatron `end_guard_ink=4` |
+| Optimus always paid optional ink/discard costs and took every "may" effect | Tried on a copy of the game; ink counts as the best card it would stop us casting (`_may_choice`) |
+| Lethal defense used only challenges and preferred overkill | Cheapest working plan, challenges plus removal actions/songs (`hardrules.lethal_defense`, `lethal_defense_challenge`) |
+| `wasted_challenge` trial declined every "may" | Trial takes "may" effects |
+| Reckless didn't have to challenge | The turn can't end while a Reckless character can challenge |
+| 0-lore quests always pruned | Pruned only when the quest changes nothing but exerting the quester |
+
+Tests: `tests/test_audit_fixes.py`.

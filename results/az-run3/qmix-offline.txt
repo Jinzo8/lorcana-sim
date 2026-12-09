@@ -1,0 +1,13 @@
+games: 280 train, 40 val, 80 test; test positions 12714
+root value q as a predictor on test: log loss 0.3249, acc 0.853
+starting net: test log loss 0.5040, acc 0.751
+train games   70  qmix 0.00: test log loss 0.4117, acc 0.797
+train games   70  qmix 0.25: test log loss 0.3999, acc 0.805
+train games   70  qmix 0.50: test log loss 0.3914, acc 0.813
+train games   70  qmix 0.75: test log loss 0.3854, acc 0.815
+train games   70  qmix 1.00: test log loss 0.3887, acc 0.809
+train games  280  qmix 0.00: test log loss 0.3903, acc 0.808
+train games  280  qmix 0.25: test log loss 0.3836, acc 0.813
+train games  280  qmix 0.50: test log loss 0.3719, acc 0.822
+train games  280  qmix 0.75: test log loss 0.3714, acc 0.819
+train games  280  qmix 1.00: test log loss 0.3698, acc 0.814

@@ -29,8 +29,9 @@ combo piece is sometimes right, so it has to be a decision made from the value n
 - Sing Together songs are exempt from the `ink_far` penalty.
 - Discards (Tod, Strike a Good Match, ...) use the same values, except in the Leviathan deck, whose plan wants
   actions in the discard.
-- Engine: Sing Together now offers up to 3 minimal singer groups ranked by the lore they give up, so the search can
-  sing Circle of Life with Chernabog + Meilin instead of Don Karnage + Chernabog.
+- Engine: Sing Together singer groups. This branch first offered up to 3 minimal groups ranked by lore given up; main
+  fixed the same flaw independently (`Game._sing_together_groups`, up to 6 groups), and the merge keeps main's version.
+  The runs below used this branch's version.
 
 ## Card fates, same 144 self-play deals (6 decks), `tools/card_fate.py`
 

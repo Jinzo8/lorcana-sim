@@ -83,6 +83,9 @@ def make_policy(name, seed, w=None, ai=None):
     from lorcana.ai import GreedyPolicy, LookaheadPolicy
     if name == "greedy":
         return GreedyPolicy(seed, w=w)
+    if name == "human":
+        from lorcana.ai import HumanPolicy
+        return HumanPolicy(seed, w=w, **(ai or {}))
     from advisor.advise import DEFAULT_AI
     pol = LookaheadPolicy(seed, **dict(DEFAULT_AI, w=w, **(ai or {})))
     pol.feat.add("peek_deck")   # the opponent's deck isn't known: keep build_game's stand-ins
@@ -187,16 +190,24 @@ def report(rows, args, n_pool, skips):
     return "\n".join(L)
 
 
+def _judge_job(job):
+    i, d, policy, seed, w, ai = job
+    return judge(d, policy, seed=seed + i, w=json.loads(w) if w else None, ai=json.loads(ai) if ai else None)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="data/human", help="folder with games.jsonl and decisions.jsonl")
     ap.add_argument("--out", default=None, help="where to write the report (default: --data)")
     ap.add_argument("--queue", default="S14", help="only games whose format starts with this; empty = any")
     ap.add_argument("--limit", type=int, default=300, help="positions to judge (random sample)")
-    ap.add_argument("--policy", choices=("lookahead", "greedy"), default="lookahead")
+    ap.add_argument("--policy", choices=("lookahead", "greedy", "human"), default="lookahead")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--holdout", type=int, default=0,
                     help="only the ~1 in N games that tools/human_ink.py --holdout N left out of its fit")
+    ap.add_argument("--policy-holdout", action="store_true",
+                    help="only the 10%% of games the human move models (tools/human_policy*.py) hold out of training")
+    ap.add_argument("--jobs", type=int, default=1, help="judge positions in parallel")
     ap.add_argument("--kinds", default="", help="only these human move kinds, comma-separated (e.g. ink)")
     ap.add_argument("--ai", default=None, help='look-ahead AI options as JSON, e.g. \'{"human_prior": 1.0}\'')
     ap.add_argument("--w", default=None, help='AI weight overrides as JSON, e.g. \'{"human_ink": 1.0}\'')
@@ -210,6 +221,9 @@ def main():
     from human_ink import held_out
     keep = {gid for gid, g in games.items() if queue_ok(g.get("queue"), args.queue)
             and (not args.holdout or held_out(gid, args.holdout))}
+    if args.policy_holdout:
+        from human_policy import held_out as policy_held_out
+        keep = {gid for gid in keep if policy_held_out(gid)}
     kinds = set(filter(None, args.kinds.split(",")))
     pool = []
     with open(os.path.join(args.data, "decisions.jsonl"), encoding="utf-8") as f:
@@ -222,9 +236,13 @@ def main():
     print(f"{len(pool)} usable positions in {len(keep)} games; judging {len(sample)}", file=sys.stderr)
     rows, skips = [], Counter()
     t0 = time.time()
-    for i, d in enumerate(sample):
-        r = judge(d, args.policy, seed=args.seed + i, w=json.loads(args.w) if args.w else None,
-                  ai=json.loads(args.ai) if args.ai else None)
+    jobs = [(i, d, args.policy, args.seed, args.w, args.ai) for i, d in enumerate(sample)]
+    if args.jobs > 1:
+        import multiprocessing as mp
+        it = mp.Pool(args.jobs).imap(_judge_job, jobs)
+    else:
+        it = map(_judge_job, jobs)
+    for i, (d, r) in enumerate(zip(sample, it)):
         r.update(game_id=d["game_id"], i=d["i"], turn=d.get("turn"), seat=d["seat"], won=d.get("won"))
         if "skip" in r:
             skips[r["skip"]] += 1
