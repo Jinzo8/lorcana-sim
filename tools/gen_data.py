@@ -23,6 +23,12 @@ A = None
 POOL = sorted(DECKS)
 
 
+def _init(args):
+    """Pool initializer: on Windows (spawn) workers re-import this module with A = None, so pass A in."""
+    global A
+    A = args
+
+
 def action_rows(pol, g, p, actions):
     """(kind, card, target, greedy gain) per action, with the policy's own weights."""
     def gains():
@@ -131,7 +137,7 @@ def main():
     A.seed = A.seed or (610000 if A.ai == "greedy" else 620000)
     os.makedirs(A.out, exist_ok=True)
     n = (A.games + A.chunk - 1) // A.chunk
-    with mp.Pool(A.procs or None) as pool:
+    with mp.Pool(A.procs or None, initializer=_init, initargs=(A,)) as pool:
         for k, r in pool.imap_unordered(part, range(n)):
             print(f"  part {k}: " + ("already done" if r is None else f"{r[0]} positions, {r[1]} decisions"), flush=True)
 
