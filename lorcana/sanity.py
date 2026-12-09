@@ -226,3 +226,24 @@ def futile_challenge(g, p, a):
         return others < left
     except Exception:
         return False
+
+
+def chip_sets_up_kill(g, p, a):
+    """A suicide chip challenge that leaves the defender within reach of the rest of our board next turn: the
+    damage stays, and its remaining willpower is at most the total strength of our other characters in play.
+    That is how a smaller character takes down a bigger one, so the soft penalty doesn't apply to it."""
+    if a[0] != "challenge":
+        return False
+    att, dfn = a[1], a[2]
+    try:
+        h = g.clone()
+        h.policies = [_Quiet(), _Quiet()]
+        h.rng = random.Random(0)
+        h.do(a)
+        h.state_check()
+        if h.c(dfn).zone != "play":
+            return True
+        left = h.willpower(dfn) - h.c(dfn).damage
+        return left <= sum(max(0, h.strength(x)) for x in h.chars(p) if x != att)
+    except Exception:
+        return False

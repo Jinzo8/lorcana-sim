@@ -659,7 +659,7 @@ class GreedyPolicy:
     #            by simulating each one instead of by printed stats
     #   combo14  set 14 (Hyperia City) combos: score a set-up play by its best payoff play this turn
     #            (combo14_payoff), plus Toulouse's action lock and Stone by Day in the evaluation
-    DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "futile")   # futile: see sanity.futile_challenge
+    DEFAULT_ON = ("ink_far", "choice_v2", "combo14")
 
     def __init__(self, seed=None, w=None, feat=()):
         feat = (set(self.ALL_FEATURES) if feat == "all" else
@@ -1710,7 +1710,7 @@ class LookaheadPolicy(GreedyPolicy):
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
-                 er_plan=True, human_prior=2.0, human_policy="data/human_policy2.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
+                 futile_pen=3.0, er_plan=True, human_prior=2.0, human_policy="data/human_policy2.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
                  roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
         super().__init__(seed, w, feat)
         # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
@@ -1743,6 +1743,7 @@ class LookaheadPolicy(GreedyPolicy):
         # Leviathan; er_plan=False turns it off.
         self.er_plan = er_plan
         self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
+        self.futile_pen = futile_pen   # soft penalty on suicide chip challenges (_futile_pens); 0 turns it off
         # TCG-dynamics additions (doc "Lorcana vs chess, go and poker", 2026-12-08). tcg=True turns on the opt-in ones
         # with their default strengths, tcg=False turns every one of them off (including the default-on ones).
         if tcg is not None:
@@ -1859,6 +1860,18 @@ class LookaheadPolicy(GreedyPolicy):
         self._ctx_key = key
         self.w["_ctx"] = {p: context(g, p, self.deck_prior, self.mtg_ctx)}
         W["_ctx"] = self.w["_ctx"]
+
+    def _futile_pens(self, g, p, top):
+        """Soft penalty (not a ban) on suicide chip challenges: the attacker is banished, the defender survives, and
+        no other character can finish the defender this turn (sanity.futile_challenge). The look-ahead still picks
+        one when it beats the alternatives by more than futile_pen, and a chip that leaves the defender within reach of
+        our other characters next turn (sanity.chip_sets_up_kill) isn't penalised at all."""
+        if not self.futile_pen:
+            return {}
+        from .sanity import chip_sets_up_kill, futile_challenge
+        pen = self.futile_pen / (4.0 * self._wp) if self._wp else self.futile_pen
+        return {k: pen for k, a in enumerate(top) if a[0] == "challenge" and futile_challenge(g, p, a)
+                and not chip_sets_up_kill(g, p, a)}
 
     def _er_step(self, g, p, actions):
         """Emerald/Ruby Leviathan plan: turn it on for this game if our deck runs the engine, then look for a
@@ -2031,7 +2044,8 @@ class LookaheadPolicy(GreedyPolicy):
                     if self.human_cap is not None:
                         b = max(b, -self.human_cap * close)
                     totals[k] = [x + b for x in totals[k]]
-        mean = lambda k: sum(totals[k]) / len(totals[k])
+        pens = self._futile_pens(g, p, top)
+        mean = lambda k: sum(totals[k]) / len(totals[k]) - pens.get(k, 0.0)
         order = sorted(totals, key=mean, reverse=True)
         if self.plans:
             # plan search: for the best few first actions, sample other ways to finish the turn
