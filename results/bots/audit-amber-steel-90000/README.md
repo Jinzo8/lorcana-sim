@@ -10,7 +10,7 @@ python tools/league_audit.py --assign cody=detectives-worlds,mooo=emerald-ruby-w
 
 - **No rule violations and no crashes** in 504 games. Every flag below is a bot-choice flag, not an engine flag.
 - Amber-steel's key cards checked against their text: Dale (challenge damage uses willpower), Mickey Amber Champion (+2 willpower to other Amber characters),
-  Mickey Expedition Leader (-2 strength on quest), Pudge (free with Lilo), Lilo Snow Artist (+1 lore with Stitch), Lilo & Stitch (Shift 3 onto Lilo or Stitch), Mickey Best in Town (ink drop for each player), Toulouse, Mike Wazowski, Nani, Clawhauser. Implementations match.
+  Mickey Expedition Leader (-2 strength on quest), Pudge (free with Lilo), Lilo Snow Artist (+1 lore with Stitch), Lilo & Stitch (Shift 3 onto Lilo or Stitch), Mickey Best in Town (ink drop for each player), Toulouse, Mike Wazowski, Nani, Clawhauser. The code matches the card text in the repo's card data (not re-checked against printed cards).
 - Bots already use the Dale-aware `challenge_damage` when judging challenges. Bad challenges (attacker dies, defender lives) happened in only 4-28 games per bot.
 
 | Bot flag | Games | Times |
