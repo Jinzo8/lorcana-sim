@@ -536,6 +536,14 @@ def _opp_speed(g, p, prior=None):
     return "fast" if avg < 2.7 else "slow" if avg >= 3.8 else "normal"
 
 
+def _net_cards(net, g, a):
+    """(acting card, challenged card) as indexes into the net's own training vocabulary (0 = a card it never saw).
+    encode.action_cards indexes the current deck list, which breaks a saved net once decks are added."""
+    c = net.card(g, a[1]) if len(a) > 1 else 0
+    t = net.card(g, a[2]) if a[0] == "challenge" and len(a) > 2 else 0
+    return c, t
+
+
 class GreedyPolicy:
     name = "greedy"
 
@@ -1320,7 +1328,7 @@ class HumanGreedy(GreedyPolicy):
         base = evaluate(g, p)
         gains = [0.0 if a[0] == "end" else self.score_action(g, p, a) - base for a in actions]
         x = (np.asarray(E.dense(g, p)) - self.net.mean) / self.net.std
-        z = self.net.logits(x, [(E.action_kind(a), *E.action_cards(g, a), gv) for a, gv in zip(actions, gains)])
+        z = self.net.logits(x, [(E.action_kind(a), *_net_cards(self.net, g, a), gv) for a, gv in zip(actions, gains)])
         z = z - z.max()
         lp = z - np.log(np.exp(z).sum())
         best = max(range(len(actions)), key=lambda j: gains[j] + self.c * lp[j])
@@ -1784,7 +1792,7 @@ class LookaheadPolicy(GreedyPolicy):
         base = evaluate(g, p)
         gains = [0.0 if a[0] == "end" else GreedyPolicy.score_action(self, g, p, a) - base for a in acts]
         x = (np.asarray(E.dense(g, p)) - net.mean) / net.std
-        rows = [(E.action_kind(a), *E.action_cards(g, a), gv) for a, gv in zip(acts, gains)]
+        rows = [(E.action_kind(a), *_net_cards(net, g, a), gv) for a, gv in zip(acts, gains)]
         z = net.logits(x, rows)
         z = z - z.max()
         lp = z - np.log(np.exp(z).sum())

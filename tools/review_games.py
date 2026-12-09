@@ -1,11 +1,13 @@
 """Logged games for rules review: Optimus vs Megatron, one game per pairing of the decks (36 for 8 decks),
 with both boards printed at the start of every turn.
 
-python tools/review_games.py --out results/review-logs [--seed 777]
+python tools/review_games.py --out results/review-logs [--seed 777] [--set review]
+
+--set review plays the REVIEW_DECKS (cards from S14 human games that the benchmark decks don't play) instead.
 """
 import argparse, itertools, multiprocessing as mp, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lorcana.decks import DECKS
+from lorcana.decks import DECKS, REVIEW_DECKS
 from lorcana.engine import Game
 from lorcana.ai import LookaheadPolicy
 from lorcana.mcts import MCTSPolicy
@@ -28,10 +30,11 @@ class T(Game):
             f"    theirs: {', '.join(desc(self, u) for u in op.play)}")
 
 def one(task):
-    i, da, db, out, seed = task
+    i, da, db, out, seed, review = task
     pols = [LookaheadPolicy(i*2+1), MCTSPolicy(i*2+2)]
     if i % 2: pols = pols[::-1]
-    g = T([DECKS[da], DECKS[db]], pols, seed=seed + i, first=(i//2) % 2, log=True)
+    decks = REVIEW_DECKS if review else DECKS
+    g = T([decks[da], decks[db]], pols, seed=seed + i, first=(i//2) % 2, log=True)
     try:
         w = g.play_game(); err = ""
     except Exception as e:
@@ -45,10 +48,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/review-logs")
     ap.add_argument("--seed", type=int, default=777)
+    ap.add_argument("--set", default="benchmark", choices=("benchmark", "review"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    names = sorted(DECKS)
-    tasks = [(i, x, y, a.out, a.seed) for i, (x, y) in enumerate(itertools.combinations_with_replacement(names, 2))]
+    review = a.set == "review"
+    names = sorted(REVIEW_DECKS if review else DECKS)
+    tasks = [(i, x, y, a.out, a.seed, review) for i, (x, y) in enumerate(itertools.combinations_with_replacement(names, 2))]
     with mp.Pool(4) as p:
         for i in p.imap_unordered(one, tasks): pass
     print(len(tasks))

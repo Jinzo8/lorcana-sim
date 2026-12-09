@@ -77,6 +77,29 @@ EMERALD_RUBY_PORTUGAL = (
 
 EXTRA_DECKS = {"emerald-ruby-portugal": EMERALD_RUBY_PORTUGAL}
 
+# Rules-review decks (2026-12-09): 4 copies each of 15 cards seen in S14 human games that no deck above plays.
+# Not tuned to win; they exist so tools/review_games.py --set review exercises those cards. Kept out of DECKS.
+def _x4(*ids):
+    return [i for i in ids for _ in range(4)]
+
+
+REVIEW_DECKS = {
+    "gargoyles-am-st": _x4("14-38", "14-56", "10-40", "10-55", "14-53", "10-183", "10-190", "10-173", "11-187",
+                           "14-187", "11-197", "11-174", "11-176", "14-180", "11-191"),
+    "amethyst-ruby": _x4("14-40", "10-43", "14-68", "10-60", "14-35", "9-46", "9-45", "11-37", "13-60", "14-59",
+                         "14-55", "13-39", "9-111", "14-127", "9-108"),
+    "ruby-sapphire": _x4("14-109", "14-119", "14-135", "14-106", "12-133", "10-131", "14-130", "13-135", "14-122",
+                         "9-118", "9-126", "9-109", "9-110", "9-132", "14-163"),
+    "sapphire-amber": _x4("11-159", "13-168", "10-163", "12-170", "9-141", "10-147", "13-156", "14-157", "14-155",
+                          "14-21", "10-28", "12-10", "14-31", "11-32", "12-20"),
+    "amber-emerald": _x4("13-13", "14-19", "2-31", "11-24", "9-11", "9-28", "11-7", "14-29", "11-18", "10-81",
+                         "9-78", "11-89", "9-95", "11-86", "13-97"),
+    "ruby-steel": _x4("11-111", "11-118", "11-134", "12-112", "12-117", "14-115", "9-134", "11-123", "12-194",
+                      "12-203", "13-176", "13-183", "9-P3-8", "11-197", "14-187"),
+    "emerald-misc": _x4("14-75", "11-93", "12-90", "13-99", "10-81", "9-78", "11-89", "9-95", "11-86", "13-97",
+                        "9-84", "13-87", "14-70", "11-87", "10-163"),
+}
+
 DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMBER_STEEL_WORLDS,
          "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS,
          "detectives-worlds": DETECTIVES_WORLDS,
