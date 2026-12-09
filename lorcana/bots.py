@@ -1,4 +1,4 @@
-"""Named human-like bots: four personas built on the human move model (lorcana/humannet.py, data/human_policy3.json,
+"""Named human-like bots: four personas built on the human move model (lorcana/humannet.py, data/human_policy4.json,
 fitted to real duels.ink players' moves), so human-style players can be played against each other.
 
     python h2h_all.py cody zach --games 200
@@ -11,16 +11,22 @@ fitted to real duels.ink players' moves), so human-style players can be played a
                  sees no clear edge in: a good human, weaker than Optimus
 """
 
+# Human move model the bots use. v4 (2026-12-09) adds the moves of players whose hand was hidden (the overlay's
+# spectated games and the opponent seat of every replay) to v3's data: same on Hayden's own moves, +4.6 points
+# top-1 on other players' moves (results/human-v4).
+NET = "data/human_policy4.json"
+
 BOTS = {
-    "cody": {"ai": "human", "kw": {"temp": 1.0}},
-    "mooo": {"ai": "human", "kw": {"temp": 0.0}},
+    "cody": {"ai": "human", "kw": {"temp": 1.0, "net_file": NET}},
+    "mooo": {"ai": "human", "kw": {"temp": 0.0, "net_file": NET}},
     # MATT's lean halved on 2026-12-09 (quest 0.8 -> 0.25): quest share 0.85 -> 0.78 (real players 0.66, MOOO 0.71)
-    "matt": {"ai": "human", "kw": {"temp": 0.5, "bias": {"quest": 0.25, "play": 0.15, "challenge": -0.15}}},
+    "matt": {"ai": "human", "kw": {"temp": 0.5, "net_file": NET, "bias": {"quest": 0.25, "play": 0.15, "challenge": -0.15}}},
     # ZACH's search shrunk on 2026-12-09 so he is no longer Optimus: 2 candidates, 1 sample, no extra end-game or
     # close-call search, and an uncapped human prior at 8, so the human move wins whenever the search sees no
     # clear edge. Screen (48 games each): 35% vs Optimus, 71% vs MOOO.
     "zach": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
-                                     "all_challenges": False, "human_prior": 8.0, "human_cap": None}},
+                                     "all_challenges": False, "human_prior": 8.0, "human_cap": None,
+                                     "human_policy": NET}},
 }
 
 ABOUT = {
