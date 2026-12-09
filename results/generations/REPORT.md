@@ -27,3 +27,14 @@ random deck pairings, duplicate format (blocks of 4 on one shuffle). 95% interva
 Reading: both current Optimus versions beat the pre-PR 40 AI (60 to 62%, just outside noise). The human prior
 did not add strength: 45% ± 9.8 vs the same AI without it, inside noise, and PR #76 reported 53% ± 7 the other way.
 The human prior was aimed at playing like people, not at winning; 40 games per pairing can't separate effects under ~10 points.
+
+## Re-run after PRs 82-84 rules fixes (main 56f44d7, seed 1209500, `rr2.jsonl`)
+
+| A | B | Games | A win rate | 95% (paired) |
+|---|---|---|---|---|
+| opt-latest | opt-pr40 | 40 | 47.5% | ± 8.8 |
+| opt-latest | opt-prehuman | 40 | 55.0% | ± 9.8 |
+| opt-pr40 | opt-prehuman | 40 | 50.0% | ± 7.3 |
+
+Both runs together (80 games each): latest vs pre-PR 40 55.0%, pre-human vs pre-PR 40 55.0%, latest vs pre-human 50.0%.
+The first run's ~60% edge over the pre-PR 40 AI did not repeat; at this size every gap is inside noise.
