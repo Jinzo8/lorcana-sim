@@ -1,5 +1,6 @@
 """Exam: positions with a known right answer that the AIs should get right from search alone (2026-12-09 audit).
-Known failures are marked xfail so the suite stays green; remove the mark when a change fixes one."""
+Known failures are marked xfail so the suite stays green; remove the mark when a change fixes one.
+Mickey: fixed by judging quest risk at the end of the turn (combat q_end) and human_prior 2.0 -> 1.0."""
 import pytest
 from lorcana.ai import GreedyPolicy, LookaheadPolicy
 from tests.test_core_cards import make_game, find
@@ -16,7 +17,6 @@ def mickey_board():
     return g
 
 
-@pytest.mark.xfail(reason="combat.py's root quest-risk charge outweighs the rollouts; see the 2026-12-09 audit", strict=False)
 def test_mickey_quests_first():
     g = mickey_board()
     pol = LookaheadPolicy(1)

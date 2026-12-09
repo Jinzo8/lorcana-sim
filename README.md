@@ -422,4 +422,7 @@ Findings and the proposed plan: https://claude.ai/artifact/JNifypH1EJbVNFkNmMPKA
   for being exposed right after its quest, so it couldn't see later plays that disarm the attacker (Mickey Mouse -
   Expedition Leader quests first, then each other quest gives -2 strength). The charge is now taken where each
   rollout's turn ends. 49.5% ± 1.4 vs the old charge (400 paired games): no loss, fixes a visible misplay.
-  The human-play prior still prefers the wrong order in that position, so `tests/test_exam.py` stays xfail for now.
+- Human-play prior at half weight (`human_prior` 2.0 -> 1.0, default): at 2.0 the duels.ink move preference (about
+  3.5 points) outweighed the search's own gap between moves (about 1 point) and flipped the Mickey line back.
+  51.5% ± 2.8 vs 2.0 (400 paired games). With both changes Optimus quests Mickey first 8 of 8 times
+  (`tests/test_exam.py`, now a normal test).

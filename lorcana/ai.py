@@ -1489,7 +1489,7 @@ class LookaheadPolicy(GreedyPolicy):
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
-                 er_plan=True, human_prior=2.0, human_policy="data/human_policy.json", human_k=0, human_floor=None, human_roll=0.0, human_roll_both=False,
+                 er_plan=True, human_prior=1.0, human_policy="data/human_policy.json", human_k=0, human_floor=None, human_roll=0.0, human_roll_both=False,
                  roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
         super().__init__(seed, w, feat)
         # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
