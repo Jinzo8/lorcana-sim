@@ -299,6 +299,11 @@ class Game:
                 emit(self, "discard" if old == "hand" else "mill", {"prev": [uid], "player": c.owner})
             if old == "discard":
                 emit(self, "leave_discard", {"prev": [uid], "player": c.owner})
+        if old == "play" and zone != "play" and not c.d.handwritten:
+            # "when this character leaves play": banished, returned to hand, put into a deck or an inkwell
+            a = _G.abil(c.def_id)
+            if a is not None and "leaves_play" in a.by_trigger:
+                _G.fire(self, uid, "leaves_play", {"controller": c.owner})
 
     def draw(self, p, n=1):
         pl = self.players[p]
@@ -591,12 +596,14 @@ class Game:
         for u in list(self.players[p].play):
             if self.cards[u].d.temp_shift and self.cards[u].tmp.get("temp_shift"):
                 self._unshift(u)
+        # "this turn" effects end before the end-of-turn game state check, so a character kept alive only by
+        # a +willpower this turn is banished now, not after the next player's start-of-turn abilities
+        for u in self.players[0].play + self.players[1].play:
+            self.c(u).tmp = {}
         self.state_check()
         if not self.players[p].deck:
             self.log(f"P{p} ends turn with an empty deck and loses")
             self.end_game(self.opp(p))
-        for u in self.players[0].play + self.players[1].play:
-            self.c(u).tmp = {}
         if self.turn >= MAX_TURNS:
             self.end_game(None)
         self.active = self.opp(p)
@@ -998,6 +1005,7 @@ class Game:
             c.zone = "play"
             c.tmp, c.used, c.mods = {}, set(), []
             c.exerted, c.damage, c.entered_turn = base.exerted, base.damage, base.entered_turn
+            c.at, base.at = base.at, -1    # the shifted character is wherever the card under it was
             c.under = base.under + [shift_onto]
             if c.d.temp_shift:
                 c.tmp["temp_shift"] = 1

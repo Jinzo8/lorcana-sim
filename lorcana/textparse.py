@@ -272,7 +272,7 @@ def _parse_effect(s):
         return [("ink_top", "exerted" in s)]
     m = re.match(r"Put (?:a|an|any) (character |action |item |)?card from your hand into your inkwell facedown(?: and exerted)?$", s)
     if m:
-        return [("ink_from_hand", (m.group(1) or "").strip() or None)]
+        return [("ink_from_hand", (m.group(1) or "").strip() or None, s.endswith("and exerted"))]
     m = re.match(r"Each opponent chooses and discards (a|\d+|two) cards?$", s)
     if m:
         return [("discard", "opp", num(m.group(1)))]
@@ -676,7 +676,7 @@ _TRIGGERS = [
     (r"When this (?:item|location) is banished,? ", ("banished",)),
     (r"Whenever this character challenges another character,? ", ("challenges",)),
     (r"Whenever this character is challenged,? ", ("challenged",)),
-    (r"When this character is challenged and banished,? ", ("banished_challenge",)),
+    (r"When this character is challenged and banished,? ", ("banished_challenged",)),
     (r"(?:During your turn, )?[Ww]henever this character banishes another character in a challenge,? ", ("banishes",)),
     (r"At the start of your turn,? ", ("start",)),
     (r"At the end of your turn,? ", ("end",)),
@@ -689,7 +689,7 @@ _TRIGGERS = [
     (r"Whenever one of your other (?:(?P<cls>[A-Z][\w ]*?) )?characters quests,? ", ("your_quests", "cls", True)),
     (r"Whenever one of your (?:(?P<cls>[A-Z][\w ]*?) )?characters quests,? ", ("your_quests", "cls", False)),
     (r"Whenever an opposing character is banished in a challenge,? ", ("opp_banished_challenge",)),
-    (r"When this character leaves play,? ", ("banished",)),
+    (r"When this character leaves play,? ", ("leaves_play",)),
     (r"Whenever an opposing character is banished,? ", ("opp_banished",)),
     (r"Whenever (?:a|another) character is banished,? ", ("any_banished",)),
     (r"Whenever one of your other (?:(?P<cls>[A-Z][\w ]*?) )?characters is banished in a challenge,? ", ("your_banished_ch", "cls")),
