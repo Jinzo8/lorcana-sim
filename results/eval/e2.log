@@ -1,0 +1,14 @@
+A={"w":{"vnet_blend":0.5}} B={}: 0 saved, 400 to play
+  40/400: A 52.5% ± 16.9
+  80/400: A 50.0% ± 8.7
+  120/400: A 48.3% ± 7.5
+  160/400: A 49.4% ± 5.8
+  200/400: A 51.0% ± 5.6
+  240/400: A 51.7% ± 4.6
+  280/400: A 51.1% ± 4.2
+  320/400: A 50.6% ± 3.7
+  360/400: A 50.6% ± 3.5
+  400/400: A 51.0% ± 3.3
+A score 51.0% ± 3.3 over 400 games (paired by block of 4)
+  A's score by A's deck: amber-steel-worlds 70% (44), circle-of-life-worlds 42% (48), detectives-worlds 42% (64), emerald-amethyst-red 45% (56), emerald-ruby-worlds 13% (38), porfiry 68% (44), porfiry-v1 67% (46), princess-aggro-worlds 58% (60)
+  mean secs/game 22.8, turns 18.5

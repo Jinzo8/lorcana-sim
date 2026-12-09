@@ -453,6 +453,17 @@ def evaluate(g, p, mover=None):
         # phase 3 value net with card features (lorcana/nets.py, tools/train_nets.py), added like the learned model
         from .nets import load as load_net
         s += W["value_blend"] * 10.0 * load_net(_net_path(W.get("value_file", "value_net_cards.json"))).logit(g, p)
+    if W.get("vnet_blend"):
+        # Megatron's MLP value net (lorcana/valuenet.py, 52 inputs, 82% held-out vs the learned model's 76%),
+        # logit scaled like the learned model; vnet_file picks another net in the same format (e.g. AZ gen 4)
+        from . import valuenet
+        z = float(valuenet.get(W.get("vnet_file")).logit_batch([valuenet.features(g, p)])[0])
+        s += W["vnet_blend"] * 10.0 * max(-30.0, min(30.0, z))
+    if W.get("cnet_blend"):
+        # shared card-level value net (lorcana/cardnet.py), logit scaled like the learned model
+        from . import cardnet
+        z = cardnet.get(W.get("cnet_file")).logit(g, p)
+        s += W["cnet_blend"] * 10.0 * max(-30.0, min(30.0, z))
     if W.get("learned_blend"):
         # add the learned win-chance model (lorcana/learned.py, logit scaled like evaluate_learned) as one more term
         from .learned import win_logit
