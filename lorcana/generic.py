@@ -428,7 +428,7 @@ def _effect(g, src, p, e, ctx):
             g.get_drop(o, e[2])
     elif k == "ink_self":
         if g.cr(src).zone in ("play", "resolving", "discard", "hand"):
-            _leave_play(g, src)
+            _leave_play(g, src, "inkwell")
             g.move(src, "inkwell")
             g.c(src).exerted = True
     elif k == "ink_from_hand":
@@ -441,7 +441,7 @@ def _effect(g, src, p, e, ctx):
     elif k == "ink_target":
         opts = candidates(g, p, e[1], src, ctx)
         for u in pick(g, p, "debuff", opts, may=True):
-            _leave_play(g, u)
+            _leave_play(g, u, "inkwell")
             g.move(u, "inkwell")
             g.c(u).exerted = True
     elif k == "discard":
@@ -521,7 +521,7 @@ def _effect(g, src, p, e, ctx):
         targets = _targets(g, p, e[1], src, ctx, "bounce")
         ctx["did"] = bool(targets)
         for u in targets:
-            _leave_play(g, u)
+            _leave_play(g, u, "hand")
             g.move(u, "hand")
             g.log(f"  returns {g.name(u)} to hand")
         ctx["prev"] = targets
@@ -529,7 +529,7 @@ def _effect(g, src, p, e, ctx):
         targets = _targets(g, p, e[1], src, ctx, "banish")
         for u in targets:
             owner = g.cr(u).owner
-            _leave_play(g, u)
+            _leave_play(g, u, "deck")
             g.move(u, "deck")
             g.put_bottom(owner, [u])
         ctx["prev"] = targets
@@ -605,11 +605,15 @@ def apply_changes(g, u, changes, dur, p):
             c.mods.append((key, n, p))
 
 
-def _leave_play(g, u):
+def _leave_play(g, u, zone="discard", exerted=True):
+    """The cards under u (Shift, Boost) go to the zone u is going to (CR 5.1.1.7: if the top card in a stack
+    leaves play, all cards in the stack move to the same zone). zone: discard | hand | deck (bottom) | inkwell."""
     c = g.c(u)
-    for x in c.under:
-        g.move(x, "discard")
-    c.under = []
+    under, c.under = list(c.under), []
+    for x in under:
+        g.move(x, zone)
+        if zone == "inkwell":
+            g.c(x).exerted = exerted
 
 
 def _card_ok(d, f):
