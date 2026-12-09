@@ -1,4 +1,4 @@
-# Human ink timing, play before challenging, quest or stay home (2026-12-09, all opt-in)
+# Human ink timing, play before challenging, quest or stay home (2026-12-09, default on)
 
 Fixes 1-3 from [results/human-style2](../human-style2/README.md). Data: Hayden's 1,013 complete S14 replays
 (`data/human-s14`, not committed).
@@ -54,8 +54,9 @@ Paired, every deck pairing, everything on vs today's defaults:
 | Optimus: `ink_when` 4 (cap 4), `play_first`, `quest_home` 4 | **52.0% ± 4.4** over 200 games (`h2h-opt-all-vs-opt.txt`) |
 | Megatron: `human_prior` 4 (cap 2), `play_first`, `quest_home` 4 | **51.7% ± 5.6** over 240 games (`h2h-meg-all-vs-meg.txt`) |
 
-No loss on either; both are within noise of 50%, so playing more like people costs nothing measurable here. The
-options stay opt-in until Hayden decides whether the human-style settings should become the defaults.
+No loss on either; both are within noise of 50%, so playing more like people costs nothing measurable here. Hayden then made these the defaults: Optimus `ink_when` 4 (cap 4), `play_first`, `quest_home` 4;
+Megatron `human_prior` 4 (cap 2), `play_first`, `quest_home` 4. `mull="human"` stays opt-in (it was not part of
+these strength runs).
 
 ## Commands
 

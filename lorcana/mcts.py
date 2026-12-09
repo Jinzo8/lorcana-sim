@@ -401,8 +401,8 @@ class MCTSPolicy:
                  hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=False,
                  dev_stop=False, quest_risk=0.0, futile=False, end_guard_ink=4,
                  root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, order=True,
-                 human_prior=0.0, human_policy="data/human_policy3_nogain.json", human_cap=1.0, mull_temp=1.0, play_first=False,
-                 quest_home=0.0, quest_home_cap=2.0, **_ignored):
+                 human_prior=4.0, human_policy="data/human_policy3_nogain.json", human_cap=2.0, mull_temp=1.0, play_first=True,
+                 quest_home=4.0, quest_home_cap=2.0, **_ignored):
         # 2026-12-08 logic review fixes (results/mvo-logic/REPORT.md), each measured before becoming a default:
         #   end_guard   never end the turn while a card can still be inked and the inkwell is below end_guard_ink (4)
         #   dev_stop    root plays/inks/shifts/songs are also scored as "do it, then end the turn" (the better of the
