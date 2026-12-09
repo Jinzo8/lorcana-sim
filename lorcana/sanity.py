@@ -195,8 +195,9 @@ def discard_first(g, p, a, actions):
         return False
 
 
-def prune(g, p, actions, challenges=True):
+def prune(g, p, actions, challenges=True, futile=False):
     keep = [a for a in actions if not zero_quest(g, a) and not (challenges and wasted_challenge(g, p, a))
+            and not (challenges and futile and futile_challenge(g, p, a))
             and not empty_action(g, p, a) and not discard_first(g, p, a, actions)
             and not empty_ability(g, p, a) and not back_and_forth(g, a)
             and not (challenges and location_challenge_for_nothing(g, p, a))]
@@ -223,6 +224,27 @@ def futile_challenge(g, p, a):
         left = h.willpower(dfn) - h.c(dfn).damage
         others = sum(h.strength(x) for x in {b[1] for b in h.legal_actions() if b[0] == "challenge" and b[2] == dfn})
         return others < left
+    except Exception:
+        return False
+
+
+def chip_sets_up_kill(g, p, a):
+    """A suicide chip challenge that leaves the defender within reach of the rest of our board next turn: the
+    damage stays, and its remaining willpower is at most the total strength of our other characters in play.
+    That is how a smaller character takes down a bigger one, so the soft penalty doesn't apply to it."""
+    if a[0] != "challenge":
+        return False
+    att, dfn = a[1], a[2]
+    try:
+        h = g.clone()
+        h.policies = [_Quiet(), _Quiet()]
+        h.rng = random.Random(0)
+        h.do(a)
+        h.state_check()
+        if h.c(dfn).zone != "play":
+            return True
+        left = h.willpower(dfn) - h.c(dfn).damage
+        return left <= sum(max(0, h.strength(x)) for x in h.chars(p) if x != att)
     except Exception:
         return False
 
