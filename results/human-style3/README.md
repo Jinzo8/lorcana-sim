@@ -47,7 +47,15 @@ About 450 turns per AI column; differences under ~10 points are noise.
 
 ## Strength
 
-STRENGTH
+Paired, every deck pairing, everything on vs today's defaults:
+
+| Test | Score |
+| --- | --- |
+| Optimus: `ink_when` 4 (cap 4), `play_first`, `quest_home` 4 | **52.0% ± 4.4** over 200 games (`h2h-opt-all-vs-opt.txt`) |
+| Megatron: `human_prior` 4 (cap 2), `play_first`, `quest_home` 4 | **51.7% ± 5.6** over 240 games (`h2h-meg-all-vs-meg.txt`) |
+
+No loss on either; both are within noise of 50%, so playing more like people costs nothing measurable here. The
+options stay opt-in until Hayden decides whether the human-style settings should become the defaults.
 
 ## Commands
 
