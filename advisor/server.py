@@ -34,6 +34,15 @@ from .advise import advise
 from .duels import to_state
 from .mydeck import deck_for, remember
 
+# Since 2026-12-08 duels.ink sends spectators decoy game states: made-up card ids ("decoy-<n>-<k>"),
+# turn numbers that jump around, and no live updates. They are not real games, so they are not logged.
+DECOY_RE = re.compile(r'"decoy-[0-9]')
+_decoy_games = set()
+
+
+def has_decoys(v):
+    return bool(DECOY_RE.search(v if isinstance(v, str) else json.dumps(v)))
+
 HEAVY = {"imageUrl", "imageSmallUrl", "flavorText", "rulesText", "foil", "tcgplayer", "franchises",
          "specialAbilities", "preferences", "playerRanks", "triggerBagView"}
 
@@ -159,6 +168,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, facts(body["duels"], my_deck, body.get("opp_deck"), body.get("opp_inked")))
             if self.path == "/log":
                 gid = body.pop("game_id", None)
+                if any(isinstance(body.get(k), dict) and has_decoys(body[k]) for k in ("duels", "state", "last_state")):
+                    if gid not in _decoy_games:   # one marker per game instead of fake snapshots
+                        _decoy_games.add(gid)
+                        log_event(gid, {"type": "decoy", "note": "duels.ink sent decoy (fake) game data; not logged"})
+                    return self._send(200, {"ok": True, "decoy": True})
                 if isinstance(body.get("duels"), dict):
                     remember(body["duels"])
                     body["state"] = to_state(body["duels"])
