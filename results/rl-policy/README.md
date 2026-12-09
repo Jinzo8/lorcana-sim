@@ -78,3 +78,30 @@ iteration gives the same numbers.
 the setting). The policy picks up the easy fixes fast, then the win/loss signal (one result for ~30 decisions) is too
 noisy to find more. That is what AlphaGo's step 3 is for: a value net trained on these games gives each decision its own
 baseline (actor-critic) instead of one per game, and later becomes the search's leaf value.
+
+## Actor-critic: a value net as each decision's baseline (2026-12-09, `--critic`, off by default)
+
+`--critic results/baseline/value.json` records the critic's inputs at every learner decision (dense features plus the
+cards in own hand, own play, opponent play and opponent discard), and the advantage of each decision becomes
+result - 2 P(win) + 1 from the critic, instead of one per-opponent baseline for the whole game. The critic starts as the
+human-trained value net and is fine-tuned on every iteration's games (`critic.json` in the run folder).
+
+Two 20-iteration runs (128 games each, lr 1e-3), same seeds and the same evaluation deals, against today's MOOO (since
+PR 142 MOOO has extra rules on top of the net; the start net scores 38.5% ± 4.1). Logs: `critic/`.
+
+| Run | Mean \|advantage\| | Iter 5 | Iter 10 | Iter 15 | Iter 20 |
+| --- | --- | --- | --- | --- | --- |
+| No critic (per-opponent baseline) | 0.96 | 44.8% ± 3.8 | 46.5% ± 3.6 | 48.2% ± 3.2 | 44.8% ± 3.7 |
+| Critic | 0.56 | 43.8% ± 3.4 | 43.5% ± 3.9 | 45.0% ± 2.7 | 43.5% ± 3.7 |
+
+The critic works as a critic: the spread of the advantages drops by 42%, and on each iteration's new games (before it
+trains on them) it calls the winner 73% at iteration 1 and 82.5% at iteration 20 (`critic/critic-accuracy.txt`). It
+doesn't make the policy play better: on the same deals it is 1 to 3 points behind the run without it at every check.
+A likely reason is that its values are biased in the sim (it learned from human games, and the sim's matchups run
+far more lopsided), so "result minus value" leans the policy toward whatever the critic misjudges.
+
+What this says about the plateau: both runs gain about 6-10 points over the start net in the first 5-15 iterations and
+then stop, with or without 40% less gradient noise. So the limit is not the noise in the win/loss signal. It is more
+likely what this small net can express: its move features are fixed, and the learned change stays small (largest
+weight change about 0.03). The next levers are search (AlphaGo step 4: ISMCTS with this net as the move prior and the
+critic as the leaf value), or a policy net with more inputs.
