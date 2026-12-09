@@ -734,6 +734,13 @@ class GreedyPolicy:
 
     # ---- mulligan (guides: can I ink every turn? do I have a play by turn 3?)
     def mulligan(self, g, p, hand):
+        if getattr(self, "mull_human", None) is not None:   # named bots (lorcana/bots.py MULL_HUMAN)
+            back = human_mulligan(self, g, p, hand, self.mull_human)
+            style = getattr(self, "mull_style", None)
+            if style in ("casual", "steady", "racer"):
+                from .matchup import adjust
+                back = adjust(self, g, p, hand, back, style)
+            return back
         on_play = (g.first == p)
         D = lambda u: g.c(u).d
         back = set()
@@ -784,7 +791,12 @@ class GreedyPolicy:
                 for u in kept:
                     if D(u).cost >= 4:
                         back.add(u)   # no early blocker: dig for one
-        return [u for u in hand if u in back]  # hand order: set order differs between Python builds
+        back = [u for u in hand if u in back]  # hand order: set order differs between Python builds
+        style = getattr(self, "mull_style", None)
+        if style in ("casual", "steady", "racer"):   # named bots, opponent's colours shown (lorcana/matchup.py)
+            from .matchup import adjust
+            back = adjust(self, g, p, hand, back, style)
+        return back
 
     # ---- main phase
     def choose_action(self, g, p, actions):
@@ -2370,6 +2382,11 @@ class LookaheadPolicy(GreedyPolicy):
         return best
 
     def mulligan(self, g, p, hand):
+        if getattr(self, "mull_style", None) == "thinker" and self.mull == "duels-hand":
+            from .matchup import thinker_mulligan   # ZACH, opponent's colours shown (lorcana/matchup.py)
+            back = thinker_mulligan(self, g, p, hand)
+            if back is not None:
+                return back
         if self.mull in ("sim", "sim-blind"):
             # a real player doesn't know the opponent's deck at the mulligan: always blind
             return sim_mulligan(self, g, p, hand, blind=True,

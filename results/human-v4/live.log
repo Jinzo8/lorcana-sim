@@ -1,0 +1,14 @@
+161798 positions: 128827 train, 2966 validation, 2498 held out
+  epoch 1: train top-1 0.623, validation top-1 0.571, top-3 0.889, nll 1.129
+  epoch 2: train top-1 0.646, validation top-1 0.570, top-3 0.897, nll 1.099
+  epoch 3: train top-1 0.646, validation top-1 0.589, top-3 0.900, nll 1.074
+  epoch 4: train top-1 0.655, validation top-1 0.583, top-3 0.901, nll 1.087
+  epoch 5: train top-1 0.657, validation top-1 0.583, top-3 0.900, nll 1.082
+  epoch 6: train top-1 0.659, validation top-1 0.589, top-3 0.900, nll 1.076
+  epoch 7: train top-1 0.647, validation top-1 0.587, top-3 0.900, nll 1.080
+  epoch 8: train top-1 0.662, validation top-1 0.597, top-3 0.898, nll 1.074
+  epoch 9: train top-1 0.668, validation top-1 0.596, top-3 0.900, nll 1.079
+  epoch 10: train top-1 0.662, validation top-1 0.589, top-3 0.899, nll 1.083
+  epoch 11: train top-1 0.665, validation top-1 0.590, top-3 0.901, nll 1.080
+  epoch 12: train top-1 0.665, validation top-1 0.592, top-3 0.901, nll 1.074
+{"positions": 161798, "train": 128827, "validation": 2966, "held_out": 2498, "avg_moves": 6.4, "greedy_top1": 0.496, "v1_shipped_top1": 0.488, "v1_shipped_top3": 0.856, "v2_top1": 0.607, "v2_top3": 0.911, "v2_nll": 0.995, "vocab": 902, "hidden": 64, "rating_input": false, "min_rating": null, "eval_min_rating": null, "v2_by_kind": {"end": "236/370", "play": "723/1124", "quest": "292/467", "challenge": "129/277", "sing": "37/76", "shift": "7/10", "ability": "4/13", "gen_ability": "75/126", "move": "13/35"}, "partial_held_out": 14583, "partial_top1": 0.668, "partial_top3": 0.932, "partial_greedy_top1": 0.552}
