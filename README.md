@@ -483,7 +483,7 @@ Round 2 (smaller-search ZACH, milder MATT, CCQ and Glasgow decks): ZACH 57.8% (3
 CODY 31.5%. `python tools/bot_tournament.py` runs a double-elimination event between them.
 Details: [results/bots/README.md](results/bots/README.md).
 
-## Human ink timing, play before challenging, quest or stay home (2026-12-09, opt-in)
+## Human ink timing, play before challenging, quest or stay home (2026-12-09, default on)
 
 Three nudges fitted on Hayden's S14 replays: when to ink (`lorcana/ink_when.py`; Optimus `ink_when`, and Megatron's
 `human_prior` now nudges ink vs no ink, which stops it over-inking), `play_first` (play a card before a challenge
@@ -491,7 +491,9 @@ when the order changes nothing, `sanity.play_before_challenge`) and `quest_home`
 quest-or-stay-home model on 26,783 character-turns). With all on, both AIs keep 27-29% of ready characters home
 (people 35%, before 10-14%) and challenge before playing 30-34% of the time (people 22%, before 45-56%). Strength vs
 defaults: Optimus 52.0% ± 4.4 (200 games), Megatron 51.7% ± 5.6 (240). Optimus still inks too little late because
-it runs out of inkable cards. Details: [results/human-style3/README.md](results/human-style3/README.md).
+it runs out of inkable cards. Default on since Hayden's go-ahead (2026-12-09), with Megatron's `human_prior` 4 / `human_cap` 2;
+old behaviour: `ink_when=0, play_first=False, quest_home=0` (Optimus), `human_prior=0, play_first=False, quest_home=0` (Megatron).
+Details: [results/human-style3/README.md](results/human-style3/README.md).
 
 ## RL self-play for the human move model, AlphaGo step 2 (2026-12-09)
 

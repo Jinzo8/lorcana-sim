@@ -1849,7 +1849,7 @@ class LookaheadPolicy(GreedyPolicy):
     def __init__(self, seed=None, top_k=6, samples=2, w=None, all_challenges=True, extra_turns=0,
                  crn=True, ready_eval=False, adaptive=2, close=3.0, ink_search=True, mull="duels-hand", duels_lam=0.5,
                  turn_aware=True, stop_cont=True, combos=False, combo_margin=4.0,
-                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01, mull_temp=1.0, ink_when=0.0, ink_when_cap=1.0, play_first=False, quest_home=0.0, quest_home_cap=2.0,
+                 mull_rollouts=24, mull_turns=3, mull_table=None, mull_cut=-4.0, mull_lam=0.01, mull_temp=1.0, ink_when=4.0, ink_when_cap=4.0, play_first=True, quest_home=4.0, quest_home_cap=2.0,
                  opp_model=True, winprob=0.0, plans=0, plan_temp=3.0, plan_top=3, desperate=0.0,
                  desperate_turns=2, combo_keep=False, endgame=6, endgame_lore=14, all_kinds=("sing", "shift"), endgame_turns=1, lethal_defense=True, feat=(),
                  endgame_budget=48, beam=0, beam_k=5, beam_depth=6, beam_plans=4, policy_file=None,
