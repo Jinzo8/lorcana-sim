@@ -412,7 +412,7 @@ Findings and the proposed plan: https://claude.ai/artifact/JNifypH1EJbVNFkNmMPKA
 - `keep_play` (inking): the curve plan only protected cards costing exactly 1 to 4 more than current ink, so a cheaper
   character we could play this turn got inked (23 of 630 logged self-play turns inked a playable character and left
   that ink unspent). Now the best character castable this turn is kept when nothing else is planned for it.
-  Off: `feat: ["no_keep_play"]`. Test: `tests/test_keep_play.py`.
+  52.0% ± 2.3 vs without (400 paired games, `results/audit-2026-12-09/`). Off: `feat: ["no_keep_play"]`. Test: `tests/test_keep_play.py`.
 - Lethal defense (`lorcana/hardrules.py`) now plays the opponent's quest turn out on a copy (`sim_threat`) when the
   plain lore sum is within 4 of 20, so end-of-turn and quest triggers count (Elinor - Renowned Diplomat's +1 lore
   made a "safe" 19 into 20). Test: `tests/test_hardrules.py`.
