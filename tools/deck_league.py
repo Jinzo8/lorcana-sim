@@ -26,7 +26,9 @@ sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
 import h2h_all as H  # noqa: E402
-from lorcana.decks import DECKS  # noqa: E402
+from lorcana.decks import DECKS as _MAIN_DECKS, EXTRA_DECKS  # noqa: E402
+
+DECKS = {**_MAIN_DECKS, **EXTRA_DECKS}  # --assign may name any main or extra deck
 from lorcana.engine import Game  # noqa: E402
 from tools import bot_league as BL  # noqa: E402
 
