@@ -132,7 +132,7 @@ def _escape_plan(g, s, p, ctx):
     for q in (p, g.opp(p)):
         for u in sorted(g.chars(q), key=lambda x: char_val(g, x))[:2]:
             from .generic import _leave_play
-            _leave_play(g, u)
+            _leave_play(g, u, "inkwell")
             to_ink(g, u)
 
 

@@ -48,6 +48,8 @@ class CardDef:
     vanish: bool = False
     shift_any: bool = False            # Universal Shift
     shift_class: Optional[str] = None  # "[Classification] Shift": shift onto a character with that class
+    duo_shift: bool = False            # "Duo Shift": onto two characters, one with each of its names
+    combo_shift: bool = False          # "Combo Shift": onto one character with either name, or two (one each)
     temp_shift: bool = False           # "Temporary Shift": returns to hand at the end of the turn it was shifted
     abilities: tuple = ()              # ability texts (keywords stripped), parsed by textparse.py
     handwritten: bool = True           # abilities implemented by hand in abilities.py
@@ -203,6 +205,10 @@ def _from_db(e):
                 kw["shift_class"] = k[len("Temporary "):-6]
         elif k in ("Combo Shift", "Duo Shift", "Team Shift"):
             kw["shift"] = v      # onto a character with (one of) its names
+            if k == "Duo Shift":
+                kw["duo_shift"] = True
+            elif k == "Combo Shift":
+                kw["combo_shift"] = True
         elif isinstance(k, str) and k.endswith(" Shift"):
             kw["shift"], kw["shift_class"] = v, k[:-6]
     typ = e["type"]

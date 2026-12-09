@@ -78,7 +78,7 @@ def _wipe_out(g, s, p, ctx):
     t = choose(g, p, opts, "banish_target")
     if t is not None:
         from .generic import _leave_play
-        _leave_play(g, t)
+        _leave_play(g, t, "inkwell")
         to_ink(g, t)
 
 
@@ -446,7 +446,7 @@ def _family_scattered(g, s, p, ctx):
         to_bottom(g, mine[-1])
     if len(mine) > 2:
         from .generic import _leave_play
-        _leave_play(g, mine[1])
+        _leave_play(g, mine[1], "deck")
         g.move(mine[1], "deck")
         deck = g.players[o].deck
         deck.remove(mine[1])

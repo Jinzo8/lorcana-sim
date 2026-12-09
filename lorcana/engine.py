@@ -128,6 +128,7 @@ class Game:
         self.banished_turn = 0      # characters banished this turn (card conditions)
         self.banished_ids = ()
         self.challenge_ctx = None   # (attacker, defender) while a challenge resolves
+        self.banish_batch = ()      # cards banished in the same event as the one being banished (banish_together)
         self.singers = ()           # characters singing the song that is resolving
         self.left_discard_turn = 0  # cards that left a discard this turn
         self.turn_fx = ()           # (player, effect) for 'for the rest of this turn' effects of actions
@@ -368,6 +369,19 @@ class Game:
         if (p, "got_drop") not in self.turn_fx:
             self.turn_fx = self.turn_fx + ((p, "got_drop"),)
 
+    def banish_together(self, uids):
+        """Banish several cards in one event ("banish all ...", "any number of chosen ..."): a card that triggers on
+        your characters being banished sees every one of them, also when it is banished in the same event."""
+        uids = [u for u in uids]
+        before = self.banish_batch
+        self.banish_batch = tuple(uids)
+        try:
+            for u in uids:
+                if self.cards[u].zone == "play":
+                    self.banish(u)
+        finally:
+            self.banish_batch = before
+
     def banish(self, uid):
         c = self.c(uid)
         if c.zone != "play":
@@ -404,6 +418,8 @@ class Game:
             on_banished = _G.on_banished
             ctx = self.challenge_ctx
             on_banished(self, uid, True, ctx[1] if uid == ctx[0] else ctx[0])
+        elif c.d.type == "character":
+            _G.your_banished(self, uid)   # Belle - Snowfield Strategist & co. see hand-written characters too
         if self.ev_ids:
             emit = _G.emit
             ctx = self.challenge_ctx
@@ -432,9 +448,12 @@ class Game:
         return amount
 
     def put_damage(self, uid, n):
-        """Put damage counters (not "dealt": Resist and damage prevention don't apply)."""
+        """Put or move damage counters (not "dealt": Resist and "dealt damage" shields don't apply, but the
+        character still takes the damage, so "would take damage" replacements like Lilo - Bundled Up do)."""
         c = self.c(uid)
         if c.zone == "play" and n > 0:
+            if _A.prevent_take(self, uid):
+                return
             c.damage += n
 
     def heal(self, uid, n):
@@ -663,6 +682,18 @@ class Game:
                 if sc is not None and self.char_cost(p, u, sc) <= ink + 1:
                     names = d.shift_names or tuple(d.name.split(" & "))
                     base_cost = self.char_cost(p, u, sc)
+                    if (d.duo_shift or d.combo_shift) and len(names) == 2 and base_cost <= ink:
+                        # Attack of the Vine release notes: two characters, one with each name (Duo Shift must,
+                        # Combo Shift may). A dual-named character underneath counts for only one name.
+                        has = lambda t, n: n in self.cards[t].d.name.split(" & ")
+                        mine = self.chars(p)
+                        for t in mine:
+                            if has(t, names[0]):
+                                for t2 in mine:
+                                    if t2 != t and has(t2, names[1]):
+                                        acts.append(("shift", u, t, t2))
+                    if d.duo_shift:
+                        continue
                     for t in self.chars(p):
                         td = self.cards[t].d
                         if base_cost > ink and (td.handwritten or not self.flag(t, "shift_discount") or base_cost - 1 > ink):
@@ -824,7 +855,11 @@ class Game:
                 cost -= 1        # Belle - Always Reading: DREAMING OF MORE
             self.pay_ink(p, cost)
             pl.discounts = []
-            self.log(f"shifts {d.full_name} onto {self.name(t)} for {cost}")
+            t2 = act[3] if len(act) > 3 else None
+            self.log(f"shifts {d.full_name} onto {self.name(t)}" + (f" and {self.name(t2)}" if t2 is not None else "")
+                     + f" for {cost}")
+            if t2 is not None:
+                self._merge_under(t, t2)
             self.enter_play(u, shift_onto=t)
             self._paid(p, u, cost)
         elif kind == "sing":
@@ -923,6 +958,18 @@ class Game:
         if self.ev_ids:
             emit = _G.emit
             emit(self, "paid", {"prev": [u], "player": p, "cost": cost})
+
+    def _merge_under(self, t, t2):
+        """Duo / Combo Shift onto two characters: t2 joins t's stack, so the shifted character goes on top of both.
+        It is exerted if either was, drying if either was, and keeps the damage of both."""
+        a, b = self.c(t), self.c(t2)
+        pl = self.players[b.owner]
+        pl.play.remove(t2)
+        a.under = a.under + b.under + [t2]
+        a.exerted = a.exerted or b.exerted
+        a.damage += b.damage
+        a.entered_turn = max(a.entered_turn, b.entered_turn)
+        b.zone, b.under, b.exerted, b.damage = "under", [], False, 0
 
     def enter_play(self, u, shift_onto=None):
         A = _A

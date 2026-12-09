@@ -536,6 +536,14 @@ def _opp_speed(g, p, prior=None):
     return "fast" if avg < 2.7 else "slow" if avg >= 3.8 else "normal"
 
 
+def _net_cards(net, g, a):
+    """(acting card, challenged card) as indexes into the net's own training vocabulary (0 = a card it never saw).
+    encode.action_cards indexes the current deck list, which breaks a saved net once decks are added."""
+    c = net.card(g, a[1]) if len(a) > 1 else 0
+    t = net.card(g, a[2]) if a[0] == "challenge" and len(a) > 2 else 0
+    return c, t
+
+
 class GreedyPolicy:
     name = "greedy"
 
@@ -1298,6 +1306,35 @@ class ReplyPolicy(GreedyPolicy):
         return best
 
 
+class HumanGreedy(GreedyPolicy):
+    """Greedy rollout player nudged toward the moves real players make: picks the move with the best
+    one-step gain + c * log P_human(move) (human policy net, tools/human_policy.py). Used as the opponent
+    (or both sides) inside the look-ahead's rollouts (LookaheadPolicy(human_roll=c)), so the search plans
+    against the replies people actually make instead of the eval's own greedy reply."""
+    def __init__(self, seed=None, w=None, feat=(), c=3.0, net_file="data/human_policy.json"):
+        super().__init__(seed, w, feat)
+        self.c = c
+        from .nets import load as load_net
+        self.net = load_net(_net_path(net_file))
+
+    def _choose_action(self, g, p, actions):
+        import numpy as np
+        from . import encode as E
+        inks = [a for a in actions if a[0] == "ink"]
+        if inks:
+            return self.choose_ink(g, p, inks, actions)
+        if len(actions) == 1:
+            return actions[0]
+        base = evaluate(g, p)
+        gains = [0.0 if a[0] == "end" else self.score_action(g, p, a) - base for a in actions]
+        x = (np.asarray(E.dense(g, p)) - self.net.mean) / self.net.std
+        z = self.net.logits(x, [(E.action_kind(a), *_net_cards(self.net, g, a), gv) for a, gv in zip(actions, gains)])
+        z = z - z.max()
+        lp = z - np.log(np.exp(z).sum())
+        best = max(range(len(actions)), key=lambda j: gains[j] + self.c * lp[j])
+        return actions[best]
+
+
 class NoisyGreedy(GreedyPolicy):
     """Greedy with softmax noise over the one-step scores: used to sample alternative turn plans."""
     def __init__(self, seed=None, w=None, temp=3.0, feat=()):
@@ -1427,12 +1464,20 @@ class LookaheadPolicy(GreedyPolicy):
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
-                 er_plan=True, human_prior=2.0, human_policy="data/human_policy.json"):
+                 er_plan=True, human_prior=2.0, human_policy="data/human_policy.json", human_k=0, human_floor=None, human_roll=0.0, human_roll_both=False):
         super().__init__(seed, w, feat)
         # play like real players (tools/human_policy.py): add human_prior * close * log P_human(move) to each
         # looked-ahead move's mean, so near-ties go the way players usually go (default 2: held-out agreement 41% -> 50%, h2h 53% +- 7 vs 0). 0 = off
         self.human_prior = human_prior
         self.human_policy = human_policy
+        # human_k: also look ahead on the human policy's top human_k moves that the one-step ranking left out
+        # (the human net as a candidate prior, as in AlphaGo). human_floor: clip log P_human at this value, so the
+        # prior can break near-ties but can't veto a move the search clearly likes.
+        self.human_k = human_k
+        self.human_floor = human_floor
+        # human_roll: the rollout opponent is HumanGreedy with this weight on log P_human (0 = plain greedy);
+        # human_roll_both: our own side in the rollouts too
+        self.human_roll, self.human_roll_both = human_roll, human_roll_both
         # Emerald/Ruby Leviathan game plan (lorcana/leviathan.py, 2026-12-08): combo-turn search, keep values for
         # the engine pieces, discard fuel in the evaluation. Only acts when our own deck runs Olaf + Retro Device +
         # Leviathan; er_plan=False turns it off.
@@ -1628,6 +1673,12 @@ class LookaheadPolicy(GreedyPolicy):
                 a = a[2]
                 if a[0] in ("play", "sing", "shift", "ability") and self.two_step(g, p, a) > base[id(a)] + self.combo_margin:
                     top.append(a)
+        if self.human_k and len(scored) > len(top):
+            rest = [a for _, _, a in scored if a not in top]
+            lp = self._human_logp(g, p, rest)
+            if lp is not None:
+                order_h = sorted(range(len(rest)), key=lambda j: -lp[j])
+                top += [rest[j] for j in order_h[:self.human_k]]
         if ("end",) in actions:
             top.append(("end",))
         if len(top) == 1:
@@ -1741,10 +1792,13 @@ class LookaheadPolicy(GreedyPolicy):
         base = evaluate(g, p)
         gains = [0.0 if a[0] == "end" else GreedyPolicy.score_action(self, g, p, a) - base for a in acts]
         x = (np.asarray(E.dense(g, p)) - net.mean) / net.std
-        rows = [(E.action_kind(a), *E.action_cards(g, a), gv) for a, gv in zip(acts, gains)]
+        rows = [(E.action_kind(a), *_net_cards(net, g, a), gv) for a, gv in zip(acts, gains)]
         z = net.logits(x, rows)
         z = z - z.max()
-        return z - np.log(np.exp(z).sum())
+        lp = z - np.log(np.exp(z).sum())
+        if self.human_floor is not None:
+            lp = np.maximum(lp, self.human_floor)
+        return lp
 
     def _outs_score(self, g, p, a, seed):
         """After our turn with `a`: how far the opponent is from reaching 20 on their next turn (higher is
@@ -1877,6 +1931,13 @@ class LookaheadPolicy(GreedyPolicy):
             # P7: the opponent's reply searches its own top moves one turn deep (a best response), not one greedy line
             opp = ReplyPolicy(rng.random(), opp.w, tuple(self.feat), k=self.reply_k, **self.reply_opts)
             opp.simulating = True
+        if self.human_roll and self.styles is None and not self.reply_k:
+            opp = HumanGreedy(rng.random(), self.w, tuple(self.feat), c=self.human_roll, net_file=self.human_policy)
+            opp.simulating = True
+            if self.human_roll_both:
+                greedy = HumanGreedy(rng.random(), self.w, tuple(self.feat), c=self.human_roll, net_file=self.human_policy)
+                greedy.simulating = True
+                h.policies[p] = greedy
         h.policies[o] = opp
         mine = greedy
         if noisy:

@@ -21,6 +21,8 @@ def _sleight_of_hand(g, src, p, ctx):
     pl = g.players[p]
     ink = len(pl.inkwell)
     bottom = [u for u in pl.hand if g.cr(u).d.cost > ink + 3]
+    if not bottom:
+        return      # "If you do": putting no cards on the bottom draws nothing (CR 6.1.5.1)
     for u in bottom:
         pl.hand.remove(u)
         g.c(u).zone = "deck"
@@ -49,9 +51,8 @@ def _hades_deal(g, src, p, ctx):
     from .ai import char_value
     # opponent tucks it if it's worth more than 2 of our cards
     if g.decide(o, "hades_tuck", char_value(g, t) > 2 * 1.2, uid=t):
-        for x in g.cr(t).under:
-            g.move(x, "discard")
-        g.c(t).under = []
+        from .generic import _leave_play
+        _leave_play(g, t, "deck")     # the whole stack goes to the bottom (CR 5.1.1.7)
         g.move(t, "deck")
         g.put_bottom(o, [t])
         g.log(f"  P{o} puts {g.name(t)} on the bottom of their deck")
@@ -122,11 +123,13 @@ def _its_a_machine(g, src, p, ctx):
     o = g.opp(p)
     opts = sorted(choosable(g, p, g.chars(o)), key=lambda u: -char_value(g, u))
     budget = 10
+    chosen = []
     for u in opts:
         s = g.strength(u)
         if s <= budget:
             budget -= s
-            g.banish(u)
+            chosen.append(u)
+    g.banish_together(chosen)        # one event: each of their "when banished" abilities sees all of them
 
 
 # ---------------------------------------------------------------- The Torn Corner
