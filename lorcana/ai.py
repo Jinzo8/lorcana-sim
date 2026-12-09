@@ -659,7 +659,7 @@ class GreedyPolicy:
     #            by simulating each one instead of by printed stats
     #   combo14  set 14 (Hyperia City) combos: score a set-up play by its best payoff play this turn
     #            (combo14_payoff), plus Toulouse's action lock and Stone by Day in the evaluation
-    DEFAULT_ON = ("ink_far", "choice_v2", "combo14")
+    DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "futile")   # futile: see sanity.futile_challenge
 
     def __init__(self, seed=None, w=None, feat=()):
         feat = (set(self.ALL_FEATURES) if feat == "all" else
@@ -740,7 +740,8 @@ class GreedyPolicy:
         if len(actions) > 1 and "no_sanity" not in self.feat:
             # never quest for 0 lore; outside search, never lose a character in a challenge for nothing
             from .sanity import prune
-            actions = prune(g, p, actions, challenges=not self.simulating)
+            actions = prune(g, p, actions, challenges=not self.simulating,
+                            futile="futile" in self.feat)   # suicide chip challenges nobody can follow up
         return self._with_w(self._choose_action, g, p, actions)
 
     def _choose_action(self, g, p, actions):

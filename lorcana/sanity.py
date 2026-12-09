@@ -195,8 +195,9 @@ def discard_first(g, p, a, actions):
         return False
 
 
-def prune(g, p, actions, challenges=True):
+def prune(g, p, actions, challenges=True, futile=False):
     keep = [a for a in actions if not zero_quest(g, a) and not (challenges and wasted_challenge(g, p, a))
+            and not (challenges and futile and futile_challenge(g, p, a))
             and not empty_action(g, p, a) and not discard_first(g, p, a, actions)
             and not empty_ability(g, p, a) and not back_and_forth(g, a)
             and not (challenges and location_challenge_for_nothing(g, p, a))]
