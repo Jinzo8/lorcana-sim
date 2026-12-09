@@ -275,18 +275,20 @@ class HumanNet:
         if best[1] is not None:
             self.P = best[1]
 
-    def _grads(self, items, wts, l2=0.0, anchor=None):
-        """Gradient of sum_i wts[i] * (-log P(items[i] target)) + l2/2 * |P - anchor|^2 (anchor None = 0).
-        wts = 1/n: the cross-entropy fit; wts = -advantage/n: a REINFORCE step (tools/rl_policy.py)."""
+    def _grads(self, items, wts, l2=0.0, anchor=None, temp=1.0):
+        """Gradient of sum_i wts[i] * (-log P(items[i] target)) + l2/2 * |P - anchor|^2 (anchor None = 0), with
+        P = softmax(logits / temp). wts = 1/n: the cross-entropy fit; wts = advantage/n: a REINFORCE step
+        (tools/rl_policy.py; descending this raises log P of moves with a positive advantage), with temp = the
+        temperature the moves were sampled at."""
         P = self.P
         X, seg, kk, cc, tt, Phi = self.batch(items)
         nb = len(items)
         z, (Xb, Z, A) = self._forward(X, seg, kk, cc, tt, Phi)
-        pr = self._seg_softmax(z, seg, nb)
+        pr = self._seg_softmax(z / temp, seg, nb)
         tgt = np.zeros(len(seg))
         starts = np.searchsorted(seg, np.arange(nb))
         tgt[starts + np.asarray([it[2] for it in items])] = 1.0
-        dz = (pr - tgt) * np.asarray(wts, dtype=float)[seg]
+        dz = (pr - tgt) * np.asarray(wts, dtype=float)[seg] / temp
         gr = {k: l2 * (v if anchor is None else v - anchor[k]) for k, v in P.items()}
         np.add.at(gr["Wk"], kk, dz[:, None] * Xb)
         np.add.at(gr["Wc"], (kk, cc), dz)
