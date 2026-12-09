@@ -33,6 +33,11 @@ BOTS = {
 # lorcana/matchup.py): CODY notices half the time, MOOO makes the textbook adjustment, MATT plays for tempo,
 # ZACH folds the guess into his whole-hand search.
 MULL_STYLE = {"cody": "casual", "mooo": "steady", "matt": "racer", "zach": "thinker"}
+# CODY, MOOO and MATT mulligan like duels.ink players (duels_mulligan.human_bottom: each card kept as often as
+# people keep it), at their move temperatures: CODY samples like players, MOOO keeps a card when people mostly do,
+# MATT in between. Their old checklist put back 0-1 cards a hand; people put back 3-4 (results/human-style/).
+# ZACH keeps his whole-hand search, which already puts back ~3.
+MULL_HUMAN = {"cody": 1.0, "mooo": 0.0, "matt": 0.5}
 
 ABOUT = {
     "cody": "casual: samples moves by real players' odds",
@@ -48,4 +53,4 @@ def bot_config(name):
     if c is None:
         return None
     return {"ai": c["ai"], "kw": {k: (dict(v) if isinstance(v, dict) else v) for k, v in c["kw"].items()},
-            "mull_style": MULL_STYLE.get(str(name).lower())}
+            "mull_style": MULL_STYLE.get(str(name).lower()), "mull_human": MULL_HUMAN.get(str(name).lower())}
