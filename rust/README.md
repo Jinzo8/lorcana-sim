@@ -1,47 +1,77 @@
-# lorcana (Rust port of the rules engine)
+# lorcana (Rust port)
 
-A Rust port of `lorcana/engine.py` + `lorcana/abilities.py`, started as a trial (2026-12-09) to measure
-whether a full port is worth it. It plays **Porfiry vs Amber/Steel (Worlds #6)** exactly like the Python
-engine: same seeds give the same shuffles, the same legal actions in the same order, the same ability
-choices and the same final state.
+A Rust port of the lorcana-sim rules engine, every card and deck, the duels.ink game-data tools and the
+human-style bots CODY, MATT and MOOO. Every part is checked against the Python code with a parity harness:
+same seeds give the same shuffles, the same legal actions in the same order, the same choices and the same
+results, decision by decision. The Python package is unchanged and stays the reference until Hayden switches.
+
+Not ported on purpose: the Optimus (LookaheadPolicy) and Megatron (MCTS) AIs and the ZACH bot, which is built
+on the look-ahead. A look-ahead engine is to be written natively on this engine later.
 
 ## Layout
 
 | Rust | Python it mirrors | What |
 |---|---|---|
 | `src/rng.rs` | `random.Random` | bit-exact CPython Mersenne Twister (seeding, `getrandbits`, `_randbelow`, `shuffle`, `random`) |
-| `src/cards.rs`, `src/cards_gen.rs` | `lorcana/cards.py`, `decks.py` | card defs; `cards_gen.rs` is **generated** by `tools/gen_cards.py` |
-| `src/game.rs` | `lorcana/engine.py` | state, zone moves, legal actions, turn flow, challenges |
-| `src/abilities.rs` | `lorcana/abilities.py` | hand-written abilities and keywords (the 36 cards of the two decks) |
-| `src/policy.rs` | policies in `ai.py` / `mcts.py` | `Policy` trait the engine asks; `RandomPolicy` |
-| `src/trace.rs` | `parity/py_trace.py:dump` | state snapshot used by the parity check |
-| `parity/` | | parity harness and Python-side benchmark |
+| `src/cards.rs`, `data/cards.json`, `src/ids.rs` | `lorcana/cards.py`, `decks.py` | every card (hand-written, Core, legacy) and named deck; `data/cards.json` and `ids.rs` are **generated** by `tools/gen_cards.py` |
+| `src/game.rs`, `src/state.rs` | `lorcana/engine.py` | state, zone moves, legal actions, turn flow, challenges, locations, items, boost, shifts |
+| `src/abilities.rs` | `lorcana/abilities.py` | the 68 hand-written cards and the keywords |
+| `src/generic.rs`, `src/val.rs`, `data/abilities.json` | `lorcana/generic.py`, `textparse.py` | abilities parsed from card text (the parse is exported to JSON, the effects are ported) |
+| `src/custom/` | `lorcana/custom.py`, `custom_cards*.py` | the ~500 hand-written replacements for text the parser can't read |
+| `src/policy.rs` | policy objects | `Policy` trait the engine asks; `RandomPolicy` |
+| `src/bot/` | `lorcana/ai.py` (GreedyPolicy and its models), `lorcana/bots.py` | CODY, MATT, MOOO: greedy choices, evaluation and learned model, human move model, ink and mulligan models, sanity filters, hard rules |
+| `src/replay/` | `advisor/duels.py`, `advisor/state.py`, `tools/human_games.py` (replay half) | duels.ink replays: snapshot + JSON-patch reader, snapshot -> advisor state, building sim positions (with stand-ins for unknown cards), the per-move sim check, match-history.json |
+| `parity/` | | parity harnesses (Python side of each check) |
 
-Function names follow the Python files so the two can be read side by side. `NOT PORTED` marks engine
-features whose cards are not in the pool yet (locations, items, boost, Duo/Combo/Temporary Shift, Sing
-Together, auras, engine events, generic/parsed abilities). `PY_QUIRK` marks Python behaviour copied on
-purpose so parity holds (e.g. `ask(...) or opts[0]` treating uid 0 as "no pick").
+Function names follow the Python files so the two can be read side by side. `PY_QUIRK` marks Python behaviour
+copied on purpose so parity holds (e.g. `ask(...) or opts[0]` treating uid 0 as "no pick").
 
 ## Use
 
 ```sh
 cd rust && cargo build --release
-python tools/gen_cards.py porfiry amber-steel-worlds   # after card/deck changes (run from rust/ or repo root)
-cd .. && python rust/parity/check.py --games 2000      # Rust vs Python, decision by decision
+python tools/gen_cards.py                         # after card/deck changes in lorcana/
 rust/target/release/bench porfiry amber-steel-worlds 20000 1
-python rust/parity/py_bench.py porfiry amber-steel-worlds 2000
+rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bot-vs-bot games, one trace line per decision
+rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
 ```
 
-`check.py` plays seeded games with a uniform-random policy on both engines (its Python twin is
-`parity/py_trace.py:ParityRandom`) and compares the full trace: state at every decision (zones in order,
-exerted/damage, computed strength/willpower/lore, lore, ink drops, discounts), the legal action list,
-every ability choice, and the result. It prints the first diverging line.
+`replays` reads every `*.replay.gz` under the folder (and any `match-history.json` there) and writes
+`games.jsonl` and `decisions.jsonl` in the same format as `python tools/human_games.py` (replays only: live
+overlay logs and `report.md` are not ported). Without `--out` it prints one JSON line per replay.
 
-## Trial results (2026-12-09, 1 core of the cloud container, CPython 3.13)
+## Parity checks (run from the repo root after `cargo build --release`)
 
-- Parity: 5,100 games identical (3,000 + 2,000 Porfiry vs Amber/Steel, 500 with seats swapped, 300 each
-  mirror), ~490k action decisions and ~70k ability choices. A one-character mutation (Gaston's 5 strength
-  threshold to 4) is caught at game 48.
-- Random full games: Python 208 games/s, Rust 9,100 games/s on one core (**~43x**), 35,000/s on 4 threads.
-- `legal_actions` mid-game: Python 10.4 us, Rust 0.08 us (~125x). State copy: Python `clone()` ~6 us,
-  Rust ~1 us (seeding a CPython-compatible RNG costs ~8 us, so playouts should use a cheaper RNG).
+| Check | Command | Compares |
+|---|---|---|
+| Engine + cards | `python rust/parity/check.py --games 200 --deck-a <deck> --deck-b <deck>` (any named deck, or a `pools.py` spec) | full state at every decision, legal actions in order, every ability choice, result |
+| Card pools | `python rust/parity/pools.py handwritten\|generic\|custom\|core\|legacy` | prints 60-card decks that together hold every card of the pool, 4 copies each, for `check.py` |
+| Bot evaluation | `python rust/parity/py_botprobe.py ...` vs `botprobe` | `evaluate`, learned model and combo value, to the last bit |
+| Bots | `python rust/parity/py_bots.py <bot-a> <bot-b> <deck-a> <deck-b> <seed> <n>` vs `bottrace` | every decision of bot-vs-bot games (numpy kernels swapped for plain loops; `--numpy` keeps numpy) |
+| Replays | `python rust/parity/py_replays.py data/replays > py.jsonl`, `rust/target/release/replays data/replays > rs.jsonl`, `python rust/parity/diff_replays.py py.jsonl rs.jsonl` | every game record and every decision: the state, the move and the sim check's status, detail and mapping problems |
+
+## Results (2026-12-09, cloud container, CPython 3.13)
+
+- **Engine and cards:** identical on all 361 pairings of the 19 named decks and on pools covering every
+  hand-written, text-parsed, custom, Core and legacy card.
+- **Bots:** CODY, MATT and MOOO identical on all 361 deck pairings (29,396 decisions); 20 of 20 games also
+  identical with real numpy.
+- **Replays:** 50 of 50 sample replays identical (4,111 moves; Python's checks: 2,920 ok, 168 diverged, 25
+  illegal, 998 skipped), and the same `games.jsonl` / `decisions.jsonl` as `tools/human_games.py`.
+- **Speed (1 core):** random full games ~43x faster (208/s vs 9,100/s, Porfiry vs Amber/Steel); bot games
+  ~18x (10 CODY vs MATT games: 6.7 s vs 0.37 s); replays ~6x (50 replays with the sim check: 12.4 s vs
+  2.0 s; about half of what's left is unzipping and parsing the JSON).
+
+## Python quirks copied for parity
+
+- `g.ask(...) or opts[0]` treats a pick of uid 0 as "no pick" (Elisa Maza, Mickey Expedition Leader, Goliath,
+  Good Aim, ...).
+- A few old printings alias another alias (1-147 -> 9-237, whose card is 9-151), and `canon()` follows one
+  step only, so the replay check compares 9-237 against the sim's 9-151 and reports a mapping problem.
+- The replay check's retry of other choices logs each question's option list, and `generic.pick` later removes
+  the pick from that same list, so the retries see one option fewer (`Policy::options_shrunk`).
+- In `sim_check`, a card placed into a hidden hand rebinds `hidden`, so cards milled from an unknown deck stop
+  counting as wildcards for that move.
+
+Not ported: `matchup.adjust` (colour-revealed mulligan tweak, off by default), the live overlay logs half of
+`tools/human_games.py` and its `report.md`.

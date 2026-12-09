@@ -173,6 +173,8 @@ struct RawDb {
     cards: Vec<RawCard>,
     aliases: HashMap<String, String>,
     decks: HashMap<String, Vec<String>>,
+    deck_order: Vec<String>,
+    py_order: Vec<String>,
 }
 
 pub struct Db {
@@ -181,6 +183,10 @@ pub struct Db {
     by_id: HashMap<&'static str, u16>,
     aliases: HashMap<String, String>,
     pub decks: HashMap<String, Vec<String>>,
+    /// Python DECKS (the named decks), in their dict order
+    pub deck_order: Vec<String>,
+    /// Python CARDS order (canonical ids): lookups that take the first card with a name follow it
+    pub py_order: Vec<&'static CardDef>,
 }
 
 fn leak(s: String) -> &'static str {
@@ -268,27 +274,65 @@ pub fn db() -> &'static Db {
                 text: leak(r.text),
             });
         }
-        let by_id = cards.iter().map(|c| (c.id, c.idx)).collect();
-        Db {
+        let by_id: HashMap<&'static str, u16> = cards.iter().map(|c| (c.id, c.idx)).collect();
+        let py_order_idx: Vec<u16> = raw.py_order.iter().map(|i| by_id[i.as_str()]).collect();
+        let mut d = Db {
             cards,
             classes,
             by_id,
             aliases: raw.aliases,
             decks: raw.decks,
-        }
+            deck_order: raw.deck_order,
+            py_order: Vec::new(),
+        };
+        // the Db lives in a static from here on, so these references are 'static
+        let base: &'static [CardDef] = unsafe { std::slice::from_raw_parts(d.cards.as_ptr(), d.cards.len()) };
+        d.py_order = py_order_idx.iter().map(|&i| &base[i as usize]).collect();
+        d
     })
 }
 
+/// Card definitions added while running (stand-ins for cards the sim doesn't know: replay/advisor.rs). Their
+/// indexes follow the database's.
+static EXTRA: std::sync::RwLock<Vec<&'static CardDef>> = std::sync::RwLock::new(Vec::new());
+
 #[inline]
 pub fn card(idx: u16) -> &'static CardDef {
-    &db().cards[idx as usize]
+    let d = db();
+    match d.cards.get(idx as usize) {
+        Some(c) => c,
+        None => EXTRA.read().unwrap()[idx as usize - d.cards.len()],
+    }
+}
+
+/// Register a new card definition; `make` gets its index. The definition is never freed.
+pub fn register_extra(make: impl FnOnce(u16) -> CardDef) -> &'static CardDef {
+    let mut x = EXTRA.write().unwrap();
+    let idx = db().cards.len() + x.len();
+    assert!(idx < u16::MAX as usize, "too many extra cards");
+    let d: &'static CardDef = Box::leak(Box::new(make(idx as u16)));
+    x.push(d);
+    d
+}
+
+/// Python ALIASES.get(id): the id another printing maps to. Like Python it takes one step only: a few old
+/// printings map to another alias (1-147 -> 9-237, whose card is 9-151).
+pub fn alias_of(id: &str) -> Option<&'static str> {
+    db().aliases.get(id).map(|s| s.as_str())
 }
 
 /// Python cards.canon + card(): the definition for any printing's id.
 pub fn by_id(id: &str) -> Option<&'static CardDef> {
     let d = db();
-    let id = d.aliases.get(id).map(|s| s.as_str()).unwrap_or(id);
-    d.by_id.get(id).map(|&i| &d.cards[i as usize])
+    let mut id = id;
+    // Python CARDS has every printing's id as a key; a few old printings alias another alias (1-147 -> 9-237)
+    for _ in 0..4 {
+        if let Some(&i) = d.by_id.get(id) {
+            return Some(&d.cards[i as usize]);
+        }
+        id = d.aliases.get(id)?.as_str();
+    }
+    None
 }
 
 /// A named deck (DECKS / EXTRA_DECKS / REVIEW_DECKS names, or "py:CONSTANT") as card indexes, or an inline list

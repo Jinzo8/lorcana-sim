@@ -99,6 +99,14 @@ pub trait Policy {
     ) -> bool {
         default
     }
+    /// For policies that log the questions they are asked (the replay check's scripted answers): the number of
+    /// the last one.
+    fn last_ask(&self) -> Option<usize> {
+        None
+    }
+    /// generic.pick removes each pick from the option list it asked with, and Python's question log holds that
+    /// same list, so the logged questions `asks` now show `len` options.
+    fn options_shrunk(&mut self, _asks: &[usize], _len: usize) {}
 }
 
 pub type TraceBuf = Rc<RefCell<Vec<String>>>;

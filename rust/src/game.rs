@@ -316,6 +316,18 @@ impl Game {
             .map(|i| i == 0)
     }
 
+    /// Policy::last_ask of player p's policy.
+    pub fn last_ask(&self, p: u8) -> Option<usize> {
+        self.policies[p as usize].as_ref().and_then(|pol| pol.last_ask())
+    }
+
+    /// Policy::options_shrunk of player p's policy.
+    pub fn options_shrunk(&mut self, p: u8, asks: &[usize], len: usize) {
+        if let Some(pol) = self.policies[p as usize].as_mut() {
+            pol.options_shrunk(asks, len);
+        }
+    }
+
     /// A yes/no the sim answers with a fixed rule (default); a policy may answer it instead.
     pub fn decide(&mut self, p: u8, kind: &'static str, default: bool, uid: Option<Uid>) -> bool {
         let mut pol = self.policies[p as usize].take().expect("policy is busy");

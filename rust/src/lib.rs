@@ -11,6 +11,7 @@
 //! - `trace`     the text trace the parity harness compares against Python (parity/py_trace.py)
 pub mod abilities;
 pub mod bot;
+pub mod replay;
 pub mod cards;
 pub mod game;
 pub mod custom;

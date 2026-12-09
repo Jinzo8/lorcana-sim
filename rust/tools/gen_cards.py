@@ -63,7 +63,10 @@ def main():
     for k, d in CARDS.items():      # other printings registered straight into CARDS
         if k != d.id and k not in aliases:
             aliases[k] = d.id
-    db = {"classes": classes, "colors": COLORS, "cards": cards, "aliases": aliases, "decks": all_decks()}
+    db = {"classes": classes, "colors": COLORS, "cards": cards, "aliases": aliases, "decks": all_decks(),
+          "deck_order": list(D.DECKS),
+          # Python CARDS order (canonical ids), for lookups that take the first card with a name
+          "py_order": [k for k, d in CARDS.items() if k == d.id]}
     os.makedirs(os.path.join(ROOT, "rust", "data"), exist_ok=True)
     with open(os.path.join(ROOT, "rust", "data", "cards.json"), "w", encoding="utf-8") as f:
         json.dump(db, f, ensure_ascii=False, separators=(",", ":"))

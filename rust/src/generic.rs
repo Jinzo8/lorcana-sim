@@ -159,7 +159,7 @@ fn table() -> &'static Table {
 /// Parsed abilities of a card (None for hand-written cards and vanilla cards).
 #[inline]
 pub fn abil(idx: u16) -> Option<&'static CardAbilities> {
-    table().abil[idx as usize].as_ref()
+    table().abil.get(idx as usize).and_then(|a| a.as_ref())
 }
 
 /// Keys of custom functions referenced by the ability data that are not ported yet.
@@ -198,10 +198,10 @@ pub fn missing_fns() -> Vec<(&'static str, &'static str)> {
 }
 
 pub fn has_aura(idx: u16) -> bool {
-    table().aura[idx as usize]
+    table().aura.get(idx as usize).copied().unwrap_or(false)
 }
 pub fn has_ev(idx: u16) -> bool {
-    table().ev[idx as usize]
+    table().ev.get(idx as usize).copied().unwrap_or(false)
 }
 pub fn has_trigger(idx: u16, trig: &str) -> bool {
     abil(idx).map_or(false, |a| a.has_trig(trig))
@@ -449,6 +449,7 @@ pub fn must_choose(g: &Game, p: u8, opts: Vec<Uid>) -> Vec<Uid> {
 pub fn pick(g: &mut Game, p: u8, kind: &'static str, opts: Vec<Uid>, may: bool, n: i32, info: &AskInfo) -> Res<Vec<Uid>> {
     let mut out = Vec::new();
     let mut opts = must_choose(g, p, opts);
+    let mut asks: Vec<usize> = Vec::new();
     for i in 0..n {
         if opts.is_empty() {
             break;
@@ -456,6 +457,9 @@ pub fn pick(g: &mut Game, p: u8, kind: &'static str, opts: Vec<Uid>, may: bool, 
         let mut inf = info.clone();
         inf.may = may || i > 0;
         let mut x = g.ask_card_i(p, kind, &opts, &inf);
+        if let Some(a) = g.last_ask(p) {
+            asks.push(a);
+        }
         if x.is_none() {
             if !(may || i > 0) && !opts.is_empty() {
                 x = Some(opts[0]);
@@ -466,6 +470,9 @@ pub fn pick(g: &mut Game, p: u8, kind: &'static str, opts: Vec<Uid>, may: bool, 
         let x = x.unwrap();
         out.push(x);
         crate::state::remove_val(&mut opts, x);
+        if !asks.is_empty() {
+            g.options_shrunk(p, &asks, opts.len());
+        }
         if g.has_evs() {
             emit(g, "chosen", Ctx { prev: vec![x], player: Some(p), kind: Some(kind), ..Default::default() })?;
         }
