@@ -70,6 +70,7 @@ class ValueNet:
         if not keep_norm:
             self.mean = X.mean(axis=0)
             self.std = X.std(axis=0) + 1e-6
+        self.std = _safe_std(self.std)
         X = (X - self.mean) / self.std
         y = np.asarray(y, dtype=float)
         n = len(y)
@@ -150,7 +151,16 @@ class ValueNet:
         for k in ("mean", "std", "Wd", "Ws", "b1", "w2", "wlin"):
             setattr(net, k, np.asarray(d[k], dtype=float))
         net.b2 = float(d["b2"])
+        net.std = _safe_std(net.std)
         return net
+
+
+def _safe_std(std):
+    """An input that never varied in training (e.g. "to move" in human games, where only the replay owner's own
+    decisions are kept) has std ~1e-6; any other value then reaches the net scaled by about a million and saturates
+    it. Such inputs are scaled by 1 instead (the weights learned nothing from them anyway)."""
+    std = np.asarray(std, dtype=float)
+    return np.where(std < 1e-3, 1.0, std)
 
 
 def _bag(sparse_rows, rows, width, offset=0):

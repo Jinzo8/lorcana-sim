@@ -90,3 +90,19 @@ def test_ismcts_takes_card_level_nets():
     g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], pols, seed=8, first=0)
     g.play_game()
     assert g.ended
+
+
+def test_value_net_ignores_inputs_that_never_varied():
+    """A net trained on human games (to-move always +1) must not blow up when the other side is to move."""
+    import json, os
+    import numpy as np
+    from lorcana.nets import ValueNet
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lorcana")
+    d = json.load(open(os.path.join(root, "value_net_cards.json")))
+    d["std"] = list(d["std"])
+    d["std"][16] = 1e-6
+    net = ValueNet.from_json(d)
+    assert np.all(net.std >= 1e-3)
+    g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], [ISMCTSPolicy(1, iters=4), ISMCTSPolicy(2, iters=4)], seed=9)
+    g.setup()
+    assert abs(net.logit(g, 0)) < 50 and abs(net.logit(g, 1)) < 50
