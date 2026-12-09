@@ -8,6 +8,10 @@
   deals no damage and changes nothing else for the attacker's side: it only exerts and damages the attacker.
   (A challenge that deals 0 because a shield prevented it, like Lilo - Bundled Up's, needs strength > 0, so
   shield pops stay allowed.)
+- A challenge that makes you discard from hand (Peter Pan - Created by the Vine's CLEVER TRICK) while a
+  character, item or location in hand is castable now: play it first (the challenge stays available after).
+- Playing (or singing) an action that changes nothing but moving itself to the discard, e.g. Petrify with no
+  opposing character to exert.
 """
 import random
 
@@ -76,8 +80,62 @@ def wasted_challenge(g, p, a):
         return False
 
 
+def _board(g, p, skip):
+    """Everything an action can change except the caster's hand, discard and ink (paying for it moves those)."""
+    o = g.players[1 - p]
+    pls = tuple((q.lore, len(q.deck), q.ink_drops, tuple(q.play), len(q.discounts), tuple(sorted(q.type_discounts.items())),
+                 q.no_actions_until, q.no_challenges_until) for q in g.players) + \
+        ((len(o.hand), len(o.discard), len(o.inkwell)),)
+    cs = tuple((u, c.damage, c.exerted if u not in skip else None, tuple(sorted(c.tmp.items())) if c.tmp else (),
+                len(c.mods) if c.mods else 0, c.at, len(c.under))
+               for q in g.players for u in q.play for c in (g.cards[u],))
+    return pls, cs, len(g.turn_fx) if g.turn_fx else 0, len(g.players[p].hand) - 1
+
+
+def empty_action(g, p, a):
+    """Playing or singing an action card that does nothing: the board, both decks, the opponent's hand and the
+    caster's hand (less the card itself) are unchanged afterwards."""
+    try:
+        if a[0] not in ("play", "sing") or g.c(a[1]).d.type != "action":
+            return False
+        # cards that care about what you played this turn ("whenever you play an action", Enigmatic Inkcaster's
+        # "if you've played 2 or more cards") can make an empty action worth casting: keep it then
+        if any("play" in t and ("played" in t or "action" in t or "song" in t)
+               for u in g.players[p].play for t in (g.cr(u).d.text.lower(),)):
+            return False
+        skip = set(a[2]) if a[0] == "sing" else set()
+        before = _board(g, p, skip)
+        h = g.clone()
+        h.policies = [_Quiet(), _Quiet()]
+        h.rng = random.Random(0)
+        h.do(a)
+        after = _board(h, p, skip)
+        return after[:3] == before[:3] and after[3] + 1 == before[3]
+    except Exception:
+        return False
+
+
+def discard_first(g, p, a, actions):
+    """A challenge that costs the challenger a card from hand while a permanent in hand could be played first."""
+    if a[0] != "challenge":
+        return False
+    try:
+        pl = g.players[p]
+        hand = set(pl.hand)
+        if not any(b[0] in ("play", "shift") and b[1] in hand and g.c(b[1]).d.type != "action" for b in actions):
+            return False
+        h = g.clone()
+        h.policies = [_Quiet(), _Quiet()]
+        h.rng = random.Random(0)
+        h.do(a)
+        return any(u in hand for u in h.players[p].discard[len(pl.discard):])
+    except Exception:
+        return False
+
+
 def prune(g, p, actions, challenges=True):
-    keep = [a for a in actions if not zero_quest(g, a) and not (challenges and wasted_challenge(g, p, a))]
+    keep = [a for a in actions if not zero_quest(g, a) and not (challenges and wasted_challenge(g, p, a))
+            and not empty_action(g, p, a) and not discard_first(g, p, a, actions)]
     return keep or actions
 
 

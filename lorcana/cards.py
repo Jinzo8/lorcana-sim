@@ -59,7 +59,8 @@ class CardDef:
         return f"{self.name} - {self.version}" if self.version else self.name
 
     def has_class(self, c):
-        return c in self.classifications
+        # ink colors parse as a class filter too ("your other Ruby characters"): match the card's ink
+        return c in self.classifications or c.lower() in self.colors
 
 
 def C(id, full, type, colors, cost, inkable, s=0, w=0, l=0, cls=(), **kw):

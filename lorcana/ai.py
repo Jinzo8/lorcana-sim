@@ -830,6 +830,20 @@ class GreedyPolicy:
             rest = [a for a in actions if a[0] != "ink"]
             if rest:
                 return self.choose_action(g, p, rest)
+        if not force:
+            # don't ink the one card we can cast this turn when inking it leaves nothing else to cast
+            # (2026-12-09 playtest: inked Alma Madrigal with 5 ink and passed; inked Paradise Falls at 0-15)
+            avail = g.ink_available(p)
+            playable = {a[1] for a in actions if a[0] in ("play", "shift")}
+            def only_play(u):
+                return u in playable and not any(v != u and g.c(v).d.cost <= avail + 1 for v in hand)
+            keep = [a for a in inks if not only_play(a[1])]
+            if not keep:
+                rest = [a for a in actions if a[0] != "ink"]
+                if rest:
+                    return self.choose_action(g, p, rest)
+            elif len(keep) < len(inks):
+                inks = keep
         keep_value = self.keep_values(g, p, hand, ink_now)
         hide = getattr(self, "hide_info", 0.0)
         cv = W.get("card_values", 0.0)
@@ -1083,6 +1097,12 @@ class GreedyPolicy:
         val = lambda u: (char_value(g, u) if g.cr(u).d.type == "character" else 1.0 + 0.4 * g.cr(u).d.cost)
         if kind in ("debuff", "banish_target"):
             theirs = [u for u in options if g.cr(u).owner == o]
+            cant = info.get("cant") or ()
+            if theirs and "ready" in cant:
+                # "can't ready at the start of their next turn" only bites on an exerted character
+                theirs = [u for u in theirs if g.cr(u).exerted] or theirs
+            elif theirs and any(w in cant for w in ("quest", "challenge", "quest or challenge")):
+                theirs = [u for u in theirs if not g.cr(u).exerted] or theirs
             if theirs:
                 return max(theirs, key=val)
             return None if may else min(options, key=val)

@@ -430,6 +430,10 @@ class MCTSPolicy:
             from .sanity import prune, zero_quest, wasted_challenge
             actions = [a for a in actions if not (not self.zero_quest and zero_quest(g, a))
                        and not (self.skip_waste and wasted_challenge(g, p, a))] or actions
+        if len(actions) > 1:
+            # play a castable card before a challenge that makes you discard (Peter Pan's CLEVER TRICK)
+            from .sanity import discard_first
+            actions = [a for a in actions if not discard_first(g, p, a, actions)] or actions
         if len(actions) > 1 and self.futile:
             from .sanity import futile_challenge
             actions = [a for a in actions if not futile_challenge(g, p, a)] or actions
