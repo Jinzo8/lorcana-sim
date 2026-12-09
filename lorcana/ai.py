@@ -24,7 +24,7 @@ BASE_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "th
           "lore_lin": 3.0, "lore_sq": 0.08, "race_cap": 4.0, "race_future": 0.6,
           "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15, "combo": 0.0,
           "combo14": 1.0, "retro": 0.0, "retro_keep": 0.0,
-          "combo_value": 0.0}
+          "combo_value": 0.5}
 
 
 def load_weights(path=WEIGHTS_FILE):
