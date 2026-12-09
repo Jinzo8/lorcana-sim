@@ -57,7 +57,7 @@ back from the discard for free), which is also what real players do (human ink p
 | Test | Score |
 | --- | --- |
 | Ink values + combo bonus + value net, vs the old AI | 54.2% ± 4.6 over 144 games (SPRT [-3, 0]: no loss, accepted) |
-| Full set (also discards, Sing Together pricing), vs the old AI | H2H_V2 |
+| Full set (also discards, Sing Together pricing), vs the old AI | 49.7% ± 2.6 over 576 games (SPRT [-3, 0] undecided at the cap; the interval rules out a loss bigger than 3 points) |
 
 The Sing Together engine change applies to both sides in these tests (it is a rules-level move list), so it is not
 inside either number. Files: `h2h-v1.*`, `h2h-v2.*`, `before*.json`, `after-*.json`.
@@ -68,3 +68,7 @@ inside either number. Files: `h2h-v1.*`, `h2h-v2.*`, `before*.json`, `after-*.js
   most for cards with little or no human data and for the combo context, which a per-card preference can't see.
 - Casting decisions for actions were checked with the new "held while castable" count: characters are almost never
   held castable, songs are (MMS 22-24 times in Emerald/Amethyst), mostly waiting for targets. Left for a later pass.
+
+**Reading the numbers.** The full set plays at the same strength as the old AI (49.7% ± 2.6; the first 144-game
+screen of the ink part alone, 54.2% ± 4.6, was within noise of that). So this is a behaviour fix, not a strength
+gain: the AI now keeps and casts its actions, songs and combo pieces the way the decks intend, at no cost in wins.
