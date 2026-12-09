@@ -225,6 +225,49 @@ KEY_CARDS = {
 }
 
 
+# Combo pieces and the cards that make them pay off (ink_v2): a piece is worth more in hand while a partner is
+# in hand or in play. Only the first copy gets the full bonus; spare copies are good ink.
+COMBO_PARTNERS = {
+    CIRCLE: {PHILLIP, "12-82", "11-122", "12-125"},          # Circle of Life -> free Phillip / Milo / big character
+    PHILLIP: {MMS, WITHER, CIRCLE, "14-88"},                 # Phillip banishes what MMS / Wither / Karnage damaged
+    MMS: {PHILLIP, WITHER, "12-125"},                        # MMS damages everything -> Phillip / Wither
+    WITHER: {MMS, "14-88"},                                  # Wither finishes damaged characters
+    "14-88": {PHILLIP, WITHER},                              # Don Karnage pings every opposing character
+    "11-100": {"11-122", "12-125", "12-82", PHILLIP},        # Retro Evolution Device upgrades into a big character
+    "12-125": {"11-100", "11-122"},                          # Leviathan from Olaf + Retro Device
+    "11-122": {"11-100", "12-125"},
+    CHART_TOPPER: {MMS, WITHER, "11-94", "14-96", "12-95"},  # Chart Topper replays songs from the discard
+}
+
+
+def ink_card_value(d, w=None):
+    """Static keep value of a card when choosing what to ink (ink_v2). Characters keep their stat-based value; an
+    action, song, item or location is valued like an average character of the same cost (in our decks characters
+    run about 1.6 + 1.0 x cost). The old 1.0 + 0.3 x cost made every non-character look like the cheapest card
+    in hand, so removal, card draw, songs and combo pieces were inked first (results/action-ink/)."""
+    if d.type == "character":
+        return char_value_static(d)
+    w = W if w is None else w
+    return w.get("act_a", 1.6) + w.get("act_b", 1.0) * d.cost
+
+
+def combo_keep_bonus(g, p, u, hand):
+    """Extra keep value for a combo piece or key card (KEY_CARDS weights): full while a partner is in hand or in
+    play, half while the partners are only in the deck, split across copies so a spare copy is still fine to ink.
+    A soft bonus, not a ban: when every other card is worth keeping more, the piece is still inked."""
+    d = g.cr(u).d
+    base = KEY_CARDS.get(d.id, 0.0)
+    partners = COMBO_PARTNERS.get(d.id)
+    if not base and not partners:
+        return 0.0
+    if partners:
+        base = base or 2.0
+        seen = {g.cr(x).def_id for x in hand if x != u} | {g.cr(x).def_id for x in g.players[p].play}
+        base *= 1.0 if seen & partners else 0.5
+    dup = sum(1 for x in hand if g.cr(x).def_id == d.id)
+    return base * (1.0 if dup <= 1 else 1.0 / (2 * dup - 1))   # 2 copies: each 1/3, so inking one keeps the other
+
+
 def card_value_in_hand(g, u):
     d = g.cr(u).d
     return 0.6 + 0.1 * d.cost
@@ -507,7 +550,11 @@ def evaluate(g, p, mover=None):
 
 def _net_path(name):
     """A net file name: absolute, relative to the working directory, or next to this module (lorcana/)."""
-    return name if _os.path.isabs(name) or _os.path.exists(name) else _os.path.join(_os.path.dirname(__file__), name)
+    if _os.path.isabs(name) or _os.path.exists(name):
+        return name
+    here = _os.path.join(_os.path.dirname(__file__), name)
+    root = _os.path.join(_os.path.dirname(_os.path.dirname(__file__)), name)   # repo-relative, e.g. results/baseline/
+    return here if _os.path.exists(here) or not _os.path.exists(root) else root
 
 
 def _load_human_net(path):
@@ -659,7 +706,10 @@ class GreedyPolicy:
     #            by simulating each one instead of by printed stats
     #   combo14  set 14 (Hyperia City) combos: score a set-up play by its best payoff play this turn
     #            (combo14_payoff), plus Toulouse's action lock and Stone by Day in the evaluation
-    DEFAULT_ON = ("ink_far", "choice_v2", "combo14")
+    #   ink_v2   value actions, songs and items like a card of their cost (not 1 + 0.3 x cost), keep combo pieces
+    #            next to their partners (soft bonus, split across copies), add the value net's view of each ink
+    #            (w["ink_vnet"]), and use the same values for Tod / Strike a Good Match discards (results/action-ink/)
+    DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "ink_v2", "keep_play")
 
     def __init__(self, seed=None, w=None, feat=()):
         feat = (set(self.ALL_FEATURES) if feat == "all" else
@@ -670,6 +720,7 @@ class GreedyPolicy:
         self.rng = random.Random(seed)
         self.simulating = False
         self.simulating_support = False
+        self._support_plan = None   # committed Support-for-removal line (_support_for_removal)
         self.w = dict(DEFAULT_W, **(w or {}))
         self.deck_prior = None   # P(opponent deck) from earlier games of a Bo3 (match.py sets it)
 
@@ -741,8 +792,15 @@ class GreedyPolicy:
             # never quest for 0 lore; outside search, never lose a character in a challenge for nothing
             from .sanity import prune
             actions = prune(g, p, actions, challenges=not self.simulating,
-                            futile="futile" in self.feat)   # suicide chip challenges nobody can follow up
-        return self._with_w(self._choose_action, g, p, actions)
+                            futile="futile" in self.feat)   # opt-in hard ban on suicide chips (default: soft, _futile_pens)
+        a = self._with_w(self._choose_action, g, p, actions)
+        if not self.simulating and len(actions) > 1:
+            a = self._follow_support_plan(g, p, actions) or a
+            if "no_order" not in self.feat:
+                # an action that banishes more after a challenge (To Wither a Flower): challenge first
+                from .sanity import challenge_first
+                a = challenge_first(g, p, a, actions) or a
+        return a
 
     def _choose_action(self, g, p, actions):
         inks = [a for a in actions if a[0] == "ink"]
@@ -848,10 +906,11 @@ class GreedyPolicy:
                     return self.choose_action(g, p, rest)
             elif len(keep) < len(inks):
                 inks = keep
-        keep_value = self.keep_values(g, p, hand, ink_now)
+        keep_value = self.keep_values(g, p, hand, ink_now, v2=True)
         hide = getattr(self, "hide_info", 0.0)
         cv = W.get("card_values", 0.0)
-        if (hide or cv or W.get("planner")) and not self.simulating:
+        vn = W.get("ink_vnet", 0.0) if "ink_v2" in self.feat else 0.0
+        if (hide or cv or vn or W.get("planner")) and not self.simulating:
             # P6: inking reveals the card; P11: matchup value of the card; P14: combo pieces we are assembling
             extra = {}
             if cv:
@@ -861,6 +920,16 @@ class GreedyPolicy:
             if hide:
                 for a in inks:
                     extra[a] = extra.get(a, 0.0) + hide * info_cost(g, p, a)
+            if vn and len(inks) > 1:
+                # value net (human-trained baseline, results/baseline/value.json): how much our chance to win drops
+                # when this card leaves the hand for the inkwell, on the same scale as learned_blend (10 x logit)
+                from .nets import load as load_net
+                net = load_net(_net_path(W.get("ink_vnet_file", "results/baseline/value.json")))
+                z0 = net.logit(g, p)
+                for a in inks:
+                    h = g.clone()
+                    h.move(a[1], "inkwell")
+                    extra[a] = extra.get(a, 0.0) + vn * 10.0 * (z0 - net.logit(h, p))
             if W.get("planner"):
                 from .planner import keep_bonus
                 for a in inks:
@@ -869,8 +938,11 @@ class GreedyPolicy:
         return min(inks, key=lambda a: keep_value(a[1]))
 
 
-    def keep_values(self, g, p, hand, ink_now):
-        """How much we want to keep each card in hand (lowest = best to ink or discard)."""
+    def keep_values(self, g, p, hand, ink_now, v2=False):
+        """How much we want to keep each card in hand (lowest = best to ink or discard).
+        v2: with the ink_v2 feature, value actions, songs and items like a card of their cost and keep combo pieces
+        next to their partners (used for ink and discard choices)."""
+        v2 = v2 and "ink_v2" in self.feat
         D = lambda u: g.c(u).d
         # plan a curve for the next turns: for ink levels ink_now+1 .. ink_now+4, the best card
         # that costs exactly that (or shift into what we have) is "needed"
@@ -881,11 +953,20 @@ class GreedyPolicy:
                      (D(u).shift and D(u).shift == level))]
             if cands:
                 needed.add(max(cands, key=lambda u: char_value_static(D(u))))
+        if "keep_play" in self.feat and not any(D(u).cost <= ink_now + 1 for u in needed):
+            # the curve plan above only counts cards costing exactly 1, 2, 3, 4 more than our ink, so a cheaper
+            # character we could play this turn looked spare and got inked (e.g. turn 3 with 2 ink: ink the 1-drop,
+            # play nothing). Keep the best character castable this turn when nothing else is planned for it.
+            now = [u for u in hand if u not in needed and D(u).type == "character" and D(u).cost <= ink_now + 1]
+            if now and len(hand) >= 2:
+                needed.add(max(now, key=lambda u: (D(u).cost, char_value_static(D(u)))))
 
         def keep_value(u):
             d = D(u)
-            v = char_value_static(d)
-            if d.song and "song_ink" in self.feat:
+            v = ink_card_value(d) if v2 else char_value_static(d)
+            if v2 and not (W.get("er_plan") and W.get("er_seat") == p):   # the Leviathan plan has its own keep_bonus
+                v += combo_keep_bonus(g, p, u, hand) * W.get("combo_ink_w", 1.0)
+            elif d.song and "song_ink" in self.feat:
                 v = 2.4 + 0.3 * d.cost   # songs are usually played for free by a singer
             if u in needed:
                 v += 4
@@ -895,7 +976,7 @@ class GreedyPolicy:
                 # a card we can't cast for several turns is worth less than a play for this turn or the next
                 # (songs are often sung for free, so only count their ink cost for big songs)
                 ink_after = ink_now + 1
-                if not (d.song and d.cost <= 4):
+                if not (d.song and (d.cost <= 4 or (v2 and d.sing_together))):   # v2: Sing Together songs too
                     v -= W.get("ink_far", 0.8) * min(6, max(0, d.cost - ink_after - 1))
                 dup = sum(1 for h in hand if D(h).id == d.id)
                 v -= 0.6 * (dup - 1)
@@ -984,9 +1065,29 @@ class GreedyPolicy:
             return min(options, key=lambda u: g.c(u).damage)
         if kind == "discard_from_opponent":
             return max(options, key=lambda u: g.c(u).d.cost)
+        if kind == "dino_banish":
+            # Retro Evolution Device: the biggest upgrade we can get (Olaf -> Leviathan, Milo -> Phillip), giving up
+            # the least for it (the rule the effect itself used to apply)
+            pairs = [x for x in info.get("pairs") or () if x[0] in options]
+            if pairs:
+                return max(pairs, key=lambda x: (char_value_static(g.c(x[1]).d) - char_value(g, x[0]),
+                                                 g.c(x[1]).d.cost))[0]
+            return min(options, key=lambda u: char_value(g, u))
+        if kind == "dino_play":
+            return max(options, key=lambda u: (char_value_static(g.c(u).d), g.c(u).d.cost))
+        if kind == "cauldron":
+            # Taran - Magically Armed: the opponent's discard (their recursion fuel), biggest characters first
+            theirs = [u for u in options if g.c(u).owner == o]
+            if not theirs:
+                return None
+            chars = [u for u in theirs if g.c(u).d.type == "character"]
+            return max(chars or theirs, key=lambda u: g.c(u).d.cost)
         if kind == "discard_own" and "choice_v2" in self.feat:
             hand = g.players[p].hand
-            kv = self.keep_values(g, p, list(hand), len(g.players[p].inkwell))
+            # ink_v2 values (actions and songs worth a card of their cost, combo pieces kept with their partners),
+            # except for the Leviathan plan, which wants actions in the discard (leviathan.discard_bonus)
+            er = W.get("er_plan") and W.get("er_seat") == p
+            kv = self.keep_values(g, p, list(hand), len(g.players[p].inkwell), v2=not er)
             circle = any(g.c(u).def_id == CIRCLE for u in hand)
 
             def disc_val(u):
@@ -1234,9 +1335,35 @@ class GreedyPolicy:
         for t in sorted(cands, key=lambda u: -char_value(g, u)):
             h = g.clone()
             h.c(t).tmp["str"] = h.c(t).tmp.get("str", 0) + amount
-            if self._can_banish_this_turn(h, p, t):
+            line = self._can_banish_this_turn(h, p, t)
+            if line:
+                if not self.simulating:
+                    # commit to the line that justified the buff (2026-12-09 sim: Support went on an opposing
+                    # Aladdin for Judy Always Vigilant, then the search played other cards and never banished it)
+                    self._support_plan = {"turn": g.turn, "p": p, "target": t, "line": list(line)}
                 return t
         return None
+
+    def _follow_support_plan(self, g, p, actions):
+        """The next step of the committed Support-for-removal line, or None (and drop the plan) once the target
+        is gone, the turn is over or a step is no longer legal."""
+        plan = getattr(self, "_support_plan", None)
+        if not plan:
+            return None
+        t = plan["target"]
+        if plan["turn"] != g.turn or plan["p"] != p or not plan["line"] or g.c(t).zone != "play" \
+                or g.strength(t) < STRENGTH_REMOVAL_MIN:
+            self._support_plan = None
+            return None
+        step = plan["line"].pop(0)
+        if step[0] == "ink":
+            inks = [a for a in actions if a[0] == "ink"]
+            nxt = step if step in inks else (min(inks, key=lambda a: g.c(a[1]).d.cost) if inks else None)
+        else:
+            nxt = step if step in actions else None
+        if nxt is None:
+            self._support_plan = None
+        return nxt
 
     def _can_banish_this_turn(self, h, p, t, depth=3):
         """Short search over our remaining plays this turn (ink a card, a cheap character to switch
@@ -1245,13 +1372,14 @@ class GreedyPolicy:
         prev, prev_s = self.simulating, self.simulating_support
         self.simulating = self.simulating_support = True
         try:
-            return self._banish_dfs(h, p, t, depth)
+            return self._banish_dfs(h, p, t, depth)   # the line (a list of actions), or None
         finally:
             self.simulating, self.simulating_support = prev, prev_s
 
     def _banish_dfs(self, h, p, t, depth):
+        """The actions (at most depth) that banish t this turn, or None."""
         if depth == 0 or h.ended:
-            return False
+            return None
         acts, inked = [], False
         for a in h.legal_actions():
             if a[0] == "ink":
@@ -1268,12 +1396,13 @@ class GreedyPolicy:
             try:
                 k.do(a)
             except GameOver:
-                return False
+                return None
             if t not in k.chars(k.opp(p)):
-                return True
-            if self._banish_dfs(k, p, t, depth - 1):
-                return True
-        return False
+                return [a]
+            rest = self._banish_dfs(k, p, t, depth - 1)
+            if rest:
+                return [a] + rest
+        return None
 
 
 # cards whose effect banishes a chosen character with this much strength or more
@@ -1550,7 +1679,7 @@ class HumanPolicy(GreedyPolicy):
     step. Inking and mulligans are GreedyPolicy's (which use the human ink model). temp > 0 samples from
     P_human ** (1 / temp) instead of taking the top move, for varied self-play games.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
-    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy2.json", temp=0.0, **kw):
+    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, **kw):
         super().__init__(seed, w, feat)
         self.net_file = _net_path(net_file)
         self.temp = temp
@@ -1710,7 +1839,7 @@ class LookaheadPolicy(GreedyPolicy):
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
-                 futile_pen=3.0, er_plan=True, human_prior=2.0, human_policy="data/human_policy2.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
+                 futile_pen=3.0, er_plan=True, human_prior=2.0, human_policy="data/human_policy3.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
                  roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
         super().__init__(seed, w, feat)
         # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
@@ -1813,7 +1942,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.lethal_defense = lethal_defense   # opponent can quest to 20 next turn: challenge them below it first (default on, 2026-12-08)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
         # lorcana/combat.py soft combat preferences (default since 2026-12-08: 54.2% +/- 2.4 vs without, 400
         # paired games); combat={} turns them off
-        self.combat = {"q_risk": 1.0, "chip": 0.5, "clean": 0.5} if combat is None else combat
+        self.combat = {"q_risk": 1.0, "chip": 0.5, "clean": 0.5, "q_end": True} if combat is None else combat
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
         self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model (Bayesian hand read; default 2026-12-08)
@@ -2236,6 +2365,7 @@ class LookaheadPolicy(GreedyPolicy):
             h.policies[p] = mine
         prev = self.simulating
         self.simulating = True
+        q_charge = 0.0
         try:
             if self._no_ink == (id(g.players[p]), g.turn):
                 h.players[p].inked = True     # we chose not to ink this turn: the rest of the turn doesn't either
@@ -2250,6 +2380,10 @@ class LookaheadPolicy(GreedyPolicy):
                     if nxt[0] == "end":
                         break
                     h.do(nxt)
+            if a[0] == "quest" and self.combat and self.combat.get("q_end") and self.combat.get("q_risk"):
+                # quest risk judged where our turn ends in this rollout, not right after the quest
+                from .combat import quest_risk
+                q_charge = quest_risk(h, p, a[1], self.combat)
             h.end_turn()
             h.policies[p] = greedy
             h.take_turn()   # opponent's full turn
@@ -2265,6 +2399,8 @@ class LookaheadPolicy(GreedyPolicy):
                 if h.can_ready(u):
                     h.c(u).exerted = False
         v = evaluate(h, p, mover=h.active if self.turn_aware else None)
+        if q_charge and -1e5 < v < 1e5:
+            v += q_charge
         if z is not None and -1e5 < v < 1e5:
             # AlphaGo's mix, in chance-to-win space, then back to evaluation units (inverse of win_prob)
             T = self._wp or 25.0

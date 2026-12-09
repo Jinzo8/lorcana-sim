@@ -405,6 +405,27 @@ and rollouts. Fast Megatron playouts (`roll_n` 4, 3 more turns): 46.9% ± 3.5; O
 turns (`roll_pol: "greedy"`, `roll_turns` 2): 48.3% ± 3.4. Both SPRT-rejected over 288 paired games: the limit is
 the leaf value, not the horizon. Retest with a value net as the leaf. Details: [results/alphago/FINDINGS.md](results/alphago/FINDINGS.md).
 
+## AI audit (2026-12-09): two fixes and a plan
+
+Findings and the proposed plan: https://claude.ai/artifact/JNifypH1EJbVNFkNmMPKAr. Fixes on by default:
+
+- `keep_play` (inking): the curve plan only protected cards costing exactly 1 to 4 more than current ink, so a cheaper
+  character we could play this turn got inked (23 of 630 logged self-play turns inked a playable character and left
+  that ink unspent). Now the best character castable this turn is kept when nothing else is planned for it.
+  52.0% ± 2.3 vs without (400 paired games, `results/audit-2026-12-09/`). Off: `feat: ["no_keep_play"]`. Test: `tests/test_keep_play.py`.
+- Lethal defense (`lorcana/hardrules.py`) now plays the opponent's quest turn out on a copy (`sim_threat`) when the
+  plain lore sum is within 4 of 20, so end-of-turn and quest triggers count (Elinor - Renowned Diplomat's +1 lore
+  made a "safe" 19 into 20). Test: `tests/test_hardrules.py`.
+- `tests/test_exam.py`: positions with a known right answer. The first (quest with Mickey Mouse - Expedition Leader
+  before the others) is a known Optimus failure, marked xfail.
+- Quest risk judged at the end of the turn (`combat: {"q_end": true}`, default): `combat.py` charged a quester
+  for being exposed right after its quest, so it couldn't see later plays that disarm the attacker (Mickey Mouse -
+  Expedition Leader quests first, then each other quest gives -2 strength). The charge is now taken where each
+  rollout's turn ends. 49.5% ± 1.4 vs the old charge (400 paired games): no loss, fixes a visible misplay.
+- Human-play prior at half weight: with the v1 human net, `human_prior` 1.0 scored 51.5% ± 2.8 vs 2.0 (400 paired
+  games) and fixed the Mickey line. Main has since moved to the v2 net with `human_cap` 1.0 at `human_prior` 2.0,
+  which still flips the Mickey line (`tests/test_exam.py`, xfail), so 2.0 stays the default: 1.0 on the v2 net scored 49.2% ± 2.0 (400 paired games), no gain.
+
 ## Human move model v2 (2026-12-09)
 
 `lorcana/humannet.py` (fit: `tools/human_policy2.py`): a small numpy net over 37 move features (cost and ink left,
@@ -420,3 +441,23 @@ positions, with no loss of strength (50.7% ± 2.6 over 720 paired games vs the v
 (`--qmix`), playout cap randomization (`--full-iters`, `--full-frac`), root noise (`--dirichlet`), a sequential gate
 (`--gate-sprt 0,3`) and Optimus as the benchmark (`--bench-vs optimus`). Runs 1-2 are unchanged. Plan, offline check
 and the run 3 command: [results/az-run3/PLAN.md](results/az-run3/PLAN.md).
+
+## Actions, songs and combo pieces (2026-12-09, default on)
+
+When choosing what to ink or discard, the AI valued every action, song and item at 1 + 0.3 x cost against about
+1.6 + 1.0 x cost for a character, so removal, card draw, songs and combo pieces went into the inkwell first. Now
+(`ink_v2` in `lorcana/ai.py`): non-characters are valued like a character of their cost; combo pieces get a soft
+bonus while a partner is in hand or play, split across copies (never a ban); the human-trained value net
+(`results/baseline/value.json`, weight `ink_vnet`) scores each ink; Sing Together songs aren't priced as hard casts. Same 144 deals: Circle of
+Life inked 35 → 13 times and cast 25 → 40; Strength of a Raging Fire inked 9 → 2. Head-to-head vs the old AI: 49.7% ± 2.6 over 576 paired games (same strength, better card use).
+`python tools/card_fate.py CONFIG` counts what happens to each card. Details: [results/action-ink/FINDINGS.md](results/action-ink/FINDINGS.md).
+Old AI: `{"kw": {"feat": ["no_ink_v2"]}}`.
+
+## Megatron vs Optimus review fixes (2026-12-09, default on)
+
+32 logged games with the rules audit found no rules violations and five logic flaws, now fixed: challenge before a
+sweeper it sets up (To Wither a Flower; both AIs, `sanity.challenge_first`), Optimus plays out the banish its
+Support-on-an-opponent was for, Retro Evolution Device and Taran's WEAKEN THE CAULDRON choices are the player's, and
+Megatron only shuffles away with Chernabog when the opponent can't replay something better. Details, logs before and
+after: [results/mvo-2026-12-09/FINDINGS.md](results/mvo-2026-12-09/FINDINGS.md). Not yet measured head to head.
+

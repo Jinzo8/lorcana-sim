@@ -8,7 +8,8 @@ from tests.test_core_cards import make_game, find
 
 
 def test_every_core_card_works():
-    statuses = {card_status(d.id)[0] for d in {id(d): d for d in CARDS.values()}.values()}
+    from lorcana.cards import LEGACY   # sets 1-8 cards for old replays only, not Core
+    statuses = {card_status(d.id)[0] for d in {id(d): d for d in CARDS.values()}.values() if d.id not in LEGACY}
     assert statuses <= {"hand-written", "full", "vanilla"}
 
 

@@ -176,8 +176,19 @@ def raw_rows(g, p, actions, gains):
     return list(E.dense(g, p)), rows
 
 
+def rating_ctx(rating):
+    """The two rating inputs: (rating - 1600) / 300 and 1, or 0 and 0 when the rating isn't known."""
+    if not isinstance(rating, (int, float)):
+        return [0.0, 0.0]
+    return [(rating - 1600.0) / 300.0, 1.0]
+
+
 class HumanNet:
-    def __init__(self, vocab_ids, n_dense=E.N_DENSE, hidden=32, seed=0, no_gain=False):
+    def __init__(self, vocab_ids, n_dense=E.N_DENSE, hidden=32, seed=0, no_gain=False, rating_input=False):
+        # rating_input: two extra position inputs, the mover's rating and "rating known" (rating_ctx); at play time
+        # the net imitates a player of self.rating (default 2000, a strong player)
+        self.rating_input, self.rating = rating_input, 2000.0
+        n_dense = n_dense + (2 if rating_input else 0)
         self.no_gain = no_gain   # True: trained without the greedy-gain features; scores() ignores gains
         self.vocab_ids = list(vocab_ids)
         self.vmap = {c: i + 1 for i, c in enumerate(self.vocab_ids)}
@@ -306,12 +317,15 @@ class HumanNet:
     # ---- play time
     def scores(self, g, p, actions, gains=None):
         dense, rows = raw_rows(g, p, actions, None if self.no_gain else gains)
+        if self.rating_input:
+            dense = dense + rating_ctx(self.rating)
         X, seg, kk, cc, tt, Phi = self.batch([(dense, rows, 0)])
         z, _ = self._forward(X, seg, kk, cc, tt, Phi)
         return z
 
     def to_json(self):
-        return {"kind": "human2", "no_gain": self.no_gain, "vocab": self.vocab_ids, "hidden": self.hidden, "phi": PHI,
+        return {"kind": "human2", "no_gain": self.no_gain, "rating_input": self.rating_input, "rating": self.rating,
+                "vocab": self.vocab_ids, "hidden": self.hidden, "phi": PHI,
                 "mean": self.mean.tolist(), "std": self.std.tolist(), "pmean": self.pmean.tolist(),
                 "pstd": self.pstd.tolist(), "P": {k: v.tolist() for k, v in self.P.items()}}
 
@@ -322,6 +336,7 @@ class HumanNet:
         net.vmap = {c: i + 1 for i, c in enumerate(net.vocab_ids)}
         net.hidden = d["hidden"]
         net.no_gain = d.get("no_gain", False)
+        net.rating_input, net.rating = d.get("rating_input", False), d.get("rating", 2000.0)
         net.n_dense = len(d["mean"])
         for k in ("mean", "std", "pmean", "pstd"):
             setattr(net, k, np.asarray(d[k], dtype=float))

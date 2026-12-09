@@ -92,7 +92,8 @@ def load_rows(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="data/human")
-    ap.add_argument("--queue", default="S14")
+    ap.add_argument("--queue", default="S14", help="formats to featurize and train on ('' = every game)")
+    ap.add_argument("--eval-queue", default="S14", help="formats the validation and held-out scores use")
     ap.add_argument("--rows", default=None)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
@@ -104,15 +105,30 @@ def main():
     ap.add_argument("--v1", action="store_true", help="also refit the v1 net on the same rows for comparison")
     ap.add_argument("--no-gain", action="store_true",
                     help="zero the greedy-gain features (a rules-only net that search AIs without ai.py's evaluation can use)")
+    ap.add_argument("--rating-input", action="store_true", help="give the net the mover's rating as an input")
+    ap.add_argument("--min-rating", type=float, default=None, help="train only on moves by players rated at least this")
+    ap.add_argument("--eval-min-rating", type=float, default=None,
+                    help="validation and held-out scores only on moves by players rated at least this")
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
     import numpy as np
     from lorcana.humannet import HumanNet
     rows = load_rows(args)
-    te = [r for r in rows if held_out(r[0])]
+    qof, rof = {}, {}   # game -> format, game -> rating of the player whose moves we have (the replay owner)
+    with open(os.path.join(args.data, "games.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            g = json.loads(line)
+            qof[g["game_id"]] = g.get("queue")
+            rof[g["game_id"]] = next((pl.get("rating") for pl in g["players"] if pl.get("me")), None)
+    def rated(gid, lo):
+        r = rof.get(gid)
+        return lo is None or (isinstance(r, (int, float)) and r >= lo)
+    ev = lambda gid: queue_ok(qof.get(gid), args.eval_queue) and rated(gid, args.eval_min_rating)
+    rows = [r for r in rows if queue_ok(qof.get(r[0]), args.queue)]   # a cached rows file may hold more formats
+    te = [r for r in rows if held_out(r[0]) and ev(r[0])]
     # epochs are picked on a separate 10% of games, so the held-out score is untouched by training choices
-    va = [r for r in rows if held_out(r[0], 0.2) and not held_out(r[0])]
-    tr = [r for r in rows if not held_out(r[0], 0.2)]
+    va = [r for r in rows if held_out(r[0], 0.2) and not held_out(r[0]) and ev(r[0])]
+    tr = [r for r in rows if not held_out(r[0], 0.2) and rated(r[0], args.min_rating)]
     print(f"{len(rows)} positions: {len(tr)} train, {len(va)} validation, {len(te)} held out", file=sys.stderr)
     res = {"positions": len(rows), "train": len(tr), "validation": len(va), "held_out": len(te),
            "avg_moves": round(sum(len(r[2][1]) for r in rows) / max(1, len(rows)), 1)}
@@ -132,19 +148,22 @@ def main():
         def strip(v2):
             return v2[0], [(k, c, t, [0.0] * 4 + list(phi[4:])) for k, c, t, phi in v2[1]]
         rows = [(r[0], r[1], strip(r[2]), r[3], r[4]) for r in rows]
-        tr = [r for r in rows if not held_out(r[0], 0.2)]
-        va = [r for r in rows if held_out(r[0], 0.2) and not held_out(r[0])]
+        tr = [r for r in rows if not held_out(r[0], 0.2) and rated(r[0], args.min_rating)]
+        va = [r for r in rows if held_out(r[0], 0.2) and not held_out(r[0]) and ev(r[0])]
         te = [r for r in rows if held_out(r[0])]
         res["no_gain"] = True
     cnt = Counter(c for r in tr for _, c, t, _ in r[2][1] for c in (c, t) if c)
     vocab = sorted(c for c, n in cnt.items() if n >= args.min_count)
-    net = HumanNet(vocab, hidden=args.hidden, no_gain=args.no_gain)
-    dtr = [(r[2][0], r[2][1], r[3]) for r in tr]
-    dte = [(r[2][0], r[2][1], r[3]) for r in te]
-    dva = [(r[2][0], r[2][1], r[3]) for r in va]
+    net = HumanNet(vocab, hidden=args.hidden, no_gain=args.no_gain, rating_input=args.rating_input)
+    from lorcana.humannet import rating_ctx
+    ctx = (lambda gid: rating_ctx(rof.get(gid))) if args.rating_input else (lambda gid: [])
+    dtr = [(r[2][0] + ctx(r[0]), r[2][1], r[3]) for r in tr]
+    dte = [(r[2][0] + ctx(r[0]), r[2][1], r[3]) for r in te]
+    dva = [(r[2][0] + ctx(r[0]), r[2][1], r[3]) for r in va]
     net.fit(dtr, epochs=args.epochs, lr=args.lr, l2=args.l2, val=dva, log=lambda m: print(m, file=sys.stderr))
     res.update({"v2_top1": round(net.topk(dte, 1), 3), "v2_top3": round(net.topk(dte, 3), 3),
-                "v2_nll": round(net.nll(dte), 3), "vocab": len(vocab), "hidden": args.hidden})
+                "v2_nll": round(net.nll(dte), 3), "vocab": len(vocab), "hidden": args.hidden,
+                "rating_input": args.rating_input, "min_rating": args.min_rating, "eval_min_rating": args.eval_min_rating})
     by = {}
     zs = net._logits_all(dte)
     for (gid, a, b, t, turn), z in zip(te, zs):

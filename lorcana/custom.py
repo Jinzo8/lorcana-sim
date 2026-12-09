@@ -76,42 +76,57 @@ def _filing_system(g, src, p, ctx):
 
 # ---------------------------------------------------------------- Retro Evolution Device
 def _dino_options(g, p):
-    """(banished, upgrade) pairs: a character of ours and a character in hand costing up to 2 more."""
+    """(banished, played) pairs: a character of ours and a character in hand costing up to 2 more. Same-cost or
+    cheaper characters count too (the card says "up to 2 more"): e.g. an exerted Taran into a fresh Hades for
+    its WHAT D'YA SAY?, or Hades into a Rush Taran."""
     pl = g.players[p]
     hand = [h for h in pl.hand if g.cr(h).d.type == "character"]
     return [(u, h) for u in g.chars(p) for h in hand if g.cr(h).d.cost <= g.cr(u).d.cost + 2]
 
 
 def _dino_can(g, src):
-    # Legal with no upgrade in hand too (it banishes and plays nothing), but that only throws a character
+    # Legal with no character in hand too (it banishes and plays nothing), but that only throws a character
     # away, so neither AI is offered it (logs: both AIs banished Tod / Roller Bob / Phillip for nothing).
     return bool(_dino_options(g, g.cr(src).owner))
 
 
 def _turn_into_dinosaur(g, src, p, ctx):
+    """The player chooses which character to banish ("dino_banish": only ones with something to play) and which
+    character to play ("dino_play"). Both used to be fixed inside the effect, so neither AI could pick a line."""
     opts = _dino_options(g, p)
     if not opts:
         return
-    from .ai import char_value, char_value_static
-    # the biggest upgrade we can get (Olaf -> Leviathan, Milo -> Phillip), giving up the least for it
-    u, up = max(opts, key=lambda x: (char_value_static(g.cr(x[1]).d) - char_value(g, x[0]),
-                                     g.cr(x[1]).d.cost))
+    banishable = list(dict.fromkeys(u for u, _ in opts))
+    u = g.ask(p, "dino_banish", banishable, allow_none=False, pairs=opts)
+    if u not in banishable:
+        u = banishable[0]
+    cost = g.cr(u).d.cost
     g.banish(u)
-    if g.cr(up).zone == "hand":
-        g.play_for_free(p, up)
+    hand = [h for h in g.players[p].hand if g.cr(h).d.type == "character" and g.cr(h).d.cost <= cost + 2]
+    if not hand:
+        return
+    up = g.ask(p, "dino_play", hand, allow_none=False, banished=u)
+    if up not in hand:
+        up = hand[0]
+    g.play_for_free(p, up)
 
 
 # ---------------------------------------------------------------- Taran - Magically Armed
 def _weaken_cauldron(g, src, p, ctx):
-    o = g.opp(p)
-    pool = g.players[o].discard
+    """Put up to 2 cards from chosen player's discard on the bottom of their deck: the first pick ("cauldron",
+    any card in either discard, or none) chooses the player; the second comes from the same discard."""
+    pool = g.players[0].discard + g.players[1].discard
+    owner = None
     for _ in range(2):
-        chars = [u for u in pool if g.cr(u).d.type == "character"]
-        pick = max(chars or pool, key=lambda u: g.cr(u).d.cost, default=None)
-        if pick is None:
+        opts = [u for u in pool if g.cr(u).zone == "discard" and (owner is None or g.cr(u).owner == owner)]
+        if not opts:
             return
+        pick = g.ask(p, "cauldron", opts, may=True)
+        if pick is None or pick not in opts:
+            return
+        owner = g.cr(pick).owner
         g.move(pick, "deck")
-        g.put_bottom(o, [pick])
+        g.put_bottom(owner, [pick])
 
 
 # ---------------------------------------------------------------- The Leviathan - Guardian of Atlantis

@@ -48,11 +48,13 @@ PRINCESS_AGGRO_WORLDS = (
     ["12-86"] * 4 + ["10-23"] * 3 + ["12-26"] * 4 + ["11-22"] * 2 + ["14-18"] * 3
 )
 
-# Worlds 2026 (Fanfinity, Dec 4) #6 Saddler_hs, Emerald/Ruby Leviathan tempo (same 60 as #14 TT_Cav0)
+# Worlds 2026 (Fanfinity, Dec 4) #6 Saddler_hs, Emerald/Ruby Leviathan tempo (same 60 as #14 TT_Cav0),
+# with 2 Piercing Attack + 1 Sabotage swapped for 3 To Wither a Flower (Hayden, 2026-12-09): the SKY (Worlds 3-2)
+# and Portugal Open top-3 lists both run 3, and it finishes characters Malicious, Mean, and Scary only damages.
 EMERALD_RUBY_WORLDS = (
     ["12-123"] * 1 + ["12-87"] * 2 + ["14-89"] * 3 + ["12-113"] * 3 + ["13-81"] * 4 + ["11-79"] * 1 +
     ["11-122"] * 4 + ["9-73"] * 3 + ["12-125"] * 4 + ["9-96"] * 4 + ["12-129"] * 4 + ["14-96"] * 4 +
-    ["13-102"] * 2 + ["11-94"] * 4 + ["10-97"] * 4 + ["12-96"] * 1 + ["12-95"] * 2 + ["14-132"] * 2 +
+    ["13-101"] * 3 + ["11-94"] * 4 + ["10-97"] * 4 + ["12-95"] * 2 + ["14-132"] * 2 +
     ["11-100"] * 4 + ["14-133"] * 4
 )
 
@@ -75,7 +77,16 @@ EMERALD_RUBY_PORTUGAL = (
     ["12-129"] * 4 + ["14-132"] * 4 + ["11-100"] * 4 + ["14-133"] * 4
 )
 
-EXTRA_DECKS = {"emerald-ruby-portugal": EMERALD_RUBY_PORTUGAL}
+# Worlds 2026 (Fanfinity, Dec 4) #3 SKY, Emerald/Ruby Leviathan (Core 3-2, the best Emerald/Ruby record there;
+# decks/worlds-2026-core.md). Faster than the Saddler list: 4 White Rabbit, 2 Dangerous Plan, 4 Strange Things,
+# no Lyle / Roller Bob / Rivera Family Photo. White Rabbit 1.73x and Dangerous Plan 1.60x top-cut ratio in the
+# archetype (lorcanahunter.com, 30 days to 2026-12-09). Kept out of DECKS until it is tested.
+EMERALD_RUBY_SKY = (
+    ["11-89"] * 4 + ["14-89"] * 4 + ["13-81"] * 4 + ["12-124"] * 1 + ["11-122"] * 4 + ["9-73"] * 3 +
+    ["12-125"] * 4 + ["12-133"] * 2 + ["9-96"] * 4 + ["12-129"] * 4 + ["14-96"] * 4 + ["11-94"] * 4 +
+    ["10-97"] * 4 + ["12-95"] * 4 + ["13-101"] * 3 + ["11-100"] * 4 + ["14-133"] * 2 + ["14-135"] * 1
+)
+EXTRA_DECKS = {"emerald-ruby-portugal": EMERALD_RUBY_PORTUGAL, "emerald-ruby-sky": EMERALD_RUBY_SKY}
 
 # Rules-review decks (2026-12-09): 4 copies each of 15 cards seen in S14 human games that no deck above plays.
 # Not tuned to win; they exist so tools/review_games.py --set review exercises those cards. Kept out of DECKS.

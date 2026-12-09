@@ -161,15 +161,50 @@ def _removal(h, a):
         return False
 
 
-def lethal_defense(g, p, actions, budget=2000):
+def sim_threat(g, p):
+    """Lore the opponent of p reaches if, on their next turn, they quest with everything they have in play, played
+    out on a copy of the game: our end of turn, their start of turn (locations, start-of-turn triggers), every
+    quest with its triggers, and their end-of-turn triggers (e.g. Elinor - Renowned Diplomat's +1 lore). Cards
+    they would play are not counted, as in opp_threat. A win for them counts as WIN_LORE."""
+    o = g.opp(p)
+    h = _copy(g)
+    try:
+        if h.active == p:
+            h.end_turn()
+        h.begin_turn()
+        for _ in range(40):
+            nxt = _quests(h, h.legal_actions())
+            if not nxt:
+                break
+            h.do(nxt[0])
+            h.state_check()
+        h.end_turn()
+    except GameOver:
+        pass
+    if h.ended:
+        return WIN_LORE if h.winner == o else -1
+    return h.players[o].lore
+
+
+def threat(g, p, slack=4):
+    """opp_threat, made exact by sim_threat when it is close to WIN_LORE (the sum misses end-of-turn and quest
+    triggers that gain lore, and counts characters that can't quest)."""
+    n = opp_threat(g, p)
+    if n < WIN_LORE - slack:
+        return n
+    return sim_threat(g, p)
+
+
+def lethal_defense(g, p, actions, budget=2000, exact=True):
     """First move of the cheapest plan that keeps the opponent below 20 next turn, or None when no plan is needed
     (they can't reach 20, or we win first) or none works. A plan is a sequence of challenges and removal
     (action cards and songs that lower the threat). Among plans that work it keeps the most of our own questing
     lore in play and the most cards in hand, then leaves the opponent lowest: like a player, it answers lethal
     with as little as it needs rather than trading away everything for overkill."""
-    if opp_threat(g, p) < WIN_LORE:
-        return None
     if not any(a[0] == "challenge" or _removal(g, a) for a in actions):
+        return None
+    tf = threat if exact else opp_threat
+    if tf(g, p) < WIN_LORE:
         return None
     o = g.opp(p)
     nodes = [0]
@@ -183,7 +218,7 @@ def lethal_defense(g, p, actions, budget=2000):
 
     def dfs(h, first):
         nodes[0] += 1
-        threat = opp_threat(h, p) if not h.ended else (WIN_LORE if h.winner == o else -1)
+        threat = tf(h, p) if not h.ended else (WIN_LORE if h.winner == o else -1)
         mine = sum(max(0, _lore(h, u)) for u in h.chars(p) if not h.cr(u).exerted) if not h.ended else 0
         sc = (threat < WIN_LORE, mine, len(h.players[p].hand), -threat)
         if first is not None and threat < WIN_LORE and (best[0] is None or sc > best[0]):
