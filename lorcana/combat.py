@@ -32,10 +32,33 @@ class _Quiet:
         return ("end",)
 
 
+def quest_risk(h, p, u, w):
+    """The quest-risk charge for quester u in position h (our turn, after the quest). With w["q_end"] the look-ahead
+    calls this at the end of our turn in each rollout instead of right after the quest, so plays later in the turn
+    that disarm the attacker (Mickey Mouse - Expedition Leader's -2 strength, a removal spell, a challenge) count."""
+    from .ai import threatened
+    me = h.players[p]
+    if me.lore + sum(h.lore_value(x) for x in h.chars(p)) >= 20:
+        return 0.0   # exception: this quest puts us on lethal next turn, so losing the character is fine
+    if h.cr(u).zone == "play" and threatened(h, u):
+        lv = h.lore_value(u)
+        need = max(1, 20 - h.players[p].lore)
+        turns = min(3.0, need / max(1.0, sum(h.lore_value(x) for x in h.chars(p))))
+        pen = w["q_risk"] * lv * turns
+        if w.get("q_race", True):
+            # behind on the race clock the character is worth less than the lore: fade the charge as the
+            # opponent's turns to 20 drop below ours (full while they are no faster than us)
+            from .ai import turns_to_win
+            t_me, t_op = turns_to_win(h, p), turns_to_win(h, 1 - p)
+            if t_op < t_me:
+                pen *= max(0.0, (t_op - 1.0) / max(1e-6, t_me - 1.0))
+        return -pen
+    return 0.0
+
+
 def adjust(g, p, a, w):
     k = a[0]
-    if k == "quest" and w.get("q_risk"):
-        from .ai import threatened
+    if k == "quest" and w.get("q_risk") and not w.get("q_end"):
         u = a[1]
         h = g.clone()
         h.policies = [_Quiet(), _Quiet()]
@@ -43,23 +66,7 @@ def adjust(g, p, a, w):
             h.do(a)
         except GameOver:
             return 0.0
-        me = h.players[p]
-        if me.lore + sum(h.lore_value(x) for x in h.chars(p)) >= 20:
-            return 0.0   # exception: this quest puts us on lethal next turn, so losing the character is fine
-        if h.cr(u).zone == "play" and threatened(h, u):
-            lv = h.lore_value(u)
-            need = max(1, 20 - h.players[p].lore)
-            turns = min(3.0, need / max(1.0, sum(h.lore_value(x) for x in h.chars(p))))
-            pen = w["q_risk"] * lv * turns
-            if w.get("q_race", True):
-                # behind on the race clock the character is worth less than the lore: fade the charge as the
-                # opponent's turns to 20 drop below ours (full while they are no faster than us)
-                from .ai import turns_to_win
-                t_me, t_op = turns_to_win(g, p), turns_to_win(g, 1 - p)
-                if t_op < t_me:
-                    pen *= max(0.0, (t_op - 1.0) / max(1e-6, t_me - 1.0))
-            return -pen
-        return 0.0
+        return quest_risk(h, p, u, w)
     if k == "challenge" and (w.get("chip") or w.get("clean")):
         att, dfn = a[1], a[2]
         if g.cr(dfn).d.type != "character":

@@ -127,3 +127,16 @@ def test_review_position_g036(ai):
         g = g036_t19()
         play_turn(g, AIS[ai](s))
         assert g.ended and g.winner == 0, s
+
+
+def test_lethal_defense_counts_end_of_turn_lore():
+    """Elinor - Renowned Diplomat gains 1 lore at the end of a turn with 3+ exerted characters: 16 + 3 quests + 1 = 20.
+    The plain sum (19) said no defense was needed (seen in a logged game, 2026-12-09)."""
+    from lorcana.hardrules import sim_threat
+    g = make_game(p0_play=[FANG], p1_play=["12-86", HIGGINS, POOCH], ink=(5, 0))
+    g.players[0].lore, g.players[1].lore = 5, 16
+    for u in g.chars(1):
+        g.cards[u].exerted = True
+    assert opp_threat(g, 0) == 19 and sim_threat(g, 0) == 20
+    a = lethal_defense(g, 0, g.legal_actions())
+    assert a is not None and a[0] == "challenge"

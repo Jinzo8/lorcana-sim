@@ -709,7 +709,7 @@ class GreedyPolicy:
     #   ink_v2   value actions, songs and items like a card of their cost (not 1 + 0.3 x cost), keep combo pieces
     #            next to their partners (soft bonus, split across copies), add the value net's view of each ink
     #            (w["ink_vnet"]), and use the same values for Tod / Strike a Good Match discards (results/action-ink/)
-    DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "ink_v2")
+    DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "ink_v2", "keep_play")
 
     def __init__(self, seed=None, w=None, feat=()):
         feat = (set(self.ALL_FEATURES) if feat == "all" else
@@ -944,6 +944,13 @@ class GreedyPolicy:
                      (D(u).shift and D(u).shift == level))]
             if cands:
                 needed.add(max(cands, key=lambda u: char_value_static(D(u))))
+        if "keep_play" in self.feat and not any(D(u).cost <= ink_now + 1 for u in needed):
+            # the curve plan above only counts cards costing exactly 1, 2, 3, 4 more than our ink, so a cheaper
+            # character we could play this turn looked spare and got inked (e.g. turn 3 with 2 ink: ink the 1-drop,
+            # play nothing). Keep the best character castable this turn when nothing else is planned for it.
+            now = [u for u in hand if u not in needed and D(u).type == "character" and D(u).cost <= ink_now + 1]
+            if now and len(hand) >= 2:
+                needed.add(max(now, key=lambda u: (D(u).cost, char_value_static(D(u)))))
 
         def keep_value(u):
             d = D(u)
@@ -1880,7 +1887,7 @@ class LookaheadPolicy(GreedyPolicy):
         self.lethal_defense = lethal_defense   # opponent can quest to 20 next turn: challenge them below it first (default on, 2026-12-08)   # action kinds always looked ahead on, like all_challenges (e.g. shift, sing)
         # lorcana/combat.py soft combat preferences (default since 2026-12-08: 54.2% +/- 2.4 vs without, 400
         # paired games); combat={} turns them off
-        self.combat = {"q_risk": 1.0, "chip": 0.5, "clean": 0.5} if combat is None else combat
+        self.combat = {"q_risk": 1.0, "chip": 0.5, "clean": 0.5, "q_end": True} if combat is None else combat
         self.endgame = endgame              # samples per candidate once either player is near 20 lore
         self.endgame_lore = endgame_lore
         self.opp_model = opp_model          # sample the opponent's hidden hand from determinize_model (Bayesian hand read; default 2026-12-08)
@@ -2290,6 +2297,7 @@ class LookaheadPolicy(GreedyPolicy):
             h.policies[p] = mine
         prev = self.simulating
         self.simulating = True
+        q_charge = 0.0
         try:
             if self._no_ink == (id(g.players[p]), g.turn):
                 h.players[p].inked = True     # we chose not to ink this turn: the rest of the turn doesn't either
@@ -2304,6 +2312,10 @@ class LookaheadPolicy(GreedyPolicy):
                     if nxt[0] == "end":
                         break
                     h.do(nxt)
+            if a[0] == "quest" and self.combat and self.combat.get("q_end") and self.combat.get("q_risk"):
+                # quest risk judged where our turn ends in this rollout, not right after the quest
+                from .combat import quest_risk
+                q_charge = quest_risk(h, p, a[1], self.combat)
             h.end_turn()
             h.policies[p] = greedy
             h.take_turn()   # opponent's full turn
@@ -2319,6 +2331,8 @@ class LookaheadPolicy(GreedyPolicy):
                 if h.can_ready(u):
                     h.c(u).exerted = False
         v = evaluate(h, p, mover=h.active if self.turn_aware else None)
+        if q_charge and -1e5 < v < 1e5:
+            v += q_charge
         if z is not None and -1e5 < v < 1e5:
             # AlphaGo's mix, in chance-to-win space, then back to evaluation units (inverse of win_prob)
             T = self._wp or 25.0
