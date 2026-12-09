@@ -51,3 +51,20 @@ Quest share = quests / (quests + challenges). "Off by" is the average relative g
   vs the whole Set 14 ladder), part may be that people hold cards back. Real games also include concessions, which
   shortens them.
 - MATT's lean works (most quests, 0.83) but he is no stronger than MOOO; the bias is a style, not an edge.
+
+## League 2: 504 games, the four bots only (2026-12-09)
+
+`python tools/bot_league.py --games 84 --seed 9000 --out results/bots/league-504.jsonl` (full output: `league-504.md`).
+84 games per pairing on fresh seeds, so each pairing is about ±11 points at 95%.
+
+| | CODY | MOOO | MATT | ZACH | Overall |
+| --- | --- | --- | --- | --- | --- |
+| CODY | | 45% | 40% | 11% | 32.1% |
+| MOOO | 55% | | 51% | 19% | 41.7% |
+| MATT | 60% | 49% | | 19% | 42.5% |
+| ZACH | 89% | 81% | 81% | | 83.7% |
+
+- Same ladder as league 1: ZACH far ahead, MOOO and MATT even (51/49), CODY last.
+- Going first won 262 of 504 (52.0%), within noise. No draws, stalls or crashes; games ran 8 to 36 player turns (mean 16.4).
+- Realism ranking moved: MOOO 9% off, CODY 13%, MATT 15%, ZACH 22%. CODY floated more ink this time (1.08 vs 0.86 for
+  real players), so with ~84 games per bot per opponent the habit gaps of a few points are noise.
