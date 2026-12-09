@@ -27,7 +27,7 @@ ARMS = {
 }
 DECKS_ALL = ["porfiry", "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds",
              "princess-aggro-worlds", "emerald-ruby-worlds", "emerald-amethyst-red"]
-OPP_KW = {"circle-of-life-worlds": {"w": {"race": 5.5}}}
+OPP_KW = {}   # same AI for every deck (match.py DECK_KW, results/deck-weights/README.md)
 
 
 def _kw(deck, arm=None):

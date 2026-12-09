@@ -639,6 +639,9 @@ class GreedyPolicy:
 
     # ---- main phase
     def choose_action(self, g, p, actions):
+        if not self.simulating:
+            # one hidden-information re-deal per decision, shared by every candidate (see _scoring_clone)
+            self._hide_seed = self.rng.random()
         if len(actions) > 1 and "no_sanity" not in self.feat:
             # never quest for 0 lore; outside search, never lose a character in a challenge for nothing
             from .sanity import prune
@@ -668,9 +671,23 @@ class GreedyPolicy:
                 sc = max(sc, self._score_combo(g, p, a, pay))
         return sc
 
+    def _scoring_clone(self, g, p):
+        """Copy of g for scoring one candidate move. At the top level (a real decision, not inside a rollout,
+        which is already re-dealt) the copy hides what p can't know: p's own deck order and the opponent's
+        unseen hand are re-dealt, and the copy gets its own rng, so a draw or "look at the top" move is judged on
+        cards p could draw, not the real next cards. Every candidate of one decision gets the same re-deal
+        (common random numbers). feat "peek_draws" restores the old behaviour."""
+        h = g.clone()
+        if not self.simulating and "peek_draws" not in self.feat:
+            from .mcts import rehide
+            r = random.Random(getattr(self, "_hide_seed", 0.0))
+            rehide(h, p, r, peek=True, read=False)
+            h.rng = random.Random(r.random())
+        return h
+
     def _score_combo(self, g, p, a, payoff=None):
         """Best score of `a` followed by one combo payoff action this turn."""
-        h = g.clone()
+        h = self._scoring_clone(g, p)
         h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
         prev = self.simulating
         self.simulating = True
@@ -695,7 +712,7 @@ class GreedyPolicy:
             self.simulating = prev
 
     def _score_single(self, g, p, a):
-        h = g.clone()
+        h = self._scoring_clone(g, p)
         h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
         prev = self.simulating
         self.simulating = True
@@ -816,6 +833,53 @@ class GreedyPolicy:
         return keep_value
 
     # ---- choices inside effects
+    def decide(self, g, p, kind, default, info):
+        """An optional choice a card's code hands to the player (Game.decide). When the card passes
+        apply(h, answer), which carries out one answer on a copy of the game, every answer in
+        info["options"] (default yes/no) is tried on copies with p's hidden information re-dealt, and the
+        one with the best evaluation for p wins. Another answer replaces the card's default only when it is
+        better by W["decide_margin"] (0.5, about half a card in hand), so evaluation noise doesn't flip
+        near-ties. feat "fixed_choices" keeps the card's default rule."""
+        apply = info.get("apply")
+        if apply is None or "fixed_choices" in self.feat:
+            return default
+        options = list(info.get("options") or (True, False))
+        if default in options:
+            options.remove(default)
+        options.insert(0, default)
+        if len(options) == 1:
+            return default
+        return self._with_w(self._decide_sim, g, p, options, apply, info.get("samples", 2))
+
+    def _decide_sim(self, g, p, options, apply, samples):
+        from .mcts import rehide
+        seeds = [self.rng.random() for _ in range(samples)]
+        best, best_sc = options[0], None
+        prev = self.simulating
+        self.simulating = True
+        try:
+            for opt in options:
+                sc = 0.0
+                for sd in seeds:   # same re-deals for every answer
+                    r = random.Random(sd)
+                    h = g.clone()
+                    rehide(h, p, r, peek=True, read=False)
+                    h.rng = random.Random(r.random())
+                    h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
+                    try:
+                        apply(h, opt)
+                        h.state_check()
+                    except GameOver:
+                        pass
+                    sc += evaluate(h, p)
+                if best_sc is None:
+                    best, best_sc = opt, sc + W.get("decide_margin", 0.5) * samples   # the default's lead
+                elif sc > best_sc + 1e-6:
+                    best, best_sc = opt, sc
+        finally:
+            self.simulating = prev
+        return best
+
     def choose(self, g, p, kind, options, info):
         return self._with_w(self._choose, g, p, kind, options, info)
 
@@ -1849,7 +1913,7 @@ class LookaheadPolicy(GreedyPolicy):
 
     def two_step(self, g, p, a):
         """Best one-step evaluation after action a followed by one more play this turn."""
-        h = g.clone()
+        h = self._scoring_clone(g, p)
         h.policies = [self if i == p else _QuickPolicy() for i in range(2)]
         prev = self.simulating
         self.simulating = True

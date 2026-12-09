@@ -15,12 +15,15 @@ def py(fn):
 
 
 # ---------------------------------------------------------------- Aladdin & Genie - Mischievous Pals
-def _sleight_of_hand(g, src, p, ctx):
-    """Put any number of cards from hand on the bottom, draw that many plus 1. AI: bottom uninkable cards
-    it can't cast soon and extra copies of expensive cards."""
+def _sleight_bottom(g, p, ink_slack):
+    """Cards to bottom for one SLEIGHT OF HAND answer: those costing more than ink + ink_slack."""
+    ink = len(g.players[p].inkwell)
+    return tuple(u for u in g.players[p].hand if g.cr(u).d.cost > ink + ink_slack)
+
+
+def _sleight_do(g, p, bottom):
     pl = g.players[p]
-    ink = len(pl.inkwell)
-    bottom = [u for u in pl.hand if g.cr(u).d.cost > ink + 3]
+    bottom = [u for u in bottom if u in pl.hand]
     if not bottom:
         return      # "If you do": putting no cards on the bottom draws nothing (CR 6.1.5.1)
     for u in bottom:
@@ -30,12 +33,37 @@ def _sleight_of_hand(g, src, p, ctx):
     g.draw(p, len(bottom) + 1)
 
 
+def _sleight_of_hand(g, src, p, ctx):
+    """May put any number of cards from hand on the bottom, draw that many plus 1. The player picks among
+    a few candidate sets (nothing, cards it can't cast for 1, 2, 3 or 4+ turns, every uninkable card);
+    the old fixed rule (cost > ink + 3) is the default."""
+    cands = [()]
+    for k in (4, 3, 2, 1):
+        b = _sleight_bottom(g, p, k)
+        if b not in cands:
+            cands.append(b)
+    unink = tuple(u for u in g.players[p].hand if not g.cr(u).d.inkable)
+    if unink not in cands:
+        cands.append(unink)
+    default = _sleight_bottom(g, p, 3)
+    pick = g.decide(p, "sleight_of_hand", default, options=cands,
+                    apply=lambda h, b: _sleight_do(h, p, b))
+    _sleight_do(g, p, pick)
+
+
 # ---------------------------------------------------------------- Belle - Snowfield Strategist
+def _stockpile_do(g, u, yes):
+    if yes and g.cr(u).zone == "discard":
+        g.move(u, "inkwell")
+        g.c(u).exerted = True
+
+
 def _winter_stockpile(g, src, p, ctx):
+    # "you may": a card in the discard can be worth more there (Circle of Life / Leviathan fuel)
     for u in ctx.get("prev", []):
         if g.cr(u).zone == "discard" and g.cr(u).owner == p:
-            g.move(u, "inkwell")
-            g.c(u).exerted = True
+            if g.decide(p, "winter_stockpile", True, uid=u, apply=lambda h, yes, u=u: _stockpile_do(h, u, yes)):
+                _stockpile_do(g, u, True)
 
 
 # ---------------------------------------------------------------- Hades - Looking for a Deal
@@ -49,8 +77,17 @@ def _hades_deal(g, src, p, ctx):
     if t is None:
         return
     from .ai import char_value
-    # opponent tucks it if it's worth more than 2 of our cards
-    if g.decide(o, "hades_tuck", char_value(g, t) > 2 * 1.2, uid=t):
+    # the opponent picks: tuck their character, or let us draw 2. Default rule: tuck it if it's worth
+    # more than 2 of our cards; an AI with decide() compares both on copies of the game
+    if g.decide(o, "hades_tuck", char_value(g, t) > 2 * 1.2, uid=t, apply=lambda h, yes: _hades_do(h, p, t, yes)):
+        _hades_do(g, p, t, True)
+    else:
+        _hades_do(g, p, t, False)
+
+
+def _hades_do(g, p, t, tuck):
+    o = g.opp(p)
+    if tuck:
         from .generic import _leave_play
         _leave_play(g, t, "deck")     # the whole stack goes to the bottom (CR 5.1.1.7)
         g.move(t, "deck")
