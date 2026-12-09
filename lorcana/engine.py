@@ -682,6 +682,18 @@ class Game:
                 if sc is not None and self.char_cost(p, u, sc) <= ink + 1:
                     names = d.shift_names or tuple(d.name.split(" & "))
                     base_cost = self.char_cost(p, u, sc)
+                    if (d.duo_shift or d.combo_shift) and len(names) == 2 and base_cost <= ink:
+                        # Attack of the Vine release notes: two characters, one with each name (Duo Shift must,
+                        # Combo Shift may). A dual-named character underneath counts for only one name.
+                        has = lambda t, n: n in self.cards[t].d.name.split(" & ")
+                        mine = self.chars(p)
+                        for t in mine:
+                            if has(t, names[0]):
+                                for t2 in mine:
+                                    if t2 != t and has(t2, names[1]):
+                                        acts.append(("shift", u, t, t2))
+                    if d.duo_shift:
+                        continue
                     for t in self.chars(p):
                         td = self.cards[t].d
                         if base_cost > ink and (td.handwritten or not self.flag(t, "shift_discount") or base_cost - 1 > ink):
@@ -843,7 +855,11 @@ class Game:
                 cost -= 1        # Belle - Always Reading: DREAMING OF MORE
             self.pay_ink(p, cost)
             pl.discounts = []
-            self.log(f"shifts {d.full_name} onto {self.name(t)} for {cost}")
+            t2 = act[3] if len(act) > 3 else None
+            self.log(f"shifts {d.full_name} onto {self.name(t)}" + (f" and {self.name(t2)}" if t2 is not None else "")
+                     + f" for {cost}")
+            if t2 is not None:
+                self._merge_under(t, t2)
             self.enter_play(u, shift_onto=t)
             self._paid(p, u, cost)
         elif kind == "sing":
@@ -942,6 +958,18 @@ class Game:
         if self.ev_ids:
             emit = _G.emit
             emit(self, "paid", {"prev": [u], "player": p, "cost": cost})
+
+    def _merge_under(self, t, t2):
+        """Duo / Combo Shift onto two characters: t2 joins t's stack, so the shifted character goes on top of both.
+        It is exerted if either was, drying if either was, and keeps the damage of both."""
+        a, b = self.c(t), self.c(t2)
+        pl = self.players[b.owner]
+        pl.play.remove(t2)
+        a.under = a.under + b.under + [t2]
+        a.exerted = a.exerted or b.exerted
+        a.damage += b.damage
+        a.entered_turn = max(a.entered_turn, b.entered_turn)
+        b.zone, b.under, b.exerted, b.damage = "under", [], False, 0
 
     def enter_play(self, u, shift_onto=None):
         A = _A

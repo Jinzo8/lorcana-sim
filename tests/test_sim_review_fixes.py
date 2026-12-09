@@ -90,3 +90,43 @@ def test_lilo_bundled_up_prevents_damage_counters_on_opponents_turn():
     g.do(("play", one(g, 0, "10-97", "hand")))
     lilo, stitch = one(g, 1, "11-195"), one(g, 1, "13-180")
     assert g.c(lilo).damage == 0 and g.c(stitch).damage == 1
+
+
+# ---- round 2 (2026-12-09): decks built from S14 cards no benchmark deck plays
+
+def _shifts(g):
+    return [a for a in g.legal_actions() if a[0] == "shift"]
+
+
+def test_duo_shift_needs_a_mickey_and_a_minnie():
+    g = game(p0=["12-26"], hand0=["13-99"], ink0=0)            # only a Mickey: Duo Shift can't be used
+    assert _shifts(g) == []
+
+
+def test_duo_shift_onto_both_takes_their_state():
+    g = game(p0=[{"id": "12-26", "damage": 1}, {"id": "9-5", "exerted": True, "damage": 1}], hand0=["13-99"], ink0=0)
+    (act,) = _shifts(g)
+    g.do(act)
+    duo = one(g, 0, "13-99")
+    c = g.c(duo)
+    assert names(g, 0, "play") == ["Mickey Mouse & Minnie Mouse - Adventuring Duo"]
+    assert len(c.under) == 2 and c.exerted and c.damage == 2
+
+
+def test_combo_shift_onto_one_or_both():
+    g = game(p0=["13-24", "13-19"], hand0=["13-29"])           # Sulley and Boo in play: Sulley & Boo
+    assert sorted(len(a) for a in _shifts(g)) == [3, 3, 4]     # onto Sulley, onto Boo, onto both
+
+
+def test_optimus_handles_cards_outside_its_policy_net_vocabulary(monkeypatch):
+    # a deck added to DECKS grows encode.vocab(); the saved human policy net must keep its own card indexes
+    from lorcana import encode as E
+    from lorcana.ai import LookaheadPolicy
+    v = dict(E.vocab())
+    for cid in ("14-56", "10-183", "14-38", "11-197", "14-187", "13-156"):
+        v.setdefault(cid, len(v) + 1)
+    monkeypatch.setattr(E, "_VOCAB", v)
+    pols = [LookaheadPolicy(1), GreedyPolicy(2)]
+    g = game(p0=["14-56", "10-183"], hand0=["14-38", "11-197", "14-187"], p1=["13-156"], pols=pols)
+    act = pols[0].choose_action(g, 0, g.legal_actions())
+    assert act in g.legal_actions()

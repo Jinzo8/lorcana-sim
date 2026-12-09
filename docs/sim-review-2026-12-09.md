@@ -42,3 +42,32 @@ Strength of a Raging Fire, The Horseman Strikes!, deck-out at end of turn (CR 1.
 - Hercules - Young Rescuer discards only with 1 card in hand; Belle always inks; Aladdin & Genie bottoms cards
   costing more than ink + 3. "May" choices hard-coded in the card code.
 - Elinor and Lyle log their trigger at the end of every turn, even when the condition fails and nothing happens.
+
+## Round 2: cards the benchmark decks don't play
+
+The benchmark decks hold 94 cards. 105 more show up in S14 human games (`lorcana/data/human_ink.json`); 24 of
+those are not in the sim's card list (old printings). Seven review decks (`REVIEW_DECKS` in `lorcana/decks.py`,
+4 copies of 15 cards each, not tuned) put the other 105 in play: `python tools/review_games.py --set review`
+writes one logged Optimus vs Megatron game per pairing (28). `tools/rules_audit.py` over 400 greedy games with
+them found no invariant breaks or crashes.
+
+| # | Bug | Evidence | Fix |
+| --- | --- | --- | --- |
+| 1 | Optimus crashed (IndexError in the human policy net) whenever the deck list grows. `_human_logp` and the policy-net player indexed cards with `encode.vocab()`, which is rebuilt from `DECKS`, instead of the net's own training vocabulary. | 6 of the 28 review games crashed on Optimus' first move with a new card. | Card indexes come from the net (`_net_cards`). Same moves as before on the benchmark decks (the two vocabularies are equal there). |
+| 2 | Duo Shift worked onto a single character, so Mickey Mouse & Minnie Mouse - Adventuring Duo (Duo Shift 0) went onto any one Mickey or Minnie for free. Attack of the Vine release notes: Duo Shift needs two characters, one with each name; Combo Shift can use one or two. | Probe: the Duo was offered as a free shift onto Mickey Mouse - Expedition Leader alone. | Duo Shift needs one of each name; Combo Shift also offers both. Shifting onto two: exerted if either was, drying if either was, both cards go under. |
+
+Checked and correct (about 70 cards): Stone by Day and Angela, Time to Go!, Might Solve a Mystery, Della's Moon
+Lullaby, Cheshire Cat, Flynn Rider, Liquidator, Beast at a location, Elsa - Ice Artisan, Scrooge's Counting House,
+Mickey - Bob Cratchit (both abilities), Rex, Wind-Up Frog, Dangerous Plan, Casa Madrigal, Jessie, The Queen, Woody -
+Town Sheriff (must quest), Red Alert, We've Got a Lot to Do!, Mulan - Elite Archer's Triple Shot, Mickey & Minnie's
+Thinking of You, Peter Pan & Tinker Bell, Madam Mim, Merlin's Shop (once per turn), Dumbo, Demona - Scourge, Goliath
+(both), Owen Burnett and Tigger (locations too), Mushu, Sisu, The Terror That Flaps, Maleficent - Monstrous Dragon
+(Ward), Mickey - Brave Little Prince, Pepita and Land of the Dead, White Rabbit, Vixey, Miguel, Ohana, Angel -
+Experiment 624, Lost in the Woods, Sudden Chill, A Pirate's Life, World's Greatest Criminal Mind, Héctor, Powerline's
+Mash-Up, Remember Me, Donald Duck - Fred Honeywell, Cinderella, Everything Else Is Obsolete, Aurora - Delightful
+Musician, Ancestral Guitar, Marie, Alice, Tramp, Belle - Reflective Writer, Sulley & Boo, Stitch - Carefree Snowboarder.
+
+Not changed:
+- Mulan - Martial Arts Master (and other hand-written "chosen character" buffs) only offer your own characters.
+- Abilities triggered by events (Fergus, Bambi, Mulan's Triple Shot, Héctor) log their name every time the event
+  happens, even when it isn't their character and nothing resolves, so logs look busier than the game was.
