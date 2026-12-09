@@ -1427,8 +1427,12 @@ class LookaheadPolicy(GreedyPolicy):
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
-                 er_plan=True):
+                 er_plan=True, human_prior=2.0, human_policy="data/human_policy.json"):
         super().__init__(seed, w, feat)
+        # play like real players (tools/human_policy.py): add human_prior * close * log P_human(move) to each
+        # looked-ahead move's mean, so near-ties go the way players usually go (default 2: held-out agreement 41% -> 50%, h2h 53% +- 7 vs 0). 0 = off
+        self.human_prior = human_prior
+        self.human_policy = human_policy
         # Emerald/Ruby Leviathan game plan (lorcana/leviathan.py, 2026-12-08): combo-turn search, keep values for
         # the engine pieces, discard fuel in the evaluation. Only acts when our own deck runs Olaf + Retro Device +
         # Leviathan; er_plan=False turns it off.
@@ -1692,6 +1696,12 @@ class LookaheadPolicy(GreedyPolicy):
                 b = plan_bonus(g, p, a) * self.w.get("planner", 1.0)
                 if b:
                     totals[k] = [x + (b / (4.0 * self._wp) if self._wp else b) for x in totals[k]]
+        if self.human_prior:
+            lp = self._human_logp(g, p, top)
+            if lp is not None:
+                scale = self.human_prior * (self.close / (4.0 * self._wp) if self._wp else self.close)
+                for k in totals:
+                    totals[k] = [x + scale * lp[k] for x in totals[k]]
         mean = lambda k: sum(totals[k]) / len(totals[k])
         order = sorted(totals, key=mean, reverse=True)
         if self.plans:
@@ -1718,6 +1728,23 @@ class LookaheadPolicy(GreedyPolicy):
                     for k in order}
             return top[max(order, key=lambda k: outs[k])]
         return top[order[0]]
+
+    def _human_logp(self, g, p, acts):
+        """log P(move) under the human policy net over acts (None if the net is missing)."""
+        import numpy as np
+        from .nets import load as load_net
+        from . import encode as E
+        path = _net_path(self.human_policy)
+        if not _os.path.exists(path):
+            return None
+        net = load_net(path)
+        base = evaluate(g, p)
+        gains = [0.0 if a[0] == "end" else GreedyPolicy.score_action(self, g, p, a) - base for a in acts]
+        x = (np.asarray(E.dense(g, p)) - net.mean) / net.std
+        rows = [(E.action_kind(a), *E.action_cards(g, a), gv) for a, gv in zip(acts, gains)]
+        z = net.logits(x, rows)
+        z = z - z.max()
+        return z - np.log(np.exp(z).sum())
 
     def _outs_score(self, g, p, a, seed):
         """After our turn with `a`: how far the opponent is from reaching 20 on their next turn (higher is
