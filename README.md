@@ -461,3 +461,11 @@ Support-on-an-opponent was for, Retro Evolution Device and Taran's WEAKEN THE CA
 Megatron only shuffles away with Chernabog when the opponent can't replay something better. Details, logs before and
 after: [results/mvo-2026-12-09/FINDINGS.md](results/mvo-2026-12-09/FINDINGS.md). Not yet measured head to head.
 
+## Human-like bots: CODY, MOOO, MATT, ZACH (2026-12-09)
+
+Four named bots on the human move model (`lorcana/bots.py`), usable wherever a config goes (`python h2h_all.py cody zach`):
+CODY (casual, samples moves by real players' odds), MOOO (always the most common human move), MATT (human model leaning
+toward questing) and ZACH (Optimus with a strong human tie-break). `python tools/bot_league.py` plays every bot against
+every other and compares their per-turn habits with 1,031 real Set 14 games. First 960-game league: ZACH 73.7%,
+MOOO 39.8%, MATT 38.0%, CODY 25.3%; CODY plays most like real players (8% off on habits vs 13% for Optimus).
+Details: [results/bots/README.md](results/bots/README.md).
