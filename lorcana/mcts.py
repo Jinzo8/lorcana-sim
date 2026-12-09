@@ -395,7 +395,7 @@ class MCTSPolicy:
                  smart=True, board=1.0, prune=True, prune_min=12, z=2.0, eps=0.03, ink_frac=0.4, mull="duels-hand",
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
-                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=False,
+                 hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=True,
                  dev_stop=False, quest_risk=0.0, futile=False, end_guard_ink=4,
                  root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, order=True, **_ignored):
         # 2026-12-08 logic review fixes (results/mvo-logic/REPORT.md), each measured before becoming a default:
@@ -406,8 +406,10 @@ class MCTSPolicy:
         #               turn (rules arithmetic only), unless the lore puts us within one turn of 20
         #   futile      also drop challenges where the attacker dies, the defender survives, and our other ready
         #               characters can't finish the defender this turn
-        #   play_guard  never end the turn while a character card can still be played (characters enter ready, so
-        #               they can't be challenged on the opponent's next turn)
+        #   play_guard  never end the turn while a character or item card can still be played (characters enter
+        #               ready, so they can't be challenged on the opponent's next turn). On by default since
+        #               2026-12-09: Megatron passed with a castable card 55 times in 40 Amethyst/Steel vs
+        #               Amethyst/Ruby games (Hayden: "that should almost never happen")
         self.play_guard = play_guard
         self.order = order   # sanity.challenge_first: challenge before a sweeper it sets up (2026-12-09); order=False = old
         # end_guard_ink (2026-12-09 audit): end_guard only forces inking below this many cards in the inkwell
@@ -516,7 +518,7 @@ class MCTSPolicy:
                 and any(a[0] == "ink" for a in actions):
             actions = [a for a in actions if a[0] != "end"]
         if len(actions) > 1 and self.play_guard and any(
-                a[0] in ("play", "shift") and g.cr(a[1]).d.type == "character" for a in actions):
+                a[0] in ("play", "shift") and g.cr(a[1]).d.type in ("character", "item") for a in actions):
             actions = [a for a in actions if a[0] != "end"]
         if len(actions) == 1:
             return actions[0]
@@ -607,7 +609,11 @@ class MCTSPolicy:
         if self.outs and max(tot[j] / cnt[j] for j in range(n_a)) < 0.03:
             # play to your outs: every move loses almost always; the one whose playouts last longest gives
             # the most draws to find a way back
-            best = max(range(n_a), key=lambda j: (surv[j] / cnt[j], tot[j] / cnt[j]))
+            # within half a turn of the longest survival, prefer doing something over ending the turn (a
+            # lost position scores every move ~0, so "end" used to win on noise, e.g. Demona left in hand)
+            sv = [surv[j] / cnt[j] for j in range(n_a)]
+            near = [j for j in range(n_a) if sv[j] >= max(sv) - 0.5]
+            best = max(near, key=lambda j: (actions[j][0] != "end", sv[j], tot[j] / cnt[j]))
         self.pending = choice_stats[best]
         return actions[best]
 
