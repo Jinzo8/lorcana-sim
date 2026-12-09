@@ -411,4 +411,5 @@ the leaf value, not the horizon. Retest with a value net as the leaf. Details: [
 challenge outcomes, questing into a counter-attack, ...), a card vocabulary from the human games and one hidden layer.
 Picks the human's move in **58.0%** of held-out S14 positions (v1 net 53.4%, greedy 49.1%). Inside the look-ahead
 (`human_policy: "data/human_policy2.json"`) agreement with people rises from 53.8% to 56.5% on the same 658 held-out
-positions. `'{"ai": "human"}'` plays the net alone (no search). Details and next steps: [results/human-v2/README.md](results/human-v2/README.md).
+positions, with no loss of strength (50.7% ± 2.6 over 720 paired games vs the v1 net), so it is now the default.
+`'{"ai": "human"}'` plays the net alone (no search). Details and next steps: [results/human-v2/README.md](results/human-v2/README.md).
