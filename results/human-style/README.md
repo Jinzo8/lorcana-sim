@@ -57,7 +57,8 @@ The existing per-card `duels` rule had the same 24-34 point gap as the defaults:
 match a card people keep 45% of the time. Biggest default gaps: Optimus keeps Don Karnage on the play 91% (people
 17%) and Meilin Lee - Losing Control 100% (people ~40%).
 
-Strength, Optimus `mull="human"` vs default: STRENGTH_OPT
+Strength, Optimus `mull="human"` vs default: **48.0% ± 5.9 over 200 paired games** (`h2h-opt-mullhuman-vs-opt.txt`):
+no clear loss, but the interval allows a few points. People's mulligans are a style choice here, not a strength gain.
 
 ## 3. Human move model in Megatron (`human_prior`, `human_cap`)
 

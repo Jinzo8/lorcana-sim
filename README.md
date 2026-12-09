@@ -469,4 +469,5 @@ AIs end turns with about 2.6 cards in hand vs people's 1.5, quest 1.05 times per
 playing in about half of turns vs 22%, and Optimus inks on only 34% of its 6th turns vs people's 64%.
 `mull="human"` (both AIs) keeps each card as often as duels.ink players do: per-card keep-rate gap 25-30 points
 → 5-9. `MCTSPolicy(human_prior=4, human_cap=2)` nudges Megatron's near-ties toward the human move net:
-same move as people 42% → 52% on held-out positions. Strength and details: [results/human-style/README.md](results/human-style/README.md).
+same move as people 42% → 52% on held-out positions. Strength vs the defaults: 48.3% ± 4.5 (Megatron prior, 288
+games) and 48.0% ± 5.9 (Optimus human mulligan, 200 games), no clear loss, so both stay opt-in. Details: [results/human-style/README.md](results/human-style/README.md).
