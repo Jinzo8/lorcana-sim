@@ -577,7 +577,7 @@ class GreedyPolicy:
     #            by simulating each one instead of by printed stats
     #   combo14  set 14 (Hyperia City) combos: score a set-up play by its best payoff play this turn
     #            (combo14_payoff), plus Toulouse's action lock and Stone by Day in the evaluation
-    DEFAULT_ON = ("ink_far", "choice_v2", "combo14")
+    DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "keep_play")
 
     def __init__(self, seed=None, w=None, feat=()):
         feat = (set(self.ALL_FEATURES) if feat == "all" else
@@ -778,6 +778,13 @@ class GreedyPolicy:
                      (D(u).shift and D(u).shift == level))]
             if cands:
                 needed.add(max(cands, key=lambda u: char_value_static(D(u))))
+        if "keep_play" in self.feat and not any(D(u).cost <= ink_now + 1 for u in needed):
+            # the curve plan above only counts cards costing exactly 1, 2, 3, 4 more than our ink, so a cheaper
+            # character we could play this turn looked spare and got inked (e.g. turn 3 with 2 ink: ink the 1-drop,
+            # play nothing). Keep the best character castable this turn when nothing else is planned for it.
+            now = [u for u in hand if u not in needed and D(u).type == "character" and D(u).cost <= ink_now + 1]
+            if now and len(hand) >= 2:
+                needed.add(max(now, key=lambda u: (D(u).cost, char_value_static(D(u)))))
 
         def keep_value(u):
             d = D(u)

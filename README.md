@@ -404,3 +404,17 @@ Details: [results/strength/RESULTS.md](results/strength/RESULTS.md).
 and rollouts. Fast Megatron playouts (`roll_n` 4, 3 more turns): 46.9% ± 3.5; Optimus's own greedy play for 2 more
 turns (`roll_pol: "greedy"`, `roll_turns` 2): 48.3% ± 3.4. Both SPRT-rejected over 288 paired games: the limit is
 the leaf value, not the horizon. Retest with a value net as the leaf. Details: [results/alphago/FINDINGS.md](results/alphago/FINDINGS.md).
+
+## AI audit (2026-12-09): two fixes and a plan
+
+Findings and the proposed plan: https://claude.ai/artifact/JNifypH1EJbVNFkNmMPKAr. Fixes on by default:
+
+- `keep_play` (inking): the curve plan only protected cards costing exactly 1 to 4 more than current ink, so a cheaper
+  character we could play this turn got inked (23 of 630 logged self-play turns inked a playable character and left
+  that ink unspent). Now the best character castable this turn is kept when nothing else is planned for it.
+  Off: `feat: ["no_keep_play"]`. Test: `tests/test_keep_play.py`.
+- Lethal defense (`lorcana/hardrules.py`) now plays the opponent's quest turn out on a copy (`sim_threat`) when the
+  plain lore sum is within 4 of 20, so end-of-turn and quest triggers count (Elinor - Renowned Diplomat's +1 lore
+  made a "safe" 19 into 20). Test: `tests/test_hardrules.py`.
+- `tests/test_exam.py`: positions with a known right answer. The first (quest with Mickey Mouse - Expedition Leader
+  before the others) is a known Optimus failure, marked xfail.
