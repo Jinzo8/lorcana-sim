@@ -9,7 +9,7 @@ use crate::generic::{self as gn, Ctx};
 use crate::policy::AskInfo;
 use crate::state::{remove_val, Res, Uid, Zone};
 
-fn no_none() -> AskInfo {
+fn no_none() -> AskInfo<'static> {
     AskInfo { allow_none: Some(false), ..Default::default() }
 }
 
@@ -99,7 +99,8 @@ fn turn_into_dinosaur(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
             banishable.push(u);
         }
     }
-    let u = g.ask_card_i(p, "dino_banish", &banishable, &no_none()).unwrap_or(banishable[0]);
+    let info = AskInfo { pairs: Some(&opts), ..no_none() };
+    let u = g.ask_card_i(p, "dino_banish", &banishable, &info).unwrap_or(banishable[0]);
     let cost = g.c(u).d.cost;
     g.banish(u)?;
     let hand: Vec<Uid> = g

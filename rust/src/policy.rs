@@ -7,7 +7,9 @@ use std::rc::Rc;
 
 use crate::game::{Action, Game, Uid};
 use crate::rng::PyRandom;
+use crate::generic::Ctx;
 use crate::trace;
+use crate::val::Val;
 
 /// One option of a choice (Python passes uids, True/False, or mode numbers).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -31,7 +33,7 @@ impl Choice {
 
 /// The keyword arguments of Python's g.ask(p, kind, options, **info) that policies read.
 #[derive(Clone, Debug, Default)]
-pub struct AskInfo {
+pub struct AskInfo<'a> {
     /// None is an acceptable answer ("you may")
     pub may: bool,
     /// Python allow_none=: Some(false) means an empty option list returns None without asking
@@ -41,11 +43,31 @@ pub struct AskInfo {
     pub uid: Option<Uid>,
     /// the card whose ability asks
     pub src: Option<Uid>,
-    /// ability index of the effects a "may" is about (generic abilities), for AIs that look at them
-    pub effects: Option<(u16, u32)>,
+    /// effects= : the effect list a "may" is about (generic abilities), for AIs that try it on a copy
+    pub effects: Option<&'a Val>,
+    /// ctx= : the trigger context those effects would run with
+    pub ctx: Option<&'a Ctx>,
+    /// modes= : what each option of a "choose_mode" does
+    pub modes: Option<Modes<'a>>,
+    /// pairs= (Retro Evolution Device's dino_banish): (banishable, the upgrade it could become)
+    pub pairs: Option<&'a [(Uid, Uid)]>,
+    /// cant= (a "can't quest / challenge / ready" debuff): what the target can't do
+    pub cant: Option<&'a Val>,
+    /// exert=True (the effect exerts the chosen character)
+    pub exert: bool,
 }
 
-impl AskInfo {
+/// The modes of a "choose_mode" ask.
+#[derive(Clone, Copy, Debug)]
+pub enum Modes<'a> {
+    /// generic.py ("choose", modes): one effect list per mode
+    Generic(&'a Val),
+    /// Do You Want to Build A Snowman? (custom_cards2._snowman): 0 = the asker's opponent gains 3 lore,
+    /// 1 = `worst` goes to the bottom of its owner's deck
+    Snowman { worst: Uid },
+}
+
+impl AskInfo<'_> {
     /// Python: info.get("may") or info.get("allow_none")
     pub fn noneable(&self) -> bool {
         self.may || self.allow_none == Some(true)

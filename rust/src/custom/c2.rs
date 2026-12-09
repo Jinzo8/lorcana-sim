@@ -6,6 +6,7 @@ use crate::abilities as ab;
 use crate::cards::CardType;
 use crate::game::Game;
 use crate::generic::{self as gn, Ctx};
+use crate::policy::Modes;
 use crate::policy::{AskInfo, Choice};
 use crate::state::{remove_val, Res, Uid, Zone, NO_LOC};
 
@@ -433,7 +434,7 @@ fn snowman(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
         lore(g, p, 3);
         return Ok(());
     };
-    let info = AskInfo { src: Some(s), ..Default::default() };
+    let info = AskInfo { src: Some(s), modes: Some(Modes::Snowman { worst }), ..Default::default() };
     let i = g.ask(o, "choose_mode", &[Choice::Int(0), Choice::Int(1)], &info);
     if g.ended {
         return Ok(());

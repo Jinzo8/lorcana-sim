@@ -9,7 +9,7 @@ use crate::abilities as ab;
 use crate::cards::{card, db, CardDef, CardType};
 use crate::custom::Native;
 use crate::game::{Action, Game};
-use crate::policy::{AskInfo, Choice};
+use crate::policy::{AskInfo, Choice, Modes};
 use crate::state::{intern, CardInst, KMap, Mod, Res, Uid, Zone, NO_LOC};
 use crate::val::Val;
 
@@ -492,7 +492,7 @@ pub fn run(g: &mut Game, src: Uid, ab: &'static Ability, ctx: &Ctx) -> Res {
         let ink = cost.get("ink").int();
         if ink != 0 {
             if g.ink_available(p) < ink
-                || g.ask_yes_no(p, "may_pay", &AskInfo { amount: Some(ink), uid: Some(src), ..Default::default() })
+                || g.ask_yes_no(p, "may_pay", &AskInfo { amount: Some(ink), uid: Some(src), effects: Some(&ab.effects), ctx: Some(&ctx), ..Default::default() })
                     == Some(false)
             {
                 return Ok(());
@@ -501,7 +501,7 @@ pub fn run(g: &mut Game, src: Uid, ab: &'static Ability, ctx: &Ctx) -> Res {
         }
         if cost.get("discard").truthy() {
             if g.pl(p).hand.is_empty()
-                || g.ask_yes_no(p, "may_discard_for", &AskInfo { uid: Some(src), ..Default::default() }) == Some(false)
+                || g.ask_yes_no(p, "may_discard_for", &AskInfo { uid: Some(src), effects: Some(&ab.effects), ctx: Some(&ctx), ..Default::default() }) == Some(false)
             {
                 return Ok(());
             }
@@ -548,7 +548,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
             run_effects(g, src, p, branch, ctx)?;
         }
         "may" => {
-            if g.ask_yes_no(p, "may_effect", &AskInfo { uid: Some(src), ..Default::default() }) == Some(false) {
+            if g.ask_yes_no(p, "may_effect", &AskInfo { uid: Some(src), effects: Some(a(1)), ctx: Some(&*ctx), ..Default::default() }) == Some(false) {
                 ctx.did = Some(false);
                 return Ok(());
             }
@@ -571,7 +571,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
         "choose" => {
             let modes = a(1);
             let opts: Vec<Choice> = (0..modes.len() as i32).map(Choice::Int).collect();
-            let i = g.ask(p, "choose_mode", &opts, &AskInfo { src: Some(src), ..Default::default() });
+            let i = g.ask(p, "choose_mode", &opts, &AskInfo { src: Some(src), modes: Some(Modes::Generic(modes)), ..Default::default() });
             run_effects(g, src, p, modes.at(i.unwrap_or(0)), ctx)?;
         }
         "self_to_hand" => {
@@ -815,7 +815,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
             ctx.prev = ts;
         }
         "exert" => {
-            let ts = targets(g, p, a(1), src, ctx, "debuff", AskInfo::default())?;
+            let ts = targets(g, p, a(1), src, ctx, "debuff", AskInfo { exert: true, ..Default::default() })?;
             for &u in ts.iter() {
                 if !g.c(u).exerted {
                     g.cm(u).exerted = true;
@@ -859,7 +859,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
             ctx.prev = ts;
         }
         "cant" => {
-            let ts = targets(g, p, a(1), src, ctx, "debuff", AskInfo::default())?;
+            let ts = targets(g, p, a(1), src, ctx, "debuff", AskInfo { cant: Some(a(2)), ..Default::default() })?;
             for &u in ts.iter() {
                 for w in a(2).list() {
                     let key = intern(&format!("cant_{}", w.str()));
