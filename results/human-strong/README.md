@@ -23,3 +23,18 @@ Why: these are the same few players at different points of their ladder climb, s
 the rating. Learning "strong play" from ratings needs games from many different strong players (spectated top-ladder
 games, or replays of other players). The options stay in the code, off by default:
 `--rating-input` (HumanNet.rating, default 2000, is the rating it imitates at play time) and `--min-rating`.
+
+## How the v3 model's "misses" break down (`tools/human_miss_report.py`, `miss-report.txt`)
+
+2,466 held-out Set 14 positions (non-ink moves), checked in this order:
+
+| Outcome | Share |
+| --- | --- |
+| Model's top move = the human's move | 61.1% |
+| Model's top move is one the human made later the same turn (order only) | 15.4% |
+| Human's move is in the model's top 3 | 18.7% |
+| Real miss (neither) | 4.8% |
+
+Of the 4.8%: 1.7 points are the right kind of move with a different card (which character to play), the rest a
+different kind (mostly play vs quest or challenge). So the model has the human's plan for the turn about 76% of the
+time and has the human's move among its 3 picks 95% of the time.
