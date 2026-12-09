@@ -62,7 +62,7 @@ class RLPolicy(HumanPolicy):
     def __init__(self, seed, net, temp=1.0, record=False):
         super().__init__(seed)
         self.net, self.temp, self.record = net, temp, record
-        self.traj, self.logp = [], []
+        self.traj, self.logp, self.vfeat = [], [], []
         self._pending = None
 
     def choose_action(self, g, p, actions):
@@ -73,6 +73,7 @@ class RLPolicy(HumanPolicy):
         if self._pending is not None and self._pending[1] == a:
             self.traj.append(self._pending[0])
             self.logp.append(self._pending[2])
+            self.vfeat.append(self._pending[3])
         self._pending = None
         return a
 
@@ -106,8 +107,50 @@ class RLPolicy(HumanPolicy):
             j = int(np.argmax(z))
         if self.record:
             lz = z - z.max()
-            self._pending = ((dense, rows, j), actions[j], float(lz[j] - np.log(np.exp(lz).sum())))
+            self._pending = ((dense, rows, j), actions[j], float(lz[j] - np.log(np.exp(lz).sum())), vfeat(g, p))
         return actions[j]
+
+
+def vfeat(g, p):
+    """The critic's view of the position before a decision: lorcana/nets.ValueNet's inputs (dense features, and the
+    card ids in own hand, own play, opponent play, opponent discard; the opponent's hand stays hidden)."""
+    from lorcana import encode as E
+    me, op = g.players[p], g.players[1 - p]
+    return list(E.dense(g, p)), [[g.cr(u).def_id for u in zone] for zone in (me.hand, me.play, op.play, op.discard)]
+
+
+def critic_rows(critic, feats):
+    """ValueNet.predict inputs for a list of vfeat() results."""
+    nc, vm = critic.nc, critic.vmap
+    return ([d for d, _ in feats],
+            [[z * nc + vm.get(c, 0) for z, ids in enumerate(zones) for c in ids] for _, zones in feats])
+
+
+def critic_values(critic, games):
+    """Per game, the critic's value of each recorded decision on the reward scale (2 P(win) - 1)."""
+    out = []
+    for r in games:
+        if not r["vfeat"]:
+            out.append([])
+            continue
+        z = critic.predict(*critic_rows(critic, r["vfeat"]))
+        out.append(list(2.0 / (1.0 + np.exp(-z)) - 1.0))
+    return out
+
+
+def critic_update(critic, games, lr, epochs):
+    """Fine-tune the critic on this iteration's positions, target = the learner won (1), lost (0), drew (0.5).
+    Returns the held-out-style check on the same games before the update: (log loss, winner called)."""
+    feats, y = [], []
+    for r in games:
+        feats += r["vfeat"]
+        y += [(r["z"] + 1.0) / 2.0] * len(r["vfeat"])
+    if not feats:
+        return None
+    D, S = critic_rows(critic, feats)
+    before = (critic.log_loss(D, S, y), critic.accuracy(D, S, y))
+    critic.fit(D, S, y, epochs=epochs, lr=lr, keep_norm=True, log=lambda *_: None)
+    return before
 
 
 # ---------------------------------------------------------------- workers
@@ -145,7 +188,8 @@ def _play(job):
     w = g.play_game()
     z = 0.0 if w is None else (1.0 if w == seat else -1.0)
     margin = (g.players[seat].lore - g.players[1 - seat].lore) / 20.0
-    return {"spec": spec, "z": z, "margin": margin, "turns": g.turn, "traj": me.traj, "logp": me.logp}
+    return {"spec": spec, "z": z, "margin": margin, "turns": g.turn, "traj": me.traj, "logp": me.logp,
+            "vfeat": me.vfeat}
 
 
 # ---------------------------------------------------------------- learner
@@ -156,18 +200,25 @@ def _group(spec):
     return spec if bot_config(spec) is not None else "pool"
 
 
-def pg_update(net, games, adam, lr, l2, anchor, batch=512, epochs=1, clip=0.2, margin=0.0, temp=1.0):
+def pg_update(net, games, adam, lr, l2, anchor, batch=512, epochs=1, clip=0.2, margin=0.0, temp=1.0, values=None):
     """REINFORCE over this iteration's decisions (sampled at temp). Reward = result (+1/-1/0) + margin x final lore difference / 20;
     advantage = reward - the mean reward against that opponent this iteration (all snapshots count as one opponent). epochs > 1: PPO-style, several passes
     over the same games with each move's probability ratio to the sampling policy clipped to 1 +/- clip (so the
-    reused data can't push the net far from the policy that played it). Returns (decisions, mean |advantage|)."""
+    reused data can't push the net far from the policy that played it). values (one list per game, from a critic, on the
+    reward scale): actor-critic, each decision's advantage is reward - its own value instead of the per-opponent mean.
+    Returns (decisions, mean |advantage|)."""
     rew = [r["z"] + margin * r.get("margin", 0.0) for r in games]
     by = {}
     for r, x in zip(games, rew):
         by.setdefault(_group(r["spec"]), []).append(x)
     base = {k: sum(v) / len(v) for k, v in by.items()}
     items, adv, old = [], [], []
-    for r, x in zip(games, rew):
+    for gi, (r, x) in enumerate(zip(games, rew)):
+        if values is not None:
+            items += r["traj"]
+            adv += [x - v for v in values[gi]]
+            old += r.get("logp") or [0.0] * len(r["traj"])
+            continue
         a = x - base[_group(r["spec"])]
         if a == 0.0:
             continue
@@ -244,6 +295,11 @@ def main():
     ap.add_argument("--clip", type=float, default=0.2, help="PPO ratio clip with --epochs > 1")
     ap.add_argument("--margin", type=float, default=0.0,
                     help="reward += margin x (my lore - opponent lore) / 20 at the end of the game")
+    ap.add_argument("--critic", help="value net file (lorcana/nets.ValueNet, e.g. results/baseline/value.json): "
+                    "actor-critic, each decision's advantage = result - the critic's value of that position; the critic "
+                    "is fine-tuned on every iteration's games and saved as critic.json")
+    ap.add_argument("--critic-lr", type=float, default=1e-3)
+    ap.add_argument("--critic-epochs", type=int, default=1)
     ap.add_argument("--l2", type=float, default=0.0, help="pull toward the starting net's weights (0 = off)")
     ap.add_argument("--bots", default="cody,mooo,matt,zach", help="fixed opponents (the human bots)")
     ap.add_argument("--bot-frac", type=float, default=0.5, help="share of games against the bots, rest vs snapshots")
@@ -289,6 +345,12 @@ def main():
             if A.eval_games > 0:
                 f.write(f"| 0 | - | - | - | - | - | {run_evals(snap0, A, 0)} |\n")
     anchor = HumanNet.from_json(start_json).P if A.l2 > 0 else None
+    critic = None
+    if A.critic:
+        from lorcana.nets import ValueNet
+        cf = os.path.join(out, "critic.json")
+        with open(cf if os.path.exists(cf) else A.critic) as f:
+            critic = ValueNet.from_json(json.load(f))
     names = A.decks.split(",") if A.decks else list(ALL_DECKS)
     pairs = [(a, b) for i, a in enumerate(names) for b in names[i:]]
     bots = [b for b in A.bots.split(",") if b]
@@ -308,8 +370,16 @@ def main():
             jobs.append((A.seed * 10_000_000 + it * 10_000 + k, spec, da, db, rng.randrange(2), rng.randrange(2)))
         with mp.Pool(A.workers, initializer=_winit, initargs=(net.to_json(), A.temp)) as pool:
             games = pool.map(_play, jobs, chunksize=1)
+        values = critic_values(critic, games) if critic is not None else None
         n, madv = pg_update(net, games, adam, A.lr, A.l2, anchor, epochs=A.epochs, clip=A.clip, margin=A.margin,
-                            temp=A.temp)
+                            temp=A.temp, values=values)
+        cnote = ""
+        if critic is not None:
+            chk = critic_update(critic, games, A.critic_lr, A.critic_epochs)
+            if chk:
+                cnote = f" critic before update: log loss {chk[0]:.3f}, winner {100 * chk[1]:.1f}%"
+            with open(os.path.join(out, "critic.json"), "w") as f:
+                json.dump(critic.to_json(), f)
         vb = [r["z"] for r in games if bot_config(r["spec"]) is not None]
         vp = [r["z"] for r in games if bot_config(r["spec"]) is None]
         pct = lambda v: f"{50 * (1 + sum(v) / len(v)):.1f}% ({len(v)})" if v else "-"
@@ -334,7 +404,7 @@ def main():
         with open(log_f, "a") as f:
             f.write(f"| {it} | {len(games)} | {pct(vp)} | {pct(vb)} | {n} | {mins:.1f} | {ev} |\n")
         print(f"iter {it}: vs pool {pct(vp)}, vs bots {pct(vb)}, {n} decisions, |adv| {madv:.2f}, "
-              f"{mins:.1f} min {ev}", flush=True)
+              f"{mins:.1f} min {ev}{cnote}", flush=True)
 
 
 if __name__ == "__main__":

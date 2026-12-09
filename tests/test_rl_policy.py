@@ -90,6 +90,38 @@ class TestRL(unittest.TestCase):
         self.assertGreater(sum(after), before)
         self.assertEqual(adam["t"], 4)
 
+    def test_critic_features_match_the_value_net(self):
+        """vfeat + critic_rows give ValueNet.logit's inputs, so the critic scores recorded positions as it would live."""
+        from lorcana.nets import load as load_net
+        critic = load_net(os.path.join(ROOT, "results", "baseline", "value.json"))
+        net = load_human(os.path.join(ROOT, "lorcana", "data", "human_policy4.json"))
+        me = R.RLPolicy(3, net, temp=1.0, record=True)
+        seen = []
+        orig = me._choose_action
+
+        def spy(g, p, actions):
+            seen.append(critic.logit(g, p))
+            return orig(g, p, actions)
+        me._choose_action = spy
+        import h2h_all as H
+        from lorcana.bots import bot_config
+        g = Game([DECKS["porfiry"], DECKS["amber-steel-worlds"]], [me, H.make(bot_config("cody"), 4)], seed=9, first=0)
+        g.play_game()
+        self.assertTrue(me.vfeat)
+        z = critic.predict(*R.critic_rows(critic, me.vfeat))
+        live = set(round(x, 6) for x in seen)
+        self.assertTrue(all(round(float(x), 6) in live for x in z))
+
+    def test_values_give_per_decision_advantages(self):
+        net, items = toy(3)
+        games = [{"spec": "x", "z": 1.0, "traj": items, "logp": [0.0] * len(items)}]
+        adam = {"t": 0, "m": {k: np.zeros_like(v) for k, v in net.P.items()},
+                "s": {k: np.zeros_like(v) for k, v in net.P.items()}}
+        vals = [[0.5] * len(items)]
+        n, madv = R.pg_update(net, games, adam, lr=1e-3, l2=0.0, anchor=None, values=vals)
+        self.assertEqual(n, len(items))
+        self.assertAlmostEqual(madv, 0.5)
+
     def test_greedy_learner_plays_like_the_plain_net(self):
         """At temp 0 the in-memory player on human_policy4 makes the plain human net's moves (MOOO before its
         2026-12-09 extras: guard, gain, trade, challenge lean): same seeded game, same result."""

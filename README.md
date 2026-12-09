@@ -505,3 +505,5 @@ and details: [results/rl-policy/README.md](results/rl-policy/README.md).
 Short runs looking for errors: one fixed (the advantage baseline was per snapshot, which shrank or zeroed the signal from pool
 games), new options `--epochs` (PPO) and `--margin` (lore-difference reward), neither better; every setting plateaus
 around 57% vs MOOO after 5 iterations, so the next lever is a value net as a per-decision baseline (step 3).
+`--critic` adds that (actor-critic, off by default): 42% less noise in the advantages, but no better play over 20
+iterations, so the plateau isn't noise. Next: search with these nets (step 4), or a richer policy net.
