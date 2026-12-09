@@ -47,6 +47,9 @@ KINDS = {"ADD_TO_INK": "ink", "PLAY_CARD": "play", "QUEST": "quest", "CHALLENGE"
          "ACTIVATE_ABILITY": "ability", "MOVE_TO_LOCATION": "move", "MULLIGAN": "mulligan"}
 HAND_MOVES = ("ink", "play", "shift", "sing")
 GAME_MOVES = HAND_MOVES + ("quest", "challenge", "boost", "ability", "move")
+# the log line a move writes, for moves whose replay frame doesn't name the card
+LOG_TYPES = {"play": ("CARD_PLAYED",), "ability": ("ABILITY_ACTIVATED",), "boost": ("CARD_BOOSTED",),
+             "quest": ("CARD_QUEST",), "ink": ("CARD_INKED",)}
 
 
 def short_hash(s):
@@ -782,11 +785,31 @@ def build_replay_game(path, sim=True, capture=False):
         if chosen:
             a["chosen"] = [c for c in chosen if c]
         if not a["refs"]:
-            # older replays only name the cards in the log lines
-            refs = [r for l in logs if l.get("player") == f.get("player") for r in (l.get("cardRefs") or [])]
+            # older replays only name the cards in the log lines; a move that opens a choice first (a play with
+            # a choice of how to pay, an ability with a cost to pick) logs its line with the answer, in the
+            # first RESPOND_TO_PROMPT frame after it
+            mine = [l for l in logs if l.get("player") == f.get("player")]
+            if a["kind"] in LOG_TYPES:
+                own = lambda l: l.get("type") in LOG_TYPES[a["kind"]] and l.get("player") == f.get("player")
+                typed = [l for l in mine if own(l)][:1]
+                if not typed:
+                    typed = next(([l] for st in steps[k + 1:j + 1] for l in st[3] if own(l)), [])
+                    if typed:
+                        a["named_by"] = "answer log"
+                # an ability's frame may log only what it did (cards drawn): those aren't the card used
+                mine = typed or ([] if a["kind"] == "ability" else mine)
+            refs = [r for l in mine for r in (l.get("cardRefs") or [])]
             a["names"] = [r.get("name") for r in refs]
             a["cards"] = [r.get("id") or r.get("cardId") for r in refs]
             a["refs"] = [r.get("instanceId") for r in refs]
+            if not refs and a["kind"] == "ability" and a["seat"] in (0, 1):
+                # an item that banishes itself for its ability ("draw 2") logs only the draws: it's the one
+                # card of the mover's that left play
+                pb, pa = _by_ref(sb["players"][a["seat"]], "play"), _by_ref(sa["players"][a["seat"]], "play")
+                gone = [r for r in pb if r not in pa]
+                if len(gone) == 1:
+                    a["cards"], a["refs"], a["names"] = [pb[gone[0]].get("id")], gone, [None]
+                    a["named_by"] = "left play"
         d = {"game_id": gid, "i": len(decisions), "turn": sb.get("turn"), "seat": a["seat"],
              "focus": a["seat"] == sb.get("me"), "state": sb, "action": a}
         if sim:
