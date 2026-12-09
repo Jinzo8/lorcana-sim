@@ -40,3 +40,5 @@ Decks: CODY = porfiry, MOOO = princess-aggro-worlds, MATT = circle-of-life-world
 | ZACH | amber-steel-worlds | 96.0% (126) | 79.4% (126) | 11.4 |
 
 Draws / unfinished: 0
+
+First player won 279/504 (55.4%). Average game length 14.0 player turns.
