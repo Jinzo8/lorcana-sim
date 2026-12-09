@@ -4,7 +4,7 @@ Each AI gets a different random deck (porfiry-v1 left out as an old copy of porf
 Game 1's first player is a coin flip; the loser of each game goes first in the next. Every game runs with the
 rules audit (tools/rules_audit.py) and is replayable from its printed seed and first player.
 
-python tools/match.py [--seed N] [--log-dir results/match]
+python tools/match.py [--seed N] [--log-dir DIR] [--decks OPT_DECK MEG_DECK] [--first optimus|megatron]
 """
 import argparse, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -27,11 +27,14 @@ def play(deck_names, seed, first):
     return g, dict(RA.ISSUES), {k: list(v) for k, v in RA.EX.items()}
 
 
-def match(seed, log_dir=None):
+def match(seed, log_dir=None, decks=None, first=None):
+    """decks: (optimus_deck, megatron_deck) or None for random; first: game-1 first seat (0=Optimus) or None for a coin flip."""
     rng = random.Random(seed)
     pool = sorted(d for d in DECKS if d != "porfiry-v1")
-    decks = rng.sample(pool, 2)
-    first = rng.randrange(2)
+    rd = rng.sample(pool, 2)
+    rf = rng.randrange(2)
+    decks = list(decks) if decks else rd
+    first = rf if first is None else first
     wins = [0, 0]
     games = []
     for i in range(3):
@@ -58,9 +61,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--log-dir", default=None)
+    ap.add_argument("--decks", nargs=2, metavar=("OPTIMUS_DECK", "MEGATRON_DECK"), default=None)
+    ap.add_argument("--first", choices=["optimus", "megatron"], default=None, help="game-1 first player (default coin flip)")
     a = ap.parse_args()
     s = a.seed if a.seed is not None else random.SystemRandom().randrange(10 ** 6)
-    r = match(s, a.log_dir)
+    r = match(s, a.log_dir, a.decks, None if a.first is None else ["optimus", "megatron"].index(a.first))
     print(f"match seed {s}  decks: Optimus={r['decks']['Optimus']}  Megatron={r['decks']['Megatron']}")
     for gm in r["games"]:
         print(f"  G{gm['game']} seed={gm['seed']} first={gm['first']} winner={gm['winner']} "
