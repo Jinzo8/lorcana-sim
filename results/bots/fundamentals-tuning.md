@@ -31,9 +31,15 @@ principle scores a move in lore-equivalents and the sum, times the weight, is ad
 | only that 5, weight 2 | 49.1% +- 0.6 |
 | **all six, 5 = clearing threats only (no quest penalty), weight 2: kept** | **51.3% +- 1.6** |
 | same, weight 3 | 49.2% +- 1.8 |
+| same, weight 5 | 47.0% +- 2.0 |
+| same, weight 10 | 44.7% +- 2.0 |
+| same, weight 25 | 42.9% +- 2.2 |
 
 What it says: a penalty on questing a character the opponent could banish costs MOOO 1-2.5 points every way it was
 written. Skipping the quest gives up lore now for a character the opponent can usually still pressure, which
 matches the study's own caveat that early questing is mostly a sign of winning, not a cause. Principle 5 is kept
 in its positive form (clear the threat, then quest). Alone, each nudge changes few moves (+-0.8 intervals: most
 games play out identically); together at weight 2 they are a small, not yet significant, gain.
+
+Heavier weights (asked for after the first league) lose steadily: past weight 2 the nudges overrule the human
+model in spots where its move was better. League at weight 10: fundamentals-league-504-heavy.md.
