@@ -46,7 +46,7 @@ def _side(g, p, cache=None):
                     atk = _attackers(g, o)
                     if cache:
                         cache["atk"][o] = atk
-            if threatened(g, u, wp - c.damage, atk):
+            if threatened(g, u, wp - c.damage, atk, old=True):
                 at_risk += lv + 0.25 * c.d.cost
         if g.has_evasive(u):
             evasive += lv

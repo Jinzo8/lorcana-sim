@@ -338,12 +338,12 @@ def run(g, src, ab, ctx=None):
     if cost and cost.get("optional"):
         if cost.get("ink"):
             if g.ink_available(p) < cost["ink"] or g.ask(p, "may_pay", [True, False], amount=cost["ink"],
-                                                         uid=src) is False:
+                                                         uid=src, effects=ab.effects, ctx=ctx) is False:
                 return
             g.pay_ink(p, cost["ink"])
         if cost.get("discard"):
             hand = g.players[p].hand
-            if not hand or g.ask(p, "may_discard_for", [True, False], uid=src) is False:
+            if not hand or g.ask(p, "may_discard_for", [True, False], uid=src, effects=ab.effects, ctx=ctx) is False:
                 return
             x = g.ask(p, "discard_own", list(hand), may=False) or hand[0]
             g.move(x, "discard")
@@ -367,7 +367,7 @@ def _effect(g, src, p, e, ctx):
     elif k == "ifelse":
         run_effects(g, src, p, e[2] if cond_ok(g, src, e[1], ctx) else e[3], ctx)
     elif k == "may":
-        if g.ask(p, "may_effect", [True, False], uid=src, effects=e[1]) is False:
+        if g.ask(p, "may_effect", [True, False], uid=src, effects=e[1], ctx=ctx) is False:
             ctx["did"] = False
             return
         ctx["did"] = True

@@ -1,6 +1,7 @@
 """Rules-only filters for moves that can never help (shared by both AIs; no card text, no weights).
 
-- A quest worth 0 lore (e.g. a damaged character while Don Karnage is exerted): it only exerts the character.
+- A quest worth 0 lore (e.g. a damaged character while Don Karnage is exerted) that changes nothing but exerting the
+  character. A 0-lore quest that does something else (Support, a "whenever this character quests" trigger) is kept.
 - A challenge where the attacker is banished and the defender takes no damage and stays in play, and
   nothing else changes for the attacker's side (hand, inkwell, lore, ink drops): a pure loss.
 - A challenge by a character with 0 strength (e.g. Thomas - Wide-Eyed Recruit, or a -2 strength debuff) that
@@ -12,10 +13,9 @@ import random
 
 
 class _Quiet:
-    """Stand-in policy for the trial copy: takes the first option, declines 'may' effects."""
+    """Stand-in policy for the trial copy: takes the first option, and takes 'may' effects, so a move whose only
+    benefit is an optional trigger (e.g. 'you may draw a card') still shows that benefit and isn't pruned."""
     def choose(self, g, p, kind, options, info):
-        if info.get("may"):
-            return None
         return options[0] if options else None
 
     def choose_action(self, g, p, actions):
@@ -25,9 +25,27 @@ class _Quiet:
         return []
 
 
+def _snapshot(g, skip):
+    """Everything a move can change, except the exerted state of card `skip`."""
+    pls = tuple((q.lore, len(q.hand), len(q.inkwell), len(q.deck), len(q.discard), q.ink_drops, tuple(q.play))
+                for q in g.players)
+    cs = tuple((u, c.damage, c.exerted if u != skip else None, tuple(sorted(c.tmp.items())) if c.tmp else (),
+                len(c.mods) if c.mods else 0)
+               for q in g.players for u in q.play for c in (g.cards[u],))
+    return pls, cs, len(g.turn_fx) if g.turn_fx else 0
+
+
 def zero_quest(g, a):
+    """A quest for 0 lore that does nothing else: only the quester gets exerted."""
     try:
-        return a[0] == "quest" and g.lore_value(a[1]) <= 0
+        if a[0] != "quest" or g.lore_value(a[1]) > 0:
+            return False
+        before = _snapshot(g, a[1])
+        h = g.clone()
+        h.policies = [_Quiet(), _Quiet()]
+        h.rng = random.Random(0)
+        h.do(a)
+        return _snapshot(h, a[1]) == before
     except Exception:
         return False
 

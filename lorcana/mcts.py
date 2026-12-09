@@ -334,10 +334,10 @@ class MCTSPolicy:
                  deny=1.0, my_weights=None, root_bonus=None, choices="sane", ink_cap=6, quest_lore=True, hand_w=0.7,
                  hand_cap=3, zero_quest=False, skip_waste=True, role=True, role_k=0.6, stage=True, ink_w=0.5,
                  hand_early=0.6, outs=True, mtg=None, kill_boost=3.0, value=True, vmix=0.5, peek=False, read=True, hard=True, end_guard=True, play_guard=False,
-                 dev_stop=False, quest_risk=0.0, futile=False,
+                 dev_stop=False, quest_risk=0.0, futile=False, end_guard_ink=4,
                  root="ucb", prior=None, gumbel_m=16, prior_file=None, combo_w=1.0, **_ignored):
         # 2026-12-08 logic review fixes (results/mvo-logic/REPORT.md), each measured before becoming a default:
-        #   end_guard   never end the turn while a card can still be inked and the inkwell is below ink_cap
+        #   end_guard   never end the turn while a card can still be inked and the inkwell is below end_guard_ink (4)
         #   dev_stop    root plays/inks/shifts/songs are also scored as "do it, then end the turn" (the better of the
         #               two counts), so "develop, then hold back" is a line the search can see
         #   quest_risk  subtracted from a root quest whose character an opposing character can banish for free next
@@ -347,6 +347,9 @@ class MCTSPolicy:
         #   play_guard  never end the turn while a character card can still be played (characters enter ready, so
         #               they can't be challenged on the opponent's next turn)
         self.play_guard = play_guard
+        # end_guard_ink (2026-12-09 audit): end_guard only forces inking below this many cards in the inkwell
+        # (was ink_cap, 6). From there skipping the ink is a move the search can pick, as players do to keep cards
+        self.end_guard_ink = end_guard_ink
         self.end_guard, self.dev_stop, self.quest_risk, self.futile = end_guard, dev_stop, quest_risk, futile
         self.hard = hard   # hard rules: lethal and lethal defense override the search (lorcana/hardrules.py, 2026-12-08)
         self.kill_boost = kill_boost   # playouts take clean kills this many times more often (punish exposure; 3.0 vs 1.0: 53.8% +/- 5.1, 240)
@@ -429,7 +432,7 @@ class MCTSPolicy:
         if len(actions) > 1 and self.futile:
             from .sanity import futile_challenge
             actions = [a for a in actions if not futile_challenge(g, p, a)] or actions
-        if len(actions) > 1 and self.end_guard and len(g.players[p].inkwell) < (self.ink_cap or 99) \
+        if len(actions) > 1 and self.end_guard and len(g.players[p].inkwell) < min(self.ink_cap or 99, self.end_guard_ink) \
                 and any(a[0] == "ink" for a in actions):
             actions = [a for a in actions if a[0] != "end"]
         if len(actions) > 1 and self.play_guard and any(

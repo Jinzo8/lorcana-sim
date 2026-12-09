@@ -747,9 +747,11 @@ class Game:
         acts += activated_abilities(self, p)
         activated_actions = _G.activated_actions
         acts += activated_actions(self, p)
-        # Adventurous: must quest each turn if able
+        # Adventurous: must quest each turn if able. Reckless: can't quest and must challenge each turn
+        # if able, so the turn can't end while a Reckless character can still challenge
         if not any(a[0] == "quest" and (self.cards[a[1]].d.adventurous or (self.cards[a[1]].mods and any(
-                m[0] == "must_quest" for m in self.cards[a[1]].mods))) for a in acts):
+                m[0] == "must_quest" for m in self.cards[a[1]].mods))) for a in acts) and \
+                not any(a[0] == "challenge" and self.has_reckless(a[1]) for a in acts):
             acts.append(("end",))
         return acts
 
@@ -771,15 +773,47 @@ class Game:
                 if self.cards[u].def_id not in seen:
                     seen.add(self.cards[u].def_id)
                     opts.append((u,))
-        if d.sing_together is not None and not singles:
-            chosen, total = [], 0
-            for u in sorted(ready, key=lambda u: -val(u)):
-                chosen.append(u)
-                total += val(u)
-                if total >= d.sing_together:
-                    opts.append(tuple(chosen))
-                    break
+        if d.sing_together is not None:
+            opts += self._sing_together_groups(ready, val, d.sing_together)
         return opts
+
+    SING_GROUPS = 6   # most Sing Together groups offered per song
+
+    def _sing_together_groups(self, ready, val, need):
+        """Sing Together (CR: any number of your characters with total cost N or more may exert to sing the
+        song): the groups of two or more ready characters that reach N with no member to spare (dropping any one
+        falls short), one per set of card defs, least lore exerted first, then least singing value, at most
+        SING_GROUPS of them. A lone character that reaches N is already a plain singer option."""
+        cards = self.cards
+        pool = sorted((u for u in ready if val(u) < need), key=lambda u: (-val(u), cards[u].d.lore, u))
+        if sum(val(u) for u in pool) < need:
+            return []
+        vals = [val(u) for u in pool]
+        suffix = [0] * (len(pool) + 1)
+        for i in range(len(pool) - 1, -1, -1):
+            suffix[i] = suffix[i + 1] + vals[i]
+        found = {}
+        budget = [4000]   # search nodes: a wide board can't stall legal_actions
+
+        def dfs(i, chosen, total):
+            budget[0] -= 1
+            if total >= need:
+                if len(chosen) >= 2 and total - min(vals[j] for j in chosen) < need:
+                    grp = tuple(pool[j] for j in chosen)
+                    key = tuple(sorted(cards[u].def_id for u in grp))
+                    rank = (sum(cards[u].d.lore for u in grp), total, len(grp))
+                    if key not in found or rank < found[key][0]:
+                        found[key] = (rank, grp)
+                return
+            if i == len(pool) or total + suffix[i] < need or budget[0] <= 0:
+                return
+            chosen.append(i)
+            dfs(i + 1, chosen, total + vals[i])
+            chosen.pop()
+            dfs(i + 1, chosen, total)
+
+        dfs(0, [], 0)
+        return [grp for _, grp in sorted(found.values())[:self.SING_GROUPS]]
 
     def challenge_targets(self, att):
         p = self.cards[att].owner
