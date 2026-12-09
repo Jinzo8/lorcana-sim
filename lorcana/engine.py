@@ -729,7 +729,7 @@ class Game:
         activated_actions = _G.activated_actions
         acts += activated_actions(self, p)
         # Adventurous: must quest each turn if able
-        if not any(a[0] == "quest" and (self.c(a[1]).d.adventurous or (self.cards[a[1]].mods and any(
+        if not any(a[0] == "quest" and (self.cards[a[1]].d.adventurous or (self.cards[a[1]].mods and any(
                 m[0] == "must_quest" for m in self.cards[a[1]].mods))) for a in acts):
             acts.append(("end",))
         return acts
@@ -766,14 +766,23 @@ class Game:
         p = self.cards[att].owner
         o = self.opp(p)
         targets = []
+        cards = self.cards
+        ready_ok = None      # can_challenge_ready(att) and the evasive check, read once (pure reads of att)
+        reach = None
         for t in self.chars(o):
-            tc = self.cards[t]
-            if not tc.exerted and not self.can_challenge_ready(att) and not (
-                    not self.cards[att].d.handwritten and self.has_class(t, "Villain")
-                    and self.flag(att, "challenge_ready_villain")):
-                continue
-            if self.has_evasive(t) and not (self.has_evasive(att) or self.has_alert(att)):
-                continue
+            tc = cards[t]
+            if not tc.exerted:
+                if ready_ok is None:
+                    ready_ok = self.can_challenge_ready(att)
+                if not ready_ok and not (
+                        not cards[att].d.handwritten and self.has_class(t, "Villain")
+                        and self.flag(att, "challenge_ready_villain")):
+                    continue
+            if self.has_evasive(t):
+                if reach is None:
+                    reach = self.has_evasive(att) or self.has_alert(att)
+                if not reach:
+                    continue
             if not self.can_be_challenged(t, att):
                 continue
             targets.append(t)
@@ -782,9 +791,12 @@ class Game:
             targets = guards
         # locations can always be challenged (Bodyguard only protects characters)
         for t in self.players[o].play:
-            if self.cards[t].d.type == "location":
-                if self.has_evasive(t) and not (self.has_evasive(att) or self.has_alert(att)):
-                    continue
+            if cards[t].d.type == "location":
+                if self.has_evasive(t):
+                    if reach is None:
+                        reach = self.has_evasive(att) or self.has_alert(att)
+                    if not reach:
+                        continue
                 if self.aura_ids and not self.can_be_challenged(t, att):
                     continue
                 targets.append(t)
