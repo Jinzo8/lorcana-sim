@@ -437,7 +437,8 @@ def _effect(g, src, p, e, ctx):
             x = g.ask(p, "ink_from_hand", opts, may=True)
             if x is not None:
                 g.move(x, "inkwell")
-                g.c(x).exerted = True
+                if len(e) < 3 or e[2]:   # "facedown" alone is ready ink; "facedown and exerted" is exerted
+                    g.c(x).exerted = True
     elif k == "ink_target":
         opts = candidates(g, p, e[1], src, ctx)
         for u in pick(g, p, "debuff", opts, may=True):
@@ -798,6 +799,11 @@ def on_banished(g, uid, in_challenge, by=None):
         if in_challenge:
             for ab in a.by_trigger.get("banished_challenge", ()):
                 run(g, uid, ab, {"controller": c.owner})
+            # "when this character is challenged and banished": only as the defender
+            cc = g.challenge_ctx
+            if cc is not None and cc[1] == uid:
+                for ab in a.by_trigger.get("banished_challenged", ()):
+                    run(g, uid, ab, {"controller": c.owner})
     if in_challenge and by is not None and g.cr(by).zone == "play":
         fire(g, by, "banishes", {"prev": [uid]})
         _fire_others(g, g.cr(by).owner, "your_banishes", by, {"prev": [uid]}, _cls_ok(g, by))

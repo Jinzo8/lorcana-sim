@@ -651,7 +651,7 @@ CARDS2 = {
     "11-85": {"FOUND YA": on("play", lambda g, s, p, c: g.players[g.opp(p)].known_hand.update(g.players[g.opp(p)].hand),
                              "FOUND YA")},
     "11-91": {"SLIPPERY SLOPE": [on("play", lambda g, s, p, c: discard_own(g, g.opp(p)), "SLIPPERY SLOPE"),
-                                 on("banished", lambda g, s, p, c: discard_own(g, g.opp(p)), "SLIPPERY SLOPE")]},
+                                 on("leaves_play", lambda g, s, p, c: discard_own(g, g.opp(p)), "SLIPPERY SLOPE")]},
     "11-92": {"IMPRESSIVE LEAPS": on("ev:chosen", _impressive_leaps, "IMPRESSIVE LEAPS")},
     "11-93": {"SPIRIT OF GIVING": on("ev:boost_used", _spirit_of_giving, "SPIRIT OF GIVING"),
               "WELL WISHES": on("ev:banished", _well_wishes, "WELL WISHES")},
