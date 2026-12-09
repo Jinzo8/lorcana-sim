@@ -397,3 +397,10 @@ Two options on top of the human-style AI (PR 76), each tested against it on ever
 606 games, and `human_roll: 3` (rollout opponents reply like people, `HumanGreedy` in `lorcana/ai.py`) 51.3% ± 2.3
 over 536. Both about +1 point, neither a clear gain. `human_floor` clips the human prior (untested).
 Details: [results/strength/RESULTS.md](results/strength/RESULTS.md).
+
+## AlphaGo leaf mixing (2026-12-09): off by default
+
+`LookaheadPolicy(roll_mix=0.5)` blends a longer rollout into Optimus's leaf score, as AlphaGo blended its value net
+and rollouts. Fast Megatron playouts (`roll_n` 4, 3 more turns): 46.9% ± 3.5; Optimus's own greedy play for 2 more
+turns (`roll_pol: "greedy"`, `roll_turns` 2): 48.3% ± 3.4. Both SPRT-rejected over 288 paired games: the limit is
+the leaf value, not the horizon. Retest with a value net as the leaf. Details: [results/alphago/FINDINGS.md](results/alphago/FINDINGS.md).

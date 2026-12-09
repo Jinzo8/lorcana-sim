@@ -4,6 +4,7 @@ GreedyPolicy: for every decision in the main phase it tries each legal action on
 copy of the game, scores the result with a heuristic evaluation, and takes the best
 action until ending the turn scores highest. Choices inside effects use simple rules.
 """
+import math
 import random
 
 from .engine import WIN_LORE, GameOver, Game
@@ -1465,8 +1466,18 @@ class LookaheadPolicy(GreedyPolicy):
                  role=True, stage=True, wipe=True, hwm=True, ink_late=True, outs=True, mtg=None,
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
-                 er_plan=True, human_prior=2.0, human_policy="data/human_policy.json", human_k=0, human_floor=None, human_roll=0.0, human_roll_both=False):
+                 er_plan=True, human_prior=2.0, human_policy="data/human_policy.json", human_k=0, human_floor=None, human_roll=0.0, human_roll_both=False,
+                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
         super().__init__(seed, w, feat)
+        # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
+        # fast rollout from that leaf to the end. Here the "value" is our evaluation after the opponent's reply
+        # (as a chance to win, win_prob) and the fast rollout is roll_n of Megatron's rules-only playouts for
+        # roll_turns more turns (both sides), scored by the lore race (lore, board lore, cards in hand). roll_mix is
+        # lam: 0 = off (the evaluation alone). It lets the search see 2-3 more turns of the race at a small cost.
+        # roll_pol "greedy": the longer rollout is played by our own greedy policy and judged by our own evaluation
+        # (a TD(lambda)-style mix of the value at two depths) instead of Megatron's playouts and lore-race score
+        self.roll_mix, self.roll_turns, self.roll_n, self.roll_hand = roll_mix, roll_turns, roll_n, roll_hand
+        self.roll_pol = roll_pol
         # play like real players (tools/human_policy.py): add human_prior * close * log P_human(move) to each
         # looked-ahead move's mean, so near-ties go the way players usually go (default 2: held-out agreement 41% -> 50%, h2h 53% +- 7 vs 0). 0 = off
         self.human_prior = human_prior
@@ -1965,12 +1976,66 @@ class LookaheadPolicy(GreedyPolicy):
             pass
         finally:
             self.simulating = prev
+        z = self._fast_playouts(h, p, rng) if self.roll_mix and not h.ended else None
         if self.ready_eval and not h.ended and h.active == p:
             for u in h.chars(p):
                 if h.can_ready(u):
                     h.c(u).exerted = False
         v = evaluate(h, p, mover=h.active if self.turn_aware else None)
+        if z is not None and -1e5 < v < 1e5:
+            # AlphaGo's mix, in chance-to-win space, then back to evaluation units (inverse of win_prob)
+            T = self._wp or 25.0
+            q = (1.0 - self.roll_mix) * win_prob(v, T) + self.roll_mix * z
+            if self._wp:
+                return q
+            q = min(1.0 - 1e-4, max(1e-4, q))
+            return T * (math.log(q / (1.0 - q)) - 0.6)
         return win_prob(v, self._wp) if self._wp else v
+
+    def _fast_playouts(self, h, p, rng):
+        """Mean result in [0, 1] of roll_n fast rules-only playouts (Megatron's playout policy) from h, roll_turns
+        more turns for both sides. Unfinished games are scored by the lore race: lore lead + board lore lead +
+        roll_hand x cards in hand (up to 3), squashed by tanh as in Megatron."""
+        from .mcts import PlayoutPolicy, board_lore as m_board_lore
+        tot = 0.0
+        prev = self.simulating
+        self.simulating = True
+        try:
+            for _ in range(self.roll_n):
+                x = h.clone()
+                x.rng = random.Random(rng.random())
+                if self.roll_pol == "greedy":
+                    gp = GreedyPolicy(rng.random(), self.w, tuple(self.feat))
+                    gp.simulating = True
+                    x.policies = [gp, gp]
+                    try:
+                        for _t in range(self.roll_turns):
+                            x.take_turn()
+                    except GameOver:
+                        pass
+                    if x.ended:
+                        tot += 0.5 if x.winner is None else (1.0 if x.winner == p else 0.0)
+                    else:
+                        tot += win_prob(evaluate(x, p, mover=x.active if self.turn_aware else None))
+                    continue
+                pol = PlayoutPolicy(random.Random(rng.random()), None, True, None, True, 6, True, 3.0)
+                x.policies = [pol, pol]
+                start = x.turn
+                try:
+                    while not x.ended and x.turn - start < self.roll_turns:
+                        x.take_turn()
+                except GameOver:
+                    pass
+                if x.ended:
+                    tot += 0.5 if x.winner is None else (1.0 if x.winner == p else 0.0)
+                    continue
+                o = 1 - p
+                lead = x.players[p].lore - x.players[o].lore + m_board_lore(x, p) - m_board_lore(x, o)
+                lead += self.roll_hand * (min(len(x.players[p].hand), 3) - min(len(x.players[o].hand), 3))
+                tot += 0.5 + 0.5 * math.tanh(lead / 6.0)
+        finally:
+            self.simulating = prev
+        return tot / self.roll_n
 
 
 # Porfiry vs Worlds Amber/Steel: win-rate difference (points) with the card in the opening 7,
