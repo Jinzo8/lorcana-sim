@@ -1,0 +1,163 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Experiment 624
+T2 P1: inks Mickey Mouse - Amber Champion
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Hades - Looking for a Deal
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Nani - Stage Manager
+T4 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.30), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6, Mike Wazowski - Heroic Climber 5.7
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Toulouse - Rough and Tumble for 2
+T5 P0: plays Jafar - Royal Vizier for 2
+T6 P1: inks Finnick - Tiny Terror
+T6 P1: plays Dale - Ready for His Shot for 4
+T6 P1: Mike Wazowski - Heroic Climber challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T6 P1: Pepita - Watchful Alebrije is banished
+T7 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.23), posture defend, safe questers 1/2, top threats: Dale - Ready for His Shot 11.5, Mike Wazowski - Heroic Climber 6.3
+T7 P0: inks Strength of a Raging Fire
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T7 P0: Jafar - Royal Vizier challenges Mike Wazowski - Heroic Climber: deals 3, takes 4
+T7 P0: Jafar - Royal Vizier is banished
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T8 P1: inks Finnick - Tiny Terror
+T8 P1: plays Pluto - Friendly Pooch for 1
+T8 P1: plays Pocahontas - Guiding the Tribe for 2
+T8 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T8 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T8 P1:   P1 plays Mickey Mouse - Best in Town for free
+T8 P1: plays Thomas - Wide-Eyed Recruit for 1
+T9 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 7), initiative them (-0.54), posture defend, safe questers 1/2, top threats: Dale - Ready for His Shot 7.5, Mickey Mouse - Best in Town 7.2
+T9 P0: inks Cheshire Cat - Inexplicable
+T9 P0: plays Mrs. Incredible - Super Stretchy for 5
+T10 P1: plays Mickey Mouse - Expedition Leader for 4
+T10 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 5)
+T10 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 6)
+T10 P1: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T10 P1: quests with Dale - Ready for His Shot (+2, now 9)
+T11 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T11 P0:     P0 chooses mode 2
+T11 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 9), initiative them (-0.33), posture defend, safe questers 2/3, top threats: Dale - Ready for His Shot 5.5, Mickey Mouse - Expedition Leader 5.4
+T11 P0: inks Jafar - Royal Vizier
+T11 P0: Mrs. Incredible - Super Stretchy challenges Dale - Ready for His Shot: deals 5, takes 4
+T11 P0: Dale - Ready for His Shot is banished
+T11 P0: Dumbo - Ninth Wonder of the Universe challenges Pluto - Friendly Pooch: deals 3, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0: plays Can't Hold It Back Anymore for 4
+T11 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T11 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T11 P0: Mickey Mouse - Expedition Leader is banished
+T11 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T11 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T11 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T11 P0: Toulouse - Rough and Tumble challenges Mickey Mouse - Best in Town: deals 1, takes 0
+T12 P1: plays Nani - Stage Manager for 3
+T12 P1: plays Pocahontas - Guiding the Tribe for 2
+T12 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T12 P1: quests with Mickey Mouse - Best in Town (+2, now 11)
+T12 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 12)
+T12 P1: quests with Pocahontas - Guiding the Tribe (+1, now 13)
+T13 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T13 P0:     P0 chooses mode 2
+T13 P0:   [principles] clocks me 4 / them 2 (rate 5 vs 6), initiative even (+0.00), posture defend, safe questers 3/4, top threats: Mickey Mouse - Best in Town 4.6, Nani - Stage Manager 3.2
+T13 P0: Dumbo - Ninth Wonder of the Universe challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T13 P0: Mickey Mouse - Best in Town is banished
+T13 P0: Mrs. Incredible - Super Stretchy challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T13 P0: Pocahontas - Guiding the Tribe is banished
+T13 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T13 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0: Toulouse - Rough and Tumble challenges Thomas - Wide-Eyed Recruit: deals 1, takes 0
+T14 P1: plays Pocahontas - Peacekeeper for 5
+T14 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T14 P1: Nani - Stage Manager challenges Toulouse - Rough and Tumble: deals 3, takes 1
+T14 P1: Toulouse - Rough and Tumble is banished
+T14 P1: quests with Pocahontas - Guiding the Tribe (+1, now 14)
+T14 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 15)
+T15 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T15 P0:     P0 chooses mode 2
+T15 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 5), initiative even (+0.11), posture defend, safe questers 3/4, top threats: Pocahontas - Peacekeeper 3.5, Nani - Stage Manager 2.2
+T15 P0: Dumbo - Ninth Wonder of the Universe challenges Thomas - Wide-Eyed Recruit: deals 3, takes 0
+T15 P0: Thomas - Wide-Eyed Recruit is banished
+T15 P0: inks Jafar - Royal Vizier
+T15 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T15 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0: Luisa Madrigal - Confident Climber challenges Pocahontas - Guiding the Tribe: deals 6, takes 2
+T15 P0: Pocahontas - Guiding the Tribe is banished
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T15 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 4)
+T15 P0: plays Rafiki - Mystical Fighter for 1
+T16 P1: quests with Pocahontas - Peacekeeper (+2, now 17)
+T16 P1: quests with Nani - Stage Manager (+1, now 18)
+T16 P1: plays Thomas - Wide-Eyed Recruit for 1
+T17 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T17 P0:     P0 chooses mode 2
+T17 P0:   [principles] clocks me 3 / them 1 (rate 6 vs 4), initiative me (+0.34), posture defend, safe questers 4/5, top threats: Pocahontas - Peacekeeper 3.5, Nani - Stage Manager 2.2
+T17 P0: Luisa Madrigal - Confident Climber challenges Nani - Stage Manager: deals 6, takes 3
+T17 P0: Nani - Stage Manager is banished
+T17 P0: Mrs. Incredible - Super Stretchy challenges Pocahontas - Peacekeeper: deals 5, takes 3
+T17 P0: Pocahontas - Peacekeeper is banished
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:     P0 picks Thomas - Wide-Eyed Recruit (P1's) [debuff]
+T17 P0: Thomas - Wide-Eyed Recruit is banished
+T17 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T17 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T17 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T17 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 6)
+T17 P0: plays Hades - Looking for a Deal for 5
+T17 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 7)
+T18 P1: plays Mike Wazowski - Heroic Climber for 2
+T18 P1:   P1 takes revealed Nani - Stage Manager
+T18 P1:   P0 takes revealed Cheshire Cat - Inexplicable
+T19 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T19 P0:     P0 chooses mode 2
+T19 P0:   [principles] clocks me 2 / them 2 (rate 7 vs 1), initiative me (+0.75), posture race, safe questers 6/6, top threats: Mike Wazowski - Heroic Climber 2.7
+T19 P0: inks Cheshire Cat - Inexplicable
+T19 P0: plays Luisa Madrigal - Pushing Through for 1
+T19 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T19 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P0: plays Shere Khan - Khan Industries CEO for 4
+T19 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T19 P0:     P0 picks Mrs. Incredible - Super Stretchy [buff]
+T19 P0: Mrs. Incredible - Super Stretchy challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T19 P0: Mike Wazowski - Heroic Climber is banished
+T19 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T19 P0: quests with Hades - Looking for a Deal (+1, now 9)
+T19 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 10)
+T19 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0: quests with Luisa Madrigal - Confident Climber (+1, now 11)
+T19 P0: quests with Rafiki - Mystical Fighter (+1, now 12)
+T20 P1: plays Nani - Stage Manager for 3
+T20 P1:     P1 picks Grandmother Willow - Ancient Advisor [look_take]
+T21 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T21 P0:     P0 chooses mode 2
+T21 P0:   [principles] clocks me 1 / them 2 (rate 9 vs 1), initiative me (+0.75), posture race, safe questers 4/8, top threats: Nani - Stage Manager 2.2
+T21 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 14)
+T21 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 15)
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T21 P0: quests with Luisa Madrigal - Confident Climber (+1, now 17)
+T21 P0: quests with Rafiki - Mystical Fighter (+1, now 18)
+T21 P0: quests with Hades - Looking for a Deal (+1, now 19)
+T21 P0: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T21 P0: GAME OVER: P0 wins

@@ -1,0 +1,142 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Benja - Guardian of the Dragon Gem
+T2 P1: inks Mickey Mouse - Expedition Leader
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Aurora - Holding Court 5.8
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Toulouse - Rough and Tumble for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: quests with Aurora - Holding Court (+1, now 1)
+T4 P1:   Aurora - Holding Court: ROYAL WELCOME
+T4 P1: plays Grandmother Willow - Ancient Advisor for 2
+T4 P1: plays Pocahontas - Guiding the Tribe for 0
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P0:   [principles] clocks me 13 / them 6 (rate 1 vs 3), initiative them (-0.50), posture defend, safe questers 0/1, top threats: Pocahontas - Guiding the Tribe 6.0, Grandmother Willow - Ancient Advisor 5.9
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T5 P0:     P0 picks Junior Woodchuck Guidebook [discard_own]
+T5 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T5 P0: Demona - Imperious Spellcaster challenges Aurora - Holding Court: deals 4, takes 1
+T5 P0: Aurora - Holding Court is banished
+T6 P1: inks Mickey Mouse - Expedition Leader
+T6 P1: plays Elinor - Renowned Diplomat for 3
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative them (-0.22), posture defend, safe questers 0/2, top threats: Elinor - Renowned Diplomat 6.4, Pocahontas - Guiding the Tribe 6.0
+T7 P0: inks Strength of a Raging Fire
+T7 P0: plays Sven - Leaping Reindeer for 4
+T8 P1: inks Mickey Mouse - Expedition Leader
+T8 P1: plays Mike Wazowski - Heroic Climber for 1
+T8 P1:   P1 takes revealed Aurora - Holding Court
+T8 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T8 P1: plays Aurora - Holding Court for 1
+T8 P1: plays Mike Wazowski - Heroic Climber for 2
+T8 P1:   P1 takes revealed Ursula - Deceiver
+T8 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T8 P1: Pocahontas - Guiding the Tribe challenges Demona - Imperious Spellcaster: deals 2, takes 4
+T8 P1: Demona - Imperious Spellcaster is banished
+T8 P1: Pocahontas - Guiding the Tribe is banished
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 5), initiative them (-0.40), posture defend, safe questers 1/2, top threats: Elinor - Renowned Diplomat 5.4, Grandmother Willow - Ancient Advisor 4.9
+T9 P0: inks Rafiki - Mystical Fighter
+T9 P0: plays Mrs. Incredible - Super Stretchy for 5
+T10 P1: inks Ursula - Deceiver
+T10 P1: quests with Aurora - Holding Court (+1, now 2)
+T10 P1:   Aurora - Holding Court: ROYAL WELCOME
+T10 P1: plays Dale - Ready for His Shot for 3
+T10 P1: plays Mike Wazowski - Heroic Climber for 2
+T10 P1:   P1 takes revealed Ursula - Deceiver
+T10 P1:   P0 takes revealed Cheshire Cat - Inexplicable
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T10 P1:   P1 takes revealed Ursula - Deceiver
+T10 P1:   P0 takes revealed Demona - Imperious Spellcaster
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T10 P1:   P1 takes revealed Finnick - Tiny Terror
+T10 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T11 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T11 P0:     P0 chooses mode 2
+T11 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 8), initiative them (-0.40), posture defend, safe questers 2/3, top threats: Dale - Ready for His Shot 5.5, Elinor - Renowned Diplomat 3.5
+T11 P0: inks Pepita - Watchful Alebrije
+T11 P0: plays Shere Khan - Khan Industries CEO for 4
+T11 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T11 P0:     P0 picks Mrs. Incredible - Super Stretchy [buff]
+T11 P0: Mrs. Incredible - Super Stretchy challenges Dale - Ready for His Shot: deals 5, takes 4
+T11 P0: Dale - Ready for His Shot is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: plays Demona - Imperious Spellcaster for 3
+T11 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T12 P1: inks Dale - Ready for His Shot
+T12 P1: plays Aurora - Holding Court for 0
+T12 P1: quests with Aurora - Holding Court (+1, now 7)
+T12 P1:   Aurora - Holding Court: ROYAL WELCOME
+T12 P1: plays Finnick - Tiny Terror for 1
+T12 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T12 P1:     P1 picks Sven - Leaping Reindeer (P0's) [bounce]
+T12 P1:   returns Sven - Leaping Reindeer to hand
+T12 P1: plays Ursula - Deceiver for 2
+T12 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T12 P1: Grandmother Willow - Ancient Advisor challenges Mrs. Incredible - Super Stretchy: deals 1, takes 5
+T12 P1: Mrs. Incredible - Super Stretchy is banished
+T12 P1: Grandmother Willow - Ancient Advisor is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T12 P1:   P1 takes revealed Ursula - Deceiver
+T12 P1:   P0 takes revealed Jafar - Royal Vizier
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T12 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T12 P1: plays Thomas - Wide-Eyed Recruit for 1
+T12 P1: quests with Elinor - Renowned Diplomat (+1, now 10)
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T13 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 8), initiative them (-0.36), posture defend, safe questers 0/3, top threats: Elinor - Renowned Diplomat 3.3, Ursula - Deceiver 2.9
+T13 P0: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T13 P0: Shere Khan - Khan Industries CEO is banished
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: plays Hades - Looking for a Deal for 5
+T13 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T13 P0:     P0 picks Ursula - Deceiver (P1's) [debuff]
+T13 P0:   P1 puts Ursula - Deceiver on the bottom of their deck
+T13 P0: inks Jafar - Royal Vizier
+T13 P0: plays Benja - Guardian of the Dragon Gem for 3
+T13 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T13 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0: Toulouse - Rough and Tumble challenges Mike Wazowski - Heroic Climber: deals 1, takes 0
+T14 P1: inks Ursula - Deceiver
+T14 P1: quests with Aurora - Holding Court (+1, now 12)
+T14 P1:   Aurora - Holding Court: ROYAL WELCOME
+T14 P1: quests with Aurora - Holding Court (+1, now 13)
+T14 P1:   Aurora - Holding Court: ROYAL WELCOME
+T14 P1: plays Pocahontas - Peacekeeper for 3
+T14 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T14 P1: plays Ursula - Deceiver for 2
+T14 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T14 P1:   P1 takes revealed Mickey Mouse - Amber Champion
+T14 P1: plays Mickey Mouse - Best in Town for 1
+T14 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 15)
+T14 P1: quests with Finnick - Tiny Terror (+1, now 16)
+T15 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 10), initiative them (-0.24), posture defend, safe questers 1/4, top threats: Pocahontas - Peacekeeper 3.5, Mickey Mouse - Best in Town 2.6
+T15 P0: inks Pepita - Watchful Alebrije
+T15 P0: plays Shere Khan - Khan Industries CEO for 4
+T15 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T15 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T15 P0: plays Sven - Leaping Reindeer for 4
+T15 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: Hades - Looking for a Deal challenges Aurora - Holding Court: deals 3, takes 1
+T15 P0: Aurora - Holding Court is banished
+T15 P0: Benja - Guardian of the Dragon Gem challenges Aurora - Holding Court: deals 2, takes 1
+T15 P0: Aurora - Holding Court is banished
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 1)
+T16 P1: quests with Pocahontas - Peacekeeper (+2, now 18)
+T16 P1: quests with Mickey Mouse - Best in Town (+2, now 20)
+T16 P1: GAME OVER: P1 wins

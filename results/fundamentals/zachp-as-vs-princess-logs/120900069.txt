@@ -1,0 +1,104 @@
+T0 P1: P1 mulligans 6
+T0 P0: P0 mulligans 1
+T1 P1: inks Dale - Ready for His Shot
+T1 P1: plays Aurora - Holding Court for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Aurora - Holding Court 5.8
+T2 P0: inks Strength of a Raging Fire
+T2 P0: plays Luisa Madrigal - Pushing Through for 1
+T3 P1: inks Thomas - Wide-Eyed Recruit
+T3 P1: plays Mike Wazowski - Heroic Climber for 2
+T3 P1:   P1 takes revealed Aurora - Holding Court
+T3 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T4 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.37), posture flip, safe questers 1/1, top threats: Aurora - Holding Court 5.8, Mike Wazowski - Heroic Climber 5.7
+T4 P0: inks Benja - Guardian of the Dragon Gem
+T4 P0: plays Toulouse - Rough and Tumble for 2
+T5 P1: inks Aurora - Holding Court
+T5 P1: plays Grandmother Willow - Ancient Advisor for 2
+T5 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T5 P1:   P1 takes revealed Aladdin - Doing His Part
+T5 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T5 P1: quests with Aurora - Holding Court (+1, now 2)
+T5 P1:   Aurora - Holding Court: ROYAL WELCOME
+T5 P1: plays Aladdin - Doing His Part for 1
+T6 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.38), posture defend, safe questers 0/2, top threats: Aladdin - Doing His Part 5.2, Grandmother Willow - Ancient Advisor 4.9
+T6 P0: inks Pepita - Watchful Alebrije
+T6 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T6 P0: Aurora - Holding Court is banished
+T6 P0: plays Benja - Guardian of the Dragon Gem for 3
+T6 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P1: inks Dale - Ready for His Shot
+T7 P1: plays Mickey Mouse - Expedition Leader for 3
+T7 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T7 P1:   P1 takes revealed Aurora - Holding Court
+T7 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T7 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff_strength]
+T7 P1:   Benja - Guardian of the Dragon Gem gets -2 strength
+T7 P1: Aladdin - Doing His Part challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T7 P1: Luisa Madrigal - Pushing Through is banished
+T7 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
+T7 P1:     P1 picks Toulouse - Rough and Tumble (P0's) [debuff_strength]
+T7 P1:   Toulouse - Rough and Tumble gets -2 strength
+T7 P1: plays Aurora - Holding Court for 1
+T8 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 6), initiative them (-0.46), posture defend, safe questers 0/2, top threats: Mickey Mouse - Expedition Leader 7.2, Aladdin - Doing His Part 4.2
+T8 P0: inks Pepita - Watchful Alebrije
+T8 P0: plays Angel - Experiment 624 for 4
+T8 P0:     P0 picks Rafiki - Mystical Fighter [discard_own]
+T8 P0: Angel - Experiment 624: GOOD AIM, discards Rafiki - Mystical Fighter
+T8 P0:     P0 picks Aladdin - Doing His Part (P1's) [damage]
+T8 P0: Aladdin - Doing His Part is banished
+T9 P1: inks Mickey Mouse - Best in Town
+T9 P1: quests with Aurora - Holding Court (+1, now 5)
+T9 P1:   Aurora - Holding Court: ROYAL WELCOME
+T9 P1: plays Lionheart - Incumbent Mayor for 5
+T9 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T9 P1:     P1 picks Mickey Mouse - Expedition Leader [buff]
+T9 P1:     P1 picks Mike Wazowski - Heroic Climber [buff]
+T9 P1: quests with Mike Wazowski - Heroic Climber (+2, now 7)
+T9 P1:   P1 takes revealed Ursula - Deceiver
+T9 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T9 P1: quests with Mickey Mouse - Expedition Leader (+3, now 10)
+T9 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 11)
+T9 P1:     P1 picks Angel - Experiment 624 (P0's) [debuff_strength]
+T9 P1:   Angel - Experiment 624 gets -2 strength
+T10 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 7), initiative them (-0.32), posture defend, safe questers 0/3, top threats: Lionheart - Incumbent Mayor 5.7, Mickey Mouse - Expedition Leader 5.2
+T10 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T10 P0: inks Jafar - Royal Vizier
+T10 P0:     P0 picks Toulouse - Rough and Tumble [discard_own]
+T10 P0: Angel - Experiment 624: GOOD AIM, discards Toulouse - Rough and Tumble
+T10 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [damage]
+T10 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P1: inks Ursula - Deceiver
+T11 P1: plays Lionheart - Incumbent Mayor for 6
+T11 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T11 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T11 P1:     P1 picks Mickey Mouse - Expedition Leader [buff]
+T11 P1: quests with Mickey Mouse - Expedition Leader (+3, now 14)
+T11 P1: quests with Mike Wazowski - Heroic Climber (+1, now 15)
+T11 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T11 P1:   P0 takes revealed Mrs. Incredible - Super Stretchy
+T11 P1:     P1 picks Angel - Experiment 624 (P0's) [debuff_strength]
+T11 P1:   Angel - Experiment 624 gets -2 strength
+T11 P1: quests with Aurora - Holding Court (+1, now 16)
+T11 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff_strength]
+T11 P1:   Dumbo - Ninth Wonder of the Universe gets -2 strength
+T11 P1:   Aurora - Holding Court: ROYAL WELCOME
+T11 P1: quests with Lionheart - Incumbent Mayor (+3, now 19)
+T11 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff_strength]
+T11 P1:   Benja - Guardian of the Dragon Gem gets -2 strength
+T12 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 8), initiative them (-0.33), posture defend, safe questers 1/4, top threats: Lionheart - Incumbent Mayor 3.7, Lionheart - Incumbent Mayor 3.7
+T12 P0: plays Hades - Looking for a Deal for 5
+T12 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T12 P0:     P0 picks Lionheart - Incumbent Mayor (P1's) [debuff]
+T12 P0:   P1 puts Lionheart - Incumbent Mayor on the bottom of their deck
+T12 P0: inks Jafar - Royal Vizier
+T12 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T12 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T12 P0:     P0 picks Luisa Madrigal - Pushing Through [discard_own]
+T12 P0: Angel - Experiment 624: GOOD AIM, discards Luisa Madrigal - Pushing Through
+T12 P0:     P0 picks Aurora - Holding Court (P1's) [damage]
+T12 P0: Aurora - Holding Court is banished
+T12 P0: quests with Toulouse - Rough and Tumble (+1, now 2)
+T12 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T12 P0: quests with Angel - Experiment 624 (+1, now 5)
+T13 P1: quests with Mickey Mouse - Expedition Leader (+2, now 21)
+T13 P1: GAME OVER: P1 wins

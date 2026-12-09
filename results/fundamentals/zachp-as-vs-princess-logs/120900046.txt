@@ -1,0 +1,108 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 5
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Mickey Mouse - Amber Champion
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T4 P1:   P1 plays Pluto - Friendly Pooch for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.43), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 8.6, Pocahontas - Guiding the Tribe 5.0
+T5 P0: inks Toulouse - Rough and Tumble
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T6 P1: inks Aurora - Holding Court
+T6 P1: plays Dale - Ready for His Shot for 4
+T6 P1: Pocahontas - Guiding the Tribe challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T6 P1: Pepita - Watchful Alebrije is banished
+T6 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T7 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.46), posture defend, safe questers 0/1, top threats: Dale - Ready for His Shot 9.5, Pocahontas - Guiding the Tribe 5.2
+T7 P0: inks Dumbo - Ninth Wonder of the Universe
+T7 P0: plays Benja - Guardian of the Dragon Gem for 3
+T7 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P0: sings Strength of a Raging Fire with Shere Khan - Khan Industries CEO
+T7 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [damage]
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T8 P1: plays Nani - Stage Manager for 3
+T8 P1:     P1 picks Pluto - Friendly Pooch [look_take]
+T8 P1: inks Ursula - Deceiver
+T8 P1: plays Pluto - Friendly Pooch for 1
+T8 P1: Pluto - Friendly Pooch challenges Shere Khan - Khan Industries CEO: deals 2, takes 4
+T8 P1: Shere Khan - Khan Industries CEO is banished
+T8 P1: Pluto - Friendly Pooch is banished
+T9 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.44), posture defend, safe questers 0/1, top threats: Dale - Ready for His Shot 9.5, Nani - Stage Manager 5.2
+T9 P0: inks Demona - Scourge of the Wyvern Clan
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T9 P0: plays Can't Hold It Back Anymore for 4
+T9 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T9 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Mike Wazowski - Heroic Climber for 2
+T10 P1:   P1 takes revealed Ursula - Deceiver
+T10 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T10 P1: plays Aladdin - Doing His Part for 2
+T10 P1: Pluto - Friendly Pooch: GOOD DOG
+T10 P1: plays Ursula - Deceiver for 1
+T10 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T10 P1: quests with Nani - Stage Manager (+1, now 4)
+T10 P1: quests with Dale - Ready for His Shot (+2, now 6)
+T11 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 7), initiative them (-0.54), posture defend, safe questers 0/2, top threats: Dale - Ready for His Shot 5.5, Mike Wazowski - Heroic Climber 3.3
+T11 P0: plays Pepita - Watchful Alebrije for 2
+T11 P0: plays Luisa Madrigal - Pushing Through for 1
+T12 P1: plays Pocahontas - Guiding the Tribe for 2
+T12 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T12 P1:   P1 takes revealed Finnick - Tiny Terror
+T12 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T12 P1: plays Finnick - Tiny Terror for 1
+T12 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T12 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [bounce]
+T12 P1:   returns Benja - Guardian of the Dragon Gem to hand
+T12 P1: quests with Pluto - Friendly Pooch (+1, now 8)
+T12 P1: quests with Ursula - Deceiver (+1, now 9)
+T12 P1: quests with Nani - Stage Manager (+1, now 10)
+T12 P1: quests with Aladdin - Doing His Part (+1, now 11)
+T12 P1: quests with Dale - Ready for His Shot (+2, now 13)
+T13 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 9), initiative them (-0.56), posture defend, safe questers 0/3, top threats: Dale - Ready for His Shot 3.5, Mike Wazowski - Heroic Climber 2.3
+T13 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T13 P0: Rafiki - Mystical Fighter challenges Nani - Stage Manager: deals 3, takes 3
+T13 P0: Rafiki - Mystical Fighter is banished
+T13 P0: Nani - Stage Manager is banished
+T13 P0: Pepita - Watchful Alebrije challenges Dale - Ready for His Shot: deals 4, takes 4
+T13 P0: Pepita - Watchful Alebrije is banished
+T13 P0: Dale - Ready for His Shot is banished
+T13 P0: inks Benja - Guardian of the Dragon Gem
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T13 P0: plays Pepita - Watchful Alebrije for 2
+T13 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T14 P1: plays Pocahontas - Peacekeeper for 5
+T14 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T14 P1: quests with Ursula - Deceiver (+1, now 14)
+T14 P1: quests with Pocahontas - Guiding the Tribe (+1, now 15)
+T14 P1: quests with Aladdin - Doing His Part (+1, now 16)
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T14 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T14 P1:   P0 takes revealed Cheshire Cat - Inexplicable
+T14 P1: quests with Finnick - Tiny Terror (+1, now 18)
+T15 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 7), initiative them (-0.38), posture defend, safe questers 1/3, top threats: Pocahontas - Peacekeeper 3.5, Aladdin - Doing His Part 2.1
+T15 P0: plays Cheshire Cat - Inexplicable for 3
+T15 P0: plays Toulouse - Rough and Tumble for 2
+T15 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: Peter Pan's Shadow - Elusive Prankster challenges Finnick - Tiny Terror: deals 2, takes 1
+T15 P0: Finnick - Tiny Terror is banished
+T15 P0: Luisa Madrigal - Pushing Through challenges Pocahontas - Guiding the Tribe: deals 2, takes 2
+T16 P1: quests with Pocahontas - Peacekeeper (+2, now 20)
+T16 P1: GAME OVER: P1 wins

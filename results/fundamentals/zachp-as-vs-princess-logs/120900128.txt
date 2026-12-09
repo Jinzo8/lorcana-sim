@@ -1,0 +1,142 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 6
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Pluto - Friendly Pooch for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Pluto - Friendly Pooch 5.6
+T3 P0: inks Toulouse - Rough and Tumble
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Aurora - Holding Court [play_free]
+T4 P1:   P1 plays Aurora - Holding Court for free
+T5 P0:   [principles] clocks me 13 / them 6 (rate 1 vs 3), initiative them (-0.36), posture flip, safe questers 1/1, top threats: Pocahontas - Guiding the Tribe 6.0, Aurora - Holding Court 5.8
+T5 P0: inks Benja - Guardian of the Dragon Gem
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T5 P0: Jafar - Royal Vizier challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T5 P0: Jafar - Royal Vizier is banished
+T5 P0: Pocahontas - Guiding the Tribe is banished
+T6 P1: inks Nani - Stage Manager
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Ursula - Deceiver for 1
+T6 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T7 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 4), initiative them (-0.48), posture flip, safe questers 1/1, top threats: Ursula - Deceiver 5.9, Grandmother Willow - Ancient Advisor 5.9
+T7 P0: inks Pepita - Watchful Alebrije
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T8 P1: inks Nani - Stage Manager
+T8 P1: plays Grandmother Willow - Ancient Advisor for 1
+T8 P1: plays Elinor - Renowned Diplomat for 3
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 6), initiative them (-0.38), posture defend, safe questers 1/2, top threats: Elinor - Renowned Diplomat 5.4, Ursula - Deceiver 4.9
+T9 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T9 P0: inks Dumbo - Ninth Wonder of the Universe
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T10 P1: quests with Aurora - Holding Court (+1, now 1)
+T10 P1:   Aurora - Holding Court: ROYAL WELCOME
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 2)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T10 P1: plays Ursula - Deceiver for 0
+T10 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T10 P1: quests with Ursula - Deceiver (+1, now 4)
+T10 P1: quests with Elinor - Renowned Diplomat (+1, now 5)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T11 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 7), initiative them (-0.21), posture defend, safe questers 2/4, top threats: Elinor - Renowned Diplomat 3.3, Ursula - Deceiver 2.9
+T11 P0: plays Benja - Guardian of the Dragon Gem for 3
+T11 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T11 P0: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T11 P0: Shere Khan - Khan Industries CEO is banished
+T11 P0: Elinor - Renowned Diplomat is banished
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0: Peter Pan's Shadow - Elusive Prankster challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0: Dumbo - Ninth Wonder of the Universe challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T12 P1: plays Dale - Ready for His Shot for 4
+T12 P1: Ursula - Deceiver challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T12 P1: Rafiki - Mystical Fighter is banished
+T12 P1: quests with Aurora - Holding Court (+1, now 8)
+T12 P1:   Aurora - Holding Court: ROYAL WELCOME
+T12 P1: quests with Ursula - Deceiver (+1, now 9)
+T13 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 5), initiative them (-0.21), posture defend, safe questers 2/3, top threats: Dale - Ready for His Shot 5.5, Ursula - Deceiver 3.2
+T13 P0: inks Rafiki - Mystical Fighter
+T13 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T13 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T13 P0: Benja - Guardian of the Dragon Gem challenges Aurora - Holding Court: deals 2, takes 2
+T13 P0: Aurora - Holding Court is banished
+T13 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 2)
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: inks Aladdin - Doing His Part
+T14 P1: Ursula - Deceiver challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T14 P1: Benja - Guardian of the Dragon Gem is banished
+T14 P1: plays Mickey Mouse - Best in Town for 1
+T14 P1: quests with Ursula - Deceiver (+1, now 10)
+T14 P1: quests with Dale - Ready for His Shot (+2, now 12)
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T15 P0:   [principles] clocks me 4 / them 1 (rate 4 vs 7), initiative them (-0.27), posture flip, safe questers 3/3, top threats: Dale - Ready for His Shot 3.5, Mickey Mouse - Best in Town 3.2
+T15 P0: Peter Pan's Shadow - Elusive Prankster challenges Ursula - Deceiver: deals 2, takes 3
+T15 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T15 P0: Ursula - Deceiver is banished
+T15 P0: Dumbo - Ninth Wonder of the Universe challenges Ursula - Deceiver: deals 3, takes 3
+T15 P0: Dumbo - Ninth Wonder of the Universe is banished
+T15 P0: Ursula - Deceiver is banished
+T15 P0: inks Demona - Scourge of the Wyvern Clan
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Dale - Ready for His Shot: deals 5, takes 4
+T15 P0: Dale - Ready for His Shot is banished
+T15 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T15 P0: plays Demona - Imperious Spellcaster for 3
+T16 P1: inks Mickey Mouse - Amber Champion
+T16 P1: plays Elinor - Renowned Diplomat for 4
+T16 P1: quests with Mickey Mouse - Best in Town (+2, now 15)
+T16 P1: plays Mike Wazowski - Heroic Climber for 2
+T16 P1:   P1 takes revealed Pluto - Friendly Pooch
+T16 P1:   P0 takes revealed Jafar - Royal Vizier
+T16 P1: quests with Elinor - Renowned Diplomat (+1, now 16)
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0:   [principles] clocks me 4 / them 1 (rate 4 vs 5), initiative even (-0.07), posture defend, safe questers 1/3, top threats: Mickey Mouse - Best in Town 2.6, Elinor - Renowned Diplomat 2.3
+T17 P0: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T17 P0: Elinor - Renowned Diplomat is banished
+T17 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T17 P0: Mickey Mouse - Best in Town is banished
+T17 P0: plays Shere Khan - Khan Industries CEO for 4
+T17 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T17 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T17 P0: plays Sven - Leaping Reindeer for 4
+T17 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 3)
+T18 P1: plays Mickey Mouse - Expedition Leader for 4
+T18 P1: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T18 P1:   P1 takes revealed Dale - Ready for His Shot
+T18 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T18 P1: plays Pluto - Friendly Pooch for 1
+T18 P1: quests with Elinor - Renowned Diplomat (+1, now 18)
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P0:   [principles] clocks me 4 / them 1 (rate 4 vs 5), initiative even (+0.07), posture defend, safe questers 2/4, top threats: Mickey Mouse - Expedition Leader 3.2, Elinor - Renowned Diplomat 2.3
+T19 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T19 P0: Mike Wazowski - Heroic Climber is banished
+T19 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T19 P0: Sven - Leaping Reindeer challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T19 P0: Sven - Leaping Reindeer is banished
+T19 P0: Elinor - Renowned Diplomat is banished
+T19 P0: plays Angel - Experiment 624 for 4
+T19 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 4)
+T19 P0: plays Jafar - Royal Vizier for 2
+T19 P0: quests with Shere Khan - Khan Industries CEO (+1, now 5)
+T19 P0:     P0 picks Luisa Madrigal - Confident Climber [discard_own]
+T19 P0: Angel - Experiment 624: GOOD AIM, discards Luisa Madrigal - Confident Climber
+T19 P0:     P0 picks Pluto - Friendly Pooch (P1's) [damage]
+T19 P0: Pluto - Friendly Pooch is banished
+T20 P1: quests with Mickey Mouse - Expedition Leader (+2, now 20)
+T20 P1: GAME OVER: P1 wins

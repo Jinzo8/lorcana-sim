@@ -89,3 +89,43 @@ changed result (18 gained, 22 lost), and play habits barely moved (challenges 1,
 0.50). ZACH's search looks at only 2 candidate moves and lets the human move model decide anything the search
 sees no clear edge in, so new terms in the position score rarely change the move. Files:
 `results/fundamentals/starscreen-vs-*`.
+
+## ZACH-P (2026-12-09): every principle weighed at the start of every turn
+
+Hayden's rule: the bot should consider all of the principles at the beginning of every turn. `zachp` in
+`lorcana/bots.py` is ZACH with `principles: 1.0` (`lorcana/principles.py`). At his first decision of each turn he
+builds an assessment and writes it to the game log, for example:
+
+```
+T6 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.42), posture defend, safe questers 0/2, top threats: Elinor - Renowned Diplomat 4.3, ...
+```
+
+| Principle | What the assessment computes | How it changes the move |
+| --- | --- | --- |
+| 1 initiative | board power (lore, strength, willpower left, ink), ours vs theirs | playing a character gets a small bonus, ending the turn with one castable a small charge (both bigger when they have the initiative) |
+| 2 clocks | whole turns to 20 at each board's lore rate | sets the posture: race when our clock is no slower than theirs |
+| 3 threat value | each character's lore x turns the game has left, plus its card and attack value | what a challenge removes or loses is counted in these units |
+| 4 exchanges | each challenge simulated: their loss minus ours, plus the quest the attacker gives up | bonus = the exchange (x1.3 when defending) |
+| 5 earn the quest | which questers survive the opponent's next turn, and how many of their characters could banish one | safe quest: bonus; unsafe quest when defending: charged the character's future lore, times the share of our questers they can actually reach (none when racing, in the flip window or on lethal) |
+| 6 flip turn | defending, but every quester of ours is safe this turn | posture flip: safe quests get double, unsafe quests aren't charged |
+
+The difference from STARSCREEN, which added the same ideas as evaluation terms and changed nothing: the bonus is
+added to the search's scores after the human prior (1 lore = one close call), and the best principled challenge and
+quest are always among the moves the search plays out. ZACH looks at only two candidates otherwise.
+
+Same 200 seeds as the study 1 baseline (the sim is deterministic per seed, so each game is an exact counterfactual):
+
+| Run | Win rate | vs ZACH on the same seeds |
+| --- | --- | --- |
+| ZACH-P on Amethyst/Steel vs ZACH on Princess | 55.5% (first 76%, second 35%) | +7.5 ± 4.6 points; 23 games changed result (19 gained, 4 lost) |
+| ZACH on Amethyst/Steel vs ZACH-P on Princess | Princess 49.5% | -2.5 ± 4.9 points, no measurable change (10 gained, 15 lost) |
+
+The principles help the deck that has to defend and plan its flip (Amethyst/Steel): ZACH-P challenges a little more (1.11 vs 1.05 a turn) and quests
+more once it is safe (0.96 vs 0.87). On the racing deck they change little: Princess was already questing at full
+speed. So ZACH-P stays a separate bot and ZACH is unchanged. A first version also charged risky quests while
+racing; on Princess that stalled big boards (both sides at 13 lore a turn and nobody questing) and was dropped
+(its runs are in `results/fundamentals/zachp-v1/`).
+
+Next steps worth testing: more matchups (one matchup is one deck pair), and a stronger or weaker `principles` weight.
+
+Files: `results/fundamentals/zachp-*` (`tools/paired_compare.py BASE NEW --seat N` prints the paired numbers).

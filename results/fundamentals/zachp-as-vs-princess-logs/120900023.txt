@@ -1,0 +1,81 @@
+T0 P1: P1 mulligans 3
+T0 P0: P0 mulligans 0
+T1 P1: inks Mickey Mouse - Amber Champion
+T1 P1: plays Thomas - Wide-Eyed Recruit for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Thomas - Wide-Eyed Recruit 5.6
+T2 P0: inks Angel - Experiment 624
+T3 P1: inks Finnick - Tiny Terror
+T3 P1: plays Grandmother Willow - Ancient Advisor for 2
+T3 P1: plays Aurora - Holding Court for 0
+T3 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 1)
+T4 P0:   [principles] clocks me 34 / them 6 (rate 0 vs 3), initiative them (-0.94), posture defend, safe questers 0/0, top threats: Grandmother Willow - Ancient Advisor 5.9, Aurora - Holding Court 5.8
+T4 P0: inks Demona - Scourge of the Wyvern Clan
+T5 P1: inks Pocahontas - Guiding the Tribe
+T5 P1: plays Elinor - Renowned Diplomat for 3
+T5 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 2)
+T5 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 3)
+T5 P1: quests with Aurora - Holding Court (+1, now 4)
+T5 P1:   Aurora - Holding Court: ROYAL WELCOME
+T5 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 4), initiative them (-0.93), posture defend, safe questers 0/0, top threats: Elinor - Renowned Diplomat 5.4, Grandmother Willow - Ancient Advisor 4.9
+T6 P0: inks Toulouse - Rough and Tumble
+T6 P0: plays Cheshire Cat - Inexplicable for 3
+T7 P1: inks Nani - Stage Manager
+T7 P1: plays Grandmother Willow - Ancient Advisor for 1
+T7 P1: quests with Aurora - Holding Court (+1, now 6)
+T7 P1:   Aurora - Holding Court: ROYAL WELCOME
+T7 P1: plays Mike Wazowski - Heroic Climber for 1
+T7 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T7 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T7 P1: plays Pluto - Friendly Pooch for 1
+T7 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 7)
+T7 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 8)
+T7 P1: quests with Elinor - Renowned Diplomat (+1, now 9)
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T8 P0:   [principles] clocks me 13 / them 2 (rate 1 vs 7), initiative them (-0.63), posture defend, safe questers 0/1, top threats: Elinor - Renowned Diplomat 3.3, Grandmother Willow - Ancient Advisor 2.9
+T8 P0: inks Strength of a Raging Fire
+T8 P0: plays Shere Khan - Khan Industries CEO for 4
+T8 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T8 P0: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T8 P0: Grandmother Willow - Ancient Advisor is banished
+T8 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P0: plays Rafiki - Mystical Fighter for 1
+T9 P1: inks Mickey Mouse - Expedition Leader
+T9 P1: quests with Aurora - Holding Court (+1, now 11)
+T9 P1:   Aurora - Holding Court: ROYAL WELCOME
+T9 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 12)
+T9 P1: plays Nani - Stage Manager for 2
+T9 P1:     P1 picks Pocahontas - Guiding the Tribe [look_take]
+T9 P1: quests with Pluto - Friendly Pooch (+1, now 13)
+T9 P1: plays Mike Wazowski - Heroic Climber for 2
+T9 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T9 P1:   P0 takes revealed Hades - Looking for a Deal
+T9 P1: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T9 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T9 P1:   P0 takes revealed Jafar - Royal Vizier
+T9 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 15)
+T9 P1: quests with Elinor - Renowned Diplomat (+1, now 16)
+T9 P1: plays Pocahontas - Guiding the Tribe for 1
+T9 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T10 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 9), initiative them (-0.49), posture defend, safe questers 0/3, top threats: Elinor - Renowned Diplomat 2.3, Nani - Stage Manager 2.2
+T10 P0: inks Jafar - Royal Vizier
+T10 P0: plays Hades - Looking for a Deal for 5
+T10 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T10 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T10 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T10 P0: Mike Wazowski - Heroic Climber is banished
+T10 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T10 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T10 P0: Grandmother Willow - Ancient Advisor is banished
+T10 P0: Cheshire Cat - Inexplicable challenges Aurora - Holding Court: deals 3, takes 1
+T10 P0: Aurora - Holding Court is banished
+T11 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 18)
+T11 P1: quests with Pluto - Friendly Pooch (+1, now 19)
+T11 P1: quests with Nani - Stage Manager (+1, now 20)
+T11 P1: GAME OVER: P1 wins

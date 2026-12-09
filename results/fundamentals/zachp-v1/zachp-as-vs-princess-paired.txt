@@ -1,0 +1,4 @@
+200 shared seeds, seat 0: base 48.0%, new 54.5%, paired diff +6.5 +/- 4.6 points
+  changed results: 18 gained, 5 lost
+  base: per turn quests 0.87, challenges 1.05, characters played 1.17, quest share 0.45
+  new: per turn quests 0.95, challenges 1.11, characters played 1.17, quest share 0.46
