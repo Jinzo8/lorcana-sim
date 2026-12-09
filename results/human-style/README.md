@@ -23,13 +23,14 @@ both seats and play orders ([scorecard.md](scorecard.md), with a per-deck breakd
 | Challenge before the first quest (turns with both) | 79% | 66% | 81% |
 | Ink left when passing | 0.86 | 1.25 | 1.17 |
 | Passed with 2+ ink up | 19% | 28% | 26% |
-| **Cards in hand when passing** | **1.45** | **2.58** | **2.68** |
+| Cards in hand when passing (corrected, see below) | 2.90 | 2.58 | 2.68 |
 | Inked on own turn 6 / 7+ | 64% / 42% | 59% / 53% | **34% / 30%** |
 | Own turn of the first challenge | 4.7 | 4.4 | 4.1 |
 
 What stands out (same pattern deck by deck where people's decks are labelled):
-- **People empty their hand; the AIs sit on cards.** About 1.2 more cards in hand at the end of every turn, with
-  more ink left over. Together with Optimus inking much less from turn 6 (34% vs 64%), the AIs develop slower.
+- ~~People empty their hand; the AIs sit on cards.~~ **Corrected the same day:** the scorecard read the replay owner's
+  hand (a list of cards, not a count) as 0 cards, halving people's number. People actually end turns with 2.90 cards,
+  slightly more than the AIs. Optimus inks much less than people from turn 6 (34% vs 64%).
 - **The AIs use their board more:** 65% more quests per turn and more challenges. People keep more characters home.
 - **People play first, then challenge** (challenge first in 22% of such turns); the AIs challenge first about half
   the time.
@@ -96,5 +97,6 @@ python h2h_all.py '{"ai":"optimus","kw":{"mull":"human"}}' optimus --games 200
 
 ## Next
 
-The scorecard points at the next human-likeness targets, in order: hold fewer cards (develop the hand, ink on
-turns 6+ like people), quest less with characters people would keep home, and play before challenging.
+The scorecard points at the next human-likeness targets: Optimus's inking on turns 6+, questing with characters
+people would keep home, and playing before challenging. Round 2 (ready characters per turn, the hand fix):
+[results/human-style2/README.md](../human-style2/README.md).
