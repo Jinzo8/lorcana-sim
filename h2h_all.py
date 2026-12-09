@@ -17,6 +17,7 @@ The naive (unpaired) interval is also printed for comparison.
 import argparse, itertools, json, math, multiprocessing as mp, os
 from collections import defaultdict
 from lorcana.ai import BASE_W, GreedyPolicy, HumanPolicy, LookaheadPolicy, load_weights
+from lorcana.bots import bot_config
 from lorcana.decks import DECKS
 from lorcana.engine import Game
 from lorcana.mcts import MCTSPolicy
@@ -51,7 +52,11 @@ def weights(w):
 
 
 def config(s):
-    """A JSON config, or a nickname: optimus / megatron / greedy / lookahead / mcts."""
+    """A JSON config, or a nickname: optimus / megatron / greedy / lookahead / mcts, or a bot (cody / mooo / matt /
+    zach, lorcana/bots.py)."""
+    bot = bot_config(s)
+    if bot is not None:
+        return bot
     if s.lower() in ALIASES:
         return dict(ALIASES[s.lower()])
     if s.lower() in AIS:
@@ -60,6 +65,8 @@ def config(s):
 
 
 def ai_name(s):
+    if bot_config(s) is not None:
+        return s.upper()
     c = config(s)
     nick = {"optimus": "Optimus", "lookahead": "Optimus", "megatron": "Megatron", "mcts": "Megatron", "ismcts": "ISMCTS", "human": "Human-net"}.get(c.get("ai", "lookahead"))
     extra = {k: v for k, v in c.items() if k != "ai"}

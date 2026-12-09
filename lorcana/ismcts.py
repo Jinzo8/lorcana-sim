@@ -46,6 +46,18 @@ class Node:
         self.kids = {}    # action -> Node
 
 
+def _net_kind(path):
+    """The "kind" field of a net file (lorcana/nets.py: "value"/"policy"..., lorcana/humannet.py: "human2"), or None."""
+    import json
+    if not isinstance(path, str):
+        return None
+    try:
+        with open(path) as f:
+            return json.load(f).get("kind")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def _is_cards_net(path):
     """True for lorcana/nets.py nets (card-level, JSON with "kind"), False for valuenet.py / policynet.py ones."""
     import json
@@ -87,12 +99,54 @@ class _CardsPrior:
         return [x / t for x in e]
 
 
+class _HumanPrior:
+    """lorcana/humannet.py human move model (v2/v3, e.g. data/human_policy3_nogain.json) as PUCT move priors.
+
+    The model scores main-phase moves other than inking (it was trained on those). While inking is legal, the ink
+    choices share ink_share of the prior (default 0.5: people ink nearly every turn, usually first; giving inking
+    only an average move's share left ISMCTS stuck on 1 ink in test games), split evenly. Use the rules-only ("nogain")
+    files: the gain versions want Optimus's one-step greedy scores, which ISMCTS doesn't compute, so they get
+    zeros here. temp > 1 flattens the model's distribution (the search relies on it less)."""
+
+    def __init__(self, path, temp=1.0, ink_share=0.5, base=None):
+        from .humannet import load_human
+        self.net = load_human(path)
+        self.temp, self.ink_share = temp, ink_share
+        # base: a lorcana/policynet.py prior (e.g. results/az-run1/gen_4-policy.json) that decides how much of the
+        # prior goes to inking and how it is split over the ink choices; the human model splits the rest
+        self.base = None
+        if base:
+            from . import policynet
+            self.base = policynet.get(base)
+
+    def probs(self, g, p, actions):
+        idx = [i for i, a in enumerate(actions) if a[0] != "ink"]
+        ink = [i for i, a in enumerate(actions) if a[0] == "ink"]
+        out = [0.0] * len(actions)
+        bp = None
+        if self.base is not None and ink and idx:
+            bp = self.base.probs(g, p, actions)
+            ink_mass = sum(bp[i] for i in ink)
+        else:
+            ink_mass = (self.ink_share if idx else 1.0) if ink else 0.0
+        if idx:
+            z = [float(x) / self.temp for x in self.net.scores(g, p, [actions[i] for i in idx], None)]
+            m = max(z)
+            e = [math.exp(x - m) for x in z]
+            t = sum(e)
+            for i, x in zip(idx, e):
+                out[i] = (1.0 - ink_mass) * x / t
+        for i in ink:
+            out[i] = bp[i] if bp is not None else ink_mass / len(ink)
+        return out
+
+
 class ISMCTSPolicy(MCTSPolicy):
     name = "ismcts"
 
     def __init__(self, seed=None, w=None, iters=250, c=0.7, horizon=4, vmix=0.5, max_depth=12, prior=None,
                  cpuct=1.0, fpu=0.05, record=False, temp_turns=0, full_iters=None, full_frac=1.0, dirichlet=0.0,
-                 noise_frac=0.25, **kw):
+                 noise_frac=0.25, prior_temp=1.0, prior_ink=0.5, prior_base=None, **kw):
         cards_value = _is_cards_net(kw.get("value"))
         if cards_value:
             vpath = kw.pop("value")
@@ -102,7 +156,9 @@ class ISMCTSPolicy(MCTSPolicy):
         self.max_depth = max_depth
         # policy net (lorcana/policynet.py): a weights path turns UCB1 into PUCT with the net's move priors
         self.pnet = None
-        if prior and _is_cards_net(prior):
+        if prior and _net_kind(prior) == "human2":   # human move model (lorcana/humannet.py)
+            self.pnet = _HumanPrior(prior, prior_temp, prior_ink, prior_base)
+        elif prior and _is_cards_net(prior):
             self.pnet = _CardsPrior(prior)
         elif prior:
             from . import policynet

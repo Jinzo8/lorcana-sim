@@ -77,7 +77,36 @@ EMERALD_RUBY_PORTUGAL = (
     ["12-129"] * 4 + ["14-132"] * 4 + ["11-100"] * 4 + ["14-133"] * 4
 )
 
-EXTRA_DECKS = {"emerald-ruby-portugal": EMERALD_RUBY_PORTUGAL}
+# Worlds 2026 (Fanfinity, Dec 4) #3 SKY, Emerald/Ruby Leviathan (Core 3-2, the best Emerald/Ruby record there;
+# decks/worlds-2026-core.md). Faster than the Saddler list: 4 White Rabbit, 2 Dangerous Plan, 4 Strange Things,
+# no Lyle / Roller Bob / Rivera Family Photo. White Rabbit 1.73x and Dangerous Plan 1.60x top-cut ratio in the
+# archetype (lorcanahunter.com, 30 days to 2026-12-09). Kept out of DECKS until it is tested.
+EMERALD_RUBY_SKY = (
+    ["11-89"] * 4 + ["14-89"] * 4 + ["13-81"] * 4 + ["12-124"] * 1 + ["11-122"] * 4 + ["9-73"] * 3 +
+    ["12-125"] * 4 + ["12-133"] * 2 + ["9-96"] * 4 + ["12-129"] * 4 + ["14-96"] * 4 + ["11-94"] * 4 +
+    ["10-97"] * 4 + ["12-95"] * 4 + ["13-101"] * 3 + ["11-100"] * 4 + ["14-133"] * 2 + ["14-135"] * 1
+)
+# Once Upon a CCQ at Last Stand (Yakima WA, Nov 21, 2026, 133 players, Core) WINNER J-Learned, Amethyst/Steel
+# (10-2 Swiss, beat AJarete 2-1 in the final; lorcanahunter.com/tournament/19009, player 208320). Demona/Hades
+# Gargoyles shell with Jafar, Benja, Toulouse, Shere Khan and Strength of a Raging Fire. Kept out of DECKS.
+AMETHYST_STEEL_CCQ = (
+    ["12-62"] * 4 + ["9-36"] * 4 + ["9-181"] * 4 + ["14-40"] * 4 + ["14-182"] * 3 + ["9-180"] * 3 +
+    ["10-60"] * 3 + ["14-56"] * 2 + ["14-47"] * 3 + ["11-191"] * 1 + ["9-45"] * 3 + ["14-195"] * 3 +
+    ["11-60"] * 2 + ["10-56"] * 3 + ["12-60"] * 3 + ["12-49"] * 2 + ["10-55"] * 4 + ["9-201"] * 4 +
+    ["10-62"] * 2 + ["10-66"] * 3
+)
+
+# CCQ Glasgow 2026 (RNG Games, Dec 5, 2026, 74 players, Core) #2 JV4, Amethyst/Ruby (9-1-1 Swiss, top seed out of
+# the 16-player cut, lost the final 1-2 to Luke Smythe's Amber/Amethyst; lorcanahunter.com/tournament/19348,
+# player 212735). Kept out of DECKS.
+AMETHYST_RUBY_GLASGOW = (
+    ["12-62"] * 4 + ["12-117"] * 4 + ["11-111"] * 4 + ["14-40"] * 4 + ["10-60"] * 4 + ["14-47"] * 4 +
+    ["9-45"] * 4 + ["11-38"] * 3 + ["14-127"] * 4 + ["12-124"] * 2 + ["10-56"] * 4 + ["12-60"] * 2 +
+    ["14-125"] * 2 + ["10-55"] * 4 + ["9-126"] * 2 + ["9-133"] * 3 + ["9-134"] * 2 + ["14-68"] * 4
+)
+
+EXTRA_DECKS = {"emerald-ruby-portugal": EMERALD_RUBY_PORTUGAL, "emerald-ruby-sky": EMERALD_RUBY_SKY,
+               "amethyst-steel-ccq": AMETHYST_STEEL_CCQ, "amethyst-ruby-glasgow": AMETHYST_RUBY_GLASGOW}
 
 # Rules-review decks (2026-12-09): 4 copies each of 15 cards seen in S14 human games that no deck above plays.
 # Not tuned to win; they exist so tools/review_games.py --set review exercises those cards. Kept out of DECKS.

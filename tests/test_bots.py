@@ -1,0 +1,50 @@
+"""lorcana/bots.py: the named human-like bots (CODY, MOOO, MATT, ZACH) and tools/bot_league.py."""
+import os
+import sys
+
+import h2h_all as H
+from lorcana.ai import HumanPolicy, LookaheadPolicy
+from lorcana.bots import BOTS, bot_config
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import bot_league  # noqa: E402
+
+
+def test_bots_resolve_by_name_in_any_case():
+    assert set(BOTS) == {"cody", "mooo", "matt", "zach"}
+    assert H.config("CODY") == bot_config("cody")
+    assert isinstance(H.make(H.config("Mooo"), 1), HumanPolicy)
+    assert isinstance(H.make(H.config("zach"), 1), LookaheadPolicy)
+    assert H.ai_name("matt") == "MATT"
+    assert bot_config("nobody") is None
+
+
+def test_bot_config_is_a_copy():
+    c = bot_config("matt")
+    c["kw"]["bias"]["quest"] = 99
+    assert BOTS["matt"]["kw"]["bias"]["quest"] != 99
+
+
+def test_bias_shifts_the_choice():
+    from lorcana.decks import DECKS
+    from lorcana.engine import Game
+    p = HumanPolicy(1, bias={"quest": 50.0})
+    picks = []
+    orig = p._choose_action
+
+    def spy(g, seat, actions):
+        a = orig(g, seat, actions)
+        if any(x[0] == "quest" for x in actions) and not any(x[0] == "ink" for x in actions):
+            picks.append(a[0])
+        return a
+    p._choose_action = spy
+    Game([DECKS["porfiry"], DECKS["porfiry"]], [p, HumanPolicy(2)], seed=1, first=0).play_game()
+    assert picks and all(k == "quest" for k in picks)
+
+
+def test_league_plays_and_reports():
+    js = bot_league.jobs(["cody", "mooo"], 4, 1, ["porfiry"])
+    games = [bot_league.play(j) for j in js]
+    assert len(games) == 4 and all(sorted(r["bots"]) == ["cody", "mooo"] for r in games)
+    out = bot_league.report(games, ["cody", "mooo"])
+    assert "Realism vs real players" in out and "CODY" in out and "MOOO" in out

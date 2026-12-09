@@ -471,3 +471,12 @@ playing in about half of turns vs 22%, and Optimus inks on only 34% of its 6th t
 → 5-9. `MCTSPolicy(human_prior=4, human_cap=2)` nudges Megatron's near-ties toward the human move net:
 same move as people 42% → 52% on held-out positions. Strength vs the defaults: 48.3% ± 4.5 (Megatron prior, 288
 games) and 48.0% ± 5.9 (Optimus human mulligan, 200 games), no clear loss, so both stay opt-in. Details: [results/human-style/README.md](results/human-style/README.md).
+
+## Human-like bots: CODY, MOOO, MATT, ZACH (2026-12-09)
+
+Four named bots on the human move model (`lorcana/bots.py`), usable wherever a config goes (`python h2h_all.py cody zach`):
+CODY (casual, samples moves by real players' odds), MOOO (always the most common human move), MATT (human model leaning
+toward questing) and ZACH (Optimus with a strong human tie-break). `python tools/bot_league.py` plays every bot against
+every other and compares their per-turn habits with 1,031 real Set 14 games. First 960-game league: ZACH 73.7%,
+MOOO 39.8%, MATT 38.0%, CODY 25.3%; CODY plays most like real players (8% off on habits vs 13% for Optimus).
+Details: [results/bots/README.md](results/bots/README.md).
