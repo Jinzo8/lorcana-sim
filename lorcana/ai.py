@@ -1676,12 +1676,15 @@ class HumanGreedy(GreedyPolicy):
 class HumanPolicy(GreedyPolicy):
     """Plays the move the human move model rates most likely (behaviour cloning, no search): the AlphaGo "SL policy"
     step. Inking and mulligans are GreedyPolicy's (which use the human ink model). temp > 0 samples from
-    P_human ** (1 / temp) instead of taking the top move, for varied self-play games.
+    P_human ** (1 / temp) instead of taking the top move, for varied self-play games. bias: {move kind: logit}
+    added to log P_human before choosing (e.g. {"quest": 0.8} leans toward questing), for play-style personas
+    (lorcana/bots.py).
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
-    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, **kw):
+    def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None, **kw):
         super().__init__(seed, w, feat)
         self.net_file = _net_path(net_file)
         self.temp = temp
+        self.bias = dict(bias or {})
 
     def _choose_action(self, g, p, actions):
         import numpy as np
@@ -1691,6 +1694,8 @@ class HumanPolicy(GreedyPolicy):
         if len(actions) == 1:
             return actions[0]
         lp = human_logp(self, self.net_file, g, p, actions)
+        if self.bias:
+            lp = lp + np.array([self.bias.get(a[0], 0.0) for a in actions])
         if self.temp > 0:
             z = lp / self.temp
             pr = np.exp(z - z.max())
