@@ -66,23 +66,30 @@ BOTS = {
     # 2-candidate search, and every candidate is nudged by its principles bonus (1 lore = one close call)
     "kriston": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
                                       "all_challenges": False, "human_prior": 8.0, "human_cap": None,
-                                      "human_policy": NET, "principles": 1.0}},
+                                      "human_policy": NET, "principles": 1.0, "pv": 2}},
+    # 2026-12-10 (Hayden): KRISTON and KRISTON-LITE weigh every principle of the full fundamentals doc (pv 2:
+    # principles 1-17, ink and mulligan; lorcana/principles.py). The -v1 bots keep the six-principle version.
+    "kriston-v1": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
+                                         "all_challenges": False, "human_prior": 8.0, "human_cap": None,
+                                         "human_policy": NET, "principles": 1.0}},
     # KRISTON-LITE (2026-12-10): KRISTON without the search, so he runs on the Rust engine: MOOO (the human model's
     # top move, temp 0) plus the start-of-turn principles assessment (lorcana/principles.py), every move nudged by
     # principles x its bonus in logits per lore. Against MOOO the difference is the principles alone.
     "kriston-lite": {"ai": "human", "kw": {"temp": 0.0, "net_file": NET, "guard": True, "gain": 0.3, "trade": 2.0,
-                                           "bias": {"challenge": 1.0}, "principles": 1.0}},
+                                           "bias": {"challenge": 1.0}, "principles": 1.0, "pv": 2}},
+    "kriston-lite-v1": {"ai": "human", "kw": {"temp": 0.0, "net_file": NET, "guard": True, "gain": 0.3, "trade": 2.0,
+                                              "bias": {"challenge": 1.0}, "principles": 1.0}},
 }
 
 # How each bot uses the opponent's ink colours at the mulligan when a runner shows them (Game.reveal_colors,
 # lorcana/matchup.py): CODY notices half the time, MOOO makes the textbook adjustment, MATT plays for tempo,
 # ZACH folds the guess into his whole-hand search.
-MULL_STYLE = {"cody": "casual", "mooo": "steady", "matt": "racer", "zach": "thinker", "starscreen": "thinker", "kriston": "thinker", "kriston-lite": "steady"}
+MULL_STYLE = {"cody": "casual", "mooo": "steady", "matt": "racer", "zach": "thinker", "starscreen": "thinker", "kriston": "thinker", "kriston-v1": "thinker", "kriston-lite": "steady", "kriston-lite-v1": "steady"}
 # CODY, MOOO and MATT mulligan like duels.ink players (duels_mulligan.human_bottom: each card kept as often as
 # people keep it), at their move temperatures: CODY samples like players, MOOO keeps a card when people mostly do,
 # MATT in between. Their old checklist put back 0-1 cards a hand; people put back 3-4 (results/human-style/).
 # ZACH keeps his whole-hand search, which already puts back ~3.
-MULL_HUMAN = {"cody": 1.0, "mooo": 0.0, "matt": 0.5, "kriston-lite": 0.0}
+MULL_HUMAN = {"cody": 1.0, "mooo": 0.0, "matt": 0.5, "kriston-lite": 0.0, "kriston-lite-v1": 0.0}
 
 ABOUT = {
     "cody": "casual: samples moves by real players' odds",
@@ -90,7 +97,9 @@ ABOUT = {
     "matt": "racer: human model, slight lean to quests",
     "zach": "thinker: small look-ahead + human instincts",
     "kriston": "ZACH + start-of-turn principles assessment",
+    "kriston-v1": "KRISTON with the first six principles only",
     "kriston-lite": "KRISTON without the search: MOOO + principles",
+    "kriston-lite-v1": "KRISTON-LITE with the first six principles only",
     "starscreen": "ZACH + six fundamentals: tempo, clocks, threat life, clean kills, safe quests, flip turn",
 }
 

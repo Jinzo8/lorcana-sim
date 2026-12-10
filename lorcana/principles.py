@@ -1,4 +1,5 @@
 """Start-of-turn principles assessment (docs/fundamentals.md), used by the look-ahead AI with principles > 0.
+Version 1 (below) is the six principles; version 2 (pv=2, the end of this file) adds the rest of the doc.
 
 Hayden's rule (2026-12-09): the bot considers ALL the fundamentals at the beginning of every turn. assess() runs at
 the first decision of each of our turns and answers the six questions a strong player asks before moving:
@@ -180,3 +181,235 @@ def bonus(g, p, a, A, actions=None):
         if any(x[0] in ("play", "shift") and g.cr(x[1]).d.type == "character" for x in actions):
             return -0.5 * (1.5 if A.initiative == "them" else 1.0)   # passing with a castable character wastes tempo
     return 0.0
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Version 2 (2026-12-10): every principle of the full fundamentals doc (docs/fundamentals.md), not only 1-6.
+# KRISTON and KRISTON-LITE use it (kw pv=2); pv=1 keeps the six-principle bot above for comparisons.
+#
+#   7  on time       early turns: developing counts more and passing with a castable card costs more
+#   8  who wins?     even clocks make a challenge worth more than when racing; the racer's safe quests count more
+#   9  reserve       late, don't empty the hand onto a board their next turn can reach entirely
+#   10 paid off      the risk of a quest is the character's future lore and threat, not its cost (value2)
+#   11 board threat  a character is worth the opposing questers it can banish (value2); a play that covers new
+#                    questers of theirs gets a bonus
+#   12 turn order    don't quest with a character that has a good challenge to make; a draw before questing
+#   13 answers       an action, song or ability is worth the threat it removes (theirs minus ours)
+#   14/17 payoffs    against a short clock (theirs <= 3 turns) a play now counts more (urgent)
+#   15 waiting       the defender's charge for a risky quest shrinks when nothing in hand can change the board
+#   16 resources     passing with any castable card (not only characters) costs something
+#   Ink 1/2, Mulligan 3: ink_choice() and mulligan_v2(), called by the policies.
+# ---------------------------------------------------------------------------------------------------------------
+
+def own_turn(g, p):
+    """p's own turn number (1 = p's first turn)."""
+    return (g.turn + 1) // 2 if g.first == p else g.turn // 2
+
+
+def board_rate(g, q):
+    return sum(g.lore_value(u) for u in g.chars(q))
+
+
+def covers(g, u):
+    """Principle 11: how many of the other side's questers u could banish in one challenge."""
+    o = 1 - g.cr(u).owner
+    return sum(1 for v in g.chars(o) if g.lore_value(v) and _kills(g, u, v))
+
+
+class _Aim(_Quiet):
+    """_Quiet, but a card choice aims at the opponent's biggest quester (how a player points removal)."""
+    def choose(self, g, p, kind, options, info):
+        if info.get("may"):
+            return None
+        if not options:
+            return None
+        if kind == "choose_mode":
+            return options[0]
+        best, key = options[0], None
+        for o in options:
+            if isinstance(o, bool) or not isinstance(o, int) or o not in g.cards:
+                return options[0]
+            k = (100 if g.cr(o).owner != p else 0) + 10 * g.lore_value(o)
+            if key is None or k > key:
+                best, key = o, k
+        return best
+
+
+def _after_aimed(g, a):
+    h = g.clone()
+    h.policies = [_Aim(), _Aim()]
+    try:
+        h.do(a)
+    except GameOver:
+        return None
+    return h
+
+
+class Assessment2(Assessment):
+    def __init__(self, g, p):
+        super().__init__(g, p)
+        o = 1 - p
+        me = g.players[p]
+        self.own = own_turn(g, p)
+        self.lead = me.lore - g.players[o].lore
+        self.n_hand = len(me.hand)
+        # principle 11: their questers our board can banish now
+        self.covered = sum(1 for v in g.chars(o) if g.lore_value(v) and can_banish(g, v, p))
+        # principle 9: their best turn reaches our whole board
+        mine = g.chars(p)
+        self.exposed = bool(mine) and all(can_banish(g, u, o) for u in mine)
+        # principle 17: their clock is short
+        self.urgent = self.t_op <= 3
+        # principle 15: is something coming that changes the board? A card castable next turn that is an action
+        # (removal, a song) or a character strong enough to banish one of their killers
+        questers = [u for u in mine if g.lore_value(u)]
+        ks = [a for a in g.chars(o) if any(_kills(g, a, u) for u in questers)]
+        self.coming = False
+        if ks:
+            minwp = min(g.willpower(a) - g.cr(a).damage for a in ks)
+            nxt = len(me.inkwell) + 1
+            for u in me.hand:
+                d = g.cr(u).d
+                if d.cost <= nxt and (d.type == "action" or (d.type == "character" and d.strength >= minwp)):
+                    self.coming = True
+                    break
+
+    def value(self, g, u):
+        """Principles 3, 10 and 11: future lore x turns alive, its card, its attack and the questers it covers. Cost
+        is left out (10: a character that has paid for itself is cheap to risk)."""
+        return g.lore_value(u) * self.H + 0.5 + 0.15 * challenge_damage(g, u) + 0.3 * covers(g, u)
+
+    def summary(self, g):
+        return (super().summary(g) + f", own turn {self.own}, lead {self.lead:+d}, covered {self.covered}, "
+                f"exposed {int(self.exposed)}, urgent {int(self.urgent)}, coming {int(self.coming)}")
+
+
+def make_assessment(g, p, pv=1):
+    return Assessment2(g, p) if pv >= 2 else Assessment(g, p)
+
+
+def bonuses(g, p, actions, A, pv=1):
+    """Every action's principles bonus, in lore units (version pv)."""
+    if pv < 2:
+        return [bonus(g, p, a, A, actions) for a in actions]
+    o = 1 - p
+    me = g.players[p]
+    lean = 1.5 if A.initiative == "them" else 1.0
+    early = 1.3 if A.own <= 5 else 1.0
+    urgent = 1.3 if A.urgent else 1.0
+    ex = {}
+    best_ch = {}
+    for i, a in enumerate(actions):
+        if a[0] == "challenge":
+            x = exchange(g, p, a, A)
+            ex[i] = x
+            best_ch[a[1]] = max(best_ch.get(a[1], -99.0), x)
+    has_quest = any(a[0] == "quest" for a in actions)
+    out = []
+    for i, a in enumerate(actions):
+        k = a[0]
+        b = 0.0
+        if k == "challenge":
+            x = ex[i]
+            if A.posture == "defend":
+                x *= 1.3
+            elif A.posture == "flip":
+                x *= 0.7
+            elif A.t_me == A.t_op:
+                x *= 1.15     # principle 8: an even race is where changing it pays most after being behind
+            b = max(-6.0, min(6.0, x))
+        elif k == "quest":
+            b = _quest2(g, p, a, A, best_ch)
+        elif k in ("play", "shift") and g.cr(a[1]).d.type == "character":
+            b = 0.5 * lean * early * urgent
+            h = _after(g, a)
+            if h is not None:
+                cov = sum(1 for v in h.chars(o) if h.lore_value(v) and can_banish(h, v, p))
+                b += 0.3 * max(0, cov - A.covered)
+                if A.own >= 5 and A.n_hand == 1 and A.exposed and h.cr(a[1]).zone == "play" and can_banish(h, a[1], o):
+                    b -= 0.4      # principle 9: the last card onto a board their next turn reaches entirely
+        elif k in ("play", "sing", "ability", "gen_ability"):
+            b = _effect2(g, p, a, A, has_quest)
+        elif k == "end":
+            if any(x[0] in ("play", "shift") and g.cr(x[1]).d.type == "character" for x in actions):
+                b = -0.5 * lean * early
+            elif any(x[0] == "play" for x in actions):
+                b = -0.25 * early   # principle 16: ink not spent is gone
+        out.append(b)
+    return out
+
+
+def _quest2(g, p, a, A, best_ch):
+    u = a[1]
+    lv = g.lore_value(u)
+    if not lv:
+        return 0.0
+    me = g.players[p]
+    if me.lore + lv >= WIN_LORE or me.lore + board_rate(g, p) >= WIN_LORE:
+        return 0.0
+    if A.posture != "flip" and best_ch.get(u, -99.0) > 0.5:
+        return -0.5       # principle 12: settle the fight before committing this body to lore
+    h = _after(g, a)
+    if h is None:
+        return 0.0
+    from .ai import threatened
+    if h.cr(u).zone == "play" and threatened(h, u):
+        if A.posture != "defend":
+            return 0.0
+        loss = A.value(g, u) - lv
+        share = min(1.0, A.killers / max(1, len(A.safe)))
+        wait = 1.0 if A.coming else 0.4     # principle 15: waiting pays only if something is coming
+        return -max(0.0, loss) * share * wait
+    f = 0.75 if A.posture == "race" else 1.0 if A.posture == "flip" else 0.5
+    return f * lv
+
+
+def _effect2(g, p, a, A, has_quest):
+    """Principles 8, 12 and 13: an action, song or ability is worth the threat it removes, theirs minus ours, more
+    when we are the side that has to change the race; drawing before questing is worth a little."""
+    o = 1 - p
+    h = _after_aimed(g, a)
+    if h is None:
+        return 0.0
+    gone_them = sum(A.value(g, v) for v in g.chars(o) if h.cr(v).zone != "play")
+    gone_us = sum(A.value(g, v) for v in g.chars(p) if h.cr(v).zone != "play")
+    x = gone_them * (1.3 if A.posture == "defend" else 1.0) - gone_us
+    base = len(g.players[p].hand) - (1 if a[0] in ("play", "sing") else 0)
+    if has_quest and len(h.players[p].hand) > base:
+        x += 0.3
+    return max(-6.0, min(6.0, x))
+
+
+def ink_choice(g, p, inks, actions):
+    """Ink 1 and 2. Returns ("force", inks) to ink even past the usual stop, ("skip", None) to keep the card, or
+    ("ink", inks) with the inks narrowed to the cards we'll need least."""
+    hand = g.players[p].hand
+    own = own_turn(g, p)
+    rest = [a for a in actions if a[0] != "ink"]
+    if 4 <= own <= 6 and len(hand) == 1 and rest:
+        return "skip", None        # Ink 1: the last card is the only possible next threat
+    cheap = sum(1 for u in hand if g.cr(u).d.cost <= 2)
+    if cheap >= 3:
+        keep = [a for a in inks if g.cr(a[1]).d.cost < 5]
+        if keep:
+            inks = keep            # Ink 2: with early plays to spare, ink a spare cheap card, not the top end
+    lead = g.players[p].lore - g.players[1 - p].lore
+    if own >= 7 and lead <= -3 and len(hand) >= 3:
+        return "force", inks       # Ink 1: behind, ink buys the bigger turn that changes the race
+    return "ink", inks
+
+
+def mulligan_v2(g, p, hand, back):
+    """Mulligan 3 on top of the bot's own choice: a hand that meets the inkable floor (4 kept) keeps one uninkable
+    power card. Mulligan 1-2 (judge by turns 1-3, don't throw back a working hand) are left to the bot's own
+    duels.ink-like choice: overriding it (a working hand sends back only 5+ cards) cost Princess 3.6 points vs CODY,
+    capping it at 2-3 cards 0.7 (results/kriston-v2/SUMMARY.md; Rust switch LORCANA_MULL_V)."""
+    D = lambda u: g.cr(u).d
+    back = list(back)
+    unink = [u for u in hand if not D(u).inkable]
+    if unink and all(u in back for u in unink):
+        kept_ink = sum(1 for u in hand if u not in back and D(u).inkable)
+        if kept_ink >= 4:
+            keep = min(unink, key=lambda u: D(u).cost)
+            back = [u for u in back if u != keep]
+    return back

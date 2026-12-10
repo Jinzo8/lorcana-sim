@@ -761,6 +761,9 @@ class GreedyPolicy:
             if style in ("casual", "steady", "racer"):
                 from .matchup import adjust
                 back = adjust(self, g, p, hand, back, style)
+            if getattr(self, "principles", 0) and getattr(self, "pv", 1) >= 2:
+                from .principles import mulligan_v2
+                back = mulligan_v2(g, p, hand, back)
             return back
         on_play = (g.first == p)
         D = lambda u: g.c(u).d
@@ -1731,13 +1734,14 @@ class HumanPolicy(GreedyPolicy):
         KRISTON-LITE (lorcana/bots.py) is MOOO plus this, with no search.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
     def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None,
-                 gain=0.0, guard=False, floor=0.0, trade=0.0, fund=0.0, fund_parts=None, principles=0.0, **kw):
+                 gain=0.0, guard=False, floor=0.0, trade=0.0, fund=0.0, fund_parts=None, principles=0.0, pv=1, **kw):
         super().__init__(seed, w, feat)
         # fund: weight on the six fundamentals (lorcana/fundamentals.py: initiative, clocks, threat value, challenge
         # exchanges, earning the quest, the defender's flip), added to log P_human in lore-equivalents
         self.fund, self.fund_parts = fund, fund_parts
         self.net_file = _net_path(net_file)
         self.principles = principles
+        self.pv = pv   # principles version: 1 = the six, 2 = the full fundamentals doc (principles.py)
         self._assess, self._assess_key = None, None
         self.temp = temp
         self.bias = dict(bias or {})
@@ -1749,11 +1753,11 @@ class HumanPolicy(GreedyPolicy):
         return hard_rule(g, p, actions)
 
     def _turn_assessment(self, g, p):
-        """All six principles, weighed at our first decision of the turn and kept for the rest of it."""
+        """All the principles, weighed at our first decision of the turn and kept for the rest of it."""
         key = (id(g), p, g.turn)
         if self._assess is None or self._assess_key != key:
-            from .principles import Assessment
-            self._assess, self._assess_key = Assessment(g, p), key
+            from .principles import make_assessment
+            self._assess, self._assess_key = make_assessment(g, p, self.pv), key
             if getattr(g, "logging", False):
                 g.log(self._assess.summary(g), p)
         return self._assess
@@ -1764,6 +1768,12 @@ class HumanPolicy(GreedyPolicy):
             self._turn_assessment(g, p)
         inks = [a for a in actions if a[0] == "ink"]
         if inks:
+            if self.principles and self.pv >= 2:
+                from .principles import ink_choice
+                how, inks2 = ink_choice(g, p, inks, actions)
+                if how == "skip":
+                    return self.choose_action(g, p, [a for a in actions if a[0] != "ink"])
+                return self.choose_ink(g, p, inks2, actions, force=(how == "force"))
             return self.choose_ink(g, p, inks, actions)
         if len(actions) == 1:
             return actions[0]
@@ -1793,9 +1803,9 @@ class HumanPolicy(GreedyPolicy):
             from .fundamentals import logits as fund_logits
             lp = lp + np.array(fund_logits(g, p, actions, self.fund, self.fund_parts))
         if self.principles:
-            from .principles import bonus
+            from .principles import bonuses
             A = self._turn_assessment(g, p)
-            lp = lp + np.array([self.principles * bonus(g, p, a, A, actions) for a in actions])
+            lp = lp + self.principles * np.array(bonuses(g, p, actions, A, self.pv))
         if self.temp > 0:
             z = lp / self.temp
             if self.floor > 0:
@@ -1977,13 +1987,14 @@ class LookaheadPolicy(GreedyPolicy):
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
                  futile_pen=3.0, er_plan=True, human_prior=2.0, human_policy="data/human_policy3.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
-                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast", principles=0.0, fund=0.0):
+                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast", principles=0.0, fund=0.0, pv=1):
         super().__init__(seed, w, feat)
         # principles (2026-12-09, lorcana/principles.py): at the start of every turn assess all six fundamentals
         # (initiative, clocks, threat values, challenge exchanges, quest safety, flip turn), add the principled
         # challenge and quest to the candidates, and nudge each candidate by principles x its bonus (lore units,
         # 1 lore = one close call). 0 = off
         self.principles = principles
+        self.pv = pv   # principles version (lorcana/principles.py): 1 = the six, 2 = the full doc
         self._assess = self._assess_key = None
         # fund: weight of the six fundamentals' position score (lorcana/fundamentals.position) in the evaluation,
         # per lore-equivalent (one lore of score is W["lore_lin"] = 3)
@@ -2153,8 +2164,8 @@ class LookaheadPolicy(GreedyPolicy):
         key = (id(g), p, g.turn)
         if self._assess is not None and self._assess_key == key:
             return self._assess
-        from .principles import Assessment
-        self._assess, self._assess_key = Assessment(g, p), key
+        from .principles import make_assessment
+        self._assess, self._assess_key = make_assessment(g, p, self.pv), key
         if getattr(g, "logging", False):
             g.log(self._assess.summary(g), p)
         return self._assess
@@ -2270,11 +2281,13 @@ class LookaheadPolicy(GreedyPolicy):
         pb = {}
         if self.principles:
             # principles: the best exchange and the best quest by the turn's assessment are always looked ahead on
-            from .principles import bonus
+            from .principles import bonus, bonuses
             A = self._assess
+            if self.pv >= 2:
+                allb = dict(zip(actions, bonuses(g, p, actions, A, self.pv)))
             for a in cands:
                 if a[0] in ("challenge", "quest") or a in top:
-                    pb[a] = bonus(g, p, a, A, actions)
+                    pb[a] = allb.get(a, 0.0) if self.pv >= 2 else bonus(g, p, a, A, actions)
             for kind in ("challenge", "quest"):
                 best = max((a for a in pb if a[0] == kind), key=lambda a: pb[a], default=None)
                 if best is not None and pb[best] > 0 and best not in top:
@@ -2283,7 +2296,7 @@ class LookaheadPolicy(GreedyPolicy):
             top.append(("end",))
             if self.principles:
                 from .principles import bonus
-                pb[("end",)] = bonus(g, p, ("end",), self._assess, actions)
+                pb[("end",)] = allb.get(("end",), 0.0) if self.pv >= 2 else bonus(g, p, ("end",), self._assess, actions)
         if len(top) == 1:
             return top[0]
         # losing: look further ahead so the search can see its outs (a combo next turn, a lore race it
@@ -2520,6 +2533,13 @@ class LookaheadPolicy(GreedyPolicy):
         return best
 
     def mulligan(self, g, p, hand):
+        back = self._mulligan_base(g, p, hand)
+        if self.principles and self.pv >= 2:
+            from .principles import mulligan_v2   # Mulligan 1-3 (docs/fundamentals.md)
+            back = mulligan_v2(g, p, hand, back)
+        return back
+
+    def _mulligan_base(self, g, p, hand):
         if getattr(self, "mull_style", None) == "thinker" and self.mull == "duels-hand":
             from .matchup import thinker_mulligan   # ZACH, opponent's colours shown (lorcana/matchup.py)
             back = thinker_mulligan(self, g, p, hand)

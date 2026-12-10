@@ -149,9 +149,9 @@ def pick(self, g, p, actions):
     if self.trade:
         lp = [x + self._trade_logit(g, a) for x, a in zip(lp, actions)]
     if getattr(self, "principles", 0.0):
-        from lorcana.principles import bonus
+        from lorcana.principles import bonuses
         A = self._turn_assessment(g, p)
-        lp = [x + self.principles * bonus(g, p, a, A, actions) for x, a in zip(lp, actions)]
+        lp = [x + self.principles * b for x, b in zip(lp, bonuses(g, p, actions, A, getattr(self, "pv", 1)))]
     if self.temp > 0:
         lmax = max(lp)
         z = [x / self.temp if not (self.floor > 0 and not (x >= lmax + math.log(self.floor))) else -math.inf

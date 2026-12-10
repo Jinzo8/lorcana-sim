@@ -52,6 +52,13 @@ pub fn default_search() -> SearchConfig {
 /// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
 /// may be given it; ZACH is MOOO with the search on.
 pub fn spec(name: &str) -> Option<BotSpec> {
+    // "kriston-lite@8": the bot with its principles weight set to 8
+    if let Some((bot, w)) = name.split_once('@') {
+        let w: f64 = w.parse().ok()?;
+        let mut s = spec(bot)?;
+        s.cfg.principles = w;
+        return Some(s);
+    }
     let lower = name.to_ascii_lowercase();
     let (bot, allow_search, search) = match lower.as_str() {
         "cody" | "matt" | "mooo" => (lower.as_str(), true, None),

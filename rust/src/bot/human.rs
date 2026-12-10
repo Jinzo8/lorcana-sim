@@ -33,6 +33,8 @@ pub struct BotConfig {
     pub combo: f64,
     /// logit per lore of the start-of-turn principles bonus (principles.rs, KRISTON-LITE); 0 = off
     pub principles: f64,
+    /// principles version: 1 = the six, 2 = the full fundamentals doc (principles.rs "Version 2")
+    pub pv: u8,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search)
@@ -50,6 +52,7 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         fund,
         combo: 0.0,
         principles: 0.0,
+        pv: 1,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -57,8 +60,14 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         "mooo-mmsw" => Some(BotConfig { name: "mooo-mmsw", combo: 4.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         // KRISTON-LITE: MOOO as of 2026-12-10 morning (no fundamentals term) + the principles assessment
-        "kriston-lite" => {
-            Some(BotConfig { principles: 1.0, ..base("kriston-lite", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 0.0) })
+        // 2026-12-10 (Hayden): every principle of the full doc (pv 2); "kriston-lite-v1" keeps the six
+        "kriston-lite" => Some(BotConfig {
+            principles: 1.0,
+            pv: 2,
+            ..base("kriston-lite", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 0.0)
+        }),
+        "kriston-lite-v1" => {
+            Some(BotConfig { principles: 1.0, ..base("kriston-lite-v1", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 0.0) })
         }
         _ => None,
     }
@@ -117,9 +126,22 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_ink's decision: Ok(the ink move), or Err(the other moves) when it would not ink now.
-    pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+    pub fn ink_step(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        if self.cfg.principles != 0.0 && self.cfg.pv >= 2 && !principles::off("ink") {
+            // Ink 1 and 2 (principles.ink_choice)
+            return match principles::ink_choice(g, p, inks, actions) {
+                principles::InkChoice::Skip => Err(actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect()),
+                principles::InkChoice::Force(i) => self.ink_step_ex(g, p, i, actions, true),
+                principles::InkChoice::Ink(i) => self.ink_step_ex(g, p, i, actions, false),
+            };
+        }
+        self.ink_step_ex(g, p, inks, actions, false)
+    }
+
+    /// choose_ink(force): force skips the stop-inking checks and the only-play check
+    fn ink_step_ex(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action], force: bool) -> Result<Action, Vec<Action>> {
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
-        if self.gr.ink_stop(g, p) && !rest.is_empty() {
+        if !force && self.gr.ink_stop(g, p) && !rest.is_empty() {
             return Err(rest);
         }
         let hand = g.pl(p).hand.clone();
@@ -133,7 +155,8 @@ impl HumanPolicy {
             .collect();
         let only_play = |u: Uid| playable.contains(&u) && !hand.iter().any(|&v| v != u && g.c(v).d.cost <= avail + 1);
         let keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
-        if keep.is_empty() {
+        if force {
+        } else if keep.is_empty() {
             if !rest.is_empty() {
                 return Err(rest);
             }
@@ -176,7 +199,7 @@ impl HumanPolicy {
             return;
         }
         if !matches!(&self.assess, Some(a) if a.p == p && a.turn == g.turn) {
-            self.assess = Some(Assessment::new(g, p));
+            self.assess = Some(Assessment::make(g, p, self.cfg.pv));
         }
     }
 
@@ -225,12 +248,13 @@ impl HumanPolicy {
             let ass = match &self.assess {
                 Some(a) if a.p == p && a.turn == g.turn => a,
                 _ => {
-                    fresh = Assessment::new(g, p);
+                    fresh = Assessment::make(g, p, self.cfg.pv);
                     &fresh
                 }
             };
-            for (i, a) in actions.iter().enumerate() {
-                lp[i] += self.cfg.principles * principles::bonus(g, p, a, ass, actions);
+            let b = principles::bonuses(g, p, actions, ass);
+            for i in 0..lp.len() {
+                lp[i] += self.cfg.principles * b[i];
             }
         }
         (lp, top)
@@ -353,10 +377,14 @@ impl Policy for HumanPolicy {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         let temp = self.cfg.mull_human.expect("bot without mull_human");
         let back = mulligan::human_mulligan(g, p, hand, &mut self.rng, temp);
-        match self.cfg.mull_style {
+        let back = match self.cfg.mull_style {
             Some(st) => super::matchup::adjust(g, p, hand, back, st),
             None => back,
+        };
+        if self.cfg.principles != 0.0 && self.cfg.pv >= 2 && !principles::off("mull") {
+            return principles::mulligan_v2(g, hand, back);   // Mulligan 1-3
         }
+        back
     }
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
         let a = self.choose_action_py(g, p, actions);
