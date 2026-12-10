@@ -70,6 +70,9 @@ pub struct SearchConfig {
     pub leaf: String,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
+    /// how a redeal fills the opponent's hidden hand (src/guess): "uniform" (every unseen card alike), "model"
+    /// (the hand guesser's weights) or "oracle" (their real hand: cheating, an upper bound for any guesser)
+    pub guess: String,
 }
 
 impl Default for SearchConfig {
@@ -89,6 +92,7 @@ impl Default for SearchConfig {
             margin: 0.0,
             leaf: "value".into(),
             hide: true,
+            guess: "uniform".into(),
         }
     }
 }
@@ -171,6 +175,8 @@ pub struct SearchPolicy {
     n: u64,
     /// redealt copies made (its own counter, so `hide: false` replays the rollout seeds of before)
     hn: u64,
+    /// cfg.guess, parsed
+    how: crate::guess::Guess,
     pub stats: SearchStats,
     /// when set, every searched decision is recorded here as a training position for the no-search bots
     /// (learn::distill): what the bot saw, its own scores and the move the search chose
@@ -311,7 +317,8 @@ impl SearchPolicy {
 
     /// The search on top of any bot.
     pub fn wrap(base: Box<dyn Searchable>, cfg: SearchConfig, seed: u64) -> Self {
-        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default(), rec: None, ctx: Default::default() }
+        let how = crate::guess::Guess::parse(&cfg.guess).expect("search setting guess");
+        SearchPolicy { cfg, base, seed, n: 0, hn: 0, how, stats: SearchStats::default(), rec: None, ctx: Default::default() }
     }
 
     /// A redealt copy of g as p could know it (for the bot's own ranking and choices under `hide`).
@@ -320,7 +327,7 @@ impl SearchPolicy {
         let s = mix(self.seed ^ mix(self.hn ^ 0x41DE_0000_0000));
         let mut h = g.clone_with(self.roll_pols(s));
         let mut rng = PyRandom::new(mix(s) >> 11);
-        determinize(&mut h, p, &mut rng);
+        crate::guess::redeal(&mut h, p, &mut rng, self.how);
         h.rng = PyRandom::new(mix(s ^ 0xABCD) >> 11);
         h
     }
@@ -348,7 +355,7 @@ impl SearchPolicy {
         if self.cfg.infer {
             infer_hidden(&mut h, p, &mut rng, lists);
         }
-        determinize(&mut h, p, &mut rng);
+        crate::guess::redeal(&mut h, p, &mut rng, self.how);
         h.rng = PyRandom::new(mix(s ^ 0xABCD) >> 11);
         let _ = (|| -> crate::state::Res {
             if *a != Action::End {
