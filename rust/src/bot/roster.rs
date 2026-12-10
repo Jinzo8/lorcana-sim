@@ -73,6 +73,24 @@ pub fn spec(name: &str) -> Option<BotSpec> {
             return Some(s);
         }
     }
+    // "<bot>-race": the lore race layer (bot/race.rs): the deep lethal finder (and, with search, the race checks at
+    // the root and leaves); "<bot>-race@W": also the race nudge at weight W (it lost points at every weight
+    // tried, see race::race_bonus); "<bot>-lethal": the same as "-race"
+    if let Some((base, w)) = lower.rsplit_once("-race") {
+        if w.is_empty() || w.starts_with('@') {
+            let mut s = spec(base)?;
+            s.cfg.lethal = true;
+            s.cfg.race = if w.is_empty() { 0.0 } else { w[1..].parse().ok()? };
+            s.name = crate::state::intern(&lower);
+            return Some(s);
+        }
+    }
+    if let Some(base) = lower.strip_suffix("-lethal") {
+        let mut s = spec(base)?;
+        s.cfg.lethal = true;
+        s.name = crate::state::intern(&lower);
+        return Some(s);
+    }
     if let Some(base) = lower.strip_suffix("-er") {
         let mut s = spec(base)?;
         s.cfg.er_plan = 4.0;
@@ -157,6 +175,14 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             // and its leaves count the setup toward the wipe (unless the name set leaf_combo itself)
             if c.leaf_combo == 0.0 && !name.contains("leaf_combo") {
                 c.leaf_combo = 0.1;
+            }
+        }
+    }
+    // a "-race" / "-lethal" bot's search uses the race layer at its root and leaves (unless the name set it)
+    if s.cfg.lethal {
+        if let Some(c) = s.search.as_mut() {
+            if !name.contains("race=") && !name.contains("\"race\"") {
+                c.race = true;
             }
         }
     }
