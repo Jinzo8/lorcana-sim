@@ -13,4 +13,5 @@ pub mod fundamentals;
 pub mod matchup;
 pub mod roster;
 pub mod search;
+pub mod mcts;
 pub mod notes;
