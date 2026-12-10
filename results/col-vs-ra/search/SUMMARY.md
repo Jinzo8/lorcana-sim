@@ -13,3 +13,13 @@ leaf, 3-point margin). KRISTON-LITE = old MOOO (no fund term) + principles.
 
 On the 2,000 shared seeds: KRISTON+search 73.4 vs MOOO+search 72.9 (paired +0.5 ±1.6); search alone adds ~21-23
 points to either bot. With search, Circle of Life holds Ruby/Amethyst to 10.8 final lore (14.4-14.8 without).
+
+## Value-model leaf (leaf=value: rust/src/value + data/value_model.json, from branch claude/project-thread-gtalcy)
+2,000 games each, same first 2,000 seeds:
+
+| Circle of Life bot | Value leaf | Learned leaf (same seeds) | Paired diff |
+|---|---|---|---|
+| KRISTON-LITE+search | 73.5% | 73.3% | +0.1 ±1.8 |
+| MOOO+search | 74.1% | 72.9% | +1.2 ±1.9 |
+
+KRISTON vs MOOO with the value leaf: -0.7 ±1.5. The leaf choice barely matters here; the principles still add nothing on top of search.
