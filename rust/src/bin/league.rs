@@ -4,13 +4,15 @@
 //!
 //! Usage: league --games 504 --seed 110000 [--bots cody,mooo,matt,zach] [--threads 4] [--out file.jsonl]
 //!               [--skip zach] [--only zach] [--zach '<search config json>']
+//! Bot names may carry a search switch ("mooo+search:depth=3", bot/roster.rs); --zach replaces ZACH's settings
+//! (default: roster::zach_search).
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
-use lorcana::bot::human::{bot_config, HumanPolicy};
 use lorcana::bot::matchup::{deck_colors, profile};
+use lorcana::bot::roster;
 use lorcana::bot::search::{SearchConfig, SearchPolicy};
 use lorcana::cards::deck;
 use lorcana::policy::Policy;
@@ -26,7 +28,7 @@ fn make(name: &str, seed: u64, zach: &SearchConfig) -> Box<dyn Policy> {
     if name == "zach" {
         return Box::new(SearchPolicy::new(zach.clone(), seed));
     }
-    Box::new(HumanPolicy::new(bot_config(name).expect("unknown bot"), seed))
+    roster::build(name, seed).unwrap_or_else(|e| panic!("{e}"))
 }
 
 fn play(names: &[String; 2], s: u64, reveal: bool, zach: &SearchConfig) -> String {
@@ -68,7 +70,7 @@ fn main() {
     let reveal = !args.iter().any(|a| a == "--no-reveal");
     let zach: SearchConfig = match get("--zach") {
         Some(j) => serde_json::from_str(&j).expect("bad --zach json"),
-        None => SearchConfig::default(),
+        None => roster::zach_search(),
     };
     eprintln!("zach config: {}", serde_json::to_string(&zach).unwrap());
     // jobs(): pairs in itertools.combinations order, seat order alternating within a pairing

@@ -1,22 +1,33 @@
-//! Look-ahead search bots built natively on the Rust engine (ZACH's new search).
+//! The look-ahead search, built natively on the Rust engine. It is a layer, not a bot: `SearchPolicy` wraps any
+//! bot that implements `Searchable` (both of its methods have defaults), and bot/roster.rs decides per bot
+//! whether it may use the search and with which settings ("mooo+search", "mooo-search", ZACH = MOOO + search).
 //!
-//! At each move with a real choice the bot:
-//!   1. lets its instincts (a named human-style bot, `base`) decide inking, effect choices and the mulligan, and
-//!      the hard rules (lethal quest, lethal defense) override everything, as for the other bots;
-//!   2. ranks the remaining legal moves by those instincts and keeps the top `cands`;
+//! At each move with a real choice the search:
+//!   1. lets the wrapped bot (its "instincts") decide inking, effect choices and the mulligan, and the hard rules
+//!      (lethal quest, lethal defense) override everything, as for the other bots;
+//!   2. ranks the remaining legal moves by the bot's move scores and keeps the top `cands`;
 //!   3. for each candidate plays `sims` determinized rollouts in total, split by sequential halving (every round
 //!      gives the surviving candidates equal rollouts, then drops the worse half), with common random numbers:
 //!      rollout j of every candidate uses the same reshuffle of everything we can't see (the opponent's hand and
 //!      deck, our own deck order) and the same rollout seeds;
 //!   4. a rollout applies the candidate, finishes our turn and plays `depth` more turns with fast human-style
-//!      policies on both sides (`roll`), then scores the position as a chance to win (ai.win_prob of ai.evaluate;
-//!      a finished game scores 1 / 0.5 / 0); depth >= 99 plays every rollout to the end of the game;
-//!   5. picks the candidate with the best mean + `prior` x (its instinct logit - the top logit), so the human move
-//!      wins whenever the search sees no real edge.
+//!      policies on both sides (`roll`), then scores the position as a chance to win (`leaf_value`: ai.win_prob of
+//!      ai.evaluate, or the learned win model; a finished game scores 1 / 0.5 / 0); depth >= 99 plays every
+//!      rollout to the end of the game;
+//!   5. picks the candidate with the best mean + `prior` x (its instinct score - the top score), so the bot's own
+//!      move wins whenever the search sees no real edge; with `margin`, only an edge of at least that much
+//!      chance to win overrules it.
+//!
+//! Hidden information: every rollout redeals what we can't see (the opponent's hand, except cards we saw go
+//! there, and their deck; our own deck order) and gets its own RNG. With `hide` (default) the bot's ranking,
+//! inking, effect choices and the hard rules also see a redealt copy, so nothing reads the opponent's real hand
+//! or the real deck orders. The redeal uses the opponent's real remaining cards (their decklist is taken as
+//! known) unless `infer` guesses the list from their colours and the cards seen.
 
 use serde::{Deserialize, Serialize};
 
-use super::eval::evaluate;
+use super::eval::{evaluate, win_logit};
+use super::greedy::Greedy;
 use super::hardrules;
 use super::human::{bot_config, HumanPolicy};
 use super::sanity;
@@ -28,12 +39,15 @@ use crate::state::{Uid, Zone};
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
 pub struct SearchConfig {
-    /// bot whose instincts rank the moves and make the ink, effect and mulligan choices
+    /// bot whose instincts rank the moves and make the ink, effect and mulligan choices (used by
+    /// `SearchPolicy::new`; `SearchPolicy::wrap` takes the bot itself)
     pub base: String,
     /// bot that plays both sides in the rollouts
     pub roll: String,
     /// rollout bot's move temperature (None: its own)
     pub roll_temp: Option<f64>,
+    /// rollout bot's one-step gain weight (None: its own; 0 makes rollouts much faster on big boards)
+    pub roll_gain: Option<f64>,
     /// candidates kept after the instinct ranking
     pub cands: usize,
     /// rollouts per decision (over all candidates)
@@ -49,9 +63,13 @@ pub struct SearchConfig {
     pub infer: bool,
     /// skip the search when the instinct's top move leads the runner-up by more than this many nats (0 = never)
     pub sure: f64,
-    /// how a rollout's last position is judged: "eval" (win_prob of the hand-written evaluate, temperature wp_t) or
-    /// "value" (the learned value model, src/value: only what the searching player can see)
+    /// keep the bot's own move unless another candidate's score beats it by at least this much (chance to win)
+    pub margin: f64,
+    /// leaf score: "eval" (win_prob of ai.evaluate), "learned" (the learned win model, learned.win_logit) or "value"
+    /// (the value model, src/value: judged only from what the searching player can see)
     pub leaf: String,
+    /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
+    pub hide: bool,
 }
 
 impl Default for SearchConfig {
@@ -67,7 +85,10 @@ impl Default for SearchConfig {
             wp_t: 25.0,
             sure: 0.0,
             infer: false,
+            roll_gain: None,
+            margin: 0.0,
             leaf: "eval".into(),
+            hide: true,
         }
     }
 }
@@ -80,12 +101,80 @@ pub struct SearchStats {
     pub rollouts: u64,
 }
 
+/// What a bot gives the search. Every method has a default, so any bot can be wrapped.
+pub trait Searchable: Policy {
+    /// How much the bot likes each move, higher is better, in "nats" (the prior and `sure` use this scale).
+    /// Default: the greedy one-step evaluation of the position after the move, a third of it.
+    fn move_scores(&mut self, g: &Game, p: u8, actions: &[Action]) -> Vec<f64> {
+        let gr = Greedy::default();
+        actions.iter().map(|a| gr.score_single(g, p, a) / 3.0).collect()
+    }
+    /// The bot's inking decision when ink moves are legal: Ok(the ink move to make now) or Err(the moves to
+    /// search instead). Default: ink when the bot's own move is an ink.
+    fn ink_move(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        let _ = inks;
+        let i = self.choose_action(g, p, actions);
+        match &actions[i] {
+            a @ Action::Ink(_) => Ok(a.clone()),
+            _ => Err(actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect()),
+        }
+    }
+    /// A last look at the searched move (e.g. a committed plan). Default: keep it.
+    fn finish_move(&mut self, g: &Game, p: u8, a: Action, actions: &[Action]) -> Action {
+        let _ = (g, p, actions);
+        a
+    }
+    /// Told the move that is played (for bots that track the turn so far). Default: nothing.
+    fn note_move(&mut self, g: &Game, p: u8, a: &Action) {
+        let _ = (g, p, a);
+    }
+}
+
+impl Searchable for HumanPolicy {
+    /// log P_human + lean + one-step gain + trade + fundamentals (what HumanPolicy samples from)
+    fn move_scores(&mut self, g: &Game, p: u8, actions: &[Action]) -> Vec<f64> {
+        self.instinct(g, p, actions).0
+    }
+    fn ink_move(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        self.ink_step(g, p, inks, actions)
+    }
+    /// GreedyPolicy's Support plan and challenge-first, as the bot itself plays them
+    fn finish_move(&mut self, g: &Game, p: u8, mut a: Action, actions: &[Action]) -> Action {
+        if let Some(b) = self.gr.follow_support_plan(g, p, actions) {
+            a = b;
+        }
+        if let Some(b) = sanity::challenge_first(g, p, &a, actions) {
+            a = b;
+        }
+        a
+    }
+}
+
 pub struct SearchPolicy {
     pub cfg: SearchConfig,
-    pub base: HumanPolicy,
+    /// the wrapped bot
+    pub base: Box<dyn Searchable>,
     seed: u64,
     n: u64,
+    /// redealt copies made (its own counter, so `hide: false` replays the rollout seeds of before)
+    hn: u64,
     pub stats: SearchStats,
+}
+
+/// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
+pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
+    if h.ended {
+        return match h.winner {
+            Some(w) if w == p => 1.0,
+            None => 0.5,
+            _ => 0.0,
+        };
+    }
+    match cfg.leaf.as_str() {
+        "learned" => 1.0 / (1.0 + (-win_logit(h, p).clamp(-50.0, 50.0)).exp()),
+        "value" => crate::value::win_prob(h, p),
+        _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
+    }
 }
 
 fn mix(mut x: u64) -> u64 {
@@ -105,14 +194,6 @@ pub fn win_prob(e: f64, t: f64, b: f64) -> f64 {
         return 0.0;
     }
     1.0 / (1.0 + (-(e / t + b).clamp(-50.0, 50.0)).exp())
-}
-
-/// The search's judgement of a position for p, as a chance to win (SearchConfig::leaf).
-pub fn leaf_value(g: &Game, p: u8, cfg: &SearchConfig) -> f64 {
-    match cfg.leaf.as_str() {
-        "value" => crate::value::win_prob(g, p),
-        _ => win_prob(evaluate(g, p), cfg.wp_t, 0.0),
-    }
 }
 
 /// Hide what p can't know in a copy of the game: the opponent's hand (except cards p has seen go there) is
@@ -204,9 +285,26 @@ fn infer_hidden(h: &mut Game, p: u8, rng: &mut PyRandom, lists: &[Vec<u16>]) {
 }
 
 impl SearchPolicy {
+    /// The search on the human-style bot named `cfg.base` (seeded with `seed`, like the plain bot).
     pub fn new(cfg: SearchConfig, seed: u64) -> Self {
         let base = HumanPolicy::new(bot_config(&cfg.base).expect("unknown base bot"), seed);
-        SearchPolicy { cfg, base, seed, n: 0, stats: SearchStats::default() }
+        Self::wrap(Box::new(base), cfg, seed)
+    }
+
+    /// The search on top of any bot.
+    pub fn wrap(base: Box<dyn Searchable>, cfg: SearchConfig, seed: u64) -> Self {
+        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default() }
+    }
+
+    /// A redealt copy of g as p could know it (for the bot's own ranking and choices under `hide`).
+    fn hidden_copy(&mut self, g: &Game, p: u8) -> Game {
+        self.hn += 1;
+        let s = mix(self.seed ^ mix(self.hn ^ 0x41DE_0000_0000));
+        let mut h = g.clone_with(self.roll_pols(s));
+        let mut rng = PyRandom::new(mix(s) >> 11);
+        determinize(&mut h, p, &mut rng);
+        h.rng = PyRandom::new(mix(s ^ 0xABCD) >> 11);
+        h
     }
 
     fn roll_pols(&self, s: u64) -> [Box<dyn Policy>; 2] {
@@ -214,6 +312,9 @@ impl SearchPolicy {
             let mut c = bot_config(&self.cfg.roll).expect("unknown rollout bot");
             if let Some(t) = self.cfg.roll_temp {
                 c.temp = t;
+            }
+            if let Some(x) = self.cfg.roll_gain {
+                c.gain = x;
             }
             let mut pol = HumanPolicy::new(c, mix(s ^ k) >> 11);
             pol.gr.simulating = true;
@@ -254,19 +355,13 @@ impl SearchPolicy {
             }
             Ok(())
         })();
-        if h.ended {
-            return match h.winner {
-                Some(w) if w == p => 1.0,
-                None => 0.5,
-                _ => 0.0,
-            };
-        }
         leaf_value(&h, p, &self.cfg)
     }
 
     /// The search over the instinct's top candidates.
-    fn search(&mut self, g: &Game, p: u8, acts: &[Action]) -> usize {
-        let (lp, _) = self.base.instinct(g, p, acts);
+    /// `seen` is what the bot ranks on (a redealt copy under `hide`); the rollouts redeal from `g` themselves.
+    fn search(&mut self, g: &Game, seen: &Game, p: u8, acts: &[Action]) -> usize {
+        let lp = self.base.move_scores(seen, p, acts);
         let mut order: Vec<usize> = (0..acts.len()).collect();
         order.sort_by(|&i, &j| lp[j].partial_cmp(&lp[i]).unwrap().then(i.cmp(&j)));
         let top = order[0];
@@ -302,10 +397,16 @@ impl SearchPolicy {
                 alive.truncate((alive.len() + 1) / 2);
             }
         }
-        let best = *alive
+        let mut best = *alive
             .iter()
             .max_by(|&&a, &&b| score(sum[a], cnt[a], a).partial_cmp(&score(sum[b], cnt[b], b)).unwrap().then(b.cmp(&a)))
             .unwrap();
+        if self.cfg.margin > 0.0
+            && best != top
+            && score(sum[best], cnt[best], best) - score(sum[top], cnt[top], top) < self.cfg.margin
+        {
+            best = top;
+        }
         if best != top {
             self.stats.changed += 1;
         }
@@ -313,32 +414,28 @@ impl SearchPolicy {
     }
 
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        let copy = if self.cfg.hide { Some(self.hidden_copy(g, p)) } else { None };
+        let seen: &Game = copy.as_ref().unwrap_or(g);
         let mut acts: Vec<Action> = actions.to_vec();
         let inks: Vec<Action> = acts.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         if !inks.is_empty() {
-            match self.base.ink_step(g, p, inks, &acts) {
+            match self.base.ink_move(seen, p, inks, &acts) {
                 Ok(a) => return a,
                 Err(rest) => acts = rest,
             }
         }
         if acts.len() > 1 {
-            acts = sanity::prune(g, p, &acts, true);
+            acts = sanity::prune(seen, p, &acts, true);
         }
         if acts.len() == 1 {
             return acts[0].clone();
         }
-        if let Some(a) = hardrules::hard_rule(g, p, &acts) {
+        if let Some(a) = hardrules::hard_rule(seen, p, &acts) {
             return a;
         }
-        let i = self.search(g, p, &acts);
-        let mut a = acts[i].clone();
-        if let Some(b) = self.base.gr.follow_support_plan(g, p, &acts) {
-            a = b;
-        }
-        if let Some(b) = sanity::challenge_first(g, p, &a, &acts) {
-            a = b;
-        }
-        a
+        let i = self.search(g, seen, p, &acts);
+        let a = acts[i].clone();
+        self.base.finish_move(seen, p, a, &acts)
     }
 }
 
@@ -349,12 +446,22 @@ impl Policy for SearchPolicy {
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
         self.stats.decisions += 1;
         if actions.len() == 1 {
+            self.base.note_move(g, p, &actions[0]);
             return 0;
         }
         let a = self.pick(g, p, actions);
+        self.base.note_move(g, p, &a);
         actions.iter().position(|b| *b == a).expect("search picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
-        self.base.choose(g, p, kind, options, info)
+        // under `hide` the bot answers on a redealt copy, unless an option is a card in the opponent's hand (the
+        // effect has shown us that hand, and redealing it would remove the very cards on offer)
+        let o = Game::opp(p);
+        let shown = options.iter().any(|c| matches!(c, Choice::Card(u) if g.pl(o).hand.contains(u)));
+        if !self.cfg.hide || shown {
+            return self.base.choose(g, p, kind, options, info);
+        }
+        let h = self.hidden_copy(g, p);
+        self.base.choose(&h, p, kind, options, info)
     }
 }
