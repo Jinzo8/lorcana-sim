@@ -1,0 +1,10 @@
+[
+ {"name": "ZACH-O1", "bot": "zach+search:sims=96,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop/assemble/combo", "deck": "amethyst-ruby-glasgow"},
+ {"name": "KRISTON-ER1", "bot": "kriston-erl+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop/assemble/combo", "deck": "emerald-ruby-sky", "principles": 2.0},
+ {"name": "STARSCREEN-ER2", "bot": "starscreen-erl+search:algo=mcts,iters=100,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop", "deck": "emerald-ruby-portugal"},
+ {"name": "MATT-O2", "bot": "matt+search:sims=36,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop", "deck": "detectives-worlds"},
+ {"name": "MOOO-ER3", "bot": "mooo-erl+search:algo=mcts,iters=30,cands=3,depth=1", "deck": "emerald-ruby-sky"},
+ {"name": "STARSCREEN-O3", "bot": "starscreen+search:sims=12,cands=3,depth=1", "deck": "amethyst-steel-ccq"},
+ {"name": "MOOO-O4", "bot": "mooo+search:sims=4,cands=2,depth=1", "deck": "circle-of-life-worlds"},
+ {"name": "CODY-ER4", "bot": "cody+search:algo=mcts,iters=10,cands=3,depth=1", "deck": "emerald-ruby-portugal"}
+]
