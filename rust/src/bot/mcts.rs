@@ -389,6 +389,7 @@ impl SearchPolicy {
         if best != top {
             self.stats.changed += 1;
         }
+        self.last_scores = root.edges.iter().filter(|e| e.n > 0).map(|e| (acts[e.key as usize].clone(), mean(e), e.n as usize)).collect();
         let mut q: Vec<Option<f32>> = vec![None; acts.len()];
         for e in &root.edges {
             if e.n > 0 {

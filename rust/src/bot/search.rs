@@ -73,6 +73,12 @@ pub struct SearchConfig {
     /// leaf score: "value" (default: the value model, src/value, judged only from what the searching player can
     /// see), "eval" (win_prob of ai.evaluate) or "learned" (the learned win model, learned.win_logit)
     pub leaf: String,
+    /// add this x the fundamentals position score (bot/fundamentals.rs, in lore) to the leaf's win logit; 0 = off
+    /// (STARSCREEN)
+    pub leaf_fund: f64,
+    /// add this x the Emerald/Ruby setup score (bot/leviathan.rs `setup`: combo potential + discard fuel, faded on a
+    /// short clock) to the leaf's win logit; 0 = off
+    pub leaf_combo: f64,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
     /// "flat" (default: rollouts per root candidate, as described above) or "mcts" (bot/mcts.rs: a PUCT tree over
@@ -116,6 +122,8 @@ impl Default for SearchConfig {
             roll_gain: None,
             margin: 0.0,
             leaf: "value".into(),
+            leaf_fund: 0.0,
+            leaf_combo: 0.0,
             hide: true,
             algo: "flat".into(),
             iters: 100,
@@ -162,6 +170,12 @@ pub trait Searchable: Policy {
         let _ = (g, p, actions);
         a
     }
+    /// A move the bot's own plan insists on (e.g. a combo line found by its own search), checked before the search.
+    /// Default: none.
+    fn plan_move(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
+        let _ = (g, p, actions);
+        None
+    }
     /// Told the move that is played (for bots that track the turn so far). Default: nothing.
     fn note_move(&mut self, g: &Game, p: u8, a: &Action) {
         let _ = (g, p, a);
@@ -191,6 +205,10 @@ impl Searchable for HumanPolicy {
             a = b;
         }
         a
+    }
+    /// the Leviathan plan's combo turn (bot/leviathan.rs), for "-er" bots
+    fn plan_move(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
+        self.er_combo(g, p, actions)
     }
     /// the v5 model's turn context (previous move this turn)
     fn note_move(&mut self, g: &Game, _p: u8, a: &Action) {
@@ -232,6 +250,10 @@ pub struct SearchPolicy {
     pub(crate) ctx: crate::learn::policy::CtxTracker,
     /// fills in the hidden cards (default `Uniform`)
     pub guess: std::sync::Arc<dyn HandGuess>,
+    /// the last decision, for the overlay's advise binary: how it was made ("ink", "only", "hard_rule", "sure",
+    /// "search") and each searched candidate's mean rollout (or tree walk) win chance and count
+    pub last_how: &'static str,
+    pub last_scores: Vec<(Action, f64, usize)>,
 }
 
 /// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
@@ -243,11 +265,23 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
             _ => 0.0,
         };
     }
-    match cfg.leaf.as_str() {
+    let v = match cfg.leaf.as_str() {
         "learned" => 1.0 / (1.0 + (-win_logit(h, p).clamp(-50.0, 50.0)).exp()),
         "value" => crate::value::win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
+    };
+    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 {
+        return v;
     }
+    let v = v.clamp(1e-6, 1.0 - 1e-6);
+    let mut z = (v / (1.0 - v)).ln();
+    if cfg.leaf_fund != 0.0 {
+        z += cfg.leaf_fund * super::fundamentals::position(h, p, Some(h.active));
+    }
+    if cfg.leaf_combo != 0.0 {
+        z += cfg.leaf_combo * super::leviathan::setup(h, p);
+    }
+    1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
 }
 
 pub(crate) fn mix(mut x: u64) -> u64 {
@@ -366,7 +400,19 @@ impl SearchPolicy {
 
     /// The search on top of any bot.
     pub fn wrap(base: Box<dyn Searchable>, cfg: SearchConfig, seed: u64) -> Self {
-        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default(), rec: None, ctx: Default::default(), guess: std::sync::Arc::new(Uniform) }
+        SearchPolicy {
+            cfg,
+            base,
+            seed,
+            n: 0,
+            hn: 0,
+            stats: SearchStats::default(),
+            rec: None,
+            ctx: Default::default(),
+            guess: std::sync::Arc::new(Uniform),
+            last_how: "",
+            last_scores: Vec::new(),
+        }
     }
 
     /// A redealt copy of g as p could know it (for the bot's own ranking and choices under `hide`).
@@ -382,7 +428,7 @@ impl SearchPolicy {
 
     pub(crate) fn roll_pols(&self, s: u64) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
-            let mut c = bot_config(&self.cfg.roll).expect("unknown rollout bot");
+            let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown rollout bot");
             if let Some(t) = self.cfg.roll_temp {
                 c.temp = t;
             }
@@ -433,18 +479,28 @@ impl SearchPolicy {
 
     /// The search over the instinct's top candidates.
     /// `seen` is what the bot ranks on (a redealt copy under `hide`); the rollouts redeal from `g` themselves.
-    fn search(&mut self, g: &Game, seen: &Game, p: u8, acts: &[Action]) -> usize {
+    fn search(&mut self, g: &Game, seen: &Game, p: u8, acts: &[Action], plan: Option<usize>) -> usize {
         let lp = self.base.move_scores(seen, p, acts);
         let mut order: Vec<usize> = (0..acts.len()).collect();
         order.sort_by(|&i, &j| lp[j].partial_cmp(&lp[i]).unwrap().then(i.cmp(&j)));
         let top = order[0];
-        if self.cfg.sims == 0 || (self.cfg.sure > 0.0 && order.len() > 1 && lp[top] - lp[order[1]] > self.cfg.sure) {
+        if self.cfg.sims == 0
+            || (plan.is_none() && self.cfg.sure > 0.0 && order.len() > 1 && lp[top] - lp[order[1]] > self.cfg.sure)
+        {
+            self.last_how = "sure";
             return top;
         }
         order.truncate(self.cfg.cands.max(1));
+        if let Some(k) = plan {
+            if !order.contains(&k) {
+                order.push(k);
+            }
+        }
         if order.len() == 1 {
+            self.last_how = "only";
             return top;
         }
+        self.last_how = "search";
         if self.cfg.algo == "mcts" {
             return self.mcts(g, seen, p, acts, &lp, &order);
         }
@@ -486,6 +542,8 @@ impl SearchPolicy {
         if best != top {
             self.stats.changed += 1;
         }
+        self.last_scores =
+            order.iter().filter(|&&i| cnt[i] > 0).map(|&i| (acts[i].clone(), sum[i] / cnt[i] as f64, cnt[i])).collect();
         let q: Vec<Option<f32>> = (0..acts.len()).map(|i| (cnt[i] > 0).then(|| (sum[i] / cnt[i] as f64) as f32)).collect();
         self.record(g, seen, p, acts, &lp, best, top, q);
         best
@@ -504,13 +562,18 @@ impl SearchPolicy {
     }
 
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        self.last_scores.clear();
+        self.last_how = "";
         let copy = if self.cfg.hide { Some(self.hidden_copy(g, p)) } else { None };
         let seen: &Game = copy.as_ref().unwrap_or(g);
         let mut acts: Vec<Action> = actions.to_vec();
         let inks: Vec<Action> = acts.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         if !inks.is_empty() {
             match self.base.ink_move(seen, p, inks, &acts) {
-                Ok(a) => return a,
+                Ok(a) => {
+                    self.last_how = "ink";
+                    return a;
+                }
                 Err(rest) => acts = rest,
             }
         }
@@ -518,12 +581,16 @@ impl SearchPolicy {
             acts = sanity::prune(seen, p, &acts, true);
         }
         if acts.len() == 1 {
+            self.last_how = "only";
             return acts[0].clone();
         }
         if let Some(a) = hardrules::hard_rule(seen, p, &acts) {
+            self.last_how = "hard_rule";
             return a;
         }
-        let i = self.search(g, seen, p, &acts);
+        // the bot's own plan (e.g. the Leviathan combo turn) is one more candidate for the search, not an override
+        let plan = self.base.plan_move(seen, p, &acts).and_then(|a| acts.iter().position(|b| *b == a));
+        let i = self.search(g, seen, p, &acts, plan);
         let a = acts[i].clone();
         self.base.finish_move(seen, p, a, &acts)
     }

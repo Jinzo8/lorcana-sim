@@ -80,6 +80,7 @@ rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bo
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
 rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 rust/target/release/circle --out data/circle --secs 300 --threads 4   # circle of life: MOOO vs CODY/MATT -> human-model training rows
+rust/target/release/advise < requests.jsonl       # the overlay's move choice (advisor/advise.py calls it; results/advisor-rust)
 ```
 
 Bot names: `cody`, `matt`, `mooo` play on the v5 human move model (the default since 2026-12-10, results/policy-v5;

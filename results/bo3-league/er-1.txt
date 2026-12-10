@@ -1,0 +1,44 @@
+STARSCREEN  starscreen                   amethyst-steel-ccq       value 0 policy true
+KRISTON     kriston+search:leaf=value    amethyst-ruby            value 0 policy true
+MOOO        mooo+search:leaf=value       circle-of-life-worlds    value 0 policy true
+ZACH        zach-er+search:leaf=value    emerald-ruby-worlds      value 0 policy true
+CODY        cody                         princess-aggro-worlds    value 0 policy true
+MATT        matt                         amber-steel-worlds       value 4 policy false
+[1/15 12s] STARSCREEN vs MOOO: 0-2 (MOOO)
+[2/15 13s] STARSCREEN vs KRISTON: 2-0 (STARSCREEN)
+[3/15 18s] KRISTON vs MOOO: 0-2 (MOOO)
+[4/15 34s] STARSCREEN vs MATT: 2-0 (STARSCREEN)
+[5/15 43s] KRISTON vs ZACH: 2-0 (KRISTON)
+[6/15 47s] STARSCREEN vs CODY: 2-1 (STARSCREEN)
+[7/15 58s] STARSCREEN vs ZACH: 2-1 (STARSCREEN)
+[8/15 65s] MOOO vs ZACH: 2-0 (MOOO)
+[9/15 74s] MOOO vs CODY: 1-2 (CODY)
+[10/15 80s] ZACH vs CODY: 0-2 (CODY)
+[11/15 87s] MOOO vs MATT: 2-0 (MOOO)
+[12/15 87s] CODY vs MATT: 2-0 (CODY)
+[13/15 93s] KRISTON vs MATT: 2-0 (KRISTON)
+[14/15 104s] KRISTON vs CODY: 2-1 (KRISTON)
+[15/15 138s] ZACH vs MATT: 1-2 (MATT)
+
+15 matches in 137.5s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   MOOO        circle-of-life-worlds       12   4-0-1     9-2
+2   STARSCREEN  amethyst-steel-ccq          12   4-0-1     8-4
+3   CODY        princess-aggro-worlds        9   3-0-2     8-5
+4   KRISTON     amethyst-ruby                9   3-0-2     6-5
+5   MATT        amber-steel-worlds           3   1-0-4     2-9
+6   ZACH        emerald-ruby-worlds          0   0-0-5    2-10
+
+games won, row vs column:
+                  MOOO STARSCREEN       CODY    KRISTON       MATT       ZACH
+MOOO                 -        2-0        1-2        2-0        2-0        2-0
+STARSCREEN         0-2          -        2-1        2-0        2-0        2-1
+CODY               2-1        1-2          -        1-2        2-0        2-0
+KRISTON            0-2        0-2        2-1          -        2-0        2-0
+MATT               0-2        0-2        0-2        0-2          -        2-1
+ZACH               0-2        1-2        0-2        0-2        1-2          -
+
+real	2m17.557s
+user	6m57.498s
+sys	0m0.042s
