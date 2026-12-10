@@ -1,7 +1,7 @@
 //! The look-ahead search (bot/search.rs) against the human-style bots, over the bot league's deck pairings.
 //!
 //!   search_league [--player mooo+search] [--opp cody,matt,mooo] [--games 72] [--seed 1] [--threads N]
-//!                 [--decks a,b,..]
+//!                 [--decks proven|classic|a,b,..]   (default proven, decks.PROVEN_DECKS, since 2026-12-10)
 //!
 //! `--player` is any bot name with its search switch (bot/roster.rs), e.g. "mooo+search:turns=3,samples=8"
 //! or plain "mooo" for the baseline.
@@ -16,20 +16,9 @@ use std::time::Instant;
 use lorcana::bot::human::HumanPolicy;
 use lorcana::bot::roster;
 use lorcana::bot::search::{SearchPolicy, SearchStats};
-use lorcana::cards::deck;
+use lorcana::cards::{deck, deck_pool};
 use lorcana::policy::Policy;
 use lorcana::Game;
-
-const DECKS: [&str; 8] = [
-    "porfiry",
-    "porfiry-v1",
-    "amber-steel-worlds",
-    "circle-of-life-worlds",
-    "detectives-worlds",
-    "princess-aggro-worlds",
-    "emerald-ruby-worlds",
-    "emerald-amethyst-red",
-];
 
 fn arg<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
     args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).map(|s| s.as_str())
@@ -68,8 +57,8 @@ fn main() {
         .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()));
     let player = arg(&args, "--player").unwrap_or("mooo+search").to_string();
     let spec = roster::resolve(&player).unwrap_or_else(|e| panic!("{e}"));
-    let deck_names: Vec<String> =
-        arg(&args, "--decks").map_or(DECKS.iter().map(|s| s.to_string()).collect(), |x| x.split(',').map(String::from).collect());
+    // --decks: "proven" (default since 2026-12-10, decks.PROVEN_DECKS), "classic" (the old 8-deck pool) or a list
+    let deck_names: Vec<String> = deck_pool(arg(&args, "--decks").unwrap_or(""));
     let mut pairs: Vec<(String, String)> = Vec::new();
     for i in 0..deck_names.len() {
         for j in i + 1..deck_names.len() {

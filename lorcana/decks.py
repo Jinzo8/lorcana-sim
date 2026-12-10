@@ -105,8 +105,32 @@ AMETHYST_RUBY_GLASGOW = (
     ["14-125"] * 2 + ["10-55"] * 4 + ["9-126"] * 2 + ["9-133"] * 3 + ["9-134"] * 2 + ["14-68"] * 4
 )
 
+# CCQ México 2026 (Reino de Magos, Nov 29, 2026, 226 players, Core) 5th Micle, Emerald/Steel "S/E Evasive"
+# (8-1-2; inkdecks.com/lorcana-metagame/deck-zl420-534002). Cheap evasive/Bodyguard characters, Elinor and Ursula -
+# Deceiver for hand attack, Strength of a Raging Fire as the removal. Keane Minahan's CCQ Glasgow top 8 list (6-3,
+# Dec 5) is the same shell with Darkwing Duck, Francine and The Queen. Kept out of DECKS.
+EMERALD_STEEL_MEXICO = (
+    ["9-78"] * 3 + ["9-84"] * 4 + ["11-87"] * 4 + ["13-85"] * 2 + ["14-171"] * 2 + ["14-182"] * 2 +
+    ["9-90"] * 4 + ["11-89"] * 4 + ["11-187"] * 3 + ["9-75"] * 3 + ["13-97"] * 3 + ["11-86"] * 4 +
+    ["14-178"] * 3 + ["11-191"] * 2 + ["12-86"] * 4 + ["12-80"] * 4 + ["10-190"] * 3 + ["9-178"] * 2 +
+    ["9-201"] * 4
+)
+
+# CCQ Glasgow 2026 (RNG Games, Dec 5, 2026, 74 players, Core) WINNER Luke Smythe, Amber/Amethyst "YP Midrange"
+# (9-0-2, beat JV4's amethyst-ruby-glasgow 2-1 in the final; inkdecks.com/lorcana-metagame/deck-yp-midrange-535390).
+# Amber/Amethyst Midrange was 4.9% of the Core meta with 31 top 8s on inkdecks.com (2026-12-09) and no list here
+# covered it. RHS_MrSalas took 2nd at CCQ México (226 players) with the same archetype. Kept out of DECKS.
+AMBER_AMETHYST_GLASGOW = (
+    ["12-62"] * 4 + ["9-36"] * 4 + ["11-13"] * 4 + ["12-11"] * 4 + ["10-19"] * 2 + ["10-60"] * 4 +
+    ["14-56"] * 3 + ["10-40"] * 2 + ["14-53"] * 2 + ["11-38"] * 4 + ["11-37"] * 2 + ["13-15"] * 2 +
+    ["10-56"] * 4 + ["12-60"] * 1 + ["10-55"] * 4 + ["14-18"] * 3 + ["13-34"] * 4 + ["10-207"] * 3 +
+    ["14-68"] * 4
+)
+
 EXTRA_DECKS = {"emerald-ruby-portugal": EMERALD_RUBY_PORTUGAL, "emerald-ruby-sky": EMERALD_RUBY_SKY,
-               "amethyst-steel-ccq": AMETHYST_STEEL_CCQ, "amethyst-ruby-glasgow": AMETHYST_RUBY_GLASGOW}
+               "amethyst-steel-ccq": AMETHYST_STEEL_CCQ, "amethyst-ruby-glasgow": AMETHYST_RUBY_GLASGOW,
+               "emerald-steel-mexico": EMERALD_STEEL_MEXICO,
+               "amber-amethyst-glasgow": AMBER_AMETHYST_GLASGOW}
 
 # Rules-review decks (2026-12-09): 4 copies each of 15 cards seen in S14 human games that no deck above plays.
 # Not tuned to win; they exist so tools/review_games.py --set review exercises those cards. Kept out of DECKS.
@@ -137,6 +161,26 @@ DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMB
          "princess-aggro-worlds": PRINCESS_AGGRO_WORLDS,
          "emerald-ruby-worlds": EMERALD_RUBY_WORLDS,
          "emerald-amethyst-red": EMERALD_AMETHYST_RED}
+
+
+# Proven decks: unmodified tournament lists with a recorded finish (event and source in the comments above and in
+# decks/*.md). The default pool for the random-deck league (tools/random_league.py, rust league), the Rust
+# search_league and sim100.py since 2026-12-10. Not in it: porfiry / porfiry-v1 (Hayden's own lists) and
+# emerald-ruby-worlds (a Worlds list with a 3-card swap; emerald-ruby-sky and -portugal cover Emerald/Ruby).
+# Keep rust/src/cards.rs PROVEN_DECKS in the same order. A tuple, so rust/tools/gen_cards.py does not export it as a deck.
+PROVEN_DECKS = ("amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds", "princess-aggro-worlds",
+                "emerald-amethyst-red", "emerald-ruby-portugal", "emerald-ruby-sky", "amethyst-steel-ccq",
+                "amethyst-ruby-glasgow", "emerald-steel-mexico", "amber-amethyst-glasgow")
+
+
+def deck_pool(spec=""):
+    """Deck names for a sim's pool: "" or "proven" = PROVEN_DECKS, "classic" = the old default (list(DECKS)),
+    otherwise a comma-separated list of deck names."""
+    if spec in ("", "proven"):
+        return list(PROVEN_DECKS)
+    if spec == "classic":
+        return list(DECKS)
+    return [x for x in spec.split(",") if x]
 
 
 def validate(deck):
