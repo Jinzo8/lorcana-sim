@@ -87,3 +87,14 @@ def test_damage_skips_lilos_extra_layers():
     g.do(("play", find(g, 0, fire, "hand")))
     assert (g.c(find(g, 1, lilo)).damage, g.c(find(g, 1, THOMAS)).damage) == (0, 1)
     assert shielded(g, find(g, 1, lilo))
+
+
+def test_own_banish_abilities_are_pinned():
+    """Every "whenever one of your characters is banished" ability, with whether its printed text also covers the
+    card itself. A new card fails here and gets read by a person (the engine decides it from the ability text)."""
+    from lorcana.cards import CARDS
+    from lorcana.generic import abil, sees_own_banish
+    got = sorted((cid, sees_own_banish(ab)) for cid in CARDS for a in [abil(cid)] if a is not None
+                 for ab in a.by_trigger.get("your_banished", ()))
+    assert got == sorted([("10-116", True), ("11-158", True), ("12-119", False), ("3-78", False), ("5-100", True),
+                          ("7-12", False), ("7-27", False), ("8-194", False), ("8-22", True)])

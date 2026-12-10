@@ -245,3 +245,41 @@ fn search_remembers_cards_put_on_the_bottom_or_top() {
     g.move_to(tucked, Zone::Hand).unwrap();
     assert!(g.pl(1).known_bottom.is_empty());
 }
+
+/// Places where the engine or a bot reads card text instead of simulating. Each list is the full set of cards the
+/// match touches today, checked against the printed cards: a new card that lands in one of them fails here and
+/// gets read by a person.
+#[test]
+fn text_matches_are_pinned() {
+    use lorcana::cards::db;
+    use lorcana::generic::{abil, sees_own_banish};
+    let mut got: Vec<(&str, bool)> = vec![];
+    for d in db().py_order.iter() {
+        if let Some(a) = abil(d.idx) {
+            for ab in a.trig("your_banished") {
+                got.push((d.id, sees_own_banish(ab)));
+            }
+        }
+    }
+    got.sort();
+    let mut want = vec![
+        ("10-116", true),  // David Xanatos: "whenever one of your characters is banished"
+        ("11-158", true),  // Belle - Snowfield Strategist: "one of your characters" (she inks herself too)
+        ("12-119", false), // Babyhead: "your other characters"
+        ("3-78", false),   // Lyle Tiberius Rourke: other
+        ("5-100", true),   // Emerald Chromicon (an item)
+        ("7-12", false),   // Wendy Darling: other
+        ("7-27", false),   // Wreck-It Ralph: other
+        ("8-194", false),  // Vinnie: other
+        ("8-22", true),    // Tramp: "one of your characters"
+    ];
+    want.sort();
+    assert_eq!(got, want, "a 'your character is banished' ability was added or changed: read its printed text");
+
+    use lorcana::bot::plan::digs_text;
+    let text = |id: &str| by_id(id).unwrap().text;
+    assert!(!digs_text(text("10-173")), "Goliath - Clan Leader: only 'they draw'");
+    assert!(!digs_text(text("10-167")), "Ink Amplifier: triggers on an opponent's draw");
+    assert!(digs_text(text("13-20")), "Jasmine: each player draws a card");
+    assert!(digs_text(text("12-2")), "Monterey Jack: top card into your hand");
+}
