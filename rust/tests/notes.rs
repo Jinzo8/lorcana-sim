@@ -14,7 +14,8 @@ fn note_name(d: &str) -> Option<String> {
 #[test]
 fn notes_match_by_cards() {
     assert_eq!(note_name("circle-of-life-worlds").as_deref(), Some("circle-of-life"));
-    for d in ["porfiry", "amber-steel-worlds", "princess-aggro-worlds", "detectives-worlds", "emerald-ruby-worlds"] {
+    assert_eq!(note_name("emerald-ruby-worlds").as_deref(), Some("emerald-ruby"));
+    for d in ["porfiry", "amber-steel-worlds", "princess-aggro-worlds", "detectives-worlds", "emerald-amethyst-red"] {
         assert_eq!(note_name(d), None, "{d}");
     }
 }

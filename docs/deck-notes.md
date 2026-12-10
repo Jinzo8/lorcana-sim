@@ -14,7 +14,7 @@ bot they wrap (move ranking, inking, effect choices); the rollouts inside the se
 ## Rule types
 
 `vs` picks the matchups a rule applies to, from the opponent's colours as shown before the mulligan
-(`lorcana/matchup.py` profile): `any`, `fast` (aggro share >= 0.5) or `slow` (slow share >= 0.5).
+(`lorcana/matchup.py` profile): `any`, `fast` (aggro share >= 0.5), `slow` (slow share >= 0.5) or `not_slow`.
 
 | type | fields | effect |
 | --- | --- | --- |
@@ -40,3 +40,4 @@ Each rule carries a `why` with its evidence, and each deck a `left_out` list of 
 | note | signature | source |
 | --- | --- | --- |
 | `circle-of-life` | Circle of Life, Prince Phillip, Malicious Mean and Scary, To Wither a Flower, Milo, Chernabog, Akood et Emuti, Don Karnage (5 of 8) | Circle of Life notes (project files), 2026-12-10. Rules not yet tested as a set. |
+| `emerald-ruby` | Olaf, The Leviathan, Retro Evolution Device, The Torn Corner, Rivera Family Photo, Roller Bob, Stegmutt, Prince Phillip, Malicious Mean and Scary, To Wither a Flower (5 of 10) | Emerald/Ruby notes (project files), 2026-12-10. Rules not yet tested as a set. |
