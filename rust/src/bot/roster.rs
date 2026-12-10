@@ -52,15 +52,40 @@ pub fn default_search() -> SearchConfig {
     }
 }
 
+/// STARSCREEN's search: the roster default with the value model as the leaf, plus the six fundamentals' position
+/// score (bot/fundamentals.rs) added to the leaf's win logit at 0.05 per lore. MOOO's instincts.
+pub fn starscreen_search() -> SearchConfig {
+    SearchConfig { leaf: "value".into(), leaf_fund: 0.05, ..default_search() }
+}
+
 /// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
 /// may be given it; ZACH is MOOO with the search on.
 pub fn spec(name: &str) -> Option<BotSpec> {
     let lower = name.to_ascii_lowercase();
+    // "<bot>-er": the bot with the Emerald/Ruby Leviathan plan and the Malicious + To Wither a Flower combo on
+    // "<bot>-erx" / "-erd" / "-erb": the "-er" bot plus digging for the combo pieces (d), an early board (b), or both
+    for (suf, dig, block) in [("-erx", 2.0, 2.0), ("-erd", 2.0, 0.0), ("-erb", 0.0, 2.0)] {
+        if let Some(base) = lower.strip_suffix(suf) {
+            let mut s = spec(&format!("{base}-er"))?;
+            s.cfg.er_dig = dig;
+            s.cfg.er_block = block;
+            s.name = crate::state::intern(&lower);
+            return Some(s);
+        }
+    }
+    if let Some(base) = lower.strip_suffix("-er") {
+        let mut s = spec(base)?;
+        s.cfg.er_plan = 4.0;
+        s.cfg.combo = 4.0;
+        s.name = crate::state::intern(&lower);
+        return Some(s);
+    }
     let (bot, allow_search, search) = match lower.as_str() {
         "cody" | "matt" | "mooo" => (lower.as_str(), true, None),
         // any other bot that bot_config knows (e.g. new model versions) may search too
         other if bot_config(other).is_some() => (other, true, None),
         "zach" => ("mooo", true, Some(zach_search())),
+        "starscreen" => ("mooo", true, Some(starscreen_search())),
         _ => return None,
     };
     let mut cfg = bot_config(bot)?;
@@ -68,6 +93,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     cfg.notes = cfg.net != super::human::Net::V4;
     let name: &'static str = match lower.as_str() {
         "zach" => "zach",
+        "starscreen" => "starscreen",
         _ => cfg.name,
     };
     Some(BotSpec { name, cfg, allow_search, search })
@@ -120,6 +146,19 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
+    }
+    // a "-er" bot's search plays its rollouts with the Leviathan plan too (both seats: the plan only acts on the
+    // cards it names, so it changes nothing for the opponent's deck)
+    if s.cfg.er_plan != 0.0 {
+        if let Some(c) = s.search.as_mut() {
+            if !c.roll.ends_with("-er") {
+                c.roll = format!("{}-er", c.roll);
+            }
+            // and its leaves count the setup toward the wipe (unless the name set leaf_combo itself)
+            if c.leaf_combo == 0.0 && !name.contains("leaf_combo") {
+                c.leaf_combo = 0.1;
+            }
+        }
     }
     if no_notes {
         s.cfg.notes = false;

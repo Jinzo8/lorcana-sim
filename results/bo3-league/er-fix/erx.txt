@@ -1,0 +1,85 @@
+STARSCREEN  starscreen                   amethyst-steel-ccq       value 0 policy true
+KRISTON     kriston+search:leaf=value    amethyst-ruby            value 0 policy true
+MOOO        mooo+search:leaf=value       circle-of-life-worlds    value 0 policy true
+ZACH        zach-erx+search:leaf=value   emerald-ruby-worlds      value 0 policy true
+CODY        cody                         princess-aggro-worlds    value 0 policy true
+MATT        matt                         amber-steel-worlds       value 4 policy false
+[1/60 6s] STARSCREEN vs ZACH: 2-0 (STARSCREEN)
+[2/60 6s] MOOO vs ZACH: 2-0 (MOOO)
+[3/60 20s] ZACH vs MATT: 0-2 (MATT)
+[4/60 28s] ZACH vs CODY: 1-2 (CODY)
+[5/60 34s] ZACH vs KRISTON: 0-2 (KRISTON)
+[6/60 41s] ZACH vs MOOO: 0-2 (MOOO)
+[7/60 42s] ZACH vs STARSCREEN: 1-2 (STARSCREEN)
+[8/60 60s] CODY vs ZACH: 2-0 (CODY)
+[9/60 69s] KRISTON vs ZACH: 1-2 (ZACH)
+[10/60 79s] KRISTON vs ZACH: 2-1 (KRISTON)
+[11/60 94s] MATT vs ZACH: 1-2 (ZACH)
+[12/60 97s] ZACH vs CODY: 0-2 (CODY)
+[13/60 107s] ZACH vs STARSCREEN: 0-2 (STARSCREEN)
+[14/60 108s] STARSCREEN vs ZACH: 1-2 (ZACH)
+[15/60 114s] ZACH vs MOOO: 0-2 (MOOO)
+[16/60 118s] ZACH vs MATT: 2-1 (ZACH)
+[17/60 122s] CODY vs ZACH: 2-0 (CODY)
+[18/60 131s] ZACH vs KRISTON: 1-2 (KRISTON)
+[19/60 139s] MOOO vs ZACH: 2-1 (MOOO)
+[20/60 158s] STARSCREEN vs ZACH: 2-0 (STARSCREEN)
+[21/60 165s] ZACH vs CODY: 0-2 (CODY)
+[22/60 175s] MATT vs ZACH: 0-2 (ZACH)
+[23/60 176s] MOOO vs ZACH: 1-2 (ZACH)
+[24/60 181s] KRISTON vs ZACH: 1-2 (ZACH)
+[25/60 192s] ZACH vs STARSCREEN: 0-2 (STARSCREEN)
+[26/60 195s] ZACH vs MATT: 2-1 (ZACH)
+[27/60 197s] ZACH vs KRISTON: 0-2 (KRISTON)
+[28/60 198s] ZACH vs MOOO: 1-2 (MOOO)
+[29/60 201s] CODY vs ZACH: 2-0 (CODY)
+[30/60 210s] MOOO vs ZACH: 2-0 (MOOO)
+[31/60 211s] KRISTON vs ZACH: 2-0 (KRISTON)
+[32/60 214s] ZACH vs CODY: 0-2 (CODY)
+[33/60 223s] ZACH vs STARSCREEN: 0-2 (STARSCREEN)
+[34/60 230s] MATT vs ZACH: 1-2 (ZACH)
+[35/60 233s] STARSCREEN vs ZACH: 2-1 (STARSCREEN)
+[36/60 238s] ZACH vs MOOO: 0-2 (MOOO)
+[37/60 243s] ZACH vs KRISTON: 0-2 (KRISTON)
+[38/60 248s] MATT vs ZACH: 2-0 (MATT)
+[39/60 266s] STARSCREEN vs ZACH: 2-0 (STARSCREEN)
+[40/60 277s] MOOO vs ZACH: 2-0 (MOOO)
+[41/60 292s] CODY vs ZACH: 1-2 (ZACH)
+[42/60 297s] KRISTON vs ZACH: 2-1 (KRISTON)
+[43/60 321s] ZACH vs CODY: 2-1 (ZACH)
+[44/60 337s] ZACH vs KRISTON: 0-2 (KRISTON)
+[45/60 339s] ZACH vs STARSCREEN: 1-2 (STARSCREEN)
+[46/60 345s] CODY vs ZACH: 2-0 (CODY)
+[47/60 364s] ZACH vs MOOO: 1-2 (MOOO)
+[48/60 378s] STARSCREEN vs ZACH: 2-0 (STARSCREEN)
+[49/60 426s] KRISTON vs ZACH: 2-1 (KRISTON)
+[50/60 433s] MOOO vs ZACH: 2-0 (MOOO)
+[51/60 458s] ZACH vs CODY: 1-2 (CODY)
+[52/60 484s] ZACH vs MATT: 2-1 (ZACH)
+[53/60 512s] ZACH vs STARSCREEN: 0-2 (STARSCREEN)
+[54/60 520s] ZACH vs MATT: 2-1 (ZACH)
+[55/60 525s] ZACH vs KRISTON: 0-2 (KRISTON)
+[56/60 532s] ZACH vs MOOO: 0-2 (MOOO)
+[57/60 545s] CODY vs ZACH: 2-1 (CODY)
+[58/60 565s] MATT vs ZACH: 2-1 (MATT)
+[59/60 578s] ZACH vs MATT: 2-1 (ZACH)
+[60/60 585s] MATT vs ZACH: 0-2 (ZACH)
+
+60 matches in 584.8s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   ZACH        emerald-ruby-worlds         45 15-0-45  44-103
+2   STARSCREEN  amethyst-steel-ccq          33  11-0-1    23-5
+3   MOOO        circle-of-life-worlds       33  11-0-1    23-5
+4   CODY        princess-aggro-worlds       30  10-0-2    22-7
+5   KRISTON     amethyst-ruby               30  10-0-2    22-8
+6   MATT        amber-steel-worlds           9   3-0-9   13-19
+
+games won, row vs column:
+                  ZACH STARSCREEN       MOOO       CODY    KRISTON       MATT
+ZACH                 -       5-23       5-23       7-22       8-22      19-13
+STARSCREEN        23-5          -        0-0        0-0        0-0        0-0
+MOOO              23-5        0-0          -        0-0        0-0        0-0
+CODY              22-7        0-0        0-0          -        0-0        0-0
+KRISTON           22-8        0-0        0-0        0-0          -        0-0
+MATT             13-19        0-0        0-0        0-0        0-0          -
