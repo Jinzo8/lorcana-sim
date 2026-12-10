@@ -65,3 +65,24 @@ STARSCREEN-O3, then beat CODY-ER4, ZACH-O1 and STARSCREEN-O3 to reach the grand 
 - **Tier mattered less than deck again.** Detectives (MATT-O2, tier 2) and Amethyst/Steel (STARSCREEN-O3, tier 3)
   made both grand finals; ZACH-O1 (tier 1) placed 3 and 4. MATT-O2 is the most consistent: 20-5 in games.
 - One run each and deck-confounded throughout: read the placings as directions, not measurements.
+
+## Rerun without STARSCREEN (Hayden, same day)
+
+`entries-de8er-nostar.json`: STARSCREEN-ER2 -> ZACH-ER2 (same tier 2 MCTS settings, `zach-erl`, emerald-ruby-portugal),
+STARSCREEN-O3 -> CODY-O3 (same tier 3 flat settings, amethyst-steel-ccq). Same seeds, so matches between unchanged
+entries replay identically. Files `nostar-S.jsonl` / `nostar-S.txt`.
+
+| Place | Run 1 (820000) | Run 2 (830000) |
+|---|---|---|
+| 1 | CODY-O3 (Amethyst/Steel) | MATT-O2 (Detectives, 8-0 in games) |
+| 2 | MATT-O2 | KRISTON-ER1 (E/R Sky) |
+| 3 | ZACH-O1 | ZACH-O1 |
+| 4 | CODY-ER4 | CODY-ER4 |
+| 5-6 | MOOO-O4, KRISTON-ER1 | ZACH-ER2, MOOO-O4 |
+| 7-8 | MOOO-ER3, ZACH-ER2 | MOOO-ER3, CODY-O3 |
+
+- Run 1 played out exactly as before with CODY-O3 in STARSCREEN-O3's seat: Amethyst/Steel won the winners' bracket,
+  lost the grand final and won the reset. The deck carried that seat, not STARSCREEN.
+- ZACH-ER2 did better on Portugal than STARSCREEN-ER2 (3-9 in games and 4.0 / 2.8 quests a game, against 1-8 and
+  3.2 / 0.0) and reached 5-6 in run 2, but still lost to KRISTON-ER1 and CODY-ER4 in E/R mirrors.
+- Emerald/Ruby won 11 of 35 games against the other decks; won 20 of the 33 games where The Leviathan landed and 2 of the 24 without it.

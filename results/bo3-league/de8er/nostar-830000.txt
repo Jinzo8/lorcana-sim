@@ -1,0 +1,32 @@
+ZACH-O1     zach+search:sims=96,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop/assemble/combo amethyst-ruby-glasgow    value 0 policy true
+KRISTON-ER1 kriston-erl+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop/assemble/combo emerald-ruby-sky         value 0 policy true
+ZACH-ER2    zach-erl+search:algo=mcts,iters=100,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop emerald-ruby-portugal    value 0 policy true
+MATT-O2     matt+search:sims=36,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop detectives-worlds        value 0 policy true
+MOOO-ER3    mooo-erl+search:algo=mcts,iters=30,cands=3,depth=1 emerald-ruby-sky         value 0 policy true
+CODY-O3     cody+search:sims=12,cands=3,depth=1 amethyst-steel-ccq       value 0 policy true
+MOOO-O4     mooo+search:sims=4,cands=2,depth=1 circle-of-life-worlds    value 0 policy true
+CODY-ER4    cody+search:algo=mcts,iters=10,cands=3,depth=1 emerald-ruby-portugal    value 0 policy true
+seeds: 1 ZACH-O1, 2 KRISTON-ER1, 3 ZACH-ER2, 4 MATT-O2, 5 MOOO-ER3, 6 CODY-O3, 7 MOOO-O4, 8 CODY-ER4
+[25s] W1 1v8: (1) ZACH-O1 2-0 CODY-ER4 (8) -> ZACH-O1   games: ZACH-O1 (ZACH-O1 first, 15 turns); ZACH-O1 (CODY-ER4 first, 16 turns)
+[96s] W1 3v6: (3) ZACH-ER2 2-1 CODY-O3 (6) -> ZACH-ER2   games: ZACH-ER2 (ZACH-ER2 first, 27 turns); CODY-O3 (CODY-O3 first, 15 turns); ZACH-ER2 (ZACH-ER2 first, 21 turns)
+[96s] W1 2v7: (2) KRISTON-ER1 2-0 MOOO-O4 (7) -> KRISTON-ER1   games: KRISTON-ER1 (KRISTON-ER1 first, 27 turns); KRISTON-ER1 (MOOO-O4 first, 18 turns)
+[100s] W1 4v5: (4) MATT-O2 2-0 MOOO-ER3 (5) -> MATT-O2   games: MATT-O2 (MOOO-ER3 first, 20 turns); MATT-O2 (MOOO-ER3 first, 16 turns)
+[101s] L1 b: (6) CODY-O3 1-2 MOOO-O4 (7) -> MOOO-O4   games: CODY-O3 (CODY-O3 first, 17 turns); MOOO-O4 (MOOO-O4 first, 23 turns); MOOO-O4 (CODY-O3 first, 20 turns)
+[143s] L1 a: (5) MOOO-ER3 1-2 CODY-ER4 (8) -> CODY-ER4   games: CODY-ER4 (MOOO-ER3 first, 22 turns); MOOO-ER3 (MOOO-ER3 first, 19 turns); CODY-ER4 (CODY-ER4 first, 19 turns)
+[145s] W semi 1: (1) ZACH-O1 0-2 MATT-O2 (4) -> MATT-O2   games: MATT-O2 (ZACH-O1 first, 16 turns); MATT-O2 (ZACH-O1 first, 18 turns)
+[200s] W semi 2: (2) KRISTON-ER1 2-0 ZACH-ER2 (3) -> KRISTON-ER1   games: KRISTON-ER1 (KRISTON-ER1 first, 23 turns); KRISTON-ER1 (ZACH-ER2 first, 18 turns)
+[223s] L2 b: (1) ZACH-O1 2-0 MOOO-O4 (7) -> ZACH-O1   games: ZACH-O1 (MOOO-O4 first, 28 turns); ZACH-O1 (MOOO-O4 first, 18 turns)
+[247s] L2 a: (3) ZACH-ER2 0-2 CODY-ER4 (8) -> CODY-ER4   games: CODY-ER4 (ZACH-ER2 first, 26 turns); CODY-ER4 (ZACH-ER2 first, 20 turns)
+[375s] W final: (2) KRISTON-ER1 0-2 MATT-O2 (4) -> MATT-O2   games: MATT-O2 (MATT-O2 first, 15 turns); MATT-O2 (KRISTON-ER1 first, 18 turns)
+[424s] L3: (1) ZACH-O1 2-1 CODY-ER4 (8) -> ZACH-O1   games: ZACH-O1 (ZACH-O1 first, 17 turns); CODY-ER4 (CODY-ER4 first, 23 turns); ZACH-O1 (ZACH-O1 first, 17 turns)
+[541s] L final: (1) ZACH-O1 1-2 KRISTON-ER1 (2) -> KRISTON-ER1   games: KRISTON-ER1 (ZACH-O1 first, 18 turns); ZACH-O1 (ZACH-O1 first, 15 turns); KRISTON-ER1 (KRISTON-ER1 first, 21 turns)
+[1024s] Grand final: (2) KRISTON-ER1 0-2 MATT-O2 (4) -> MATT-O2   games: MATT-O2 (KRISTON-ER1 first, 16 turns); MATT-O2 (KRISTON-ER1 first, 18 turns)
+
+14 matches in 1024.3s
+
+1   MATT-O2
+2   KRISTON-ER1
+3   ZACH-O1
+4   CODY-ER4
+5-6 ZACH-ER2, MOOO-O4
+7-8 MOOO-ER3, CODY-O3
