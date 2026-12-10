@@ -172,7 +172,7 @@ impl HumanPolicy {
 
     /// HumanPolicy._turn_assessment: the principles, weighed at our first decision of the turn and kept for the rest
     pub fn turn_assessment(&mut self, g: &Game, p: u8) {
-        if self.cfg.principles == 0.0 || self.gr.simulating {
+        if self.cfg.principles == 0.0 {
             return;
         }
         if !matches!(&self.assess, Some(a) if a.p == p && a.turn == g.turn) {

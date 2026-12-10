@@ -23,3 +23,12 @@ points to either bot. With search, Circle of Life holds Ruby/Amethyst to 10.8 fi
 | MOOO+search | 74.1% | 72.9% | +1.2 ±1.9 |
 
 KRISTON vs MOOO with the value leaf: -0.7 ±1.5. The leaf choice barely matters here; the principles still add nothing on top of search.
+
+## Blending the principles into the search (2,000 games each, same seeds, paired)
+1. Principled rollouts (`kriston-lite+search:roll=kriston-lite`, learned leaf): 73.0%, -0.4 ±1.6 vs the same bot
+   with MOOO rollouts. In the Rust HumanPolicy the turn assessment is now kept in rollouts too (no parity effect).
+2. Principles head on the value leaf (`leaf=value+princ`): value-model logit + logistic head on 10 principle features
+   (bot/principles.rs `features`), fitted by tools/princ_head.py on 9,000 MOOO vs CODY games over 12 decks
+   (rust/target/release/princdata; held-out games: log loss 0.414 -> 0.402, accuracy 80.6 -> 80.7%;
+   rust/data/princ_head.json, LORCANA_PRINC_HEAD to override). Result 72.9%, -0.6 ±1.4 vs the plain value leaf.
+Neither blend changes the win rate.

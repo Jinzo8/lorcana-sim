@@ -1,0 +1,1 @@
+kriston-lite+search:roll=kriston-lite (circle-of-life-worlds) vs mooo (amethyst-ruby-glasgow) w=None: 2000 games 1162s  A 73.0% ±1.9  A first 78% second 68%

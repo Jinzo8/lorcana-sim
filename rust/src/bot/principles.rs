@@ -237,3 +237,58 @@ pub fn bonus(g: &Game, p: u8, a: &Action, ass: &Assessment, actions: &[Action]) 
         _ => 0.0,
     }
 }
+
+/// The principles as numbers, from p's side, for the search leaf's principles head (leaf "value+princ"):
+/// clock gap, lore-rate gap, initiative, posture (race / flip), safe share of our questers, their killers, the
+/// biggest threat on each side and p to move.
+pub const FEATURE_NAMES: [&str; 10] =
+    ["clock_gap", "rate_gap", "init", "race", "flip", "safe_share", "killers", "threat_them", "threat_us", "to_move"];
+
+pub fn features(g: &Game, p: u8) -> [f64; 10] {
+    let a = Assessment::new(g, p);
+    let b = Assessment::new(g, 1 - p);
+    let top = |ass: &Assessment, q: u8| g.chars(q).iter().map(|&u| ass.value(g, u)).fold(0.0f64, f64::max);
+    let safe = if a.safe.is_empty() { 0.0 } else { a.safe.iter().filter(|x| x.1).count() as f64 / a.safe.len() as f64 };
+    [
+        (a.t_op - a.t_me).clamp(-10.0, 10.0),
+        (rate(g, p) - rate(g, 1 - p)) as f64,
+        a.init_score,
+        (a.posture == Posture::Race) as i32 as f64,
+        (a.posture == Posture::Flip) as i32 as f64,
+        safe,
+        a.killers as f64,
+        top(&a, 1 - p),
+        top(&b, p),
+        (g.active == p) as i32 as f64,
+    ]
+}
+
+/// Weights of the principles head: logit = value logit + bias + w . features (fitted by tools/princ_head.py)
+pub struct Head {
+    pub bias: f64,
+    pub w: Vec<f64>,
+    pub mean: Vec<f64>,
+    pub std: Vec<f64>,
+}
+
+pub fn head() -> &'static Head {
+    static H: std::sync::OnceLock<Head> = std::sync::OnceLock::new();
+    H.get_or_init(|| {
+        let path = std::env::var("LORCANA_PRINC_HEAD").unwrap_or_else(|_| "data/princ_head.json".into());
+        let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"));
+        let v: serde_json::Value = serde_json::from_str(&text).expect("princ head json");
+        let f = |k: &str| v[k].as_array().unwrap().iter().map(|x| x.as_f64().unwrap()).collect::<Vec<f64>>();
+        Head { bias: v["bias"].as_f64().unwrap(), w: f("w"), mean: f("mean"), std: f("std") }
+    })
+}
+
+/// Leaf "value+princ": the value model's logit plus the principles head, as a chance to win
+pub fn leaf_win_prob(g: &Game, p: u8) -> f64 {
+    let h = head();
+    let f = features(g, p);
+    let mut z = crate::value::model().logit(g, p) + h.bias;
+    for i in 0..f.len() {
+        z += h.w[i] * (f[i] - h.mean[i]) / h.std[i];
+    }
+    1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
+}

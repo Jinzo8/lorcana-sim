@@ -1,0 +1,1 @@
+kriston-lite+search:leaf=value+princ (circle-of-life-worlds) vs mooo (amethyst-ruby-glasgow) w=None: 2000 games 1056s  A 72.9% ±1.9  A first 78% second 67%
