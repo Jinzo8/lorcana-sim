@@ -243,6 +243,15 @@ fn main() {
             pair += 1;
         }
     }
+    // play in round-robin rounds (circle method), so the standings are even at any point of the season; the order
+    // does not change any game, each is fixed by its pair's seed
+    let n = es.len() + es.len() % 2;
+    let round_of = |i: usize, j: usize| -> usize {
+        // circle method: entry n-1 fixed; round r pairs (r + k) and (r - k) mod (n - 1), and r with n-1
+        let m = n - 1;
+        if j == n - 1 || i == n - 1 { if i == n - 1 { j % m } else { i % m } } else { (i + j) * (m + 1) / 2 % m }
+    };
+    jobs.sort_by_key(|&(i, j, leg, _)| (leg, round_of(i, j), i, j));
     let total = jobs.len();
     eprintln!("regular season: {total} games to play ({} on file)", log.recs.lock().unwrap().len());
     let jobs = Arc::new(jobs);
