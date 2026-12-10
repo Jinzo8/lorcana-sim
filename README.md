@@ -239,6 +239,17 @@ logs plus per-turn snapshots), `python analysis/deep_macro.py results/deep-bo3` 
 matches. Found that Optimus skipped on-board lethal in 23% of such turns (main now fixes this for both AIs with
 `lorcana/hardrules.py`, found independently in the logic review), plus lore-tempo, card-value and inking lessons: [results/deep-bo3/FINDINGS.md](results/deep-bo3/FINDINGS.md).
 
+## Choices inside effects (typed decisions)
+
+Every choice an ability asks (`Game.ask`) reaches the bot as a typed `Decision` in `info["decision"]`
+(`lorcana/decision.py`): its kind (target, optional, mode, order, name_card, scry, discard, distribute), its
+polarity (+1 helps the chosen card's controller, -1 hurts it), the effect being resolved (`"tuck"` vs `"banish"`,
+`"exert"` vs `"cant"`, a `("mods", changes, duration)` stat change), the source card and ability text, and how
+many options may be taken. The old string kind is still passed, so existing bots work unchanged.
+`LORCANA_STRICT_DECISIONS=1` (or `Game.strict_decisions = True`) turns an unknown kind, an unanswered forced
+choice or an answer outside the options into an error; `python tools/decision_fuzz.py --games 10000` plays
+random two-colour decks from the whole card pool in that mode.
+
 ## Known gaps
 
 "Bag" triggers resolve immediately. (Items, locations and moving work; every Core card is implemented,

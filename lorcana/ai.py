@@ -1169,12 +1169,16 @@ class GreedyPolicy:
         if kind == "bounce":
             theirs = [u for u in options if g.c(u).owner == o]
             if not theirs:
-                return None
+                # forced with only our own characters left: give up the least valuable one
+                return None if may else min(options, key=lambda u: char_value(g, u))
             best = max(theirs, key=lambda u: char_value(g, u) + 0.3 * g.c(u).d.cost + 0.5 * len(g.c(u).under))
-            return best if (char_value(g, best) + 0.3 * g.c(best).d.cost) >= 3.0 else None
+            return best if (not may or (char_value(g, best) + 0.3 * g.c(best).d.cost) >= 3.0) else None
         if kind == "bounce_own":
             doomed = self._doomed_this_turn(g, p, options)
-            return max(doomed, key=lambda u: char_value(g, u) + 0.3 * g.c(u).d.cost) if doomed else None
+            if doomed:
+                return max(doomed, key=lambda u: char_value(g, u) + 0.3 * g.c(u).d.cost)
+            # forced: the cheapest character to replay
+            return None if may else min(options, key=lambda u: (g.c(u).d.cost, char_value(g, u)))
         if kind == "shuffle_away":
             # they get to play their best character from discard for free afterwards
             back = [u for u in g.players[o].discard if g.c(u).d.type == "character"]
@@ -1232,8 +1236,7 @@ class GreedyPolicy:
         if kind == "buff":
             mine = [u for u in options if g.cr(u).owner == p]
             if mine:
-                ready = [u for u in mine if not g.cr(u).exerted] or mine
-                return max(ready, key=val)
+                return self._buff_target(g, p, mine, info, val)
             return None if may else min(options, key=val)
         if kind == "ready_target":
             mine = [u for u in options if g.cr(u).owner == p and g.cr(u).exerted]
@@ -1253,7 +1256,58 @@ class GreedyPolicy:
             # the card we least want to keep, as in the normal ink choice (was: the cheapest card)
             kv = self.keep_values(g, p, list(g.players[p].hand), len(g.players[p].inkwell))
             return min(options, key=kv)
-        return options[0]
+        return self._choose_by_polarity(g, p, kind, options, info, val)
+
+    def _buff_target(self, g, p, mine, info, val):
+        """Who gets a helpful "mods" effect, by what the effect changes (Decision.effect = ("mods", changes, dur)):
+        +lore on a character that can still quest this turn, +strength / Challenger on one that can still challenge,
+        +willpower / Resist / Ward on the one the opponent would banish, Evasive / Rush on a ready one.
+        Anything else: the most valuable ready character, as before."""
+        d = info.get("decision")
+        eff = d.effect if d is not None else None
+        ready = [u for u in mine if not g.cr(u).exerted] or mine
+        if not (isinstance(eff, tuple) and eff and eff[0] == "mods"):
+            return max(ready, key=val)
+        changes = eff[1]
+        keys = {(ch[1] if ch[0] == "mod" else "kw:" + ch[1]) for ch in changes}
+        our_turn = g.active == p
+        if "lore" in keys and our_turn:
+            questers = [u for u in ready if not g.cr(u).exerted and g.is_dry(u) and g.can_quest(u)]
+            if questers:
+                return max(questers, key=lambda u: (g.lore_value(u), val(u)))
+        if ("str" in keys or "kw:challenger" in keys) and our_turn:
+            att = [u for u in ready if not g.cr(u).exerted and g.can_challenge_now(u)
+                   and not g.cr(u).d.cant_challenge and g.can_challenge(u)]
+            if att:
+                return max(att, key=val)
+        if keys & {"wp", "kw:resist", "kw:ward", "kw:bodyguard"}:
+            danger = [u for u in mine if threatened(g, u)]
+            if danger:
+                return max(danger, key=val)
+        return max(ready, key=val)
+
+    def _choose_by_polarity(self, g, p, kind, options, info, val):
+        """A choice no handler above knows: answer from the typed decision instead of taking options[0].
+        Harmful effects go to the opponent's most valuable card (else our least valuable), helpful ones to our
+        most valuable card (else the opponent's least valuable). Strict mode reports the kind instead."""
+        d = info.get("decision")
+        if g.strict_decisions and not self.simulating:
+            from .decision import UnknownDecision
+            raise UnknownDecision(f"no bot handler for choice {kind!r}")
+        if d is None or not options or not all(isinstance(u, int) and not isinstance(u, bool) and u in g.cards
+                                                for u in options):
+            return None if (d is not None and d.optional) else (options[0] if options else None)
+        theirs = [u for u in options if g.cr(u).owner != p]
+        mine = [u for u in options if g.cr(u).owner == p]
+        if d.hurts:
+            if theirs:
+                return max(theirs, key=val)
+            return None if d.optional else min(mine, key=val)
+        if d.helps:
+            if mine:
+                return max(mine, key=val)
+            return None if d.optional else min(theirs, key=val)
+        return None if d.optional else options[0]
 
 
     def _doomed_this_turn(self, g, p, options):

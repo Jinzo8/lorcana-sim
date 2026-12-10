@@ -8,6 +8,7 @@ import random
 from dataclasses import dataclass, field
 
 from .cards import card as cdef, canon
+from . import decision as _decision
 
 WIN_LORE = 20
 MAX_TURNS = 80  # safety cap; game is a draw if reached
@@ -115,9 +116,23 @@ class GameOver(Exception):
     pass
 
 
+def _check_answer(d, pick):
+    """Strict mode: a policy's answer must be one of the options, or None only where the choice is optional."""
+    if pick is None:
+        if d.min > 0 and d.options:
+            raise _decision.UnknownDecision(f"no answer to a forced {d.legacy_kind} choice")
+        return
+    if isinstance(pick, (list, tuple)):
+        return
+    if d.options and pick not in d.options:
+        raise _decision.UnknownDecision(f"answer {pick!r} to {d.legacy_kind} is not one of the options")
+
+
 class Game:
     reveal_colors = False   # True: ink colours of both decks are shown before the mulligan (lorcana/matchup.py)
     public_colors = None    # [colours of P0's deck, of P1's deck] once revealed
+    strict_decisions = _decision.strict_default()   # unknown choice kinds and invalid answers raise (tests, fuzz)
+    resolving = ()          # (source uid, ability text) of the abilities resolving, innermost last
 
     def __init__(self, decks, policies, seed=None, first=None, log=False):
         self.rng = random.Random(seed)
@@ -225,7 +240,12 @@ class Game:
         """Ask player p's policy to make a choice. Returns an element of options (or None if allowed)."""
         if not options and not info.get("allow_none", True):
             return None
+        d = info.get("decision")
+        if d is None:
+            d = info["decision"] = _decision.make(self, p, kind, options, info, strict=self.strict_decisions)
         pick = self.policies[p].choose(self, p, kind, options, info)
+        if self.strict_decisions:
+            _check_answer(d, pick)
         if self.logging:
             self._log_pick(p, kind, pick)
         return pick
