@@ -1,4 +1,4 @@
-"""lorcana/principles.py: the start-of-turn principles assessment (docs/fundamentals.md) and ZACH-P."""
+"""lorcana/principles.py: the start-of-turn principles assessment (docs/fundamentals.md) and KRISTON."""
 import h2h_all as H
 from lorcana.bots import bot_config
 from lorcana.principles import Assessment, bonus, clock, exchange
@@ -44,7 +44,7 @@ def test_clean_kill_of_a_quester_beats_a_trade():
     assert exchange(g, 0, ("challenge", queen, simba), A) > 0   # Queen survives Simba's 1 damage too
 
 
-def test_zachp_is_zach_plus_principles():
-    z, zp = bot_config("zach"), bot_config("zachp")
+def test_kriston_is_zach_plus_principles():
+    z, zp = bot_config("zach"), bot_config("kriston")
     assert {k: v for k, v in zp["kw"].items() if k != "principles"} == z["kw"]
     assert H.make(zp, 1).principles == 1.0 and H.make(z, 1).principles == 0.0

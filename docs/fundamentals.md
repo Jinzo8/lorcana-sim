@@ -90,9 +90,9 @@ changed result (18 gained, 22 lost), and play habits barely moved (challenges 1,
 sees no clear edge in, so new terms in the position score rarely change the move. Files:
 `results/fundamentals/starscreen-vs-*`.
 
-## ZACH-P (2026-12-09): every principle weighed at the start of every turn
+## KRISTON (2026-12-09): every principle weighed at the start of every turn
 
-Hayden's rule: the bot should consider all of the principles at the beginning of every turn. `zachp` in
+Hayden's rule: the bot should consider all of the principles at the beginning of every turn. `kriston` in
 `lorcana/bots.py` is ZACH with `principles: 1.0` (`lorcana/principles.py`). At his first decision of each turn he
 builds an assessment and writes it to the game log, for example:
 
@@ -117,15 +117,15 @@ Same 200 seeds as the study 1 baseline (the sim is deterministic per seed, so ea
 
 | Run | Win rate | vs ZACH on the same seeds |
 | --- | --- | --- |
-| ZACH-P on Amethyst/Steel vs ZACH on Princess | 55.5% (first 76%, second 35%) | +7.5 ± 4.6 points; 23 games changed result (19 gained, 4 lost) |
-| ZACH on Amethyst/Steel vs ZACH-P on Princess | Princess 49.5% | -2.5 ± 4.9 points, no measurable change (10 gained, 15 lost) |
+| KRISTON on Amethyst/Steel vs ZACH on Princess | 55.5% (first 76%, second 35%) | +7.5 ± 4.6 points; 23 games changed result (19 gained, 4 lost) |
+| ZACH on Amethyst/Steel vs KRISTON on Princess | Princess 49.5% | -2.5 ± 4.9 points, no measurable change (10 gained, 15 lost) |
 
-The principles help the deck that has to defend and plan its flip (Amethyst/Steel): ZACH-P challenges a little more (1.11 vs 1.05 a turn) and quests
+The principles help the deck that has to defend and plan its flip (Amethyst/Steel): KRISTON challenges a little more (1.11 vs 1.05 a turn) and quests
 more once it is safe (0.96 vs 0.87). On the racing deck they change little: Princess was already questing at full
-speed. So ZACH-P stays a separate bot and ZACH is unchanged. A first version also charged risky quests while
+speed. So KRISTON stays a separate bot and ZACH is unchanged. A first version also charged risky quests while
 racing; on Princess that stalled big boards (both sides at 13 lore a turn and nobody questing) and was dropped
-(its runs are in `results/fundamentals/zachp-v1/`).
+(its runs are in `results/fundamentals/kriston-v1/`).
 
 Next steps worth testing: more matchups (one matchup is one deck pair), and a stronger or weaker `principles` weight.
 
-Files: `results/fundamentals/zachp-*` (`tools/paired_compare.py BASE NEW --seat N` prints the paired numbers).
+Files: `results/fundamentals/kriston-*` (`tools/paired_compare.py BASE NEW --seat N` prints the paired numbers). The runs were made while the bot was called `zachp`, so the game records still carry that name.

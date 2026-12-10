@@ -11,7 +11,7 @@ import bot_league  # noqa: E402
 
 
 def test_bots_resolve_by_name_in_any_case():
-    assert set(BOTS) == {"cody", "mooo", "matt", "zach", "starscreen", "zachp"}
+    assert set(BOTS) == {"cody", "mooo", "matt", "zach", "starscreen", "kriston"}
     assert H.config("CODY") == bot_config("cody")
     assert isinstance(H.make(H.config("Mooo"), 1), HumanPolicy)
     assert isinstance(H.make(H.config("zach"), 1), LookaheadPolicy)
