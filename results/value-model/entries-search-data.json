@@ -1,0 +1,9 @@
+[
+ {"bot": "starscreen", "deck": "detectives-worlds"},
+ {"bot": "kriston+search:leaf=value", "deck": "emerald-amethyst-red"},
+ {"bot": "mooo+search:leaf=value", "deck": "amethyst-ruby"},
+ {"bot": "zach+search:leaf=value,sims=36", "deck": "amethyst-steel-ccq"},
+ {"bot": "cody+search:leaf=value", "deck": "princess-aggro-worlds"},
+ {"bot": "matt+search:leaf=value", "deck": "amber-steel-worlds"},
+ {"bot": "kriston+search:leaf=value", "deck": "circle-of-life-worlds"}
+]

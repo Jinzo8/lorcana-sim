@@ -1,0 +1,163 @@
+STARSCREEN  starscreen                   detectives-worlds        value 0 policy true
+KRISTON     kriston+search:leaf=value    emerald-amethyst-red     value 0 policy true
+MOOO        mooo+search:leaf=value       amethyst-ruby            value 0 policy true
+ZACH        zach+search:leaf=value,sims=36 amethyst-steel-ccq       value 0 policy true
+CODY        cody+search:leaf=value       princess-aggro-worlds    value 0 policy true
+MATT        matt+search:leaf=value       amber-steel-worlds       value 0 policy true
+[1/126 7s] STARSCREEN* vs KRISTON: 2-0 (STARSCREEN*)
+[2/126 8s] STARSCREEN vs KRISTON*: 2-0 (STARSCREEN)
+[3/126 24s] STARSCREEN vs STARSCREEN*: 2-0 (STARSCREEN)
+[4/126 28s] STARSCREEN* vs STARSCREEN: 2-0 (STARSCREEN*)
+[5/126 33s] STARSCREEN* vs MOOO: 2-1 (STARSCREEN*)
+[6/126 39s] STARSCREEN vs MOOO*: 2-1 (STARSCREEN)
+[7/126 50s] STARSCREEN* vs ZACH: 2-1 (STARSCREEN*)
+[8/126 54s] STARSCREEN vs CODY*: 2-0 (STARSCREEN)
+[9/126 66s] STARSCREEN vs ZACH*: 2-1 (STARSCREEN)
+[10/126 75s] KRISTON* vs KRISTON: 1-2 (KRISTON)
+[11/126 82s] KRISTON vs KRISTON*: 2-1 (KRISTON)
+[12/126 86s] STARSCREEN* vs MATT: 0-2 (MATT)
+[13/126 88s] STARSCREEN vs MATT*: 0-2 (MATT*)
+[14/126 97s] KRISTON vs MOOO*: 2-0 (KRISTON)
+[15/126 98s] KRISTON* vs MOOO: 1-2 (MOOO)
+[16/126 100s] KRISTON* vs ZACH: 1-2 (ZACH)
+[17/126 105s] KRISTON vs ZACH*: 0-2 (ZACH*)
+[18/126 111s] KRISTON* vs CODY: 1-2 (CODY)
+[19/126 113s] KRISTON vs CODY*: 1-2 (CODY*)
+[20/126 113s] KRISTON* vs MATT: 0-2 (MATT)
+[21/126 122s] KRISTON vs MATT*: 1-2 (MATT*)
+[22/126 130s] MOOO* vs MOOO: 1-2 (MOOO)
+[23/126 131s] MOOO* vs ZACH: 0-2 (ZACH)
+[24/126 141s] MOOO vs ZACH*: 0-2 (ZACH*)
+[25/126 167s] MOOO* vs CODY: 0-2 (CODY)
+[26/126 207s] STARSCREEN* vs CODY: 1-2 (CODY)
+[27/126 224s] MOOO vs CODY*: 0-2 (CODY*)
+[28/126 233s] MOOO vs MOOO*: 1-2 (MOOO*)
+[29/126 235s] ZACH* vs ZACH: 2-0 (ZACH*)
+[30/126 236s] MOOO* vs MATT: 0-2 (MATT)
+[31/126 239s] MOOO vs MATT*: 0-2 (MATT*)
+[32/126 265s] ZACH vs CODY*: 0-2 (CODY*)
+[33/126 268s] ZACH* vs CODY: 0-2 (CODY)
+[34/126 274s] ZACH* vs MATT: 2-0 (ZACH*)
+[35/126 285s] ZACH vs ZACH*: 2-1 (ZACH)
+[36/126 318s] ZACH vs MATT*: 2-1 (ZACH)
+[37/126 338s] CODY* vs MATT: 2-0 (CODY*)
+[38/126 341s] CODY vs MATT*: 2-0 (CODY)
+[39/126 353s] MATT vs MATT*: 2-0 (MATT)
+[40/126 357s] MATT* vs MATT: 1-2 (MATT)
+[41/126 377s] STARSCREEN* vs STARSCREEN: 1-2 (STARSCREEN)
+[42/126 381s] STARSCREEN vs STARSCREEN*: 1-2 (STARSCREEN*)
+[43/126 383s] CODY* vs CODY: 1-2 (CODY)
+[44/126 386s] CODY vs CODY*: 1-2 (CODY*)
+[45/126 387s] KRISTON* vs STARSCREEN: 0-2 (STARSCREEN)
+[46/126 393s] KRISTON vs STARSCREEN*: 1-2 (STARSCREEN*)
+[47/126 396s] ZACH* vs STARSCREEN: 0-2 (STARSCREEN)
+[48/126 407s] MOOO* vs STARSCREEN: 0-2 (STARSCREEN)
+[49/126 412s] MOOO vs STARSCREEN*: 0-2 (STARSCREEN*)
+[50/126 429s] CODY* vs STARSCREEN: 2-1 (CODY*)
+[51/126 437s] CODY vs STARSCREEN*: 2-1 (CODY)
+[52/126 439s] MATT* vs STARSCREEN: 2-0 (MATT*)
+[53/126 443s] KRISTON* vs KRISTON: 2-0 (KRISTON*)
+[54/126 443s] KRISTON vs KRISTON*: 0-2 (KRISTON*)
+[55/126 447s] MATT vs STARSCREEN*: 2-0 (MATT)
+[56/126 450s] MOOO vs KRISTON*: 0-2 (KRISTON*)
+[57/126 455s] ZACH* vs KRISTON: 2-0 (ZACH*)
+[58/126 457s] MOOO* vs KRISTON: 1-2 (KRISTON)
+[59/126 462s] CODY vs KRISTON*: 2-0 (CODY)
+[60/126 463s] CODY* vs KRISTON: 2-0 (CODY*)
+[61/126 466s] ZACH vs KRISTON*: 1-2 (KRISTON*)
+[62/126 475s] MATT* vs KRISTON: 2-1 (MATT*)
+[63/126 490s] MATT vs KRISTON*: 2-1 (MATT)
+[64/126 513s] ZACH* vs MOOO: 2-1 (ZACH*)
+[65/126 515s] ZACH vs STARSCREEN*: 2-0 (ZACH)
+[66/126 515s] MOOO* vs MOOO: 2-1 (MOOO*)
+[67/126 531s] ZACH vs MOOO*: 2-1 (ZACH)
+[68/126 549s] MATT* vs MOOO: 2-1 (MATT*)
+[69/126 562s] MOOO vs MOOO*: 1-2 (MOOO*)
+[70/126 570s] MATT vs MOOO*: 2-1 (MATT)
+[71/126 579s] ZACH* vs ZACH: 0-2 (ZACH)
+[72/126 583s] CODY* vs MOOO: 2-0 (CODY*)
+[73/126 593s] ZACH vs ZACH*: 0-2 (ZACH*)
+[74/126 601s] CODY* vs ZACH: 0-2 (ZACH)
+[75/126 604s] CODY vs MOOO*: 2-0 (CODY)
+[76/126 611s] MATT* vs ZACH: 2-0 (MATT*)
+[77/126 612s] CODY vs ZACH*: 0-2 (ZACH*)
+[78/126 618s] MATT vs ZACH*: 2-0 (MATT)
+[79/126 639s] CODY vs CODY*: 1-2 (CODY*)
+[80/126 668s] CODY* vs CODY: 1-2 (CODY)
+[81/126 675s] MATT* vs MATT: 1-2 (MATT)
+[82/126 688s] STARSCREEN* vs STARSCREEN: 0-2 (STARSCREEN)
+[83/126 693s] MATT* vs CODY: 2-1 (MATT*)
+[84/126 697s] MATT vs CODY*: 2-1 (MATT)
+[85/126 701s] STARSCREEN* vs KRISTON: 2-0 (STARSCREEN*)
+[86/126 706s] STARSCREEN vs KRISTON*: 2-1 (STARSCREEN)
+[87/126 707s] STARSCREEN vs STARSCREEN*: 2-1 (STARSCREEN)
+[88/126 721s] MATT vs MATT*: 1-2 (MATT*)
+[89/126 722s] STARSCREEN* vs ZACH: 0-2 (ZACH)
+[90/126 729s] STARSCREEN* vs MOOO: 2-0 (STARSCREEN*)
+[91/126 737s] STARSCREEN vs ZACH*: 0-2 (ZACH*)
+[92/126 752s] STARSCREEN* vs CODY: 2-1 (STARSCREEN*)
+[93/126 771s] STARSCREEN* vs MATT: 0-2 (MATT)
+[94/126 778s] KRISTON* vs KRISTON: 2-1 (KRISTON*)
+[95/126 785s] KRISTON vs KRISTON*: 2-0 (KRISTON)
+[96/126 785s] STARSCREEN vs MATT*: 0-2 (MATT*)
+[97/126 786s] STARSCREEN vs CODY*: 1-2 (CODY*)
+[98/126 796s] KRISTON* vs ZACH: 0-2 (ZACH)
+[99/126 799s] STARSCREEN vs MOOO*: 2-0 (STARSCREEN)
+[100/126 803s] KRISTON vs MOOO*: 2-1 (KRISTON)
+[101/126 805s] KRISTON* vs CODY: 0-2 (CODY)
+[102/126 807s] KRISTON vs ZACH*: 2-0 (KRISTON)
+[103/126 807s] KRISTON* vs MOOO: 2-1 (KRISTON*)
+[104/126 808s] KRISTON* vs MATT: 0-2 (MATT)
+[105/126 809s] KRISTON vs CODY*: 1-2 (CODY*)
+[106/126 811s] KRISTON vs MATT*: 0-2 (MATT*)
+[107/126 820s] MOOO* vs ZACH: 0-2 (ZACH)
+[108/126 821s] MOOO vs MOOO*: 2-0 (MOOO)
+[109/126 821s] MOOO* vs MOOO: 2-0 (MOOO*)
+[110/126 830s] MOOO vs CODY*: 0-2 (CODY*)
+[111/126 833s] MOOO vs ZACH*: 0-2 (ZACH*)
+[112/126 836s] MOOO* vs MATT: 0-2 (MATT)
+[113/126 838s] MOOO* vs CODY: 0-2 (CODY)
+[114/126 849s] ZACH* vs ZACH: 2-1 (ZACH*)
+[115/126 856s] ZACH vs ZACH*: 2-1 (ZACH)
+[116/126 911s] ZACH vs CODY*: 1-2 (CODY*)
+[117/126 918s] ZACH* vs MATT: 1-2 (MATT)
+[118/126 946s] ZACH vs MATT*: 1-2 (MATT*)
+[119/126 951s] CODY* vs CODY: 0-2 (CODY)
+[120/126 991s] MOOO vs MATT*: 1-2 (MATT*)
+[121/126 1002s] CODY* vs MATT: 0-2 (MATT)
+[122/126 1033s] MATT* vs MATT: 1-2 (MATT)
+[123/126 1060s] CODY vs MATT*: 2-1 (CODY)
+[124/126 1068s] CODY vs CODY*: 2-1 (CODY)
+[125/126 1081s] MATT vs MATT*: 1-2 (MATT*)
+[126/126 1090s] ZACH* vs CODY: 1-2 (CODY)
+
+126 matches in 1090.3s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   MATT        amber-steel-worlds          51  17-0-4   36-15
+2   CODY        princess-aggro-worlds       48  16-0-5   36-18
+3   MATT*       amber-steel-worlds          42  14-0-7   33-22
+4   STARSCREEN  detectives-worlds           39  13-0-8   29-21
+5   CODY*       princess-aggro-worlds       39  13-0-8   30-23
+6   ZACH        amethyst-steel-ccq          36  12-0-9   29-23
+7   ZACH*       amethyst-steel-ccq          33 11-0-10   27-22
+8   STARSCREEN* detectives-worlds           30 10-0-11   24-27
+9   KRISTON     emerald-amethyst-red        21  7-0-14   20-32
+10  KRISTON*    emerald-amethyst-red        18  6-0-15   19-33
+11  MOOO*       amethyst-ruby               12  4-0-17   14-37
+12  MOOO        amethyst-ruby                9  3-0-18   14-38
+
+games won, row vs column:
+                  MATT       CODY      MATT* STARSCREEN      CODY*       ZACH      ZACH* STARSCREEN*    KRISTON   KRISTON*      MOOO*       MOOO
+MATT                 -        0-0       10-7        0-0        4-3        0-0        4-3        6-0        0-0        6-1        6-1        0-0
+CODY               0-0          -        5-3        0-0       10-7        0-0        4-3        5-4        0-0        6-1        6-0        0-0
+MATT*             7-10        3-5          -        6-0        0-0        5-3        0-0        0-0        6-2        0-0        0-0        6-2
+STARSCREEN         0-0        0-0        0-6          -        4-4        0-0        4-3        9-6        0-0        6-1        6-1        0-0
+CODY*              3-4       7-10        0-0        4-4          -        4-3        0-0        0-0        6-2        0-0        0-0        6-0
+ZACH               0-0        0-0        3-5        0-0        3-4          -        7-8        5-2        0-0        5-3        6-1        0-0
+ZACH*              3-4        3-4        0-0        3-4        0-0        8-7          -        0-0        4-2        0-0        0-0        6-1
+STARSCREEN*        0-6        4-5        0-0        6-9        0-0        2-5        0-0          -        6-1        0-0        0-0        6-1
+KRISTON            0-0        0-0        2-6        0-0        2-6        0-0        2-4        1-6          -        7-8        6-2        0-0
+KRISTON*           1-6        1-6        0-0        1-6        0-0        3-5        0-0        0-0        8-7          -        0-0        5-3
+MOOO*              1-6        0-6        0-0        1-6        0-0        1-6        0-0        0-0        2-6        0-0          -        9-7
+MOOO               0-0        0-0        2-6        0-0        0-6        0-0        1-6        1-6        0-0        3-5        7-9          -
