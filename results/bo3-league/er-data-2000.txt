@@ -1,0 +1,25 @@
+ER          mooo-er                      emerald-ruby-worlds      value 0 policy true
+AMSTEEL     mooo                         amethyst-steel-ccq       value 0 policy true
+CIRCLE      mooo                         circle-of-life-worlds    value 0 policy true
+AMRUBY      mooo                         amethyst-ruby            value 0 policy true
+PRINCESS    cody                         princess-aggro-worlds    value 0 policy true
+AMBSTEEL    matt                         amber-steel-worlds       value 4 policy false
+
+950 matches in 21.6s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   PRINCESS    princess-aggro-worlds      549 183-0-7  372-46
+2   AMSTEEL     amethyst-steel-ccq         546 182-0-8  368-58
+3   CIRCLE      circle-of-life-worlds      537 179-0-11  361-61
+4   ER          emerald-ruby-worlds        507 169-0-781 537-1649
+5   AMRUBY      amethyst-ruby              459 153-0-37 326-113
+6   AMBSTEEL    amber-steel-worlds         252 84-0-106 222-259
+
+games won, row vs column:
+              PRINCESS    AMSTEEL     CIRCLE         ER     AMRUBY   AMBSTEEL
+PRINCESS             -        0-0        0-0     372-46        0-0        0-0
+AMSTEEL            0-0          -        0-0     368-58        0-0        0-0
+CIRCLE             0-0        0-0          -     361-61        0-0        0-0
+ER              46-372     58-368     61-361          -    113-326    259-222
+AMRUBY             0-0        0-0        0-0    326-113          -        0-0
+AMBSTEEL           0-0        0-0        0-0    222-259        0-0          -

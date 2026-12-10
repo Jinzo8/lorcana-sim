@@ -1,0 +1,6 @@
+[{"name":"ER","bot":"mooo-er","deck":"emerald-ruby-worlds"},
+ {"name":"AMSTEEL","bot":"mooo","deck":"amethyst-steel-ccq"},
+ {"name":"CIRCLE","bot":"mooo","deck":"circle-of-life-worlds"},
+ {"name":"AMRUBY","bot":"mooo","deck":"amethyst-ruby"},
+ {"name":"PRINCESS","bot":"cody","deck":"princess-aggro-worlds"},
+ {"name":"AMBSTEEL","bot":"matt","deck":"amber-steel-worlds","value":4.0,"policy":false}]

@@ -51,3 +51,19 @@ turn and wipe size, Olaf / Strange Things plays, and a per-turn hand/board flag 
   ink for 137 turns over 70 games (first in play median turn 7).
 - Test (not kept): a nudge to play the Device as soon as possible moved it to turn 5 and cut held turns to 44, but
   Leviathan games (30 -> 28) and wins (20 -> 23 of 70) didn't change: Device timing isn't the bottleneck.
+
+## er-data-2000 (2026-12-10, cloud, 4 threads): non-search Emerald/Ruby dataset
+
+`bo3_league --entries entries-er-data.json --focus ER --rounds 190 --seed 900000 --threads 4`: `mooo-er` (no search)
+on emerald-ruby-worlds against five non-search opponents (MOOO on amethyst-steel-ccq, circle-of-life-worlds and
+amethyst-ruby, CODY on princess-aggro-worlds, MATT on amber-steel-worlds). 950 Bo3 matches, 2186 games, 0 draws,
+22 s. Games (with the per-seat `moves` logs) in `er-data-2000.jsonl`, standings in `er-data-2000.txt`.
+
+| Opponent deck | Games | E/R win | Leviathan landed | Win with it | Win without |
+|---|---|---|---|---|---|
+| circle-of-life-worlds | 422 | 14% | 37% | 35% | 3% |
+| amethyst-steel-ccq | 426 | 14% | 28% | 46% | 1% |
+| princess-aggro-worlds | 418 | 11% | 20% | 50% | 1% |
+| amethyst-ruby | 439 | 26% | 44% | 48% | 8% |
+| amber-steel-worlds | 481 | 54% | 46% | 86% | 27% |
+| total | 2186 | 25% | 35% | 56% | 7% |
