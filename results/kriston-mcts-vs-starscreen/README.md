@@ -19,7 +19,7 @@ Files: `jobs*.jsonl` (inputs), `results*.jsonl` (per game: winner, lore, turn_st
 ## Reversed decks (same deals, KRISTON still on the play)
 
 `jobs-swap.jsonl` / `results-swap.jsonl`: KRISTON `kriston+search:leaf=value,algo=mcts` on `circle-of-life-worlds`,
-STARSCREEN on `emerald-ruby-worlds`. KRISTON 7-3. Emerald/Ruby went 2-18 over the 20 games whichever bot played it,
+STARSCREEN on `emerald-ruby-worlds`. KRISTON 7-3. Emerald/Ruby went 4-16 over the 20 games (1-9 with KRISTON, 3-7 with STARSCREEN),
 and quested 0-6 times a game in its losses; Circle of Life quested 4-17.
 
 ## Audit of the Emerald/Ruby piloting and the fix (same day)
