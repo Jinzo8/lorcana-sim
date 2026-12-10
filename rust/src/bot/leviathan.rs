@@ -181,3 +181,52 @@ pub fn combo_turn(g: &Game, p: u8, actions: &[Action], seed: u64) -> Option<Acti
     }
     actions.contains(&best).then_some(best)
 }
+
+/// p's own 60 holds the Olaf + Retro Evolution Device + The Leviathan engine (we know our own list).
+pub fn is_leviathan_deck(g: &Game, p: u8) -> bool {
+    let pl = g.pl(p);
+    let ids: HashSet<&str> = pl
+        .hand
+        .iter()
+        .chain(pl.deck.iter())
+        .chain(pl.play.iter())
+        .chain(pl.discard.iter())
+        .chain(pl.inkwell.iter())
+        .map(|&u| g.c(u).d.id)
+        .collect();
+    ids.contains(OLAF) && ids.contains(LEVIATHAN) && ids.contains(RETRO)
+}
+
+pub const RIVERA: &str = "14-132";
+pub const TORN: &str = "14-133";
+
+/// leviathan.fuel: the discard pile and engine on the board as progress toward the wipe (actions make Olaf cheaper,
+/// 10+ cards turn on the Photo's lore and the Torn Corner's draw).
+pub fn fuel(g: &Game, p: u8) -> f64 {
+    let pl = g.pl(p);
+    let n = pl.discard.len();
+    let acts = pl.discard.iter().filter(|&&u| g.c(u).d.ctype == CardType::Action).count();
+    let mut v = 0.3 * acts.min(9) as f64 + 0.1 * n.min(10) as f64;
+    if n >= 10 {
+        v += 1.0;
+    }
+    let out: HashSet<&str> = pl.play.iter().map(|&u| g.c(u).d.id).collect();
+    v += 1.0 * out.contains(RETRO) as i32 as f64 + 1.0 * out.contains(RIVERA) as i32 as f64 + 0.5 * out.contains(TORN) as i32 as f64;
+    v
+}
+
+/// How much the plan is still worth against the opponent's clock (leviathan.clock_scale): 1 while they need 4+
+/// turns to reach 20, fading to 0 when they can win next turn.
+pub fn clock_scale(g: &Game, p: u8) -> f64 {
+    let t = super::fundamentals::clock(g, 1 - p) as f64;
+    ((t - 1.0) / 3.0).clamp(0.0, 1.0)
+}
+
+/// The Emerald/Ruby setup score a search leaf adds (in lore-like units): the chance-weighted Leviathan wipe still
+/// to come (eval::combo_potential) plus the fuel, faded on a short opponent clock. 0 for other decks.
+pub fn setup(g: &Game, p: u8) -> f64 {
+    if !is_leviathan_deck(g, p) {
+        return 0.0;
+    }
+    clock_scale(g, p) * (super::eval::combo_potential(g, p) + fuel(g, p))
+}

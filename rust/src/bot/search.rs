@@ -71,6 +71,9 @@ pub struct SearchConfig {
     /// add this x the fundamentals position score (bot/fundamentals.rs, in lore) to the leaf's win logit; 0 = off
     /// (STARSCREEN)
     pub leaf_fund: f64,
+    /// add this x the Emerald/Ruby setup score (bot/leviathan.rs `setup`: combo potential + discard fuel, faded on a
+    /// short clock) to the leaf's win logit; 0 = off
+    pub leaf_combo: f64,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
 }
@@ -92,6 +95,7 @@ impl Default for SearchConfig {
             margin: 0.0,
             leaf: "eval".into(),
             leaf_fund: 0.0,
+            leaf_combo: 0.0,
             hide: true,
         }
     }
@@ -193,11 +197,17 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
         "value" => crate::value::win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
     };
-    if cfg.leaf_fund == 0.0 {
+    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 {
         return v;
     }
     let v = v.clamp(1e-6, 1.0 - 1e-6);
-    let z = (v / (1.0 - v)).ln() + cfg.leaf_fund * super::fundamentals::position(h, p, Some(h.active));
+    let mut z = (v / (1.0 - v)).ln();
+    if cfg.leaf_fund != 0.0 {
+        z += cfg.leaf_fund * super::fundamentals::position(h, p, Some(h.active));
+    }
+    if cfg.leaf_combo != 0.0 {
+        z += cfg.leaf_combo * super::leviathan::setup(h, p);
+    }
     1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
 }
 

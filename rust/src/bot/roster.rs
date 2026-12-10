@@ -136,6 +136,10 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             if !c.roll.ends_with("-er") {
                 c.roll = format!("{}-er", c.roll);
             }
+            // and its leaves count the setup toward the wipe (unless the name set leaf_combo itself)
+            if c.leaf_combo == 0.0 && !name.contains("leaf_combo") {
+                c.leaf_combo = 0.1;
+            }
         }
     }
     Ok(s)
