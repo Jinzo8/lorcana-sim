@@ -42,7 +42,13 @@ redealt, our deck reshuffled, a fresh RNG; same copies and seeds for every move)
 more turns with human-style bots, scores the leaf as a chance to win (`leaf_value`, the one place a leaf is
 judged) and picks the best, with a pull toward the bot's own move. With `hide` (default) the bot's own ranking,
 inking, effect choices and the hard rules also see a redealt copy, so nothing reads hidden cards. The
-opponent's decklist is taken as known unless `infer` is set.
+opponent's decklist is taken as known unless `infer` is set. Every redeal goes through `SearchPolicy::guess`
+(trait `HandGuess`), the hook for a model of the opponent's likely hand.
+
+`algo=mcts` (`src/bot/mcts.rs`) swaps the playouts for a tree over both players' moves: the same root (sequential
+halving over the bot's top moves), then PUCT below it with the bot's instincts as priors, a short playout and the
+value model at each new leaf. It ties the flat search head to head so far, so it is opt-in
+(results/rust/mcts.md).
 
 Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
 
@@ -51,6 +57,7 @@ Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
 | `mooo`, `cody`, `matt` | the bot as before (no search; still identical to Python) |
 | `mooo+search` | MOOO with the search, `roster::default_search` settings |
 | `mooo+search:depth=3,sims=36,leaf=learned` or `mooo+search:{"depth":3}` | with these `SearchConfig` fields changed |
+| `mooo+search:algo=mcts` | MOOO with the tree search (`iters=100,leaf_turns=2` by default) |
 | `zach` | MOOO + search (`roster::zach_search`) |
 | `zach-search` | ZACH without search (= MOOO) |
 
@@ -62,6 +69,28 @@ and add it to `roster::spec`. Every runner that builds bots through the roster (
 rust/target/release/search_league --player 'mooo+search:depth=3' --opp cody,matt,mooo --games 192   # vs the bots
 rust/target/release/league --games 504 --seed 110000 --zach '{"depth":3}'                             # random-deck league
 ```
+
+## Lore race and lethal calculator (any bot, opt-in)
+
+`src/bot/race.rs` answers three questions fast enough to ask on every move:
+
+- `race::clock(g, p)`: each side's lore after its next questing turn with what is in play (played out on a copy),
+  its lore per turn after that, the turns it needs to reach 20, and who gets there first counting the turn order
+  (`Race::margin`, in half-turns). A feature for any model; at the start of a turn a margin of +1 won 63% of
+  bot games and -1 won 43%.
+- `race::find_lethal(g, p, cfg)`: a bounded search (400 positions, 4 moves before questing out, 0.5 ms a move on
+  average) for a line that wins this turn with any moves: songs, actions, "when played" lore, shifting onto a dry
+  character, abilities, moves, one ink, then questing with everything. A line is trusted only if it also wins on
+  two copies with our deck reshuffled and the opponent's hand redealt. It finds every win the quest-only hard
+  rule finds (tests/race.rs).
+- `race::leaf_override(h, p)`: a search leaf where the player about to move quests to 20 with the board alone is
+  scored 1 / 0 instead of the value model's guess.
+
+Switches: bot names ending `-race` (or `-lethal`) use the lethal finder before the hard rules; with `+search`
+they also set `SearchConfig::race` (root lethal + leaf override), which `mooo+search:race=true` sets alone.
+`-race@W` adds the race nudge (`race::race_bonus`, quest harder when ahead, hit questers when behind) at weight W.
+`race_probe` prints how often the finder beats the quest-only rule and how well the clock predicts the winner.
+Results (results/race/README.md): no measurable win-rate change. Plain bots: finder +0.0, nudge -0.3 to -2.9 points; search with `race=true` 66.5% vs 66.5% over 576 paired games. Off by default.
 
 ## Use
 

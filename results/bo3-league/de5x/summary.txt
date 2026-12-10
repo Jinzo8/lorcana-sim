@@ -1,0 +1,17 @@
+6 tournaments (seeds 720000-770000), entries-de5.json
+bot         deck                   titles avg place places                  matches   games
+STARSCREEN  amber-steel-worlds          4      2.08 1 5-6 3 1 1 1           13-4     28-13  (68%)
+ZACH        princess-aggro-worlds       2      2.42 3 1 1 5-6 2 2           18-8     42-21  (67%)
+MOOO        detectives-worlds           0      3.67 5-6 2 2 3 5-6 4          9-12    22-29  (43%)
+KRISTON     amethyst-ruby-glasgow       0      3.83 4 3 5-6 2 5-6 3         11-12    27-28  (49%)
+MATT        amethyst-steel-ccq          0      4.25 2 5-6 4 5-6 3 5-6        4-12    12-27  (31%)
+CODY        emerald-amethyst-red        0      4.75 5-6 4 5-6 4 4 5-6        5-12    13-26  (33%)
+
+match wins, row over column:
+            STARSCRE     ZACH     MOOO  KRISTON     MATT     CODY
+STARSCREEN         -      3-1      1-2      4-1      3-0      2-0
+ZACH             1-3        -      7-1      4-1      4-3      2-0
+MOOO             2-1      1-7        -      2-3      2-0      2-1
+KRISTON          1-4      1-4      3-2        -      1-0      5-2
+MATT             0-3      3-4      0-2      0-1        -      1-2
+CODY             0-2      0-2      1-2      2-5      2-1        -
