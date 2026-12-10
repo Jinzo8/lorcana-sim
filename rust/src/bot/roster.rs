@@ -1,0 +1,135 @@
+//! The bots, and which of them may use the look-ahead search (bot/search.rs).
+//!
+//! A bot name may carry a search switch:
+//!   "mooo"                                 the bot as listed below (search only if it has it by default)
+//!   "mooo+search"                          search on, with the bot's own search settings or `default_search`
+//!   "mooo+search:depth=3,sims=48"          search on, with these settings changed (any SearchConfig field)
+//!   "mooo+search:{\"depth\":3}"            the same, as JSON
+//!   "zach-search"                          search off (ZACH without search is MOOO)
+//! A bot whose `allow_search` is false refuses "+search" (and plays without search even if it had a default).
+//!
+//! To give a new bot the search: implement `search::Searchable` for its policy (every method has a default),
+//! add it to `spec` with `allow_search: true`, and to `make_bot`.
+
+use serde_json::Value;
+
+use super::human::{bot_config, BotConfig, HumanPolicy};
+use super::search::{SearchConfig, SearchPolicy, Searchable};
+use crate::policy::Policy;
+
+#[derive(Clone, Debug)]
+pub struct BotSpec {
+    pub name: &'static str,
+    /// the human-style bot that plays (or, with search, gives the instincts)
+    pub cfg: BotConfig,
+    /// may this bot use the search at all
+    pub allow_search: bool,
+    /// its search settings (None: plays without search unless the name says "+search")
+    pub search: Option<SearchConfig>,
+}
+
+/// ZACH's search (results/rust/zach-search.md): MOOO's instincts, 96 rollouts over the top 6 moves, 3 turns deep.
+pub fn zach_search() -> SearchConfig {
+    SearchConfig { depth: 3, ..SearchConfig::default() }
+}
+
+/// What "+search" turns on when the bot has no search settings of its own (results/rust/search-layer.md): 36
+/// playouts a move, 3 turns deep, MOOO plays the rollouts at temperature 0, the learned win model scores the
+/// leaf, and the bot's own move stands unless another beats it by 3 points of win chance. As strong as ZACH's
+/// 96-playout settings in the test (70.1% vs 69.3% over CODY, MATT and MOOO) at 2.5x the speed.
+pub fn default_search() -> SearchConfig {
+    SearchConfig {
+        sims: 36,
+        depth: 3,
+        roll_temp: None,
+        prior: 0.004,
+        margin: 0.03,
+        leaf: "learned".into(),
+        ..SearchConfig::default()
+    }
+}
+
+/// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
+/// may be given it; ZACH is MOOO with the search on.
+pub fn spec(name: &str) -> Option<BotSpec> {
+    let lower = name.to_ascii_lowercase();
+    let (bot, allow_search, search) = match lower.as_str() {
+        "cody" | "matt" | "mooo" => (lower.as_str(), true, None),
+        // any other bot that bot_config knows (e.g. new model versions) may search too
+        other if bot_config(other).is_some() => (other, true, None),
+        "zach" => ("mooo", true, Some(zach_search())),
+        _ => return None,
+    };
+    let cfg = bot_config(bot)?;
+    let name: &'static str = match lower.as_str() {
+        "zach" => "zach",
+        _ => cfg.name,
+    };
+    Some(BotSpec { name, cfg, allow_search, search })
+}
+
+/// `opts` ("key=value,key=value" or a JSON object) applied on top of `base`.
+pub fn parse_search(base: SearchConfig, opts: &str) -> Result<SearchConfig, String> {
+    let mut v = serde_json::to_value(&base).map_err(|e| e.to_string())?;
+    let opts = opts.trim();
+    let changes: serde_json::Map<String, Value> = if opts.starts_with('{') {
+        serde_json::from_str(opts).map_err(|e| format!("search settings {opts}: {e}"))?
+    } else {
+        let mut m = serde_json::Map::new();
+        for kv in opts.split(',').filter(|s| !s.is_empty()) {
+            let (k, x) = kv.split_once('=').ok_or_else(|| format!("search setting {kv}: expected key=value"))?;
+            let x = serde_json::from_str(x).unwrap_or_else(|_| Value::String(x.to_string()));
+            m.insert(k.to_string(), x);
+        }
+        m
+    };
+    for (k, x) in changes {
+        if v.get(&k).is_none() {
+            return Err(format!("unknown search setting {k}"));
+        }
+        v[&k] = x;
+    }
+    serde_json::from_value(v).map_err(|e| format!("search settings {opts}: {e}"))
+}
+
+/// The bot spec with the name's search switch applied.
+pub fn resolve(name: &str) -> Result<BotSpec, String> {
+    // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
+    let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
+    let (bot, switch) = (&name[..cut], &name[cut..]);
+    let mut s = spec(bot).ok_or_else(|| format!("unknown bot {bot} (cody, matt, mooo, zach)"))?;
+    if !s.allow_search {
+        s.search = None;
+    }
+    match switch {
+        "" => {}
+        "-search" => s.search = None,
+        sw if sw.starts_with("+search") => {
+            if !s.allow_search {
+                return Err(format!("{bot} is not allowed to use the search"));
+            }
+            let opts = sw["+search".len()..].trim_start_matches(':');
+            s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
+        }
+        sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
+    }
+    Ok(s)
+}
+
+/// The bot itself, without search.
+fn make_bot(s: &BotSpec, seed: u64) -> Box<dyn Searchable> {
+    Box::new(HumanPolicy::new(s.cfg.clone(), seed))
+}
+
+/// A policy for the spec. The bot gets `seed` as it always has, so a bot without search plays exactly as before.
+pub fn build_spec(s: &BotSpec, seed: u64) -> Box<dyn Policy> {
+    match &s.search {
+        None => Box::new(HumanPolicy::new(s.cfg.clone(), seed)),
+        Some(c) => Box::new(SearchPolicy::wrap(make_bot(s, seed), c.clone(), seed)),
+    }
+}
+
+/// A policy for the bot name (with its search switch).
+pub fn build(name: &str, seed: u64) -> Result<Box<dyn Policy>, String> {
+    Ok(build_spec(&resolve(name)?, seed))
+}

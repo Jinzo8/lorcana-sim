@@ -9,8 +9,8 @@ results, decision by decision.
 see the top-level README). The Python package is frozen as the reference: rule or card changes go into both,
 with the parity checks below passing.
 
-Not ported on purpose: the Optimus (LookaheadPolicy) and Megatron (MCTS) AIs and the ZACH bot, which is built
-on the look-ahead. A look-ahead engine is to be written natively on this engine later.
+Not ported on purpose: the Optimus (LookaheadPolicy) and Megatron (MCTS) AIs and the old Python ZACH. Instead
+there is a native look-ahead search (`src/bot/search.rs`, below) that any bot can use; ZACH is now MOOO with it on.
 
 ## Layout
 
@@ -25,10 +25,41 @@ on the look-ahead. A look-ahead engine is to be written natively on this engine 
 | `src/policy.rs` | policy objects | `Policy` trait the engine asks; `RandomPolicy` |
 | `src/bot/` | `lorcana/ai.py` (GreedyPolicy and its models), `lorcana/bots.py` | CODY, MATT, MOOO: greedy choices, evaluation and learned model, human move model, ink and mulligan models, sanity filters, hard rules |
 | `src/replay/` | `advisor/duels.py`, `advisor/state.py`, `tools/human_games.py` (replay half) | duels.ink replays: snapshot + JSON-patch reader, snapshot -> advisor state, building sim positions (with stand-ins for unknown cards), the per-move sim check, match-history.json |
+| `src/value/`, `data/value_model.json`, `src/bin/valuedata.rs` | (new, Rust only; trained by `tools/value_train.py`) | the value model: a player's chance to win from what that player can see (`value::observe`, `value::win_prob`); the search's `leaf: "value"` |
 | `parity/` | | parity harnesses (Python side of each check) |
 
 Function names follow the Python files so the two can be read side by side. `PY_QUIRK` marks Python behaviour
 copied on purpose so parity holds (e.g. `ask(...) or opts[0]` treating uid 0 as "no pick").
+
+## Look-ahead search (any bot)
+
+`src/bot/search.rs` is a layer, not a bot: `SearchPolicy` wraps any policy that implements `Searchable` (all
+three methods have defaults: move scores, the ink decision, a last look at the move). At each move with a real
+choice it keeps the bot's top moves, plays each out on determinized copies (the opponent's unseen hand and deck
+redealt, our deck reshuffled, a fresh RNG; same copies and seeds for every move), finishes our turn plus `depth`
+more turns with human-style bots, scores the leaf as a chance to win (`leaf_value`, the one place a leaf is
+judged) and picks the best, with a pull toward the bot's own move. With `hide` (default) the bot's own ranking,
+inking, effect choices and the hard rules also see a redealt copy, so nothing reads hidden cards. The
+opponent's decklist is taken as known unless `infer` is set.
+
+Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
+
+| Name | Plays |
+|---|---|
+| `mooo`, `cody`, `matt` | the bot as before (no search; still identical to Python) |
+| `mooo+search` | MOOO with the search, `roster::default_search` settings |
+| `mooo+search:depth=3,sims=36,leaf=learned` or `mooo+search:{"depth":3}` | with these `SearchConfig` fields changed |
+| `zach` | MOOO + search (`roster::zach_search`) |
+| `zach-search` | ZACH without search (= MOOO) |
+
+A bot with `allow_search: false` refuses `+search`. To give a new bot the search, implement `Searchable` for it
+and add it to `roster::spec`. Every runner that builds bots through the roster (`games`, `league`,
+`search_league`) takes these names.
+
+```sh
+rust/target/release/search_league --player 'mooo+search:depth=3' --opp cody,matt,mooo --games 192   # vs the bots
+rust/target/release/league --games 504 --seed 110000 --zach '{"depth":3}'                             # random-deck league
+```
 
 ## Use
 
