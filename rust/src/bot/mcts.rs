@@ -219,7 +219,7 @@ impl SearchPolicy {
             edges: order.iter().zip(&z).map(|(&i, &x)| Edge { key: i as Key, prior: x / zs, n: 0, w: 0.0, child: None }).collect(),
             seen: vec![],
         }];
-        let mut tree_cfg = bot_config(&cfg.roll).expect("unknown rollout bot");
+        let mut tree_cfg = super::roster::spec(&cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&cfg.roll)).expect("unknown rollout bot");
         if let Some(x) = cfg.tree_gain.or(cfg.roll_gain) {
             tree_cfg.gain = x;
         }

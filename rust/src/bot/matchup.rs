@@ -12,10 +12,11 @@ pub const FAST: f64 = 2.8;
 pub const SLOW: f64 = 3.6;
 
 /// decks.DECKS then decks.EXTRA_DECKS, in Python dict order
-pub const META_DECKS: [&str; 12] = [
+pub const META_DECKS: [&str; 14] = [
     "porfiry", "porfiry-v1", "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds",
     "princess-aggro-worlds", "emerald-ruby-worlds", "emerald-amethyst-red",
     "emerald-ruby-portugal", "emerald-ruby-sky", "amethyst-steel-ccq", "amethyst-ruby-glasgow",
+    "emerald-steel-mexico", "amber-amethyst-glasgow",
 ];
 
 /// Colours of a deck (bitmask, cards::CardDef.colors).

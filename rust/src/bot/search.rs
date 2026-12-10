@@ -25,6 +25,11 @@
 //! known) unless `infer` guesses the list from their colours and the cards seen. Every redeal goes through
 //! `SearchPolicy::guess` (`HandGuess`), where a model of the opponent's likely hand plugs in.
 //!
+//! `lines: true` (opt-in, bot/lines.rs) adds turn lines to step 2: multi-move lines (a set-up move, then its payoff)
+//! found by a short walk of this turn's plays, each one more candidate whose rollouts play the whole line before the
+//! rollout bot finishes the turn. The cards of the best line available now or within `hold` more ink are kept out
+//! of the inkwell, and an ink that brings a line online is made even when the bot would stop inking.
+//!
 //! `algo: "mcts"` replaces steps 3 and 4 with a tree over both players' moves (bot/mcts.rs, results/rust/mcts.md):
 //! the root still shares out its walks by sequential halving, but each walk descends a PUCT tree (the instincts
 //! as priors) before the rollout bot plays the leaf out and `leaf_value` judges it.
@@ -121,6 +126,12 @@ pub struct SearchConfig {
     pub leaf_turns: u32,
     /// mcts: an unvisited move starts at its node's mean value minus this
     pub fpu: f64,
+    /// turn lines (bot/lines.rs): add the planner's multi-move lines (a set-up move, then its payoff) as extra
+    /// candidates, played out whole in their rollouts. Flat search only.
+    pub lines: bool,
+    /// with `lines`: keep the cards of the best line available now or with this many more ink out of the inkwell
+    /// while another card can be inked (0 = only this turn's line)
+    pub hold: i32,
 }
 
 impl Default for SearchConfig {
@@ -158,6 +169,8 @@ impl Default for SearchConfig {
             leaf_finish: true,
             leaf_turns: 2,
             fpu: 0.05,
+            lines: false,
+            hold: 2,
         }
     }
 }
@@ -168,6 +181,11 @@ pub struct SearchStats {
     pub searched: u64,
     pub changed: u64,
     pub rollouts: u64,
+    /// searched decisions where the planner offered a line, and where the line was the move played
+    pub lines_offered: u64,
+    pub lines_played: u64,
+    /// ink decisions where the planner kept a card out of the inkwell
+    pub held: u64,
     /// turns planned, per goal (Goal::ALL order)
     pub goals: [u64; 6],
 }
@@ -282,6 +300,8 @@ pub struct SearchPolicy {
     /// "search") and each searched candidate's mean rollout (or tree walk) win chance and count
     pub last_how: &'static str,
     pub last_scores: Vec<(Action, f64, usize)>,
+    /// the rest of the line the last move started (the turn it belongs to, the moves still to play)
+    pub line: Option<(i32, Vec<Action>)>,
 }
 
 /// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
@@ -447,6 +467,7 @@ impl SearchPolicy {
             guess: crate::guess::from_config(&cfg_guess),
             last_how: "",
             last_scores: Vec::new(),
+            line: None,
             goal: Goal::None,
             goal_at: (-1, 0),
         }
@@ -492,7 +513,9 @@ impl SearchPolicy {
 
     /// One rollout of move `a` with sample number j: the value for p (chance to win).
     /// `a` = None: no forced move, our side plays the rest of the turn itself (to judge a goal).
-    fn rollout(&self, g: &Game, p: u8, a: Option<&Action>, s: u64, lists: &[Vec<u16>], goal: Goal) -> f64 {
+    /// `line`: moves to play right after `a` while they are legal (a turn line, bot/lines.rs), before the rollout
+    /// bot finishes the turn.
+    fn rollout(&self, g: &Game, p: u8, a: Option<&Action>, line: &[Action], s: u64, lists: &[Vec<u16>], goal: Goal) -> f64 {
         let gl = if goal == Goal::None { None } else { Some((p, goal)) };
         let mut h = g.clone_with(self.roll_pols_goal(s, gl));
         let mut rng = PyRandom::new(mix(s) >> 11);
@@ -505,6 +528,12 @@ impl SearchPolicy {
             if a != Some(&Action::End) {
                 if let Some(a) = a {
                     h.do_action(a)?;
+                    for b in line {
+                        if *b == Action::End || !h.legal_actions().contains(b) {
+                            break;
+                        }
+                        h.do_action(b)?;
+                    }
                 }
                 loop {
                     let acts = h.legal_actions();
@@ -551,7 +580,7 @@ impl SearchPolicy {
         for &gl in &goals {
             let mut sum = 0.0;
             for j in 0..self.cfg.plan_sims as u64 {
-                sum += self.rollout(g, p, None, dseed ^ mix(j + 1), &lists, gl);
+                sum += self.rollout(g, p, None, &[], dseed ^ mix(j + 1), &lists, gl);
                 self.stats.rollouts += 1;
             }
             let m = sum / self.cfg.plan_sims as f64;
@@ -597,7 +626,31 @@ impl SearchPolicy {
                 order.push(k);
             }
         }
-        if order.len() == 1 {
+        // turn lines: (first move, the moves after it)
+        let mut lines: Vec<(usize, Vec<Action>)> = vec![];
+        if self.cfg.lines && self.cfg.algo != "mcts" {
+            // the line the last move started comes first, then what the planner finds from here
+            if let Some((t, rest)) = self.line.take() {
+                if t == g.turn {
+                    if let Some(k) = acts.iter().position(|a| *a == rest[0]) {
+                        lines.push((k, rest[1..].to_vec()));
+                    }
+                }
+            }
+            for l in super::lines::plan(seen, p, &super::lines::Plan::default()) {
+                if let Some(k) = acts.iter().position(|a| *a == l.steps[0]) {
+                    let rest = l.steps[1..].to_vec();
+                    if !lines.iter().any(|x| x.0 == k && x.1 == rest) {
+                        lines.push((k, rest));
+                    }
+                }
+            }
+            lines.truncate(3);
+            if !lines.is_empty() {
+                self.stats.lines_offered += 1;
+            }
+        }
+        if order.len() == 1 && lines.is_empty() {
             self.last_how = "only";
             return top;
         }
@@ -609,18 +662,28 @@ impl SearchPolicy {
         self.n += 1;
         let dseed = mix(self.seed ^ mix(self.n ^ ((g.turn as u64) << 32)));
         let lmax = lp[top];
-        let score = |sum: f64, n: usize, i: usize| sum / n.max(1) as f64 + self.cfg.prior * (lp[i] - lmax);
-        let mut sum = vec![0.0f64; acts.len()];
-        let mut cnt = vec![0usize; acts.len()];
+        // candidate slots: slot i < acts.len() is move i played on its own; the slots after are turn lines (their
+        // first move, then the rest of the line in the rollout)
+        let n = acts.len();
+        let act_of: Vec<usize> = (0..n).chain(lines.iter().map(|l| l.0)).collect();
+        for k in 0..lines.len() {
+            order.push(n + k);
+        }
+        let score = |sum: f64, cnt: usize, i: usize| sum / cnt.max(1) as f64 + self.cfg.prior * (lp[act_of[i]] - lmax);
+        let mut sum = vec![0.0f64; act_of.len()];
+        let mut cnt = vec![0usize; act_of.len()];
         let lists = if self.cfg.infer { fitting_lists(g, p) } else { vec![] };
         let mut alive = order.clone();
         let rounds = (usize::BITS - (alive.len() - 1).leading_zeros()).max(1) as usize; // ceil(log2 n)
+        // lines are searched on top of the budget, so the single moves keep their rollouts
+        let sims = self.cfg.sims * order.len() / (order.len() - lines.len()).max(1);
         for r in 0..rounds {
-            let per = (self.cfg.sims / (alive.len() * rounds)).max(1);
+            let per = (sims / (alive.len() * rounds)).max(1);
             for &i in &alive {
+                let rest: &[Action] = if i >= n { &lines[i - n].1 } else { &[] };
                 for _ in 0..per {
                     let j = cnt[i] as u64;
-                    sum[i] += self.rollout(g, p, Some(&acts[i]), dseed ^ mix(j + 1), &lists, self.goal);
+                    sum[i] += self.rollout(g, p, Some(&acts[act_of[i]]), rest, dseed ^ mix(j + 1), &lists, self.goal);
                     cnt[i] += 1;
                     self.stats.rollouts += 1;
                 }
@@ -634,18 +697,41 @@ impl SearchPolicy {
             .iter()
             .max_by(|&&a, &&b| score(sum[a], cnt[a], a).partial_cmp(&score(sum[b], cnt[b], b)).unwrap().then(b.cmp(&a)))
             .unwrap();
+        // the bot's own move stands unless another move beats it by `margin` (a line that starts with the bot's
+        // own move is that move)
         if self.cfg.margin > 0.0
-            && best != top
+            && act_of[best] != top
             && score(sum[best], cnt[best], best) - score(sum[top], cnt[top], top) < self.cfg.margin
         {
             best = top;
         }
-        if best != top {
+        if act_of[best] != top {
             self.stats.changed += 1;
         }
-        self.last_scores =
-            order.iter().filter(|&&i| cnt[i] > 0).map(|&i| (acts[i].clone(), sum[i] / cnt[i] as f64, cnt[i])).collect();
-        let q: Vec<Option<f32>> = (0..acts.len()).map(|i| (cnt[i] > 0).then(|| (sum[i] / cnt[i] as f64) as f32)).collect();
+        self.line = None;
+        if best >= n {
+            self.stats.lines_played += 1;
+            let rest = lines[best - n].1.clone();
+            if !rest.is_empty() {
+                self.line = Some((g.turn, rest));
+            }
+        }
+        let best = act_of[best];
+        // a move's reported score is the better of the move alone and the line it starts
+        let mean = |i: usize| -> Option<(f64, usize)> {
+            (0..act_of.len())
+                .filter(|&s| act_of[s] == i && cnt[s] > 0)
+                .map(|s| (sum[s] / cnt[s] as f64, cnt[s]))
+                .max_by(|a, b| a.0.partial_cmp(&b.0).unwrap())
+        };
+        let mut shown: Vec<usize> = vec![];
+        for &s in &order {
+            if !shown.contains(&act_of[s]) {
+                shown.push(act_of[s]);
+            }
+        }
+        self.last_scores = shown.iter().filter_map(|&i| mean(i).map(|(m, c)| (acts[i].clone(), m, c))).collect();
+        let q: Vec<Option<f32>> = (0..n).map(|i| mean(i).map(|x| x.0 as f32)).collect();
         self.record(g, seen, p, acts, &lp, best, top, q);
         best
     }
@@ -662,6 +748,43 @@ impl SearchPolicy {
         }
     }
 
+    /// With `lines`: the ink moves left after keeping the cards of the best turn line (this turn's, with the ink
+    /// about to be added, or the one `hold` more ink brings) out of the inkwell (unchanged if that would leave
+    /// none), and whether this turn's ink is what brings a line online.
+    fn hold_pieces(&mut self, seen: &Game, p: u8, inks: Vec<Action>) -> (Vec<Action>, bool) {
+        if !self.cfg.lines {
+            return (inks, false);
+        }
+        let cfg = super::lines::Plan::default();
+        let now = super::lines::best(seen, p, 0, &cfg);
+        let inked = super::lines::best(seen, p, 1, &cfg);
+        let unlock = match (&now, &inked) {
+            (None, Some(_)) => true,
+            (Some(a), Some(b)) => b.0 > a.0 + cfg.edge,
+            _ => false,
+        };
+        let mut keep: Vec<Uid> = inked.map(|x| x.1).unwrap_or_default();
+        if self.cfg.hold > 0 {
+            for u in super::lines::pieces(seen, p, 1 + self.cfg.hold, &cfg) {
+                if !keep.contains(&u) {
+                    keep.push(u);
+                }
+            }
+        }
+        if keep.is_empty() {
+            return (inks, false);
+        }
+        let other: Vec<Action> = inks.iter().filter(|a| !matches!(a, Action::Ink(u) if keep.contains(u))).cloned().collect();
+        if other.is_empty() {
+            // every inkable card is part of the line: inking one can't bring it online
+            return (inks, false);
+        }
+        if other.len() < inks.len() {
+            self.stats.held += 1;
+        }
+        (other, unlock)
+    }
+
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
         self.last_scores.clear();
         self.last_how = "";
@@ -670,10 +793,16 @@ impl SearchPolicy {
         let mut acts: Vec<Action> = actions.to_vec();
         let inks: Vec<Action> = acts.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         if !inks.is_empty() {
-            match self.base.ink_move(seen, p, inks, &acts) {
+            let (inks, unlock) = self.hold_pieces(seen, p, inks);
+            match self.base.ink_move(seen, p, inks.clone(), &acts) {
                 Ok(a) => {
                     self.last_how = "ink";
                     return a;
+                }
+                // the bot would not ink, but this ink brings a turn line online: ink its least useful card
+                Err(_) if unlock => {
+                    self.last_how = "ink";
+                    return inks[Greedy::default().ink_pick(seen, p, &inks)].clone();
                 }
                 Err(rest) => acts = rest,
             }

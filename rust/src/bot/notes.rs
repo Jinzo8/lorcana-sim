@@ -10,6 +10,8 @@
 //!                                            still be cast this turn and the two together banish `min_kill`+
 //!                                            characters (1 + 2 damage), and +logit to `then` on 2+ damaged characters
 //!   prefer  {choice, cards}                  for this effect choice, take the first of these cards that is offered
+//!   ink_plan {plan}                          the deck's own inking, in place of the general ink choice and its
+//!                                            "stop inking" rule ("leviathan": `leviathan_ink`)
 use std::sync::OnceLock;
 
 use serde::Deserialize;
@@ -42,6 +44,8 @@ pub struct Rule {
     pub min_kill: usize,
     #[serde(default)]
     pub choice: Option<String>,
+    #[serde(default)]
+    pub plan: Option<String>,
 }
 
 fn any() -> String {
@@ -185,4 +189,126 @@ pub fn prefer(n: &DeckNote, g: &Game, p: u8, kind: &str, options: &[Choice]) -> 
         }
     }
     None
+}
+
+/// The deck's own inking, if its note has an ink_plan rule: Some(Some(ink move)), Some(None) = don't ink this
+/// turn, None = no plan (the general ink choice decides).
+pub fn ink_plan(n: &DeckNote, g: &Game, p: u8, inks: &[Action]) -> Option<Option<Action>> {
+    let r = n.rules.iter().find(|r| r.kind == "ink_plan" && applies(g, p, &r.vs))?;
+    match r.plan.as_deref() {
+        Some("leviathan") => Some(leviathan_ink(g, p, inks)),
+        _ => None,
+    }
+}
+
+/// What a card of ours costs to play now (Olaf and Stegmutt get cheaper off the discard).
+fn real_cost(g: &Game, p: u8, u: Uid) -> i32 {
+    let d = g.c(u).d;
+    if d.ctype == crate::cards::CardType::Character {
+        g.char_cost(p, u, d.cost)
+    } else {
+        g.other_cost(p, u)
+    }
+}
+
+/// Emerald/Ruby (Olaf, Retro Evolution Device, The Leviathan): how much the plan wants to keep a card in hand.
+/// One copy of each engine piece is worth a lot, extra copies and the dead cards little.
+fn leviathan_keep(g: &Game, p: u8, u: Uid) -> f64 {
+    use super::leviathan::{LEVIATHAN, MMS, OLAF, PHILLIP, RETRO, RIVERA, TORN};
+    let pl = g.pl(p);
+    let ink_now = pl.inkwell.len() as i32;
+    let has = |zone: &[Uid], id: &str| zone.iter().any(|&u| id_is(g, u, id));
+    let dev_out = has(&pl.play, RETRO);
+    let opp = g.chars(1 - p);
+    let hurt = opp.iter().any(|&x| g.c(x).damage > 0);
+    let id = g.c(u).d.id;
+    // the other copies in hand: with one or more, this card is a spare (the moves offer one copy of each card)
+    let nth = pl.hand.iter().filter(|&&v| v != u && g.c(v).d.id == id).count();
+    let mut v = match id {
+        RETRO => if dev_out || nth > 0 { 2.5 } else { 9.0 },
+        OLAF => [8.0, 5.0, 3.0][nth.min(2)],
+        LEVIATHAN => if nth > 0 { 1.0 } else { 8.5 },
+        PHILLIP => {
+            if nth > 0 {
+                2.5
+            } else if opp.len() >= 2 || hurt || has(&pl.hand, MMS) {
+                6.0
+            } else {
+                4.5
+            }
+        }
+        MMS => if nth > 0 { 4.0 } else if opp.is_empty() { 4.5 } else { 5.5 },
+        "13-101" => if nth > 0 { 2.0 } else if hurt || has(&pl.hand, MMS) { 5.0 } else { 3.0 }, // To Wither a Flower
+        "12-123" => 3.5,          // Hercules
+        "13-81" => 6.5,           // Tod: draw 2, discard 1
+        "11-94" => 6.0,           // Strike a Good Match
+        "14-89" => 5.5,           // Max Goof
+        "12-87" => 5.0,           // Lyle
+        "9-96" | "12-129" => 5.0, // Improvise, Inner Strength: 1-ink cards that make Olaf cheaper
+        "14-96" => 4.5,           // Another Tale to Spin
+        "12-113" => 4.5,          // Roller Bob
+        "11-79" => 3.5,           // Stegmutt
+        "12-95" => 3.0,           // Strange Things
+        RIVERA => if has(&pl.play, RIVERA) || nth > 0 { 1.0 } else if pl.turns_taken <= 3 { 6.0 } else { 3.5 },
+        TORN => if has(&pl.play, TORN) || nth > 0 { 1.5 } else { 4.0 },
+        _ => 4.0 + 0.2 * g.c(u).d.cost as f64,
+    };
+    // a card that uses this turn's ink well is worth more now
+    let c = real_cost(g, p, u);
+    if c <= ink_now + 1 && c >= ink_now {
+        v += 0.75;
+    }
+    v
+}
+
+/// Emerald/Ruby inking. The general ink choice goes by printed cost, so it inks Olaf (9, but really 9 minus the
+/// actions in the discard), the Device (the way to The Leviathan) and the card draw, stops at 9 ink with the
+/// 10-cost Leviathan in hand, and a blanket "never ink Prince Phillip" pushed it to ink its only play of the turn.
+/// Here the card with the lowest keep value is inked, and inking goes on to 10 while The Leviathan is in hand.
+fn leviathan_ink(g: &Game, p: u8, inks: &[Action]) -> Option<Action> {
+    use super::leviathan::{LEVIATHAN, RETRO};
+    let pl = g.pl(p);
+    let ink_now = pl.inkwell.len() as i32;
+    let has = |zone: &[Uid], id: &str| zone.iter().any(|&u| id_is(g, u, id));
+    let lev = has(&pl.hand, LEVIATHAN);
+    let dev_out = has(&pl.play, RETRO);
+    // how far to ink: the dearest card in hand at its real cost (The Leviathan: 10, to hard-cast it), at least 7
+    let top = pl.hand.iter().map(|&u| real_cost(g, p, u)).max().unwrap_or(0);
+    let target = top.clamp(7, 10);
+    if ink_now >= target {
+        return None;
+    }
+    let keep = |a: &Action| match a {
+        Action::Ink(u) => leviathan_keep(g, p, *u),
+        _ => unreachable!(),
+    };
+    let best = inks.iter().min_by(|a, b| keep(a).partial_cmp(&keep(b)).unwrap())?;
+    // the only card to ink is an engine piece: keep it once there is ink to work with, unless The Leviathan
+    // needs the 10th ink
+    if keep(best) >= 7.0 && ink_now >= 5 && !(lev && !dev_out && ink_now >= 8) {
+        return None;
+    }
+    Some(best.clone())
+}
+
+/// The plan's answer to "choose and discard a card" (Tod, Lyle, Strike a Good Match, Max Goof's song): the card
+/// with the lowest keep value, an action before another card of the same value (it makes Olaf cheaper).
+pub fn plan_discard(n: &DeckNote, g: &Game, p: u8, kind: &str, options: &[Choice]) -> Option<usize> {
+    if !matches!(kind, "discard_own" | "discard_song_draw2") {
+        return None;
+    }
+    let r = n.rules.iter().find(|r| r.kind == "ink_plan" && applies(g, p, &r.vs))?;
+    if r.plan.as_deref() != Some("leviathan") {
+        return None;
+    }
+    let val = |o: &Choice| match o {
+        Choice::Card(u) if g.c(*u).owner == p => {
+            Some(leviathan_keep(g, p, *u) - if g.c(*u).d.ctype == crate::cards::CardType::Action { 0.3 } else { 0.0 })
+        }
+        _ => None,
+    };
+    if options.iter().any(|o| val(o).is_none()) {
+        return None;
+    }
+    (0..options.len()).min_by(|&a, &b| val(&options[a]).partial_cmp(&val(&options[b])).unwrap())
 }

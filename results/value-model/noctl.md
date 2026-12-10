@@ -45,7 +45,7 @@ gets worse) and bot-played control positions, where the new model is now far too
 turns 1-4: actual 12%, predicted 54%). The Emerald rows are 13 to 16 games each.
 
 ## In play (`noctl/league_*.jsonl`, `noctl/paired.json`)
-`mooo+search` (36 playouts, 3 turns) vs CODY / MATT / MOOO, 144 games each, seed 7000, same deals for both
+`mooo+search` (36 playouts, 3 turns) vs CODY / MATT / MOOO, 144 games each, seed 7000, the classic 8-deck pool, same deals for both
 models, only the leaf changed. `tools/value_paired.py` gives the paired difference.
 
 | | Games | Shipped | No bot control | Difference (95%) | Flipped to win / loss |
@@ -72,6 +72,6 @@ Only 47 of 432 games changed result at all. Direct match, candidate vs shipped, 
   (the plan, the rollout bot), not in how positions are scored.
 
 ## Rerun
-    rust/target/release/search_league --player mooo+search --games 144 --seed 7000 --out old.jsonl
-    rust/target/release/search_league --player mooo+search:leaf=value_noctl --games 144 --seed 7000 --out new.jsonl
+    rust/target/release/search_league --player mooo+search --decks classic --games 144 --seed 7000 --out old.jsonl
+    rust/target/release/search_league --player mooo+search:leaf=value_noctl --decks classic --games 144 --seed 7000 --out new.jsonl
     python tools/value_paired.py --old old.jsonl --new new.jsonl

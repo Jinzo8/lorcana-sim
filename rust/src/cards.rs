@@ -354,6 +354,29 @@ pub fn deck(name: &str) -> Option<Vec<u16>> {
     })
 }
 
+/// lorcana/decks.py PROVEN_DECKS (same order): unmodified tournament lists with a recorded finish. The default deck
+/// pool of the league and search_league bins since 2026-12-10.
+pub const PROVEN_DECKS: [&str; 11] = [
+    "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds", "princess-aggro-worlds",
+    "emerald-amethyst-red", "emerald-ruby-portugal", "emerald-ruby-sky", "amethyst-steel-ccq",
+    "amethyst-ruby-glasgow", "emerald-steel-mexico", "amber-amethyst-glasgow",
+];
+
+/// The pool before 2026-12-10: Python decks.DECKS, in dict order.
+pub const CLASSIC_DECKS: [&str; 8] = [
+    "porfiry", "porfiry-v1", "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds",
+    "princess-aggro-worlds", "emerald-ruby-worlds", "emerald-amethyst-red",
+];
+
+/// lorcana/decks.py deck_pool: "" or "proven" = PROVEN_DECKS, "classic" = CLASSIC_DECKS, else comma-separated names.
+pub fn deck_pool(spec: &str) -> Vec<String> {
+    match spec {
+        "" | "proven" => PROVEN_DECKS.iter().map(|s| s.to_string()).collect(),
+        "classic" => CLASSIC_DECKS.iter().map(|s| s.to_string()).collect(),
+        _ => spec.split(',').filter(|x| !x.is_empty()).map(String::from).collect(),
+    }
+}
+
 /// Index of a classification name (ids.rs CLS_* constants are the same numbers).
 pub fn class_index(name: &str) -> Option<u16> {
     db().classes
