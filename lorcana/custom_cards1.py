@@ -170,6 +170,8 @@ def _triple_shot(g, s, p, ctx):
     if ctx.get("source") != s or not cc or s not in cc or not my_turn(g, p) or ctx.get("chain"):
         return
     hit = prev(ctx)
+    if hit is None or g.cr(hit).d.type != "character":
+        return      # "deals damage to another character in a challenge": not when challenging a location
     n = ctx.get("amount", 0)
     pool = [u for u in g.chars(g.opp(p)) if u != hit]
     for _ in range(2):

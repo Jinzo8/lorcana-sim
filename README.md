@@ -19,6 +19,21 @@ Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds` (s
 Decks: `porfiry`, `porfiry-v1`, `amber-steel-worlds`, `circle-of-life-worlds`, `lilo-stitch-songs`, `detectives-worlds` (see `lorcana/decks.py`).
 Newest: `princess-aggro-worlds`, `emerald-ruby-worlds`, `emerald-amethyst-red`. Megatron vs Optimus on them, 1,000 logged games and the bugs found: [results/mvo/FINDINGS.md](results/mvo/FINDINGS.md).
 
+### Rust engine (the default for bot games and replay checks)
+
+`rust/` is a Rust port of the rules engine, every card and deck, the duels.ink replay reader and the bots CODY,
+MATT and MOOO. It plays move for move like the Python engine (checked on every named-deck pairing, every card
+pool and all 8,450 of Hayden's duels.ink replays) and runs bot games ~16x and replay checks ~8x faster. Build it
+once with [Rust](https://rustup.rs): `cd rust && cargo build --release`.
+
+`tools/bot_league.py`, `deck_league.py`, `random_league.py` (with `--no-reveal`), `bot_tournament.py` and the
+replay half of `tools/human_games.py` then use it automatically (`lorcana/rust.py`). Games with a bot the port
+lacks (ZACH, Optimus, Megatron) or the colour reveal still run in Python. `LORCANA_ENGINE=python` forces Python;
+a missing or out-of-date build falls back to Python with a warning.
+
+**The Python engine is frozen as the reference.** A rules or card change must land in both engines, and the
+parity checks in [rust/README.md](rust/README.md) must pass, before it is merged.
+
 PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not faster in testing
 (`results/pypy-benchmark/`), so plain Python is the recommended way to run.
 
@@ -502,3 +517,6 @@ the four human bots (CODY, MOOO, MATT, ZACH). No search, so games are cheap (~0.
 run (1,280 games) already beats MOOO, its starting point: 57.5% ± 3.2 after 640 games, 55.0% ± 3.0 after 1,280
 (400 paired games each). Snapshots are ordinary human-net files, usable as bots or ISMCTS priors. Full-run command
 and details: [results/rl-policy/README.md](results/rl-policy/README.md).
+Short runs looking for errors: one fixed (the advantage baseline was per snapshot, which shrank or zeroed the signal from pool
+games), new options `--epochs` (PPO) and `--margin` (lore-difference reward), neither better; every setting plateaus
+around 57% vs MOOO after 5 iterations, so the next lever is a value net as a per-decision baseline (step 3).
