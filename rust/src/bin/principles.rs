@@ -15,7 +15,7 @@ use std::sync::{Arc, Mutex};
 
 use lorcana::abilities as ab;
 use lorcana::bot::human::{bot_config, HumanPolicy};
-use lorcana::cards::deck;
+use lorcana::cards::{deck, CardType};
 use lorcana::policy::{AskInfo, Choice, Policy};
 use lorcana::{Action, Game, Uid};
 use serde_json::json;
@@ -25,6 +25,12 @@ enum Mode {
     Base,
     ChFirst,
     QFirst,
+    /// payoff-seeking layer: finish a board-wipe pair (pinger then damaged-payoff) and the Retro Evolution
+    /// Device -> The Leviathan line when they are reachable this turn, and don't ink their pieces
+    Combo,
+    /// Combo plus principle 15: when the bot would end the turn with quests left and no wipe or Leviathan
+    /// line is in hand, quest anyway (waiting only pays if something is coming)
+    ComboPush,
 }
 
 #[derive(Default)]
@@ -44,6 +50,63 @@ struct Wrap {
     st: Rc<RefCell<Stats>>,
     turn: i32,
     seq: Vec<u8>,
+    want_lev: bool,
+    finisher_next: bool,
+    cst: Rc<RefCell<ComboStats>>,
+}
+
+#[derive(Default)]
+struct ComboStats {
+    wipes: i32,
+    wipe_kills: i32,
+    lev_lines: i32,
+    ink_saved: i32,
+}
+
+const PINGER: &str = "Malicious, Mean, and Scary";
+const WITHER: &str = "To Wither a Flower";
+const PHILLIP: &str = "Prince Phillip";
+const LEV: &str = "The Leviathan";
+const REVD: &str = "Retro Evolution Device";
+
+fn name_of(g: &Game, u: Uid) -> &'static str {
+    g.c(u).d.name
+}
+
+fn in_hand(g: &Game, p: u8, n: &str) -> bool {
+    g.pl(p).hand.iter().any(|&u| name_of(g, u) == n)
+}
+
+fn act_named(g: &Game, actions: &[Action], n: &str, play_only: bool) -> Option<usize> {
+    actions.iter().position(|a| match a {
+        Action::Play(u) | Action::Shift(u, ..) => name_of(g, *u) == n,
+        Action::Ability(u, ..) | Action::GenAbility(u, _) => !play_only && name_of(g, *u) == n,
+        _ => false,
+    })
+}
+
+/// Cost to play the damaged-payoff from hand now (Phillip shifts for 6 onto a Prince Phillip in play).
+fn finisher_cost(g: &Game, p: u8, n: &str) -> i32 {
+    if n == PHILLIP && g.chars(p).iter().any(|&u| name_of(g, u) == PHILLIP) {
+        return 6;
+    }
+    g.pl(p).hand.iter().find(|&&u| name_of(g, u) == n).map_or(99, |&u| g.c(u).d.cost)
+}
+
+/// Opposing characters banished (count, total cost) by `ping` extra damage then the finisher.
+fn wipe_value(g: &Game, p: u8, ping: i32, fin: &str) -> (i32, i32) {
+    let o = 1 - p;
+    let (mut n, mut c) = (0, 0);
+    for u in g.chars(o) {
+        let dmg = g.c(u).damage + ping;
+        let left = ab::willpower(g, u) - dmg;
+        let dies = left <= 0 || (dmg > 0 && (fin == PHILLIP || (fin == WITHER && left <= 2)));
+        if dies {
+            n += 1;
+            c += g.c(u).d.cost;
+        }
+    }
+    (n, c)
 }
 
 fn board_lore(g: &Game, p: u8) -> i32 {
@@ -60,6 +123,82 @@ fn banishable(g: &Game, by: u8, t: Uid) -> bool {
 }
 
 impl Wrap {
+    /// The payoff-seeking layer: Some(action index) when a combo step should override the bot.
+    fn combo(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<usize> {
+        let ink = g.ink_available(p);
+        // The Leviathan through Retro Evolution Device: banish a cost-8+ character, play The Leviathan free.
+        if in_hand(g, p, LEV) && g.chars(p).iter().any(|&u| g.c(u).d.cost >= 8) {
+            if let Some(r) = act_named(g, actions, REVD, false).filter(|&i| !matches!(actions[i], Action::Play(_))) {
+                // its banish needs 2 cards put in the discard this turn; the banished character is one
+                if g.pl(p).discarded_turn < 1 {
+                    let cheap = actions.iter().position(|a| {
+                        matches!(a, Action::Play(u) if g.c(*u).d.ctype == CardType::Action && g.c(*u).d.cost <= ink - 1)
+                    });
+                    if cheap.is_some() {
+                        return cheap;
+                    }
+                }
+                self.want_lev = true;
+                self.cst.borrow_mut().lev_lines += 1;
+                return Some(r);
+            }
+        }
+        if in_hand(g, p, LEV) && !g.pl(p).play.iter().any(|&u| name_of(g, u) == REVD) {
+            if let Some(i) = act_named(g, actions, REVD, true) {
+                return Some(i);
+            }
+        }
+        // Board wipe: the finisher right after the pinger, or the pair when it banishes enough.
+        for fin in [WITHER, PHILLIP] {
+            if !in_hand(g, p, fin) {
+                continue;
+            }
+            let fc = finisher_cost(g, p, fin);
+            let fi = act_named(g, actions, fin, true);
+            if self.finisher_next {
+                if let Some(i) = fi {
+                    self.finisher_next = false;
+                    let (n, _) = wipe_value(g, p, 0, fin);
+                    self.cst.borrow_mut().wipe_kills += n;
+                    return Some(i);
+                }
+            }
+            if let Some(pi) = act_named(g, actions, PINGER, true) {
+                let (n, c) = wipe_value(g, p, 1, fin);
+                if ink >= 3 + fc && (n >= 2 || c >= 5) {
+                    self.finisher_next = true;
+                    self.cst.borrow_mut().wipes += 1;
+                    return Some(pi);
+                }
+            }
+            if let Some(i) = fi {
+                let (n, c) = wipe_value(g, p, 0, fin);
+                if n >= 2 || c >= 5 {
+                    self.cst.borrow_mut().wipes += 1;
+                    self.cst.borrow_mut().wipe_kills += n;
+                    return Some(i);
+                }
+            }
+        }
+        self.finisher_next = false;
+        None
+    }
+
+    /// Is a board-changing play in hand (a wipe pair or the Leviathan line)?
+    fn coming(&self, g: &Game, p: u8) -> bool {
+        (in_hand(g, p, PINGER) && (in_hand(g, p, WITHER) || in_hand(g, p, PHILLIP)))
+            || (in_hand(g, p, LEV) && (in_hand(g, p, REVD) || g.pl(p).play.iter().any(|&u| name_of(g, u) == REVD)))
+    }
+
+    /// Combo pieces not to ink while their partner is in hand.
+    fn keep(&self, g: &Game, p: u8, u: Uid) -> bool {
+        let n = name_of(g, u);
+        let fin = in_hand(g, p, WITHER) || in_hand(g, p, PHILLIP);
+        (n == PINGER && fin)
+            || ((n == WITHER || n == PHILLIP) && in_hand(g, p, PINGER))
+            || ((n == REVD || n == "Olaf") && in_hand(g, p, LEV))
+    }
+
     fn close_turn(&mut self) {
         if self.seq.contains(&b'q') && self.seq.contains(&b'c') {
             let mut st = self.st.borrow_mut();
@@ -107,7 +246,32 @@ impl Policy for Wrap {
                 g.pl(o).lore,
             ]);
         }
-        let mut i = self.inner.choose_action(g, p, actions);
+        let mut i = if matches!(self.mode, Mode::Combo | Mode::ComboPush) {
+            match self.combo(g, p, actions) {
+                Some(j) => j,
+                None => {
+                    let i0 = self.inner.choose_action(g, p, actions);
+                    match actions[i0] {
+                        Action::Ink(u) if self.keep(g, p, u) => {
+                            let alt = self.re_ask(g, p, actions, |a| !matches!(a, Action::Ink(v) if *v == u));
+                            if alt.is_some() {
+                                self.cst.borrow_mut().ink_saved += 1;
+                            }
+                            alt.unwrap_or(i0)
+                        }
+                        Action::End if self.mode == Mode::ComboPush && !self.coming(g, p) => actions
+                            .iter()
+                            .enumerate()
+                            .filter(|(_, a)| matches!(a, Action::Quest(_)))
+                            .max_by_key(|(_, a)| if let Action::Quest(u) = a { ab::lore_value(g, *u) } else { 0 })
+                            .map_or(i0, |(j, _)| j),
+                        _ => i0,
+                    }
+                }
+            }
+        } else {
+            self.inner.choose_action(g, p, actions)
+        };
         match (&actions[i], self.mode) {
             (Action::Quest(_), Mode::ChFirst) if actions.iter().any(|a| matches!(a, Action::Challenge(..))) => {
                 if let Some(j) = self.re_ask(g, p, actions, |a| !matches!(a, Action::Quest(_))) {
@@ -149,6 +313,26 @@ impl Policy for Wrap {
     }
 
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        if self.want_lev {
+            let card = |c: &Choice| if let Choice::Card(u) = c { Some(*u) } else { None };
+            if kind == "dino_banish" {
+                let pick = options
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(i, c)| card(c).map(|u| (i, u)))
+                    .filter(|&(_, u)| g.c(u).d.cost >= 8)
+                    .min_by_key(|&(_, u)| g.c(u).d.lore);
+                if let Some((i, _)) = pick {
+                    return Some(i);
+                }
+            }
+            if kind == "dino_play" {
+                self.want_lev = false;
+                if let Some(i) = options.iter().position(|c| card(c).is_some_and(|u| name_of(g, u) == LEV)) {
+                    return Some(i);
+                }
+            }
+        }
         self.inner.choose(g, p, kind, options, info)
     }
 
@@ -162,6 +346,8 @@ fn mode(s: &str) -> Mode {
         "base" => Mode::Base,
         "chfirst" => Mode::ChFirst,
         "qfirst" => Mode::QFirst,
+        "combo" => Mode::Combo,
+        "combopush" => Mode::ComboPush,
         _ => panic!("mode: base, chfirst or qfirst"),
     }
 }
@@ -197,6 +383,7 @@ fn main() {
                 }
                 let gs = seed + k;
                 let sts: [Rc<RefCell<Stats>>; 2] = Default::default();
+                let csts: [Rc<RefCell<ComboStats>>; 2] = Default::default();
                 let mk = |s: usize| -> Box<dyn Policy> {
                     Box::new(Wrap {
                         inner: HumanPolicy::new(bot_config(&bot).unwrap(), gs * 2 + s as u64),
@@ -204,6 +391,9 @@ fn main() {
                         st: sts[s].clone(),
                         turn: -1,
                         seq: Vec::new(),
+                        want_lev: false,
+                        finisher_next: false,
+                        cst: csts[s].clone(),
                     })
                 };
                 let mut g = Game::new([&decks[0], &decks[1]], [mk(0), mk(1)], gs, Some((k % 2) as u8));
@@ -211,10 +401,13 @@ fn main() {
                 drop(g);
                 let s: Vec<_> = sts
                     .iter()
-                    .map(|s| {
+                    .zip(csts.iter())
+                    .map(|(s, c)| {
                         let s = s.borrow();
+                        let c = c.borrow();
                         json!({"q": s.quests, "c": s.challenges, "re": s.reorders, "mixed": s.mixed_turns,
-                               "qbc": s.quest_before_ch, "turns": s.turns})
+                               "qbc": s.quest_before_ch, "turns": s.turns,
+                               "wipes": c.wipes, "wipe_kills": c.wipe_kills, "lev": c.lev_lines, "ink_saved": c.ink_saved})
                     })
                     .collect();
                 let line = json!({"g": k, "first": k % 2, "winner": w, "seats": s});
