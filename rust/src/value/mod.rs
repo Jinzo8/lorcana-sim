@@ -45,6 +45,9 @@ pub struct ValueModel {
     wlin: Vec<f32>,
     h1: usize,
     h2: usize,
+    /// this build's zone -> the model's zone (None: the model was trained without that zone and ignores it)
+    zone_map: [Option<usize>; N_ZONES],
+    nz: usize,
     /// output temperature fitted on validation games: logit = a * raw + b
     calib: [f32; 2],
 }
@@ -75,6 +78,21 @@ impl ValueModel {
             .map(|(i, x)| (x.as_str().unwrap_or("").to_string(), i + 1))
             .collect();
         let nv = vocab.len() + 1;
+        // zones by name, so a model trained before a zone existed still loads (it never reads that zone)
+        let mzones: Vec<String> = match d["zones"].as_array() {
+            Some(a) => a.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect(),
+            None => ZONE_NAMES.iter().take(d["zones"].as_u64().unwrap_or(N_ZONES as u64) as usize).map(|s| s.to_string()).collect(),
+        };
+        for z in mzones.iter() {
+            if !ZONE_NAMES.contains(&z.as_str()) {
+                return Err(format!("the model reads zone {z}, which this build doesn't have: retrain it"));
+            }
+        }
+        let mut zone_map = [None; N_ZONES];
+        for (i, z) in ZONE_NAMES.iter().enumerate() {
+            zone_map[i] = mzones.iter().position(|m| m == z);
+        }
+        let nz = mzones.len();
         let b1 = fv(&d["b1"]);
         let b2 = fv(&d["b2"]);
         let (h1, h2) = (b1.len(), b2.len());
@@ -95,12 +113,14 @@ impl ValueModel {
             wlin: fv(&d["wlin"]),
             h1,
             h2,
+            zone_map,
+            nz,
             calib: match d.get("calib").map(fv) {
                 Some(c) if c.len() == 2 => [c[0], c[1]],
                 _ => [1.0, 0.0],
             },
         };
-        if m.w1.len() != N_DENSE * h1 || m.cvec.len() != nv * m.k || m.proj.len() != N_ZONES * m.k * h1 || m.w2.len() != h1 * h2 || m.w3.len() != h2 {
+        if m.w1.len() != N_DENSE * h1 || m.cvec.len() != nv * m.k || m.proj.len() != nz * m.k * h1 || m.w2.len() != h1 * h2 || m.w3.len() != h2 {
             return Err("value model: weight shapes don't match".into());
         }
         if m.k > 64 {
@@ -137,14 +157,15 @@ impl ValueModel {
         let k = self.k;
         let mut bag = [[0f32; 64]; N_ZONES];
         for &(z, id) in o.cards.iter() {
+            let Some(mz) = self.zone_map[z as usize] else { continue };
             let r = self.vocab.get(id).copied().unwrap_or(0);
             let row = &self.cvec[r * k..(r + 1) * k];
-            let b = &mut bag[z as usize];
+            let b = &mut bag[mz];
             for j in 0..k {
                 b[j] += row[j];
             }
         }
-        for (z, b) in bag.iter().enumerate() {
+        for (z, b) in bag.iter().take(self.nz).enumerate() {
             for i in 0..k {
                 if b[i] == 0.0 {
                     continue;
@@ -195,6 +216,30 @@ pub fn model() -> &'static ValueModel {
         Ok(path) if !path.is_empty() => ValueModel::load(&path).expect("LORCANA_VALUE_MODEL"),
         _ => ValueModel::from_json(include_str!("../../data/value_model.json")).expect("data/value_model.json"),
     })
+}
+
+/// The model in the file at `path`, loaded once per path (the search's `leaf=value@path`).
+pub fn model_at(path: &str) -> &'static ValueModel {
+    thread_local! {
+        static LOCAL: std::cell::RefCell<HashMap<String, &'static ValueModel>> = Default::default();
+    }
+    if let Some(v) = LOCAL.with(|l| l.borrow().get(path).copied()) {
+        return v;
+    }
+    let v = model_at_shared(path);
+    LOCAL.with(|l| l.borrow_mut().insert(path.to_string(), v));
+    v
+}
+
+fn model_at_shared(path: &str) -> &'static ValueModel {
+    static M: OnceLock<std::sync::Mutex<HashMap<String, &'static ValueModel>>> = OnceLock::new();
+    let mut m = M.get_or_init(Default::default).lock().unwrap();
+    if let Some(v) = m.get(path) {
+        return v;
+    }
+    let v: &'static ValueModel = Box::leak(Box::new(ValueModel::load(path).unwrap_or_else(|e| panic!("value model {path}: {e}"))));
+    m.insert(path.to_string(), v);
+    v
 }
 
 /// p's chance to win according to the shipped value model.

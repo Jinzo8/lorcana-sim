@@ -66,7 +66,8 @@ pub struct SearchConfig {
     /// keep the bot's own move unless another candidate's score beats it by at least this much (chance to win)
     pub margin: f64,
     /// leaf score: "eval" (win_prob of ai.evaluate), "learned" (the learned win model, learned.win_logit) or "value"
-    /// (the value model, src/value: judged only from what the searching player can see)
+    /// (the value model, src/value: judged only from what the searching player can see); "value@<path>": the value
+    /// model in that file (so two bots in one league can run different models)
     pub leaf: String,
     /// add this x the fundamentals position score (bot/fundamentals.rs, in lore) to the leaf's win logit; 0 = off
     /// (STARSCREEN)
@@ -195,6 +196,7 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     let v = match cfg.leaf.as_str() {
         "learned" => 1.0 / (1.0 + (-win_logit(h, p).clamp(-50.0, 50.0)).exp()),
         "value" => crate::value::win_prob(h, p),
+        l if l.starts_with("value@") => crate::value::model_at(&l["value@".len()..]).win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
     };
     if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 {

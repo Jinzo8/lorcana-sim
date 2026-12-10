@@ -81,24 +81,38 @@ def split_games(ds, test_frac, val_frac):
 class Data:
     """All folders stacked, tokens remapped to one global card vocabulary."""
 
-    def __init__(self, folders, test_frac_h=0.15, val_frac_h=0.10, test_frac_s=0.05, val_frac_s=0.05):
+    def __init__(self, folders, test_frac_h=0.15, val_frac_h=0.10, test_frac_s=0.05, val_frac_s=0.05, drop_zones=()):
         sets = [load(f) for f in folders]
         names = sets[0]["meta"]["dense_names"]
         for s in sets:
             assert s["meta"]["dense_names"] == names, "dumps made with different feature lists"
         self.dense_names = names
-        self.zones = sets[0]["meta"]["zones"]
+        all_zones = sets[0]["meta"]["zones"]
+        for s in sets:
+            assert s["meta"]["zones"] == all_zones, "dumps made with different card zones"
+        # zones left out (e.g. --drop-zones my_deck for a model like the one before that zone existed)
+        zkeep = [z for z in all_zones if z not in drop_zones]
+        znew = np.array([zkeep.index(z) if z in zkeep else -1 for z in all_zones], np.int64)
+        self.zones = zkeep
         gv = {}
         dense, base, rows, toks, offs, split, src, human_flag, acct2 = [], [], [], [], [], [], [], [], []
         start = 0
         for k, s in enumerate(sets):
             remap = np.array([gv.setdefault(c, len(gv)) for c in s["vocab"]] or [0], np.uint32)
             t = s["tok"]
-            zone = t >> 16
+            zone = znew[(t >> 16).astype(np.int64)]
             card = remap[t & 0xFFFF]
+            if (zone < 0).any():
+                keep = zone >= 0
+                row_of = np.repeat(np.arange(len(s["rows"])), s["rows"][:, 5])
+                cnt = np.bincount(row_of[keep], minlength=len(s["rows"]))
+                s["rows"] = s["rows"].copy()
+                s["rows"][:, 5] = cnt
+                s["off"] = np.concatenate([[0], np.cumsum(cnt)]).astype(np.int64)
+                zone, card = zone[keep], card[keep]
             toks.append((zone.astype(np.uint32) << 16) | card)
             offs.append(s["off"][:-1] + start)
-            start += len(t)
+            start += len(zone)
             sp, human = split_games(s, *(test_frac_h, val_frac_h) if any(
                 str(g.get("source", "")).startswith("replay") for g in s["games"]) else (test_frac_s, val_frac_s))
             gi = s["rows"][:, 0]
@@ -279,13 +293,23 @@ def main():
     ap.add_argument("--human-weight", type=float, default=1.0, help="weight of a replay position vs a self-play one")
     ap.add_argument("--self-max", type=int, default=0, help="use at most this many self-play training positions")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--drop-zones", default="", help="card zones to leave out, comma-separated (e.g. my_deck)")
+    ap.add_argument("--folder-weights", default="", help="weight of each folder's positions, comma-separated")
+    ap.add_argument("--max-rows", default="", help="training positions to use at most per folder, comma-separated (0 = all)")
     ap.add_argument("--checks", type=int, default=6, help="validation checks per epoch")
     ap.add_argument("--patience", type=int, default=6, help="stop after this many checks without a better val loss")
     ap.add_argument("--no-calib", action="store_true", help="don't fit the output temperature on the validation games")
     a = ap.parse_args()
     t0 = time.time()
-    data = Data(a.folders)
+    data = Data(a.folders, drop_zones=[z for z in a.drop_zones.split(",") if z])
     tr = np.where(data.split == 0)[0]
+    if a.max_rows:
+        r = np.random.default_rng(a.seed + 1)
+        parts = []
+        for k, m in enumerate(int(x) for x in a.max_rows.split(",")):
+            t = tr[data.src[tr] == k]
+            parts.append(np.sort(r.choice(t, m, replace=False)) if 0 < m < len(t) else t)
+        tr = np.sort(np.concatenate(parts))
     if a.self_max and (~data.human[tr]).sum() > a.self_max:
         r = np.random.default_rng(a.seed)
         s_idx = tr[~data.human[tr]]
@@ -309,6 +333,9 @@ def main():
           f"{len(vocab)} cards in the vocabulary, {D} dense features", file=sys.stderr)
     model = Model(D, len(data.zones), len(vocab) + 1, K=a.k, H1=a.h1, H2=a.h2, seed=a.seed)
     w_all = np.where(data.human, a.human_weight, 1.0).astype(np.float32)
+    if a.folder_weights:
+        fw = np.array([float(x) for x in a.folder_weights.split(",")], np.float32)
+        w_all *= fw[data.src]
     rng = np.random.default_rng(a.seed)
     best, best_p, bad = 1e9, None, 0
     lr = a.lr
@@ -372,6 +399,11 @@ def main():
             subsets["replays_main_account"] = te[data.human[te] & ~data.acct2[te]]
     if (~data.human[te]).any():
         subsets["selfplay"] = te[~data.human[te]]
+        if len(a.folders) > 1:
+            for k, f in enumerate(a.folders):
+                m = (~data.human[te]) & (data.src[te] == k)
+                if m.any():
+                    subsets["selfplay:" + os.path.basename(f.rstrip("/"))] = te[m]
     pos = {k: np.searchsorted(te, v) for k, v in subsets.items()}
     report = {"model": {"dense": D, "cards": len(vocab), "h1": a.h1, "h2": a.h2, "k": a.k},
               "training_positions": int(len(tr)), "folders": a.folders, "best_val_log_loss": best, "calibration": calib,
