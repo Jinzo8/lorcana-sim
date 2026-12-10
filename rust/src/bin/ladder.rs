@@ -39,28 +39,41 @@ use serde_json::{json, Value};
 
 const SCALE: f64 = 400.0 / std::f64::consts::LN_10;
 
+/// The archetype of each proven deck (cards::PROVEN_DECKS, the default pool of every sim since 2026-12-10).
+/// A deck not listed here is "other"; ladder.json can say otherwise.
+const ARCHETYPES: [(&str, &str); 11] = [
+    ("circle-of-life-worlds", "control"),
+    ("emerald-amethyst-red", "control"),
+    ("emerald-ruby-portugal", "control"),
+    ("emerald-ruby-sky", "control"),
+    ("amber-steel-worlds", "aggro"),
+    ("princess-aggro-worlds", "aggro"),
+    ("emerald-steel-mexico", "aggro"),
+    ("detectives-worlds", "midrange"),
+    ("amethyst-steel-ccq", "midrange"),
+    ("amethyst-ruby-glasgow", "midrange"),
+    ("amber-amethyst-glasgow", "midrange"),
+];
+
 fn default_config() -> Value {
+    let decks: Vec<Value> = lorcana::cards::PROVEN_DECKS
+        .iter()
+        .map(|d| json!({"name": d, "archetype": ARCHETYPES.iter().find(|a| a.0 == *d).map_or("other", |a| a.1)}))
+        .collect();
     json!({
         "anchor": "mooo",
         "anchor_rating": 1500.0,
-        "seed": 1,
-        "blocks": 36,
+        // season 2 (proven decks); season 1 (the classic 8 decks) used seed 1
+        "seed": 1001,
+        // 66 pairings in all (55 pairs + 11 mirrors); the first 33 are the default run, 33-65 the top-up
+        "blocks": 33,
         "gauntlet": [
             {"label": "cody", "bot": "cody"},
             {"label": "matt", "bot": "matt"},
             {"label": "mooo", "bot": "mooo"},
             {"label": "mooo+search", "bot": "mooo+search"}
         ],
-        "decks": [
-            {"name": "circle-of-life-worlds", "archetype": "control"},
-            {"name": "emerald-ruby-worlds", "archetype": "control"},
-            {"name": "emerald-amethyst-red", "archetype": "control"},
-            {"name": "amber-steel-worlds", "archetype": "aggro"},
-            {"name": "princess-aggro-worlds", "archetype": "aggro"},
-            {"name": "detectives-worlds", "archetype": "midrange"},
-            {"name": "porfiry", "archetype": "midrange"},
-            {"name": "porfiry-v1", "archetype": "midrange"}
-        ]
+        "decks": decks
     })
 }
 

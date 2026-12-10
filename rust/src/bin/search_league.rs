@@ -1,7 +1,7 @@
 //! The look-ahead search (bot/search.rs) against the human-style bots, over the bot league's deck pairings.
 //!
 //!   search_league [--player mooo+search] [--opp cody,matt,mooo] [--games 72] [--seed 1] [--threads N]
-//!                 [--decks a,b,..]
+//!                 [--decks proven|classic|a,b,..]   (default proven, decks.PROVEN_DECKS, since 2026-12-10)
 //!
 //! `--player` is any bot name with its search switch (bot/roster.rs), e.g. "mooo+search:turns=3,samples=8"
 //! or plain "mooo" for the baseline.
@@ -15,21 +15,11 @@ use std::time::Instant;
 
 use lorcana::bot::human::HumanPolicy;
 use lorcana::bot::roster;
+use lorcana::bot::turnplan::TurnPlanPolicy;
 use lorcana::bot::search::{SearchPolicy, SearchStats};
-use lorcana::cards::deck;
+use lorcana::cards::{deck, deck_pool};
 use lorcana::policy::Policy;
 use lorcana::Game;
-
-const DECKS: [&str; 8] = [
-    "porfiry",
-    "porfiry-v1",
-    "amber-steel-worlds",
-    "circle-of-life-worlds",
-    "detectives-worlds",
-    "princess-aggro-worlds",
-    "emerald-ruby-worlds",
-    "emerald-amethyst-red",
-];
 
 fn arg<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
     args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).map(|s| s.as_str())
@@ -58,6 +48,30 @@ impl Policy for Shared {
     }
 }
 
+/// The planner alone: its plans count as searched decisions, its changed moves as overruled.
+struct SharedPlan(Arc<Mutex<SearchStats>>, TurnPlanPolicy);
+impl Policy for SharedPlan {
+    fn mulligan(&mut self, g: &Game, p: u8, hand: &[lorcana::Uid]) -> Vec<lorcana::Uid> {
+        self.1.mulligan(g, p, hand)
+    }
+    fn choose_action(&mut self, g: &Game, p: u8, actions: &[lorcana::Action]) -> usize {
+        let i = self.1.choose_action(g, p, actions);
+        let st = &self.1.stats;
+        *self.0.lock().unwrap() = SearchStats { decisions: st.decisions, searched: st.plans, changed: st.changed, rollouts: st.nodes, ..Default::default() };
+        i
+    }
+    fn choose(
+        &mut self,
+        g: &Game,
+        p: u8,
+        kind: &'static str,
+        options: &[lorcana::policy::Choice],
+        info: &lorcana::policy::AskInfo,
+    ) -> Option<usize> {
+        self.1.choose(g, p, kind, options, info)
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let opps: Vec<String> = arg(&args, "--opp").unwrap_or("cody,matt,mooo").split(',').map(String::from).collect();
@@ -68,8 +82,8 @@ fn main() {
         .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()));
     let player = arg(&args, "--player").unwrap_or("mooo+search").to_string();
     let spec = roster::resolve(&player).unwrap_or_else(|e| panic!("{e}"));
-    let deck_names: Vec<String> =
-        arg(&args, "--decks").map_or(DECKS.iter().map(|s| s.to_string()).collect(), |x| x.split(',').map(String::from).collect());
+    // --decks: "proven" (default since 2026-12-10, decks.PROVEN_DECKS), "classic" (the old 8-deck pool) or a list
+    let deck_names: Vec<String> = deck_pool(arg(&args, "--decks").unwrap_or(""));
     let mut pairs: Vec<(String, String)> = Vec::new();
     for i in 0..deck_names.len() {
         for j in i + 1..deck_names.len() {
@@ -104,12 +118,16 @@ fn main() {
                 let (da, db) = &pairs[block as usize % pairs.len()];
                 let stats = Arc::new(Mutex::new(SearchStats::default()));
                 let my_seed = s * 13 + 1 + me_seat as u64;
-                let me: Box<dyn Policy> = match &spec.search {
-                    Some(c) => {
-                        let bot = Box::new(HumanPolicy::new(spec.cfg.clone(), my_seed));
+                let me: Box<dyn Policy> = match (&spec.search, &spec.turnplan) {
+                    (Some(c), _) => {
+                        let bot = roster::make_bot(&spec, my_seed);
                         Box::new(Shared(stats.clone(), SearchPolicy::wrap(bot, c.clone(), my_seed)))
                     }
-                    None => roster::build_spec(&spec, my_seed),
+                    (None, Some(pc)) => {
+                        let bot = Box::new(HumanPolicy::new(spec.cfg.clone(), my_seed));
+                        Box::new(SharedPlan(stats.clone(), TurnPlanPolicy::wrap(bot, pc.clone(), my_seed)))
+                    }
+                    (None, None) => roster::build_spec(&spec, my_seed),
                 };
                 let them = roster::build(opp, s * 13 + 2 - me_seat as u64).unwrap_or_else(|e| panic!("{e}"));
                 // seat 0 plays deck a, seat 1 deck b (as bot_league), so the searcher plays each deck of the pair
@@ -144,8 +162,9 @@ fn main() {
         w.join().unwrap();
     }
     println!(
-        "player={player} search={} games/opp={games} seed={seed0} ({:.0}s)",
+        "player={player} search={} turnplan={} games/opp={games} seed={seed0} ({:.0}s)",
         spec.search.as_ref().map_or("off".to_string(), |c| serde_json::to_string(c).unwrap()),
+        spec.turnplan.as_ref().map_or("off".to_string(), |c| serde_json::to_string(c).unwrap()),
         t0.elapsed().as_secs_f64()
     );
     for (opp, e) in results.lock().unwrap().iter() {
