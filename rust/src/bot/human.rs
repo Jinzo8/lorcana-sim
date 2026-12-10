@@ -25,6 +25,8 @@ pub enum Net {
     V5Fast,
     /// v5 distilled from the search (learn::distill, policy_d1.json): the bot's scores pick what MOOO+search picks
     D1,
+    /// round two (policy_d2.json): d1 retrained on what MOOO+search picks when it plays on d1
+    D2,
 }
 
 #[derive(Clone, Debug)]
@@ -70,7 +72,7 @@ pub struct BotConfig {
 ///   1, no style lean, no gain nudge, no trade term), with the hard rules on and the human mulligan model.
 pub fn bot_config(name: &str) -> Option<BotConfig> {
     let lower = name.to_ascii_lowercase();
-    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1)] {
+    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1), ("-d2", Net::D2)] {
         if let Some(base) = lower.strip_suffix(suffix) {
             let mut c = bot_config_v4(base)?;
             c.name = crate::state::intern(&lower);
@@ -150,11 +152,12 @@ impl HumanPolicy {
     pub fn logp(&self, g: &Game, p: u8, acts: &[Action], gains: Option<&[f64]>) -> Vec<f64> {
         match self.cfg.net {
             Net::V4 => human_logp(&self.gr, g, p, acts, gains),
-            Net::V5 | Net::V5Fast | Net::D1 => {
+            Net::V5 | Net::V5Fast | Net::D1 | Net::D2 => {
                 let ctx = self.ctx.borrow_mut().get(g);
                 let net = match self.cfg.net {
                     Net::V5 => v5::policy_net(),
                     Net::D1 => v5::policy_net_d1(),
+                    Net::D2 => v5::policy_net_d2(),
                     _ => v5::policy_net_fast(),
                 };
                 v5::logp_with(net, &self.gr, g, p, acts, &ctx, gains)
