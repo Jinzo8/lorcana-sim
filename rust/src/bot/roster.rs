@@ -49,6 +49,12 @@ pub fn default_search() -> SearchConfig {
     }
 }
 
+/// STARSCREEN's search: the "+search" settings with the leaf scored by the evaluation plus STARSCREEN's principle
+/// terms (eval::starscreen_delta; Python STARSCREEN in lorcana/bots.py). MOOO's instincts pick the candidates.
+pub fn starscreen_search() -> SearchConfig {
+    SearchConfig { leaf: "starscreen".into(), margin: 0.0, ..default_search() }
+}
+
 /// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
 /// may be given it; ZACH is MOOO with the search on.
 pub fn spec(name: &str) -> Option<BotSpec> {
@@ -58,11 +64,13 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         // any other bot that bot_config knows (e.g. new model versions) may search too
         other if bot_config(other).is_some() => (other, true, None),
         "zach" => ("mooo", true, Some(zach_search())),
+        "starscreen" => ("mooo", true, Some(starscreen_search())),
         _ => return None,
     };
     let cfg = bot_config(bot)?;
     let name: &'static str = match lower.as_str() {
         "zach" => "zach",
+        "starscreen" => "starscreen",
         _ => cfg.name,
     };
     Some(BotSpec { name, cfg, allow_search, search })
@@ -97,7 +105,7 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
     let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
-    let mut s = spec(bot).ok_or_else(|| format!("unknown bot {bot} (cody, matt, mooo, zach)"))?;
+    let mut s = spec(bot).ok_or_else(|| format!("unknown bot {bot} (cody, matt, mooo, zach, starscreen)"))?;
     if !s.allow_search {
         s.search = None;
     }

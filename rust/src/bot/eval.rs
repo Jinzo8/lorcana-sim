@@ -485,3 +485,77 @@ pub fn combo_potential(g: &Game, p: u8) -> f64 {
 pub fn in_play(g: &Game, u: Uid) -> bool {
     g.c(u).zone == Zone::Play
 }
+
+// ---------------------------------------------------------------- STARSCREEN
+/// STARSCREEN's principle terms (lorcana/ai.py evaluate's p_* weights and its other weight changes, lorcana/bots.py),
+/// added to `evaluate` as a delta for the search leaf (`leaf: "starscreen"`). The Python STARSCREEN also runs the
+/// strategy context (role/wipe/hwm/stage) that this port's `evaluate` doesn't have, so the two agree in spirit,
+/// not bit for bit.
+pub const SS_BODIES: f64 = 1.0;
+pub const SS_CLOCK: f64 = 1.5;
+pub const SS_ROLE: f64 = 0.5;
+pub const SS_THREAT: f64 = 0.6;
+pub const SS_RESERVE: f64 = 1.0;
+pub const SS_THREAT_AHEAD: f64 = 0.5;
+pub const SS_THREAT_BEHIND: f64 = 0.35;
+pub const SS_HAND_EARLY: f64 = 0.4;
+pub const SS_HAND_LATE: f64 = 1.4;
+pub const SS_C_COST: f64 = 0.4;
+
+pub fn starscreen_delta(g: &Game, p: u8) -> f64 {
+    if g.ended {
+        return 0.0;
+    }
+    let o = Game::opp(p);
+    let (me, op) = (g.pl(p), g.pl(o));
+    let mine = g.chars(p);
+    let theirs = g.chars(o);
+    let lv_me: Vec<i32> = mine.iter().map(|&u| ab::lore_value(g, u)).collect();
+    let lv_op: Vec<i32> = theirs.iter().map(|&u| ab::lore_value(g, u)).collect();
+    let rate_me = lv_me.iter().sum::<i32>() as f64;
+    let rate_op = lv_op.iter().sum::<i32>() as f64;
+    let clock = |lore: i32, r: f64| {
+        let need = (WIN_LORE - lore).max(0);
+        if need == 0 { 0.0 } else { need as f64 / (r + RACE_FUTURE) }
+    };
+    let (t_me, t_op) = (clock(me.lore, rate_me), clock(op.lore, rate_op));
+    let ahead = t_me < t_op - 1.0;
+    let h = 0.0f64.max(4.0f64.min(t_me.min(t_op) - 1.0));
+    let mut s = 0.0;
+    // 2 clocks, 6/8 role: lore per turn on board, the side deciding the race weighed more
+    let k_me = if t_me < t_op - 0.5 { 1.0 + SS_ROLE } else { 1.0 };
+    let k_op = if t_me > t_op + 0.5 { 1.0 + SS_ROLE } else { 1.0 };
+    s += SS_CLOCK * (k_me * rate_me - OPP_MULT * k_op * rate_op);
+    // 3 threat = lore per turn x turns it keeps questing
+    s -= OPP_MULT * SS_THREAT * (1.0 + h) * rate_op;
+    // 1, 4 initiative and clean exchanges: body count
+    s += SS_BODIES * (mine.len() as f64 - theirs.len() as f64);
+    // 5 quests are bets: exerted characters they can banish profitably count for less than in `evaluate`
+    let atk = attackers(g, o);
+    let k_lore = C_LORE + LORE_H * h;
+    let (old_m, new_m) = if ahead { (THREAT_AHEAD, SS_THREAT_AHEAD) } else { (THREAT_BEHIND, SS_THREAT_BEHIND) };
+    for (&u, &lv) in mine.iter().zip(lv_me.iter()) {
+        let c = g.c(u);
+        if !c.exerted {
+            continue;
+        }
+        let remaining = ab::willpower(g, u) - c.damage;
+        if threatened_ex(g, u, Some(remaining), Some(&atk), false, false) {
+            let d = c.d;
+            let v = k_lore * lv as f64 + C_STR * d.strength as f64 + C_WP * remaining.max(0) as f64 + C_COST * d.cost as f64;
+            s -= (old_m - new_m) * v;
+        }
+    }
+    // 7 on time: hand worth less early, more late; board cost counts more
+    for (q, sign) in [(me, 1.0), (op, -1.0)] {
+        let w = if q.inkwell.len() < 5 { SS_HAND_EARLY } else { SS_HAND_LATE };
+        s += sign * (w - HAND) * q.hand.len() as f64;
+    }
+    let cost = |v: &[Uid]| v.iter().map(|&u| g.c(u).d.cost as f64).sum::<f64>();
+    s += (SS_C_COST - C_COST) * (cost(&mine) - OPP_MULT * cost(&theirs));
+    // 9 reserve: a character no single challenger can banish, and a card in hand
+    let best = atk.iter().map(|a| a.dmg).max().unwrap_or(0);
+    let sturdy = mine.iter().any(|&u| ab::willpower(g, u) - g.c(u).damage + g.c(u).d.resist > best);
+    s += SS_RESERVE * ((sturdy as i32) as f64 + if me.hand.is_empty() { 0.0 } else { 0.5 });
+    s
+}
