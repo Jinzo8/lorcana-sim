@@ -612,10 +612,22 @@ fn twin_blades(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
     if !is_char(g, hit) {
         return Ok(());
     }
+    let n = strength(g, s);
     if let Some(t) = choose_char(g, p, Side::Opp, move |_, u| u != hit, None, false, None, false)? {
-        let n = strength(g, s);
         damage(g, t, n, None)?;
+        return Ok(());
     }
+    // "another chosen character" is not optional: with no opposing character to choose, one of ours takes it
+    // (Wasabi included). By default the least valuable one that survives, else the least valuable.
+    let mine: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != hit).collect();
+    if mine.is_empty() {
+        return Ok(());
+    }
+    let lives: Vec<Uid> =
+        mine.iter().copied().filter(|&u| n - ab::resist(g, u) < ab::willpower(g, u) - g.c(u).damage).collect();
+    let dflt = min_by(if lives.is_empty() { &mine } else { &lives }, |u| char_val(g, u)).unwrap();
+    let t = g.prefer(p, "twin_blades_own", &mine, dflt);
+    damage(g, t, n, None)?;
     Ok(())
 }
 

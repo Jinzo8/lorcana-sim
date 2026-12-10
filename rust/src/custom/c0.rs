@@ -15,7 +15,14 @@ fn no_none() -> AskInfo<'static> {
 
 fn sleight_of_hand(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let ink = g.pl(p).inkwell.len() as i32;
-    let bottom: Vec<Uid> = g.pl(p).hand.iter().copied().filter(|&u| g.c(u).d.cost > ink + 3).collect();
+    // which cards go to the bottom: by default the ones too dear to cast soon; a policy may decide card by card
+    let mut bottom: Vec<Uid> = vec![];
+    for u in g.pl(p).hand.clone() {
+        let dflt = g.c(u).d.cost > ink + 3;
+        if g.decide(p, "sleight_bottom", dflt, Some(u)) {
+            bottom.push(u);
+        }
+    }
     if bottom.is_empty() {
         return Ok(());
     }
@@ -30,7 +37,8 @@ fn sleight_of_hand(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 
 fn winter_stockpile(g: &mut Game, _s: Uid, p: u8, c: &mut Ctx) -> Res {
     for u in c.prev.clone() {
-        if g.c(u).zone == Zone::Discard && g.c(u).owner == p {
+        // "you may": inked by default, a policy may leave the card in the discard
+        if g.c(u).zone == Zone::Discard && g.c(u).owner == p && g.decide(p, "winter_stockpile", true, Some(u)) {
             g.move_to(u, Zone::Inkwell)?;
             g.cm(u).exerted = true;
         }

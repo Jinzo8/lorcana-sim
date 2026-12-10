@@ -418,6 +418,9 @@ impl Policy for Checked {
     fn decide(&mut self, g: &Game, p: u8, kind: &'static str, default: bool, uid: Option<Uid>) -> bool {
         self.pol.decide(g, p, kind, default, uid)
     }
+    fn prefer(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        self.pol.prefer(g, p, kind, options, default)
+    }
     fn last_ask(&self) -> Option<usize> {
         self.pol.last_ask()
     }

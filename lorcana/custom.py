@@ -20,7 +20,8 @@ def _sleight_of_hand(g, src, p, ctx):
     it can't cast soon and extra copies of expensive cards."""
     pl = g.players[p]
     ink = len(pl.inkwell)
-    bottom = [u for u in pl.hand if g.cr(u).d.cost > ink + 3]
+    # by default the ones too dear to cast soon; a policy may decide card by card
+    bottom = [u for u in list(pl.hand) if g.decide(p, "sleight_bottom", g.cr(u).d.cost > ink + 3, uid=u)]
     if not bottom:
         return      # "If you do": putting no cards on the bottom draws nothing (CR 6.1.5.1)
     for u in bottom:
@@ -33,7 +34,8 @@ def _sleight_of_hand(g, src, p, ctx):
 # ---------------------------------------------------------------- Belle - Snowfield Strategist
 def _winter_stockpile(g, src, p, ctx):
     for u in ctx.get("prev", []):
-        if g.cr(u).zone == "discard" and g.cr(u).owner == p:
+        # "you may": inked by default, a policy may leave the card in the discard
+        if g.cr(u).zone == "discard" and g.cr(u).owner == p and g.decide(p, "winter_stockpile", True, uid=u):
             g.move(u, "inkwell")
             g.c(u).exerted = True
 

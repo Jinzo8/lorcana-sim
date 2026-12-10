@@ -294,7 +294,8 @@ def _thats_enough(g, s, p, ctx):
 def _i_can_take_it(g, s, p, ctx):
     opts = [u for u in g.chars(p) if u != s and g.cr(u).damage]
     if opts:
-        t = max(opts, key=lambda u: char_val(g, u))
+        # by default from her most valuable damaged ally; a policy may pick another
+        t = g.prefer(p, "luisa_from", opts, max(opts, key=lambda u: char_val(g, u)))
         g.c(t).damage -= 1
         g.put_damage(s, 1)
     if g.cr(s).damage >= 3:

@@ -303,3 +303,97 @@ fn thunderbolt_gives_deities_challenger() {
     assert_eq!(g.c(mine).tmp.get("challenger"), 0, "not a Deity");
     assert_eq!(g.c(theirs).tmp.get("challenger"), 0, "not mine");
 }
+
+/// `First`, but answers the sim's fixed-rule choices its own way: `no` kinds get the opposite yes/no, and a
+/// `prefer` gets an option other than the default.
+struct Contrary;
+impl Policy for Contrary {
+    fn mulligan(&mut self, _g: &Game, _p: u8, _hand: &[Uid]) -> Vec<Uid> {
+        vec![]
+    }
+    fn choose_action(&mut self, _g: &Game, _p: u8, _actions: &[Action]) -> usize {
+        0
+    }
+    fn choose(&mut self, _g: &Game, _p: u8, _kind: &'static str, options: &[Choice], _info: &AskInfo) -> Option<usize> {
+        (!options.is_empty()).then_some(0)
+    }
+    fn decide(&mut self, _g: &Game, _p: u8, _kind: &'static str, default: bool, _uid: Option<Uid>) -> bool {
+        !default
+    }
+    fn prefer(&mut self, _g: &Game, _p: u8, _kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        *options.iter().find(|&&u| u != default).unwrap_or(&default)
+    }
+}
+
+/// Choices the sim used to make by a fixed rule now pass through the policy (Policy::decide / Policy::prefer):
+/// the default answer is the old rule, and a policy may answer differently.
+#[test]
+fn fixed_rule_choices_reach_the_policy() {
+    const BELLE: &str = "11-158"; // Snowfield Strategist: may ink a banished character of yours
+    const PALS: &str = "13-59"; // Aladdin & Genie: SLEIGHT OF HAND
+    const LUISA: &str = "12-60"; // Confident Climber: I CAN TAKE IT
+    for contrary in [false, true] {
+        let mut g = table(&[BELLE, PALS, LUISA, MILO]);
+        if contrary {
+            g.policies[0] = Some(Box::new(Contrary));
+        }
+        // Belle: inks the banished character by default, may leave it
+        put(&mut g, 0, BELLE, Zone::Play);
+        let thomas = put(&mut g, 0, THOMAS, Zone::Play);
+        g.banish(thomas).unwrap();
+        assert_eq!(g.c(thomas).zone, if contrary { Zone::Discard } else { Zone::Inkwell });
+
+        // Sleight of Hand: by default keeps cheap cards (no draw); told to bottom them, draws that many plus 1
+        let pals = put(&mut g, 0, PALS, Zone::Hand);
+        put(&mut g, 0, THOMAS, Zone::Hand);
+        put(&mut g, 0, THOMAS, Zone::Hand);
+        ink(&mut g, 0, 6);
+        g.do_action(&Action::Play(pals)).unwrap();
+        assert_eq!(g.pl(0).hand.len(), if contrary { 3 } else { 2 });
+
+        // Luisa: takes 1 damage from her most valuable damaged ally by default, or from the one the policy names
+        let luisa = put(&mut g, 0, LUISA, Zone::Play);
+        let a = put(&mut g, 0, THOMAS, Zone::Play);
+        let b = put(&mut g, 0, MILO, Zone::Play);
+        g.cm(a).damage = 1;
+        g.cm(b).damage = 1;
+        let act = g
+            .legal_actions()
+            .into_iter()
+            .find(|x| matches!(x, Action::Ability(u, ..) | Action::GenAbility(u, ..) if *u == luisa))
+            .expect("I CAN TAKE IT is on offer");
+        g.do_action(&act).unwrap();
+        assert_eq!(g.c(luisa).damage, 1);
+        let from_default = if g.c(a).damage == 0 { a } else { b };
+        if !contrary {
+            assert_eq!(from_default, b, "Milo is worth more than Thomas");
+        } else {
+            assert_eq!(from_default, a, "the policy picked the other one");
+        }
+    }
+}
+
+/// Wasabi's TWIN BLADES says "another chosen character", with no "may": when the opponent has no other character
+/// to choose, one of ours takes the damage.
+#[test]
+fn twin_blades_must_hit_someone() {
+    const WASABI: &str = "14-125"; // Called into Battle 4/5
+    let mut g = table(&[WASABI]);
+    let wasabi = put(&mut g, 0, WASABI, Zone::Play);
+    let mine = put(&mut g, 0, THOMAS, Zone::Play);
+    let theirs = put(&mut g, 1, THOMAS, Zone::Play);
+    g.cm(theirs).exerted = true;
+    let n = ab::strength(&g, wasabi, true);
+    g.do_action(&Action::Challenge(wasabi, theirs)).unwrap();
+    assert_eq!(g.c(theirs).zone, Zone::Discard);
+    assert_eq!(g.c(wasabi).damage, n, "Wasabi survives it (5 willpower), Thomas (4) would not");
+    assert_eq!(g.c(mine).damage, 0);
+    // with a second opposing character it goes there, as before
+    let mut g = table(&[WASABI]);
+    let wasabi = put(&mut g, 0, WASABI, Zone::Play);
+    let theirs = put(&mut g, 1, THOMAS, Zone::Play);
+    let other = put(&mut g, 1, THOMAS, Zone::Play);
+    g.cm(theirs).exerted = true;
+    g.do_action(&Action::Challenge(wasabi, theirs)).unwrap();
+    assert_eq!((g.c(wasabi).damage, g.c(other).zone), (0, Zone::Discard));
+}

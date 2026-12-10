@@ -133,3 +133,34 @@ def test_hand_written_cards_match_the_printed_data():
             want[kw] = any(a == kw or a.startswith(kw + " ") or a.startswith(kw + " /") for a in lines)
         wrong += [(cid, d.full_name, k, getattr(d, k), v) for k, v in want.items() if getattr(d, k) != v]
     assert checked >= 60 and not wrong, wrong
+
+
+def test_fixed_rule_choices_reach_the_policy():
+    """Belle's "you may" and Luisa's source pass through Game.decide / Game.prefer: the default is the old fixed
+    rule, a policy with decide()/prefer() may answer differently."""
+    belle, luisa = "11-158", "12-60"
+    for contrary in (False, True):
+        g = make_game(p0_play=[belle, THOMAS, luisa, THOMAS, MILO])
+        if contrary:
+            g.policies[0].decide = lambda g, p, kind, default, info: not default
+            g.policies[0].prefer = lambda g, p, kind, opts, default: next(u for u in opts if u != default)
+        thomas = find(g, 0, THOMAS)
+        g.banish(thomas)
+        assert g.c(thomas).zone == ("discard" if contrary else "inkwell")
+        a, b = find(g, 0, THOMAS), find(g, 0, MILO)
+        g.c(a).damage = g.c(b).damage = 1
+        lu = find(g, 0, luisa)
+        act = next(x for x in g.legal_actions() if x[0] in ("ability", "gen_ability") and x[1] == lu)
+        g.do(act)
+        assert g.c(lu).damage == 1
+        assert (g.c(a).damage, g.c(b).damage) == ((0, 1) if contrary else (1, 0))
+
+
+def test_twin_blades_must_hit_someone():
+    wasabi = "14-125"     # Called into Battle 4/5: "deal damage ... to another chosen character", no "may"
+    g = make_game(p0_play=[wasabi, THOMAS], p1_play=[THOMAS])
+    w, mine, theirs = find(g, 0, wasabi), find(g, 0, THOMAS), find(g, 1, THOMAS)
+    g.c(theirs).exerted = True
+    n = g.strength(w, challenging=True)
+    g.do(("challenge", w, theirs))
+    assert g.c(theirs).zone == "discard" and g.c(w).damage == n and g.c(mine).damage == 0

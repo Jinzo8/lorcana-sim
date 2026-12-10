@@ -340,6 +340,19 @@ impl Game {
         r
     }
 
+    /// A pick among `options` the sim makes by a fixed rule (default); a policy may answer it instead. An answer
+    /// that is not one of the options is ignored.
+    pub fn prefer(&mut self, p: u8, kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        let mut pol = self.policies[p as usize].take().expect("policy is busy");
+        let r = pol.prefer(self, p, kind, options, default);
+        self.policies[p as usize] = Some(pol);
+        if options.contains(&r) {
+            r
+        } else {
+            default
+        }
+    }
+
     pub fn chars(&self, p: u8) -> Vec<Uid> {
         self.pl(p)
             .play

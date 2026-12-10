@@ -389,7 +389,9 @@ fn thats_enough(g: &mut Game, _s: Uid, p: u8, c: &mut Ctx) -> Res {
 fn i_can_take_it(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != s && g.c(u).damage != 0).collect();
     if !opts.is_empty() {
-        let t = max_by(&opts, |u| char_val(g, u)).unwrap();
+        // by default from her most valuable damaged ally; a policy may pick another
+        let dflt = max_by(&opts, |u| char_val(g, u)).unwrap();
+        let t = g.prefer(p, "luisa_from", &opts, dflt);
         g.cm(t).damage -= 1;
         g.put_damage(s, 1);
     }
