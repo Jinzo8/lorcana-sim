@@ -1,0 +1,1022 @@
+//! ai.GreedyPolicy: one-step scoring of a move on a copy of the game, the ink choice, and the rules for choices
+//! inside effects (targets, "you may", modes), with the default features
+//! (DEFAULT_ON: ink_far, choice_v2, combo14, ink_v2, keep_play) and weights (eval.rs).
+//!
+//! Python's copies of the game hand the policy itself to the copy (`h.policies = [self, _QuickPolicy()]`) and
+//! flip `self.simulating` while it runs. Here the copy gets a `SimPolicy` carrying the same flags, which is the
+//! same thing: inside a copy the policy is only asked about effect choices, which read nothing else.
+
+use std::collections::VecDeque;
+
+use super::eval::{self, char_value, char_value_static, evaluate};
+use super::nets;
+use crate::abilities as ab;
+use crate::cards::{CardDef, CardType};
+use crate::custom::kit;
+use crate::game::{Action, Game};
+use crate::generic::{self as gn, Ctx};
+use crate::policy::{AskInfo, Choice, Modes, Policy};
+use crate::state::{Uid, Zone};
+
+pub const MMS: &str = "10-97";
+pub const WITHER: &str = "13-101";
+pub const CIRCLE: &str = "9-26";
+pub const PHILLIP: &str = "9-73";
+pub const CHART_TOPPER: &str = "9-77";
+pub const RETRO_DEVICE: &str = "11-100";
+/// cards whose effect banishes a chosen character with 5+ strength
+pub const STRENGTH_REMOVAL: [&str; 3] = ["13-15", "14-206", "2-31"];
+pub const STRENGTH_REMOVAL_MIN: i32 = 5;
+
+fn d(g: &Game, u: Uid) -> &'static CardDef {
+    g.c(u).d
+}
+
+fn str_removal(id: &str) -> bool {
+    STRENGTH_REMOVAL.contains(&id)
+}
+
+/// Index of the End action (Python's stand-in policies answer ("end",)).
+pub fn end_index(actions: &[Action]) -> usize {
+    actions.iter().position(|a| matches!(a, Action::End)).unwrap_or(actions.len() - 1)
+}
+
+// ---------------------------------------------------------------- set 14 combos (ai.combo14_payoff)
+const AFTER_CHAR: &[&str] = &["Judy Hopps - Always Vigilant", "Judy Hopps - Day Camp Instructor", "Clawhauser - Safety Officer",
+    "Nick Wilde - Toy Drive Officer"];
+const RAGING_FIRE: &str = "Strength of a Raging Fire";
+const PINGERS: &[&str] = &["Don Karnage - Debonair Pirate", "Berlioz - Tiny Rascal", "Pirate Plane", "Malicious, Mean, and Scary",
+    "Horace - Clumsy Clod"];
+const DAMAGED_PAYOFF: &[&str] = &["Prince Phillip - Vanquisher of Foes", "To Wither a Flower", "Horace - Clumsy Clod", "Air Drop",
+    "Mim's Malice", "Shere Khan - Fearsome Tiger"];
+const FINISHERS: &[&str] = &["Air Drop", "Horace - Clumsy Clod", "Berlioz - Tiny Rascal", "Pirate Plane", "Mim's Malice",
+    "Jousting Match", "Angel - Experiment 624"];
+const REDUCERS: &[&str] = &["Pluto - Friendly Pooch", "Grandmother Willow - Ancient Advisor", "Aurora - Holding Court"];
+const DROP_MAKERS: &[&str] = &["Shere Khan - Opportunistic Tycoon", "Merlin - Ink Drop Tinkerer", "Baymax - Lab Assistant",
+    "Fred - Awesome Boss", "Meilin Lee - Ecstatic Fan", "Mickey Mouse - Best in Town"];
+const DROP_PAYOFF: &[&str] = &["Jousting Match", "Wasabi - Future Thinker", "Madam Mim - Resourceful Trickster",
+    "Madam Mim - Bauble Chaser", "Sir Kay - Determined to Win", "Wasabi - Called into Battle"];
+const MILLERS: &[&str] = &["Rivera Family Photo", "Héctor Rivera - Street Musician", "Though I Have to Say Goodbye"];
+const DISCARD10: &[&str] = &["Dante - Loyal Alebrije", "Dante - Strange and Endearing", "Pepita - Imelda's Right Hand",
+    "Everyone Knows Juanita", "Rivera Family Photo"];
+const SONG_PAYOFF: &[&str] = &["Aurora - Delightful Musician"];
+const SONG_SINGERS: &[&str] = &["Miguel Rivera - Street Musician", "Héctor Rivera - Gone to Pieces", "Powerline - Megastar",
+    "Meilin Lee - Ecstatic Fan"];
+const GARGOYLE_ENABLERS: &[&str] = &["Demona - Imperious Spellcaster", "Goliath - Transformed Warrior",
+    "Demona - Scourge of the Wyvern Clan", "Shere Khan - Khan Industries CEO"];
+
+/// ai._act_name: full name of the card an action uses (played, sung, shifted, activated, questing, challenging)
+fn act_name(g: &Game, a: &Action) -> Option<String> {
+    match a {
+        Action::Play(u) | Action::Sing(u, _) | Action::Shift(u, ..) | Action::Ability(u, ..) | Action::GenAbility(u, _)
+        | Action::Quest(u) | Action::Challenge(u, _) => Some(d(g, *u).full_name()),
+        _ => None,
+    }
+}
+
+#[derive(Clone, Copy)]
+enum PayTest {
+    Is(&'static [&'static str]),
+    IsOne(&'static str),
+    Pinger,
+    KarnageShift,
+    Reducer,
+    SongSinger,
+    ChartTopper,
+    Discard10,
+    ChallengeOrQuest,
+}
+
+fn in_set(set: &[&str], name: &Option<String>) -> bool {
+    name.as_deref().is_some_and(|n| set.contains(&n))
+}
+
+impl PayTest {
+    fn check(&self, h: &Game, b: &Action) -> bool {
+        let name = act_name(h, b);
+        let k = b.kind();
+        let play_like = matches!(k, "play" | "shift" | "sing");
+        match self {
+            PayTest::Is(set) => in_set(set, &name) && play_like,
+            PayTest::IsOne(n) => name.as_deref() == Some(*n) && play_like,
+            PayTest::Pinger => (in_set(DAMAGED_PAYOFF, &name) && k != "challenge") || k == "challenge",
+            PayTest::KarnageShift => k == "shift" && name.as_deref() == Some("Don Karnage - Debonair Pirate"),
+            PayTest::Reducer => {
+                matches!(k, "play" | "shift") && {
+                    let dd = d(h, nets::act_card(b).unwrap());
+                    dd.is_char() && dd.cost >= 2
+                }
+            }
+            PayTest::SongSinger => matches!(k, "quest" | "sing") || in_set(DROP_PAYOFF, &name),
+            PayTest::ChartTopper => k == "quest" && name.as_deref() == Some("Max Goof - Chart Topper"),
+            PayTest::Discard10 => in_set(DISCARD10, &name),
+            PayTest::ChallengeOrQuest => matches!(k, "challenge" | "quest"),
+        }
+    }
+}
+
+/// ai.combo14_payoff: the payoff tests for a set 14 combo set-up, or None.
+fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
+    let name = act_name(g, a)?;
+    let pl = g.pl(p);
+    let u = nets::act_card(a).unwrap();
+    let dd = d(g, u);
+    let hand: Vec<String> = pl.hand.iter().filter(|&&x| x != u).map(|&x| d(g, x).full_name()).collect();
+    let board: Vec<String> = pl.play.iter().map(|&x| d(g, x).full_name()).collect();
+    let any = |v: &[String], set: &[&str]| v.iter().any(|n| set.contains(&n.as_str()));
+    let is_play = matches!(a, Action::Play(_) | Action::Shift(..));
+    let n = name.as_str();
+    let mut tests = vec![];
+    if is_play && dd.is_char() && !AFTER_CHAR.contains(&n) && pl.chars_played == 0 && any(&hand, AFTER_CHAR) {
+        tests.push(PayTest::Is(AFTER_CHAR));
+    }
+    if is_play && dd.is_char() && hand.iter().any(|x| x == RAGING_FIRE) {
+        tests.push(PayTest::IsOne(RAGING_FIRE));
+    }
+    if (is_play && PINGERS.contains(&n)) || (matches!(a, Action::Sing(..)) && PINGERS.contains(&n)) {
+        tests.push(PayTest::Pinger);
+    }
+    if matches!(a, Action::Challenge(..)) && any(&hand, FINISHERS) {
+        tests.push(PayTest::Is(FINISHERS));
+    }
+    if is_play && n == "Don Karnage - Khan's Courier" && hand.iter().any(|x| x == "Don Karnage - Debonair Pirate") {
+        tests.push(PayTest::KarnageShift);
+    }
+    if REDUCERS.contains(&n) && (matches!(a, Action::Ability(..) | Action::GenAbility(..) | Action::Quest(_)) || is_play) {
+        tests.push(PayTest::Reducer);
+    }
+    if dd.song && (matches!(a, Action::Sing(..)) || is_play) {
+        if dd.cost <= 3 && any(&hand, SONG_PAYOFF) {
+            tests.push(PayTest::Is(SONG_PAYOFF));
+        }
+        if any(&board, SONG_SINGERS) {
+            tests.push(PayTest::SongSinger);
+        }
+    }
+    if is_play && n == "Max Goof - Karaoke Star" && board.iter().any(|x| x == "Max Goof - Chart Topper") {
+        tests.push(PayTest::ChartTopper);
+    }
+    if DROP_MAKERS.contains(&n) && is_play && any(&hand, DROP_PAYOFF) {
+        tests.push(PayTest::Is(DROP_PAYOFF));
+    }
+    if MILLERS.contains(&n) && pl.discard.len() >= 6 && (any(&hand, DISCARD10) || any(&board, DISCARD10)) {
+        tests.push(PayTest::Discard10);
+    }
+    if GARGOYLE_ENABLERS.contains(&n) {
+        tests.push(PayTest::ChallengeOrQuest);
+    }
+    if tests.is_empty() {
+        None
+    } else {
+        Some(tests)
+    }
+}
+
+// ---------------------------------------------------------------- keep values (ink and discard choices)
+const KEY_CARDS: &[(&str, f64)] = &[
+    ("9-26", 5.0), ("10-97", 3.5), ("13-101", 2.0), ("9-73", 2.5), ("10-197", 2.0), ("2-201", 1.5), ("9-P3-8", 1.5),
+    ("2-31", 1.5), ("13-15", 1.0), ("14-206", 1.0), ("14-88", 2.0), ("14-94", 1.0),
+];
+const COMBO_PARTNERS: &[(&str, &[&str])] = &[
+    (CIRCLE, &[PHILLIP, "12-82", "11-122", "12-125"]),
+    (PHILLIP, &[MMS, WITHER, CIRCLE, "14-88"]),
+    (MMS, &[PHILLIP, WITHER, "12-125"]),
+    (WITHER, &[MMS, "14-88"]),
+    ("14-88", &[PHILLIP, WITHER]),
+    ("11-100", &["11-122", "12-125", "12-82", PHILLIP]),
+    ("12-125", &["11-100", "11-122"]),
+    ("11-122", &["11-100", "12-125"]),
+    (CHART_TOPPER, &[MMS, WITHER, "11-94", "14-96", "12-95"]),
+];
+
+/// ai.ink_card_value(d)
+fn ink_card_value(dd: &CardDef) -> f64 {
+    if dd.is_char() {
+        return char_value_static(dd);
+    }
+    1.6 + 1.0 * dd.cost as f64
+}
+
+/// ai.combo_keep_bonus
+fn combo_keep_bonus(g: &Game, p: u8, u: Uid, hand: &[Uid]) -> f64 {
+    let dd = d(g, u);
+    let mut base = KEY_CARDS.iter().find(|x| x.0 == dd.id).map(|x| x.1).unwrap_or(0.0);
+    let partners = COMBO_PARTNERS.iter().find(|x| x.0 == dd.id).map(|x| x.1);
+    if base == 0.0 && partners.is_none() {
+        return 0.0;
+    }
+    if let Some(parts) = partners {
+        if base == 0.0 {
+            base = 2.0;
+        }
+        let seen = hand.iter().filter(|&&x| x != u).chain(g.pl(p).play.iter()).any(|&x| parts.contains(&d(g, x).id));
+        base *= if seen { 1.0 } else { 0.5 };
+    }
+    let dup = hand.iter().filter(|&&x| d(g, x).id == dd.id).count() as i32;
+    base * if dup <= 1 { 1.0 } else { 1.0 / (2 * dup - 1) as f64 }
+}
+
+/// GreedyPolicy.keep_values(g, p, hand, ink_now, v2): how much we want to keep each card (lowest = ink / discard).
+pub struct KeepValues<'a> {
+    g: &'a Game,
+    p: u8,
+    hand: Vec<Uid>,
+    ink_now: i32,
+    v2: bool,
+    needed: Vec<Uid>,
+}
+
+pub fn keep_values<'a>(g: &'a Game, p: u8, hand: &[Uid], ink_now: i32, v2: bool) -> KeepValues<'a> {
+    let mut needed: Vec<Uid> = vec![];
+    for t in 1..=4 {
+        let level = ink_now + t;
+        let cands: Vec<Uid> = hand
+            .iter()
+            .copied()
+            .filter(|&u| !needed.contains(&u) && (d(g, u).cost == level || d(g, u).shift.is_some_and(|s| s != 0 && s == level)))
+            .collect();
+        if let Some(b) = kit::max_by(&cands, |u| char_value_static(d(g, u))) {
+            needed.push(b);
+        }
+    }
+    // keep_play
+    if !needed.iter().any(|&u| d(g, u).cost <= ink_now + 1) {
+        let now: Vec<Uid> = hand
+            .iter()
+            .copied()
+            .filter(|&u| !needed.contains(&u) && d(g, u).is_char() && d(g, u).cost <= ink_now + 1)
+            .collect();
+        if !now.is_empty() && hand.len() >= 2 {
+            needed.push(kit::max_by(&now, |u| (d(g, u).cost, char_value_static(d(g, u)))).unwrap());
+        }
+    }
+    KeepValues { g, p, hand: hand.to_vec(), ink_now, v2, needed }
+}
+
+impl KeepValues<'_> {
+    fn base(&self, u: Uid) -> f64 {
+        let g = self.g;
+        let dd = d(g, u);
+        let mut v = if self.v2 { ink_card_value(dd) } else { char_value_static(dd) };
+        if self.v2 {
+            v += combo_keep_bonus(g, self.p, u, &self.hand) * 1.0;
+        }
+        if self.needed.contains(&u) {
+            v += 4.0;
+        }
+        if dd.evasive || dd.bodyguard {
+            v += 1.0;
+        }
+        // ink_far
+        let ink_after = self.ink_now + 1;
+        if !(dd.song && (dd.cost <= 4 || (self.v2 && dd.sing_together.is_some_and(|x| x != 0)))) {
+            v -= 0.8 * (6.min((dd.cost - ink_after - 1).max(0))) as f64;
+        }
+        let dup = self.hand.iter().filter(|&&h| d(g, h).id == dd.id).count() as i32;
+        v -= 0.6 * (dup - 1) as f64;
+        v
+    }
+
+    /// the keep value of card u (with the human ink model, weight human_ink)
+    pub fn get(&self, u: Uid) -> f64 {
+        let dd = d(self.g, u);
+        let copies = self.hand.iter().filter(|&&h| d(self.g, h).id == dd.id).count() as i32;
+        self.base(u) - eval::HUMAN_INK * nets::ink_score(dd.id, dd.cost, copies, self.ink_now)
+    }
+}
+
+// ---------------------------------------------------------------- the policy
+#[derive(Clone, Debug)]
+pub struct SupportPlan {
+    pub turn: i32,
+    pub p: u8,
+    pub target: Uid,
+    pub line: VecDeque<Action>,
+}
+
+/// GreedyPolicy's state: the simulating flags (and the committed Support line of the real player).
+#[derive(Clone, Debug, Default)]
+pub struct Greedy {
+    pub simulating: bool,
+    pub simulating_support: bool,
+    pub support_plan: Option<SupportPlan>,
+}
+
+/// What a choice picked, before it becomes an index into the options.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Pick {
+    None,
+    Card(Uid),
+    Bool(bool),
+    Int(i32),
+}
+
+fn to_index(options: &[Choice], pick: Pick) -> Option<usize> {
+    let c = match pick {
+        Pick::None => return None,
+        Pick::Card(u) => Choice::Card(u),
+        Pick::Bool(b) => Choice::Bool(b),
+        Pick::Int(i) => Choice::Int(i),
+    };
+    options.iter().position(|o| *o == c)
+}
+
+fn card_pick(u: Option<Uid>) -> Pick {
+    u.map(Pick::Card).unwrap_or(Pick::None)
+}
+
+/// A copy of the game's stand-in policy: GreedyPolicy's effect choices with these flags, never asked to act.
+pub struct SimPolicy(pub Greedy);
+
+impl Policy for SimPolicy {
+    fn mulligan(&mut self, _g: &Game, _p: u8, _hand: &[Uid]) -> Vec<Uid> {
+        vec![]
+    }
+    fn choose_action(&mut self, _g: &Game, _p: u8, actions: &[Action]) -> usize {
+        end_index(actions)
+    }
+    fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        self.0.choose(g, p, kind, options, info)
+    }
+}
+
+/// _QuickPolicy(): default greedy choices, not simulating
+pub fn quick() -> Box<dyn Policy> {
+    Box::new(SimPolicy(Greedy::default()))
+}
+
+fn quick_sim() -> Box<dyn Policy> {
+    Box::new(SimPolicy(Greedy { simulating: true, ..Default::default() }))
+}
+
+impl Greedy {
+    /// [self (simulating) if q == p else _QuickPolicy() for q in range(2)]
+    pub fn sim_pols(&self, p: u8, support: bool) -> [Box<dyn Policy>; 2] {
+        let me: Box<dyn Policy> =
+            Box::new(SimPolicy(Greedy { simulating: true, simulating_support: support, support_plan: None }));
+        if p == 0 {
+            [me, quick()]
+        } else {
+            [quick(), me]
+        }
+    }
+
+    fn sim_copy(&self, g: &Game, p: u8) -> Game {
+        g.clone_with(self.sim_pols(p, self.simulating_support))
+    }
+
+    /// GreedyPolicy._score_single
+    pub fn score_single(&self, g: &Game, p: u8, a: &Action) -> f64 {
+        let mut h = self.sim_copy(g, p);
+        let _ = h.do_action(a);
+        evaluate(&h, p)
+    }
+
+    /// GreedyPolicy._score_combo with a set 14 payoff test
+    fn score_combo(&self, g: &Game, p: u8, a: &Action, pay: &[PayTest]) -> f64 {
+        let mut h = self.sim_copy(g, p);
+        if h.do_action(a).is_err() {
+            return evaluate(&h, p);
+        }
+        let mut best = -1e18f64;
+        for b in h.legal_actions() {
+            if !pay.iter().any(|t| t.check(&h, &b)) {
+                continue;
+            }
+            let mut k = self.sim_copy(&h, p);
+            let _ = k.do_action(&b);
+            let v = evaluate(&k, p);
+            if v > best {
+                best = v;
+            }
+        }
+        best
+    }
+
+    /// GreedyPolicy.score_action
+    pub fn score_action(&self, g: &Game, p: u8, a: &Action) -> f64 {
+        let mut sc = self.score_single(g, p, a);
+        if let Some(pay) = combo14_payoff(g, p, a) {
+            let c = self.score_combo(g, p, a, &pay);
+            if c > sc {
+                sc = c;
+            }
+        }
+        sc
+    }
+
+    /// GreedyPolicy.ink_stop
+    pub fn ink_stop(&self, g: &Game, p: u8) -> bool {
+        let hand = &g.pl(p).hand;
+        let ink_now = g.pl(p).inkwell.len() as i32;
+        let max_cost = hand.iter().map(|&u| d(g, u).cost).max().unwrap_or(0);
+        let stop_early = ink_now >= 5 && max_cost <= ink_now && hand.len() <= 3;
+        let mut cap = 7;
+        if eval::INK_BIG {
+            let big: Vec<i32> = hand.iter().map(|&u| d(g, u)).filter(|dd| !dd.song && dd.cost > ink_now).map(|dd| dd.cost).collect();
+            if !big.is_empty() && hand.len() >= 2 {
+                cap = cap.max((*big.iter().max().unwrap()).min(9));
+            }
+        }
+        ink_now >= cap || stop_early
+    }
+
+    /// The card to ink, by keep value (GreedyPolicy.choose_ink after its "stop inking" checks), as an index
+    /// into `inks`.
+    pub fn ink_pick(&self, g: &Game, p: u8, inks: &[Action]) -> usize {
+        let hand = g.pl(p).hand.clone();
+        let ink_now = g.pl(p).inkwell.len() as i32;
+        let kv = keep_values(g, p, &hand, ink_now, true);
+        let ink_uid = |a: &Action| nets::act_card(a).unwrap();
+        let mut extra = vec![0.0f64; inks.len()];
+        let use_extra = eval::INK_VNET != 0.0 && !self.simulating;
+        if use_extra && inks.len() > 1 {
+            let net = nets::ink_vnet();
+            let z0 = net.logit(g, p);
+            for (i, a) in inks.iter().enumerate() {
+                let mut h = g.clone_with([quick(), quick()]);
+                let _ = h.move_to(ink_uid(a), Zone::Inkwell);
+                extra[i] = 0.0 + eval::INK_VNET * 10.0 * (z0 - net.logit(&h, p));
+            }
+        }
+        let idx: Vec<usize> = (0..inks.len()).collect();
+        if use_extra {
+            kit::min_by(&idx, |i| kv.get(ink_uid(&inks[i])) + extra[i]).unwrap()
+        } else {
+            kit::min_by(&idx, |i| kv.get(ink_uid(&inks[i]))).unwrap()
+        }
+    }
+
+    // ---- choices inside effects
+    pub fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        let pick = self.choose_pick(g, p, kind, options, info);
+        to_index(options, pick)
+    }
+
+    fn cards(options: &[Choice]) -> Vec<Uid> {
+        options.iter().filter_map(|c| if let Choice::Card(u) = c { Some(*u) } else { None }).collect()
+    }
+
+    /// GreedyPolicy._choose
+    pub fn choose_pick(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Pick {
+        let o = Game::opp(p);
+        let may = info.may;
+        let opts = Self::cards(options);
+        let cv = |u: Uid| char_value(g, u, 0.0);
+        match kind {
+            "may_draw" | "may_ink_top" => return Pick::Bool(true),
+            "bodyguard_exert" | "enter_exerted" => {
+                let u = info.uid.unwrap();
+                return Pick::Bool(!eval::threatened_ex(g, u, None, None, false, true));
+            }
+            "may_take_revealed" => return Pick::Bool(true),
+            "debuff_strength" => {
+                return card_pick(kit::max_by(&opts, |u| (!g.c(u).exerted, ab::strength(g, u, false))));
+            }
+            "banish" => {
+                let theirs: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == o).collect();
+                if !theirs.is_empty() {
+                    return card_pick(kit::max_by(&theirs, cv));
+                }
+                return if may { Pick::None } else { card_pick(kit::min_by(&opts, cv)) };
+            }
+            "damage" => {
+                let amt = info.amount.unwrap_or(0);
+                let theirs: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == o).collect();
+                if !theirs.is_empty() {
+                    let kills: Vec<Uid> = theirs
+                        .iter()
+                        .copied()
+                        .filter(|&u| amt - ab::resist(g, u) >= ab::willpower(g, u) - g.c(u).damage)
+                        .collect();
+                    let pool = if kills.is_empty() { theirs } else { kills };
+                    return card_pick(kit::max_by(&pool, cv));
+                }
+                return card_pick(kit::max_by(&opts, |u| ab::willpower(g, u) - g.c(u).damage));
+            }
+            "heal" => {
+                let mine: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == p).collect();
+                if !mine.is_empty() {
+                    return card_pick(kit::max_by(&mine, |u| g.c(u).damage));
+                }
+                return card_pick(kit::min_by(&opts, |u| g.c(u).damage));
+            }
+            "discard_from_opponent" => return card_pick(kit::max_by(&opts, |u| d(g, u).cost)),
+            "dino_banish" => {
+                let pairs: Vec<(Uid, Uid)> =
+                    info.pairs.unwrap_or(&[]).iter().copied().filter(|x| opts.contains(&x.0)).collect();
+                if !pairs.is_empty() {
+                    let best = kit::max_by(&pairs, |x| (char_value_static(d(g, x.1)) - cv(x.0), d(g, x.1).cost)).unwrap();
+                    return Pick::Card(best.0);
+                }
+                return card_pick(kit::min_by(&opts, cv));
+            }
+            "dino_play" => return card_pick(kit::max_by(&opts, |u| (char_value_static(d(g, u)), d(g, u).cost))),
+            "cauldron" => {
+                let theirs: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == o).collect();
+                if theirs.is_empty() {
+                    return Pick::None;
+                }
+                let chars: Vec<Uid> = theirs.iter().copied().filter(|&u| d(g, u).is_char()).collect();
+                let pool = if chars.is_empty() { theirs } else { chars };
+                return card_pick(kit::max_by(&pool, |u| d(g, u).cost));
+            }
+            "discard_own" => {
+                // choice_v2
+                let hand = g.pl(p).hand.clone();
+                let kv = keep_values(g, p, &hand, g.pl(p).inkwell.len() as i32, true);
+                let circle = hand.iter().any(|&u| d(g, u).id == CIRCLE);
+                let disc_val = |u: Uid| {
+                    let dd = d(g, u);
+                    let mut v = kv.get(u);
+                    if circle && dd.is_char() && dd.cost >= 7 && dd.id != CIRCLE {
+                        v -= 8.0;
+                    }
+                    v
+                };
+                return card_pick(kit::min_by(&opts, disc_val));
+            }
+            "keep_card" => return card_pick(kit::max_by(&opts, |u| d(g, u).cost)),
+            "return_to_hand" | "look_take" => {
+                let ink = g.pl(p).inkwell.len() as i32;
+                let val = |u: Uid| {
+                    let dd = d(g, u);
+                    dd.cost + dd.lore * 2 - if dd.cost > ink + 2 { 3 } else { 0 }
+                };
+                return card_pick(kit::max_by(&opts, val));
+            }
+            "support" => {
+                let amount = info.amount.unwrap_or(0);
+                if let Some(t) = self.support_for_removal(g, p, &opts, amount) {
+                    return Pick::Card(t);
+                }
+                for &u in &opts {
+                    if g.c(u).owner != p {
+                        continue;
+                    }
+                    let c = g.c(u);
+                    if c.exerted || !g.can_challenge_now(u) || c.d.cant_challenge {
+                        continue;
+                    }
+                    for t in g.challenge_targets(u) {
+                        let need = ab::willpower(g, t) - g.c(t).damage + ab::resist(g, t);
+                        let have = ab::strength(g, u, true);
+                        if have < need && need <= have + amount {
+                            return Pick::Card(u);
+                        }
+                    }
+                }
+                return Pick::None;
+            }
+            "discard_song_draw2" => return card_pick(kit::min_by(&opts, |u| d(g, u).cost)),
+            "return_song" => {
+                let opp_chars = g.chars(o);
+                let song_val = |u: Uid| {
+                    let dd = d(g, u);
+                    if dd.id == "10-97" {
+                        let weak = opp_chars.iter().filter(|&&x| ab::willpower(g, x) - g.c(x).damage <= 1).count() as i32;
+                        return (1 + 2 * weak) as f64 + 0.5 * opp_chars.len() as f64;
+                    }
+                    1.0 + 0.1 * dd.cost as f64
+                };
+                return card_pick(kit::max_by(&opts, song_val));
+            }
+            "play_from_discard" => {
+                if !self.simulating {
+                    return card_pick(sim_pick(g, p, &opts, |h, u| h.enter_play(u, None)));
+                }
+                return card_pick(kit::max_by(&opts, |u| char_value_static(d(g, u))));
+            }
+            "bounce" => {
+                let theirs: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == o).collect();
+                if theirs.is_empty() {
+                    return Pick::None;
+                }
+                let best =
+                    kit::max_by(&theirs, |u| cv(u) + 0.3 * d(g, u).cost as f64 + 0.5 * g.c(u).under.len() as f64).unwrap();
+                return if cv(best) + 0.3 * d(g, best).cost as f64 >= 3.0 { Pick::Card(best) } else { Pick::None };
+            }
+            "bounce_own" => {
+                let doomed = doomed_this_turn(g, p, &opts);
+                return card_pick(kit::max_by(&doomed, |u| cv(u) + 0.3 * d(g, u).cost as f64));
+            }
+            "shuffle_away" => {
+                let back: Vec<Uid> = g.pl(o).discard.iter().copied().filter(|&u| d(g, u).is_char()).collect();
+                let mut back_v = 0.0;
+                let mut first = true;
+                for &u in &back {
+                    let v = char_value_static(d(g, u));
+                    if first || v > back_v {
+                        back_v = v;
+                        first = false;
+                    }
+                }
+                let val = |u: Uid| cv(u) + 0.3 * d(g, u).cost as f64 + 0.5 * g.c(u).under.len() as f64;
+                let best = kit::max_by(&opts, val).unwrap();
+                return if val(best) > back_v + 1.0 { Pick::Card(best) } else { Pick::None };
+            }
+            "song_from_discard" => return card_pick(best_replayed_song(g, p, &opts)),
+            "pump_alien" => {
+                return card_pick(opts.iter().copied().find(|&u| !g.c(u).exerted));
+            }
+            _ => {}
+        }
+        self.choose_generic(g, p, kind, options, info)
+    }
+
+    /// GreedyPolicy._choose_generic: choices asked by abilities parsed from card text
+    fn choose_generic(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Pick {
+        let o = Game::opp(p);
+        let may = info.may;
+        if matches!(kind, "may_effect" | "may_pay" | "may_discard_for") {
+            return Pick::Bool(self.may_choice(g, p, kind, info));
+        }
+        if kind == "choose_mode" {
+            let mut best = options[0];
+            let mut best_v = -1e18f64;
+            for &opt in options {
+                let Choice::Int(i) = opt else { continue };
+                let mut h = self.sim_copy(g, p);
+                let src = info.src.unwrap();
+                let _ = match info.modes.expect("choose_mode without modes") {
+                    Modes::Generic(modes) => {
+                        let mut ctx = Ctx::default();
+                        gn::run_effects(&mut h, src, p, modes.at(i as usize), &mut ctx)
+                    }
+                    Modes::Snowman { worst } => {
+                        if i == 0 {
+                            kit::lore(&mut h, Game::opp(p), 3);
+                            Ok(())
+                        } else if h.c(worst).zone == Zone::Play {
+                            kit::to_bottom(&mut h, worst)
+                        } else {
+                            Ok(())
+                        }
+                    }
+                };
+                let v = evaluate(&h, p);
+                if v > best_v {
+                    best = opt;
+                    best_v = v;
+                }
+            }
+            return match best {
+                Choice::Int(i) => Pick::Int(i),
+                _ => Pick::None,
+            };
+        }
+        if options.is_empty() {
+            return Pick::None;
+        }
+        let opts = Self::cards(options);
+        let val = |u: Uid| {
+            if d(g, u).is_char() {
+                char_value(g, u, 0.0)
+            } else {
+                1.0 + 0.4 * d(g, u).cost as f64
+            }
+        };
+        match kind {
+            "debuff" | "banish_target" => {
+                let mut theirs: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == o).collect();
+                let cant = |w: &str| info.cant.is_some_and(|c| c.contains_str(w));
+                if !theirs.is_empty() && cant("ready") {
+                    let ex: Vec<Uid> = theirs.iter().copied().filter(|&u| g.c(u).exerted).collect();
+                    if !ex.is_empty() {
+                        theirs = ex;
+                    }
+                } else if !theirs.is_empty() && (info.exert || cant("quest") || cant("challenge") || cant("quest or challenge")) {
+                    let rd: Vec<Uid> = theirs.iter().copied().filter(|&u| !g.c(u).exerted).collect();
+                    if !rd.is_empty() {
+                        theirs = rd;
+                    }
+                }
+                if !theirs.is_empty() {
+                    return card_pick(kit::max_by(&theirs, val));
+                }
+                if may {
+                    Pick::None
+                } else {
+                    card_pick(kit::min_by(&opts, val))
+                }
+            }
+            "buff" => {
+                let mine: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == p).collect();
+                if !mine.is_empty() {
+                    let ready: Vec<Uid> = mine.iter().copied().filter(|&u| !g.c(u).exerted).collect();
+                    let pool = if ready.is_empty() { mine } else { ready };
+                    return card_pick(kit::max_by(&pool, val));
+                }
+                if may {
+                    Pick::None
+                } else {
+                    card_pick(kit::min_by(&opts, val))
+                }
+            }
+            "ready_target" => {
+                let mine: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == p && g.c(u).exerted).collect();
+                if !mine.is_empty() {
+                    return card_pick(kit::max_by(&mine, |u| ab::lore_value(g, u)));
+                }
+                if may {
+                    Pick::None
+                } else {
+                    from_choice(options[0])
+                }
+            }
+            "banish_own" | "exert_own" | "ink_own" => card_pick(kit::min_by(&opts, val)),
+            "scry_top" => {
+                let mut hand = g.pl(p).hand.clone();
+                hand.extend_from_slice(&opts);
+                let kv = keep_values(g, p, &hand, g.pl(p).inkwell.len() as i32, false);
+                card_pick(kit::max_by(&opts, |u| kv.get(u)))
+            }
+            "play_free" => card_pick(kit::max_by(&opts, |u| d(g, u).cost)),
+            "ink_from_hand" => {
+                let hand = g.pl(p).hand.clone();
+                let kv = keep_values(g, p, &hand, g.pl(p).inkwell.len() as i32, false);
+                card_pick(kit::min_by(&opts, |u| kv.get(u)))
+            }
+            _ => from_choice(options[0]),
+        }
+    }
+
+    /// GreedyPolicy._may_choice: try the optional effect (and its cost) on a copy; take it if the position is better.
+    fn may_choice(&mut self, g: &Game, p: u8, kind: &str, info: &AskInfo) -> bool {
+        let effects = info.effects.filter(|e| e.truthy());
+        if kind == "may_effect" {
+            if let Some(e) = effects {
+                if e.at(0).at(0).is_str("bounce") && e.at(0).at(1).get("side").is_str("own") {
+                    return !doomed_this_turn(g, p, &g.chars(p)).is_empty();
+                }
+            }
+        }
+        let amount = if kind == "may_pay" { info.amount.unwrap_or(0) } else { 0 };
+        let blocked = if amount != 0 { blocked_play_value(g, p, amount) } else { 0.0 };
+        let src = info.uid;
+        let (Some(effects), Some(src)) = (effects, src) else {
+            return blocked <= 0.0;
+        };
+        if self.simulating {
+            return blocked <= 0.0;
+        }
+        let trial = |me: &mut Greedy, yes: bool| -> f64 {
+            let mut h = me.sim_copy(g, p);
+            let prev = me.simulating;
+            me.simulating = true;
+            let r = (|| -> crate::Res {
+                if yes {
+                    if amount != 0 {
+                        h.pay_ink(p, amount)?;
+                    }
+                    if kind == "may_discard_for" {
+                        let hand = h.pl(p).hand.clone();
+                        let opts: Vec<Choice> = hand.iter().map(|&u| Choice::Card(u)).collect();
+                        let x = me.choose(&h, p, "discard_own", &opts, &AskInfo::default());
+                        let x = ab::py_or_first(x.map(|i| hand[i]), &hand);
+                        h.move_to(x, Zone::Discard)?;
+                    }
+                    let mut ctx = info.ctx.cloned().unwrap_or_default();
+                    gn::run_effects(&mut h, src, p, effects, &mut ctx)?;
+                }
+                h.state_check()
+            })();
+            let _ = r;
+            me.simulating = prev;
+            evaluate(&h, p)
+        };
+        let yes = trial(self, true);
+        let no = trial(self, false);
+        yes - blocked >= no
+    }
+
+    /// GreedyPolicy._support_for_removal
+    fn support_for_removal(&mut self, g: &Game, p: u8, options: &[Uid], amount: i32) -> Option<Uid> {
+        if self.simulating_support || amount <= 0 {
+            return None;
+        }
+        let o = Game::opp(p);
+        if !g.pl(p).hand.iter().any(|&u| str_removal(d(g, u).id)) {
+            return None;
+        }
+        let mut already = -1e9f64;
+        let mut first = true;
+        for u in g.chars(o) {
+            if ab::strength(g, u, false) >= STRENGTH_REMOVAL_MIN {
+                let v = char_value(g, u, 0.0);
+                if first || v > already {
+                    already = v;
+                    first = false;
+                }
+            }
+        }
+        let mut cands: Vec<Uid> = options
+            .iter()
+            .copied()
+            .filter(|&u| {
+                let s = ab::strength(g, u, false);
+                g.c(u).owner == o && s < STRENGTH_REMOVAL_MIN && STRENGTH_REMOVAL_MIN <= s + amount && char_value(g, u, 0.0) > already
+            })
+            .collect();
+        kit::sort_by_f(&mut cands, |u| -char_value(g, u, 0.0));
+        for t in cands {
+            let mut h = g.clone_with([quick(), quick()]);
+            h.cm(t).tmp.add("str", amount);
+            if let Some(line) = self.can_banish_this_turn(h, p, t) {
+                if !self.simulating {
+                    self.support_plan = Some(SupportPlan { turn: g.turn, p, target: t, line: line.into() });
+                }
+                return Some(t);
+            }
+        }
+        None
+    }
+
+    /// GreedyPolicy._can_banish_this_turn (depth 3)
+    fn can_banish_this_turn(&self, h: Game, p: u8, t: Uid) -> Option<Vec<Action>> {
+        let h = h.clone_with(self.sim_pols(p, true));
+        banish_dfs(&h, p, t, 3)
+    }
+
+    /// GreedyPolicy._follow_support_plan
+    pub fn follow_support_plan(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
+        let plan = self.support_plan.as_mut()?;
+        let t = plan.target;
+        if plan.turn != g.turn
+            || plan.p != p
+            || plan.line.is_empty()
+            || g.c(t).zone != Zone::Play
+            || ab::strength(g, t, false) < STRENGTH_REMOVAL_MIN
+        {
+            self.support_plan = None;
+            return None;
+        }
+        let step = plan.line.pop_front().unwrap();
+        let nxt = if matches!(step, Action::Ink(_)) {
+            let inks: Vec<Action> = actions.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
+            if inks.contains(&step) {
+                Some(step)
+            } else {
+                let idx: Vec<usize> = (0..inks.len()).collect();
+                kit::min_by(&idx, |i| d(g, nets::act_card(&inks[i]).unwrap()).cost).map(|i| inks[i].clone())
+            }
+        } else if actions.contains(&step) {
+            Some(step)
+        } else {
+            None
+        };
+        if nxt.is_none() {
+            self.support_plan = None;
+        }
+        nxt
+    }
+}
+
+fn from_choice(c: Choice) -> Pick {
+    match c {
+        Choice::Card(u) => Pick::Card(u),
+        Choice::Bool(b) => Pick::Bool(b),
+        Choice::Int(i) => Pick::Int(i),
+    }
+}
+
+/// GreedyPolicy._banish_dfs: the actions (at most depth) that banish t this turn, or None.
+fn banish_dfs(h: &Game, p: u8, t: Uid, depth: i32) -> Option<Vec<Action>> {
+    if depth == 0 || h.ended {
+        return None;
+    }
+    let mut acts = vec![];
+    let mut inked = false;
+    for a in h.legal_actions() {
+        match &a {
+            Action::Ink(u) => {
+                if !inked && !str_removal(d(h, *u).id) {
+                    acts.push(a.clone());
+                    inked = true;
+                }
+            }
+            Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) => {
+                let dd = d(h, *u);
+                if str_removal(dd.id) || (dd.is_char() && dd.cost <= 3) {
+                    acts.push(a.clone());
+                }
+            }
+            _ => {}
+        }
+    }
+    let sim = Greedy { simulating: true, simulating_support: true, support_plan: None };
+    for a in acts {
+        let mut k = h.clone_with(sim.sim_pols(p, true));
+        if k.do_action(&a).is_err() {
+            return None;
+        }
+        if !k.chars(Game::opp(p)).contains(&t) {
+            return Some(vec![a]);
+        }
+        if let Some(rest) = banish_dfs(&k, p, t, depth - 1) {
+            let mut v = vec![a];
+            v.extend(rest);
+            return Some(v);
+        }
+    }
+    None
+}
+
+/// GreedyPolicy._doomed_this_turn
+pub fn doomed_this_turn(g: &Game, p: u8, options: &[Uid]) -> Vec<Uid> {
+    let o = Game::opp(p);
+    if g.active != o {
+        return vec![];
+    }
+    let atts: Vec<Uid> = g
+        .chars(o)
+        .into_iter()
+        .filter(|&a| !g.c(a).exerted && g.can_challenge_now(a) && !d(g, a).cant_challenge && ab::can_challenge(g, a))
+        .collect();
+    let mut out = vec![];
+    for &u in options {
+        if g.c(u).owner != p || g.c(u).zone != Zone::Play {
+            continue;
+        }
+        let left = ab::willpower(g, u) - g.c(u).damage;
+        if atts.iter().any(|&a| g.challenge_targets(a).contains(&u) && ab::strength(g, a, true) - ab::resist(g, u) >= left) {
+            out.push(u);
+        }
+    }
+    out
+}
+
+/// GreedyPolicy._blocked_play_value
+fn blocked_play_value(g: &Game, p: u8, amount: i32) -> f64 {
+    let ink = g.ink_available(p);
+    let mut best = 0.0f64;
+    for &u in g.pl(p).hand.iter() {
+        let dd = d(g, u);
+        if dd.song {
+            continue;
+        }
+        let cost = if dd.is_char() { g.char_cost(p, u, dd.cost) } else { g.other_cost(p, u) };
+        if ink - amount < cost && cost <= ink {
+            let v = char_value_static(dd);
+            if v > best {
+                best = v;
+            }
+        }
+    }
+    best
+}
+
+/// ai._sim_pick: the option whose result evaluates best for p (one copy per distinct card)
+fn sim_pick(g: &Game, p: u8, options: &[Uid], apply: impl Fn(&mut Game, Uid) -> crate::Res) -> Option<Uid> {
+    let mut best = options.first().copied();
+    let mut best_v = -1e18f64;
+    let mut seen: Vec<&str> = vec![];
+    for &u in options {
+        let id = d(g, u).id;
+        if seen.contains(&id) {
+            continue;
+        }
+        seen.push(id);
+        let mut h = g.clone_with([quick_sim(), quick_sim()]);
+        let _ = (|| -> crate::Res {
+            apply(&mut h, u)?;
+            h.state_check()
+        })();
+        let v = evaluate(&h, p);
+        if v > best_v {
+            best = Some(u);
+            best_v = v;
+        }
+    }
+    best
+}
+
+/// ai._best_replayed_song
+fn best_replayed_song(g: &Game, p: u8, options: &[Uid]) -> Option<Uid> {
+    let base = evaluate(g, p);
+    let mut best = None;
+    let mut best_v = base + 0.3;
+    let mut seen: Vec<&str> = vec![];
+    for &u in options {
+        let id = d(g, u).id;
+        if seen.contains(&id) {
+            continue;
+        }
+        seen.push(id);
+        let mut h = g.clone_with([quick_sim(), quick_sim()]);
+        let _ = (|| -> crate::Res {
+            ab::replay_song_from_discard(&mut h, p, u)?;
+            h.state_check()
+        })();
+        let v = evaluate(&h, p);
+        if v > best_v {
+            best = Some(u);
+            best_v = v;
+        }
+    }
+    best
+}
+
+pub fn card_type(g: &Game, u: Uid) -> CardType {
+    d(g, u).ctype
+}

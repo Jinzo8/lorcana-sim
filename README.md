@@ -502,3 +502,6 @@ the four human bots (CODY, MOOO, MATT, ZACH). No search, so games are cheap (~0.
 run (1,280 games) already beats MOOO, its starting point: 57.5% ± 3.2 after 640 games, 55.0% ± 3.0 after 1,280
 (400 paired games each). Snapshots are ordinary human-net files, usable as bots or ISMCTS priors. Full-run command
 and details: [results/rl-policy/README.md](results/rl-policy/README.md).
+Short runs looking for errors: one fixed (the advantage baseline was per snapshot, which shrank or zeroed the signal from pool
+games), new options `--epochs` (PPO) and `--margin` (lore-difference reward), neither better; every setting plateaus
+around 57% vs MOOO after 5 iterations, so the next lever is a value net as a per-decision baseline (step 3).

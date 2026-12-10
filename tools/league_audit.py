@@ -13,7 +13,6 @@ os.chdir(ROOT)
 from tools import rules_audit as RA  # noqa: E402  (patches Game.do / Game.clone with invariant checks)
 from tools import deck_league as DL  # noqa: E402
 import h2h_all as H  # noqa: E402
-from lorcana.decks import DECKS  # noqa: E402
 from lorcana.engine import Game  # noqa: E402
 from lorcana.abilities import lore_value  # noqa: E402
 
@@ -53,7 +52,7 @@ def play(job):
     i, (a, b, da, db, block, first, s) = job
     W = lambda n, sd: type(n.upper(), (Watch,), {})(H.make(H.config(n), sd), n.upper())   # class name = bot (rules_audit labels)
     pols = [W(a, s * 13 + 1), W(b, s * 13 + 2)]
-    g = Game([DECKS[da], DECKS[db]], pols, seed=s, first=first, log=True)
+    g = Game([DL.DECKS[da], DL.DECKS[db]], pols, seed=s, first=first, log=True)
     g._audit = True
     RA.ISSUES.clear(); RA.EX.clear()
     err = None
@@ -83,9 +82,11 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=60000)
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     ap.add_argument("--out", required=True)
+    ap.add_argument("--assign", default="", help="bot=deck,... (default: deck_league.ASSIGN)")
     A = ap.parse_args()
+    assign = dict(x.split("=") for x in A.assign.split(",")) if A.assign else DL.ASSIGN
     os.makedirs(os.path.join(A.out, "logs"), exist_ok=True)
-    js = list(enumerate(DL.jobs(DL.ASSIGN, A.games, A.seed)))
+    js = list(enumerate(DL.jobs(assign, A.games, A.seed)))
     js.sort(key=lambda j: -("zach" in j[1][:2]))
     with mp.Pool(A.procs, initializer=_init, initargs=(A.out,)) as pool, open(os.path.join(A.out, "games.jsonl"), "w") as f:
         for n, r in enumerate(pool.imap_unordered(play, js, chunksize=1)):
