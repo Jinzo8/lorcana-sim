@@ -1,0 +1,162 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Dale - Ready for His Shot
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Pepita - Watchful Alebrije
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.31), posture race, safe questers 1/1, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Lionheart - Incumbent Mayor
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Aurora - Holding Court [play_free]
+T3 P0:   P0 plays Aurora - Holding Court for free
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative me (+0.27), posture race, safe questers 0/3, top threats: Pepita - Watchful Alebrije 5.0, Rafiki - Mystical Fighter 4.6
+T5 P0: inks Dale - Ready for His Shot
+T5 P0: plays Grandmother Willow - Ancient Advisor for 2
+T5 P0: plays Pocahontas - Guiding the Tribe for 1
+T5 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P0:     P0 picks Mickey Mouse - Best in Town [play_free]
+T5 P0:   P0 plays Mickey Mouse - Best in Town for free
+T5 P0: quests with Aurora - Holding Court (+1, now 3)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T5 P0: quests with Pocahontas - Guiding the Tribe (+1, now 6)
+T6 P1: inks Junior Woodchuck Guidebook
+T6 P1: plays Hades - Looking for a Deal for 5
+T6 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T6 P1:     P1 picks Mickey Mouse - Best in Town (P0's) [debuff]
+T6 P1:   P0 puts Mickey Mouse - Best in Town on the bottom of their deck
+T6 P1: Pepita - Watchful Alebrije challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T6 P1: Pocahontas - Guiding the Tribe is banished
+T6 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P1: Rafiki - Mystical Fighter challenges Aurora - Holding Court: deals 3, takes 1
+T6 P1: Aurora - Holding Court is banished
+T7 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative even (+0.07), posture race, safe questers 0/3, top threats: Hades - Looking for a Deal 5.5, Pepita - Watchful Alebrije 5.0
+T7 P0: inks Finnick - Tiny Terror
+T7 P0: Pocahontas - Guiding the Tribe challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T7 P0: Pepita - Watchful Alebrije is banished
+T7 P0: Grandmother Willow - Ancient Advisor challenges Rafiki - Mystical Fighter: deals 1, takes 0
+T7 P0: Rafiki - Mystical Fighter is banished
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 8)
+T8 P1: inks Rafiki - Mystical Fighter
+T8 P1: plays Mrs. Incredible - Super Stretchy for 5
+T8 P1: Hades - Looking for a Deal challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T9 P0:   [principles] clocks me 4 / them 8 (rate 3 vs 2), initiative them (-0.21), posture race, safe questers 0/2, top threats: Mrs. Incredible - Super Stretchy 5.8, Hades - Looking for a Deal 5.5
+T9 P0: plays Pocahontas - Guiding the Tribe for 2
+T9 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 10)
+T9 P0: quests with Pocahontas - Guiding the Tribe (+1, now 11)
+T10 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T10 P1:     P1 chooses mode 2
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Shere Khan - Khan Industries CEO for 4
+T10 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T10 P1:     P1 picks Mrs. Incredible - Super Stretchy [buff]
+T10 P1: Mrs. Incredible - Super Stretchy challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T10 P1: Mickey Mouse - Best in Town is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: Hades - Looking for a Deal challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T10 P1: Pocahontas - Guiding the Tribe is banished
+T10 P1: plays Toulouse - Rough and Tumble for 2
+T11 P0:   [principles] clocks me 6 / them 5 (rate 1 vs 4), initiative them (-0.59), posture defend, safe questers 0/1, top threats: Mrs. Incredible - Super Stretchy 6.8, Shere Khan - Khan Industries CEO 6.5
+T11 P0: plays Mike Wazowski - Heroic Climber for 2
+T11 P0:   P0 takes revealed Aurora - Holding Court
+T11 P0:   P1 takes revealed Demona - Scourge of the Wyvern Clan
+T11 P0: plays Aurora - Holding Court for 1
+T12 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T12 P1:     P1 chooses mode 2
+T12 P1: inks Dumbo - Ninth Wonder of the Universe
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T12 P1: Mike Wazowski - Heroic Climber is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: Mrs. Incredible - Super Stretchy challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T12 P1: Pocahontas - Guiding the Tribe is banished
+T12 P1: Hades - Looking for a Deal challenges Aurora - Holding Court: deals 3, takes 1
+T12 P1: Aurora - Holding Court is banished
+T12 P1: Hades - Looking for a Deal is banished
+T12 P1: quests with Toulouse - Rough and Tumble (+1, now 1)
+T12 P1: plays Rafiki - Mystical Fighter for 1
+T13 P0:   [principles] clocks me 16 / them 3 (rate 0 vs 6), initiative them (-0.92), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Mrs. Incredible - Super Stretchy 4.8
+T13 P0: plays Aurora - Holding Court for 1
+T13 P0: plays Elinor - Renowned Diplomat for 4
+T13 P0: plays Ursula - Deceiver for 2
+T13 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T13 P0: plays Thomas - Wide-Eyed Recruit for 1
+T13 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T14 P1:     P1 chooses mode 2
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T14 P1: Elinor - Renowned Diplomat is banished
+T14 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P1: Shere Khan - Khan Industries CEO challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T14 P1: Thomas - Wide-Eyed Recruit is banished
+T14 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T14 P1: Rafiki - Mystical Fighter challenges Ursula - Deceiver: deals 3, takes 1
+T14 P1: Ursula - Deceiver is banished
+T14 P1: Mrs. Incredible - Super Stretchy challenges Aurora - Holding Court: deals 5, takes 1
+T14 P1: Aurora - Holding Court is banished
+T14 P1: plays Jafar - Royal Vizier for 2
+T14 P1: quests with Toulouse - Rough and Tumble (+1, now 2)
+T15 P0:   [principles] clocks me 16 / them 2 (rate 0 vs 9), initiative them (-0.94), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Demona - Scourge of the Wyvern Clan 5.8
+T15 P0: inks Mickey Mouse - Expedition Leader
+T15 P0: plays Elinor - Renowned Diplomat for 4
+T15 P0: plays Pluto - Friendly Pooch for 1
+T15 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T16 P1:     P1 chooses mode 2
+T16 P1: plays Hades - Looking for a Deal for 5
+T16 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T16 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T16 P1:   P0 puts Elinor - Renowned Diplomat on the bottom of their deck
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T16 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 8)
+T16 P1: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T16 P1: quests with Toulouse - Rough and Tumble (+1, now 10)
+T16 P1: quests with Rafiki - Mystical Fighter (+1, now 11)
+T16 P1: quests with Jafar - Royal Vizier (+1, now 12)
+T17 P0:   [principles] clocks me 6 / them 1 (rate 1 vs 10), initiative them (-0.83), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T17 P0: inks Thomas - Wide-Eyed Recruit
+T17 P0: plays Mike Wazowski - Heroic Climber for 2
+T17 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T17 P0:   P1 takes revealed Shere Khan - Khan Industries CEO
+T17 P0: plays Mickey Mouse - Amber Champion for 4
+T17 P0: Pluto - Friendly Pooch: GOOD DOG
+T18 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T18 P1:     P1 chooses mode 2
+T18 P1: inks Junior Woodchuck Guidebook
+T18 P1: plays Shere Khan - Khan Industries CEO for 4
+T18 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T18 P1:     P1 picks Mrs. Incredible - Super Stretchy [buff]
+T18 P1: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T18 P1: Pluto - Friendly Pooch is banished
+T18 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P1: Mrs. Incredible - Super Stretchy challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T18 P1: Mickey Mouse - Amber Champion is banished
+T18 P1: plays Jafar - Royal Vizier for 2
+T18 P1: quests with Toulouse - Rough and Tumble (+1, now 13)
+T18 P1: quests with Rafiki - Mystical Fighter (+1, now 14)
+T18 P1: quests with Jafar - Royal Vizier (+1, now 15)
+T18 P1: quests with Hades - Looking for a Deal (+1, now 16)
+T19 P0:   [principles] clocks me 6 / them 1 (rate 1 vs 12), initiative them (-0.81), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T19 P0: quests with Mike Wazowski - Heroic Climber (+1, now 12)
+T19 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T19 P0: plays Mike Wazowski - Heroic Climber for 2
+T19 P0:   P0 takes revealed Grandmother Willow - Ancient Advisor
+T19 P0:   P1 takes revealed Mrs. Incredible - Super Stretchy
+T19 P0: plays Grandmother Willow - Ancient Advisor for 2
+T20 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T20 P1:     P1 chooses mode 2
+T20 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 18)
+T20 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 20)
+T20 P1: GAME OVER: P1 wins

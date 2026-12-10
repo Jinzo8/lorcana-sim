@@ -1,0 +1,85 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 5
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Dale - Ready for His Shot
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Rafiki - Mystical Fighter
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.31), posture race, safe questers 1/1, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Finnick - Tiny Terror
+T3 P0: plays Grandmother Willow - Ancient Advisor for 2
+T3 P0: plays Aurora - Holding Court for 0
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Jafar - Royal Vizier
+T4 P1: plays Cheshire Cat - Inexplicable for 3
+T4 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T4 P1: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative even (+0.07), posture race, safe questers 0/3, top threats: Cheshire Cat - Inexplicable 5.2, Rafiki - Mystical Fighter 4.6
+T5 P0: inks Dale - Ready for His Shot
+T5 P0: quests with Aurora - Holding Court (+1, now 3)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: plays Elinor - Renowned Diplomat for 2
+T5 P0: plays Mike Wazowski - Heroic Climber for 2
+T5 P0:   P0 takes revealed Pocahontas - Guiding the Tribe
+T5 P0:   P1 takes revealed Peter Pan's Shadow - Elusive Prankster
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T5 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T5 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T5 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [debuff]
+T6 P1: inks Jafar - Royal Vizier
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T6 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P1: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T6 P1: Mickey Mouse - Best in Town is banished
+T6 P1: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T6 P1: Grandmother Willow - Ancient Advisor is banished
+T7 P0:   [principles] clocks me 4 / them 6 (rate 3 vs 3), initiative even (+0.07), posture race, safe questers 2/3, top threats: Cheshire Cat - Inexplicable 5.2, Peter Pan's Shadow - Elusive Prankster 5.1
+T7 P0: inks Nani - Stage Manager
+T7 P0: plays Pluto - Friendly Pooch for 1
+T7 P0: plays Pocahontas - Guiding the Tribe for 2
+T7 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T7 P0:     P0 picks Mickey Mouse - Best in Town [play_free]
+T7 P0:   P0 plays Mickey Mouse - Best in Town for free
+T7 P0: Elinor - Renowned Diplomat challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T7 P0: Cheshire Cat - Inexplicable is banished
+T7 P0: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T7 P0:   P0 takes revealed Nani - Stage Manager
+T7 P0:   P1 takes revealed Pepita - Watchful Alebrije
+T7 P0: quests with Aurora - Holding Court (+1, now 9)
+T7 P0:   Aurora - Holding Court: ROYAL WELCOME
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [debuff]
+T8 P1: inks Strength of a Raging Fire
+T8 P1: plays Luisa Madrigal - Confident Climber for 5
+T8 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P1: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T8 P1: Elinor - Renowned Diplomat is banished
+T8 P1: Rafiki - Mystical Fighter is banished
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T9 P0:   [principles] clocks me 2 / them 8 (rate 6 vs 2), initiative me (+0.22), posture race, safe questers 0/5, top threats: Luisa Madrigal - Confident Climber 3.9, Peter Pan's Shadow - Elusive Prankster 3.1
+T9 P0: inks Mickey Mouse - Amber Champion
+T9 P0: quests with Aurora - Holding Court (+1, now 11)
+T9 P0:   Aurora - Holding Court: ROYAL WELCOME
+T9 P0: plays Mickey Mouse - Amber Champion for 4
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 12)
+T9 P0:   P0 takes revealed Pluto - Friendly Pooch
+T9 P0:   P1 takes revealed Benja - Guardian of the Dragon Gem
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 14)
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 15)
+T9 P0: quests with Pocahontas - Guiding the Tribe (+1, now 16)
+T9 P0: plays Pluto - Friendly Pooch for 1
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P1: Luisa Madrigal - Confident Climber challenges Mickey Mouse - Amber Champion: deals 6, takes 2
+T10 P1: Mickey Mouse - Amber Champion is banished
+T10 P1: Peter Pan's Shadow - Elusive Prankster challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T10 P1: Mike Wazowski - Heroic Climber is banished
+T11 P0:   [principles] clocks me 1 / them 5 (rate 6 vs 4), initiative even (-0.03), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Confident Climber 2.9
+T11 P0: quests with Mickey Mouse - Best in Town (+2, now 18)
+T11 P0: quests with Aurora - Holding Court (+1, now 19)
+T11 P0:   Aurora - Holding Court: ROYAL WELCOME
+T11 P0: quests with Pluto - Friendly Pooch (+1, now 20)
+T11 P0: GAME OVER: P0 wins

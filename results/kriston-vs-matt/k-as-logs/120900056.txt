@@ -1,0 +1,149 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Mrs. Incredible - Super Stretchy
+T2 P1: inks Thomas - Wide-Eyed Recruit
+T2 P1: plays Finnick - Tiny Terror for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Finnick - Tiny Terror 5.8
+T3 P0: inks Hades - Looking for a Deal
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Mickey Mouse - Amber Champion
+T4 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T5 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.20), posture flip, safe questers 1/1, top threats: Finnick - Tiny Terror 5.8, Mike Wazowski - Heroic Climber 5.7
+T5 P0: inks Angel - Experiment 624
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: inks Ursula - Deceiver
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Mike Wazowski - Heroic Climber for 1
+T6 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T6 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T6 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T6 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T6 P1:   P0 takes revealed Mrs. Incredible - Super Stretchy
+T6 P1: quests with Finnick - Tiny Terror (+1, now 2)
+T7 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative even (-0.15), posture flip, safe questers 2/2, top threats: Grandmother Willow - Ancient Advisor 4.9, Finnick - Tiny Terror 4.8
+T7 P0: inks Dumbo - Ninth Wonder of the Universe
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T7 P0: Jafar - Royal Vizier challenges Finnick - Tiny Terror: deals 3, takes 1
+T7 P0: Finnick - Tiny Terror is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: Benja - Guardian of the Dragon Gem challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T7 P0: Grandmother Willow - Ancient Advisor is banished
+T8 P1: inks Mickey Mouse - Expedition Leader
+T8 P1: plays Mickey Mouse - Expedition Leader for 4
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T8 P1:   P1 takes revealed Nani - Stage Manager
+T8 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T8 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T8 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T9 P0:   [principles] clocks me 5 / them 4 (rate 4 vs 4), initiative even (+0.02), posture defend, safe questers 1/3, top threats: Mickey Mouse - Expedition Leader 9.2, Mike Wazowski - Heroic Climber 4.7
+T9 P0: inks Jafar - Royal Vizier
+T9 P0: plays Shere Khan - Khan Industries CEO for 4
+T9 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T9 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T9 P0: Jafar - Royal Vizier challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T9 P0: Jafar - Royal Vizier is banished
+T9 P0: Mickey Mouse - Expedition Leader is banished
+T9 P0: Benja - Guardian of the Dragon Gem challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T10 P1: inks Nani - Stage Manager
+T10 P1: plays Pluto - Friendly Pooch for 1
+T10 P1: plays Mickey Mouse - Expedition Leader for 4
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T10 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T10 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T11 P0:   [principles] clocks me 4 / them 4 (rate 5 vs 4), initiative me (+0.25), posture race, safe questers 1/4, top threats: Mickey Mouse - Expedition Leader 9.2, Mike Wazowski - Heroic Climber 4.7
+T11 P0: inks Rafiki - Mystical Fighter
+T11 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: plays Mrs. Incredible - Super Stretchy for 5
+T11 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T11 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T11 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T11 P0: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Expedition Leader: deals 4, takes 2
+T11 P0: Shere Khan - Khan Industries CEO is banished
+T11 P0: Mickey Mouse - Expedition Leader is banished
+T11 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T12 P1: inks Mickey Mouse - Amber Champion
+T12 P1: Pluto - Friendly Pooch: GOOD DOG
+T12 P1: plays Lionheart - Incumbent Mayor for 5
+T12 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T12 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T12 P1:     P1 picks Pluto - Friendly Pooch [buff]
+T12 P1: plays Mickey Mouse - Best in Town for 1
+T13 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T13 P0:     P0 chooses mode 2
+T13 P0:   [principles] clocks me 3 / them 3 (rate 7 vs 5), initiative me (+0.21), posture race, safe questers 3/5, top threats: Lionheart - Incumbent Mayor 7.7, Mickey Mouse - Best in Town 6.6
+T13 P0: inks Toulouse - Rough and Tumble
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0: plays Pepita - Watchful Alebrije for 2
+T13 P0: Shere Khan - Khan Industries CEO challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T13 P0: Shere Khan - Khan Industries CEO is banished
+T13 P0: Mrs. Incredible - Super Stretchy challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T13 P0: Lionheart - Incumbent Mayor is banished
+T13 P0: Peter Pan's Shadow - Elusive Prankster challenges Pluto - Friendly Pooch: deals 2, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T13 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 6)
+T14 P1: inks Nani - Stage Manager
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: plays Pocahontas - Guiding the Tribe for 2
+T14 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T14 P1: quests with Mickey Mouse - Best in Town (+2, now 7)
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T15 P0:     P0 chooses mode 2
+T15 P0:   [principles] clocks me 2 / them 3 (rate 8 vs 4), initiative me (+0.32), posture race, safe questers 3/6, top threats: Mickey Mouse - Best in Town 4.6, Elinor - Renowned Diplomat 3.3
+T15 P0: inks Dumbo - Ninth Wonder of the Universe
+T15 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T15 P0: Mickey Mouse - Best in Town is banished
+T15 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T15 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T15 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T15 P0: Luisa Madrigal - Confident Climber challenges Elinor - Renowned Diplomat: deals 6, takes 3
+T15 P0: Elinor - Renowned Diplomat is banished
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T15 P0: Pocahontas - Guiding the Tribe is banished
+T15 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 8)
+T15 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 10)
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T15 P0: plays Jafar - Royal Vizier for 2
+T16 P1: plays Mickey Mouse - Amber Champion for 4
+T16 P1: plays Mike Wazowski - Heroic Climber for 2
+T16 P1:   P1 takes revealed Ursula - Deceiver
+T16 P1: plays Ursula - Deceiver for 2
+T16 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T17 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T17 P0:     P0 chooses mode 2
+T17 P0:   [principles] clocks me 1 / them 4 (rate 10 vs 3), initiative me (+0.44), posture race, safe questers 6/8, top threats: Mickey Mouse - Amber Champion 2.2, Ursula - Deceiver 1.8
+T17 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 14)
+T17 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 16)
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 18)
+T17 P0: quests with Luisa Madrigal - Confident Climber (+1, now 19)
+T17 P0: quests with Pepita - Watchful Alebrije (+1, now 20)
+T17 P0: GAME OVER: P0 wins

@@ -1,0 +1,116 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 5
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Luisa Madrigal - Confident Climber
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Ursula - Deceiver
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 1/1, top threats: Aurora - Holding Court 5.8
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T4 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T5 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.04), posture race, safe questers 2/2, top threats: Aurora - Holding Court 5.8, Mike Wazowski - Heroic Climber 5.7
+T5 P0: inks Toulouse - Rough and Tumble
+T5 P0: plays Cheshire Cat - Inexplicable for 3
+T6 P1: inks Aurora - Holding Court
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Ursula - Deceiver for 1
+T6 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T6 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T6 P1:   P1 takes revealed Aladdin - Doing His Part
+T6 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T6 P1: quests with Aurora - Holding Court (+1, now 2)
+T6 P1:   Aurora - Holding Court: ROYAL WELCOME
+T7 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative even (-0.02), posture flip, safe questers 3/3, top threats: Ursula - Deceiver 4.9, Grandmother Willow - Ancient Advisor 4.9
+T7 P0: inks Strength of a Raging Fire
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Cheshire Cat - Inexplicable [buff]
+T7 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T7 P0: Grandmother Willow - Ancient Advisor is banished
+T7 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T7 P0: Aurora - Holding Court is banished
+T7 P0: plays Rafiki - Mystical Fighter for 1
+T8 P1: inks Aladdin - Doing His Part
+T8 P1: plays Dale - Ready for His Shot for 4
+T8 P1: Ursula - Deceiver challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T8 P1: Pepita - Watchful Alebrije is banished
+T9 P0:   [principles] clocks me 5 / them 5 (rate 4 vs 3), initiative even (+0.13), posture race, safe questers 0/4, top threats: Dale - Ready for His Shot 11.5, Ursula - Deceiver 6.2
+T9 P0: inks Benja - Guardian of the Dragon Gem
+T9 P0: plays Shere Khan - Khan Industries CEO for 4
+T9 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T9 P0: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T9 P0: Shere Khan - Khan Industries CEO is banished
+T9 P0: Dale - Ready for His Shot is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: Luisa Madrigal - Pushing Through challenges Ursula - Deceiver: deals 2, takes 1
+T9 P0: Ursula - Deceiver is banished
+T9 P0: quests with Cheshire Cat - Inexplicable (+1, now 1)
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Aurora - Holding Court for 1
+T10 P1: plays Mickey Mouse - Expedition Leader for 4
+T11 P0:   [principles] clocks me 5 / them 5 (rate 4 vs 3), initiative me (+0.21), posture race, safe questers 1/4, top threats: Mickey Mouse - Expedition Leader 11.2, Aurora - Holding Court 5.8
+T11 P0: inks Demona - Imperious Spellcaster
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Cheshire Cat - Inexplicable challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T11 P0: Mickey Mouse - Expedition Leader is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Aurora - Holding Court: deals 3, takes 1
+T11 P0: Aurora - Holding Court is banished
+T11 P0: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T11 P0: quests with Shere Khan - Khan Industries CEO (+1, now 3)
+T12 P1: inks Nani - Stage Manager
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   [principles] clocks me 3 / them 12 (rate 6 vs 1), initiative me (+0.52), posture race, safe questers 1/5, top threats: Elinor - Renowned Diplomat 4.3
+T13 P0: inks Dumbo - Ninth Wonder of the Universe
+T13 P0: plays Shere Khan - Khan Industries CEO for 4
+T13 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T13 P0: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T13 P0: quests with Cheshire Cat - Inexplicable (+1, now 5)
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 6)
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 7)
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: plays Aladdin - Doing His Part for 2
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:   [principles] clocks me 2 / them 7 (rate 7 vs 2), initiative me (+0.39), posture race, safe questers 0/6, top threats: Elinor - Renowned Diplomat 3.3, Aladdin - Doing His Part 3.2
+T15 P0: plays Hades - Looking for a Deal for 5
+T15 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T15 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T15 P0: sings Can't Hold It Back Anymore with Shere Khan - Khan Industries CEO
+T15 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T15 P0:     P0 picks Aladdin - Doing His Part (P1's) [debuff]
+T15 P0: Aladdin - Doing His Part is banished
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T15 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T15 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 11)
+T15 P0: quests with Cheshire Cat - Inexplicable (+1, now 12)
+T15 P0: quests with Rafiki - Mystical Fighter (+1, now 13)
+T16 P1: plays Dale - Ready for His Shot for 4
+T16 P1: plays Ursula - Deceiver for 2
+T16 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T17 P0:   [principles] clocks me 1 / them 5 (rate 9 vs 3), initiative me (+0.49), posture race, safe questers 2/8, top threats: Dale - Ready for His Shot 3.5, Ursula - Deceiver 2.1
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 15)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 16)
+T17 P0: quests with Cheshire Cat - Inexplicable (+1, now 17)
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 18)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 19)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 20)
+T17 P0: GAME OVER: P0 wins

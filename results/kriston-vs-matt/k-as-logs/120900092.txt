@@ -1,0 +1,146 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Jafar - Royal Vizier
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.31), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Luisa Madrigal - Pushing Through
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T4 P1:   P1 plays Pluto - Friendly Pooch for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.25), posture defend, safe questers 1/2, top threats: Mickey Mouse - Best in Town 8.6, Pocahontas - Guiding the Tribe 5.0
+T5 P0: inks Toulouse - Rough and Tumble
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T6 P1: inks Mickey Mouse - Best in Town
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Grandmother Willow - Ancient Advisor for 1
+T6 P1: plays Aladdin - Doing His Part for 1
+T7 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 5), initiative them (-0.18), posture defend, safe questers 0/3, top threats: Aladdin - Doing His Part 5.2, Pocahontas - Guiding the Tribe 5.0
+T7 P0: inks Jafar - Royal Vizier
+T7 P0: plays Hades - Looking for a Deal for 5
+T7 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T7 P0:     P0 picks Aladdin - Doing His Part (P1's) [debuff]
+T7 P0:   P1 puts Aladdin - Doing His Part on the bottom of their deck
+T8 P1: plays Elinor - Renowned Diplomat for 2
+T8 P1: Pluto - Friendly Pooch: GOOD DOG
+T8 P1: plays Mike Wazowski - Heroic Climber for 1
+T8 P1:   P1 takes revealed Dale - Ready for His Shot
+T8 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T8 P1: inks Dale - Ready for His Shot
+T8 P1: quests with Pocahontas - Guiding the Tribe (+1, now 3)
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [principles] clocks me 5 / them 3 (rate 4 vs 6), initiative even (-0.12), posture defend, safe questers 1/4, top threats: Elinor - Renowned Diplomat 4.3, Pocahontas - Guiding the Tribe 4.0
+T9 P0: inks Luisa Madrigal - Confident Climber
+T9 P0: plays Shere Khan - Khan Industries CEO for 4
+T9 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P0:     P0 picks Hades - Looking for a Deal [buff]
+T9 P0: Pepita - Watchful Alebrije challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T9 P0: Pocahontas - Guiding the Tribe is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: Hades - Looking for a Deal challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T9 P0: Pluto - Friendly Pooch is banished
+T10 P1: plays Grandmother Willow - Ancient Advisor for 1
+T10 P1: Elinor - Renowned Diplomat challenges Hades - Looking for a Deal: deals 3, takes 3
+T10 P1: Hades - Looking for a Deal is banished
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T10 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T10 P1: plays Mickey Mouse - Best in Town for 0
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T11 P0:   [principles] clocks me 5 / them 3 (rate 4 vs 6), initiative even (-0.09), posture defend, safe questers 0/4, top threats: Mickey Mouse - Best in Town 6.6, Elinor - Renowned Diplomat 4.3
+T11 P0: inks Jafar - Royal Vizier
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T11 P0: Mickey Mouse - Best in Town is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0: plays Cheshire Cat - Inexplicable for 3
+T12 P1: inks Thomas - Wide-Eyed Recruit
+T12 P1: plays Mickey Mouse - Amber Champion for 4
+T12 P1: plays Finnick - Tiny Terror for 1
+T12 P1: Elinor - Renowned Diplomat challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T12 P1: Rafiki - Mystical Fighter is banished
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   [principles] clocks me 4 / them 4 (rate 6 vs 3), initiative me (+0.34), posture race, safe questers 2/5, top threats: Elinor - Renowned Diplomat 5.4, Mickey Mouse - Amber Champion 5.2
+T13 P0: Cheshire Cat - Inexplicable challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: plays Can't Hold It Back Anymore for 4
+T13 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T13 P0:     P0 picks Mickey Mouse - Amber Champion (P1's) [debuff]
+T13 P0: Mickey Mouse - Amber Champion is banished
+T13 P0: plays Mrs. Incredible - Super Stretchy for 5
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 2)
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 3)
+T14 P1: inks Finnick - Tiny Terror
+T14 P1: plays Lionheart - Incumbent Mayor for 6
+T14 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T14 P1:     P1 picks Finnick - Tiny Terror [buff]
+T14 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T14 P1: quests with Finnick - Tiny Terror (+2, now 8)
+T15 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T15 P0:     P0 chooses mode 2
+T15 P0:   [principles] clocks me 2 / them 4 (rate 8 vs 3), initiative me (+0.48), posture race, safe questers 2/6, top threats: Lionheart - Incumbent Mayor 5.7, Finnick - Tiny Terror 2.8
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T15 P0: Mrs. Incredible - Super Stretchy challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T15 P0: Lionheart - Incumbent Mayor is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: Pepita - Watchful Alebrije challenges Finnick - Tiny Terror: deals 4, takes 1
+T15 P0: Finnick - Tiny Terror is banished
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 4)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 5)
+T15 P0: quests with Cheshire Cat - Inexplicable (+1, now 6)
+T15 P0: plays Toulouse - Rough and Tumble for 2
+T15 P0: plays Jafar - Royal Vizier for 2
+T16 P1: plays Elinor - Renowned Diplomat for 4
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T17 P0:     P0 chooses mode 2
+T17 P0:   [principles] clocks me 2 / them 8 (rate 10 vs 1), initiative me (+0.70), posture race, safe questers 2/8, top threats: Elinor - Renowned Diplomat 3.3
+T17 P0: inks Demona - Scourge of the Wyvern Clan
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 7)
+T17 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 9)
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 12)
+T17 P0: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T17 P0: quests with Jafar - Royal Vizier (+1, now 14)
+T17 P0: quests with Toulouse - Rough and Tumble (+1, now 15)
+T17 P0: quests with Pepita - Watchful Alebrije (+1, now 16)
+T18 P1: plays Elinor - Renowned Diplomat for 4
+T18 P1: Elinor - Renowned Diplomat challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T18 P1: Pepita - Watchful Alebrije is banished
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T19 P0:     P0 chooses mode 2
+T19 P0:   [principles] clocks me 1 / them 5 (rate 9 vs 2), initiative me (+0.53), posture race, safe questers 2/7, top threats: Elinor - Renowned Diplomat 2.3, Elinor - Renowned Diplomat 2.3
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 18)
+T19 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 20)
+T19 P0: GAME OVER: P0 wins

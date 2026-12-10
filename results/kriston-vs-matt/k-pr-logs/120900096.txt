@@ -1,0 +1,105 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Thomas - Wide-Eyed Recruit
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Mrs. Incredible - Super Stretchy
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.31), posture race, safe questers 1/1, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Aurora - Holding Court
+T3 P0: plays Grandmother Willow - Ancient Advisor for 2
+T3 P0: plays Thomas - Wide-Eyed Recruit for 0
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Rafiki - Mystical Fighter
+T4 P1: plays Cheshire Cat - Inexplicable for 3
+T4 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T4 P1: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative even (+0.10), posture race, safe questers 1/3, top threats: Cheshire Cat - Inexplicable 5.2, Rafiki - Mystical Fighter 4.6
+T5 P0: inks Dale - Ready for His Shot
+T5 P0: plays Pluto - Friendly Pooch for 0
+T5 P0: plays Elinor - Renowned Diplomat for 4
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T5 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 5)
+T5 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T5 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T5 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [debuff]
+T6 P1: inks Luisa Madrigal - Pushing Through
+T6 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P1: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T6 P1: Mickey Mouse - Best in Town is banished
+T6 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T6 P1: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T6 P1: Grandmother Willow - Ancient Advisor is banished
+T7 P0:   [principles] clocks me 4 / them 6 (rate 3 vs 3), initiative even (+0.00), posture race, safe questers 2/3, top threats: Dumbo - Ninth Wonder of the Universe 5.4, Cheshire Cat - Inexplicable 5.2
+T7 P0: inks Dale - Ready for His Shot
+T7 P0: Elinor - Renowned Diplomat challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T7 P0: Cheshire Cat - Inexplicable is banished
+T7 P0: plays Pluto - Friendly Pooch for 1
+T7 P0: plays Elinor - Renowned Diplomat for 4
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 8)
+T7 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 9)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [debuff]
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [debuff]
+T8 P1: inks Junior Woodchuck Guidebook
+T8 P1: plays Demona - Imperious Spellcaster for 3
+T8 P1: plays Rafiki - Mystical Fighter for 1
+T8 P1: Dumbo - Ninth Wonder of the Universe challenges Pluto - Friendly Pooch: deals 3, takes 0
+T8 P1: Pluto - Friendly Pooch is banished
+T8 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P1: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T8 P1: Elinor - Renowned Diplomat is banished
+T8 P1: Rafiki - Mystical Fighter is banished
+T8 P1:     P1 picks Dumbo - Ninth Wonder of the Universe [discard_own]
+T8 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T8 P1: Demona - Imperious Spellcaster challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T8 P1: Thomas - Wide-Eyed Recruit is banished
+T9 P0:   [principles] clocks me 4 / them 6 (rate 2 vs 3), initiative them (-0.17), posture race, safe questers 0/2, top threats: Demona - Imperious Spellcaster 5.4, Dumbo - Ninth Wonder of the Universe 5.4
+T9 P0: plays Grandmother Willow - Ancient Advisor for 2
+T9 P0: plays Nani - Stage Manager for 2
+T9 P0:     P0 picks Mickey Mouse - Best in Town [look_take]
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1: inks Mrs. Incredible - Super Stretchy
+T10 P1: plays Sven - Leaping Reindeer for 4
+T10 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T10 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T11 P0:   [principles] clocks me 2 / them 5 (rate 4 vs 4), initiative even (-0.01), posture race, safe questers 0/4, top threats: Demona - Imperious Spellcaster 3.4, Dumbo - Ninth Wonder of the Universe 3.3
+T11 P0: inks Finnick - Tiny Terror
+T11 P0: plays Pluto - Friendly Pooch for 0
+T11 P0: plays Mickey Mouse - Best in Town for 1
+T11 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 12)
+T11 P0: quests with Nani - Stage Manager (+1, now 13)
+T11 P0: quests with Pluto - Friendly Pooch (+1, now 14)
+T11 P0: quests with Elinor - Renowned Diplomat (+1, now 15)
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:     P0 picks Demona - Imperious Spellcaster (P1's) [debuff]
+T12 P1: Dumbo - Ninth Wonder of the Universe challenges Pluto - Friendly Pooch: deals 3, takes 0
+T12 P1: Pluto - Friendly Pooch is banished
+T12 P1: Demona - Imperious Spellcaster challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T12 P1: Elinor - Renowned Diplomat is banished
+T12 P1: Demona - Imperious Spellcaster is banished
+T12 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T12 P1: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T12 P1: Grandmother Willow - Ancient Advisor is banished
+T12 P1: Sven - Leaping Reindeer challenges Nani - Stage Manager: deals 5, takes 3
+T12 P1: Nani - Stage Manager is banished
+T12 P1: Sven - Leaping Reindeer is banished
+T12 P1: plays Benja - Guardian of the Dragon Gem for 3
+T12 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T13 P0:   [principles] clocks me 2 / them 5 (rate 3 vs 4), initiative them (-0.17), posture race, safe questers 1/2, top threats: Benja - Guardian of the Dragon Gem 5.1, Dumbo - Ninth Wonder of the Universe 3.3
+T13 P0: quests with Pluto - Friendly Pooch (+1, now 17)
+T13 P0: quests with Mickey Mouse - Best in Town (+2, now 19)
+T13 P0: plays Mickey Mouse - Amber Champion for 4
+T14 P1: plays Cheshire Cat - Inexplicable for 3
+T14 P1: plays Jafar - Royal Vizier for 2
+T14 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P1: Benja - Guardian of the Dragon Gem challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T14 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T14 P1: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T15 P0:   [principles] clocks me 1 / them 3 (rate 4 vs 6), initiative them (-0.24), posture race, safe questers 2/3, top threats: Benja - Guardian of the Dragon Gem 3.1, Dumbo - Ninth Wonder of the Universe 2.3
+T15 P0: quests with Mickey Mouse - Best in Town (+2, now 21)
+T15 P0: GAME OVER: P0 wins

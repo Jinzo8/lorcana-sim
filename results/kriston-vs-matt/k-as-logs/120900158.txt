@@ -1,0 +1,114 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Experiment 624
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Toulouse - Rough and Tumble
+T3 P0: plays Junior Woodchuck Guidebook for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Grandmother Willow - Ancient Advisor for 2
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.87), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6, Grandmother Willow - Ancient Advisor 5.9
+T5 P0: inks Dumbo - Ninth Wonder of the Universe
+T5 P0: plays Cheshire Cat - Inexplicable for 3
+T5 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T5 P0: Junior Woodchuck Guidebook is banished
+T5 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T6 P1: inks Aurora - Holding Court
+T6 P1: plays Elinor - Renowned Diplomat for 3
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T6 P1: plays Pluto - Friendly Pooch for 1
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:   [principles] clocks me 13 / them 3 (rate 1 vs 5), initiative them (-0.45), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 6.6, Elinor - Renowned Diplomat 4.3
+T7 P0: inks Pepita - Watchful Alebrije
+T7 P0: plays Hades - Looking for a Deal for 5
+T7 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T7 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T7 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T7 P0: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T7 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [damage]
+T7 P0: Grandmother Willow - Ancient Advisor is banished
+T8 P1: inks Nani - Stage Manager
+T8 P1: Pluto - Friendly Pooch: GOOD DOG
+T8 P1: plays Lionheart - Incumbent Mayor for 5
+T8 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T8 P1:     P1 picks Mickey Mouse - Best in Town [buff]
+T8 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T8 P1: quests with Mickey Mouse - Best in Town (+3, now 7)
+T9 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.18), posture defend, safe questers 0/2, top threats: Lionheart - Incumbent Mayor 7.7, Mickey Mouse - Best in Town 6.6
+T9 P0: inks Toulouse - Rough and Tumble
+T9 P0: plays Sven - Leaping Reindeer for 4
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T10 P1: inks Dale - Ready for His Shot
+T10 P1: plays Grandmother Willow - Ancient Advisor for 2
+T10 P1: plays Mickey Mouse - Expedition Leader for 3
+T10 P1: quests with Lionheart - Incumbent Mayor (+2, now 9)
+T10 P1: quests with Mickey Mouse - Best in Town (+2, now 11)
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 12)
+T11 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 8), initiative even (-0.10), posture defend, safe questers 1/5, top threats: Lionheart - Incumbent Mayor 3.7, Mickey Mouse - Expedition Leader 3.2
+T11 P0: Cheshire Cat - Inexplicable challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T11 P0: Cheshire Cat - Inexplicable is banished
+T11 P0: Sven - Leaping Reindeer challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T11 P0: Sven - Leaping Reindeer is banished
+T11 P0: Lionheart - Incumbent Mayor is banished
+T11 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T11 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T11 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T11 P0: Hades - Looking for a Deal challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T11 P0: Mickey Mouse - Expedition Leader is banished
+T11 P0: plays Cheshire Cat - Inexplicable for 3
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T12 P1: plays Mickey Mouse - Expedition Leader for 3
+T12 P1: quests with Mickey Mouse - Best in Town (+2, now 14)
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 15)
+T13 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 5), initiative me (+0.20), posture defend, safe questers 2/5, top threats: Mickey Mouse - Expedition Leader 3.2, Mickey Mouse - Best in Town 2.6
+T13 P0: Hades - Looking for a Deal challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T13 P0: Mickey Mouse - Best in Town is banished
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T13 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T13 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T14 P1: quests with Mickey Mouse - Expedition Leader (+2, now 17)
+T14 P1: plays Mickey Mouse - Best in Town for 1
+T15 P0:   [principles] clocks me 3 / them 1 (rate 6 vs 4), initiative me (+0.38), posture defend, safe questers 4/6, top threats: Mickey Mouse - Expedition Leader 3.2, Mickey Mouse - Best in Town 2.6
+T15 P0: Hades - Looking for a Deal challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T15 P0: Mickey Mouse - Expedition Leader is banished
+T15 P0: inks Jafar - Royal Vizier
+T15 P0: quests with Rafiki - Mystical Fighter (+1, now 3)
+T15 P0: quests with Rafiki - Mystical Fighter (+1, now 4)
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T15 P0: quests with Luisa Madrigal - Confident Climber (+1, now 6)
+T15 P0: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P1: quests with Mickey Mouse - Best in Town (+2, now 19)
+T16 P1: plays Mickey Mouse - Best in Town for 1
+T17 P0:   [principles] clocks me 2 / them 1 (rate 6 vs 4), initiative me (+0.49), posture flip, safe questers 6/6, top threats: Mickey Mouse - Best in Town 2.6, Mickey Mouse - Best in Town 2.6
+T17 P0: plays Demona - Imperious Spellcaster for 3
+T17 P0: Hades - Looking for a Deal challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T17 P0: Mickey Mouse - Best in Town is banished
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 8)
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 9)
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T17 P0: quests with Cheshire Cat - Inexplicable (+1, now 11)
+T17 P0: quests with Luisa Madrigal - Confident Climber (+1, now 12)
+T18 P1: quests with Mickey Mouse - Best in Town (+2, now 21)
+T18 P1: GAME OVER: P1 wins

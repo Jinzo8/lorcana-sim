@@ -1,0 +1,67 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Nani - Stage Manager
+T1 P0: plays Aurora - Holding Court for 1
+T2 P1: inks Pepita - Watchful Alebrije
+T3 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.83), posture race, safe questers 1/1, top threats: none
+T3 P0: inks Dale - Ready for His Shot
+T3 P0: plays Thomas - Wide-Eyed Recruit for 1
+T3 P0: plays Thomas - Wide-Eyed Recruit for 1
+T3 P0: quests with Aurora - Holding Court (+1, now 1)
+T3 P0:   Aurora - Holding Court: ROYAL WELCOME
+T4 P1: inks Rafiki - Mystical Fighter
+T4 P1: plays Toulouse - Rough and Tumble for 2
+T5 P0:   [principles] clocks me 6 / them 13 (rate 3 vs 1), initiative me (+0.50), posture race, safe questers 3/3, top threats: Toulouse - Rough and Tumble 5.9
+T5 P0: plays Grandmother Willow - Ancient Advisor for 2
+T5 P0: quests with Aurora - Holding Court (+1, now 2)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 3)
+T5 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 4)
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Benja - Guardian of the Dragon Gem for 3
+T6 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative me (+0.19), posture race, safe questers 2/4, top threats: Benja - Guardian of the Dragon Gem 9.1, Toulouse - Rough and Tumble 4.9
+T7 P0: inks Lionheart - Incumbent Mayor
+T7 P0: quests with Aurora - Holding Court (+1, now 5)
+T7 P0:   Aurora - Holding Court: ROYAL WELCOME
+T7 P0: plays Pluto - Friendly Pooch for 0
+T7 P0: plays Elinor - Renowned Diplomat for 3
+T7 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 6)
+T7 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 7)
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 8)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Benja - Guardian of the Dragon Gem (P1's) [debuff]
+T8 P1: inks Jafar - Royal Vizier
+T8 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: Benja - Guardian of the Dragon Gem challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T9 P0:   [principles] clocks me 2 / them 5 (rate 5 vs 4), initiative me (+0.18), posture race, safe questers 3/5, top threats: Benja - Guardian of the Dragon Gem 5.1, Dumbo - Ninth Wonder of the Universe 3.3
+T9 P0: inks Mickey Mouse - Best in Town
+T9 P0: plays Finnick - Tiny Terror for 1
+T9 P0:   Finnick - Tiny Terror: YOU BETTER RUN
+T9 P0:     P0 picks Benja - Guardian of the Dragon Gem (P1's) [bounce]
+T9 P0:   returns Benja - Guardian of the Dragon Gem to hand
+T9 P0: plays Pluto - Friendly Pooch for 1
+T9 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 10)
+T9 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 11)
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 12)
+T9 P0: quests with Aurora - Holding Court (+1, now 13)
+T9 P0:   Aurora - Holding Court: ROYAL WELCOME
+T9 P0: quests with Elinor - Renowned Diplomat (+1, now 14)
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [debuff]
+T10 P1: inks Junior Woodchuck Guidebook
+T10 P1: plays Demona - Imperious Spellcaster for 3
+T10 P1: Dumbo - Ninth Wonder of the Universe challenges Pluto - Friendly Pooch: deals 3, takes 0
+T10 P1: Pluto - Friendly Pooch is banished
+T10 P1: plays Jafar - Royal Vizier for 2
+T10 P1: Toulouse - Rough and Tumble challenges Aurora - Holding Court: deals 1, takes 1
+T11 P0:   [principles] clocks me 1 / them 5 (rate 6 vs 4), initiative even (+0.10), posture race, safe questers 0/6, top threats: Demona - Imperious Spellcaster 2.4, Dumbo - Ninth Wonder of the Universe 2.3
+T11 P0: quests with Aurora - Holding Court (+1, now 16)
+T11 P0:   Aurora - Holding Court: ROYAL WELCOME
+T11 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 17)
+T11 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 18)
+T11 P0: quests with Elinor - Renowned Diplomat (+1, now 19)
+T11 P0: quests with Finnick - Tiny Terror (+1, now 20)
+T11 P0: GAME OVER: P0 wins

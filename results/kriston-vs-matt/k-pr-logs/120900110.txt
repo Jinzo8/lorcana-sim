@@ -1,0 +1,82 @@
+T0 P0: P0 mulligans 7
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Lionheart - Incumbent Mayor
+T1 P0: plays Pluto - Friendly Pooch for 1
+T2 P1: inks Mrs. Incredible - Super Stretchy
+T3 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.80), posture race, safe questers 1/1, top threats: none
+T3 P0: inks Aladdin - Doing His Part
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Finnick - Tiny Terror [play_free]
+T3 P0:   P0 plays Finnick - Tiny Terror for free
+T3 P0: quests with Pluto - Friendly Pooch (+1, now 1)
+T4 P1: inks Luisa Madrigal - Confident Climber
+T5 P0:   [principles] clocks me 6 / them 34 (rate 3 vs 0), initiative me (+0.89), posture race, safe questers 3/3, top threats: none
+T5 P0: inks Nani - Stage Manager
+T5 P0: plays Grandmother Willow - Ancient Advisor for 2
+T5 P0: plays Ursula - Deceiver for 1
+T5 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T5 P0:     P0 picks Can't Hold It Back Anymore (P1's) [discard_from_opponent]
+T5 P0: quests with Pluto - Friendly Pooch (+1, now 2)
+T5 P0: quests with Pocahontas - Guiding the Tribe (+1, now 3)
+T5 P0: quests with Finnick - Tiny Terror (+1, now 4)
+T6 P1: inks Junior Woodchuck Guidebook
+T6 P1: plays Benja - Guardian of the Dragon Gem for 3
+T6 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P0:   [principles] clocks me 3 / them 8 (rate 5 vs 2), initiative me (+0.46), posture race, safe questers 2/5, top threats: Benja - Guardian of the Dragon Gem 7.1
+T7 P0: inks Mickey Mouse - Expedition Leader
+T7 P0: quests with Pocahontas - Guiding the Tribe (+1, now 5)
+T7 P0: quests with Ursula - Deceiver (+1, now 6)
+T7 P0: plays Grandmother Willow - Ancient Advisor for 1
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 7)
+T7 P0: quests with Finnick - Tiny Terror (+1, now 8)
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T8 P1: inks Junior Woodchuck Guidebook
+T8 P1: plays Shere Khan - Khan Industries CEO for 4
+T8 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P1:     P1 picks Benja - Guardian of the Dragon Gem [buff]
+T8 P1: sings Strength of a Raging Fire with Benja - Guardian of the Dragon Gem
+T8 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [damage]
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T9 P0:   [principles] clocks me 2 / them 6 (rate 5 vs 3), initiative me (+0.21), posture race, safe questers 0/5, top threats: Benja - Guardian of the Dragon Gem 5.1, Shere Khan - Khan Industries CEO 3.5
+T9 P0: Pocahontas - Guiding the Tribe challenges Benja - Guardian of the Dragon Gem: deals 2, takes 2
+T9 P0: Ursula - Deceiver challenges Benja - Guardian of the Dragon Gem: deals 1, takes 2
+T9 P0: Benja - Guardian of the Dragon Gem is banished
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 10)
+T9 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 11)
+T9 P0: quests with Finnick - Tiny Terror (+1, now 12)
+T9 P0: plays Mickey Mouse - Amber Champion for 3
+T10 P1: inks Pepita - Watchful Alebrije
+T10 P1: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T10 P1: Grandmother Willow - Ancient Advisor is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0:   [principles] clocks me 2 / them 6 (rate 5 vs 3), initiative even (+0.15), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 5.8, Shere Khan - Khan Industries CEO 3.5
+T11 P0: inks Mickey Mouse - Best in Town
+T11 P0: plays Grandmother Willow - Ancient Advisor for 2
+T11 P0: plays Mike Wazowski - Heroic Climber for 1
+T11 P0:   P0 takes revealed Lionheart - Incumbent Mayor
+T11 P0:   P1 takes revealed Hades - Looking for a Deal
+T11 P0: plays Mickey Mouse - Best in Town for 1
+T11 P0: quests with Ursula - Deceiver (+1, now 13)
+T11 P0: quests with Pluto - Friendly Pooch (+1, now 14)
+T11 P0: quests with Pocahontas - Guiding the Tribe (+1, now 15)
+T11 P0: quests with Finnick - Tiny Terror (+1, now 16)
+T11 P0: quests with Mickey Mouse - Amber Champion (+1, now 17)
+T12 P1: inks Hades - Looking for a Deal
+T12 P1: plays Hades - Looking for a Deal for 5
+T12 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T12 P1:     P1 picks Mickey Mouse - Best in Town (P0's) [debuff]
+T12 P1:   P0 puts Mickey Mouse - Best in Town on the bottom of their deck
+T12 P1: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T12 P1: Mickey Mouse - Amber Champion is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T12 P1: Pluto - Friendly Pooch is banished
+T13 P0:   [principles] clocks me 1 / them 5 (rate 5 vs 4), initiative even (-0.08), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Shere Khan - Khan Industries CEO 2.5
+T13 P0: quests with Pocahontas - Guiding the Tribe (+1, now 18)
+T13 P0: quests with Finnick - Tiny Terror (+1, now 19)
+T13 P0: quests with Ursula - Deceiver (+1, now 20)
+T13 P0: GAME OVER: P0 wins

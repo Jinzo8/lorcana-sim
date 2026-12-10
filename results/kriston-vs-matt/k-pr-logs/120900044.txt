@@ -1,0 +1,91 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Thomas - Wide-Eyed Recruit
+T1 P0: plays Finnick - Tiny Terror for 1
+T2 P1: inks Mrs. Incredible - Super Stretchy
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Thomas - Wide-Eyed Recruit
+T3 P0: plays Mike Wazowski - Heroic Climber for 2
+T3 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T4 P1: inks Mrs. Incredible - Super Stretchy
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 8 / them 12 (rate 2 vs 1), initiative me (+0.33), posture race, safe questers 1/2, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Ursula - Deceiver
+T5 P0: plays Pluto - Friendly Pooch for 1
+T5 P0: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T5 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T5 P0:   P1 takes revealed Cheshire Cat - Inexplicable
+T5 P0: plays Mickey Mouse - Best in Town for 1
+T5 P0: plays Pluto - Friendly Pooch for 1
+T5 P0: quests with Finnick - Tiny Terror (+1, now 2)
+T6 P1: inks Junior Woodchuck Guidebook
+T6 P1: Luisa Madrigal - Pushing Through challenges Finnick - Tiny Terror: deals 2, takes 1
+T6 P1: Finnick - Tiny Terror is banished
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 4 / them 8 (rate 5 vs 2), initiative me (+0.24), posture race, safe questers 2/4, top threats: Cheshire Cat - Inexplicable 5.2, Luisa Madrigal - Pushing Through 4.6
+T7 P0: inks Mickey Mouse - Amber Champion
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T7 P0: plays Dale - Ready for His Shot for 4
+T7 P0: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T7 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T7 P0:   P1 takes revealed Jafar - Royal Vizier
+T7 P0: Pluto - Friendly Pooch challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 6)
+T8 P1: inks Jafar - Royal Vizier
+T8 P1: plays Hades - Looking for a Deal for 5
+T8 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T8 P1:     P1 picks Dale - Ready for His Shot (P0's) [debuff]
+T8 P1:   P0 puts Dale - Ready for His Shot on the bottom of their deck
+T8 P1: Cheshire Cat - Inexplicable challenges Pluto - Friendly Pooch: deals 3, takes 0
+T8 P1: Pluto - Friendly Pooch is banished
+T9 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative even (+0.00), posture race, safe questers 2/3, top threats: Hades - Looking for a Deal 5.5, Cheshire Cat - Inexplicable 5.2
+T9 P0: plays Elinor - Renowned Diplomat for 4
+T9 P0: inks Ursula - Deceiver
+T9 P0: plays Mike Wazowski - Heroic Climber for 2
+T9 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 8)
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T9 P0:   P0 takes revealed Mickey Mouse - Expedition Leader
+T9 P0:   P1 takes revealed Pepita - Watchful Alebrije
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 10)
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:     P0 picks Hades - Looking for a Deal (P1's) [debuff]
+T10 P1: inks Angel - Experiment 624
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P1: Cheshire Cat - Inexplicable challenges Pluto - Friendly Pooch: deals 3, takes 0
+T10 P1: Pluto - Friendly Pooch is banished
+T10 P1: Hades - Looking for a Deal challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T11 P0:   [principles] clocks me 2 / them 5 (rate 5 vs 4), initiative even (-0.10), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T11 P0: inks Nani - Stage Manager
+T11 P0: plays Mickey Mouse - Amber Champion for 4
+T11 P0: quests with Mickey Mouse - Best in Town (+2, now 13)
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T11 P0:   P0 takes revealed Ursula - Deceiver
+T11 P0:   P1 takes revealed Cheshire Cat - Inexplicable
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 15)
+T11 P0:   P0 takes revealed Lionheart - Incumbent Mayor
+T11 P0: plays Ursula - Deceiver for 2
+T11 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T11 P0:     P0 picks Can't Hold It Back Anymore (P1's) [discard_from_opponent]
+T11 P0: plays Aurora - Holding Court for 1
+T11 P0: quests with Elinor - Renowned Diplomat (+1, now 16)
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T12 P1: inks Pepita - Watchful Alebrije
+T12 P1: plays Luisa Madrigal - Confident Climber for 5
+T12 P1: plays Jafar - Royal Vizier for 2
+T12 P1: Hades - Looking for a Deal challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T12 P1: Mike Wazowski - Heroic Climber is banished
+T12 P1: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T12 P1: Elinor - Renowned Diplomat is banished
+T12 P1: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T12 P1:     P1 picks Mickey Mouse - Amber Champion (P0's) [damage]
+T12 P1: Mickey Mouse - Amber Champion is banished
+T13 P0:   [principles] clocks me 1 / them 3 (rate 5 vs 6), initiative them (-0.28), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Confident Climber 2.9
+T13 P0: quests with Mickey Mouse - Best in Town (+2, now 19)
+T13 P0: quests with Mike Wazowski - Heroic Climber (+1, now 20)
+T13 P0: GAME OVER: P0 wins

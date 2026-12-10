@@ -1,0 +1,142 @@
+T0 P1: P1 mulligans 3
+T0 P0: P0 mulligans 0
+T1 P1: inks Lionheart - Incumbent Mayor
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Mrs. Incredible - Super Stretchy
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Nani - Stage Manager
+T3 P1: plays Mike Wazowski - Heroic Climber for 2
+T3 P1:   P1 takes revealed Dale - Ready for His Shot
+T3 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T4 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative them (-0.22), posture race, safe questers 1/1, top threats: Mike Wazowski - Heroic Climber 5.7
+T4 P0: inks Luisa Madrigal - Pushing Through
+T4 P0: plays Pepita - Watchful Alebrije for 2
+T5 P1: inks Ursula - Deceiver
+T5 P1: plays Pocahontas - Guiding the Tribe for 2
+T5 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T6 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.09), posture race, safe questers 1/2, top threats: Pocahontas - Guiding the Tribe 6.0, Mike Wazowski - Heroic Climber 5.7
+T6 P0: inks Hades - Looking for a Deal
+T6 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T6 P0: Pepita - Watchful Alebrije challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T6 P0: Pocahontas - Guiding the Tribe is banished
+T6 P0: quests with Rafiki - Mystical Fighter (+1, now 1)
+T7 P1: inks Aladdin - Doing His Part
+T7 P1: plays Dale - Ready for His Shot for 4
+T7 P1: Mike Wazowski - Heroic Climber challenges Rafiki - Mystical Fighter: deals 4, takes 0
+T7 P1: Rafiki - Mystical Fighter is banished
+T8 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative them (-0.32), posture defend, safe questers 1/2, top threats: Dale - Ready for His Shot 11.5, Mike Wazowski - Heroic Climber 6.3
+T8 P0: inks Jafar - Royal Vizier
+T8 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T8 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 4
+T8 P0: Pepita - Watchful Alebrije is banished
+T8 P0: Mike Wazowski - Heroic Climber is banished
+T9 P1: inks Mickey Mouse - Amber Champion
+T9 P1: plays Pocahontas - Peacekeeper for 5
+T9 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T9 P1: quests with Dale - Ready for His Shot (+2, now 2)
+T10 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 4), initiative them (-0.31), posture flip, safe questers 2/2, top threats: Pocahontas - Peacekeeper 9.9, Dale - Ready for His Shot 9.5
+T10 P0: inks Demona - Scourge of the Wyvern Clan
+T10 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T10 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T10 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T10 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T10 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T10 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T10 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T10 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T11 P1: inks Mickey Mouse - Amber Champion
+T11 P1: plays Mickey Mouse - Best in Town for 1
+T11 P1: plays Elinor - Renowned Diplomat for 4
+T11 P1: quests with Dale - Ready for His Shot (+2, now 4)
+T11 P1: quests with Pocahontas - Peacekeeper (+2, now 6)
+T11 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P0:   [principles] clocks me 5 / them 2 (rate 3 vs 7), initiative them (-0.40), posture flip, safe questers 3/3, top threats: Pocahontas - Peacekeeper 5.9, Dale - Ready for His Shot 5.5
+T12 P0: inks Junior Woodchuck Guidebook
+T12 P0: plays Toulouse - Rough and Tumble for 2
+T12 P0: plays Sven - Leaping Reindeer for 4
+T12 P0: Sven - Leaping Reindeer challenges Dale - Ready for His Shot: deals 5, takes 4
+T12 P0: Sven - Leaping Reindeer is banished
+T12 P0: Dale - Ready for His Shot is banished
+T12 P0: sings Strength of a Raging Fire with Peter Pan's Shadow - Elusive Prankster
+T12 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T12 P0: Elinor - Renowned Diplomat is banished
+T12 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T12 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 6)
+T13 P1: plays Pocahontas - Peacekeeper for 5
+T13 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T13 P1: quests with Pocahontas - Peacekeeper (+2, now 8)
+T13 P1: quests with Mickey Mouse - Best in Town (+2, now 10)
+T14 P0:   [principles] clocks me 4 / them 2 (rate 4 vs 6), initiative even (-0.14), posture defend, safe questers 3/4, top threats: Pocahontas - Peacekeeper 5.5, Pocahontas - Peacekeeper 5.5
+T14 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P0: Peter Pan's Shadow - Elusive Prankster challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T14 P0: Peter Pan's Shadow - Elusive Prankster challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T14 P0: Mickey Mouse - Best in Town is banished
+T14 P0: plays Junior Woodchuck Guidebook for 2
+T14 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T14 P0: Junior Woodchuck Guidebook is banished
+T14 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T14 P0: plays Strength of a Raging Fire for 3
+T14 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [damage]
+T15 P1: plays Grandmother Willow - Ancient Advisor for 2
+T15 P1: plays Elinor - Renowned Diplomat for 3
+T15 P1: quests with Pocahontas - Peacekeeper (+2, now 12)
+T15 P1: quests with Pocahontas - Peacekeeper (+2, now 14)
+T15 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P0:   [principles] clocks me 3 / them 1 (rate 4 vs 6), initiative them (-0.16), posture defend, safe questers 3/4, top threats: Pocahontas - Peacekeeper 3.5, Pocahontas - Peacekeeper 3.5
+T16 P0: Peter Pan's Shadow - Elusive Prankster challenges Pocahontas - Peacekeeper: deals 2, takes 3
+T16 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T16 P0: Pocahontas - Peacekeeper is banished
+T16 P0: inks Pepita - Watchful Alebrije
+T16 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T16 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T16 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T16 P0: plays Cheshire Cat - Inexplicable for 3
+T16 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P0: plays Pepita - Watchful Alebrije for 2
+T17 P1: quests with Pocahontas - Peacekeeper (+2, now 16)
+T17 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 17)
+T17 P1: quests with Elinor - Renowned Diplomat (+1, now 18)
+T17 P1: plays Aurora - Holding Court for 0
+T17 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T18 P0:   [principles] clocks me 2 / them 1 (rate 5 vs 5), initiative even (+0.03), posture defend, safe questers 2/5, top threats: Pocahontas - Peacekeeper 3.5, Elinor - Renowned Diplomat 2.3
+T18 P0: Dumbo - Ninth Wonder of the Universe challenges Pocahontas - Peacekeeper: deals 3, takes 3
+T18 P0: Dumbo - Ninth Wonder of the Universe is banished
+T18 P0: Peter Pan's Shadow - Elusive Prankster challenges Pocahontas - Peacekeeper: deals 2, takes 3
+T18 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P0: Toulouse - Rough and Tumble challenges Pocahontas - Peacekeeper: deals 1, takes 3
+T18 P0: Toulouse - Rough and Tumble is banished
+T18 P0: Pocahontas - Peacekeeper is banished
+T18 P0: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T18 P0: Grandmother Willow - Ancient Advisor is banished
+T18 P0: Pepita - Watchful Alebrije challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T18 P0: Pepita - Watchful Alebrije is banished
+T18 P0: Elinor - Renowned Diplomat is banished
+T18 P0: plays Can't Hold It Back Anymore for 4
+T18 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T18 P0:     P0 picks Aurora - Holding Court (P1's) [debuff]
+T18 P0: Aurora - Holding Court is banished
+T18 P0: plays Junior Woodchuck Guidebook for 2
+T18 P0: inks Dumbo - Ninth Wonder of the Universe
+T18 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T18 P0: Junior Woodchuck Guidebook is banished
+T18 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T19 P1: plays Nani - Stage Manager for 3
+T19 P1:     P1 picks Ursula - Deceiver [look_take]
+T19 P1: plays Dale - Ready for His Shot for 4
+T20 P0:   [principles] clocks me 7 / them 1 (rate 1 vs 3), initiative them (-0.28), posture defend, safe questers 0/1, top threats: Dale - Ready for His Shot 3.5, Nani - Stage Manager 2.2
+T20 P0: inks Luisa Madrigal - Confident Climber
+T20 P0: plays Demona - Imperious Spellcaster for 3
+T20 P0: plays Sven - Leaping Reindeer for 4
+T20 P0:     P0 picks Can't Hold It Back Anymore [discard_own]
+T20 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T20 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T20 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T20 P0: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T21 P1: quests with Dale - Ready for His Shot (+2, now 21)
+T21 P1: GAME OVER: P1 wins

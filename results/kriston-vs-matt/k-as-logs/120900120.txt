@@ -1,0 +1,121 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Experiment 624
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Nani - Stage Manager
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.10), posture race, safe questers 1/1, top threats: Aurora - Holding Court 5.8
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Finnick - Tiny Terror
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T4 P1:   P1 plays Pluto - Friendly Pooch for free
+T5 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative them (-0.17), posture defend, safe questers 1/2, top threats: Pocahontas - Guiding the Tribe 6.0, Aurora - Holding Court 5.8
+T5 P0: inks Hades - Looking for a Deal
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T6 P1: inks Aladdin - Doing His Part
+T6 P1: Pluto - Friendly Pooch: GOOD DOG
+T6 P1: plays Dale - Ready for His Shot for 3
+T6 P1: quests with Aurora - Holding Court (+1, now 1)
+T6 P1:   Aurora - Holding Court: ROYAL WELCOME
+T6 P1: quests with Pocahontas - Guiding the Tribe (+1, now 2)
+T7 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 5), initiative them (-0.29), posture defend, safe questers 2/3, top threats: Dale - Ready for His Shot 9.5, Pocahontas - Guiding the Tribe 5.2
+T7 P0: inks Hades - Looking for a Deal
+T7 P0: plays Luisa Madrigal - Pushing Through for 1
+T7 P0: plays Luisa Madrigal - Pushing Through for 1
+T7 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T7 P0: Rafiki - Mystical Fighter challenges Pocahontas - Guiding the Tribe: deals 3, takes 3
+T7 P0: Rafiki - Mystical Fighter is banished
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T8 P1: inks Nani - Stage Manager
+T8 P1: plays Mickey Mouse - Expedition Leader for 4
+T8 P1: quests with Dale - Ready for His Shot (+2, now 4)
+T8 P1: quests with Aurora - Holding Court (+1, now 5)
+T8 P1:   Aurora - Holding Court: ROYAL WELCOME
+T8 P1: quests with Pluto - Friendly Pooch (+1, now 6)
+T9 P0:   [principles] clocks me 5 / them 3 (rate 4 vs 6), initiative them (-0.18), posture defend, safe questers 2/4, top threats: Dale - Ready for His Shot 7.5, Mickey Mouse - Expedition Leader 7.4
+T9 P0: inks Demona - Scourge of the Wyvern Clan
+T9 P0: plays Hades - Looking for a Deal for 5
+T9 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T9 P0:   P1 puts Mickey Mouse - Expedition Leader on the bottom of their deck
+T9 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 2
+T9 P0: Aurora - Holding Court is banished
+T9 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 2
+T9 P0: Pluto - Friendly Pooch is banished
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0: quests with Jafar - Royal Vizier (+1, now 2)
+T10 P1: inks Dale - Ready for His Shot
+T10 P1: plays Grandmother Willow - Ancient Advisor for 2
+T10 P1: plays Elinor - Renowned Diplomat for 3
+T10 P1: Dale - Ready for His Shot challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T10 P1: Luisa Madrigal - Pushing Through is banished
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:   [principles] clocks me 4 / them 4 (rate 4 vs 4), initiative even (-0.05), posture race, safe questers 2/4, top threats: Dale - Ready for His Shot 9.5, Elinor - Renowned Diplomat 5.5
+T11 P0: plays Benja - Guardian of the Dragon Gem for 3
+T11 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T12 P1: plays Pocahontas - Guiding the Tribe for 1
+T12 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T12 P1: quests with Dale - Ready for His Shot (+2, now 8)
+T12 P1: quests with Elinor - Renowned Diplomat (+1, now 9)
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T13 P0:   [principles] clocks me 3 / them 2 (rate 6 vs 5), initiative even (-0.04), posture defend, safe questers 2/5, top threats: Dale - Ready for His Shot 5.5, Elinor - Renowned Diplomat 3.5
+T13 P0: plays Jafar - Royal Vizier for 2
+T13 P0: Hades - Looking for a Deal challenges Grandmother Willow - Ancient Advisor: deals 3, takes 2
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T13 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 5)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T14 P1: plays Dale - Ready for His Shot for 4
+T14 P1: Pocahontas - Guiding the Tribe challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T14 P1: Benja - Guardian of the Dragon Gem is banished
+T14 P1: Elinor - Renowned Diplomat challenges Hades - Looking for a Deal: deals 4, takes 3
+T14 P1: Hades - Looking for a Deal is banished
+T14 P1: Dale - Ready for His Shot challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T14 P1: Luisa Madrigal - Pushing Through is banished
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Jafar - Royal Vizier (P0's) [debuff]
+T15 P0:   [principles] clocks me 4 / them 2 (rate 3 vs 6), initiative them (-0.30), posture flip, safe questers 3/3, top threats: Dale - Ready for His Shot 5.5, Dale - Ready for His Shot 5.5
+T15 P0: plays Shere Khan - Khan Industries CEO for 4
+T15 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T15 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T15 P0: quests with Jafar - Royal Vizier (+1, now 8)
+T15 P0: Jafar - Royal Vizier challenges Elinor - Renowned Diplomat: deals 3, takes 4
+T15 P0: Jafar - Royal Vizier is banished
+T15 P0: Elinor - Renowned Diplomat is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P1: plays Pocahontas - Guiding the Tribe for 2
+T16 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T16 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T16 P1:   P1 plays Mickey Mouse - Best in Town for free
+T16 P1: plays Mike Wazowski - Heroic Climber for 2
+T16 P1:   P1 takes revealed Mickey Mouse - Amber Champion
+T16 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T16 P1: Dale - Ready for His Shot challenges Jafar - Royal Vizier: deals 4, takes 3
+T16 P1: Jafar - Royal Vizier is banished
+T16 P1: quests with Dale - Ready for His Shot (+2, now 14)
+T16 P1: quests with Pocahontas - Guiding the Tribe (+1, now 15)
+T17 P0:   [principles] clocks me 5 / them 1 (rate 2 vs 9), initiative them (-0.57), posture defend, safe questers 1/2, top threats: Dale - Ready for His Shot 3.5, Dale - Ready for His Shot 3.5
+T17 P0: Peter Pan's Shadow - Elusive Prankster challenges Dale - Ready for His Shot: deals 2, takes 4
+T17 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T17 P0: Dale - Ready for His Shot is banished
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T17 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P0: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T17 P0: Shere Khan - Khan Industries CEO is banished
+T17 P0: Dale - Ready for His Shot is banished
+T18 P1: inks Aurora - Holding Court
+T18 P1: quests with Mickey Mouse - Best in Town (+2, now 17)
+T18 P1: quests with Pocahontas - Guiding the Tribe (+1, now 18)
+T18 P1: quests with Pocahontas - Guiding the Tribe (+1, now 19)
+T18 P1: quests with Mike Wazowski - Heroic Climber (+1, now 20)
+T18 P1: GAME OVER: P1 wins

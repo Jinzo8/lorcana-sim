@@ -1,0 +1,69 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: inks Pocahontas - Peacekeeper
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Toulouse - Rough and Tumble
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Grandmother Willow - Ancient Advisor for 2
+T4 P1: plays Aurora - Holding Court for 0
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.41), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 8.6, Grandmother Willow - Ancient Advisor 4.9
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T6 P1: inks Aurora - Holding Court
+T6 P1: quests with Aurora - Holding Court (+1, now 3)
+T6 P1:   Aurora - Holding Court: ROYAL WELCOME
+T6 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
+T6 P1: plays Dale - Ready for His Shot for 3
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 6)
+T7 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 6), initiative them (-0.35), posture defend, safe questers 1/2, top threats: Dale - Ready for His Shot 7.5, Mickey Mouse - Best in Town 7.2
+T7 P0: inks Cheshire Cat - Inexplicable
+T7 P0: plays Demona - Imperious Spellcaster for 3
+T7 P0: plays Pepita - Watchful Alebrije for 2
+T7 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 4
+T7 P0: Jafar - Royal Vizier is banished
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: inks Ursula - Deceiver
+T8 P1: plays Lionheart - Incumbent Mayor for 5
+T8 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T8 P1:     P1 picks Dale - Ready for His Shot [buff]
+T8 P1:     P1 picks Grandmother Willow - Ancient Advisor [buff]
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+2, now 8)
+T8 P1: quests with Dale - Ready for His Shot (+3, now 11)
+T8 P1: quests with Aurora - Holding Court (+1, now 12)
+T8 P1:   Aurora - Holding Court: ROYAL WELCOME
+T9 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 6), initiative them (-0.26), posture defend, safe questers 0/3, top threats: Lionheart - Incumbent Mayor 6.1, Dale - Ready for His Shot 5.5
+T9 P0: inks Demona - Scourge of the Wyvern Clan
+T9 P0: plays Sven - Leaping Reindeer for 4
+T10 P1: inks Thomas - Wide-Eyed Recruit
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 13)
+T10 P1: quests with Aurora - Holding Court (+1, now 14)
+T10 P1:   Aurora - Holding Court: ROYAL WELCOME
+T10 P1: quests with Lionheart - Incumbent Mayor (+2, now 16)
+T10 P1: quests with Dale - Ready for His Shot (+2, now 18)
+T10 P1: plays Mike Wazowski - Heroic Climber for 1
+T10 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T10 P1:   P0 takes revealed Mrs. Incredible - Super Stretchy
+T10 P1: plays Aladdin - Doing His Part for 2
+T11 P0:   [principles] clocks me 5 / them 1 (rate 4 vs 8), initiative them (-0.29), posture defend, safe questers 1/4, top threats: Lionheart - Incumbent Mayor 4.2, Dale - Ready for His Shot 3.5
+T11 P0: inks Benja - Guardian of the Dragon Gem
+T11 P0: plays Mrs. Incredible - Super Stretchy for 5
+T11 P0: quests with Sven - Leaping Reindeer (+1, now 1)
+T11 P0: quests with Demona - Imperious Spellcaster (+1, now 2)
+T11 P0: quests with Pepita - Watchful Alebrije (+1, now 3)
+T11 P0:     P0 picks Demona - Imperious Spellcaster [discard_own]
+T11 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T11 P0: quests with Shere Khan - Khan Industries CEO (+1, now 4)
+T12 P1: inks Lionheart - Incumbent Mayor
+T12 P1: quests with Dale - Ready for His Shot (+2, now 20)
+T12 P1: GAME OVER: P1 wins

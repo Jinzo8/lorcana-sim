@@ -1,0 +1,174 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Mickey Mouse - Amber Champion
+T1 P0: plays Pluto - Friendly Pooch for 1
+T2 P1: inks Rafiki - Mystical Fighter
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.10), posture race, safe questers 0/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Ursula - Deceiver
+T3 P0: plays Aladdin - Doing His Part for 2
+T4 P1: inks Rafiki - Mystical Fighter
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.04), posture race, safe questers 0/2, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Thomas - Wide-Eyed Recruit
+T5 P0: plays Nani - Stage Manager for 3
+T5 P0:     P0 picks Pocahontas - Guiding the Tribe [look_take]
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 6 / them 6 (rate 3 vs 3), initiative even (-0.05), posture race, safe questers 0/3, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Dale - Ready for His Shot
+T7 P0: plays Pocahontas - Guiding the Tribe for 2
+T7 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T7 P0:     P0 picks Thomas - Wide-Eyed Recruit [play_free]
+T7 P0:   P0 plays Thomas - Wide-Eyed Recruit for free
+T7 P0: plays Aladdin - Doing His Part for 2
+T8 P1: inks Pepita - Watchful Alebrije
+T8 P1: plays Demona - Imperious Spellcaster for 3
+T9 P0:   [principles] clocks me 4 / them 5 (rate 6 vs 4), initiative even (+0.12), posture race, safe questers 0/6, top threats: Demona - Imperious Spellcaster 5.4, Cheshire Cat - Inexplicable 5.2
+T9 P0: plays Mickey Mouse - Expedition Leader for 4
+T10 P1: inks Junior Woodchuck Guidebook
+T10 P1: plays Shere Khan - Khan Industries CEO for 4
+T10 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T10 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T10 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Expedition Leader: deals 4, takes 2
+T10 P1: Mickey Mouse - Expedition Leader is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: plays Jafar - Royal Vizier for 2
+T10 P1:     P1 picks Luisa Madrigal - Confident Climber [discard_own]
+T10 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T10 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T10 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T11 P0:   [principles] clocks me 4 / them 4 (rate 6 vs 6), initiative even (-0.05), posture race, safe questers 0/6, top threats: Shere Khan - Khan Industries CEO 5.5, Demona - Imperious Spellcaster 5.4
+T11 P0: plays Dale - Ready for His Shot for 4
+T12 P1: plays Benja - Guardian of the Dragon Gem for 3
+T12 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T13 P0:   [principles] clocks me 3 / them 3 (rate 8 vs 8), initiative even (+0.03), posture race, safe questers 0/7, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T13 P0: plays Elinor - Renowned Diplomat for 4
+T13 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1: plays Can't Hold It Back Anymore for 4
+T14 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T14 P1:     P1 picks Dale - Ready for His Shot (P0's) [debuff]
+T14 P1: Demona - Imperious Spellcaster challenges Dale - Ready for His Shot: deals 4, takes 4
+T14 P1: Dale - Ready for His Shot is banished
+T14 P1: Demona - Imperious Spellcaster is banished
+T14 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0:   [principles] clocks me 3 / them 3 (rate 7 vs 7), initiative even (+0.03), posture race, safe questers 0/7, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T15 P0: plays Aurora - Holding Court for 1
+T15 P0: plays Pluto - Friendly Pooch for 1
+T15 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P1: plays Strength of a Raging Fire for 3
+T16 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [damage]
+T16 P1: Elinor - Renowned Diplomat is banished
+T17 P0:   [principles] clocks me 3 / them 3 (rate 8 vs 7), initiative even (+0.03), posture race, safe questers 0/8, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T18 P1: plays Luisa Madrigal - Pushing Through for 1
+T19 P0:   [principles] clocks me 3 / them 3 (rate 8 vs 8), initiative even (-0.02), posture race, safe questers 0/8, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T19 P0: inks Dale - Ready for His Shot
+T21 P0:   [principles] clocks me 3 / them 3 (rate 8 vs 8), initiative even (-0.02), posture race, safe questers 0/8, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T22 P1: plays Benja - Guardian of the Dragon Gem for 3
+T22 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T23 P0:   [principles] clocks me 3 / them 2 (rate 8 vs 10), initiative even (-0.10), posture defend, safe questers 0/8, top threats: Benja - Guardian of the Dragon Gem 5.1, Benja - Guardian of the Dragon Gem 5.1
+T23 P0: inks Ursula - Deceiver
+T23 P0: plays Finnick - Tiny Terror for 1
+T23 P0:   Finnick - Tiny Terror: YOU BETTER RUN
+T23 P0:     P0 picks Benja - Guardian of the Dragon Gem (P1's) [bounce]
+T23 P0:   returns Benja - Guardian of the Dragon Gem to hand
+T24 P1: plays Benja - Guardian of the Dragon Gem for 3
+T24 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T25 P0:   [principles] clocks me 3 / them 2 (rate 9 vs 10), initiative even (-0.05), posture defend, safe questers 0/9, top threats: Benja - Guardian of the Dragon Gem 5.1, Benja - Guardian of the Dragon Gem 5.1
+T25 P0: plays Mickey Mouse - Best in Town for 1
+T26 P1: plays Cheshire Cat - Inexplicable for 3
+T27 P0:   [principles] clocks me 2 / them 2 (rate 11 vs 11), initiative even (-0.05), posture race, safe questers 0/10, top threats: Benja - Guardian of the Dragon Gem 5.1, Benja - Guardian of the Dragon Gem 5.1
+T27 P0: quests with Pluto - Friendly Pooch (+1, now 1)
+T27 P0: quests with Aurora - Holding Court (+1, now 2)
+T27 P0:   Aurora - Holding Court: ROYAL WELCOME
+T27 P0: plays Nani - Stage Manager for 3
+T27 P0:     P0 picks Mickey Mouse - Best in Town [look_take]
+T27 P0: plays Mickey Mouse - Best in Town for 1
+T27 P0: plays Thomas - Wide-Eyed Recruit for 1
+T27 P0: quests with Pluto - Friendly Pooch (+1, now 3)
+T27 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T28 P1: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T28 P1: Mickey Mouse - Best in Town is banished
+T28 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T28 P1: plays Hades - Looking for a Deal for 5
+T28 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T28 P1:     P1 picks Mickey Mouse - Best in Town (P0's) [debuff]
+T28 P1:   P0 puts Mickey Mouse - Best in Town on the bottom of their deck
+T28 P1: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T28 P1: Pluto - Friendly Pooch is banished
+T28 P1: Jafar - Royal Vizier challenges Pluto - Friendly Pooch: deals 3, takes 0
+T28 P1: Pluto - Friendly Pooch is banished
+T28 P1: Cheshire Cat - Inexplicable challenges Aurora - Holding Court: deals 3, takes 1
+T28 P1: Aurora - Holding Court is banished
+T28 P1: plays Junior Woodchuck Guidebook for 2
+T28 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T28 P1: Junior Woodchuck Guidebook is banished
+T28 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T28 P1: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T28 P1:     P1 picks Nani - Stage Manager (P0's) [damage]
+T28 P1: Nani - Stage Manager is banished
+T28 P1: sings Strength of a Raging Fire with Benja - Guardian of the Dragon Gem
+T28 P1:     P1 picks Nani - Stage Manager (P0's) [damage]
+T28 P1: Nani - Stage Manager is banished
+T29 P0:   [principles] clocks me 3 / them 2 (rate 6 vs 12), initiative them (-0.31), posture defend, safe questers 0/6, top threats: Benja - Guardian of the Dragon Gem 5.1, Benja - Guardian of the Dragon Gem 5.1
+T29 P0: plays Mike Wazowski - Heroic Climber for 2
+T29 P0:   P0 takes revealed Elinor - Renowned Diplomat
+T29 P0:   P1 takes revealed Benja - Guardian of the Dragon Gem
+T29 P0: plays Elinor - Renowned Diplomat for 4
+T29 P0: Aladdin - Doing His Part challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T29 P0: Aladdin - Doing His Part is banished
+T29 P0: Benja - Guardian of the Dragon Gem is banished
+T29 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T29 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T30 P1: inks Benja - Guardian of the Dragon Gem
+T30 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T30 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T30 P1: Shere Khan - Khan Industries CEO challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T30 P1: Thomas - Wide-Eyed Recruit is banished
+T30 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T30 P1: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T30 P1: Mike Wazowski - Heroic Climber is banished
+T30 P1: Luisa Madrigal - Pushing Through challenges Finnick - Tiny Terror: deals 2, takes 1
+T30 P1: Finnick - Tiny Terror is banished
+T30 P1: Cheshire Cat - Inexplicable challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T30 P1: Pocahontas - Guiding the Tribe is banished
+T30 P1: Hades - Looking for a Deal challenges Aladdin - Doing His Part: deals 3, takes 3
+T30 P1: Aladdin - Doing His Part is banished
+T30 P1: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T30 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [damage]
+T30 P1: Elinor - Renowned Diplomat is banished
+T30 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T30 P1: Jafar - Royal Vizier challenges Thomas - Wide-Eyed Recruit: deals 3, takes 0
+T30 P1: Luisa Madrigal - Pushing Through challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T30 P1: Thomas - Wide-Eyed Recruit is banished
+T31 P0:   [principles] clocks me 26 / them 2 (rate 0 vs 12), initiative them (-0.93), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Benja - Guardian of the Dragon Gem 5.1
+T31 P0: inks Lionheart - Incumbent Mayor
+T31 P0: plays Aurora - Holding Court for 1
+T31 P0: plays Pluto - Friendly Pooch for 1
+T31 P0: plays Mickey Mouse - Expedition Leader for 4
+T32 P1: plays Can't Hold It Back Anymore for 4
+T32 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T32 P1:     P1 picks Mickey Mouse - Expedition Leader (P0's) [debuff]
+T32 P1: Mickey Mouse - Expedition Leader is banished
+T32 P1: plays Angel - Experiment 624 for 4
+T32 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T32 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 6)
+T32 P1: quests with Shere Khan - Khan Industries CEO (+1, now 7)
+T32 P1: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T32 P1: quests with Pepita - Watchful Alebrije (+1, now 9)
+T32 P1: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T32 P1: quests with Jafar - Royal Vizier (+1, now 11)
+T32 P1: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T32 P1: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T32 P1: quests with Hades - Looking for a Deal (+1, now 14)
+T33 P0:   [principles] clocks me 6 / them 1 (rate 2 vs 13), initiative them (-0.77), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 3.9, Benja - Guardian of the Dragon Gem 3.1
+T33 P0: plays Mickey Mouse - Best in Town for 1
+T33 P0: quests with Aurora - Holding Court (+1, now 6)
+T33 P0:   Aurora - Holding Court: ROYAL WELCOME
+T33 P0: quests with Pluto - Friendly Pooch (+1, now 7)
+T34 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 16)
+T34 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 18)
+T34 P1: quests with Luisa Madrigal - Pushing Through (+1, now 19)
+T34 P1: quests with Pepita - Watchful Alebrije (+1, now 20)
+T34 P1: GAME OVER: P1 wins

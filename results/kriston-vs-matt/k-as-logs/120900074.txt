@@ -1,0 +1,203 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Strength of a Raging Fire
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Mickey Mouse - Best in Town
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.21), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Demona - Scourge of the Wyvern Clan
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T4 P1:   P1 plays Pluto - Friendly Pooch for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.54), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 8.6, Pocahontas - Guiding the Tribe 5.0
+T5 P0: inks Strength of a Raging Fire
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T6 P1: inks Aladdin - Doing His Part
+T6 P1: plays Elinor - Renowned Diplomat for 4
+T6 P1: Pocahontas - Guiding the Tribe challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T6 P1: quests with Pluto - Friendly Pooch (+1, now 5)
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T7 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.41), posture defend, safe questers 0/2, top threats: Mickey Mouse - Best in Town 6.6, Elinor - Renowned Diplomat 4.3
+T7 P0: inks Dumbo - Ninth Wonder of the Universe
+T7 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: plays Sven - Leaping Reindeer for 4
+T7 P0: Sven - Leaping Reindeer challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T7 P0: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T7 P0: Pluto - Friendly Pooch is banished
+T7 P0: plays Luisa Madrigal - Pushing Through for 1
+T8 P1: inks Mickey Mouse - Best in Town
+T8 P1: plays Grandmother Willow - Ancient Advisor for 2
+T8 P1: plays Dale - Ready for His Shot for 3
+T8 P1: Elinor - Renowned Diplomat challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T8 P1: Luisa Madrigal - Pushing Through is banished
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.22), posture defend, safe questers 1/3, top threats: Dale - Ready for His Shot 9.5, Elinor - Renowned Diplomat 5.5
+T9 P0: inks Benja - Guardian of the Dragon Gem
+T9 P0: Sven - Leaping Reindeer challenges Elinor - Renowned Diplomat: deals 5, takes 4
+T9 P0: Sven - Leaping Reindeer is banished
+T9 P0: Elinor - Renowned Diplomat is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Angel - Experiment 624 for 4
+T9 P0:     P0 picks Can't Hold It Back Anymore [discard_own]
+T9 P0: Angel - Experiment 624: GOOD AIM, discards Can't Hold It Back Anymore
+T9 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [damage]
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 3), initiative even (-0.03), posture defend, safe questers 0/3, top threats: Dale - Ready for His Shot 9.5, Elinor - Renowned Diplomat 5.5
+T11 P0:     P0 picks Junior Woodchuck Guidebook [discard_own]
+T11 P0: Angel - Experiment 624: GOOD AIM, discards Junior Woodchuck Guidebook
+T11 P0:     P0 picks Dale - Ready for His Shot (P1's) [damage]
+T12 P1: inks Thomas - Wide-Eyed Recruit
+T12 P1: plays Pluto - Friendly Pooch for 1
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 5), initiative them (-0.26), posture defend, safe questers 0/3, top threats: Dale - Ready for His Shot 7.5, Elinor - Renowned Diplomat 4.5
+T13 P0: plays Strength of a Raging Fire for 3
+T13 P0:     P0 picks Dale - Ready for His Shot (P1's) [damage]
+T13 P0: Dale - Ready for His Shot is banished
+T14 P1: plays Finnick - Tiny Terror for 1
+T14 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T14 P1:     P1 picks Luisa Madrigal - Pushing Through (P0's) [bounce]
+T14 P1:   returns Luisa Madrigal - Pushing Through to hand
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.26), posture defend, safe questers 0/2, top threats: Elinor - Renowned Diplomat 5.4, Elinor - Renowned Diplomat 5.4
+T15 P0: plays Luisa Madrigal - Pushing Through for 1
+T15 P0: plays Pepita - Watchful Alebrije for 2
+T16 P1: plays Mickey Mouse - Amber Champion for 4
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0:   [principles] clocks me 5 / them 3 (rate 4 vs 5), initiative them (-0.16), posture defend, safe questers 0/4, top threats: Elinor - Renowned Diplomat 4.3, Elinor - Renowned Diplomat 4.3
+T17 P0: plays Jafar - Royal Vizier for 2
+T18 P1: plays Ursula - Deceiver for 2
+T18 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P0:   [principles] clocks me 4 / them 3 (rate 5 vs 6), initiative even (-0.12), posture defend, safe questers 1/5, top threats: Elinor - Renowned Diplomat 4.3, Elinor - Renowned Diplomat 4.3
+T19 P0: plays Shere Khan - Khan Industries CEO for 4
+T19 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T19 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T20 P1: plays Mickey Mouse - Best in Town for 1
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T21 P0:   [principles] clocks me 4 / them 2 (rate 6 vs 8), initiative even (-0.12), posture defend, safe questers 1/6, top threats: Mickey Mouse - Best in Town 4.6, Elinor - Renowned Diplomat 3.3
+T21 P0: plays Strength of a Raging Fire for 3
+T21 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [damage]
+T21 P0: Mickey Mouse - Best in Town is banished
+T22 P1: plays Pluto - Friendly Pooch for 1
+T22 P1: quests with Elinor - Renowned Diplomat (+1, now 7)
+T22 P1: quests with Finnick - Tiny Terror (+1, now 8)
+T22 P1: quests with Ursula - Deceiver (+1, now 9)
+T22 P1: quests with Mickey Mouse - Amber Champion (+1, now 10)
+T22 P1: quests with Pluto - Friendly Pooch (+1, now 11)
+T22 P1: quests with Elinor - Renowned Diplomat (+1, now 12)
+T22 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T22 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T22 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T22 P1:     P1 picks Angel - Experiment 624 (P0's) [debuff]
+T23 P0:   [principles] clocks me 4 / them 1 (rate 6 vs 7), initiative even (-0.09), posture defend, safe questers 1/6, top threats: Elinor - Renowned Diplomat 2.3, Elinor - Renowned Diplomat 2.3
+T23 P0: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T23 P0: Shere Khan - Khan Industries CEO is banished
+T23 P0: Elinor - Renowned Diplomat is banished
+T23 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T23 P0: Angel - Experiment 624 challenges Pluto - Friendly Pooch: deals 3, takes 0
+T23 P0: Pepita - Watchful Alebrije challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T23 P0: Pepita - Watchful Alebrije is banished
+T23 P0: Elinor - Renowned Diplomat is banished
+T23 P0: plays Hades - Looking for a Deal for 5
+T23 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T23 P0:     P0 picks Mickey Mouse - Amber Champion (P1's) [debuff]
+T23 P0:   P1 puts Mickey Mouse - Amber Champion on the bottom of their deck
+T23 P0: Pluto - Friendly Pooch is banished
+T23 P0: Jafar - Royal Vizier challenges Ursula - Deceiver: deals 3, takes 1
+T23 P0: Ursula - Deceiver is banished
+T23 P0: Luisa Madrigal - Pushing Through challenges Finnick - Tiny Terror: deals 2, takes 1
+T23 P0: Finnick - Tiny Terror is banished
+T23 P0: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T24 P1: plays Ursula - Deceiver for 2
+T24 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T24 P1: Pluto - Friendly Pooch: GOOD DOG
+T24 P1: plays Mickey Mouse - Amber Champion for 3
+T25 P0:   [principles] clocks me 4 / them 2 (rate 5 vs 3), initiative me (+0.22), posture defend, safe questers 3/5, top threats: Mickey Mouse - Amber Champion 3.2, Ursula - Deceiver 2.9
+T25 P0: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T25 P0: Pluto - Friendly Pooch is banished
+T25 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T25 P0: plays Can't Hold It Back Anymore for 4
+T25 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T25 P0:     P0 picks Mickey Mouse - Amber Champion (P1's) [debuff]
+T25 P0: Angel - Experiment 624 challenges Mickey Mouse - Amber Champion: deals 3, takes 0
+T25 P0: Mickey Mouse - Amber Champion is banished
+T25 P0: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T25 P0: quests with Hades - Looking for a Deal (+1, now 3)
+T26 P1: plays Elinor - Renowned Diplomat for 4
+T26 P1: quests with Ursula - Deceiver (+1, now 15)
+T26 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T27 P0:   [principles] clocks me 4 / them 2 (rate 5 vs 2), initiative me (+0.39), posture defend, safe questers 2/5, top threats: Elinor - Renowned Diplomat 3.3, Ursula - Deceiver 2.9
+T27 P0: Angel - Experiment 624 challenges Ursula - Deceiver: deals 3, takes 1
+T27 P0: Ursula - Deceiver is banished
+T27 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T27 P0: plays Luisa Madrigal - Confident Climber for 5
+T27 P0: quests with Hades - Looking for a Deal (+1, now 4)
+T27 P0: quests with Shere Khan - Khan Industries CEO (+1, now 5)
+T27 P0: quests with Jafar - Royal Vizier (+1, now 6)
+T27 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T27 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T28 P1: plays Grandmother Willow - Ancient Advisor for 2
+T28 P1: plays Pocahontas - Guiding the Tribe for 1
+T28 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T28 P1: quests with Elinor - Renowned Diplomat (+1, now 16)
+T28 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T29 P0:   [principles] clocks me 3 / them 2 (rate 6 vs 3), initiative me (+0.36), posture defend, safe questers 2/6, top threats: Elinor - Renowned Diplomat 3.3, Pocahontas - Guiding the Tribe 3.0
+T29 P0: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T29 P0: Shere Khan - Khan Industries CEO is banished
+T29 P0: Elinor - Renowned Diplomat is banished
+T29 P0: plays Mrs. Incredible - Super Stretchy for 5
+T29 P0: quests with Angel - Experiment 624 (+1, now 7)
+T29 P0: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T29 P0: quests with Jafar - Royal Vizier (+1, now 9)
+T29 P0: quests with Hades - Looking for a Deal (+1, now 10)
+T29 P0: quests with Luisa Madrigal - Confident Climber (+1, now 11)
+T30 P1: plays Pocahontas - Peacekeeper for 4
+T30 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T30 P1: quests with Pocahontas - Guiding the Tribe (+1, now 17)
+T31 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T31 P0:     P0 chooses mode 2
+T31 P0:   [principles] clocks me 2 / them 1 (rate 7 vs 4), initiative me (+0.35), posture defend, safe questers 3/6, top threats: Pocahontas - Peacekeeper 3.5, Pocahontas - Guiding the Tribe 2.0
+T31 P0: Angel - Experiment 624 challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T31 P0: Pocahontas - Guiding the Tribe is banished
+T31 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 13)
+T31 P0: quests with Hades - Looking for a Deal (+1, now 14)
+T31 P0: quests with Jafar - Royal Vizier (+1, now 15)
+T31 P0: quests with Luisa Madrigal - Confident Climber (+1, now 16)
+T31 P0: quests with Luisa Madrigal - Pushing Through (+1, now 17)
+T31 P0:     P0 picks Luisa Madrigal - Pushing Through [discard_own]
+T31 P0: Angel - Experiment 624: GOOD AIM, discards Luisa Madrigal - Pushing Through
+T31 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [damage]
+T31 P0: Grandmother Willow - Ancient Advisor is banished
+T31 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T31 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T31 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T31 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T31 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T32 P1: quests with Pocahontas - Peacekeeper (+2, now 19)
+T32 P1: plays Aurora - Holding Court for 1
+T33 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T33 P0:     P0 chooses mode 2
+T33 P0:   [principles] clocks me 1 / them 1 (rate 7 vs 3), initiative me (+0.54), posture race, safe questers 4/6, top threats: Pocahontas - Peacekeeper 3.5, Aurora - Holding Court 1.8
+T33 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 19)
+T33 P0: quests with Angel - Experiment 624 (+1, now 20)
+T33 P0: GAME OVER: P0 wins

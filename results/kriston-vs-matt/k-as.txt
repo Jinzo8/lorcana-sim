@@ -1,0 +1,5 @@
+amethyst-steel-ccq (kriston) vs princess-aggro-worlds (matt): 200 games in 1017s
+  amethyst-steel-ccq win rate 54.5% +/- 6.9 (95%)  [109-91, draws 0]
+  amethyst-steel-ccq going first 65.0%, going second 44.0%
+  avg turns 18.9; avg final lore 13.1 vs 15.2
+  missed ink drops (first 6 turns) per game: 0.51 vs 0.79

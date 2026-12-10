@@ -1,0 +1,116 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Luisa Madrigal - Confident Climber
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Aurora - Holding Court
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.21), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Finnick - Tiny Terror [play_free]
+T4 P1:   P1 plays Finnick - Tiny Terror for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.24), posture flip, safe questers 2/2, top threats: Mickey Mouse - Best in Town 8.6, Pocahontas - Guiding the Tribe 5.0
+T5 P0: inks Toulouse - Rough and Tumble
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T6 P1: inks Aurora - Holding Court
+T6 P1: plays Pluto - Friendly Pooch for 1
+T6 P1: shifts Pocahontas - Peacekeeper onto Pocahontas - Guiding the Tribe for 3
+T6 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T6 P1: quests with Pocahontas - Peacekeeper (+2, now 4)
+T6 P1: quests with Finnick - Tiny Terror (+1, now 5)
+T7 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative even (-0.09), posture defend, safe questers 1/3, top threats: Pocahontas - Peacekeeper 9.4, Finnick - Tiny Terror 4.8
+T7 P0: inks Jafar - Royal Vizier
+T7 P0: plays Hades - Looking for a Deal for 5
+T7 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T7 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T7 P0:   P1 puts Pocahontas - Peacekeeper on the bottom of their deck
+T7 P0: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T7 P0: quests with Pepita - Watchful Alebrije (+1, now 2)
+T7 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T8 P1: inks Aurora - Holding Court
+T8 P1: plays Elinor - Renowned Diplomat for 4
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [principles] clocks me 4 / them 5 (rate 4 vs 3), initiative me (+0.18), posture race, safe questers 2/4, top threats: Elinor - Renowned Diplomat 5.4, Finnick - Tiny Terror 4.8
+T9 P0: inks Mrs. Incredible - Super Stretchy
+T9 P0: plays Strength of a Raging Fire for 3
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T9 P0: Elinor - Renowned Diplomat is banished
+T9 P0: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T9 P0: quests with Pepita - Watchful Alebrije (+1, now 6)
+T9 P0: quests with Hades - Looking for a Deal (+1, now 7)
+T10 P1: inks Lionheart - Incumbent Mayor
+T10 P1: plays Mike Wazowski - Heroic Climber for 2
+T10 P1:   P1 takes revealed Aladdin - Doing His Part
+T10 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T10 P1: plays Aladdin - Doing His Part for 2
+T11 P0:   [principles] clocks me 3 / them 4 (rate 4 vs 4), initiative even (+0.09), posture race, safe questers 2/4, top threats: Aladdin - Doing His Part 4.2, Finnick - Tiny Terror 3.8
+T11 P0: inks Jafar - Royal Vizier
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T11 P0: Peter Pan's Shadow - Elusive Prankster challenges Pluto - Friendly Pooch: deals 2, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0: Hades - Looking for a Deal challenges Aladdin - Doing His Part: deals 3, takes 3
+T11 P0: Aladdin - Doing His Part is banished
+T11 P0: Luisa Madrigal - Pushing Through challenges Finnick - Tiny Terror: deals 2, takes 1
+T11 P0: Finnick - Tiny Terror is banished
+T12 P1: inks Nani - Stage Manager
+T12 P1: plays Lionheart - Incumbent Mayor for 6
+T12 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T12 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T13 P0:   [principles] clocks me 2 / them 6 (rate 6 vs 2), initiative me (+0.39), posture race, safe questers 2/5, top threats: Lionheart - Incumbent Mayor 5.7
+T13 P0: plays Hades - Looking for a Deal for 5
+T13 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T13 P0:     P0 picks Lionheart - Incumbent Mayor (P1's) [debuff]
+T13 P0:   P1 puts Lionheart - Incumbent Mayor on the bottom of their deck
+T13 P0: inks Mrs. Incredible - Super Stretchy
+T13 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 11)
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T14 P1: plays Pluto - Friendly Pooch for 1
+T14 P1: plays Mike Wazowski - Heroic Climber for 2
+T14 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T14 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T14 P1: plays Finnick - Tiny Terror for 1
+T14 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T14 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T14 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T15 P0:   [principles] clocks me 2 / them 5 (rate 6 vs 3), initiative me (+0.42), posture race, safe questers 4/5, top threats: Finnick - Tiny Terror 2.8, Mike Wazowski - Heroic Climber 2.7
+T15 P0: plays Shere Khan - Khan Industries CEO for 4
+T15 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T15 P0:     P0 picks Hades - Looking for a Deal [buff]
+T15 P0: Hades - Looking for a Deal challenges Finnick - Tiny Terror: deals 3, takes 1
+T15 P0: Finnick - Tiny Terror is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: plays Can't Hold It Back Anymore for 4
+T15 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T15 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [debuff]
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 13)
+T15 P0: quests with Pepita - Watchful Alebrije (+1, now 14)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 15)
+T16 P1: Pluto - Friendly Pooch: GOOD DOG
+T16 P1: plays Lionheart - Incumbent Mayor for 5
+T16 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T16 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T16 P1:     P1 picks Pluto - Friendly Pooch [buff]
+T16 P1: plays Mickey Mouse - Best in Town for 1
+T17 P0:   [principles] clocks me 1 / them 3 (rate 7 vs 5), initiative me (+0.31), posture race, safe questers 1/6, top threats: Lionheart - Incumbent Mayor 3.7, Mickey Mouse - Best in Town 2.6
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 16)
+T17 P0: quests with Pepita - Watchful Alebrije (+1, now 17)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 18)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 19)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 20)
+T17 P0: GAME OVER: P0 wins

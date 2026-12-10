@@ -1,0 +1,130 @@
+T0 P1: P1 mulligans 3
+T0 P0: P0 mulligans 3
+T1 P1: inks Benja - Guardian of the Dragon Gem
+T1 P1: plays Rafiki - Mystical Fighter for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Rafiki - Mystical Fighter 5.6
+T2 P0: inks Pocahontas - Peacekeeper
+T3 P1: inks Angel - Experiment 624
+T3 P1: quests with Rafiki - Mystical Fighter (+1, now 1)
+T4 P0:   [principles] clocks me 34 / them 12 (rate 0 vs 1), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Rafiki - Mystical Fighter 5.6
+T4 P0: inks Pocahontas - Guiding the Tribe
+T4 P0: plays Mike Wazowski - Heroic Climber for 2
+T4 P0:   P0 takes revealed Dale - Ready for His Shot
+T4 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T5 P1: inks Luisa Madrigal - Pushing Through
+T5 P1: plays Benja - Guardian of the Dragon Gem for 3
+T5 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T5 P1: quests with Rafiki - Mystical Fighter (+1, now 2)
+T6 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.35), posture flip, safe questers 1/1, top threats: Benja - Guardian of the Dragon Gem 11.1, Rafiki - Mystical Fighter 5.6
+T6 P0: inks Dale - Ready for His Shot
+T6 P0: plays Grandmother Willow - Ancient Advisor for 2
+T6 P0: plays Pocahontas - Guiding the Tribe for 1
+T6 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T6 P0:     P0 picks Mickey Mouse - Best in Town [play_free]
+T6 P0:   P0 plays Mickey Mouse - Best in Town for free
+T6 P0: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T6 P0:   P0 takes revealed Aladdin - Doing His Part
+T6 P0:   P1 takes revealed Luisa Madrigal - Confident Climber
+T7 P1: inks Junior Woodchuck Guidebook
+T7 P1: plays Demona - Imperious Spellcaster for 3
+T7 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T7 P1:     P1 picks Can't Hold It Back Anymore [discard_own]
+T7 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T7 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T7 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T7 P1: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T7 P1: Mike Wazowski - Heroic Climber is banished
+T8 P0:   [principles] clocks me 5 / them 4 (rate 4 vs 4), initiative even (-0.05), posture defend, safe questers 0/3, top threats: Benja - Guardian of the Dragon Gem 9.1, Demona - Imperious Spellcaster 5.4
+T8 P0: inks Mickey Mouse - Expedition Leader
+T8 P0: plays Grandmother Willow - Ancient Advisor for 1
+T8 P0: plays Elinor - Renowned Diplomat for 3
+T8 P0: Pocahontas - Guiding the Tribe challenges Benja - Guardian of the Dragon Gem: deals 2, takes 2
+T8 P0: Grandmother Willow - Ancient Advisor challenges Benja - Guardian of the Dragon Gem: deals 1, takes 2
+T8 P0: Grandmother Willow - Ancient Advisor is banished
+T8 P0: Benja - Guardian of the Dragon Gem is banished
+T8 P0: quests with Mickey Mouse - Best in Town (+2, now 3)
+T8 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1: inks Hades - Looking for a Deal
+T9 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T9 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T9 P1:     P1 picks Dumbo - Ninth Wonder of the Universe [discard_own]
+T9 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T9 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T9 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T9 P1: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T9 P1: Mickey Mouse - Best in Town is banished
+T9 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P1: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T9 P1: Grandmother Willow - Ancient Advisor is banished
+T10 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 4), initiative them (-0.30), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Demona - Imperious Spellcaster 5.4
+T10 P0: plays Elinor - Renowned Diplomat for 4
+T10 P0: inks Mickey Mouse - Amber Champion
+T10 P0: plays Aladdin - Doing His Part for 2
+T10 P0: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T10 P0: Rafiki - Mystical Fighter is banished
+T10 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P1: plays Hades - Looking for a Deal for 5
+T11 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T11 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T11 P1:   P0 puts Elinor - Renowned Diplomat on the bottom of their deck
+T11 P1: Demona - Imperious Spellcaster challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T11 P1: Pocahontas - Guiding the Tribe is banished
+T11 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T12 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 4), initiative them (-0.29), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T12 P0: plays Elinor - Renowned Diplomat for 4
+T12 P0: plays Aurora - Holding Court for 1
+T12 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P1: plays Luisa Madrigal - Confident Climber for 5
+T13 P1: quests with Demona - Imperious Spellcaster (+1, now 7)
+T13 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T13 P1: quests with Hades - Looking for a Deal (+1, now 10)
+T14 P0:   [principles] clocks me 4 / them 2 (rate 4 vs 5), initiative them (-0.17), posture defend, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 5.8, Luisa Madrigal - Confident Climber 3.9
+T14 P0: plays Thomas - Wide-Eyed Recruit for 1
+T14 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P1: plays Luisa Madrigal - Confident Climber for 5
+T15 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T15 P1: quests with Demona - Imperious Spellcaster (+1, now 13)
+T15 P1: quests with Hades - Looking for a Deal (+1, now 14)
+T15 P1: quests with Luisa Madrigal - Confident Climber (+1, now 15)
+T16 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 6), initiative them (-0.20), posture defend, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Confident Climber 2.9
+T16 P0: Elinor - Renowned Diplomat challenges Demona - Scourge of the Wyvern Clan: deals 3, takes 5
+T16 P0: Elinor - Renowned Diplomat is banished
+T16 P0: Aladdin - Doing His Part challenges Demona - Scourge of the Wyvern Clan: deals 3, takes 5
+T16 P0: Aladdin - Doing His Part is banished
+T16 P0: Demona - Scourge of the Wyvern Clan is banished
+T16 P0: plays Mike Wazowski - Heroic Climber for 2
+T16 P0:   P0 takes revealed Ursula - Deceiver
+T16 P0:   P1 takes revealed Cheshire Cat - Inexplicable
+T16 P0: plays Ursula - Deceiver for 2
+T16 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T16 P0: quests with Aurora - Holding Court (+1, now 4)
+T16 P0:   Aurora - Holding Court: ROYAL WELCOME
+T16 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P1: inks Jafar - Royal Vizier
+T17 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T17 P1: Luisa Madrigal - Confident Climber challenges Elinor - Renowned Diplomat: deals 6, takes 3
+T17 P1: Elinor - Renowned Diplomat is banished
+T17 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P1:     P1 picks Ursula - Deceiver (P0's) [debuff]
+T17 P1: Ursula - Deceiver is banished
+T17 P1: Hades - Looking for a Deal challenges Aurora - Holding Court: deals 3, takes 1
+T17 P1: Aurora - Holding Court is banished
+T17 P1: quests with Luisa Madrigal - Confident Climber (+1, now 16)
+T17 P1: plays Toulouse - Rough and Tumble for 2
+T18 P0:   [principles] clocks me 7 / them 1 (rate 2 vs 6), initiative them (-0.58), posture defend, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 2.9, Luisa Madrigal - Confident Climber 2.9
+T18 P0: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T18 P0:   P0 takes revealed Elinor - Renowned Diplomat
+T18 P0: plays Elinor - Renowned Diplomat for 4
+T18 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 6)
+T18 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P1: quests with Demona - Imperious Spellcaster (+1, now 17)
+T19 P1: quests with Hades - Looking for a Deal (+1, now 18)
+T19 P1: quests with Luisa Madrigal - Confident Climber (+1, now 19)
+T19 P1: quests with Luisa Madrigal - Confident Climber (+1, now 20)
+T19 P1: GAME OVER: P1 wins

@@ -1,0 +1,137 @@
+T0 P1: P1 mulligans 2
+T0 P0: P0 mulligans 2
+T1 P1: inks Dumbo - Ninth Wonder of the Universe
+T1 P1: plays Luisa Madrigal - Pushing Through for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T2 P0: inks Aurora - Holding Court
+T2 P0: plays Mickey Mouse - Best in Town for 1
+T3 P1: inks Mrs. Incredible - Super Stretchy
+T3 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.13), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6, Luisa Madrigal - Pushing Through 5.6
+T4 P0: inks Aurora - Holding Court
+T4 P0: plays Pocahontas - Guiding the Tribe for 2
+T4 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P0:     P0 picks Aurora - Holding Court [play_free]
+T4 P0:   P0 plays Aurora - Holding Court for free
+T4 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P1: inks Junior Woodchuck Guidebook
+T5 P1: plays Demona - Imperious Spellcaster for 3
+T5 P1:     P1 picks Strength of a Raging Fire [discard_own]
+T5 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T5 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P1: Mickey Mouse - Best in Town is banished
+T5 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T5 P1: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T6 P0:   [principles] clocks me 7 / them 5 (rate 2 vs 3), initiative them (-0.22), posture defend, safe questers 0/2, top threats: Demona - Imperious Spellcaster 6.4, Luisa Madrigal - Pushing Through 5.6
+T6 P0: inks Mickey Mouse - Amber Champion
+T6 P0: plays Dale - Ready for His Shot for 4
+T6 P0: Pocahontas - Guiding the Tribe challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T6 P0: Luisa Madrigal - Pushing Through is banished
+T7 P1: inks Jafar - Royal Vizier
+T7 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T7 P1: Demona - Imperious Spellcaster challenges Pocahontas - Guiding the Tribe: deals 4, takes 3
+T7 P1: Pocahontas - Guiding the Tribe is banished
+T7 P1: Demona - Imperious Spellcaster is banished
+T8 P0:   [principles] clocks me 5 / them 7 (rate 3 vs 2), initiative even (+0.13), posture race, safe questers 1/2, top threats: Dumbo - Ninth Wonder of the Universe 6.4, Luisa Madrigal - Pushing Through 5.6
+T8 P0: plays Mike Wazowski - Heroic Climber for 2
+T8 P0:   P0 takes revealed Pluto - Friendly Pooch
+T8 P0:   P1 takes revealed Shere Khan - Khan Industries CEO
+T8 P0: plays Pluto - Friendly Pooch for 1
+T9 P1: inks Toulouse - Rough and Tumble
+T9 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T9 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T9 P1: Dumbo - Ninth Wonder of the Universe challenges Aurora - Holding Court: deals 3, takes 2
+T9 P1: Aurora - Holding Court is banished
+T9 P1: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 2
+T9 P1: Pluto - Friendly Pooch is banished
+T10 P0:   [principles] clocks me 5 / them 4 (rate 3 vs 4), initiative even (-0.06), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Dumbo - Ninth Wonder of the Universe 5.4
+T10 P0: inks Ursula - Deceiver
+T10 P0: plays Elinor - Renowned Diplomat for 4
+T10 P0: Mike Wazowski - Heroic Climber challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T10 P0: Luisa Madrigal - Pushing Through is banished
+T10 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P1: inks Luisa Madrigal - Pushing Through
+T11 P1: plays Shere Khan - Khan Industries CEO for 4
+T11 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T11 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T11 P1: Demona - Scourge of the Wyvern Clan challenges Dale - Ready for His Shot: deals 5, takes 4
+T11 P1: Dale - Ready for His Shot is banished
+T11 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P1: plays Cheshire Cat - Inexplicable for 3
+T11 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 4)
+T12 P0:   [principles] clocks me 7 / them 3 (rate 2 vs 5), initiative them (-0.37), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 7.8, Shere Khan - Khan Industries CEO 4.5
+T12 P0: inks Dale - Ready for His Shot
+T12 P0: plays Elinor - Renowned Diplomat for 4
+T12 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P1: plays Shere Khan - Khan Industries CEO for 4
+T13 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T13 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T13 P1: Demona - Scourge of the Wyvern Clan challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T13 P1: Mike Wazowski - Heroic Climber is banished
+T13 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T13 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 5)
+T13 P1: quests with Shere Khan - Khan Industries CEO (+1, now 6)
+T13 P1: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T14 P0:   [principles] clocks me 7 / them 2 (rate 2 vs 7), initiative them (-0.44), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Shere Khan - Khan Industries CEO 3.5
+T14 P0: plays Elinor - Renowned Diplomat for 4
+T14 P0: plays Mickey Mouse - Best in Town for 1
+T14 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P1: plays Hades - Looking for a Deal for 5
+T15 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T15 P1:   P0 puts Elinor - Renowned Diplomat on the bottom of their deck
+T15 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T15 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P1: quests with Shere Khan - Khan Industries CEO (+1, now 11)
+T15 P1: quests with Shere Khan - Khan Industries CEO (+1, now 12)
+T15 P1: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T15 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 14)
+T16 P0:   [principles] clocks me 4 / them 1 (rate 4 vs 8), initiative them (-0.37), posture defend, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 3.9, Shere Khan - Khan Industries CEO 2.5
+T16 P0: Elinor - Renowned Diplomat challenges Demona - Scourge of the Wyvern Clan: deals 3, takes 5
+T16 P0: Elinor - Renowned Diplomat is banished
+T16 P0: Demona - Scourge of the Wyvern Clan is banished
+T16 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P0: Elinor - Renowned Diplomat challenges Shere Khan - Khan Industries CEO: deals 3, takes 4
+T16 P0: Elinor - Renowned Diplomat is banished
+T16 P0: Shere Khan - Khan Industries CEO is banished
+T16 P0: plays Mike Wazowski - Heroic Climber for 2
+T16 P0:   P0 takes revealed Ursula - Deceiver
+T16 P0:   P1 takes revealed Pepita - Watchful Alebrije
+T16 P0: plays Ursula - Deceiver for 2
+T16 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T16 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T17 P1: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T17 P1: Mickey Mouse - Best in Town is banished
+T17 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P1:     P1 picks Dumbo - Ninth Wonder of the Universe [exert_own]
+T17 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T17 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T17 P1: inks Pepita - Watchful Alebrije
+T17 P1: plays Hades - Looking for a Deal for 5
+T17 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T17 P1:     P1 picks Ursula - Deceiver (P0's) [debuff]
+T17 P1:   P0 puts Ursula - Deceiver on the bottom of their deck
+T17 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P1: quests with Hades - Looking for a Deal (+1, now 17)
+T17 P1: plays Rafiki - Mystical Fighter for 1
+T17 P1: quests with Cheshire Cat - Inexplicable (+1, now 18)
+T17 P1: plays Strength of a Raging Fire for 3
+T17 P1:     P1 picks Mike Wazowski - Heroic Climber (P0's) [damage]
+T17 P1: Mike Wazowski - Heroic Climber is banished
+T18 P0:   [principles] clocks me 27 / them 1 (rate 0 vs 7), initiative them (-0.92), posture defend, safe questers 0/0, top threats: Shere Khan - Khan Industries CEO 2.5, Hades - Looking for a Deal 2.5
+T18 P0: plays Pocahontas - Peacekeeper for 5
+T18 P0:   Pocahontas - Peacekeeper: CALMING WORDS
+T19 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 19)
+T19 P1: quests with Cheshire Cat - Inexplicable (+1, now 20)
+T19 P1: GAME OVER: P1 wins

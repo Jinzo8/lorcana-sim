@@ -1,0 +1,135 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Dale - Ready for His Shot
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Demona - Scourge of the Wyvern Clan
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.21), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Nani - Stage Manager
+T3 P0: plays Grandmother Willow - Ancient Advisor for 2
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T3 P0: plays Aurora - Holding Court for 0
+T4 P1: inks Pepita - Watchful Alebrije
+T4 P1: plays Benja - Guardian of the Dragon Gem for 3
+T4 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T4 P1: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T5 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative even (+0.06), posture race, safe questers 0/3, top threats: Benja - Guardian of the Dragon Gem 9.1, Luisa Madrigal - Pushing Through 4.6
+T5 P0: inks Lionheart - Incumbent Mayor
+T5 P0: plays Grandmother Willow - Ancient Advisor for 1
+T5 P0: plays Thomas - Wide-Eyed Recruit for 0
+T5 P0: quests with Aurora - Holding Court (+1, now 3)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: plays Grandmother Willow - Ancient Advisor for 2
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T5 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T6 P1: Mickey Mouse - Best in Town is banished
+T6 P1: Benja - Guardian of the Dragon Gem challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T6 P1: Grandmother Willow - Ancient Advisor is banished
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [debuff]
+T7 P0:   [principles] clocks me 4 / them 5 (rate 4 vs 4), initiative even (+0.05), posture race, safe questers 1/4, top threats: Benja - Guardian of the Dragon Gem 9.1, Peter Pan's Shadow - Elusive Prankster 5.1
+T7 P0: inks Aladdin - Doing His Part
+T7 P0: quests with Aurora - Holding Court (+1, now 7)
+T7 P0:   Aurora - Holding Court: ROYAL WELCOME
+T7 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 8)
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T8 P1: inks Toulouse - Rough and Tumble
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T8 P1: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T8 P1: Benja - Guardian of the Dragon Gem challenges Aurora - Holding Court: deals 2, takes 1
+T8 P1: Aurora - Holding Court is banished
+T8 P1: plays Can't Hold It Back Anymore for 4
+T8 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T8 P1:     P1 picks Thomas - Wide-Eyed Recruit (P0's) [debuff]
+T8 P1: Thomas - Wide-Eyed Recruit is banished
+T9 P0:   [principles] clocks me 17 / them 5 (rate 0 vs 4), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Benja - Guardian of the Dragon Gem 11.1, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: plays Thomas - Wide-Eyed Recruit for 1
+T10 P1: inks Luisa Madrigal - Confident Climber
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T11 P0:   [principles] clocks me 7 / them 3 (rate 1 vs 6), initiative them (-0.65), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Benja - Guardian of the Dragon Gem 7.1
+T11 P0: inks Ursula - Deceiver
+T11 P0: plays Grandmother Willow - Ancient Advisor for 2
+T11 P0: plays Dale - Ready for His Shot for 3
+T11 P0: plays Pocahontas - Guiding the Tribe for 2
+T11 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T11 P0: Thomas - Wide-Eyed Recruit challenges Benja - Guardian of the Dragon Gem: deals 4, takes 2
+T11 P0: Benja - Guardian of the Dragon Gem is banished
+T12 P1: inks Toulouse - Rough and Tumble
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Demona - Scourge of the Wyvern Clan challenges Dale - Ready for His Shot: deals 5, takes 4
+T12 P1: Dale - Ready for His Shot is banished
+T12 P1: Luisa Madrigal - Pushing Through challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T12 P1: Thomas - Wide-Eyed Recruit is banished
+T12 P1: Peter Pan's Shadow - Elusive Prankster challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T12 P1: Grandmother Willow - Ancient Advisor is banished
+T13 P0:   [principles] clocks me 7 / them 3 (rate 1 vs 6), initiative them (-0.61), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Demona - Scourge of the Wyvern Clan 7.8
+T13 P0: plays Elinor - Renowned Diplomat for 4
+T13 P0: inks Dale - Ready for His Shot
+T13 P0: plays Aladdin - Doing His Part for 2
+T13 P0: Pocahontas - Guiding the Tribe challenges Demona - Scourge of the Wyvern Clan: deals 2, takes 5
+T13 P0: Pocahontas - Guiding the Tribe is banished
+T13 P0: Demona - Scourge of the Wyvern Clan is banished
+T13 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1: inks Benja - Guardian of the Dragon Gem
+T14 P1: plays Demona - Imperious Spellcaster for 3
+T14 P1: plays Cheshire Cat - Inexplicable for 3
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T14 P1: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T15 P0:   [principles] clocks me 4 / them 2 (rate 2 vs 6), initiative them (-0.42), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Demona - Imperious Spellcaster 3.4
+T15 P0: plays Lionheart - Incumbent Mayor for 6
+T15 P0:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T15 P0:     P0 picks Elinor - Renowned Diplomat [buff]
+T15 P0:     P0 picks Aladdin - Doing His Part [buff]
+T15 P0: Aladdin - Doing His Part challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T15 P0: Luisa Madrigal - Pushing Through is banished
+T15 P0: quests with Elinor - Renowned Diplomat (+2, now 12)
+T15 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T16 P1: plays Luisa Madrigal - Confident Climber for 5
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 10)
+T16 P1: plays Junior Woodchuck Guidebook for 2
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T16 P1: quests with Demona - Imperious Spellcaster (+1, now 12)
+T17 P0:   [principles] clocks me 2 / them 2 (rate 4 vs 6), initiative them (-0.21), posture race, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 5.8, Luisa Madrigal - Confident Climber 3.9
+T17 P0: inks Mickey Mouse - Amber Champion
+T17 P0: plays Nani - Stage Manager for 3
+T17 P0:     P0 picks Mickey Mouse - Best in Town [look_take]
+T17 P0: plays Mickey Mouse - Best in Town for 1
+T17 P0: quests with Lionheart - Incumbent Mayor (+2, now 15)
+T17 P0: quests with Aladdin - Doing His Part (+1, now 16)
+T17 P0: quests with Elinor - Renowned Diplomat (+1, now 17)
+T17 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 14)
+T18 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T18 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T18 P1: Junior Woodchuck Guidebook is banished
+T18 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T18 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T18 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T18 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T18 P1:     P1 picks Jafar - Royal Vizier [discard_own]
+T18 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T18 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T18 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T18 P1: quests with Demona - Imperious Spellcaster (+1, now 16)
+T18 P1: quests with Luisa Madrigal - Confident Climber (+1, now 17)
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 18)
+T19 P0:   [principles] clocks me 1 / them 1 (rate 7 vs 7), initiative even (-0.08), posture race, safe questers 1/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Confident Climber 2.9
+T19 P0: quests with Lionheart - Incumbent Mayor (+2, now 20)
+T19 P0: GAME OVER: P0 wins

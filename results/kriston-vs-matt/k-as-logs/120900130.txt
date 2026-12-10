@@ -1,0 +1,158 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Luisa Madrigal - Confident Climber
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mickey Mouse - Expedition Leader
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.31), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T4 P1:   P1 plays Mickey Mouse - Best in Town for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 5), initiative them (-0.33), posture defend, safe questers 1/2, top threats: Mickey Mouse - Best in Town 8.6, Mickey Mouse - Best in Town 8.6
+T5 P0: inks Jafar - Royal Vizier
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T6 P1: inks Aurora - Holding Court
+T6 P1: plays Mickey Mouse - Expedition Leader for 4
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T6 P1: quests with Pocahontas - Guiding the Tribe (+1, now 5)
+T7 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 5), initiative even (-0.11), posture defend, safe questers 1/3, top threats: Mickey Mouse - Expedition Leader 7.2, Mickey Mouse - Best in Town 6.6
+T7 P0: inks Dumbo - Ninth Wonder of the Universe
+T7 P0: plays Cheshire Cat - Inexplicable for 3
+T7 P0: plays Rafiki - Mystical Fighter for 1
+T7 P0: sings Strength of a Raging Fire with Shere Khan - Khan Industries CEO
+T7 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [damage]
+T7 P0: Mickey Mouse - Expedition Leader is banished
+T7 P0: Pepita - Watchful Alebrije challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T7 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T8 P1: inks Mickey Mouse - Amber Champion
+T8 P1: plays Elinor - Renowned Diplomat for 4
+T8 P1: quests with Mickey Mouse - Best in Town (+2, now 7)
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [principles] clocks me 4 / them 4 (rate 5 vs 3), initiative me (+0.33), posture race, safe questers 1/5, top threats: Mickey Mouse - Best in Town 8.6, Elinor - Renowned Diplomat 5.4
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T9 P0: Mickey Mouse - Best in Town is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Benja - Guardian of the Dragon Gem for 3
+T9 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T9 P0: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T9 P0: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T9 P0: quests with Rafiki - Mystical Fighter (+1, now 3)
+T9 P0: quests with Pepita - Watchful Alebrije (+1, now 4)
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1: plays Mike Wazowski - Heroic Climber for 2
+T10 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T10 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T10 P1: Elinor - Renowned Diplomat challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T10 P1: Rafiki - Mystical Fighter is banished
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:   [principles] clocks me 3 / them 4 (rate 6 vs 3), initiative me (+0.17), posture race, safe questers 1/5, top threats: Elinor - Renowned Diplomat 4.3, Elinor - Renowned Diplomat 4.3
+T11 P0: inks Cheshire Cat - Inexplicable
+T11 P0: plays Shere Khan - Khan Industries CEO for 4
+T11 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T11 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T11 P0: Cheshire Cat - Inexplicable challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T11 P0: Rafiki - Mystical Fighter is banished
+T11 P0: Elinor - Renowned Diplomat is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: quests with Shere Khan - Khan Industries CEO (+1, now 5)
+T11 P0: quests with Pepita - Watchful Alebrije (+1, now 6)
+T11 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 8)
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T12 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T12 P1: inks Lionheart - Incumbent Mayor
+T12 P1: plays Aladdin - Doing His Part for 2
+T12 P1: Elinor - Renowned Diplomat challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T12 P1: Benja - Guardian of the Dragon Gem is banished
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T12 P1:   P1 takes revealed Nani - Stage Manager
+T12 P1:   P0 takes revealed Sven - Leaping Reindeer
+T12 P1: plays Nani - Stage Manager for 3
+T12 P1:     P1 picks Pluto - Friendly Pooch [look_take]
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   [principles] clocks me 3 / them 3 (rate 4 vs 5), initiative even (-0.11), posture race, safe questers 0/4, top threats: Elinor - Renowned Diplomat 4.3, Nani - Stage Manager 4.2
+T13 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T13 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T13 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0: Shere Khan - Khan Industries CEO challenges Nani - Stage Manager: deals 4, takes 3
+T13 P0: Shere Khan - Khan Industries CEO is banished
+T13 P0: Nani - Stage Manager is banished
+T13 P0: Cheshire Cat - Inexplicable challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T13 P0: Cheshire Cat - Inexplicable is banished
+T13 P0: Elinor - Renowned Diplomat is banished
+T14 P1: inks Aladdin - Doing His Part
+T14 P1: plays Grandmother Willow - Ancient Advisor for 2
+T14 P1: plays Pluto - Friendly Pooch for 0
+T14 P1: plays Dale - Ready for His Shot for 4
+T15 P0:   [principles] clocks me 2 / them 3 (rate 6 vs 5), initiative me (+0.15), posture race, safe questers 2/4, top threats: Dale - Ready for His Shot 5.5, Grandmother Willow - Ancient Advisor 3.0
+T15 P0: inks Luisa Madrigal - Pushing Through
+T15 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T15 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Dale - Ready for His Shot: deals 5, takes 4
+T15 P0: Dale - Ready for His Shot is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Aladdin - Doing His Part: deals 5, takes 3
+T15 P0: Aladdin - Doing His Part is banished
+T15 P0: Pepita - Watchful Alebrije challenges Pluto - Friendly Pooch: deals 4, takes 0
+T15 P0: Pluto - Friendly Pooch is banished
+T15 P0: plays Benja - Guardian of the Dragon Gem for 3
+T15 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T16 P1: plays Aurora - Holding Court for 1
+T16 P1: plays Lionheart - Incumbent Mayor for 6
+T16 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T16 P1:     P1 picks Aurora - Holding Court [buff]
+T16 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T17 P0:   [principles] clocks me 2 / them 4 (rate 10 vs 3), initiative me (+0.45), posture race, safe questers 1/6, top threats: Lionheart - Incumbent Mayor 5.7, Aurora - Holding Court 2.8
+T17 P0: inks Rafiki - Mystical Fighter
+T17 P0: Demona - Scourge of the Wyvern Clan challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T17 P0: Pepita - Watchful Alebrije challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T17 P0: Pepita - Watchful Alebrije is banished
+T17 P0: Lionheart - Incumbent Mayor is banished
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 10)
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T17 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 14)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 15)
+T17 P0: plays Sven - Leaping Reindeer for 4
+T18 P1: quests with Aurora - Holding Court (+1, now 9)
+T18 P1:   Aurora - Holding Court: ROYAL WELCOME
+T18 P1: plays Nani - Stage Manager for 3
+T18 P1:     P1 picks Pocahontas - Guiding the Tribe [look_take]
+T18 P1: plays Pocahontas - Guiding the Tribe for 1
+T18 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T18 P1: plays Pocahontas - Guiding the Tribe for 2
+T18 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T19 P0:   [principles] clocks me 1 / them 3 (rate 10 vs 4), initiative me (+0.33), posture race, safe questers 1/6, top threats: Nani - Stage Manager 2.2, Pocahontas - Guiding the Tribe 2.0
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 19)
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 21)
+T19 P0: GAME OVER: P0 wins

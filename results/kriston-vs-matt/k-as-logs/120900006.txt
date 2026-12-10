@@ -1,0 +1,120 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Benja - Guardian of the Dragon Gem
+T2 P1: inks Nani - Stage Manager
+T2 P1: plays Thomas - Wide-Eyed Recruit for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Thomas - Wide-Eyed Recruit 5.6
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Toulouse - Rough and Tumble for 2
+T4 P1: inks Dale - Ready for His Shot
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T5 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.37), posture flip, safe questers 1/1, top threats: Mike Wazowski - Heroic Climber 5.7, Thomas - Wide-Eyed Recruit 5.6
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T6 P1: inks Aladdin - Doing His Part
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Grandmother Willow - Ancient Advisor for 1
+T6 P1: plays Pluto - Friendly Pooch for 0
+T6 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T6 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T6 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T7 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 5), initiative them (-0.28), posture flip, safe questers 2/2, top threats: Grandmother Willow - Ancient Advisor 4.9, Grandmother Willow - Ancient Advisor 4.9
+T7 P0: inks Pepita - Watchful Alebrije
+T7 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T8 P1: inks Mickey Mouse - Expedition Leader
+T8 P1: plays Grandmother Willow - Ancient Advisor for 0
+T8 P1: plays Elinor - Renowned Diplomat for 3
+T8 P1: Pluto - Friendly Pooch: GOOD DOG
+T8 P1: plays Mike Wazowski - Heroic Climber for 1
+T8 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T8 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 2)
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T8 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 4)
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T9 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 7), initiative them (-0.29), posture defend, safe questers 0/3, top threats: Elinor - Renowned Diplomat 3.3, Grandmother Willow - Ancient Advisor 2.9
+T9 P0: inks Cheshire Cat - Inexplicable
+T9 P0: plays Mrs. Incredible - Super Stretchy for 5
+T9 P0: sings Strength of a Raging Fire with Shere Khan - Khan Industries CEO
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T9 P0: Elinor - Renowned Diplomat is banished
+T10 P1: inks Ursula - Deceiver
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 6)
+T10 P1: plays Mickey Mouse - Expedition Leader for 1
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 7)
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T10 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T10 P1:   P0 takes revealed Demona - Imperious Spellcaster
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T10 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 11)
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T11 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T11 P0:     P0 chooses mode 2
+T11 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 9), initiative them (-0.16), posture defend, safe questers 1/4, top threats: Mickey Mouse - Expedition Leader 3.2, Elinor - Renowned Diplomat 2.3
+T11 P0: inks Benja - Guardian of the Dragon Gem
+T11 P0: Shere Khan - Khan Industries CEO challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T11 P0: Thomas - Wide-Eyed Recruit is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: Mrs. Incredible - Super Stretchy challenges Grandmother Willow - Ancient Advisor: deals 5, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0: plays Demona - Imperious Spellcaster for 3
+T11 P0: plays Shere Khan - Khan Industries CEO for 4
+T11 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T11 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T11 P0:     P0 picks Rafiki - Mystical Fighter [discard_own]
+T11 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T11 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Expedition Leader: deals 4, takes 2
+T11 P0: Mickey Mouse - Expedition Leader is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: Toulouse - Rough and Tumble challenges Mike Wazowski - Heroic Climber: deals 1, takes 0
+T12 P1: inks Nani - Stage Manager
+T12 P1: plays Mickey Mouse - Amber Champion for 2
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Aurora - Holding Court
+T12 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 13)
+T12 P1:   P1 takes revealed Pocahontas - Peacekeeper
+T12 P1:   P0 takes revealed Jafar - Royal Vizier
+T12 P1: plays Aurora - Holding Court for 1
+T12 P1: plays Thomas - Wide-Eyed Recruit for 1
+T12 P1: quests with Pluto - Friendly Pooch (+1, now 14)
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 15)
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 16)
+T12 P1: quests with Elinor - Renowned Diplomat (+1, now 17)
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T13 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T13 P0:     P0 chooses mode 2
+T13 P0:   [principles] clocks me 3 / them 1 (rate 7 vs 9), initiative them (-0.16), posture defend, safe questers 0/6, top threats: Elinor - Renowned Diplomat 2.3, Mickey Mouse - Amber Champion 2.2
+T13 P0: inks Jafar - Royal Vizier
+T13 P0: Mrs. Incredible - Super Stretchy challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: plays Can't Hold It Back Anymore for 4
+T13 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T13 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Mickey Mouse - Amber Champion (P1's) [debuff]
+T13 P0: quests with Toulouse - Rough and Tumble (+1, now 1)
+T14 P1: quests with Pluto - Friendly Pooch (+1, now 19)
+T14 P1: quests with Mickey Mouse - Amber Champion (+1, now 20)
+T14 P1: GAME OVER: P1 wins

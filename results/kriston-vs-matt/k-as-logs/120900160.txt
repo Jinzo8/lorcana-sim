@@ -1,0 +1,117 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Experiment 624
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Pocahontas - Peacekeeper
+T2 P1: plays Pluto - Friendly Pooch for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.10), posture race, safe questers 1/1, top threats: Pluto - Friendly Pooch 5.6
+T3 P0: inks Hades - Looking for a Deal
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T4 P1:   P0 takes revealed Cheshire Cat - Inexplicable
+T5 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.08), posture race, safe questers 2/2, top threats: Mike Wazowski - Heroic Climber 5.7, Pluto - Friendly Pooch 5.6
+T5 P0: inks Mrs. Incredible - Super Stretchy
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: inks Aurora - Holding Court
+T6 P1: plays Pluto - Friendly Pooch for 1
+T6 P1: plays Mike Wazowski - Heroic Climber for 2
+T6 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T6 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T6 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T6 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T7 P0:   [principles] clocks me 5 / them 5 (rate 4 vs 4), initiative even (+0.02), posture race, safe questers 3/3, top threats: Mike Wazowski - Heroic Climber 5.7, Mike Wazowski - Heroic Climber 5.7
+T7 P0: inks Cheshire Cat - Inexplicable
+T7 P0: plays Sven - Leaping Reindeer for 4
+T7 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T7 P0: sings Strength of a Raging Fire with Benja - Guardian of the Dragon Gem
+T7 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [damage]
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T7 P0: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T7 P0: quests with Jafar - Royal Vizier (+1, now 2)
+T8 P1: inks Nani - Stage Manager
+T8 P1: plays Grandmother Willow - Ancient Advisor for 2
+T8 P1: plays Mickey Mouse - Best in Town for 0
+T8 P1: plays Ursula - Deceiver for 2
+T8 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T9 P0:   [principles] clocks me 4 / them 3 (rate 5 vs 6), initiative even (+0.02), posture flip, safe questers 4/4, top threats: Mickey Mouse - Best in Town 6.6, Ursula - Deceiver 3.9
+T9 P0: inks Mrs. Incredible - Super Stretchy
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T9 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T9 P0: quests with Sven - Leaping Reindeer (+1, now 3)
+T9 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 5)
+T10 P1: inks Finnick - Tiny Terror
+T10 P1: plays Lionheart - Incumbent Mayor for 5
+T10 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T10 P1:     P1 picks Mickey Mouse - Best in Town [buff]
+T10 P1:     P1 picks Ursula - Deceiver [buff]
+T10 P1: quests with Mickey Mouse - Best in Town (+3, now 4)
+T10 P1: quests with Ursula - Deceiver (+2, now 6)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 7)
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 8)
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 9)
+T11 P0:   [principles] clocks me 2 / them 2 (rate 7 vs 8), initiative even (-0.02), posture race, safe questers 3/6, top threats: Lionheart - Incumbent Mayor 5.7, Mickey Mouse - Best in Town 4.6
+T11 P0: inks Rafiki - Mystical Fighter
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T11 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T11 P0: quests with Sven - Leaping Reindeer (+1, now 7)
+T11 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 9)
+T11 P0: quests with Rafiki - Mystical Fighter (+1, now 10)
+T11 P0: quests with Jafar - Royal Vizier (+1, now 11)
+T11 P0: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T12 P1: inks Mickey Mouse - Best in Town
+T12 P1: Grandmother Willow - Ancient Advisor challenges Luisa Madrigal - Pushing Through: deals 1, takes 0
+T12 P1: Lionheart - Incumbent Mayor challenges Benja - Guardian of the Dragon Gem: deals 4, takes 2
+T12 P1: Benja - Guardian of the Dragon Gem is banished
+T12 P1: quests with Pluto - Friendly Pooch (+1, now 10)
+T12 P1: quests with Pluto - Friendly Pooch (+1, now 11)
+T12 P1: plays Mickey Mouse - Expedition Leader for 3
+T12 P1: quests with Mickey Mouse - Best in Town (+2, now 13)
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff_strength]
+T12 P1:   Demona - Scourge of the Wyvern Clan gets -2 strength
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1: quests with Ursula - Deceiver (+1, now 14)
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff_strength]
+T12 P1:   Demona - Scourge of the Wyvern Clan gets -2 strength
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T13 P0:   [principles] clocks me 2 / them 1 (rate 7 vs 11), initiative them (-0.17), posture defend, safe questers 4/6, top threats: Lionheart - Incumbent Mayor 3.7, Mickey Mouse - Expedition Leader 3.2
+T13 P0: plays Hades - Looking for a Deal for 5
+T13 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T13 P0:     P0 picks Lionheart - Incumbent Mayor (P1's) [debuff]
+T13 P0:   P1 puts Lionheart - Incumbent Mayor on the bottom of their deck
+T13 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T13 P0: Jafar - Royal Vizier challenges Pluto - Friendly Pooch: deals 3, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T13 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T13 P0: Mickey Mouse - Best in Town is banished
+T13 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T13 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T13 P0: Rafiki - Mystical Fighter is banished
+T13 P0: Mickey Mouse - Expedition Leader is banished
+T13 P0: inks Junior Woodchuck Guidebook
+T13 P0: Dumbo - Ninth Wonder of the Universe challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 14)
+T13 P0: plays Toulouse - Rough and Tumble for 2
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: plays Ursula - Deceiver for 2
+T14 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T14 P1: quests with Ursula - Deceiver (+1, now 16)
+T14 P1: quests with Elinor - Renowned Diplomat (+1, now 17)
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:   [principles] clocks me 1 / them 1 (rate 8 vs 4), initiative me (+0.26), posture race, safe questers 5/7, top threats: Elinor - Renowned Diplomat 2.3, Elinor - Renowned Diplomat 2.3
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 16)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 17)
+T15 P0: quests with Jafar - Royal Vizier (+1, now 18)
+T15 P0: quests with Sven - Leaping Reindeer (+1, now 19)
+T15 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T15 P0: GAME OVER: P0 wins

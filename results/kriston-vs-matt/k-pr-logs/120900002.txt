@@ -1,0 +1,110 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Mickey Mouse - Best in Town
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Luisa Madrigal - Pushing Through
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.21), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Aurora - Holding Court
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Mickey Mouse - Best in Town [play_free]
+T3 P0:   P0 plays Mickey Mouse - Best in Town for free
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Jafar - Royal Vizier
+T4 P1: plays Benja - Guardian of the Dragon Gem for 3
+T4 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T4 P1: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T5 P0:   [principles] clocks me 4 / them 6 (rate 5 vs 3), initiative me (+0.19), posture race, safe questers 2/3, top threats: Benja - Guardian of the Dragon Gem 9.1, Luisa Madrigal - Pushing Through 4.6
+T5 P0: plays Nani - Stage Manager for 3
+T5 P0:     P0 picks Ursula - Deceiver [look_take]
+T5 P0: inks Ursula - Deceiver
+T5 P0: plays Pluto - Friendly Pooch for 1
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 6)
+T5 P0: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T6 P1: inks Junior Woodchuck Guidebook
+T6 P1: plays Shere Khan - Khan Industries CEO for 4
+T6 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T6 P1:     P1 picks Benja - Guardian of the Dragon Gem [buff]
+T6 P1: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T6 P1: Mickey Mouse - Best in Town is banished
+T6 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T6 P1: plays Jafar - Royal Vizier for 2
+T6 P1: Benja - Guardian of the Dragon Gem challenges Pluto - Friendly Pooch: deals 2, takes 0
+T6 P1: Pluto - Friendly Pooch is banished
+T7 P0:   [principles] clocks me 3 / them 4 (rate 4 vs 5), initiative even (-0.11), posture race, safe questers 0/3, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T7 P0: inks Mickey Mouse - Amber Champion
+T7 P0: plays Dale - Ready for His Shot for 4
+T7 P0: Pocahontas - Guiding the Tribe challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T7 P0: Benja - Guardian of the Dragon Gem is banished
+T7 P0: plays Mike Wazowski - Heroic Climber for 2
+T7 P0:   P0 takes revealed Dale - Ready for His Shot
+T7 P0:   P1 takes revealed Luisa Madrigal - Pushing Through
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 9)
+T7 P0: Nani - Stage Manager challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T8 P1: inks Luisa Madrigal - Pushing Through
+T8 P1: plays Shere Khan - Khan Industries CEO for 4
+T8 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T8 P1: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T8 P1: Dale - Ready for His Shot is banished
+T8 P1: Shere Khan - Khan Industries CEO is banished
+T8 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: Jafar - Royal Vizier challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T8 P1: Pocahontas - Guiding the Tribe is banished
+T8 P1: Jafar - Royal Vizier is banished
+T9 P0:   [principles] clocks me 3 / them 13 (rate 4 vs 1), initiative me (+0.41), posture race, safe questers 0/3, top threats: Shere Khan - Khan Industries CEO 4.5
+T9 P0: plays Mickey Mouse - Expedition Leader for 4
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 11)
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 12)
+T9 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T9 P0:   P1 takes revealed Peter Pan's Shadow - Elusive Prankster
+T9 P0: quests with Nani - Stage Manager (+1, now 13)
+T10 P1: inks Demona - Imperious Spellcaster
+T10 P1: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T10 P1: Mickey Mouse - Best in Town is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: plays Mrs. Incredible - Super Stretchy for 5
+T10 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T11 P0:   [principles] clocks me 2 / them 6 (rate 4 vs 3), initiative even (-0.12), posture race, safe questers 0/3, top threats: Mrs. Incredible - Super Stretchy 3.8, Shere Khan - Khan Industries CEO 3.5
+T11 P0: inks Dale - Ready for His Shot
+T11 P0: plays Mike Wazowski - Heroic Climber for 2
+T11 P0:   P0 takes revealed Pocahontas - Guiding the Tribe
+T11 P0:   P1 takes revealed Benja - Guardian of the Dragon Gem
+T11 P0: plays Pocahontas - Guiding the Tribe for 2
+T11 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T11 P0: plays Ursula - Deceiver for 2
+T11 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T11 P0:   P0 takes revealed Finnick - Tiny Terror
+T11 P0:   P1 takes revealed Rafiki - Mystical Fighter
+T11 P0: quests with Mickey Mouse - Expedition Leader (+2, now 16)
+T11 P0: quests with Nani - Stage Manager (+1, now 17)
+T11 P0:     P0 picks Mrs. Incredible - Super Stretchy (P1's) [debuff_strength]
+T11 P0:   Mrs. Incredible - Super Stretchy gets -2 strength
+T11 P0: plays Finnick - Tiny Terror for 1
+T12 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T12 P1:     P1 chooses mode 2
+T12 P1: inks Rafiki - Mystical Fighter
+T12 P1: plays Benja - Guardian of the Dragon Gem for 3
+T12 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T12 P1: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T12 P1: Mike Wazowski - Heroic Climber is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: Dumbo - Ninth Wonder of the Universe challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T12 P1: Mickey Mouse - Expedition Leader is banished
+T12 P1: Mrs. Incredible - Super Stretchy challenges Nani - Stage Manager: deals 3, takes 3
+T12 P1: Nani - Stage Manager is banished
+T12 P1: plays Strength of a Raging Fire for 3
+T12 P1:     P1 picks Pocahontas - Guiding the Tribe (P0's) [damage]
+T12 P1: Pocahontas - Guiding the Tribe is banished
+T13 P0:   [principles] clocks me 1 / them 4 (rate 3 vs 5), initiative them (-0.30), posture race, safe questers 0/3, top threats: Benja - Guardian of the Dragon Gem 3.1, Mrs. Incredible - Super Stretchy 2.8
+T13 P0: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T13 P0:   P0 takes revealed Elinor - Renowned Diplomat
+T13 P0:   P1 takes revealed Rafiki - Mystical Fighter
+T13 P0: quests with Ursula - Deceiver (+1, now 19)
+T13 P0: quests with Finnick - Tiny Terror (+1, now 20)
+T13 P0: GAME OVER: P0 wins

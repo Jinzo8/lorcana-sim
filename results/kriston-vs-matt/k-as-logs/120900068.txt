@@ -1,0 +1,161 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Rafiki - Mystical Fighter
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mickey Mouse - Amber Champion
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.31), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Toulouse - Rough and Tumble
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T4 P1:   P1 plays Pluto - Friendly Pooch for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.25), posture defend, safe questers 1/2, top threats: Mickey Mouse - Best in Town 8.6, Pocahontas - Guiding the Tribe 5.0
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Sven - Leaping Reindeer for 4
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Pluto - Friendly Pooch for 0
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T7 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 5), initiative them (-0.15), posture defend, safe questers 2/3, top threats: Pocahontas - Guiding the Tribe 5.0, Grandmother Willow - Ancient Advisor 4.9
+T7 P0: inks Benja - Guardian of the Dragon Gem
+T7 P0: plays Toulouse - Rough and Tumble for 2
+T7 P0: plays Rafiki - Mystical Fighter for 1
+T8 P1: inks Thomas - Wide-Eyed Recruit
+T8 P1: plays Elinor - Renowned Diplomat for 2
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [principles] clocks me 4 / them 3 (rate 5 vs 6), initiative even (-0.11), posture defend, safe questers 1/5, top threats: Elinor - Renowned Diplomat 4.3, Pocahontas - Guiding the Tribe 4.0
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T9 P0: quests with Sven - Leaping Reindeer (+1, now 1)
+T10 P1: plays Nani - Stage Manager for 1
+T10 P1:     P1 picks Ursula - Deceiver [look_take]
+T10 P1: plays Ursula - Deceiver for 2
+T10 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:   [principles] clocks me 3 / them 3 (rate 6 vs 8), initiative them (-0.20), posture race, safe questers 1/6, top threats: Elinor - Renowned Diplomat 4.3, Nani - Stage Manager 4.2
+T11 P0: plays Benja - Guardian of the Dragon Gem for 3
+T11 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T11 P0: quests with Sven - Leaping Reindeer (+1, now 2)
+T12 P1: plays Aurora - Holding Court for 0
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   [principles] clocks me 3 / them 2 (rate 8 vs 9), initiative even (-0.13), posture defend, safe questers 1/7, top threats: Elinor - Renowned Diplomat 3.3, Nani - Stage Manager 3.2
+T13 P0: inks Luisa Madrigal - Confident Climber
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0: quests with Sven - Leaping Reindeer (+1, now 3)
+T14 P1: plays Pluto - Friendly Pooch for 0
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:   [principles] clocks me 2 / them 2 (rate 9 vs 10), initiative even (-0.04), posture race, safe questers 2/8, top threats: Elinor - Renowned Diplomat 3.3, Nani - Stage Manager 3.2
+T15 P0: plays Luisa Madrigal - Confident Climber for 5
+T15 P0: quests with Sven - Leaping Reindeer (+1, now 4)
+T15 P0: quests with Luisa Madrigal - Confident Climber (+1, now 5)
+T16 P1: plays Aladdin - Doing His Part for 0
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0:   [principles] clocks me 2 / them 2 (rate 10 vs 11), initiative even (+0.00), posture race, safe questers 3/9, top threats: Elinor - Renowned Diplomat 3.3, Nani - Stage Manager 3.2
+T17 P0: plays Luisa Madrigal - Pushing Through for 1
+T17 P0: quests with Sven - Leaping Reindeer (+1, now 6)
+T17 P0: quests with Luisa Madrigal - Confident Climber (+1, now 7)
+T17 P0: quests with Luisa Madrigal - Confident Climber (+1, now 8)
+T17 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 10)
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 11)
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 12)
+T17 P0: quests with Toulouse - Rough and Tumble (+1, now 13)
+T17 P0: quests with Pepita - Watchful Alebrije (+1, now 14)
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 15)
+T18 P1: plays Mike Wazowski - Heroic Climber for 0
+T18 P1:   P1 takes revealed Nani - Stage Manager
+T18 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T18 P1: plays Nani - Stage Manager for 3
+T18 P1:     P1 picks Aladdin - Doing His Part [look_take]
+T18 P1: inks Aladdin - Doing His Part
+T18 P1: Nani - Stage Manager challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T18 P1: Benja - Guardian of the Dragon Gem is banished
+T18 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T18 P1: Rafiki - Mystical Fighter is banished
+T18 P1: Grandmother Willow - Ancient Advisor challenges Rafiki - Mystical Fighter: deals 1, takes 0
+T18 P1: Grandmother Willow - Ancient Advisor challenges Rafiki - Mystical Fighter: deals 1, takes 0
+T18 P1: Rafiki - Mystical Fighter is banished
+T18 P1: Elinor - Renowned Diplomat challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T18 P1: Pepita - Watchful Alebrije is banished
+T18 P1: Ursula - Deceiver challenges Toulouse - Rough and Tumble: deals 1, takes 1
+T18 P1: Aurora - Holding Court challenges Toulouse - Rough and Tumble: deals 1, takes 1
+T18 P1: Toulouse - Rough and Tumble is banished
+T18 P1: Aladdin - Doing His Part challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T18 P1: Rafiki - Mystical Fighter is banished
+T18 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T18 P1: quests with Pluto - Friendly Pooch (+1, now 4)
+T18 P1: quests with Pluto - Friendly Pooch (+1, now 5)
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T18 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff]
+T19 P0:   [principles] clocks me 2 / them 2 (rate 4 vs 13), initiative them (-0.33), posture race, safe questers 2/4, top threats: Elinor - Renowned Diplomat 3.3, Nani - Stage Manager 3.2
+T19 P0: Sven - Leaping Reindeer challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T19 P0: Sven - Leaping Reindeer is banished
+T19 P0: Elinor - Renowned Diplomat is banished
+T19 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T19 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T19 P0:     P0 picks Nani - Stage Manager (P1's) [debuff]
+T19 P0: Luisa Madrigal - Confident Climber challenges Nani - Stage Manager: deals 6, takes 3
+T19 P0: Nani - Stage Manager is banished
+T19 P0: plays Luisa Madrigal - Pushing Through for 1
+T19 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:     P0 picks Nani - Stage Manager (P1's) [debuff]
+T19 P0: Nani - Stage Manager is banished
+T19 P0: quests with Luisa Madrigal - Confident Climber (+1, now 16)
+T19 P0: Luisa Madrigal - Pushing Through challenges Ursula - Deceiver: deals 2, takes 1
+T19 P0: Ursula - Deceiver is banished
+T20 P1: Pocahontas - Guiding the Tribe challenges Luisa Madrigal - Confident Climber: deals 2, takes 6
+T20 P1: Pocahontas - Guiding the Tribe is banished
+T20 P1: Grandmother Willow - Ancient Advisor challenges Luisa Madrigal - Confident Climber: deals 1, takes 6
+T20 P1: Grandmother Willow - Ancient Advisor is banished
+T20 P1: Grandmother Willow - Ancient Advisor challenges Luisa Madrigal - Confident Climber: deals 1, takes 6
+T20 P1: Luisa Madrigal - Confident Climber is banished
+T20 P1: Grandmother Willow - Ancient Advisor is banished
+T20 P1: Aladdin - Doing His Part challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T20 P1: Luisa Madrigal - Pushing Through is banished
+T20 P1: plays Dale - Ready for His Shot for 2
+T20 P1: plays Ursula - Deceiver for 2
+T20 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T20 P1: Mike Wazowski - Heroic Climber challenges Luisa Madrigal - Confident Climber: deals 4, takes 6
+T20 P1: Luisa Madrigal - Confident Climber is banished
+T20 P1: Mike Wazowski - Heroic Climber is banished
+T20 P1: quests with Aurora - Holding Court (+1, now 7)
+T20 P1:   Aurora - Holding Court: ROYAL WELCOME
+T20 P1: quests with Pluto - Friendly Pooch (+1, now 8)
+T20 P1: quests with Pluto - Friendly Pooch (+1, now 9)
+T20 P1: quests with Pluto - Friendly Pooch (+1, now 10)
+T21 P0:   [principles] clocks me 2 / them 2 (rate 2 vs 8), initiative them (-0.58), posture race, safe questers 1/2, top threats: Dale - Ready for His Shot 5.5, Ursula - Deceiver 3.2
+T21 P0: plays Shere Khan - Khan Industries CEO for 4
+T21 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T21 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T21 P0: Luisa Madrigal - Pushing Through challenges Aladdin - Doing His Part: deals 2, takes 2
+T21 P0: Aladdin - Doing His Part is banished
+T21 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T22 P1: Pluto - Friendly Pooch challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T22 P1: Luisa Madrigal - Pushing Through is banished
+T22 P1: plays Pocahontas - Guiding the Tribe for 2
+T22 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T22 P1: quests with Aurora - Holding Court (+1, now 11)
+T22 P1:   Aurora - Holding Court: ROYAL WELCOME
+T22 P1: quests with Pluto - Friendly Pooch (+1, now 12)
+T22 P1: quests with Dale - Ready for His Shot (+2, now 14)
+T22 P1: quests with Ursula - Deceiver (+1, now 15)
+T22 P1: quests with Pluto - Friendly Pooch (+1, now 16)
+T23 P0:   [principles] clocks me 2 / them 1 (rate 2 vs 8), initiative them (-0.53), posture defend, safe questers 1/2, top threats: Dale - Ready for His Shot 3.5, Ursula - Deceiver 2.1
+T23 P0: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T23 P0: Shere Khan - Khan Industries CEO is banished
+T23 P0: Dale - Ready for His Shot is banished
+T23 P0: plays Pepita - Watchful Alebrije for 2
+T23 P0: Peter Pan's Shadow - Elusive Prankster challenges Aurora - Holding Court: deals 2, takes 1
+T23 P0: Aurora - Holding Court is banished
+T24 P1: quests with Pluto - Friendly Pooch (+1, now 17)
+T24 P1: quests with Pluto - Friendly Pooch (+1, now 18)
+T24 P1: quests with Pluto - Friendly Pooch (+1, now 19)
+T24 P1: quests with Ursula - Deceiver (+1, now 20)
+T24 P1: GAME OVER: P1 wins
