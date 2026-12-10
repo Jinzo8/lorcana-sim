@@ -297,7 +297,11 @@ impl PolicyNet {
 /// log P_human over `acts` under v5, normalised over the legal non-ink moves when acts is a subset of them
 /// (as bot::human::human_logp does for v4). Computes the greedy gains it needs unless given (for `acts`).
 pub fn v5_logp(gr: &Greedy, g: &Game, p: u8, acts: &[Action], ctx: &Ctx, given: Option<&[f64]>) -> Vec<f64> {
-    let net = policy_net();
+    logp_with(policy_net(), gr, g, p, acts, ctx, given)
+}
+
+/// v5_logp with a given model (policy_net or policy_net_fast).
+pub fn logp_with(net: &PolicyNet, gr: &Greedy, g: &Game, p: u8, acts: &[Action], ctx: &Ctx, given: Option<&[f64]>) -> Vec<f64> {
     let mut full: Vec<Action> =
         if g.active == p { g.legal_actions().into_iter().filter(|a| !matches!(a, Action::Ink(_))).collect() } else { vec![] };
     if full.is_empty() || acts.iter().any(|a| !full.contains(a)) {
@@ -346,6 +350,42 @@ pub fn policy_net() -> &'static PolicyNet {
         };
         PolicyNet::from_json(&d)
     })
+}
+
+/// rust/data/policy_v5_fast.json (v5 without the greedy-gain inputs), or the file named by LORCANA_POLICY_FAST.
+pub fn policy_net_fast() -> &'static PolicyNet {
+    static N: OnceLock<PolicyNet> = OnceLock::new();
+    N.get_or_init(|| {
+        let d: Value = match std::env::var("LORCANA_POLICY_FAST") {
+            Ok(path) => serde_json::from_str(&std::fs::read_to_string(&path).expect("read LORCANA_POLICY_FAST")).unwrap(),
+            Err(_) => serde_json::from_str(include_str!("../../data/policy_v5_fast.json")).unwrap(),
+        };
+        PolicyNet::from_json(&d)
+    })
+}
+
+/// Move ordering for a search: v5's log P_human of every move in `acts` (any subset of the legal moves, inks
+/// included: an ink move gets the lowest score, as the model doesn't rank inks). Uses the fast model, so no
+/// move is simulated.
+pub fn order_scores(g: &Game, p: u8, acts: &[Action], ctx: &Ctx) -> Vec<f64> {
+    let net = policy_net_fast();
+    let non_ink: Vec<Action> = acts.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
+    if non_ink.is_empty() {
+        return vec![0.0; acts.len()];
+    }
+    let lp = log_softmax(&net.scores(g, p, &non_ink, ctx, None));
+    let low = lp.iter().copied().fold(f64::INFINITY, f64::min) - 1.0;
+    let mut k = 0;
+    acts.iter()
+        .map(|a| {
+            if matches!(a, Action::Ink(_)) {
+                low
+            } else {
+                k += 1;
+                lp[k - 1]
+            }
+        })
+        .collect()
 }
 
 /// Zone index of a card in `observe` (for tests and tools).

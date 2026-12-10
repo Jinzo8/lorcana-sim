@@ -25,6 +25,7 @@ on the look-ahead. A look-ahead engine is to be written natively on this engine 
 | `src/policy.rs` | policy objects | `Policy` trait the engine asks; `RandomPolicy` |
 | `src/bot/` | `lorcana/ai.py` (GreedyPolicy and its models), `lorcana/bots.py` | CODY, MATT, MOOO: greedy choices, evaluation and learned model, human move model, ink and mulligan models, sanity filters, hard rules |
 | `src/replay/` | `advisor/duels.py`, `advisor/state.py`, `tools/human_games.py` (replay half) | duels.ink replays: snapshot + JSON-patch reader, snapshot -> advisor state, building sim positions (with stand-ins for unknown cards), the per-move sim check, match-history.json |
+| `src/learn/` | (new, Rust only) | the v5 human move model: visible-only features, network, trainer, replay extractor (`bin/policy_data`, `bin/policy_train`); weights in `data/policy_v5.json` and `data/policy_v5_fast.json`. See results/policy-v5 |
 | `parity/` | | parity harnesses (Python side of each check) |
 
 Function names follow the Python files so the two can be read side by side. `PY_QUIRK` marks Python behaviour
@@ -40,6 +41,9 @@ rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bo
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
 rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 ```
+
+Bot names: `cody`, `matt`, `mooo` (as in Python, on the v4 human move model), `cody-v5`, `matt-v5`, `mooo-v5` (the
+same bots on the v5 model; `-v5fast` on its no-simulation version) and `mimic` (samples straight from v5).
 
 `replays` reads every `*.replay.gz` under the folder (and any `match-history.json` there) and writes
 `games.jsonl` and `decisions.jsonl` in the same format as `python tools/human_games.py` (replays only: live

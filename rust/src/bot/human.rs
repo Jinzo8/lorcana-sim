@@ -8,8 +8,22 @@ use super::{hardrules, mulligan, nets, sanity};
 use crate::abilities as ab;
 use crate::game::{Action, Game};
 use crate::policy::{AskInfo, Choice, Policy};
+use crate::learn::policy::{self as v5, CtxTracker};
 use crate::rng::PyRandom;
 use crate::state::Uid;
+use std::cell::RefCell;
+
+/// Which human move model a bot reads.
+#[derive(Clone, Copy, Debug, PartialEq, Default)]
+pub enum Net {
+    /// v4 (lorcana/humannet.py, human_policy4.json): the Python bots' model; CODY, MATT and MOOO match Python
+    #[default]
+    V4,
+    /// v5 (learn::policy, rust/data/policy_v5.json): trained in Rust on every replay, turn context included
+    V5,
+    /// v5 without the greedy-gain inputs (policy_v5_fast.json): no one-step simulation per move, for move ordering
+    V5Fast,
+}
 
 #[derive(Clone, Debug)]
 pub struct BotConfig {
@@ -27,10 +41,42 @@ pub struct BotConfig {
     pub mull_style: Option<&'static str>,
     /// weight of the six fundamentals (lorcana/fundamentals.py), MOOO only
     pub fund: f64,
+    /// the human move model
+    pub net: Net,
 }
 
-/// bots.BOTS (without ZACH, which needs the look-ahead search)
+/// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
+///
+/// - `cody`, `matt`, `mooo`: as in Python, on the v4 human move model (move for move the same as the Python bots);
+/// - `cody-v5`, `matt-v5`, `mooo-v5`: the same bots on the v5 model (`-v5fast`: v5 without the gain inputs);
+/// - `mimic`: plays like the people in the replays, nothing added: samples its move straight from v5 (temperature
+///   1, no style lean, no gain nudge, no trade term), with the hard rules on and the human mulligan model.
 pub fn bot_config(name: &str) -> Option<BotConfig> {
+    let lower = name.to_ascii_lowercase();
+    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5)] {
+        if let Some(base) = lower.strip_suffix(suffix) {
+            let mut c = bot_config_v4(base)?;
+            c.name = crate::state::intern(&lower);
+            c.net = net;
+            return Some(c);
+        }
+    }
+    if lower == "mimic" || lower == "mimic-fast" {
+        let mut c = bot_config_v4("cody")?;
+        c.name = if lower == "mimic" { "mimic" } else { "mimic-fast" };
+        c.temp = 1.0;
+        c.gain = 0.0;
+        c.trade = 0.0;
+        c.bias = vec![];
+        c.fund = 0.0;
+        c.mull_style = None;
+        c.net = if lower == "mimic" { Net::V5 } else { Net::V5Fast };
+        return Some(c);
+    }
+    bot_config_v4(&lower)
+}
+
+fn bot_config_v4(name: &str) -> Option<BotConfig> {
     let base = |name, temp, bias: Vec<(&'static str, f64)>, mull, style, fund| BotConfig {
         name,
         temp,
@@ -42,6 +88,7 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         mull_human: Some(mull),
         mull_style: Some(style),
         fund,
+        net: Net::V4,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -57,12 +104,32 @@ pub struct HumanPolicy {
     pub gr: Greedy,
     /// [moves that were the human model's top pick, moves chosen among 2+ options]
     pub agree: [u64; 2],
+    /// what this player has done so far this turn (the v5 model reads it)
+    pub ctx: RefCell<CtxTracker>,
 }
 
 impl HumanPolicy {
     /// Python: HumanPolicy(seed) with random.Random(seed) for an int seed
     pub fn new(cfg: BotConfig, seed: u64) -> Self {
-        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0] }
+        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()) }
+    }
+
+    /// Records a move this player made (for the v5 model's turn context). `choose_action` does this itself;
+    /// a policy that only borrows this one's instincts (the search) should call it with the move it played.
+    pub fn note_move(&self, g: &Game, a: &Action) {
+        self.ctx.borrow_mut().record(g, a);
+    }
+
+    /// log P_human over `acts` under the bot's model.
+    pub fn logp(&self, g: &Game, p: u8, acts: &[Action], gains: Option<&[f64]>) -> Vec<f64> {
+        match self.cfg.net {
+            Net::V4 => human_logp(&self.gr, g, p, acts, gains),
+            Net::V5 | Net::V5Fast => {
+                let ctx = self.ctx.borrow_mut().get(g);
+                let net = if self.cfg.net == Net::V5 { v5::policy_net() } else { v5::policy_net_fast() };
+                v5::logp_with(net, &self.gr, g, p, acts, &ctx, gains)
+            }
+        }
     }
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
@@ -160,7 +227,7 @@ impl HumanPolicy {
                     .collect(),
             );
         }
-        let mut lp = human_logp(&self.gr, g, p, actions, gains.as_deref());
+        let mut lp = self.logp(g, p, actions, gains.as_deref());
         let top = argmax(&lp);
         if !self.cfg.bias.is_empty() {
             for (i, a) in actions.iter().enumerate() {
@@ -191,7 +258,7 @@ impl HumanPolicy {
         if self.cfg.guard {
             if let Some(a) = hardrules::hard_rule(g, p, actions) {
                 self.agree[1] += 1;
-                let lp = human_logp(&self.gr, g, p, actions, None);
+                let lp = self.logp(g, p, actions, None);
                 if actions[argmax(&lp)] == a {
                     self.agree[0] += 1;
                 }
@@ -310,6 +377,7 @@ impl Policy for HumanPolicy {
     }
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
         let a = self.choose_action_py(g, p, actions);
+        self.note_move(g, &a);
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
