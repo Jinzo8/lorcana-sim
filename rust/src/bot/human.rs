@@ -47,13 +47,15 @@ pub struct BotConfig {
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
 ///
-/// - `cody`, `matt`, `mooo`: as in Python, on the v4 human move model (move for move the same as the Python bots);
-/// - `cody-v5`, `matt-v5`, `mooo-v5`: the same bots on the v5 model (`-v5fast`: v5 without the gain inputs);
+/// - `cody`, `matt`, `mooo`: the bots on the v5 human move model (the default since 2026-12-10; `-v5` names the same);
+/// - `cody-v4`, `matt-v4`, `mooo-v4`: the bots as in Python, on the v4 model, move for move the same as the Python
+///   bots (lorcana/bots.py); the parity check (rust/parity/py_bots.py vs bottrace) uses these;
+/// - `-v5fast`: v5 without the gain inputs;
 /// - `mimic`: plays like the people in the replays, nothing added: samples its move straight from v5 (temperature
 ///   1, no style lean, no gain nudge, no trade term), with the hard rules on and the human mulligan model.
 pub fn bot_config(name: &str) -> Option<BotConfig> {
     let lower = name.to_ascii_lowercase();
-    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5)] {
+    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4)] {
         if let Some(base) = lower.strip_suffix(suffix) {
             let mut c = bot_config_v4(base)?;
             c.name = crate::state::intern(&lower);
@@ -73,7 +75,9 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         c.net = if lower == "mimic" { Net::V5 } else { Net::V5Fast };
         return Some(c);
     }
-    bot_config_v4(&lower)
+    let mut c = bot_config_v4(&lower)?;
+    c.net = Net::V5;
+    Some(c)
 }
 
 fn bot_config_v4(name: &str) -> Option<BotConfig> {

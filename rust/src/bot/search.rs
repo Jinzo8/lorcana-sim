@@ -147,6 +147,10 @@ impl Searchable for HumanPolicy {
         }
         a
     }
+    /// the v5 model's turn context (previous move this turn)
+    fn note_move(&mut self, g: &Game, _p: u8, a: &Action) {
+        HumanPolicy::note_move(self, g, a)
+    }
 }
 
 pub struct SearchPolicy {

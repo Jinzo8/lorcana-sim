@@ -67,17 +67,20 @@ Reports with epoch logs: `policy_v5.report.json`, `policy_v5_fast.report.json`, 
 
 ## Bots
 
-The existing bots are unchanged (`cody`, `matt`, `mooo` still read v4 and match the Python bots move for move;
-checked with `bottrace` against main). New names, usable anywhere a bot name is taken (`league`, `games`,
-`bottrace`, the search's `base` / `roll`):
+**CODY, MATT and MOOO now play on v5 by default** (Hayden's call, 2026-12-10), and so does ZACH, which is MOOO with
+the search. The Python bots live on as `cody-v4`, `matt-v4`, `mooo-v4`, move for move the same as lorcana/bots.py
+(checked with `bottrace` against main; the parity harness now compares `py_bots.py cody ...` with
+`bottrace cody-v4 ...`). As a result the bot tools' Rust games no longer equal `LORCANA_ENGINE=python`'s.
+Other names, usable anywhere a bot name is taken (`league`, `games`, `bottrace`, the search's base / roll):
 
-- `cody-v5`, `matt-v5`, `mooo-v5`: the same bots on v5 (`-v5fast`: on the fast model);
+- `cody-v5` etc.: the same as the plain names; `-v5fast`: on the fast model;
 - `mimic` (`mimic-fast`): no style of its own, samples its move straight from v5 at temperature 1, with the hard
   rules (lethal quest / defense) and the human mulligan model. The closest thing to "a typical ladder player".
 
-8,064-game league, random decks from the pool ([league-v5.md](league-v5.md)):
+8,064-game league, random decks from the pool ([league-v5.md](league-v5.md)); it ran before the switch, so its
+plain names are the v4 bots:
 
-| Bot | Win rate | v5 variant |
+| Bot | v4 win rate | v5 win rate |
 | --- | --- | --- |
 | MATT | 56.3% | 57.2% |
 | MOOO | 54.8% | 55.8% |
@@ -94,7 +97,7 @@ deck pool. MIMIC's quest share is the closest to real players' (0.665 vs 0.664).
 
 `learn::policy::order_scores(g, p, acts, ctx)` gives v5-fast's log P_human for every move (inks last), with no
 simulation, for move ordering. A search whose `base` is a `-v5` bot also ranks its candidates by v5 through
-`HumanPolicy::instinct`; it should call `base.note_move(g, &a)` with each move it plays so the turn context is right.
+`HumanPolicy::instinct` (the default bots now do), and `Searchable::note_move` keeps its turn context right.
 
 ## Redo it
 

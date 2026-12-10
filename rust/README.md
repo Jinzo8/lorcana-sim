@@ -72,8 +72,10 @@ rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no
 rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 ```
 
-Bot names: `cody`, `matt`, `mooo` (as in Python, on the v4 human move model), `cody-v5`, `matt-v5`, `mooo-v5` (the
-same bots on the v5 model; `-v5fast` on its no-simulation version) and `mimic` (samples straight from v5).
+Bot names: `cody`, `matt`, `mooo` play on the v5 human move model (the default since 2026-12-10, results/policy-v5;
+`-v5` names the same, `-v5fast` its no-simulation version); `cody-v4`, `matt-v4`, `mooo-v4` are the Python bots on
+the v4 model, move for move; `mimic` samples straight from v5. Because of the default, the bot tools' Rust games no
+longer equal `LORCANA_ENGINE=python`'s (which has only the v4 bots).
 
 `replays` reads every `*.replay.gz` under the folder (and any `match-history.json` there) and writes
 `games.jsonl` and `decisions.jsonl` in the same format as `python tools/human_games.py` (replays only: live
@@ -86,7 +88,7 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
 | Engine + cards | `python rust/parity/check.py --games 200 --deck-a <deck> --deck-b <deck>` (any named deck, or a `pools.py` spec) | full state at every decision, legal actions in order, every ability choice, result |
 | Card pools | `python rust/parity/pools.py handwritten\|generic\|custom\|core\|legacy` | prints 60-card decks that together hold every card of the pool, 4 copies each, for `check.py` |
 | Bot evaluation | `python rust/parity/py_botprobe.py ...` vs `botprobe` | `evaluate`, learned model and combo value, to the last bit |
-| Bots | `python rust/parity/py_bots.py <bot-a> <bot-b> <deck-a> <deck-b> <seed> <n>` vs `bottrace` | every decision of bot-vs-bot games (numpy kernels swapped for plain loops; `--numpy` keeps numpy) |
+| Bots | `python rust/parity/py_bots.py <bot-a> <bot-b> <deck-a> <deck-b> <seed> <n>` vs `bottrace <bot-a>-v4 <bot-b>-v4 ...` | every decision of bot-vs-bot games (numpy kernels swapped for plain loops; `--numpy` keeps numpy) |
 | Replays | `python rust/parity/py_replays.py data/replays > py.jsonl`, `rust/target/release/replays data/replays > rs.jsonl`, `python rust/parity/diff_replays.py py.jsonl rs.jsonl` | every game record and every decision: the state, the move and the sim check's status, detail and mapping problems |
 
 ## Results (2026-12-09, cloud container, CPython 3.13)
