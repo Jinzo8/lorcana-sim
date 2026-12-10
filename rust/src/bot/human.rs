@@ -46,6 +46,12 @@ pub struct BotConfig {
     /// Circle of Life combo plan (Malicious, Mean, and Scary then To Wither a Flower the same turn): logit weight,
     /// 0 = off. Also keeps both cards out of the inkwell and the discard. Rust only (bot "mooo-mmsw").
     pub combo: f64,
+    /// gate the combo plan: only from own turn 5, and only against fast colours (matchup profile fast >= 0.5) or
+    /// when the sweep would banish 3+ characters; pieces are protected from ink and discard only against fast colours
+    pub combo_gate: bool,
+    /// apply the deck notes (bot/notes.rs) when the bot's own deck matches one. Off here so bot_config stays the
+    /// Python bots move for move; the roster (bot/roster.rs) turns it on for every bot ("-notes" turns it off).
+    pub notes: bool,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -97,11 +103,14 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         fund,
         net: Net::V4,
         combo: 0.0,
+        combo_gate: false,
+        notes: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
         "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0)),
         "mooo-mmsw" => Some(BotConfig { name: "mooo-mmsw", combo: 4.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        "mooo-mmsw2" => Some(BotConfig { name: "mooo-mmsw2", combo: 4.0, combo_gate: true, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         _ => None,
     }
@@ -115,12 +124,14 @@ pub struct HumanPolicy {
     pub agree: [u64; 2],
     /// what this player has done so far this turn (the v5 model reads it)
     pub ctx: RefCell<CtxTracker>,
+    /// the deck note for this bot's deck, once looked up
+    note: std::cell::OnceCell<Option<&'static super::notes::DeckNote>>,
 }
 
 impl HumanPolicy {
     /// Python: HumanPolicy(seed) with random.Random(seed) for an int seed
     pub fn new(cfg: BotConfig, seed: u64) -> Self {
-        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()) }
+        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()), note: Default::default() }
     }
 
     /// Records a move this player made (for the v5 model's turn context). `choose_action` does this itself;
@@ -139,6 +150,14 @@ impl HumanPolicy {
                 v5::logp_with(net, &self.gr, g, p, acts, &ctx, gains)
             }
         }
+    }
+
+    /// The deck note this bot applies (None when notes are off or no note matches its deck).
+    pub fn deck_note(&self, g: &Game, p: u8) -> Option<&'static super::notes::DeckNote> {
+        if !self.cfg.notes {
+            return None;
+        }
+        *self.note.get_or_init(|| super::notes::for_player(g, p))
     }
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
@@ -200,11 +219,14 @@ impl HumanPolicy {
         } else if keep.len() < inks.len() {
             inks = keep;
         }
-        if self.cfg.combo != 0.0 {
+        if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) {
             let other: Vec<Action> = inks.iter().filter(|a| !is_piece(g, nets::act_card(a).unwrap())).cloned().collect();
             if !other.is_empty() {
                 inks = other;
             }
+        }
+        if let Some(n) = self.deck_note(g, p) {
+            inks = super::notes::filter_inks(n, g, p, inks);
         }
         let i = self.gr.ink_pick(g, p, &inks);
         Ok(inks[i].clone())
@@ -267,7 +289,13 @@ impl HumanPolicy {
         }
         if self.cfg.combo != 0.0 {
             for (i, a) in actions.iter().enumerate() {
-                lp[i] += combo_logit(g, p, a, self.cfg.combo);
+                lp[i] += combo_logit(g, p, a, self.cfg.combo, self.cfg.combo_gate);
+            }
+        }
+        if let Some(n) = self.deck_note(g, p) {
+            let f = super::notes::logits(n, g, p, actions);
+            for i in 0..lp.len() {
+                lp[i] += f[i];
             }
         }
         (lp, top)
@@ -401,7 +429,12 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
-        if self.cfg.combo != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
+        if let Some(n) = self.deck_note(g, p) {
+            if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
+                return Some(j);
+            }
+        }
+        if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) && kind.starts_with("discard") && kind != "discard_from_opponent" {
             // keep the combo pieces: pick among the other cards when there are any
             let keep: Vec<usize> = (0..options.len())
                 .filter(|&j| !matches!(options[j], Choice::Card(u) if g.c(u).owner == p && is_piece(g, u)))
@@ -434,7 +467,22 @@ fn combo_targets(g: &Game, p: u8) -> (usize, usize) {
 /// The combo plan's nudge for one move. Malicious when To Wither a Flower is in hand and can still be cast this turn
 /// (ink left, or a ready singer of cost 4+ not used for Malicious) and it would banish 2+ characters: +w; Malicious
 /// without that: -w/2 (hold it). To Wither a Flower on 2+ damaged characters: +w; on none: -w/2.
-fn combo_logit(g: &Game, p: u8, a: &Action, w: f64) -> f64 {
+/// The opponent's shown colours look like an aggro deck (lorcana/matchup.py profile: fast share >= 0.5).
+fn vs_fast(g: &Game, p: u8) -> bool {
+    super::matchup::opp_colors(g, p).and_then(super::matchup::profile).map_or(false, |pr| pr.fast >= 0.5)
+}
+
+fn combo_logit(g: &Game, p: u8, a: &Action, w: f64, gate: bool) -> f64 {
+    if gate {
+        if g.pl(p).turns_taken < 5 {
+            return 0.0;
+        }
+        let fast = vs_fast(g, p);
+        let (kill, _) = combo_targets(g, p);
+        if !fast && kill < 3 && !matches!(a, Action::Play(u) | Action::Sing(u, _) if g.c(*u).d.id == WITHER) {
+            return 0.0;
+        }
+    }
     let (song, singers): (Uid, &[Uid]) = match a {
         Action::Play(u) => (*u, &[]),
         Action::Sing(u, s) => (*u, s.as_slice()),

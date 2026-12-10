@@ -6,6 +6,8 @@
 //!   "mooo+search:depth=3,sims=48"          search on, with these settings changed (any SearchConfig field)
 //!   "mooo+search:{\"depth\":3}"            the same, as JSON
 //!   "zach-search"                          search off (ZACH without search is MOOO)
+//!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
+//!                                          default when its own deck matches one (bot_config alone keeps them off)
 //! A bot whose `allow_search` is false refuses "+search" (and plays without search even if it had a default).
 //!
 //! To give a new bot the search: implement `search::Searchable` for its policy (every method has a default),
@@ -60,7 +62,9 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "zach" => ("mooo", true, Some(zach_search())),
         _ => return None,
     };
-    let cfg = bot_config(bot)?;
+    let mut cfg = bot_config(bot)?;
+    // deck notes on, except for the -v4 bots, which stay the Python bots move for move
+    cfg.notes = cfg.net != super::human::Net::V4;
     let name: &'static str = match lower.as_str() {
         "zach" => "zach",
         _ => cfg.name,
@@ -94,6 +98,9 @@ pub fn parse_search(base: SearchConfig, opts: &str) -> Result<SearchConfig, Stri
 
 /// The bot spec with the name's search switch applied.
 pub fn resolve(name: &str) -> Result<BotSpec, String> {
+    // "-notes": play without the deck notes (bot/notes.rs), which every roster bot applies by default
+    let no_notes = name.contains("-notes");
+    let name = &name.replace("-notes", "");
     // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
     let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
@@ -112,6 +119,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
+    }
+    if no_notes {
+        s.cfg.notes = false;
     }
     Ok(s)
 }
