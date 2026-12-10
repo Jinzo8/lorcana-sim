@@ -25,6 +25,8 @@ pub enum Net {
     V5Fast,
     /// v5 distilled from the search (learn::distill, policy_d1.json): the bot's scores pick what MOOO+search picks
     D1,
+    /// round two (policy_d2.json): d1 retrained on what MOOO+search picks when it plays on d1
+    D2,
 }
 
 #[derive(Clone, Debug)]
@@ -48,12 +50,35 @@ pub struct BotConfig {
     /// Circle of Life combo plan (Malicious, Mean, and Scary then To Wither a Flower the same turn): logit weight,
     /// 0 = off. Also keeps both cards out of the inkwell and the discard. Rust only (bot "mooo-mmsw").
     pub combo: f64,
+    /// KRISTON's start-of-turn principles assessment (bot/principles.rs): logit per lore of its bonus; 0 = off
+    pub principles: f64,
+    /// value-model nudge: weight on the change in the value model's win logit (src/value) after the move, judged
+    /// on a copy with the hidden cards redealt; 0 = off
+    pub value: f64,
+    /// false: ignore the human move model and every nudge on top of it; the move is picked from the value nudge
+    /// alone (`value` x the value model's change in win logit), at the bot's temperature
+    pub policy: bool,
+    /// Emerald/Ruby Leviathan plan (Retro Evolution Device on Olaf -> The Leviathan wipe): logit weight, 0 = off.
+    /// Also keeps Retro Evolution Device and Olaf out of the inkwell. Rust only (bot names ending "-er").
+    pub er_plan: f64,
+    /// Emerald/Ruby: dig for the missing combo piece (draw/loot cards while The Leviathan isn't in hand or no
+    /// Olaf is in play or hand): logit weight, 0 = off. Bot names ending "-erx" / "-erd".
+    pub er_dig: f64,
+    /// Emerald/Ruby: early board (cheap characters on our first 5 turns, challenges on exerted questers then):
+    /// logit weight, 0 = off. Bot names ending "-erx" / "-erb".
+    pub er_block: f64,
     /// gate the combo plan: only from own turn 5, and only against fast colours (matchup profile fast >= 0.5) or
     /// when the sweep would banish 3+ characters; pieces are protected from ink and discard only against fast colours
     pub combo_gate: bool,
     /// apply the deck notes (bot/notes.rs) when the bot's own deck matches one. Off here so bot_config stays the
     /// Python bots move for move; the roster (bot/roster.rs) turns it on for every bot ("-notes" turns it off).
     pub notes: bool,
+    /// lore race nudge (bot/race.rs `race_bonus`): logit per lore; quest harder when the race clock says we get to
+    /// 20 first, hit their questers when it says they do; 0 = off. Rust only (bot names ending "-race").
+    pub race: f64,
+    /// look for a winning line this turn with any moves (race::find_lethal), not only quests, before anything
+    /// else. Rust only (bot names ending "-race" / "-lethal").
+    pub lethal: bool,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -70,7 +95,7 @@ pub struct BotConfig {
 ///   1, no style lean, no gain nudge, no trade term), with the hard rules on and the human mulligan model.
 pub fn bot_config(name: &str) -> Option<BotConfig> {
     let lower = name.to_ascii_lowercase();
-    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1)] {
+    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1), ("-d2", Net::D2)] {
         if let Some(base) = lower.strip_suffix(suffix) {
             let mut c = bot_config_v4(base)?;
             c.name = crate::state::intern(&lower);
@@ -109,13 +134,22 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         fund,
         net: Net::V4,
         combo: 0.0,
+        principles: 0.0,
+        value: 0.0,
+        policy: true,
+        er_plan: 0.0,
+        er_dig: 0.0,
+        er_block: 0.0,
         combo_gate: false,
         notes: false,
+        race: 0.0,
+        lethal: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
         "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0)),
         "mooo-mmsw" => Some(BotConfig { name: "mooo-mmsw", combo: 4.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        "kriston" => Some(BotConfig { name: "kriston", principles: 1.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "mooo-mmsw2" => Some(BotConfig { name: "mooo-mmsw2", combo: 4.0, combo_gate: true, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         _ => None,
@@ -130,6 +164,8 @@ pub struct HumanPolicy {
     pub agree: [u64; 2],
     /// what this player has done so far this turn (the v5 model reads it)
     pub ctx: RefCell<CtxTracker>,
+    /// the principles assessment of this turn (computed at our first decision of the turn)
+    pub assess: RefCell<Option<super::principles::Assessment>>,
     /// the deck note for this bot's deck, once looked up
     note: std::cell::OnceCell<Option<&'static super::notes::DeckNote>>,
 }
@@ -137,7 +173,7 @@ pub struct HumanPolicy {
 impl HumanPolicy {
     /// Python: HumanPolicy(seed) with random.Random(seed) for an int seed
     pub fn new(cfg: BotConfig, seed: u64) -> Self {
-        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()), note: Default::default() }
+        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()), assess: RefCell::new(None), note: Default::default() }
     }
 
     /// Records a move this player made (for the v5 model's turn context). `choose_action` does this itself;
@@ -150,11 +186,12 @@ impl HumanPolicy {
     pub fn logp(&self, g: &Game, p: u8, acts: &[Action], gains: Option<&[f64]>) -> Vec<f64> {
         match self.cfg.net {
             Net::V4 => human_logp(&self.gr, g, p, acts, gains),
-            Net::V5 | Net::V5Fast | Net::D1 => {
+            Net::V5 | Net::V5Fast | Net::D1 | Net::D2 => {
                 let ctx = self.ctx.borrow_mut().get(g);
                 let net = match self.cfg.net {
                     Net::V5 => v5::policy_net(),
                     Net::D1 => v5::policy_net_d1(),
+                    Net::D2 => v5::policy_net_d2(),
                     _ => v5::policy_net_fast(),
                 };
                 v5::logp_with(net, &self.gr, g, p, acts, &ctx, gains)
@@ -229,6 +266,12 @@ impl HumanPolicy {
         } else if keep.len() < inks.len() {
             inks = keep;
         }
+        if self.cfg.er_plan != 0.0 {
+            let other: Vec<Action> = inks.iter().filter(|a| !is_er_piece(g, nets::act_card(a).unwrap())).cloned().collect();
+            if !other.is_empty() {
+                inks = other;
+            }
+        }
         if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) {
             let other: Vec<Action> = inks.iter().filter(|a| !is_piece(g, nets::act_card(a).unwrap())).cloned().collect();
             if !other.is_empty() {
@@ -264,6 +307,12 @@ impl HumanPolicy {
 
     /// The bot's move logits (log P_human + lean + gain + trade + fundamentals) and the human model's own top move.
     pub fn instinct(&self, g: &Game, p: u8, actions: &[Action]) -> (Vec<f64>, usize) {
+        if !self.cfg.policy {
+            let w = if self.cfg.value != 0.0 { self.cfg.value } else { 1.0 };
+            let lp: Vec<f64> = value_nudge(g, p, actions).into_iter().map(|x| w * x).collect();
+            let top = argmax(&lp);
+            return (lp, top);
+        }
         let mut gains: Option<Vec<f64>> = None;
         if self.cfg.gain != 0.0 {
             let base = evaluate(g, p);
@@ -308,11 +357,59 @@ impl HumanPolicy {
                 lp[i] += f[i];
             }
         }
+        if self.cfg.er_plan != 0.0 {
+            let ctx = ErCtx::new(g, p);
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += er_logit(g, p, a, &ctx, self.cfg.er_plan);
+            }
+        }
+        if self.cfg.er_dig != 0.0 || self.cfg.er_block != 0.0 {
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += er_extra_logit(g, p, a, self.cfg.er_dig, self.cfg.er_block);
+            }
+        }
+        if self.cfg.principles != 0.0 && !self.gr.simulating {
+            let mut cur = self.assess.borrow_mut();
+            if !matches!(&*cur, Some(a) if a.p == p && a.turn == g.turn) {
+                *cur = Some(super::principles::Assessment::new(g, p));
+            }
+            let ass = cur.as_ref().unwrap();
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += self.cfg.principles * super::principles::bonus(g, p, a, ass, actions);
+            }
+        }
+        if self.cfg.value != 0.0 && !self.gr.simulating {
+            let v = value_nudge(g, p, actions);
+            for i in 0..lp.len() {
+                lp[i] += self.cfg.value * v[i];
+            }
+        }
+        if self.cfg.race != 0.0 && !self.gr.simulating {
+            let r = super::race::clock(g, p);
+            let v = super::race::race_bonus(g, p, actions, &r);
+            for i in 0..lp.len() {
+                lp[i] += self.cfg.race * v[i];
+            }
+        }
         (lp, top)
+    }
+
+    /// The Leviathan plan's combo turn (bot/leviathan.rs): the first step of a board-wipe line, if there is one.
+    pub fn er_combo(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
+        if self.cfg.er_plan == 0.0 || self.gr.simulating || actions.len() < 2 {
+            return None;
+        }
+        let seed = self.rng.getrandbits(32);
+        super::leviathan::combo_turn(g, p, actions, seed)
     }
 
     /// HumanPolicy._pick
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        if self.cfg.lethal && !self.gr.simulating {
+            if let Some(a) = super::race::lethal_move(g, p, actions, &super::race::LethalCfg::default()) {
+                return a;
+            }
+        }
         if self.cfg.guard {
             if let Some(a) = hardrules::hard_rule(g, p, actions) {
                 self.agree[1] += 1;
@@ -322,6 +419,9 @@ impl HumanPolicy {
                 }
                 return a;
             }
+        }
+        if let Some(a) = self.er_combo(g, p, actions) {
+            return a;
         }
         let (lp, top) = self.instinct(g, p, actions);
         self.agree[1] += 1;
@@ -444,6 +544,27 @@ impl Policy for HumanPolicy {
                 return Some(j);
             }
         }
+        if self.cfg.er_plan != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
+            // the Leviathan plan's discards (leviathan.keep_bonus / discard_bonus): keep the engine and combo
+            // pieces, and among the rest throw an action first (it makes Olaf cheaper)
+            let own = |j: usize| match options[j] {
+                Choice::Card(u) if g.c(u).owner == p => Some(u),
+                _ => None,
+            };
+            let rest: Vec<usize> = (0..options.len()).filter(|&j| own(j).map_or(true, |u| !is_er_keep(g, u))).collect();
+            if !rest.is_empty() {
+                let acts: Vec<usize> = rest
+                    .iter()
+                    .copied()
+                    .filter(|&j| own(j).map_or(false, |u| g.c(u).d.ctype == crate::cards::CardType::Action))
+                    .collect();
+                let pool = if acts.is_empty() { rest } else { acts };
+                if pool.len() < options.len() {
+                    let sub: Vec<Choice> = pool.iter().map(|&j| options[j].clone()).collect();
+                    return self.gr.choose(g, p, kind, &sub, info).map(|k| pool[k]);
+                }
+            }
+        }
         if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) && kind.starts_with("discard") && kind != "discard_from_opponent" {
             // keep the combo pieces: pick among the other cards when there are any
             let keep: Vec<usize> = (0..options.len())
@@ -517,4 +638,167 @@ fn combo_logit(g: &Game, p: u8, a: &Action, w: f64, gate: bool) -> f64 {
         return if dmg >= 2 { w } else if dmg == 0 { -0.5 * w } else { 0.0 };
     }
     0.0
+}
+
+/// The value model's view of each move: logit(win chance after the move) - logit(win chance now), for p, on one
+/// copy of the game with everything p can't see redealt (so the move's draws don't read the real deck). End and
+/// moves that fail score 0.
+pub fn value_nudge(g: &Game, p: u8, actions: &[Action]) -> Vec<f64> {
+    let logit = |x: f64| {
+        let x = x.clamp(1e-4, 1.0 - 1e-4);
+        (x / (1.0 - x)).ln()
+    };
+    let seed = (g.turn as u64) * 1_000_003 + (p as u64) * 7919 + actions.len() as u64 + g.pl(p).lore as u64 * 31;
+    let mut rng = PyRandom::new(seed);
+    let mut seen = g.clone_with([super::greedy::quick(), super::greedy::quick()]);
+    super::search::determinize(&mut seen, p, &mut rng);
+    let z0 = logit(crate::value::win_prob(&seen, p));
+    actions
+        .iter()
+        .map(|a| {
+            if matches!(a, Action::End) {
+                return 0.0;
+            }
+            let mut h = seen.clone_with([super::greedy::quick(), super::greedy::quick()]);
+            match h.do_action(a) {
+                Ok(_) => logit(crate::value::win_prob(&h, p)) - z0,
+                Err(_) => 0.0,
+            }
+        })
+        .collect()
+}
+
+pub const RETRO: &str = "11-100";
+pub const OLAF: &str = "11-122";
+pub const LEVIATHAN: &str = "12-125";
+pub const PHILLIP: &str = "9-73";
+
+/// The cards the Leviathan plan never discards while there is anything else (leviathan.keep_bonus).
+fn is_er_keep(g: &Game, u: Uid) -> bool {
+    matches!(g.c(u).d.id, RETRO | OLAF | LEVIATHAN | PHILLIP | RIVERA | TORN | "10-97")
+}
+
+/// The deck's draw / loot cards: Tod, Lyle, Max Goof, Strike a Good Match, Improvise, Inner Strength, Another
+/// Tale to Spin, Strange Things.
+const ER_DIG: &[&str] = &["13-81", "12-87", "14-89", "11-94", "9-96", "12-129", "14-96", "12-95"];
+
+/// The two Emerald/Ruby add-ons to the Leviathan plan:
+/// - dig (weight `dig`): while a combo piece is missing (The Leviathan not in hand, or no Olaf in hand or play),
+///   +dig for playing a draw/loot card, +dig/2 for The Torn Corner's draw;
+/// - early board (weight `block`): on our first 5 turns, +block for a character costing 3 or less while the
+///   opponent has characters, and +block for challenging an exerted opposing character.
+fn er_extra_logit(g: &Game, p: u8, a: &Action, dig: f64, block: f64) -> f64 {
+    let pl = g.pl(p);
+    let mut x = 0.0;
+    if dig != 0.0 {
+        let lev = pl.hand.iter().any(|&u| g.c(u).d.id == LEVIATHAN);
+        let olaf = pl.hand.iter().chain(pl.play.iter()).any(|&u| g.c(u).d.id == OLAF);
+        if !(lev && olaf) {
+            match a {
+                Action::Play(u) | Action::Sing(u, _) if ER_DIG.contains(&g.c(*u).d.id) => x += dig,
+                Action::GenAbility(u, _) if g.c(*u).d.id == TORN => x += 0.5 * dig,
+                _ => {}
+            }
+        }
+    }
+    if block != 0.0 && pl.turns_taken <= 5 {
+        match a {
+            Action::Play(u) => {
+                let d = g.c(*u).d;
+                if d.is_char() && d.cost <= 3 && !g.chars(1 - p).is_empty() {
+                    x += block;
+                }
+            }
+            Action::Challenge(_, t) if g.c(*t).exerted => x += block,
+            _ => {}
+        }
+    }
+    x
+}
+
+pub const RIVERA: &str = "14-132";
+pub const TORN: &str = "14-133";
+
+fn is_er_piece(g: &Game, u: Uid) -> bool {
+    let id = g.c(u).d.id;
+    id == RETRO || id == OLAF
+}
+
+/// What the Leviathan plan needs to know about the position, once per decision.
+struct ErCtx {
+    lev_in_hand: bool,
+    /// a ready Retro Evolution Device of ours, and ink for its 1-ink cost
+    dev_ready: bool,
+    /// one of our characters in play costs 8+ (Olaf's printed cost is 9): Retro on it can play The Leviathan
+    body_in_play: bool,
+    /// what the wipe would banish now (eval::wipe_payoff, in char_value units)
+    payoff: f64,
+    discarded: i32,
+}
+
+impl ErCtx {
+    fn new(g: &Game, p: u8) -> Self {
+        let pl = g.pl(p);
+        let lev_in_hand = pl.hand.iter().any(|&u| g.c(u).d.id == LEVIATHAN);
+        let dev_ready = g.ink_available(p) >= 1
+            && pl.play.iter().any(|&u| g.c(u).d.id == RETRO && !g.c(u).exerted);
+        let body_in_play = g.chars(p).iter().any(|&u| g.c(u).d.cost >= 8 && g.c(u).d.id != LEVIATHAN);
+        let payoff = if lev_in_hand { super::eval::wipe_payoff(g, p) } else { 0.0 };
+        ErCtx { lev_in_hand, dev_ready, body_in_play, payoff, discarded: pl.discarded_turn }
+    }
+}
+
+/// The Leviathan plan's nudge for one move:
+/// - Retro Evolution Device's ability with an 8+ cost body in play and The Leviathan in hand: +2w when the wipe is
+///   live (a card already went to our discard this turn, the banished body makes 2) and hits something; -w while
+///   nothing has gone to the discard yet and an action could still be played first (play it, then fire);
+/// - an action while that line is set up and nothing went to the discard yet: +w (it turns the wipe on);
+/// - Olaf while The Leviathan is in hand and a Device is ready or in hand: +w (the body for the Device);
+/// - Prince Phillip when the opponent has damaged characters: +w/2 (his wipe).
+fn er_logit(g: &Game, p: u8, a: &Action, c: &ErCtx, w: f64) -> f64 {
+    let line = c.lev_in_hand && c.dev_ready && c.body_in_play;
+    match a {
+        Action::GenAbility(u, _) if g.c(*u).d.id == RETRO => {
+            if !(c.lev_in_hand && c.body_in_play) {
+                return 0.0;
+            }
+            if c.discarded >= 1 {
+                if c.payoff > 0.0 { 2.0 * w } else { 0.5 * w }
+            } else {
+                -w
+            }
+        }
+        Action::Play(u) => {
+            let d = g.c(*u).d;
+            if d.ctype == crate::cards::CardType::Action && line && c.discarded == 0 && c.payoff > 0.0 {
+                return w;
+            }
+            if d.id == OLAF && c.lev_in_hand {
+                let dev = g.pl(p).play.iter().chain(g.pl(p).hand.iter()).any(|&x| g.c(x).d.id == RETRO);
+                return if dev { w } else { 0.0 };
+            }
+            // the engine goes down early: Rivera Family Photo, then The Torn Corner (one of each)
+            if (d.id == RIVERA || d.id == TORN) && !g.pl(p).play.iter().any(|&x| g.c(x).d.id == d.id) {
+                return 0.5 * w;
+            }
+            if d.id == PHILLIP && g.chars(1 - p).iter().any(|&x| g.c(x).damage > 0) {
+                return 0.5 * w;
+            }
+            0.0
+        }
+        Action::Shift(u, ..) if g.c(*u).d.id == PHILLIP => {
+            if g.chars(1 - p).iter().any(|&x| g.c(x).damage > 0) { 0.5 * w } else { 0.0 }
+        }
+        Action::Sing(..) => {
+            if line && c.discarded == 0 && c.payoff > 0.0 { w } else { 0.0 }
+        }
+        // "resolve the wipe, then pivot to the win": a character whose play effect is spent quests when the
+        // opponent's board can't banish it this turn, or when their board is (nearly) empty
+        Action::Quest(u) => {
+            let lv = crate::abilities::lore_value(g, *u) as f64;
+            let theirs = g.chars(1 - p).len();
+            if theirs <= 1 || !super::fundamentals::threatened(g, *u, 0) { 0.5 * w * lv.min(3.0) / 3.0 + 0.25 * w } else { 0.0 }
+        }
+        _ => 0.0,
+    }
 }

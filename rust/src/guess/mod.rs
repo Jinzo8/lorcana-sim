@@ -414,3 +414,17 @@ pub fn redeal_with(h: &mut Game, p: u8, rng: &mut PyRandom, m: &HandModel) {
     rng.shuffle(&mut mine);
     h.plm(p).deck = mine;
 }
+
+impl crate::bot::search::HandGuess for Guess {
+    fn redeal(&self, h: &mut Game, p: u8, rng: &mut PyRandom) {
+        redeal(h, p, rng, *self)
+    }
+}
+
+/// The search's hand guess for a `guess` setting ("uniform" keeps search::Uniform).
+pub fn from_config(s: &str) -> std::sync::Arc<dyn crate::bot::search::HandGuess> {
+    match Guess::parse(s).expect("search setting guess") {
+        Guess::Uniform => std::sync::Arc::new(crate::bot::search::Uniform),
+        g => std::sync::Arc::new(g),
+    }
+}

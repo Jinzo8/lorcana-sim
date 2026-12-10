@@ -38,7 +38,8 @@ impl Policy for Logged {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    let (ba, bb) = (bot_config(&args[1]).expect("unknown bot"), bot_config(&args[2]).expect("unknown bot"));
+    let cfg = |n: &str| lorcana::bot::roster::spec(n).map(|s| s.cfg).or_else(|| bot_config(n)).expect("unknown bot");
+    let (ba, bb) = (cfg(&args[1]), cfg(&args[2]));
     let a = deck(&args[3]).expect("unknown deck");
     let b = deck(&args[4]).expect("unknown deck");
     let seed0: u64 = args[5].parse().unwrap();
