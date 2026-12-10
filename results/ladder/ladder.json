@@ -1,0 +1,70 @@
+{
+  "anchor": "mooo",
+  "anchor_rating": 1500.0,
+  "seed": 1001,
+  "blocks": 33,
+  "gauntlet": [
+    {
+      "label": "cody",
+      "bot": "cody"
+    },
+    {
+      "label": "matt",
+      "bot": "matt"
+    },
+    {
+      "label": "mooo",
+      "bot": "mooo"
+    },
+    {
+      "label": "mooo+search",
+      "bot": "mooo+search"
+    }
+  ],
+  "decks": [
+    {
+      "name": "amber-steel-worlds",
+      "archetype": "aggro"
+    },
+    {
+      "name": "circle-of-life-worlds",
+      "archetype": "control"
+    },
+    {
+      "name": "detectives-worlds",
+      "archetype": "midrange"
+    },
+    {
+      "name": "princess-aggro-worlds",
+      "archetype": "aggro"
+    },
+    {
+      "name": "emerald-amethyst-red",
+      "archetype": "control"
+    },
+    {
+      "name": "emerald-ruby-portugal",
+      "archetype": "control"
+    },
+    {
+      "name": "emerald-ruby-sky",
+      "archetype": "control"
+    },
+    {
+      "name": "amethyst-steel-ccq",
+      "archetype": "midrange"
+    },
+    {
+      "name": "amethyst-ruby-glasgow",
+      "archetype": "midrange"
+    },
+    {
+      "name": "emerald-steel-mexico",
+      "archetype": "aggro"
+    },
+    {
+      "name": "amber-amethyst-glasgow",
+      "archetype": "midrange"
+    }
+  ]
+}

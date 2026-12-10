@@ -33,9 +33,12 @@ under a new label, commit the games file.
 ## What is fixed
 
 - **Gauntlet** (`ladder.json`): cody, matt, mooo and mooo+search, as they play at the commit in `entries.json`.
-- **Decks**: three control (Circle of Life, Emerald/Ruby, Emerald/Amethyst), two aggro (Amber/Steel, Princess),
-  three midrange (Detectives, Porfiry, Porfiry v1). Each block of four games is one deck pairing on one seed:
-  both bots pilot both decks, each seat once going first. 36 blocks cover every pairing and every mirror once.
+- **Decks**: the 11 proven decks (`cards::PROVEN_DECKS`, the default pool of every sim): four control (Circle of
+  Life, Emerald/Amethyst, Emerald/Ruby Portugal and Sky), three aggro (Amber/Steel, Princess, Emerald/Steel),
+  four midrange (Detectives, Amethyst/Steel, Amethyst/Ruby, Amber/Amethyst). The archetype tags are a judgement
+  call, kept in `ladder.json`. Each block of four games is one deck pairing on one seed: both bots pilot both
+  decks, each seat once going first. There are 66 pairings; the default run plays 33 of them (a fixed shuffle),
+  `--blocks 66` plays them all.
 - **Seeds**: block b always uses seed `seed + b`, so every entry sees the same shuffles against the same bots.
 
 ## Reading it
@@ -49,10 +52,10 @@ under a new label, commit the games file.
 
 ## Cost
 
-Measured on the first run (4 cores): a game with one searching side took about 10 core-seconds on this deck
-pool, a game without search a few milliseconds. The default run for one searching entry is 576 games (144
-against each gauntlet bot), about 30 minutes on 4 cores. `--vs cody,matt,mooo --blocks 18` is about 9 minutes
-and still pairs with every other entry on those blocks; top it up later with the same command and more blocks
+Measured (4 cores): a game with one searching side takes about 7 to 10 core-seconds, a game between two
+planner bots about a quarter of a second. The default run for one searching entry is 528 games (132 against
+each gauntlet bot), about 25 minutes on 4 cores. `--vs cody,matt,mooo --blocks 16` is about 6 minutes and
+still pairs with every other entry on those blocks; top it up later with the same command and more blocks
 (games already on file are not replayed).
 
 ## Changing the deck pool
@@ -73,3 +76,10 @@ and the entries that matter.
 - If the gauntlet bots themselves change (a new default model, say), old games no longer describe the current
   bots. Either add the new behaviour under new labels and leave the gauntlet alone, or start a new season:
   move this folder aside and run `ladder init`.
+
+## Seasons
+
+- **Season 2 (this folder, from 2026-12-10)**: proven decks, seed 1001, after the turn planner became the
+  default for bots without search.
+- **Season 1** (`classic-2026-12-10/`): the classic 8-deck pool before the turn planner. Read it with
+  `ladder rate --dir ../results/ladder/classic-2026-12-10`. Ratings are not comparable across seasons.
