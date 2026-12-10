@@ -7,7 +7,9 @@ import argparse, itertools, json, multiprocessing as mp, os, time, traceback
 from collections import Counter, defaultdict
 
 from lorcana.ai import LookaheadPolicy
-from lorcana.decks import DECKS
+from lorcana.decks import DECKS, EXTRA_DECKS, deck_pool
+
+ALL_DECKS = {**DECKS, **EXTRA_DECKS}
 from lorcana.engine import Game, GameOver
 
 A = None
@@ -51,7 +53,7 @@ def one(job):
     i, da, db, first = job
     new = json.loads(A.kw)
     pols = [LookaheadPolicy(i * 31 + 1, w=json.loads(A.w), **new), LookaheadPolicy(i * 31 + 2, w=json.loads(A.w), **new)]
-    g = AuditGame([DECKS[da], DECKS[db]], pols, seed=A.seed + i, first=first, log=True)
+    g = AuditGame([ALL_DECKS[da], ALL_DECKS[db]], pols, seed=A.seed + i, first=first, log=True)
     g.audit = []
     err = None
     try:
@@ -71,9 +73,10 @@ def main():
     ap.add_argument("--kw", default="{}")
     ap.add_argument("--w", default="{}")
     ap.add_argument("--out", default="results/sim100-baseline")
+    ap.add_argument("--decks", default="proven", help="proven (default, decks.PROVEN_DECKS), classic (decks.DECKS) or a,b,..")
     A = ap.parse_args()
-    names = list(DECKS)
-    pairs = list(itertools.combinations(names, 2)) + [(n, n) for n in names]   # 6 cross + 4 mirrors
+    names = deck_pool(A.decks)
+    pairs = list(itertools.combinations(names, 2)) + [(n, n) for n in names]   # every pairing + every mirror
     jobs = [(i, *pairs[i % len(pairs)], (i // len(pairs)) % 2) for i in range(A.games)]
     t0 = time.time()
     with mp.Pool() as pool:

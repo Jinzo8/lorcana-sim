@@ -84,3 +84,28 @@ def test_luisa_throws_her_damage_without_a_damaged_friend():
     act = next(a for a in g.legal_actions() if a[0] == "gen_ability" and a[1] == luisa)
     g.do(act)
     assert g.cards[luisa].damage == 0 and not g.chars(1)
+
+
+def test_proven_decks_are_legal_and_match_rust():
+    # decks.PROVEN_DECKS: every list legal, known to the Rust engine, and rust/src/cards.rs PROVEN_DECKS in the same order
+    import os
+    import re
+    from lorcana.decks import EXTRA_DECKS, PROVEN_DECKS, deck_pool, validate
+    every = {**DECKS, **EXTRA_DECKS}
+    for name in PROVEN_DECKS:
+        validate(every[name])
+    assert deck_pool() == deck_pool("proven") == list(PROVEN_DECKS)
+    assert deck_pool("classic") == list(DECKS)
+    src = open(os.path.join(os.path.dirname(__file__), "..", "rust", "src", "cards.rs"), encoding="utf-8").read()
+    block = re.search(r"PROVEN_DECKS: \[&str; \d+\] = \[(.*?)\];", src, re.S).group(1)
+    assert re.findall(r'"([^"]+)"', block) == list(PROVEN_DECKS)
+
+
+def test_new_proven_decks_play_games():
+    from lorcana.ai import GreedyPolicy
+    from lorcana.decks import AMBER_AMETHYST_GLASGOW, EMERALD_STEEL_MEXICO
+    from lorcana.engine import Game
+    for seed in range(3):
+        g = Game([EMERALD_STEEL_MEXICO, AMBER_AMETHYST_GLASGOW], [GreedyPolicy(1), GreedyPolicy(2)], seed=seed,
+                 first=seed % 2)
+        assert g.play_game() in (0, 1, None)
