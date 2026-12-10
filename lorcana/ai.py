@@ -2332,6 +2332,15 @@ class LookaheadPolicy(GreedyPolicy):
                                       lambda a: mean(pos[a]) >= m0 - close)
             if b is not None:
                 return b
+        if self.play_first:
+            # Day Camp Judy and the other "if you played another character this turn" cards: their partner first
+            from .sanity import char_before_after_char
+            m0 = mean(order[0])
+            pos = {a: k for k, a in enumerate(top) if k in totals}
+            b = char_before_after_char(g, p, top[order[0]], [top[k] for k in order],
+                                       lambda a: mean(pos[a]) >= m0 - close)
+            if b is not None:
+                return b
         return top[order[0]]
 
     def _human_logp(self, g, p, acts):
