@@ -1,0 +1,126 @@
+# Spectated human games, 10 Dec 2026: what the humans did that the bots don't
+
+Hayden asked for an analysis of the games the overlay spectated today. The logs are on Hayden's PC
+(`data/live-games/`, 27 files written on 2026-12-10). `tools/human_games.py` reads them as 18 spectated games and
+9 of Hayden's own. This note covers only the spectated ones.
+
+## The data
+
+- **17 usable spectated games**, all S14 BO1, average MMR 1,890 to 2,270 per game (the top seat was 2,395). One
+  file has no moves.
+- 784 moves, all logged exactly from the spectator feed (`takenAction`). Only one game was watched from turn 2;
+  the rest start between turns 4 and 17. So the data says little about mulligans or the first turns.
+- Both hands are hidden when spectating. 156 turns have a logged end of turn.
+- Seven Set 14 promo/enchanted ids are unknown to the sim and play as stand-ins (`14-205`, `14-209`, `14-219`,
+  `14-222`, `14-229`, `14-RPH-1`, `3-D23-3`).
+
+## Decks and results (by the inks duels.ink lists for each seat)
+
+| Deck | Seats | W-L (games with a result) |
+| --- | --- | --- |
+| Amber/Sapphire Detectives (Judy Hopps, Nick Wilde, Elisa Maza, Grandmother Willow, Hamm) | 10 | 7-2 |
+| Emerald/Ruby Leviathan (Retro Evolution Device, Olaf, cantrips; all four games were the same player) | 5 | 1-4 |
+| Amethyst/Steel (Demona, Merlin's Shop and Smithy, Dumbo, Peter Pan's Shadow) | 4 | 2-2 |
+| Amber/Emerald | 3 | 1-2 |
+| Amethyst/Emerald (Hades, Milo Thatch, Aladdin & Genie, Malicious Mean and Scary + To Wither a Flower) | 2 | 2-0 |
+| Sapphire/Steel (Merida - Formidable Archer + Three Arrows, Tinker Bell - Giant Fairy) | 2 | 1-1 |
+| other (Steel, Amber, Amethyst/Sapphire, Amethyst/Ruby, Amethyst) | 5 | 1-4 |
+
+Emerald/Ruby resolved The Leviathan in 3 of 4 games and still lost 3. It fell behind on lore while it dug for the
+combo (1-6 and 2-9 on board before the wipe in 01a2615d), and the opponent answered the 10/10 the next turn:
+Gaston - Superior Archer ("banish a character with 5 {S} or more") in 01a2615d, and Milo Thatch's bounce in 01a26189.
+This matches `results/er-line`: landing the combo is not enough against decks that hold an answer.
+
+## Human turns against mooo+search on the same positions
+
+`tools/spectate_vs_bot.py` rebuilds each spectated turn's first position. The mover's hand is the cards they
+played, shifted, sang or inked that turn, as in `human_policy2.py --partial-hands`. rust `advise` (`mooo+search`,
+with today's defaults) then plans the whole turn. Results are in `turns.jsonl`. **The bot only gets the cards the human used.**
+That makes play agreement look better than it is. It also makes the bot's `ink_stop` rule fire more often, because
+the hand looks small. Ink findings below therefore come from the human data and the rule's code, not from the bot's lines.
+
+Over the 153 complete turns:
+
+| | human | bot |
+| --- | --- | --- |
+| quests | 116 | 148 |
+| challenges | 95 | 79 |
+| activated abilities | 26 | 15 |
+| moves to a location | 13 | 7 |
+| inks | 83 | 48 (rule-biased, see above) |
+| turns with 2+ challenges on one target | 6 | 1 |
+| Merlin's Shop played, in the 8 turns a human played it | 8 | 2 |
+
+### 1. Inking with a small hand and past 7 ink
+
+`GreedyPolicy::ink_stop` stops inking at 5+ ink when the hand has 3 or fewer cards and nothing in it costs more
+than the inkwell. It also caps inking at 7, or up to 9 with a big card in hand. Humans in that spot (5+ ink, 3 or
+fewer cards) still inked in **31 of 82 turns**. **21** of those turns had 2+ plays, usually two characters on
+cost reducers. The ink rate by inkwell size was 7 ink: 13/34, 8 ink: 9/20, 9 ink: 3/6.
+
+Example, 01a26154 turn 9 (2,395 MMR, Detectives, 6 ink, 3 cards). The human played Fangmeyer with Grandmother Willow's discount,
+exerted Hamm - Piggy Bank for another discount, inked, and played Nick Wilde - Toy Drive Officer. The two
+characters trigger Nick's draw. The bot's line played Fangmeyer only.
+
+**Engine piece:** let the search test the ink, which is `SearchConfig.ink_search` from open PR 173. It is on only in the
+overlay's `advise` today. Rate it on the ladder for the bots. A cheaper rule version: do not stop inking when the extra
+ink makes another play affordable this turn, counting discounts from Willow, Hamm and Pluto.
+
+### 2. Locations as an engine: Merlin's Shop and Smithy
+
+Merlin's Shop and Smithy (2 cost, "once during your turn, whenever a character moves here, draw a card and gain
+1 lore") is the Amethyst/Steel engine. Humans played it, moved a character in on the same turn, and played a second
+Shop to move twice (01a2617c turn 22, Cheshire Cat into each Shop: 2 cards and 2 lore). They often moved a character in **before**
+challenging with it, because moving does not exert. The bot played the Shop in only 2 of the 8 turns where the human did.
+Once it inked it (01a2616b turn 8). In the search output, Shop plays get 2 rollouts against 12 for the moves the
+prior likes. The prior rates the play so low that the search never looks at it properly.
+
+**Engine piece:** a location value term (draws/lore per turn the location will give, given characters that can
+move there) in the move prior and `evaluate`, plus a "move here before challenging" ordering. Check
+`role_table.json` covers locations.
+
+### 3. Focus fire, including attacks on locations
+
+Humans used two attackers on one target in 6 turns; the bot's line did so in 1. Half of the human cases were on an
+opposing Merlin's Shop (6 willpower, so it takes two attackers). The rest were Demona - Scourge of the Wyvern Clan
+(01a2617c turn 15: Gaston and Higgins traded two cheap characters for Demona) and Mulan - Martial Arts Master. One
+challenge alone loses material, so each step looks bad on its own. The kill only shows two moves later, and the search
+(12 rollouts on the leading move) does not find it. In 01a2617c turn 15 the bot ended the turn instead.
+
+**Engine piece:** a "gang challenge" candidate generator. For each opposing character or location worth removing,
+find the cheapest set of ready attackers whose total {S} kills it, and offer it to the search as one line. Turn lines
+(`lines=true`, PR 181) is the natural home. Test it there first.
+
+### 4. Spending spare ink on activated abilities instead of questing
+
+Humans used 26 activated abilities against the bot's 15. The common gaps were Dumbo's draw-and-lore ability and the
+copy Dumbo grants to other Evasive characters (01a2616b turns 12, 16, 18: they drew and took lore instead of questing).
+Others were Medallion Weights before a challenge, to draw on it (01a2618f turns 16, 18, 22), Junior Woodchuck Guidebook,
+and Hamm's discount. The sim has these abilities. The search just rates them low.
+
+**Engine piece:** an end-of-turn ink sink. Before ending the turn with ready ink, take the best activated ability whose
+value (cards drawn, lore) beats keeping the character back. This is the same kind of guard as the "free quest" rule.
+
+### 5. Control play seen
+
+- **Sapphire/Steel Merida control** replays Three Arrows from the discard with Merida - Formidable Archer, and every
+  Three Arrows gets +2 damage per target from Merida's second ability. Tinker Bell - Giant Fairy pings everything.
+  It won 1 of 2.
+- **Amethyst/Emerald** won 2 of 2. It played Malicious, Mean, and Scary and then To Wither a Flower as a one-turn
+  sweep, bounced Leviathan with Milo, and drew cards with Hades and Aladdin & Genie. The bot's line made the same
+  two-song sweep in that spot (01a26189 turn 16).
+- **Holding the answer to the combo:** Detectives and Amethyst/Emerald both had their Leviathan answer the turn it
+  landed. This can't be checked against the bot here because the hands are hidden. The deep `hand` piece (PR 180)
+  is where it would live.
+
+## Not usable from these logs
+
+- **Mulligans and turns 1-3:** only one game was watched from turn 2.
+- **Retro Evolution Device activations:** the sim calls 4 of them illegal, because the card the human plays from hand
+  (The Leviathan) is hidden. This is not a rules gap.
+
+## Files
+
+- `turns.jsonl`: one line per spectated turn: `human` moves, `bot` plan (mooo+search), `hand` given, `complete`.
+- `tools/spectate_vs_bot.py`: rebuilds this from `data/human/` (run `tools/human_games.py` on the logs first).
+- `rust/src/bin/advise.rs`: answers now include `ids` (card id per uid), so a plan can be read without rebuilding the game.

@@ -105,7 +105,8 @@ fn answer(req: &Value) -> Result<Value, String> {
         }
     }
     let best = plan[0].clone();
-    Ok(json!({"best": best, "how": how, "scores": scores, "scored_step": scored_step, "plan": plan, "plan_end": end,
+    let ids: Vec<&str> = g.cards.iter().map(|c| c.d.id).collect();
+    Ok(json!({"ids": ids, "best": best, "how": how, "scores": scores, "scored_step": scored_step, "plan": plan, "plan_end": end,
               "ms": t0.elapsed().as_millis() as u64}))
 }
 
