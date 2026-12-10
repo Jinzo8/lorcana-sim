@@ -1,7 +1,10 @@
 //! One season of a bot league: a double round robin, then best-of-7 playoffs for the top 8.
 //!
 //!   league_season --entries ../results/league16/entries.json --seed 1 --out ../results/league16/season-1
-//!                 [--threads N] [--playoff 8] [--best-of 7]
+//!                 [--threads N] [--playoff 8] [--best-of 7] [--legs 2]
+//!
+//! --legs 1: a single round robin (each pair once, the side going first alternating by entry index parity), a strict
+//! subset of the double round robin's games.
 //!
 //! Entries: a JSON list of {"name", "bot" (roster name, any search switch), "deck" (a deck name, an "ids:" list, or
 //! a key of decks.json next to the entries file)}.
@@ -225,7 +228,16 @@ fn main() {
     assert!(es.len() >= n_playoff, "fewer entries than playoff spots");
     std::fs::create_dir_all(&out).unwrap();
     let gpath = out.join("games.jsonl");
-    let have = load_log(&gpath, &es);
+    // --legs 1: a single round robin, each pair playing only the leg where (i + j) is even -> i first, odd -> j
+    // first (so going first is balanced); those games are the same as in the double round robin. Games of the
+    // other leg already on file are ignored.
+    let legs: u64 = arg(&args, "--legs").map_or(2, |x| x.parse().unwrap());
+    assert!(legs == 1 || legs == 2, "--legs must be 1 or 2");
+    let one_leg = |i: usize, j: usize| ((i + j) % 2) as u64;
+    let mut have = load_log(&gpath, &es);
+    if legs == 1 {
+        have.retain(|r| r.stage != "regular" || r.g == one_leg(r.a, r.b));
+    }
     let file = std::fs::OpenOptions::new().create(true).append(true).open(&gpath).unwrap();
     let log = Arc::new(Log { file: Mutex::new(file), recs: Mutex::new(have) });
     let t0 = Instant::now();
@@ -236,6 +248,9 @@ fn main() {
     for i in 0..es.len() {
         for j in i + 1..es.len() {
             for leg in 0..2u64 {
+                if legs == 1 && leg != one_leg(i, j) {
+                    continue;
+                }
                 if log.find("regular", i, j, leg).is_none() {
                     jobs.push((i, j, leg, seed * 1_000_000 + pair * 2 + leg));
                 }
