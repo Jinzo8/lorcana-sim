@@ -1,0 +1,34 @@
+[
+ {
+  "name": "STARSCREEN",
+  "bot": "starscreen",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "KRISTON",
+  "bot": "kriston+search:leaf=value",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "MOOO",
+  "bot": "mooo+search:leaf=value",
+  "deck": "amethyst-ruby"
+ },
+ {
+  "name": "ZACH",
+  "bot": "zach+search:leaf=value,sims=36",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "CODY",
+  "bot": "cody+search:leaf=value,plan=race/stabilize/develop,plan_w=3,plan_margin=0.01",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "MATT",
+  "bot": "matt+search:leaf=value",
+  "deck": "amber-steel-worlds",
+  "value": 0.0,
+  "policy": true
+ }
+]

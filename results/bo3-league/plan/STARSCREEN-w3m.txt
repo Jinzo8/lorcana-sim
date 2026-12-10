@@ -1,0 +1,55 @@
+STARSCREEN  starscreen+search:plan=race/stabilize/develop,plan_w=3,plan_margin=0.01 detectives-worlds        value 0 policy true
+KRISTON     kriston+search:leaf=value    emerald-amethyst-red     value 0 policy true
+MOOO        mooo+search:leaf=value       amethyst-ruby            value 0 policy true
+ZACH        zach+search:leaf=value,sims=36 amethyst-steel-ccq       value 0 policy true
+CODY        cody+search:leaf=value       princess-aggro-worlds    value 0 policy true
+MATT        matt+search:leaf=value       amber-steel-worlds       value 0 policy true
+[1/30 13s] STARSCREEN vs KRISTON: 2-0 (STARSCREEN)
+[2/30 21s] STARSCREEN vs KRISTON: 2-0 (STARSCREEN)
+[3/30 21s] KRISTON vs STARSCREEN: 0-2 (STARSCREEN)
+[4/30 25s] KRISTON vs STARSCREEN: 1-2 (STARSCREEN)
+[5/30 47s] STARSCREEN vs CODY: 2-0 (STARSCREEN)
+[6/30 84s] STARSCREEN vs MOOO: 2-0 (STARSCREEN)
+[7/30 88s] CODY vs STARSCREEN: 2-1 (CODY)
+[8/30 88s] STARSCREEN vs ZACH: 2-1 (STARSCREEN)
+[9/30 93s] CODY vs STARSCREEN: 1-2 (STARSCREEN)
+[10/30 93s] ZACH vs STARSCREEN: 2-1 (ZACH)
+[11/30 94s] STARSCREEN vs ZACH: 1-2 (ZACH)
+[12/30 97s] STARSCREEN vs CODY: 1-2 (CODY)
+[13/30 101s] MATT vs STARSCREEN: 2-0 (MATT)
+[14/30 103s] MOOO vs STARSCREEN: 0-2 (STARSCREEN)
+[15/30 109s] STARSCREEN vs MOOO: 2-0 (STARSCREEN)
+[16/30 117s] KRISTON vs STARSCREEN: 0-2 (STARSCREEN)
+[17/30 129s] STARSCREEN vs ZACH: 0-2 (ZACH)
+[18/30 134s] MATT vs STARSCREEN: 2-0 (MATT)
+[19/30 136s] ZACH vs STARSCREEN: 2-1 (ZACH)
+[20/30 140s] STARSCREEN vs CODY: 2-1 (STARSCREEN)
+[21/30 152s] STARSCREEN vs MATT: 1-2 (MATT)
+[22/30 159s] STARSCREEN vs KRISTON: 2-1 (STARSCREEN)
+[23/30 160s] STARSCREEN vs MATT: 2-1 (STARSCREEN)
+[24/30 161s] MOOO vs STARSCREEN: 1-2 (STARSCREEN)
+[25/30 184s] MATT vs STARSCREEN: 2-0 (MATT)
+[26/30 184s] STARSCREEN vs MOOO: 2-0 (STARSCREEN)
+[27/30 199s] ZACH vs STARSCREEN: 1-2 (STARSCREEN)
+[28/30 208s] STARSCREEN vs MATT: 1-2 (MATT)
+[29/30 229s] CODY vs STARSCREEN: 2-1 (CODY)
+[30/30 251s] MOOO vs STARSCREEN: 1-2 (STARSCREEN)
+
+30 matches in 250.8s on 16 threads
+
+#   bot         deck                       pts matches   games
+1   STARSCREEN  detectives-worlds           54 18-0-12   44-33
+2   MATT        amber-steel-worlds          15   5-0-1    11-4
+3   ZACH        amethyst-steel-ccq          12   4-0-2    10-7
+4   CODY        princess-aggro-worlds        9   3-0-3     8-9
+5   KRISTON     emerald-amethyst-red         0   0-0-6    2-12
+6   MOOO        amethyst-ruby                0   0-0-6    2-12
+
+games won, row vs column:
+            STARSCREEN       MATT       ZACH       CODY    KRISTON       MOOO
+STARSCREEN           -       4-11       7-10        9-8       12-2       12-2
+MATT              11-4          -        0-0        0-0        0-0        0-0
+ZACH              10-7        0-0          -        0-0        0-0        0-0
+CODY               8-9        0-0        0-0          -        0-0        0-0
+KRISTON           2-12        0-0        0-0        0-0          -        0-0
+MOOO              2-12        0-0        0-0        0-0        0-0          -

@@ -1,0 +1,55 @@
+STARSCREEN  starscreen                   detectives-worlds        value 0 policy true
+KRISTON     kriston+search:leaf=value    emerald-amethyst-red     value 0 policy true
+MOOO        mooo+search:leaf=value       amethyst-ruby            value 0 policy true
+ZACH        zach+search:leaf=value,sims=36 amethyst-steel-ccq       value 0 policy true
+CODY        cody+search:leaf=value       princess-aggro-worlds    value 0 policy true
+MATT        matt+search:leaf=value,plan=race/stabilize/develop,plan_w=3,plan_margin=0.01 amber-steel-worlds       value 0 policy true
+[1/30 7s] MATT vs KRISTON: 2-0 (MATT)
+[2/30 9s] KRISTON vs MATT: 0-2 (MATT)
+[3/30 34s] MOOO vs MATT: 0-2 (MATT)
+[4/30 40s] MATT vs KRISTON: 2-0 (MATT)
+[5/30 50s] KRISTON vs MATT: 1-2 (MATT)
+[6/30 58s] STARSCREEN vs MATT: 2-0 (STARSCREEN)
+[7/30 72s] MATT vs MOOO: 2-0 (MATT)
+[8/30 84s] MATT vs STARSCREEN: 2-0 (MATT)
+[9/30 95s] KRISTON vs MATT: 0-2 (MATT)
+[10/30 102s] MOOO vs MATT: 1-2 (MATT)
+[11/30 102s] ZACH vs MATT: 2-0 (ZACH)
+[12/30 103s] MATT vs ZACH: 2-1 (MATT)
+[13/30 120s] MATT vs KRISTON: 2-1 (MATT)
+[14/30 153s] MATT vs MOOO: 2-0 (MATT)
+[15/30 161s] MOOO vs MATT: 0-2 (MATT)
+[16/30 161s] MATT vs STARSCREEN: 2-0 (MATT)
+[17/30 173s] MATT vs ZACH: 2-1 (MATT)
+[18/30 184s] CODY vs MATT: 0-2 (MATT)
+[19/30 184s] MATT vs MOOO: 2-0 (MATT)
+[20/30 212s] MATT vs STARSCREEN: 2-0 (MATT)
+[21/30 219s] CODY vs MATT: 0-2 (MATT)
+[22/30 220s] STARSCREEN vs MATT: 0-2 (MATT)
+[23/30 225s] ZACH vs MATT: 2-1 (ZACH)
+[24/30 272s] CODY vs MATT: 2-0 (CODY)
+[25/30 290s] MATT vs CODY: 2-1 (MATT)
+[26/30 315s] STARSCREEN vs MATT: 1-2 (MATT)
+[27/30 318s] MATT vs CODY: 1-2 (CODY)
+[28/30 391s] MATT vs CODY: 2-1 (MATT)
+[29/30 744s] MATT vs ZACH: 2-0 (MATT)
+[30/30 1318s] ZACH vs MATT: 1-2 (MATT)
+
+30 matches in 1317.8s on 16 threads
+
+#   bot         deck                       pts matches   games
+1   MATT        amber-steel-worlds          75  25-0-5   52-19
+2   ZACH        amethyst-steel-ccq           6   2-0-4     7-9
+3   CODY        princess-aggro-worlds        6   2-0-4     6-9
+4   STARSCREEN  detectives-worlds            3   1-0-5    3-10
+5   KRISTON     emerald-amethyst-red         0   0-0-6    2-12
+6   MOOO        amethyst-ruby                0   0-0-6    1-12
+
+games won, row vs column:
+                  MATT       ZACH       CODY STARSCREEN    KRISTON       MOOO
+MATT                 -        9-7        9-6       10-3       12-2       12-1
+ZACH               7-9          -        0-0        0-0        0-0        0-0
+CODY               6-9        0-0          -        0-0        0-0        0-0
+STARSCREEN        3-10        0-0        0-0          -        0-0        0-0
+KRISTON           2-12        0-0        0-0        0-0          -        0-0
+MOOO              1-12        0-0        0-0        0-0        0-0          -
