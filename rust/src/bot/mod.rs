@@ -19,3 +19,4 @@ pub mod leviathan;
 pub mod plan;
 pub mod notes;
 pub mod race;
+pub mod deep;

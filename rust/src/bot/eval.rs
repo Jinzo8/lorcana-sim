@@ -273,6 +273,12 @@ pub fn evaluate(g: &Game, p: u8) -> f64 {
         * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o) - stone_by_day_penalty(g, p)
             + OPP_MULT * stone_by_day_penalty(g, o));
     s += LEARNED_BLEND * 10.0 * win_logit(g, p);
+    // deep principles, engine value (bot/deep.rs): what a character's text keeps doing while it lives; 0 = off
+    let ew = super::deep::engine_w();
+    if ew != 0.0 {
+        let e = |us: &[Uid]| us.iter().map(|&u| super::deep::engine(g.c(u).d)).sum::<f64>();
+        s += ew * (e(&mine) - OPP_MULT * e(&theirs));
+    }
     s
 }
 

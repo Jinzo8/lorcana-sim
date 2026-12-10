@@ -80,6 +80,10 @@ pub struct SearchConfig {
     /// add this x the Emerald/Ruby setup score (bot/leviathan.rs `setup`: combo potential + discard fuel, faded on a
     /// short clock) to the leaf's win logit; 0 = off
     pub leaf_combo: f64,
+    /// add this x the deep principles' position score (bot/deep.rs `position`, in lore, pieces and weights from
+    /// `deep`) to the leaf's win logit; 0 = off
+    pub leaf_deep: f64,
+    pub deep: super::deep::DeepCfg,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
     /// plan-level search (bot/plan.rs): the goals to choose from at the start of each of our turns, separated by
@@ -137,6 +141,8 @@ impl Default for SearchConfig {
             leaf: "value".into(),
             leaf_fund: 0.0,
             leaf_combo: 0.0,
+            leaf_deep: 0.0,
+            deep: super::deep::DeepCfg::default(),
             hide: true,
             plan: String::new(),
             plan_sims: 16,
@@ -298,7 +304,7 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
         "value" => crate::value::win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
     };
-    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 {
+    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 && cfg.leaf_deep == 0.0 {
         return v;
     }
     let v = v.clamp(1e-6, 1.0 - 1e-6);
@@ -308,6 +314,9 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     }
     if cfg.leaf_combo != 0.0 {
         z += cfg.leaf_combo * super::leviathan::setup(h, p);
+    }
+    if cfg.leaf_deep != 0.0 {
+        z += cfg.leaf_deep * super::deep::position(h, p, &cfg.deep);
     }
     1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
 }

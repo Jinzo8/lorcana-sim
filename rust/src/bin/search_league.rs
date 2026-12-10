@@ -165,4 +165,8 @@ fn main() {
             if e[3] > 0.0 { 100.0 * e[6] / e[3] } else { 0.0 },
         );
     }
+    let (seen, changed) = lorcana::bot::deep::counts();
+    if seen > 0 {
+        println!("  deep principles: changed the bot's top move at {changed} of {seen} decisions ({:.1}%)", 100.0 * changed as f64 / seen as f64);
+    }
 }

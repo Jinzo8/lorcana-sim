@@ -85,6 +85,16 @@ pub fn spec(name: &str) -> Option<BotSpec> {
             return Some(s);
         }
     }
+    // "<bot>-deep": the deep principles (bot/deep.rs), every piece at weight 1; "<bot>-deep@hand;par" only those
+    // pieces; "<bot>-deep@hand=2;par=0.5" those weights (pieces: hand, safe, par, role, engine)
+    if let Some((base, w)) = lower.rsplit_once("-deep") {
+        if w.is_empty() || w.starts_with('@') {
+            let mut s = spec(base)?;
+            s.cfg.deep = super::deep::DeepCfg::parse(w.strip_prefix('@').unwrap_or(""))?;
+            s.name = crate::state::intern(&lower);
+            return Some(s);
+        }
+    }
     if let Some(base) = lower.strip_suffix("-lethal") {
         let mut s = spec(base)?;
         s.cfg.lethal = true;
@@ -183,6 +193,15 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
         if let Some(c) = s.search.as_mut() {
             if !name.contains("race=") && !name.contains("\"race\"") {
                 c.race = true;
+            }
+        }
+    }
+    // a "-deep" bot's search adds the pieces' position score to its leaves (unless the name set it)
+    if s.cfg.deep.any() {
+        if let Some(c) = s.search.as_mut() {
+            c.deep = s.cfg.deep;
+            if c.leaf_deep == 0.0 && !name.contains("leaf_deep") {
+                c.leaf_deep = 0.05;
             }
         }
     }

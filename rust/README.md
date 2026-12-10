@@ -92,6 +92,18 @@ they also set `SearchConfig::race` (root lethal + leaf override), which `mooo+se
 `race_probe` prints how often the finder beats the quest-only rule and how well the clock predicts the winner.
 Results (results/race/README.md): no measurable win-rate change. Plain bots: finder +0.0, nudge -0.3 to -2.9 points; search with `race=true` 66.5% vs 66.5% over 576 paired games. Off by default.
 
+## Deep principles (any bot, opt-in)
+
+`src/bot/deep.rs`: five soft pieces about time, a weight each, all off by default: `hand` (answers and wipes the
+opponent could hold, read from card text and their unseen cards as one pool), `safe` (full and safe lore rates:
+pinned questers), `par` (the option value of a held answer), `role` (the long-game edge of the matchup) and `engine`
+(what a character's text keeps doing, priced inside `evaluate`). `mooo-deep` turns all five on at weight 1,
+`mooo-deep@hand;par` only those, `mooo-deep@hand=4;engine=2` sets weights; with `+search` the leaves add
+`leaf_deep` x `deep::position`.
+
+Results (results/deep-principles/README.md): no measurable win-rate change (54.4% vs 54.1% over 17,280 games, all
+five on), and the position terms add nothing to the value model's prediction on 146,000 positions. Off by default.
+
 ## Use
 
 ```sh
