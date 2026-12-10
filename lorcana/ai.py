@@ -766,6 +766,10 @@ class GreedyPolicy:
     #   ink_v2   value actions, songs and items like a card of their cost (not 1 + 0.3 x cost), keep combo pieces
     #            next to their partners (soft bonus, split across copies), add the value net's view of each ink
     #            (w["ink_vnet"]), and use the same values for Tod / Strike a Good Match discards (results/action-ink/)
+    #   search_targets  (roadmap step 8) replay the resolving effect on a copy once per candidate target (best 4 by
+    #            the polarity prior) and keep the best position, instead of the hand-written target rules
+    #   may_rollout     (roadmap step 8) inside look-ahead copies, try "you may" effects both ways (one level deep)
+    #            instead of always taking them when the ink is free
     DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "ink_v2", "keep_play")
 
     def __init__(self, seed=None, w=None, feat=()):
@@ -1092,6 +1096,10 @@ class GreedyPolicy:
         d = info.get("decision")
         if d is not None and d.has_default:
             return self._hoisted(g, p, kind, options, info, d)
+        if d is not None and "search_targets" in self.feat and not self.simulating:
+            r = self._search_decision(g, p, options, d)
+            if r is not _NO_SEARCH:
+                return r
         o = g.opp(p)
         may = info.get("may", True)
         if kind in ("may_draw", "may_ink_top"):
@@ -1362,6 +1370,44 @@ class GreedyPolicy:
                 return max(danger, key=val)
         return max(ready, key=val)
 
+    def _search_decision(self, g, p, options, d, top=4):
+        """Search over an effect's choice (roadmap step 8, feature "search_targets"): replay the effect being
+        resolved on a copy of the game once per candidate answer and keep the answer whose position evaluates
+        best for the chooser. Candidates are ordered by the polarity prior (harmful effects: the opponent's most
+        valuable cards first; helpful ones: ours) and only the first `top` are tried. Only single-card picks of an
+        effect the copy can replay are searched; anything else falls through to the normal handlers."""
+        call = g.cur_call
+        if call is None or d.kind != "target" or d.max != 1 or not 2 <= len(options) <= 12 or d.polarity == 0 \
+                or not all(isinstance(u, int) and not isinstance(u, bool) and u in g.cards for u in options):
+            return _NO_SEARCH
+        src, owner, e, ctx = call
+        mine = lambda u: g.cr(u).owner == p
+        val = lambda u: char_value(g, u) if g.cr(u).d.type == "character" else 1.0 + 0.4 * g.cr(u).d.cost
+        # polarity prior: where the effect most likely belongs, best first
+        good = (lambda u: not mine(u)) if d.hurts else mine
+        cands = sorted(options, key=lambda u: (not good(u), -val(u)))[:top]
+        from . import generic
+        best, best_v = _NO_SEARCH, -1e18
+        for u in cands:
+            h = g.clone()
+            h.cur_call = None
+            h.policies = [_Answer(u) for _ in range(2)]
+            prev = self.simulating
+            self.simulating = True
+            try:
+                generic._effect1(h, src, owner, e, dict(ctx, prev=list(ctx.get("prev", []))))
+                h.state_check()
+            except GameOver:
+                pass
+            except Exception:
+                return _NO_SEARCH
+            finally:
+                self.simulating = prev
+            v = evaluate(h, p)
+            if v > best_v:
+                best, best_v = u, v
+        return best
+
     def _choose_by_polarity(self, g, p, kind, options, info, val):
         """A choice no handler above knows: answer from the typed decision instead of taking options[0].
         Harmful effects go to the opponent's most valuable card (else our least valuable), helpful ones to our
@@ -1419,7 +1465,10 @@ class GreedyPolicy:
         blocked = self._blocked_play_value(g, p, amount) if amount else 0.0
         effects = info.get("effects")
         src = info.get("uid")
-        if self.simulating or not effects or src is None:
+        nested = self.simulating
+        if nested and ("may_rollout" not in self.feat or getattr(self, "_in_may", False)):
+            return blocked <= 0.0
+        if not effects or src is None:
             return blocked <= 0.0
         from . import generic
 
@@ -1446,10 +1495,15 @@ class GreedyPolicy:
                 self.simulating = prev
             return evaluate(h, p)
 
+        # roadmap step 8, feature "may_rollout": inside a look-ahead copy, try the "may" both ways too (one level
+        # deep: a "may" asked inside that trial falls back to the ink rule)
+        self._in_may = nested
         try:
             return trial(True) - blocked >= trial(False)
         except Exception:
             return blocked <= 0.0
+        finally:
+            self._in_may = False
 
     def _blocked_play_value(self, g, p, amount):
         """Value of the best card in hand we could cast this turn now but not after spending `amount` ink."""
@@ -1611,6 +1665,9 @@ def _best_replayed_song(self, g, p, options):
 
 
 GreedyPolicy._best_replayed_song = _best_replayed_song
+
+
+_NO_SEARCH = object()
 
 
 class _QuickPolicy(GreedyPolicy):
@@ -2954,3 +3011,23 @@ def sim_mulligan(policy, g, p, hand, blind=False, rollouts=24, turns=3):
         if v > best_v:
             best, best_v = c, v
     return list(best)
+
+
+class _Answer(_QuickPolicy):
+    """Copy-of-the-game stand-in for GreedyPolicy._search_decision: answers the first choice that offers card `u`
+    with `u`, and every other choice like the quick policy."""
+
+    def __new__(cls, *args, **kw):
+        q = _QuickPolicy.__new__(_QuickPolicy)
+        q.__class__ = cls
+        return q
+
+    def __init__(self, u):
+        self.answer_u = u
+        self.used = False
+
+    def choose(self, g, p, kind, options, info):
+        if not self.used and isinstance(options, list) and self.answer_u in options:
+            self.used = True
+            return self.answer_u
+        return _QuickPolicy.choose(self, g, p, kind, options, info)

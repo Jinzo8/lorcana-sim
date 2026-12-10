@@ -136,6 +136,7 @@ class Game:
     bag = None              # triggered abilities waiting to resolve (generic.bag_scope), None when no bag is open
     bag_seq = 0
     cur_effect = None       # the effect tuple resolving (generic._effect), for Decision.ir
+    cur_call = None         # (src, player, effect, ctx) of that effect, so a bot can replay it on a copy
 
     def __init__(self, decks, policies, seed=None, first=None, log=False):
         self.rng = random.Random(seed)

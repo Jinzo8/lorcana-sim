@@ -365,12 +365,13 @@ def run_effects(g, src, p, effects, ctx):
 
 
 def _effect(g, src, p, e, ctx):
-    was = g.cur_effect
+    was, was_call = g.cur_effect, g.cur_call
     g.cur_effect = e        # Decision.raw_effect / Decision.ir for any choice this effect asks
+    g.cur_call = (src, p, e, ctx)   # lets a bot replay this one effect on a copy with each answer (ai search)
     try:
         _effect1(g, src, p, e, ctx)
     finally:
-        g.cur_effect = was
+        g.cur_effect, g.cur_call = was, was_call
 
 
 def _effect1(g, src, p, e, ctx):
