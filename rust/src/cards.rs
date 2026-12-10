@@ -355,10 +355,11 @@ pub fn deck(name: &str) -> Option<Vec<u16>> {
 }
 
 /// lorcana/decks.py PROVEN_DECKS (same order): unmodified tournament lists with a recorded finish. The default deck
-/// pool of the league and search_league bins since 2026-12-10.
-pub const PROVEN_DECKS: [&str; 11] = [
+/// pool of the league and search_league bins since 2026-12-10. The two Emerald/Ruby lists (emerald-ruby-portugal,
+/// emerald-ruby-sky) are out until the bots pilot the deck better (Hayden, 2026-12-10); name them to play them.
+pub const PROVEN_DECKS: [&str; 9] = [
     "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds", "princess-aggro-worlds",
-    "emerald-amethyst-red", "emerald-ruby-portugal", "emerald-ruby-sky", "amethyst-steel-ccq",
+    "emerald-amethyst-red", "amethyst-steel-ccq",
     "amethyst-ruby-glasgow", "emerald-steel-mexico", "amber-amethyst-glasgow",
 ];
 
