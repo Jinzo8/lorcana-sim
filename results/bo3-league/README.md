@@ -51,3 +51,25 @@ turn and wipe size, Olaf / Strange Things plays, and a per-turn hand/board flag 
   ink for 137 turns over 70 games (first in play median turn 7).
 - Test (not kept): a nudge to play the Device as soon as possible moved it to turn 5 and cut held turns to 44, but
   Leviathan games (30 -> 28) and wins (20 -> 23 of 70) didn't change: Device timing isn't the bottleneck.
+
+## er-fix (2026-12-10, cloud): dig + early board for Emerald/Ruby, tested
+
+Two opt-in nudges on top of the Leviathan plan (`rust/src/bot/human.rs` `er_extra_logit`): dig (+2 logit for
+Tod / Lyle / Max Goof / Strike a Good Match / Improvise / Inner Strength / Another Tale to Spin / Strange Things,
++1 for The Torn Corner's draw, while The Leviathan isn't in hand or no Olaf is in hand or play) and early board
+(+2 for a character costing 3 or less on our first 5 turns while the opponent has characters, +2 for challenging an
+exerted character then). Bot names: `<bot>-erd` (dig), `-erb` (board), `-erx` (both). Each version played the same
+60 ZACH matches (`--focus ZACH --rounds 12 --seed 570000`, bot code at 9b8f2f9 + this). Files in `er-fix/`.
+
+| ZACH plays | games won | Leviathan landed (won) | chars/game |
+|---|---|---|---|
+| zach-er (search, current) | 42/146 (29%) | 56 (33) | 5.0 |
+| zach-erx (both) | 44/147 (30%) | 57 (33) | 5.2 |
+| zach-erd (dig) | 42/144 (29%) | 52 (32) | 5.2 |
+| zach-erb (board) | 42/146 (29%), move for move the same as zach-er | 56 (33) | 5.0 |
+| mooo-er (no search) | 33/136 (24%) | 55 (29) | 4.6 |
+| mooo-erx (no search, both) | 28/132 (21%) | 49 (21) | 4.9 |
+
+Neither helps. Under search the nudges only reorder the candidates, and the search (value-model leaves) picks the
+same moves; without search they make it slightly worse. The early board barely grows (+0.3 characters a game): the
+list has few cheap characters to play. Left in as opt-in switches, off for `-er`.

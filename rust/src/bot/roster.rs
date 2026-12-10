@@ -60,6 +60,16 @@ pub fn starscreen_search() -> SearchConfig {
 pub fn spec(name: &str) -> Option<BotSpec> {
     let lower = name.to_ascii_lowercase();
     // "<bot>-er": the bot with the Emerald/Ruby Leviathan plan and the Malicious + To Wither a Flower combo on
+    // "<bot>-erx" / "-erd" / "-erb": the "-er" bot plus digging for the combo pieces (d), an early board (b), or both
+    for (suf, dig, block) in [("-erx", 2.0, 2.0), ("-erd", 2.0, 0.0), ("-erb", 0.0, 2.0)] {
+        if let Some(base) = lower.strip_suffix(suf) {
+            let mut s = spec(&format!("{base}-er"))?;
+            s.cfg.er_dig = dig;
+            s.cfg.er_block = block;
+            s.name = crate::state::intern(&lower);
+            return Some(s);
+        }
+    }
     if let Some(base) = lower.strip_suffix("-er") {
         let mut s = spec(base)?;
         s.cfg.er_plan = 4.0;

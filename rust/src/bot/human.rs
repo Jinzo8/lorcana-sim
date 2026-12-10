@@ -57,6 +57,12 @@ pub struct BotConfig {
     /// Emerald/Ruby Leviathan plan (Retro Evolution Device on Olaf -> The Leviathan wipe): logit weight, 0 = off.
     /// Also keeps Retro Evolution Device and Olaf out of the inkwell. Rust only (bot names ending "-er").
     pub er_plan: f64,
+    /// Emerald/Ruby: dig for the missing combo piece (draw/loot cards while The Leviathan isn't in hand or no
+    /// Olaf is in play or hand): logit weight, 0 = off. Bot names ending "-erx" / "-erd".
+    pub er_dig: f64,
+    /// Emerald/Ruby: early board (cheap characters on our first 5 turns, challenges on exerted questers then):
+    /// logit weight, 0 = off. Bot names ending "-erx" / "-erb".
+    pub er_block: f64,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -112,6 +118,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         value: 0.0,
         policy: true,
         er_plan: 0.0,
+        er_dig: 0.0,
+        er_block: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -304,6 +312,11 @@ impl HumanPolicy {
             let ctx = ErCtx::new(g, p);
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += er_logit(g, p, a, &ctx, self.cfg.er_plan);
+            }
+        }
+        if self.cfg.er_dig != 0.0 || self.cfg.er_block != 0.0 {
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += er_extra_logit(g, p, a, self.cfg.er_dig, self.cfg.er_block);
             }
         }
         if self.cfg.principles != 0.0 && !self.gr.simulating {
@@ -582,6 +595,44 @@ pub const PHILLIP: &str = "9-73";
 /// The cards the Leviathan plan never discards while there is anything else (leviathan.keep_bonus).
 fn is_er_keep(g: &Game, u: Uid) -> bool {
     matches!(g.c(u).d.id, RETRO | OLAF | LEVIATHAN | PHILLIP | RIVERA | TORN | "10-97")
+}
+
+/// The deck's draw / loot cards: Tod, Lyle, Max Goof, Strike a Good Match, Improvise, Inner Strength, Another
+/// Tale to Spin, Strange Things.
+const ER_DIG: &[&str] = &["13-81", "12-87", "14-89", "11-94", "9-96", "12-129", "14-96", "12-95"];
+
+/// The two Emerald/Ruby add-ons to the Leviathan plan:
+/// - dig (weight `dig`): while a combo piece is missing (The Leviathan not in hand, or no Olaf in hand or play),
+///   +dig for playing a draw/loot card, +dig/2 for The Torn Corner's draw;
+/// - early board (weight `block`): on our first 5 turns, +block for a character costing 3 or less while the
+///   opponent has characters, and +block for challenging an exerted opposing character.
+fn er_extra_logit(g: &Game, p: u8, a: &Action, dig: f64, block: f64) -> f64 {
+    let pl = g.pl(p);
+    let mut x = 0.0;
+    if dig != 0.0 {
+        let lev = pl.hand.iter().any(|&u| g.c(u).d.id == LEVIATHAN);
+        let olaf = pl.hand.iter().chain(pl.play.iter()).any(|&u| g.c(u).d.id == OLAF);
+        if !(lev && olaf) {
+            match a {
+                Action::Play(u) | Action::Sing(u, _) if ER_DIG.contains(&g.c(*u).d.id) => x += dig,
+                Action::GenAbility(u, _) if g.c(*u).d.id == TORN => x += 0.5 * dig,
+                _ => {}
+            }
+        }
+    }
+    if block != 0.0 && pl.turns_taken <= 5 {
+        match a {
+            Action::Play(u) => {
+                let d = g.c(*u).d;
+                if d.is_char() && d.cost <= 3 && !g.chars(1 - p).is_empty() {
+                    x += block;
+                }
+            }
+            Action::Challenge(_, t) if g.c(*t).exerted => x += block,
+            _ => {}
+        }
+    }
+    x
 }
 
 pub const RIVERA: &str = "14-132";
