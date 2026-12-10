@@ -1,0 +1,8 @@
+e00 set 9 seed 1000000
+e01 set 10 seed 1001000
+e02 set 11 seed 1002000
+e03 set 12 seed 1003000
+e04 set 13 seed 1004000
+e05 set 14 seed 1005000
+e06 set 9 seed 1006000
+e07 set 10 seed 1007000
