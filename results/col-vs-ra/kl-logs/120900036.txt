@@ -1,0 +1,104 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Tod - Clever Fox
+T2 P1: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Max Goof - Rebellious Teen
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Demona - Scourge of the Wyvern Clan
+T4 P1: plays Liquidator - Iced Over for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative them (-0.20), posture defend, safe questers 0/1, top threats: Luisa Madrigal - Pushing Through 5.6, Liquidator - Iced Over 1.3
+T5 P0: inks Max Goof - Chart Topper
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Chernabog - Unnatural Force [discard_own]
+T5 P0:   discards Chernabog - Unnatural Force
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 8 / them 12 (rate 2 vs 1), initiative even (+0.04), posture race, safe questers 0/2, top threats: Luisa Madrigal - Pushing Through 5.6, Liquidator - Iced Over 1.3
+T7 P0: inks Aladdin - Doing His Part
+T7 P0: plays Akood et Emuti for 3
+T7 P0: plays Tod - Clever Fox for 1
+T7 P0:     P0 picks Meilin Lee - Losing Control [discard_own]
+T7 P0:   discards Meilin Lee - Losing Control
+T8 P1: inks Mulan - Martial Arts Master
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T9 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative even (-0.10), posture defend, safe questers 0/3, top threats: Vincenzo Santorini - On the Run 11.5, Luisa Madrigal - Pushing Through 5.6
+T9 P0: inks Meilin Lee - Losing Control
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T9 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T9 P0: sings Circle of Life with Ursula - Vanessa, Tod - Clever Fox, Tod - Clever Fox
+T9 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T9 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T9 P0:     P0 picks Liquidator - Iced Over (P1's) [shuffle_away]
+T9 P0:   shuffles Liquidator - Iced Over into P1's deck
+T10 P1: inks Hades - Looking for a Deal
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1: Luisa Madrigal - Pushing Through challenges Tod - Clever Fox: deals 2, takes 1
+T10 P1: Tod - Clever Fox is banished
+T11 P0:   [principles] clocks me 4 / them 5 (rate 6 vs 3), initiative me (+0.35), posture race, safe questers 0/4, top threats: Wasabi - Called into Battle 9.6, Luisa Madrigal - Pushing Through 4.6
+T11 P0: inks Malicious, Mean, and Scary
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Wasabi - Called into Battle (P1's) [shuffle_away]
+T11 P0:   shuffles Wasabi - Called into Battle into P1's deck
+T11 P0: Chernabog - Unnatural Force challenges Luisa Madrigal - Pushing Through: deals 5, takes 0
+T11 P0: Luisa Madrigal - Pushing Through is banished
+T11 P0: Chernabog - Unnatural Force challenges Merlin's Shop and Smithy - Magical Market: deals 5, takes 0
+T11 P0: Tod - Clever Fox challenges Merlin's Shop and Smithy - Magical Market: deals 1, takes 0
+T11 P0: Merlin's Shop and Smithy - Magical Market is banished
+T11 P0: quests with Ursula - Vanessa (+1, now 1)
+T12 P1: inks Cheshire Cat - Inexplicable
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0:   [principles] clocks me 3 / them 7 (rate 8 vs 2), initiative me (+0.50), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 7.8
+T13 P0: inks Max Goof - Chart Topper
+T13 P0: plays Don Karnage - Debonair Pirate for 6
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 3)
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 5)
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 7)
+T13 P0: quests with Tod - Clever Fox (+1, now 8)
+T13 P0: quests with Ursula - Vanessa (+1, now 9)
+T14 P1: inks Liquidator - Iced Over
+T14 P1: plays Mulan - Elite Archer for 6
+T14 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Ursula - Vanessa: deals 5, takes 1
+T14 P1: Ursula - Vanessa is banished
+T15 P0:   [principles] clocks me 2 / them 4 (rate 9 vs 4), initiative me (+0.36), posture race, safe questers 1/5, top threats: Demona - Scourge of the Wyvern Clan 5.8, Mulan - Elite Archer 5.4
+T15 P0: inks Max Goof - Rebellious Teen
+T15 P0: plays Don Karnage - Debonair Pirate for 6
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0: Don Karnage - Debonair Pirate challenges Demona - Scourge of the Wyvern Clan: deals 3, takes 5
+T15 P0: Demona - Scourge of the Wyvern Clan is banished
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 11)
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 13)
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 15)
+T15 P0: quests with Tod - Clever Fox (+1, now 16)
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:     P1 picks Tod - Clever Fox (P0's) [damage]
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [damage]
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Mulan - Elite Archer challenges Don Karnage - Debonair Pirate: deals 2, takes 3
+T16 P1: Tod - Clever Fox is banished
+T16 P1: Don Karnage - Debonair Pirate is banished
+T16 P1: plays Pepita - Watchful Alebrije for 2
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:   [principles] clocks me 1 / them 4 (rate 8 vs 4), initiative me (+0.38), posture race, safe questers 0/4, top threats: Mulan - Elite Archer 3.4, Peter Pan's Shadow - Elusive Prankster 2.1
+T17 P0: inks Strike a Good Match
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 18)
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 20)
+T17 P0: GAME OVER: P0 wins

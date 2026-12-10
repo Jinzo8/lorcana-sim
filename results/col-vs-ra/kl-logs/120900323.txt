@@ -1,0 +1,113 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 4
+T1 P1: inks Luisa Madrigal - Pushing Through
+T1 P1: plays Luisa Madrigal - Pushing Through for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T2 P0: inks Max Goof - Rebellious Teen
+T2 P0: plays Angel - Siren Singer for 1
+T3 P1: inks Liquidator - Iced Over
+T3 P1: plays Pepita - Watchful Alebrije for 2
+T3 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.33), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T4 P0: inks Prince Phillip - Vanquisher of Foes
+T4 P0: plays Ursula - Vanessa for 2
+T5 P1: inks Liquidator - Iced Over
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T5 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T5 P1: Ursula - Vanessa is banished
+T5 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T6 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.45), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T6 P0: inks Meilin Lee - Losing Control
+T6 P0: plays Tod - Clever Fox for 3
+T6 P0:     P0 picks Akood et Emuti [discard_own]
+T6 P0:   discards Akood et Emuti
+T7 P1: inks Cheshire Cat - Inexplicable
+T7 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T7 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T7 P1: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T7 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T8 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.37), posture defend, safe questers 0/2, top threats: Dumbo - Ninth Wonder of the Universe 5.4, Peter Pan's Shadow - Elusive Prankster 5.1
+T8 P0: inks Max Goof - Karaoke Star
+T8 P0: plays Ariel - Ethereal Voice for 4
+T9 P1: inks Hades - Looking for a Deal
+T9 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T9 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T9 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T9 P1: Pepita - Watchful Alebrije challenges Ariel - Ethereal Voice: deals 4, takes 3
+T9 P1: Ariel - Ethereal Voice is banished
+T9 P1: Pepita - Watchful Alebrije is banished
+T9 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T9 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T9 P1: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T9 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T10 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 4), initiative them (-0.42), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 4.5, Dumbo - Ninth Wonder of the Universe 4.3
+T10 P0: inks Malicious, Mean, and Scary
+T10 P0: plays Chernabog - Unnatural Force for 5
+T10 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [shuffle_away]
+T10 P0:   shuffles Isis Vanderchill - Ice Queen of St. Canard into P1's deck
+T10 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T10 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T11 P1: inks Mulan - Martial Arts Master
+T11 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P1: Peter Pan's Shadow - Elusive Prankster challenges Tod - Clever Fox: deals 2, takes 1
+T11 P1: Tod - Clever Fox is banished
+T11 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T11 P1: Chernabog - Unnatural Force is banished
+T11 P1: Pepita - Watchful Alebrije is banished
+T11 P1: Luisa Madrigal - Pushing Through challenges Angel - Siren Singer: deals 2, takes 2
+T11 P1: Angel - Siren Singer is banished
+T11 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 9)
+T12 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 5), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Dumbo - Ninth Wonder of the Universe 3.3
+T12 P0: inks Tod - Clever Fox
+T12 P0: plays Max Goof - Chart Topper for 6
+T13 P1: inks Jebidiah Farnsworth - Cookie
+T13 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T13 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P1: Demona - Scourge of the Wyvern Clan challenges Max Goof - Chart Topper: deals 5, takes 4
+T13 P1: Max Goof - Chart Topper is banished
+T13 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T13 P1: quests with Luisa Madrigal - Pushing Through (+1, now 11)
+T13 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 7), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Demona - Scourge of the Wyvern Clan 5.8
+T14 P0: inks Max Goof - Chart Topper
+T14 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T14 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T14 P0:     P0 picks Akood et Emuti [discard_own]
+T14 P0:   discards Akood et Emuti, returns Demona - Scourge of the Wyvern Clan to hand
+T15 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T15 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 13)
+T15 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P1: quests with Luisa Madrigal - Pushing Through (+1, now 15)
+T16 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 7), initiative them (-0.40), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T16 P0: plays To Wither a Flower for 4
+T16 P0: Luisa Madrigal - Pushing Through is banished
+T16 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T16 P0: Demona - Scourge of the Wyvern Clan is banished
+T16 P0: plays Tod - Clever Fox for 3
+T16 P0:     P0 picks Angel - Siren Singer [discard_own]
+T16 P0:   discards Angel - Siren Singer
+T17 P1: plays Hades - Looking for a Deal for 5
+T17 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T17 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T17 P1:   P0 puts Tod - Clever Fox on the bottom of their deck
+T17 P1: sings Be King Undisputed with Dumbo - Ninth Wonder of the Universe
+T17 P1:   Be King Undisputed: effect
+T17 P1:     P0 picks Milo Thatch - Getting His Hands Dirty [banish_own]
+T17 P1: Milo Thatch - Getting His Hands Dirty is banished
+T17 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T17 P1: plays Pepita - Watchful Alebrije for 2
+T18 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 5), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Hades - Looking for a Deal 2.5
+T18 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T18 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T18 P0:     P0 picks Lenny - Toy Binoculars [discard_own]
+T18 P0:   discards Lenny - Toy Binoculars, returns Demona - Scourge of the Wyvern Clan to hand
+T19 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 18)
+T19 P1: quests with Hades - Looking for a Deal (+1, now 19)
+T19 P1: quests with Pepita - Watchful Alebrije (+1, now 20)
+T19 P1: GAME OVER: P1 wins

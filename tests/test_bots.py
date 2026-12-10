@@ -11,12 +11,22 @@ import bot_league  # noqa: E402
 
 
 def test_bots_resolve_by_name_in_any_case():
-    assert set(BOTS) == {"cody", "mooo", "matt", "zach"}
+    assert set(BOTS) == {"cody", "mooo", "matt", "zach", "starscreen", "kriston", "kriston-lite", "kriston-v1", "kriston-lite-v1"}
     assert H.config("CODY") == bot_config("cody")
     assert isinstance(H.make(H.config("Mooo"), 1), HumanPolicy)
     assert isinstance(H.make(H.config("zach"), 1), LookaheadPolicy)
     assert H.ai_name("matt") == "MATT"
     assert bot_config("nobody") is None
+
+
+def test_starscreen_is_zach_plus_principles():
+    # STARSCREEN is the ZACH of 2026-12-09 (2 candidates, no fund term), the same search as KRISTON v1; ZACH has
+    # moved on since (3 candidates, 2 extra turns, fund 1)
+    z, s, k = bot_config("zach"), bot_config("starscreen"), bot_config("kriston-v1")
+    assert s["kw"] == {kk: v for kk, v in k["kw"].items() if kk != "principles"} and "w" not in z
+    pol = H.make(s, 1)
+    assert isinstance(pol, LookaheadPolicy) and pol.w["p_threat"] > 0 and pol.w["p_flip"] > 0
+    assert not H.make(z, 1).w.get("p_threat")
 
 
 def test_bot_config_is_a_copy():

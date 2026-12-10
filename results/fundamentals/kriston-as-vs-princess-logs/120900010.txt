@@ -1,0 +1,131 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Pepita - Watchful Alebrije
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mickey Mouse - Expedition Leader
+T2 P1: plays Finnick - Tiny Terror for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.10), posture race, safe questers 1/1, top threats: Finnick - Tiny Terror 5.8
+T3 P0: inks Hades - Looking for a Deal
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Dale - Ready for His Shot
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.04), posture race, safe questers 1/2, top threats: Pocahontas - Guiding the Tribe 6.0, Finnick - Tiny Terror 5.8
+T5 P0: inks Strength of a Raging Fire
+T5 P0: plays Cheshire Cat - Inexplicable for 3
+T6 P1: inks Ursula - Deceiver
+T6 P1: shifts Pocahontas - Peacekeeper onto Pocahontas - Guiding the Tribe for 3
+T6 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T7 P0:   [principles] clocks me 6 / them 6 (rate 3 vs 3), initiative even (+0.05), posture race, safe questers 1/3, top threats: Pocahontas - Peacekeeper 11.4, Finnick - Tiny Terror 5.8
+T7 P0: inks Toulouse - Rough and Tumble
+T7 P0: plays Benja - Guardian of the Dragon Gem for 3
+T7 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P0: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T7 P0:     P0 picks Finnick - Tiny Terror (P1's) [damage]
+T7 P0: Finnick - Tiny Terror is banished
+T8 P1: plays Nani - Stage Manager for 3
+T8 P1:     P1 picks Thomas - Wide-Eyed Recruit [look_take]
+T8 P1: inks Pocahontas - Guiding the Tribe
+T8 P1: plays Thomas - Wide-Eyed Recruit for 1
+T9 P0:   [principles] clocks me 4 / them 5 (rate 5 vs 4), initiative even (+0.03), posture race, safe questers 1/4, top threats: Pocahontas - Peacekeeper 9.4, Nani - Stage Manager 5.2
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Dale - Ready for His Shot for 4
+T10 P1: plays Aurora - Holding Court for 1
+T11 P0:   [principles] clocks me 4 / them 3 (rate 6 vs 7), initiative them (-0.22), posture defend, safe questers 0/5, top threats: Pocahontas - Peacekeeper 7.9, Dale - Ready for His Shot 7.5
+T11 P0: inks Demona - Scourge of the Wyvern Clan
+T11 P0: plays Shere Khan - Khan Industries CEO for 4
+T11 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T11 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Nani - Stage Manager
+T12 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T12 P1: plays Nani - Stage Manager for 3
+T12 P1:     P1 picks Aurora - Holding Court [look_take]
+T13 P0:   [principles] clocks me 3 / them 3 (rate 7 vs 9), initiative them (-0.25), posture race, safe questers 0/6, top threats: Pocahontas - Peacekeeper 7.9, Dale - Ready for His Shot 7.5
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T14 P1: inks Aurora - Holding Court
+T14 P1: plays Grandmother Willow - Ancient Advisor for 2
+T14 P1: plays Pocahontas - Guiding the Tribe for 1
+T14 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T15 P0:   [principles] clocks me 3 / them 2 (rate 8 vs 11), initiative them (-0.22), posture defend, safe questers 0/7, top threats: Pocahontas - Peacekeeper 5.9, Dale - Ready for His Shot 5.5
+T15 P0: inks Junior Woodchuck Guidebook
+T15 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T15 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0: Cheshire Cat - Inexplicable challenges Nani - Stage Manager: deals 3, takes 3
+T15 P0: Nani - Stage Manager is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T15 P0: Shere Khan - Khan Industries CEO is banished
+T15 P0: Dale - Ready for His Shot is banished
+T15 P0: Luisa Madrigal - Confident Climber challenges Pocahontas - Peacekeeper: deals 6, takes 3
+T15 P0: Pocahontas - Peacekeeper is banished
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:     P0 picks Nani - Stage Manager (P1's) [debuff]
+T15 P0: Nani - Stage Manager is banished
+T15 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T15 P0: Rafiki - Mystical Fighter is banished
+T15 P0: Pocahontas - Guiding the Tribe is banished
+T15 P0: Benja - Guardian of the Dragon Gem challenges Aurora - Holding Court: deals 2, takes 1
+T15 P0: Aurora - Holding Court is banished
+T16 P1: inks Pocahontas - Peacekeeper
+T16 P1: plays Mickey Mouse - Expedition Leader for 4
+T16 P1: plays Ursula - Deceiver for 2
+T16 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T17 P0:   [principles] clocks me 3 / them 5 (rate 8 vs 4), initiative me (+0.38), posture race, safe questers 3/6, top threats: Mickey Mouse - Expedition Leader 7.2, Ursula - Deceiver 3.9
+T17 P0: inks Luisa Madrigal - Pushing Through
+T17 P0: plays Demona - Imperious Spellcaster for 3
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 2)
+T17 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T17 P0: Luisa Madrigal - Confident Climber challenges Mickey Mouse - Expedition Leader: deals 6, takes 2
+T17 P0: Mickey Mouse - Expedition Leader is banished
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:     P0 picks Ursula - Deceiver (P1's) [debuff]
+T17 P0: Ursula - Deceiver is banished
+T17 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 5)
+T17 P0: quests with Pepita - Watchful Alebrije (+1, now 6)
+T17 P0: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T18 P1: plays Mike Wazowski - Heroic Climber for 2
+T18 P1:   P1 takes revealed Ursula - Deceiver
+T18 P1:   P0 takes revealed Jafar - Royal Vizier
+T18 P1: plays Ursula - Deceiver for 2
+T18 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T18 P1: plays Aladdin - Doing His Part for 2
+T19 P0:   [principles] clocks me 2 / them 5 (rate 10 vs 4), initiative me (+0.43), posture race, safe questers 3/8, top threats: Aladdin - Doing His Part 3.2, Ursula - Deceiver 2.9
+T19 P0: inks Jafar - Royal Vizier
+T19 P0: plays Can't Hold It Back Anymore for 4
+T19 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T19 P0:     P0 picks Aladdin - Doing His Part (P1's) [debuff]
+T19 P0: Aladdin - Doing His Part is banished
+T19 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 9)
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T19 P0: quests with Demona - Imperious Spellcaster (+1, now 13)
+T19 P0: quests with Luisa Madrigal - Confident Climber (+1, now 14)
+T19 P0: quests with Pepita - Watchful Alebrije (+1, now 15)
+T19 P0: quests with Rafiki - Mystical Fighter (+1, now 16)
+T19 P0: quests with Cheshire Cat - Inexplicable (+1, now 17)
+T20 P1: plays Pluto - Friendly Pooch for 1
+T20 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 1)
+T20 P1: quests with Mike Wazowski - Heroic Climber (+1, now 2)
+T20 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T20 P1:   P0 takes revealed Cheshire Cat - Inexplicable
+T20 P1: plays Pocahontas - Guiding the Tribe for 2
+T20 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T20 P1: quests with Ursula - Deceiver (+1, now 3)
+T21 P0:   [principles] clocks me 1 / them 4 (rate 10 vs 5), initiative me (+0.40), posture race, safe questers 7/8, top threats: Pocahontas - Guiding the Tribe 2.0, Ursula - Deceiver 1.8
+T21 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 19)
+T21 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 21)
+T21 P0: GAME OVER: P0 wins

@@ -1,0 +1,108 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Luisa Madrigal - Pushing Through
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Luisa Madrigal - Confident Climber
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Junior Woodchuck Guidebook
+T4 P1: plays Toulouse - Rough and Tumble for 2
+T5 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative even (-0.11), posture defend, safe questers 0/1, top threats: Toulouse - Rough and Tumble 5.9, Rafiki - Mystical Fighter 5.6
+T5 P0: inks Merlin's Shop and Smithy - Magical Market
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Toulouse - Rough and Tumble (P1's) [debuff]
+T5 P0: Pepita - Watchful Alebrije challenges Toulouse - Rough and Tumble: deals 4, takes 1
+T5 P0: Toulouse - Rough and Tumble is banished
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P1: Rafiki - Mystical Fighter challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T6 P1: Pepita - Watchful Alebrije is banished
+T6 P1: Rafiki - Mystical Fighter is banished
+T7 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.67), posture race, safe questers 1/1, top threats: none
+T7 P0: inks Demona - Scourge of the Wyvern Clan
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T7 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T8 P1: inks Strength of a Raging Fire
+T8 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T9 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.23), posture race, safe questers 0/2, top threats: Dumbo - Ninth Wonder of the Universe 6.4
+T9 P0: inks Mulan - Martial Arts Master
+T9 P0: plays Hades - Looking for a Deal for 5
+T9 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [debuff]
+T9 P0:   P1 puts Dumbo - Ninth Wonder of the Universe on the bottom of their deck
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T9 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 3)
+T10 P1: inks Mrs. Incredible - Super Stretchy
+T10 P1: plays Shere Khan - Khan Industries CEO for 4
+T10 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T10 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T11 P0:   [principles] clocks me 5 / them 13 (rate 3 vs 1), initiative me (+0.42), posture race, safe questers 2/3, top threats: Shere Khan - Khan Industries CEO 6.5
+T11 P0: inks Demona - Scourge of the Wyvern Clan
+T11 P0: plays Wasabi - Called into Battle for 5
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T11 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 5)
+T11 P0: quests with Hades - Looking for a Deal (+1, now 6)
+T12 P1: inks Demona - Imperious Spellcaster
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0:   [principles] clocks me 3 / them 6 (rate 5 vs 3), initiative me (+0.20), posture race, safe questers 2/4, top threats: Demona - Scourge of the Wyvern Clan 7.8, Shere Khan - Khan Industries CEO 4.5
+T13 P0: inks Dumbo - Ninth Wonder of the Universe
+T13 P0: plays Mulan - Elite Archer for 6
+T13 P0:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T13 P0: sings Be King Undisputed with Dumbo - Ninth Wonder of the Universe
+T13 P0:   Be King Undisputed: effect
+T13 P0:     P1 picks Shere Khan - Khan Industries CEO [banish_own]
+T13 P0: Shere Khan - Khan Industries CEO is banished
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T13 P0: quests with Wasabi - Called into Battle (+2, now 9)
+T13 P0: quests with Hades - Looking for a Deal (+1, now 10)
+T14 P1: inks Benja - Guardian of the Dragon Gem
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Wasabi - Called into Battle: deals 5, takes 4
+T14 P1: Wasabi - Called into Battle is banished
+T14 P1: plays Luisa Madrigal - Confident Climber for 5
+T14 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T14 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T14 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T14 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   [principles] clocks me 2 / them 6 (rate 5 vs 3), initiative me (+0.18), posture race, safe questers 2/4, top threats: Demona - Scourge of the Wyvern Clan 5.8, Luisa Madrigal - Confident Climber 3.9
+T15 P0: plays Hades - Looking for a Deal for 5
+T15 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T15 P0:   P1 puts Demona - Scourge of the Wyvern Clan on the bottom of their deck
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T15 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 12)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 13)
+T15 P0: quests with Mulan - Elite Archer (+2, now 15)
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Luisa Madrigal - Confident Climber challenges Mulan - Elite Archer: deals 6, takes 2
+T16 P1: Mulan - Elite Archer is banished
+T16 P1: Luisa Madrigal - Confident Climber is banished
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Hades - Looking for a Deal (P0's) [debuff]
+T16 P1: plays Sven - Leaping Reindeer for 4
+T16 P1: Sven - Leaping Reindeer challenges Peter Pan's Shadow - Elusive Prankster: deals 5, takes 2
+T16 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T17 P0:   [principles] clocks me 2 / them 8 (rate 3 vs 2), initiative me (+0.34), posture race, safe questers 0/3, top threats: Sven - Leaping Reindeer 3.2, Peter Pan's Shadow - Elusive Prankster 3.1
+T17 P0: Dumbo - Ninth Wonder of the Universe challenges Sven - Leaping Reindeer: deals 3, takes 2
+T17 P0: Sven - Leaping Reindeer is banished
+T17 P0: plays Hades - Looking for a Deal for 5
+T17 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T17 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [debuff]
+T17 P0:   P1 puts Peter Pan's Shadow - Elusive Prankster on the bottom of their deck
+T17 P0: quests with Hades - Looking for a Deal (+1, now 16)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 17)
+T18 P1: plays Luisa Madrigal - Pushing Through for 1
+T19 P0:   [principles] clocks me 1 / them 13 (rate 4 vs 1), initiative me (+0.62), posture race, safe questers 4/4, top threats: Luisa Madrigal - Pushing Through 1.6
+T19 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 18)
+T19 P0: quests with Hades - Looking for a Deal (+1, now 19)
+T19 P0: quests with Hades - Looking for a Deal (+1, now 20)
+T19 P0: GAME OVER: P0 wins

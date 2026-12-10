@@ -1,0 +1,77 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Ursula - Vanessa
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Max Goof - Rebellious Teen
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Demona - Scourge of the Wyvern Clan
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.14), posture flip, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Tod - Clever Fox
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks To Wither a Flower [look_take]
+T5 P0: quests with Ursula - Vanessa (+1, now 1)
+T6 P1: inks Hades - Looking for a Deal
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.11), posture race, safe questers 2/2, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Angel - Siren Singer
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [discard_own]
+T7 P0:   discards Milo Thatch - Getting His Hands Dirty
+T7 P0: quests with Ursula - Vanessa (+1, now 2)
+T7 P0: quests with Meilin Lee - Losing Control (+1, now 3)
+T8 P1: inks Luisa Madrigal - Pushing Through
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Ursula - Vanessa: deals 2, takes 1
+T8 P1: Luisa Madrigal - Pushing Through challenges Ursula - Vanessa: deals 2, takes 1
+T8 P1: Ursula - Vanessa is banished
+T9 P0:   [principles] clocks me 7 / them 5 (rate 2 vs 4), initiative them (-0.18), posture defend, safe questers 1/2, top threats: Mulan - Martial Arts Master 11.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Max Goof - Karaoke Star
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0: Meilin Lee - Losing Control challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T9 P0: Luisa Madrigal - Pushing Through is banished
+T9 P0: quests with Tod - Clever Fox (+1, now 4)
+T10 P1: inks Pepita - Watchful Alebrije
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T11 P0:   [principles] clocks me 4 / them 5 (rate 4 vs 3), initiative even (+0.15), posture race, safe questers 0/3, top threats: Wasabi - Called into Battle 9.6, Peter Pan's Shadow - Elusive Prankster 5.1
+T11 P0: inks Circle of Life
+T11 P0: sings Circle of Life with Chernabog - Unnatural Force, Meilin Lee - Losing Control
+T11 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T11 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T11 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T11 P0:     P0 picks To Wither a Flower [discard_own]
+T11 P0:   discards To Wither a Flower, returns Wasabi - Called into Battle to hand
+T11 P0: plays Max Goof - Chart Topper for 6
+T11 P0: quests with Tod - Clever Fox (+1, now 5)
+T12 P1: inks Liquidator - Iced Over
+T12 P1: plays Wasabi - Called into Battle for 5
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T13 P0:   [principles] clocks me 2 / them 5 (rate 9 vs 3), initiative me (+0.46), posture race, safe questers 2/5, top threats: Wasabi - Called into Battle 5.6, Peter Pan's Shadow - Elusive Prankster 3.1
+T13 P0: inks Max Goof - Chart Topper
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T13 P0:     P0 picks Malicious, Mean, and Scary [discard_own]
+T13 P0:   discards Malicious, Mean, and Scary, returns Wasabi - Called into Battle to hand
+T13 P0: quests with Max Goof - Chart Topper (+2, now 7)
+T13 P0:     P0 picks To Wither a Flower [song_from_discard]
+T13 P0:   plays To Wither a Flower from discard for free
+T13 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T13 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 10)
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 12)
+T13 P0: quests with Meilin Lee - Losing Control (+1, now 13)
+T13 P0: quests with Tod - Clever Fox (+1, now 14)
+T14 P1: plays Wasabi - Called into Battle for 5
+T15 P0:   [principles] clocks me 1 / them 7 (rate 12 vs 2), initiative me (+0.64), posture race, safe questers 3/6, top threats: Wasabi - Called into Battle 3.6
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 17)
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 20)
+T15 P0: GAME OVER: P0 wins

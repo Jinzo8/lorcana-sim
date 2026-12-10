@@ -1,0 +1,111 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Experiment 624
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mickey Mouse - Amber Champion
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.31), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Dumbo - Ninth Wonder of the Universe
+T3 P0: plays Junior Woodchuck Guidebook for 2
+T4 P1: inks Finnick - Tiny Terror
+T4 P1: plays Grandmother Willow - Ancient Advisor for 2
+T4 P1: plays Mickey Mouse - Best in Town for 0
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 5), initiative them (-0.63), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 8.6, Mickey Mouse - Best in Town 8.6
+T5 P0: inks Benja - Guardian of the Dragon Gem
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T6 P1: inks Mickey Mouse - Expedition Leader
+T6 P1: plays Elinor - Renowned Diplomat for 3
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 6)
+T6 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 7)
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T7 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 6), initiative them (-0.39), posture defend, safe questers 0/2, top threats: Mickey Mouse - Best in Town 4.6, Mickey Mouse - Best in Town 4.6
+T7 P0: inks Strength of a Raging Fire
+T7 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T7 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T7 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T7 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T7 P0: plays Sven - Leaping Reindeer for 4
+T7 P0: Sven - Leaping Reindeer challenges Grandmother Willow - Ancient Advisor: deals 5, takes 1
+T7 P0: Grandmother Willow - Ancient Advisor is banished
+T8 P1: inks Ursula - Deceiver
+T8 P1: plays Lionheart - Incumbent Mayor for 6
+T8 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T8 P1:     P1 picks Elinor - Renowned Diplomat [buff]
+T8 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T8 P1: Elinor - Renowned Diplomat challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T8 P1: Rafiki - Mystical Fighter is banished
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 3), initiative even (-0.11), posture defend, safe questers 2/3, top threats: Lionheart - Incumbent Mayor 9.7, Elinor - Renowned Diplomat 5.4
+T9 P0: plays Pepita - Watchful Alebrije for 2
+T9 P0: plays Toulouse - Rough and Tumble for 2
+T9 P0: Shere Khan - Khan Industries CEO challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T9 P0: Shere Khan - Khan Industries CEO is banished
+T9 P0: Sven - Leaping Reindeer challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T9 P0: Sven - Leaping Reindeer is banished
+T9 P0: Lionheart - Incumbent Mayor is banished
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T10 P1: inks Nani - Stage Manager
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1: plays Mike Wazowski - Heroic Climber for 2
+T10 P1:   P1 takes revealed Dale - Ready for His Shot
+T10 P1:   P0 takes revealed Mrs. Incredible - Super Stretchy
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 3), initiative even (-0.14), posture defend, safe questers 1/3, top threats: Elinor - Renowned Diplomat 5.4, Elinor - Renowned Diplomat 5.4
+T11 P0: plays Jafar - Royal Vizier for 2
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T11 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T11 P0: Junior Woodchuck Guidebook is banished
+T11 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T12 P1: plays Grandmother Willow - Ancient Advisor for 2
+T12 P1: plays Dale - Ready for His Shot for 3
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T12 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T12 P1:   P0 takes revealed Demona - Imperious Spellcaster
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   [principles] clocks me 4 / them 2 (rate 4 vs 6), initiative them (-0.30), posture defend, safe questers 2/4, top threats: Dale - Ready for His Shot 5.5, Elinor - Renowned Diplomat 3.5
+T13 P0: inks Luisa Madrigal - Confident Climber
+T13 P0: plays Demona - Imperious Spellcaster for 3
+T14 P1: plays Grandmother Willow - Ancient Advisor for 1
+T14 P1: plays Mickey Mouse - Expedition Leader for 3
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 10)
+T14 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T14 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T14 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 11)
+T14 P1: quests with Dale - Ready for His Shot (+2, now 13)
+T14 P1: quests with Elinor - Renowned Diplomat (+1, now 14)
+T14 P1: quests with Elinor - Renowned Diplomat (+1, now 15)
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T15 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 9), initiative them (-0.32), posture defend, safe questers 2/5, top threats: Dale - Ready for His Shot 3.5, Mickey Mouse - Expedition Leader 3.3
+T15 P0: inks Luisa Madrigal - Pushing Through
+T15 P0: plays Mrs. Incredible - Super Stretchy for 5
+T15 P0: Pepita - Watchful Alebrije challenges Grandmother Willow - Ancient Advisor: deals 4, takes 2
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0: Demona - Imperious Spellcaster challenges Dale - Ready for His Shot: deals 4, takes 4
+T15 P0: Demona - Imperious Spellcaster is banished
+T15 P0: Dale - Ready for His Shot is banished
+T15 P0: Jafar - Royal Vizier challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T15 P0: Peter Pan's Shadow - Elusive Prankster challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 3)
+T16 P1: inks Ursula - Deceiver
+T16 P1: quests with Mickey Mouse - Expedition Leader (+2, now 19)
+T16 P1: quests with Elinor - Renowned Diplomat (+1, now 20)
+T16 P1: GAME OVER: P1 wins

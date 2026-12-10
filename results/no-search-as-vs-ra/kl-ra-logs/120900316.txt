@@ -1,0 +1,100 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 5
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Angel - Experiment 624
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Hades - Looking for a Deal
+T3 P0: plays Jebidiah Farnsworth - Cookie for 2
+T4 P1: inks Jafar - Royal Vizier
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative even (-0.07), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Pepita - Watchful Alebrije (P1's) [debuff]
+T5 P0: Jebidiah Farnsworth - Cookie challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T5 P0: Pepita - Watchful Alebrije is banished
+T6 P1: inks Cheshire Cat - Inexplicable
+T6 P1: plays Demona - Imperious Spellcaster for 3
+T7 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.05), posture race, safe questers 1/1, top threats: Demona - Imperious Spellcaster 6.4
+T7 P0: inks Liquidator - Iced Over
+T7 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T7 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T7 P0:     P0 picks Demona - Imperious Spellcaster (P1's) [debuff]
+T7 P0: Jebidiah Farnsworth - Cookie challenges Demona - Imperious Spellcaster: deals 3, takes 4
+T7 P0: Jebidiah Farnsworth - Cookie is banished
+T7 P0: Demona - Imperious Spellcaster is banished
+T7 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T8 P1: inks Strength of a Raging Fire
+T8 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T8 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T8 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [debuff]
+T9 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.27), posture race, safe questers 0/2, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Medallion Weights
+T9 P0: plays Hades - Looking for a Deal for 5
+T9 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [debuff]
+T9 P0:   P1 puts Peter Pan's Shadow - Elusive Prankster on the bottom of their deck
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T10 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T10 P1:     P1 picks Hades - Looking for a Deal (P0's) [debuff]
+T11 P0:   [principles] clocks me 5 / them 13 (rate 3 vs 1), initiative me (+0.47), posture race, safe questers 1/3, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T11 P0: plays Hades - Looking for a Deal for 5
+T11 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T11 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [debuff]
+T11 P0:   P1 puts Peter Pan's Shadow - Elusive Prankster on the bottom of their deck
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T11 P0: quests with Hades - Looking for a Deal (+1, now 6)
+T12 P1: inks Strength of a Raging Fire
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative me (+0.29), posture race, safe questers 2/4, top threats: Demona - Scourge of the Wyvern Clan 9.8
+T13 P0: inks Pepita - Watchful Alebrije
+T13 P0: plays Be King Undisputed for 4
+T13 P0:   Be King Undisputed: effect
+T13 P0:     P1 picks Demona - Scourge of the Wyvern Clan [banish_own]
+T13 P0: Demona - Scourge of the Wyvern Clan is banished
+T13 P0: plays Pepita - Watchful Alebrije for 2
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T13 P0: quests with Hades - Looking for a Deal (+1, now 9)
+T13 P0: quests with Hades - Looking for a Deal (+1, now 10)
+T14 P1: inks Mrs. Incredible - Super Stretchy
+T14 P1: plays Shere Khan - Khan Industries CEO for 4
+T14 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T14 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T15 P0:   [principles] clocks me 2 / them 13 (rate 5 vs 1), initiative me (+0.55), posture race, safe questers 2/5, top threats: Shere Khan - Khan Industries CEO 3.5
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T15 P0: quests with Pepita - Watchful Alebrije (+1, now 13)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 14)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 15)
+T16 P1: Shere Khan - Khan Industries CEO challenges Hades - Looking for a Deal: deals 4, takes 3
+T16 P1: Hades - Looking for a Deal is banished
+T16 P1: Shere Khan - Khan Industries CEO is banished
+T16 P1: plays Sven - Leaping Reindeer for 4
+T16 P1: Sven - Leaping Reindeer challenges Peter Pan's Shadow - Elusive Prankster: deals 5, takes 2
+T16 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T16 P1: plays Benja - Guardian of the Dragon Gem for 3
+T16 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T17 P0:   [principles] clocks me 2 / them 6 (rate 3 vs 3), initiative me (+0.18), posture race, safe questers 0/3, top threats: Benja - Guardian of the Dragon Gem 5.1, Sven - Leaping Reindeer 3.2
+T17 P0: plays Luisa Madrigal - Pushing Through for 1
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 17)
+T17 P0: quests with Pepita - Watchful Alebrije (+1, now 18)
+T17 P0: plays Merlin's Shop and Smithy - Magical Market for 2
+T17 P0: moves Hades - Looking for a Deal to Merlin's Shop and Smithy - Magical Market
+T17 P0:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T18 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T18 P1: Sven - Leaping Reindeer challenges Pepita - Watchful Alebrije: deals 5, takes 2
+T18 P1: Pepita - Watchful Alebrije is banished
+T18 P1: Sven - Leaping Reindeer is banished
+T18 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T19 P0:   [principles] clocks me 1 / them 5 (rate 3 vs 3), initiative even (+0.06), posture race, safe questers 1/3, top threats: Benja - Guardian of the Dragon Gem 3.1, Dumbo - Ninth Wonder of the Universe 2.3
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 20)
+T19 P0: GAME OVER: P0 wins

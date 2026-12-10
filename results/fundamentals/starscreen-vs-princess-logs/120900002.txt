@@ -1,0 +1,122 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 1
+T1 P0: inks Jafar - Royal Vizier
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mickey Mouse - Best in Town
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Luisa Madrigal - Pushing Through
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Mickey Mouse - Amber Champion
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T4 P1:   P0 takes revealed Hades - Looking for a Deal
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Hades - Looking for a Deal
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T5 P0: quests with Rafiki - Mystical Fighter (+1, now 1)
+T6 P1: inks Mickey Mouse - Expedition Leader
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Aurora - Holding Court for 0
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Mickey Mouse - Best in Town for 0
+T7 P0: inks Cheshire Cat - Inexplicable
+T7 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T7 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T7 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T7 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T7 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T8 P1: inks Pocahontas - Guiding the Tribe
+T8 P1: quests with Aurora - Holding Court (+1, now 3)
+T8 P1:   Aurora - Holding Court: ROYAL WELCOME
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
+T8 P1: plays Elinor - Renowned Diplomat for 1
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T8 P1:   P1 takes revealed Pluto - Friendly Pooch
+T8 P1: plays Pluto - Friendly Pooch for 1
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T9 P0: inks Jafar - Royal Vizier
+T9 P0: plays Hades - Looking for a Deal for 5
+T9 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T9 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T9 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0: Peter Pan's Shadow - Elusive Prankster challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P0: Dumbo - Ninth Wonder of the Universe challenges Aurora - Holding Court: deals 3, takes 1
+T9 P0: Aurora - Holding Court is banished
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T10 P1: inks Thomas - Wide-Eyed Recruit
+T10 P1: plays Mickey Mouse - Amber Champion for 4
+T11 P0: plays Hades - Looking for a Deal for 5
+T11 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T11 P0:     P0 picks Mickey Mouse - Amber Champion (P1's) [debuff]
+T11 P0:   P1 puts Mickey Mouse - Amber Champion on the bottom of their deck
+T11 P0: inks Jafar - Royal Vizier
+T11 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T11 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T11 P0: sings Strength of a Raging Fire with Peter Pan's Shadow - Elusive Prankster
+T11 P0:     P0 picks Pluto - Friendly Pooch (P1's) [damage]
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0: quests with Pepita - Watchful Alebrije (+1, now 4)
+T11 P0: quests with Rafiki - Mystical Fighter (+1, now 5)
+T11 P0: quests with Hades - Looking for a Deal (+1, now 6)
+T12 P1: plays Nani - Stage Manager for 3
+T12 P1:     P1 picks Pocahontas - Guiding the Tribe [look_take]
+T12 P1: plays Pocahontas - Guiding the Tribe for 2
+T12 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T13 P0: inks Demona - Scourge of the Wyvern Clan
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T13 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0: quests with Hades - Looking for a Deal (+1, now 9)
+T13 P0: quests with Hades - Looking for a Deal (+1, now 10)
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 11)
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 12)
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: Nani - Stage Manager challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T14 P1: Pepita - Watchful Alebrije is banished
+T14 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T14 P1: Rafiki - Mystical Fighter is banished
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: inks Rafiki - Mystical Fighter
+T15 P0: plays Demona - Imperious Spellcaster for 3
+T15 P0: Hades - Looking for a Deal challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T15 P0: Pocahontas - Guiding the Tribe is banished
+T15 P0: Luisa Madrigal - Confident Climber challenges Nani - Stage Manager: deals 6, takes 3
+T15 P0: Nani - Stage Manager is banished
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T15 P0: Elinor - Renowned Diplomat is banished
+T15 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T16 P1: inks Dale - Ready for His Shot
+T16 P1: plays Pocahontas - Guiding the Tribe for 2
+T16 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T17 P0: quests with Demona - Imperious Spellcaster (+1, now 13)
+T17 P0: plays Angel - Experiment 624 for 4
+T17 P0: plays Toulouse - Rough and Tumble for 2
+T17 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T17 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T17 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T17 P0: quests with Hades - Looking for a Deal (+1, now 16)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 17)
+T17 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 18)
+T17 P0: quests with Luisa Madrigal - Confident Climber (+1, now 19)
+T18 P1: plays Thomas - Wide-Eyed Recruit for 1
+T18 P1: quests with Pocahontas - Guiding the Tribe (+1, now 8)
+T19 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T19 P0: GAME OVER: P0 wins

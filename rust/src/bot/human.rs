@@ -52,6 +52,11 @@ pub struct BotConfig {
     pub combo: f64,
     /// KRISTON's start-of-turn principles assessment (bot/principles.rs): logit per lore of its bonus; 0 = off
     pub principles: f64,
+    /// principles version: 1 = the six, 2 = the full fundamentals doc (principles.rs "Version 2")
+    pub pv: u8,
+    /// the shared principles KRISTON and STARSCREEN use (bot/core.rs: ink rules, board threat, turn order and
+    /// payoff conditions), logit per lore; 0 = off (every other bot)
+    pub core: f64,
     /// value-model nudge: weight on the change in the value model's win logit (src/value) after the move, judged
     /// on a copy with the hidden cards redealt; 0 = off
     pub value: f64,
@@ -129,6 +134,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         net: Net::V4,
         combo: 0.0,
         principles: 0.0,
+        pv: 1,
+        core: 0.0,
         value: 0.0,
         policy: true,
         er_plan: 0.0,
@@ -141,7 +148,22 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
         "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0)),
         "mooo-mmsw" => Some(BotConfig { name: "mooo-mmsw", combo: 4.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
-        "kriston" => Some(BotConfig { name: "kriston", principles: 1.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        // KRISTON: every principle of the full doc (pv 2) plus the shared core (2026-12-10); -v1: the six only
+        "kriston" => Some(BotConfig { name: "kriston", principles: 1.0, pv: 2, core: 1.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        "kriston-v1" => Some(BotConfig { name: "kriston-v1", principles: 1.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        // STARSCREEN's instincts (roster.rs gives it starscreen_search): MOOO + the shared core
+        "starscreen" => Some(BotConfig { name: "starscreen", core: 1.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        // KRISTON-LITE: MOOO as of 2026-12-10 morning (no fundamentals term) + the principles; pv 2 + core since
+        // 2026-12-10 evening, "kriston-lite-v1" keeps the six
+        "kriston-lite" => Some(BotConfig {
+            principles: 1.0,
+            pv: 2,
+            core: 1.0,
+            ..base("kriston-lite", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 0.0)
+        }),
+        "kriston-lite-v1" => {
+            Some(BotConfig { principles: 1.0, ..base("kriston-lite-v1", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 0.0) })
+        }
         "mooo-mmsw2" => Some(BotConfig { name: "mooo-mmsw2", combo: 4.0, combo_gate: true, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         _ => None,
@@ -215,7 +237,20 @@ impl HumanPolicy {
     }
 
     /// HumanPolicy._choose_action
+    /// HumanPolicy._turn_assessment: the principles, weighed at our first decision of the turn (before any move,
+    /// hard rules included) and kept for the rest of it
+    pub fn turn_assessment(&self, g: &Game, p: u8) {
+        if self.cfg.principles == 0.0 || self.gr.simulating {
+            return;
+        }
+        let mut cur = self.assess.borrow_mut();
+        if !matches!(&*cur, Some(a) if a.p == p && a.turn == g.turn) {
+            *cur = Some(super::principles::Assessment::make(g, p, self.cfg.pv));
+        }
+    }
+
     fn choose_action_inner(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        self.turn_assessment(g, p);
         let inks: Vec<Action> = actions.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         if !inks.is_empty() {
             return self.choose_ink(g, p, inks, actions);
@@ -235,9 +270,22 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_ink's decision: Ok(the ink move), or Err(the other moves) when it would not ink now.
-    pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+    pub fn ink_step(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        if self.cfg.core != 0.0 && !self.gr.simulating && !super::principles::off("ink") {
+            // Ink 1 and 2 (bot/core.rs)
+            return match super::core::ink_choice(g, p, inks, actions) {
+                super::core::InkChoice::Skip => Err(actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect()),
+                super::core::InkChoice::Force(i) => self.ink_step_ex(g, p, i, actions, true),
+                super::core::InkChoice::Ink(i) => self.ink_step_ex(g, p, i, actions, false),
+            };
+        }
+        self.ink_step_ex(g, p, inks, actions, false)
+    }
+
+    /// choose_ink(force): force skips the stop-inking checks and the only-play check
+    fn ink_step_ex(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action], force: bool) -> Result<Action, Vec<Action>> {
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
-        if self.gr.ink_stop(g, p) && !rest.is_empty() {
+        if !force && self.gr.ink_stop(g, p) && !rest.is_empty() {
             return Err(rest);
         }
         let hand = g.pl(p).hand.clone();
@@ -251,7 +299,8 @@ impl HumanPolicy {
             .collect();
         let only_play = |u: Uid| playable.contains(&u) && !hand.iter().any(|&v| v != u && g.c(v).d.cost <= avail + 1);
         let keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
-        if keep.is_empty() {
+        if force {
+        } else if keep.is_empty() {
             if !rest.is_empty() {
                 return Err(rest);
             }
@@ -363,11 +412,21 @@ impl HumanPolicy {
         if self.cfg.principles != 0.0 && !self.gr.simulating {
             let mut cur = self.assess.borrow_mut();
             if !matches!(&*cur, Some(a) if a.p == p && a.turn == g.turn) {
-                *cur = Some(super::principles::Assessment::new(g, p));
+                *cur = Some(super::principles::Assessment::make(g, p, self.cfg.pv));
             }
             let ass = cur.as_ref().unwrap();
-            for (i, a) in actions.iter().enumerate() {
-                lp[i] += self.cfg.principles * super::principles::bonus(g, p, a, ass, actions);
+            let b = super::principles::bonuses(g, p, actions, ass);
+            for i in 0..lp.len() {
+                lp[i] += self.cfg.principles * b[i];
+            }
+        }
+        if self.cfg.core != 0.0 && !self.gr.simulating {
+            let cur = self.assess.borrow();
+            let ass = cur.as_ref().filter(|a| a.p == p && a.turn == g.turn);
+            let b = super::core::bonuses(g, p, actions, ass);
+            let c = super::core::cond_logits(g, p, actions, self.cfg.core);
+            for i in 0..lp.len() {
+                lp[i] += self.cfg.core * b[i] + c[i];
             }
         }
         if self.cfg.value != 0.0 && !self.gr.simulating {
@@ -508,10 +567,14 @@ impl Policy for HumanPolicy {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         let temp = self.cfg.mull_human.expect("bot without mull_human");
         let back = mulligan::human_mulligan(g, p, hand, &mut self.rng, temp);
-        match self.cfg.mull_style {
+        let back = match self.cfg.mull_style {
             Some(st) => super::matchup::adjust(g, p, hand, back, st),
             None => back,
+        };
+        if self.cfg.principles != 0.0 && self.cfg.pv >= 2 && !super::principles::off("mull") {
+            return super::principles::mulligan_v2(g, hand, back); // Mulligan 3
         }
+        back
     }
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
         let a = self.choose_action_py(g, p, actions);

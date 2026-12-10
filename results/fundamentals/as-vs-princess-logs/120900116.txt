@@ -1,0 +1,99 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 5
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0: inks Dumbo - Ninth Wonder of the Universe
+T4 P1: inks Mickey Mouse - Amber Champion
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T4 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T4 P1: quests with Aurora - Holding Court (+1, now 1)
+T4 P1:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: inks Demona - Scourge of the Wyvern Clan
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T5 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [discard_own]
+T5 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T5 P0: Demona - Imperious Spellcaster challenges Aurora - Holding Court: deals 4, takes 1
+T5 P0: Aurora - Holding Court is banished
+T6 P1: inks Aurora - Holding Court
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Pocahontas - Guiding the Tribe for 1
+T6 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T6 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T6 P1:   P1 plays Mickey Mouse - Best in Town for free
+T6 P1: quests with Mike Wazowski - Heroic Climber (+1, now 2)
+T6 P1:   P1 takes revealed Aurora - Holding Court
+T6 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T7 P0: inks Cheshire Cat - Inexplicable
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T8 P1: inks Nani - Stage Manager
+T8 P1: plays Aurora - Holding Court for 0
+T8 P1: plays Elinor - Renowned Diplomat for 4
+T8 P1: quests with Pocahontas - Guiding the Tribe (+1, now 3)
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T8 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T8 P1:   P0 takes revealed Cheshire Cat - Inexplicable
+T8 P1: quests with Mickey Mouse - Best in Town (+2, now 6)
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 7)
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T9 P0: inks Strength of a Raging Fire
+T9 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T9 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T9 P0: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T9 P0: Mickey Mouse - Best in Town is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T9 P0:     P0 picks Luisa Madrigal - Confident Climber [discard_own]
+T9 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T9 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T9 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T9 P0: Demona - Scourge of the Wyvern Clan challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T10 P1: inks Finnick - Tiny Terror
+T10 P1: plays Grandmother Willow - Ancient Advisor for 1
+T10 P1: quests with Aurora - Holding Court (+1, now 9)
+T10 P1:   Aurora - Holding Court: ROYAL WELCOME
+T10 P1: plays Elinor - Renowned Diplomat for 2
+T10 P1: plays Mike Wazowski - Heroic Climber for 2
+T10 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T10 P1:   P0 takes revealed Benja - Guardian of the Dragon Gem
+T10 P1: plays Mickey Mouse - Best in Town for 1
+T10 P1: Pocahontas - Guiding the Tribe challenges Shere Khan - Khan Industries CEO: deals 2, takes 4
+T10 P1: Shere Khan - Khan Industries CEO is banished
+T10 P1: Pocahontas - Guiding the Tribe is banished
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T10 P1: quests with Elinor - Renowned Diplomat (+1, now 11)
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T11 P0: inks Benja - Guardian of the Dragon Gem
+T11 P0: plays Cheshire Cat - Inexplicable for 3
+T11 P0: plays Strength of a Raging Fire for 3
+T11 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T11 P0: Elinor - Renowned Diplomat is banished
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T12 P1: inks Nani - Stage Manager
+T12 P1: quests with Aurora - Holding Court (+1, now 14)
+T12 P1:   Aurora - Holding Court: ROYAL WELCOME
+T12 P1: quests with Mickey Mouse - Best in Town (+2, now 16)
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T12 P1:   P1 takes revealed Pluto - Friendly Pooch
+T12 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 18)
+T12 P1: plays Mickey Mouse - Expedition Leader for 3
+T12 P1: plays Pluto - Friendly Pooch for 1
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Dale - Ready for His Shot
+T12 P1: quests with Elinor - Renowned Diplomat (+1, now 19)
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T12 P1: GAME OVER: P1 wins

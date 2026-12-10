@@ -1,0 +1,127 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Liquidator - Iced Over
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Angel - Siren Singer
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 12 (rate 0 vs 1), initiative them (-0.71), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Lenny - Toy Binoculars
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Malicious, Mean, and Scary [look_take]
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 13 / them 7 (rate 1 vs 2), initiative them (-0.29), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Tod - Clever Fox
+T7 P0: plays Malicious, Mean, and Scary for 3
+T7 P0: Meilin Lee - Losing Control challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Cheshire Cat - Inexplicable challenges Meilin Lee - Losing Control: deals 3, takes 2
+T8 P1: Meilin Lee - Losing Control is banished
+T9 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.79), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Strike a Good Match
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0:     P1 picks Luisa Madrigal - Pushing Through [play_from_discard]
+T9 P0:   P1 plays Luisa Madrigal - Pushing Through from discard for free
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T11 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5, Cheshire Cat - Inexplicable 6.2
+T11 P0: inks Circle of Life
+T11 P0: plays To Wither a Flower for 4
+T11 P0: Cheshire Cat - Inexplicable is banished
+T12 P1: inks Pepita - Watchful Alebrije
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 5)
+T12 P1: quests with Hades - Looking for a Deal (+1, now 6)
+T13 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 4), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T13 P0: inks Ursula - Vanessa
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks Prince Phillip - Vanquisher of Foes [discard_own]
+T13 P0:   discards Prince Phillip - Vanquisher of Foes, returns Demona - Scourge of the Wyvern Clan to hand
+T14 P1: inks Jebidiah Farnsworth - Cookie
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1: quests with Hades - Looking for a Deal (+1, now 7)
+T14 P1: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T15 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 4), initiative them (-0.25), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Hades - Looking for a Deal 4.5
+T15 P0: plays Max Goof - Chart Topper for 6
+T15 P0: Milo Thatch - Getting His Hands Dirty challenges Hades - Looking for a Deal: deals 5, takes 3
+T15 P0: Hades - Looking for a Deal is banished
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T16 P1: Milo Thatch - Getting His Hands Dirty is banished
+T16 P1: plays Be King Undisputed for 4
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Max Goof - Chart Topper [banish_own]
+T16 P1: Max Goof - Chart Topper is banished
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1: quests with Luisa Madrigal - Pushing Through (+1, now 9)
+T17 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 4), initiative them (-0.75), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Peter Pan's Shadow - Elusive Prankster 4.1
+T17 P0: plays Tod - Clever Fox for 3
+T17 P0:     P0 picks Strike a Good Match [discard_own]
+T17 P0:   discards Strike a Good Match
+T17 P0: plays Max Goof - Karaoke Star for 3
+T17 P0:     P0 picks Strike a Good Match [discard_song_draw2]
+T17 P0:   discards Strike a Good Match, draws 2
+T18 P1: plays Wasabi - Called into Battle for 5
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T18 P1: quests with Luisa Madrigal - Pushing Through (+1, now 13)
+T19 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 6), initiative them (-0.44), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Wasabi - Called into Battle 5.6
+T19 P0:   Wasabi - Called into Battle: TWIN BLADES
+T19 P0: Tod - Clever Fox challenges Luisa Madrigal - Pushing Through: deals 1, takes 0
+T19 P0: plays To Wither a Flower for 4
+T19 P0:   Wasabi - Called into Battle: TWIN BLADES
+T19 P0:   Wasabi - Called into Battle: TWIN BLADES
+T19 P0: Luisa Madrigal - Pushing Through is banished
+T19 P0: Demona - Scourge of the Wyvern Clan is banished
+T19 P0: plays Ursula - Vanessa for 2
+T20 P1:   Wasabi - Called into Battle: TWIN BLADES
+T20 P1:     P1 picks Max Goof - Karaoke Star (P0's) [debuff]
+T20 P1:   Wasabi - Called into Battle: TWIN BLADES
+T20 P1:   Wasabi - Called into Battle: TWIN BLADES
+T20 P1: Wasabi - Called into Battle challenges Tod - Clever Fox: deals 4, takes 1
+T20 P1: Tod - Clever Fox is banished
+T20 P1: Max Goof - Karaoke Star is banished
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 14)
+T20 P1: plays Mulan - Elite Archer for 6
+T20 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T21 P0:   [principles] clocks me 13 / them 2 (rate 1 vs 5), initiative them (-0.52), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 5.6, Mulan - Elite Archer 5.4
+T21 P0: plays Chernabog - Unnatural Force for 5
+T21 P0: plays Ursula - Vanessa for 2
+T22 P1: quests with Mulan - Elite Archer (+2, now 16)
+T22 P1: quests with Wasabi - Called into Battle (+2, now 18)
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 19)
+T22 P1: plays Vincenzo Santorini - On the Run for 4
+T23 P0:   [principles] clocks me 5 / them 1 (rate 4 vs 7), initiative them (-0.18), posture defend, safe questers 0/3, top threats: Wasabi - Called into Battle 3.6, Vincenzo Santorini - On the Run 3.5
+T23 P0: sings Circle of Life with Ursula - Vanessa, Ursula - Vanessa
+T23 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T23 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T23 P0:     P0 picks Mulan - Elite Archer (P1's) [bounce]
+T23 P0:     P0 picks To Wither a Flower [discard_own]
+T23 P0:   discards To Wither a Flower, returns Mulan - Elite Archer to hand
+T23 P0: plays Meilin Lee - Losing Control for 3
+T23 P0:   Wasabi - Called into Battle: TWIN BLADES
+T23 P0:   Wasabi - Called into Battle: TWIN BLADES
+T23 P0: Chernabog - Unnatural Force challenges Wasabi - Called into Battle: deals 5, takes 4
+T23 P0: Chernabog - Unnatural Force is banished
+T23 P0: Wasabi - Called into Battle is banished
+T24 P1: quests with Vincenzo Santorini - On the Run (+2, now 21)
+T24 P1: GAME OVER: P1 wins

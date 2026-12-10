@@ -1,0 +1,100 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Cheshire Cat - Inexplicable
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Mickey Mouse - Expedition Leader
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.21), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Rafiki - Mystical Fighter for 1
+T4 P1: inks Mickey Mouse - Best in Town
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T4 P1:   P1 plays Pluto - Friendly Pooch for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.33), posture defend, safe questers 1/2, top threats: Mickey Mouse - Best in Town 8.6, Pocahontas - Guiding the Tribe 5.0
+T5 P0: inks Cheshire Cat - Inexplicable
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T5 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T5 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T6 P1: inks Pocahontas - Guiding the Tribe
+T6 P1: plays Elinor - Renowned Diplomat for 4
+T6 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T6 P1: Rafiki - Mystical Fighter is banished
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative them (-0.16), posture defend, safe questers 0/2, top threats: Elinor - Renowned Diplomat 6.4, Pocahontas - Guiding the Tribe 6.0
+T7 P0: inks Demona - Scourge of the Wyvern Clan
+T7 P0: plays Strength of a Raging Fire for 3
+T7 P0:     P0 picks Pluto - Friendly Pooch (P1's) [damage]
+T7 P0: Pluto - Friendly Pooch is banished
+T8 P1: inks Aladdin - Doing His Part
+T8 P1: plays Mickey Mouse - Amber Champion for 4
+T8 P1: quests with Pocahontas - Guiding the Tribe (+1, now 3)
+T8 P1: quests with Elinor - Renowned Diplomat (+1, now 4)
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative them (-0.29), posture defend, safe questers 0/2, top threats: Elinor - Renowned Diplomat 6.4, Mickey Mouse - Amber Champion 6.2
+T9 P0: plays Junior Woodchuck Guidebook for 2
+T9 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T9 P0: Junior Woodchuck Guidebook is banished
+T9 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T9 P0: inks Angel - Experiment 624
+T9 P0: plays Toulouse - Rough and Tumble for 2
+T10 P1: inks Nani - Stage Manager
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1: quests with Pocahontas - Guiding the Tribe (+1, now 5)
+T10 P1: quests with Elinor - Renowned Diplomat (+1, now 6)
+T10 P1: quests with Mickey Mouse - Amber Champion (+1, now 7)
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T11 P0:   [principles] clocks me 5 / them 3 (rate 4 vs 4), initiative them (-0.33), posture defend, safe questers 0/3, top threats: Elinor - Renowned Diplomat 4.3, Elinor - Renowned Diplomat 4.3
+T11 P0: plays Mrs. Incredible - Super Stretchy for 5
+T12 P1: inks Thomas - Wide-Eyed Recruit
+T12 P1: plays Mickey Mouse - Best in Town for 1
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T12 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T12 P1: plays Ursula - Deceiver for 2
+T12 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T12 P1:     P1 picks Can't Hold It Back Anymore (P0's) [discard_from_opponent]
+T12 P1: plays Thomas - Wide-Eyed Recruit for 1
+T12 P1: quests with Mickey Mouse - Amber Champion (+1, now 10)
+T12 P1: quests with Pocahontas - Guiding the Tribe (+1, now 11)
+T12 P1: quests with Elinor - Renowned Diplomat (+1, now 12)
+T12 P1: quests with Elinor - Renowned Diplomat (+1, now 13)
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T13 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T13 P0:     P0 chooses mode 2
+T13 P0:   [principles] clocks me 4 / them 1 (rate 6 vs 9), initiative them (-0.37), posture defend, safe questers 1/4, top threats: Mickey Mouse - Best in Town 2.6, Elinor - Renowned Diplomat 2.3
+T13 P0: inks Strength of a Raging Fire
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T13 P0: Mrs. Incredible - Super Stretchy challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T13 P0: Mickey Mouse - Amber Champion is banished
+T13 P0: plays Can't Hold It Back Anymore for 4
+T13 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T13 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T13 P0: Luisa Madrigal - Pushing Through challenges Pocahontas - Guiding the Tribe: deals 2, takes 2
+T13 P0: Toulouse - Rough and Tumble challenges Pocahontas - Guiding the Tribe: deals 1, takes 2
+T13 P0: Toulouse - Rough and Tumble is banished
+T13 P0: Pocahontas - Guiding the Tribe is banished
+T14 P1: quests with Mickey Mouse - Best in Town (+2, now 17)
+T14 P1: quests with Elinor - Renowned Diplomat (+1, now 18)
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 19)
+T14 P1:   P1 takes revealed Pocahontas - Peacekeeper
+T14 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T14 P1: inks Nani - Stage Manager
+T14 P1: quests with Ursula - Deceiver (+1, now 20)
+T14 P1: GAME OVER: P1 wins

@@ -1,0 +1,76 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Lionheart - Incumbent Mayor
+T1 P0: plays Pluto - Friendly Pooch for 1
+T2 P1: inks Demona - Imperious Spellcaster
+T3 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.80), posture race, safe questers 1/1, top threats: none
+T3 P0: inks Dale - Ready for His Shot
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Pluto - Friendly Pooch [play_free]
+T3 P0:   P0 plays Pluto - Friendly Pooch for free
+T3 P0: quests with Pluto - Friendly Pooch (+1, now 1)
+T4 P1: inks Hades - Looking for a Deal
+T4 P1: plays Toulouse - Rough and Tumble for 2
+T5 P0:   [principles] clocks me 6 / them 13 (rate 3 vs 1), initiative me (+0.45), posture race, safe questers 3/3, top threats: Toulouse - Rough and Tumble 5.9
+T5 P0: inks Nani - Stage Manager
+T5 P0: plays Grandmother Willow - Ancient Advisor for 2
+T5 P0: quests with Pluto - Friendly Pooch (+1, now 2)
+T5 P0: plays Mike Wazowski - Heroic Climber for 1
+T5 P0:   P0 takes revealed Ursula - Deceiver
+T5 P0:   P1 takes revealed Pepita - Watchful Alebrije
+T5 P0: quests with Pocahontas - Guiding the Tribe (+1, now 3)
+T5 P0: quests with Pluto - Friendly Pooch (+1, now 4)
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Benja - Guardian of the Dragon Gem for 3
+T6 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P0:   [principles] clocks me 3 / them 6 (rate 5 vs 3), initiative me (+0.28), posture race, safe questers 2/5, top threats: Benja - Guardian of the Dragon Gem 7.1, Toulouse - Rough and Tumble 3.9
+T7 P0: inks Ursula - Deceiver
+T7 P0: plays Grandmother Willow - Ancient Advisor for 1
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 5)
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 6)
+T7 P0: plays Mickey Mouse - Expedition Leader for 3
+T7 P0: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T7 P0:   P0 takes revealed Lionheart - Incumbent Mayor
+T7 P0:     P0 picks Benja - Guardian of the Dragon Gem (P1's) [debuff_strength]
+T7 P0:   Benja - Guardian of the Dragon Gem gets -2 strength
+T7 P0: quests with Pocahontas - Guiding the Tribe (+1, now 8)
+T7 P0:     P0 picks Toulouse - Rough and Tumble (P1's) [debuff_strength]
+T7 P0:   Toulouse - Rough and Tumble gets -2 strength
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T7 P0:     P0 picks Toulouse - Rough and Tumble (P1's) [debuff_strength]
+T7 P0:   Toulouse - Rough and Tumble gets -2 strength
+T8 P1: inks Pepita - Watchful Alebrije
+T8 P1: plays Demona - Imperious Spellcaster for 3
+T8 P1:     P1 picks Jafar - Royal Vizier [discard_own]
+T8 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T8 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Expedition Leader: deals 4, takes 2
+T8 P1: Mickey Mouse - Expedition Leader is banished
+T8 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T9 P0:   [principles] clocks me 2 / them 4 (rate 6 vs 4), initiative me (+0.18), posture race, safe questers 0/6, top threats: Benja - Guardian of the Dragon Gem 5.1, Demona - Imperious Spellcaster 3.4
+T9 P0: plays Lionheart - Incumbent Mayor for 4
+T9 P0:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T9 P0:     P0 picks Pocahontas - Guiding the Tribe [buff]
+T9 P0:     P0 picks Mike Wazowski - Heroic Climber [buff]
+T9 P0: quests with Mike Wazowski - Heroic Climber (+2, now 11)
+T9 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T9 P0:   P1 takes revealed Demona - Scourge of the Wyvern Clan
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 12)
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 13)
+T9 P0: quests with Pocahontas - Guiding the Tribe (+2, now 15)
+T9 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 16)
+T9 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 17)
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Luisa Madrigal - Confident Climber for 5
+T10 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T10 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [discard_own]
+T10 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T10 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T10 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T11 P0:   [principles] clocks me 1 / them 3 (rate 8 vs 5), initiative even (+0.15), posture race, safe questers 1/7, top threats: Benja - Guardian of the Dragon Gem 3.1, Luisa Madrigal - Confident Climber 2.9
+T11 P0: quests with Lionheart - Incumbent Mayor (+2, now 19)
+T11 P0: quests with Pluto - Friendly Pooch (+1, now 20)
+T11 P0: GAME OVER: P0 wins

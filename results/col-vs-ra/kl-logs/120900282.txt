@@ -1,0 +1,117 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Mulan - Elite Archer
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Max Goof - Rebellious Teen
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Liquidator - Iced Over
+T4 P1: plays Medallion Weights for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.14), posture flip, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Strike a Good Match
+T5 P0: plays Akood et Emuti for 3
+T5 P0: quests with Ursula - Vanessa (+1, now 1)
+T6 P1: inks Mulan - Martial Arts Master
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: Luisa Madrigal - Pushing Through challenges Ursula - Vanessa: deals 2, takes 1
+T7 P0:   [principles] clocks me 12 / them 8 (rate 1 vs 2), initiative them (-0.38), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Ariel - Ethereal Voice
+T7 P0: plays Ariel - Ethereal Voice for 4
+T7 P0: sings To Wither a Flower with Ursula - Vanessa
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T8 P1: inks Jebidiah Farnsworth - Cookie
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T8 P1: Ursula - Vanessa is banished
+T9 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative them (-0.19), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Meilin Lee - Losing Control
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0:     P1 picks Luisa Madrigal - Pushing Through [play_from_discard]
+T9 P0:   P1 plays Luisa Madrigal - Pushing Through from discard for free
+T9 P0: Ariel - Ethereal Voice challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T9 P0: Cheshire Cat - Inexplicable is banished
+T10 P1: inks Merlin's Shop and Smithy - Magical Market
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: Luisa Madrigal - Pushing Through challenges Ariel - Ethereal Voice: deals 2, takes 3
+T10 P1: Ariel - Ethereal Voice is banished
+T10 P1: Luisa Madrigal - Pushing Through is banished
+T11 P0:   [principles] clocks me 32 / them 12 (rate 0 vs 1), initiative them (-0.64), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5
+T11 P0: inks Ursula - Vanessa
+T12 P1: plays Cheshire Cat - Inexplicable for 3
+T12 P1: quests with Hades - Looking for a Deal (+1, now 2)
+T12 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T13 P0:   [principles] clocks me 32 / them 7 (rate 0 vs 2), initiative them (-0.74), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5, Cheshire Cat - Inexplicable 6.2
+T13 P0: inks Angel - Siren Singer
+T14 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T14 P1: quests with Hades - Looking for a Deal (+1, now 3)
+T14 P1: quests with Cheshire Cat - Inexplicable (+1, now 4)
+T15 P0:   [principles] clocks me 32 / them 5 (rate 0 vs 3), initiative them (-0.78), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5, Dumbo - Ninth Wonder of the Universe 6.4
+T15 P0: plays Akood et Emuti for 3
+T15 P0: plays Ursula - Vanessa for 0
+T16 P1: moves Dumbo - Ninth Wonder of the Universe to Merlin's Shop and Smithy - Magical Market
+T16 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T16 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P1: inks Medallion Weights
+T16 P1: sings Be King Undisputed with Hades - Looking for a Deal
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Ursula - Vanessa [banish_own]
+T16 P1: Ursula - Vanessa is banished
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T17 P0:   [principles] clocks me 32 / them 3 (rate 0 vs 4), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 4.5, Dumbo - Ninth Wonder of the Universe 4.3
+T17 P0: plays Max Goof - Karaoke Star for 3
+T17 P0:     P0 picks Malicious, Mean, and Scary [discard_song_draw2]
+T17 P0:   discards Malicious, Mean, and Scary, draws 2
+T17 P0: plays To Wither a Flower for 4
+T18 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T18 P1: plays Luisa Madrigal - Pushing Through for 1
+T18 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1: quests with Hades - Looking for a Deal (+1, now 9)
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T19 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 6), initiative them (-0.51), posture defend, safe questers 0/1, top threats: Hades - Looking for a Deal 3.5, Dumbo - Ninth Wonder of the Universe 3.3
+T19 P0: inks Tod - Clever Fox
+T19 P0: plays Circle of Life for 8
+T19 P0:     P0 picks Ariel - Ethereal Voice [play_from_discard]
+T19 P0:   P0 plays Ariel - Ethereal Voice from discard for free
+T20 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T20 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T20 P1: Hades - Looking for a Deal challenges Max Goof - Karaoke Star: deals 3, takes 1
+T20 P1: Max Goof - Karaoke Star is banished
+T20 P1: Cheshire Cat - Inexplicable challenges Ariel - Ethereal Voice: deals 3, takes 3
+T20 P1: Peter Pan's Shadow - Elusive Prankster challenges Ariel - Ethereal Voice: deals 2, takes 3
+T20 P1: Ariel - Ethereal Voice is banished
+T20 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T20 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 12)
+T20 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 13)
+T20 P1: quests with Luisa Madrigal - Pushing Through (+1, now 14)
+T21 P0:   [principles] clocks me 32 / them 1 (rate 0 vs 7), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Hades - Looking for a Deal 2.5
+T21 P0: inks Angel - Siren Singer
+T21 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T21 P0: Hades - Looking for a Deal is banished
+T21 P0: Cheshire Cat - Inexplicable is banished
+T22 P1: inks Luisa Madrigal - Pushing Through
+T22 P1: plays Hades - Looking for a Deal for 5
+T22 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T22 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T22 P1:   P0 puts Prince Phillip - Vanquisher of Foes on the bottom of their deck
+T22 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 16)
+T22 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 17)
+T22 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 18)
+T22 P1: quests with Luisa Madrigal - Pushing Through (+1, now 19)
+T22 P1: moves Dumbo - Ninth Wonder of the Universe to Merlin's Shop and Smithy - Magical Market
+T22 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T22 P1: GAME OVER: P1 wins

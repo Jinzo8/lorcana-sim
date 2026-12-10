@@ -1,0 +1,97 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Cheshire Cat - Inexplicable
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Cheshire Cat - Inexplicable
+T3 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.80), posture race, safe questers 1/1, top threats: none
+T3 P0: inks Angel - Experiment 624
+T3 P0: plays Luisa Madrigal - Pushing Through for 1
+T3 P0: quests with Rafiki - Mystical Fighter (+1, now 1)
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Jebidiah Farnsworth - Cookie for 2
+T5 P0:   [principles] clocks me 8 / them 34 (rate 2 vs 0), initiative me (+0.18), posture race, safe questers 0/2, top threats: Jebidiah Farnsworth - Cookie 1.1
+T5 P0: inks Luisa Madrigal - Confident Climber
+T5 P0: plays Cheshire Cat - Inexplicable for 3
+T6 P1: inks Merlin's Shop and Smithy - Magical Market
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 6 / them 13 (rate 3 vs 1), initiative even (+0.08), posture race, safe questers 1/3, top threats: Cheshire Cat - Inexplicable 6.2, Jebidiah Farnsworth - Cookie 1.1
+T7 P0: inks Demona - Imperious Spellcaster
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T7 P0: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T7 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [damage]
+T7 P0: Cheshire Cat - Inexplicable is banished
+T8 P1: inks Medallion Weights
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T8 P1: Jebidiah Farnsworth - Cookie challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T8 P1: Jebidiah Farnsworth - Cookie is banished
+T9 P0:   [principles] clocks me 5 / them 8 (rate 4 vs 2), initiative me (+0.35), posture race, safe questers 0/4, top threats: Vincenzo Santorini - On the Run 11.5
+T9 P0: inks Rafiki - Mystical Fighter
+T9 P0: plays Hades - Looking for a Deal for 5
+T9 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [debuff]
+T9 P0:   P1 puts Vincenzo Santorini - On the Run on the bottom of their deck
+T9 P0: quests with Rafiki - Mystical Fighter (+1, now 2)
+T9 P0: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T9 P0: quests with Cheshire Cat - Inexplicable (+1, now 4)
+T9 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 5)
+T10 P1: inks Liquidator - Iced Over
+T10 P1: plays Cheshire Cat - Inexplicable for 3
+T11 P0:   [principles] clocks me 3 / them 13 (rate 5 vs 1), initiative me (+0.50), posture race, safe questers 2/5, top threats: Cheshire Cat - Inexplicable 4.2
+T11 P0: plays Mrs. Incredible - Super Stretchy for 5
+T11 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 6)
+T11 P0: quests with Hades - Looking for a Deal (+1, now 7)
+T11 P0: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T11 P0: quests with Cheshire Cat - Inexplicable (+1, now 9)
+T11 P0: quests with Rafiki - Mystical Fighter (+1, now 10)
+T12 P1: inks Merlin's Shop and Smithy - Magical Market
+T12 P1: Cheshire Cat - Inexplicable challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T12 P1: Luisa Madrigal - Pushing Through is banished
+T12 P1: plays Cheshire Cat - Inexplicable for 3
+T12 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T12 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T12 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T13 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T13 P0:     P0 chooses mode 2
+T13 P0:   [principles] clocks me 2 / them 6 (rate 6 vs 3), initiative me (+0.24), posture race, safe questers 3/5, top threats: Cheshire Cat - Inexplicable 3.2, Cheshire Cat - Inexplicable 3.2
+T13 P0: inks Demona - Scourge of the Wyvern Clan
+T13 P0: Mrs. Incredible - Super Stretchy challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T13 P0: Cheshire Cat - Inexplicable is banished
+T13 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0: quests with Hades - Looking for a Deal (+1, now 12)
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 13)
+T13 P0: quests with Cheshire Cat - Inexplicable (+1, now 14)
+T13 P0: plays Junior Woodchuck Guidebook for 2
+T13 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T13 P0: Junior Woodchuck Guidebook is banished
+T13 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T13 P0: plays Toulouse - Rough and Tumble for 2
+T14 P1: Cheshire Cat - Inexplicable challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T14 P1: Rafiki - Mystical Fighter is banished
+T14 P1: Peter Pan's Shadow - Elusive Prankster challenges Cheshire Cat - Inexplicable: deals 2, takes 3
+T14 P1: Cheshire Cat - Inexplicable is banished
+T14 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T14 P1: plays Liquidator - Iced Over for 2
+T15 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T15 P0:     P0 chooses mode 2
+T15 P0:   [principles] clocks me 2 / them 13 (rate 5 vs 1), initiative me (+0.35), posture race, safe questers 1/4, top threats: Cheshire Cat - Inexplicable 3.2, Liquidator - Iced Over 1.3
+T15 P0: plays Luisa Madrigal - Confident Climber for 5
+T15 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 17)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 18)
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 19)
+T16 P1: Liquidator - Iced Over challenges Toulouse - Rough and Tumble: deals 4, takes 1
+T16 P1: Toulouse - Rough and Tumble is banished
+T16 P1: plays Be King Undisputed for 4
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Dumbo - Ninth Wonder of the Universe [banish_own]
+T16 P1: Dumbo - Ninth Wonder of the Universe is banished
+T16 P1: Cheshire Cat - Inexplicable challenges Mrs. Incredible - Super Stretchy: deals 3, takes 5
+T16 P1: Mrs. Incredible - Super Stretchy is banished
+T16 P1: Cheshire Cat - Inexplicable is banished
+T16 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T17 P0:   [principles] clocks me 1 / them 34 (rate 2 vs 0), initiative me (+0.50), posture race, safe questers 0/2, top threats: Liquidator - Iced Over 1.3
+T17 P0: quests with Hades - Looking for a Deal (+1, now 20)
+T17 P0: GAME OVER: P0 wins

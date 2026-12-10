@@ -1,0 +1,137 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Dale - Ready for His Shot
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Demona - Scourge of the Wyvern Clan
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.31), posture race, safe questers 1/1, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Dale - Ready for His Shot
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Pluto - Friendly Pooch [play_free]
+T3 P0:   P0 plays Pluto - Friendly Pooch for free
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Jafar - Royal Vizier for 2
+T5 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative me (+0.25), posture race, safe questers 1/3, top threats: Jafar - Royal Vizier 5.2, Rafiki - Mystical Fighter 4.6
+T5 P0: inks Dale - Ready for His Shot
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T5 P0: plays Mickey Mouse - Best in Town for 1
+T5 P0: plays Finnick - Tiny Terror for 1
+T5 P0:   Finnick - Tiny Terror: YOU BETTER RUN
+T5 P0:   returns Rafiki - Mystical Fighter to hand
+T5 P0: quests with Pocahontas - Guiding the Tribe (+1, now 5)
+T5 P0: quests with Pluto - Friendly Pooch (+1, now 6)
+T6 P1: inks Rafiki - Mystical Fighter
+T6 P1: plays Shere Khan - Khan Industries CEO for 4
+T6 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T6 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T6 P1: Jafar - Royal Vizier challenges Pluto - Friendly Pooch: deals 3, takes 0
+T6 P1: Pluto - Friendly Pooch is banished
+T6 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T6 P1: plays Rafiki - Mystical Fighter for 1
+T7 P0:   [principles] clocks me 3 / them 6 (rate 6 vs 3), initiative me (+0.18), posture race, safe questers 0/4, top threats: Shere Khan - Khan Industries CEO 4.5, Jafar - Royal Vizier 4.2
+T7 P0: plays Elinor - Renowned Diplomat for 4
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 8)
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 10)
+T7 P0: quests with Pocahontas - Guiding the Tribe (+1, now 11)
+T7 P0: quests with Finnick - Tiny Terror (+1, now 12)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff]
+T8 P1: inks Rafiki - Mystical Fighter
+T8 P1: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T8 P1: Mickey Mouse - Best in Town is banished
+T8 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T8 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T8 P1: Jafar - Royal Vizier challenges Finnick - Tiny Terror: deals 3, takes 1
+T8 P1: Finnick - Tiny Terror is banished
+T8 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P1: Rafiki - Mystical Fighter challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T8 P1: Pocahontas - Guiding the Tribe is banished
+T8 P1: Rafiki - Mystical Fighter is banished
+T9 P0:   [principles] clocks me 2 / them 5 (rate 3 vs 4), initiative them (-0.24), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Shere Khan - Khan Industries CEO 3.5
+T9 P0: plays Elinor - Renowned Diplomat for 4
+T9 P0: inks Nani - Stage Manager
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 15)
+T9 P0: plays Mike Wazowski - Heroic Climber for 2
+T9 P0:   P0 takes revealed Grandmother Willow - Ancient Advisor
+T9 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T9 P0: quests with Elinor - Renowned Diplomat (+1, now 16)
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T10 P1: plays Can't Hold It Back Anymore for 4
+T10 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T10 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T10 P1: Elinor - Renowned Diplomat is banished
+T10 P1: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T10 P1: Mickey Mouse - Best in Town is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: plays Shere Khan - Khan Industries CEO for 4
+T10 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T10 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T10 P1: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T10 P1: Elinor - Renowned Diplomat is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0:   [principles] clocks me 3 / them 4 (rate 1 vs 5), initiative them (-0.65), posture race, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Shere Khan - Khan Industries CEO 4.5
+T11 P0: inks Pocahontas - Guiding the Tribe
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T11 P0:   P0 takes revealed Lionheart - Incumbent Mayor
+T11 P0:   P1 takes revealed Hades - Looking for a Deal
+T11 P0: plays Aurora - Holding Court for 1
+T11 P0: plays Grandmother Willow - Ancient Advisor for 2
+T12 P1: inks Luisa Madrigal - Pushing Through
+T12 P1: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T12 P1: Mike Wazowski - Heroic Climber is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: plays Hades - Looking for a Deal for 5
+T12 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T12 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [debuff]
+T12 P1:   P0 puts Grandmother Willow - Ancient Advisor on the bottom of their deck
+T12 P1: plays Hades - Looking for a Deal for 5
+T12 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T12 P1:     P1 picks Aurora - Holding Court (P0's) [debuff]
+T12 P1:   P0 puts Aurora - Holding Court on the bottom of their deck
+T12 P1: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T12 P1: quests with Jafar - Royal Vizier (+1, now 2)
+T13 P0:   [principles] clocks me 6 / them 3 (rate 0 vs 7), initiative them (-0.91), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Shere Khan - Khan Industries CEO 4.5
+T13 P0: inks Lionheart - Incumbent Mayor
+T13 P0: plays Mickey Mouse - Amber Champion for 4
+T14 P1: plays Demona - Imperious Spellcaster for 3
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 5)
+T14 P1: quests with Shere Khan - Khan Industries CEO (+1, now 6)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 7)
+T14 P1: quests with Shere Khan - Khan Industries CEO (+1, now 8)
+T14 P1: quests with Jafar - Royal Vizier (+1, now 9)
+T15 P0:   [principles] clocks me 2 / them 2 (rate 1 vs 8), initiative them (-0.69), posture race, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Shere Khan - Khan Industries CEO 3.5
+T15 P0: plays Grandmother Willow - Ancient Advisor for 2
+T15 P0: quests with Mickey Mouse - Amber Champion (+1, now 18)
+T16 P1: Jafar - Royal Vizier challenges Mickey Mouse - Amber Champion: deals 3, takes 2
+T16 P1: Jafar - Royal Vizier is banished
+T16 P1: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Amber Champion: deals 4, takes 2
+T16 P1: Mickey Mouse - Amber Champion is banished
+T16 P1: Shere Khan - Khan Industries CEO is banished
+T16 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T16 P1: plays Junior Woodchuck Guidebook for 2
+T16 P1: quests with Shere Khan - Khan Industries CEO (+1, now 12)
+T16 P1: quests with Demona - Imperious Spellcaster (+1, now 13)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 14)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 15)
+T16 P1: plays Sven - Leaping Reindeer for 4
+T16 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T16 P1: Junior Woodchuck Guidebook is banished
+T16 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T17 P0:   [principles] clocks me 2 / them 1 (rate 1 vs 7), initiative them (-0.75), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Shere Khan - Khan Industries CEO 2.5
+T17 P0: plays Aladdin - Doing His Part for 1
+T17 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 19)
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T18 P1: quests with Shere Khan - Khan Industries CEO (+1, now 18)
+T18 P1: quests with Hades - Looking for a Deal (+1, now 19)
+T18 P1: quests with Hades - Looking for a Deal (+1, now 20)
+T18 P1: GAME OVER: P1 wins

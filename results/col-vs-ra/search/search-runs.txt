@@ -1,0 +1,1 @@
+kriston-lite+search (circle-of-life-worlds) vs mooo (amethyst-ruby-glasgow) w=None: 4000 games 2053s  A 72.3% ±1.4  A first 76% second 68%

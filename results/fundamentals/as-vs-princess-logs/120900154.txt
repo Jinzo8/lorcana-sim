@@ -1,0 +1,164 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 1
+T1 P0: inks Luisa Madrigal - Confident Climber
+T2 P1: inks Pocahontas - Guiding the Tribe
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0: inks Jafar - Royal Vizier
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Pocahontas - Guiding the Tribe
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Thomas - Wide-Eyed Recruit [play_free]
+T4 P1:   P1 plays Thomas - Wide-Eyed Recruit for free
+T5 P0: inks Luisa Madrigal - Pushing Through
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Mike Wazowski - Heroic Climber for 1
+T6 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T7 P0: inks Dumbo - Ninth Wonder of the Universe
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T8 P1: inks Mickey Mouse - Expedition Leader
+T8 P1: plays Grandmother Willow - Ancient Advisor for 1
+T8 P1: quests with Aurora - Holding Court (+1, now 1)
+T8 P1:   Aurora - Holding Court: ROYAL WELCOME
+T8 P1: plays Nani - Stage Manager for 2
+T8 P1:     P1 picks Ursula - Deceiver [look_take]
+T9 P0: inks Demona - Imperious Spellcaster
+T9 P0: plays Cheshire Cat - Inexplicable for 3
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T9 P0: Shere Khan - Khan Industries CEO challenges Aurora - Holding Court: deals 4, takes 1
+T9 P0: Aurora - Holding Court is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: inks Ursula - Deceiver
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 2)
+T10 P1: plays Lionheart - Incumbent Mayor for 4
+T10 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T10 P1:     P1 picks Nani - Stage Manager [buff]
+T10 P1:     P1 picks Pocahontas - Guiding the Tribe [buff]
+T10 P1: plays Mickey Mouse - Best in Town for 1
+T10 P1: quests with Nani - Stage Manager (+2, now 4)
+T10 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 5)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T10 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T10 P1:   P0 takes revealed Mrs. Incredible - Super Stretchy
+T10 P1: quests with Pocahontas - Guiding the Tribe (+2, now 9)
+T11 P0: inks Pepita - Watchful Alebrije
+T11 P0: plays Mrs. Incredible - Super Stretchy for 5
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T11 P0: Rafiki - Mystical Fighter is banished
+T11 P0: Pepita - Watchful Alebrije challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T11 P0: Pepita - Watchful Alebrije is banished
+T11 P0: Lionheart - Incumbent Mayor is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T11 P0: Cheshire Cat - Inexplicable challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T11 P0: Pocahontas - Guiding the Tribe is banished
+T11 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T12 P1: plays Grandmother Willow - Ancient Advisor for 0
+T12 P1: Nani - Stage Manager challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T12 P1: Benja - Guardian of the Dragon Gem is banished
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T12 P1: plays Mickey Mouse - Expedition Leader for 3
+T12 P1: quests with Mickey Mouse - Best in Town (+2, now 12)
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 13)
+T12 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 14)
+T13 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T13 P0:     P0 chooses mode 2
+T13 P0: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T13 P0: Mickey Mouse - Best in Town is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: Mrs. Incredible - Super Stretchy challenges Thomas - Wide-Eyed Recruit: deals 5, takes 0
+T13 P0: Thomas - Wide-Eyed Recruit is banished
+T13 P0: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: plays Can't Hold It Back Anymore for 4
+T13 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T13 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T13 P0: Mickey Mouse - Expedition Leader is banished
+T13 P0: plays Luisa Madrigal - Pushing Through for 1
+T14 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 15)
+T14 P1: plays Aladdin - Doing His Part for 0
+T14 P1: quests with Nani - Stage Manager (+1, now 16)
+T14 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 17)
+T15 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T15 P0:     P0 chooses mode 2
+T15 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: Cheshire Cat - Inexplicable challenges Nani - Stage Manager: deals 3, takes 3
+T15 P0: Nani - Stage Manager is banished
+T15 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 4)
+T15 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0: plays Rafiki - Mystical Fighter for 1
+T16 P1: plays Elinor - Renowned Diplomat for 4
+T16 P1: quests with Aladdin - Doing His Part (+1, now 18)
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T17 P0:     P0 chooses mode 2
+T17 P0: Shere Khan - Khan Industries CEO challenges Aladdin - Doing His Part: deals 4, takes 3
+T17 P0: Shere Khan - Khan Industries CEO is banished
+T17 P0: Aladdin - Doing His Part is banished
+T17 P0: plays Luisa Madrigal - Confident Climber for 5
+T17 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 6)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 8)
+T17 P0: quests with Cheshire Cat - Inexplicable (+1, now 9)
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P1: plays Pocahontas - Peacekeeper for 5
+T18 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T19 P0:     P0 chooses mode 2
+T19 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 11)
+T19 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T19 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T19 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T19 P0: Luisa Madrigal - Confident Climber challenges Pocahontas - Peacekeeper: deals 6, takes 3
+T19 P0: Luisa Madrigal - Confident Climber is banished
+T19 P0: Pocahontas - Peacekeeper is banished
+T19 P0: quests with Cheshire Cat - Inexplicable (+1, now 12)
+T19 P0: quests with Luisa Madrigal - Pushing Through (+1, now 13)
+T19 P0: quests with Rafiki - Mystical Fighter (+1, now 14)
+T20 P1: plays Finnick - Tiny Terror for 1
+T20 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T20 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T20 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T20 P1: quests with Elinor - Renowned Diplomat (+1, now 19)
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T21 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T21 P0:     P0 chooses mode 2
+T21 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 16)
+T21 P0: quests with Rafiki - Mystical Fighter (+1, now 17)
+T21 P0: quests with Luisa Madrigal - Pushing Through (+1, now 18)
+T21 P0: Cheshire Cat - Inexplicable challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T21 P0: Elinor - Renowned Diplomat is banished
+T21 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T21 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T21 P0:     P0 picks Finnick - Tiny Terror (P1's) [debuff]
+T21 P0: plays Jafar - Royal Vizier for 2
+T21 P0:   Cheshire Cat - Inexplicable: IT'S LOADS OF FUN
+T21 P0:     P0 picks Cheshire Cat - Inexplicable [heal]
+T21 P0:     P0 picks Finnick - Tiny Terror (P1's) [damage]
+T21 P0: Finnick - Tiny Terror is banished
+T21 P0: boosts Cheshire Cat - Inexplicable
+T22 P1: plays Aladdin - Doing His Part for 2
+T23 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T23 P0:     P0 chooses mode 2
+T23 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 20)
+T23 P0: GAME OVER: P0 wins

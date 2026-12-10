@@ -1,0 +1,72 @@
+T0 P1: P1 mulligans 3
+T0 P0: P0 mulligans 1
+T1 P1: inks Nani - Stage Manager
+T1 P1: plays Pluto - Friendly Pooch for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Pluto - Friendly Pooch 5.6
+T2 P0: inks Junior Woodchuck Guidebook
+T3 P1: inks Aurora - Holding Court
+T3 P1: plays Pocahontas - Guiding the Tribe for 2
+T3 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T3 P1:   P1 plays Pluto - Friendly Pooch for free
+T3 P1: quests with Pluto - Friendly Pooch (+1, now 1)
+T4 P0:   [principles] clocks me 34 / them 6 (rate 0 vs 3), initiative them (-0.94), posture defend, safe questers 0/0, top threats: Pocahontas - Guiding the Tribe 6.0, Pluto - Friendly Pooch 5.6
+T4 P0: inks Junior Woodchuck Guidebook
+T4 P0: plays Rafiki - Mystical Fighter for 1
+T5 P1: inks Thomas - Wide-Eyed Recruit
+T5 P1: Pluto - Friendly Pooch: GOOD DOG
+T5 P1: plays Mickey Mouse - Amber Champion for 3
+T5 P1: quests with Pocahontas - Guiding the Tribe (+1, now 2)
+T5 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T6 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.73), posture defend, safe questers 0/1, top threats: Mickey Mouse - Amber Champion 5.2, Pocahontas - Guiding the Tribe 5.0
+T6 P0: inks Strength of a Raging Fire
+T6 P0: plays Demona - Imperious Spellcaster for 3
+T7 P1: inks Mickey Mouse - Best in Town
+T7 P1: plays Pluto - Friendly Pooch for 1
+T7 P1: plays Mike Wazowski - Heroic Climber for 2
+T7 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T7 P1:   P0 takes revealed Mrs. Incredible - Super Stretchy
+T7 P1: plays Mickey Mouse - Best in Town for 1
+T7 P1: quests with Pluto - Friendly Pooch (+1, now 4)
+T7 P1: quests with Pocahontas - Guiding the Tribe (+1, now 5)
+T7 P1: quests with Pluto - Friendly Pooch (+1, now 6)
+T7 P1: quests with Mickey Mouse - Amber Champion (+1, now 7)
+T8 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 8), initiative them (-0.59), posture defend, safe questers 1/2, top threats: Mickey Mouse - Best in Town 4.6, Mickey Mouse - Amber Champion 3.2
+T8 P0: inks Benja - Guardian of the Dragon Gem
+T8 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Amber Champion: deals 4, takes 2
+T8 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Amber Champion: deals 3, takes 2
+T8 P0: Rafiki - Mystical Fighter is banished
+T8 P0: Mickey Mouse - Amber Champion is banished
+T8 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T8 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T8 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T8 P0: plays Luisa Madrigal - Pushing Through for 1
+T9 P1: plays Thomas - Wide-Eyed Recruit for 1
+T9 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T9 P1:   P1 takes revealed Pluto - Friendly Pooch
+T9 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T9 P1: quests with Mickey Mouse - Best in Town (+2, now 10)
+T9 P1: quests with Pluto - Friendly Pooch (+1, now 11)
+T9 P1: quests with Pocahontas - Guiding the Tribe (+1, now 12)
+T9 P1: quests with Pluto - Friendly Pooch (+1, now 13)
+T9 P1: quests with Pluto - Friendly Pooch (+1, now 14)
+T9 P1: plays Pluto - Friendly Pooch for 1
+T10 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 9), initiative them (-0.38), posture defend, safe questers 2/3, top threats: Mickey Mouse - Best in Town 2.6, Pocahontas - Guiding the Tribe 2.0
+T10 P0: inks Angel - Experiment 624
+T10 P0: plays Mrs. Incredible - Super Stretchy for 5
+T10 P0: sings Strength of a Raging Fire with Peter Pan's Shadow - Elusive Prankster
+T10 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [damage]
+T10 P0: Mickey Mouse - Best in Town is banished
+T10 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T10 P0: Pluto - Friendly Pooch is banished
+T11 P1: quests with Pocahontas - Guiding the Tribe (+1, now 15)
+T11 P1: quests with Pluto - Friendly Pooch (+1, now 16)
+T11 P1: quests with Pluto - Friendly Pooch (+1, now 17)
+T11 P1: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T11 P1:   P1 takes revealed Finnick - Tiny Terror
+T11 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T11 P1: inks Finnick - Tiny Terror
+T11 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 19)
+T11 P1: quests with Pluto - Friendly Pooch (+1, now 20)
+T11 P1: GAME OVER: P1 wins

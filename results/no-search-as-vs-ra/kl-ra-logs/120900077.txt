@@ -1,0 +1,104 @@
+T0 P1: P1 mulligans 4
+T0 P0: P0 mulligans 0
+T1 P1: inks Luisa Madrigal - Confident Climber
+T1 P1: plays Rafiki - Mystical Fighter for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Rafiki - Mystical Fighter 5.6
+T2 P0: inks Liquidator - Iced Over
+T3 P1: inks Rafiki - Mystical Fighter
+T3 P1: plays Pepita - Watchful Alebrije for 2
+T3 P1: quests with Rafiki - Mystical Fighter (+1, now 1)
+T4 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.92), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0, Rafiki - Mystical Fighter 5.6
+T4 P0: inks Jebidiah Farnsworth - Cookie
+T4 P0: plays Pepita - Watchful Alebrije for 2
+T5 P1: inks Dumbo - Ninth Wonder of the Universe
+T5 P1: plays Jafar - Royal Vizier for 2
+T6 P0:   [principles] clocks me 13 / them 6 (rate 1 vs 3), initiative them (-0.42), posture defend, safe questers 0/1, top threats: Jafar - Royal Vizier 6.2, Pepita - Watchful Alebrije 6.0
+T6 P0: inks Merlin's Shop and Smithy - Magical Market
+T6 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P0:     P0 picks Jafar - Royal Vizier (P1's) [debuff]
+T7 P1: inks Strength of a Raging Fire
+T7 P1: plays Shere Khan - Khan Industries CEO for 4
+T7 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T8 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 4), initiative them (-0.32), posture defend, safe questers 1/2, top threats: Shere Khan - Khan Industries CEO 6.5, Jafar - Royal Vizier 6.2
+T8 P0: inks Demona - Scourge of the Wyvern Clan
+T8 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P1: inks Demona - Imperious Spellcaster
+T9 P1: Jafar - Royal Vizier challenges Peter Pan's Shadow - Elusive Prankster: deals 3, takes 2
+T9 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T9 P1: Jafar - Royal Vizier is banished
+T9 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T9 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T9 P1: Pepita - Watchful Alebrije challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T9 P1: Pepita - Watchful Alebrije is banished
+T9 P1: quests with Shere Khan - Khan Industries CEO (+1, now 2)
+T9 P1: quests with Rafiki - Mystical Fighter (+1, now 3)
+T10 P0:   [principles] clocks me 32 / them 4 (rate 0 vs 5), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 9.8, Shere Khan - Khan Industries CEO 5.5
+T10 P0: inks Liquidator - Iced Over
+T10 P0: plays Hades - Looking for a Deal for 5
+T10 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T10 P0:   P1 puts Demona - Scourge of the Wyvern Clan on the bottom of their deck
+T11 P1: inks Pepita - Watchful Alebrije
+T11 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T11 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T11 P1:     P1 picks Hades - Looking for a Deal (P0's) [debuff]
+T11 P1: Pepita - Watchful Alebrije challenges Hades - Looking for a Deal: deals 4, takes 3
+T11 P1: Hades - Looking for a Deal is banished
+T11 P1: Pepita - Watchful Alebrije is banished
+T11 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P1: plays Sven - Leaping Reindeer for 4
+T11 P1: quests with Shere Khan - Khan Industries CEO (+1, now 4)
+T11 P1: quests with Rafiki - Mystical Fighter (+1, now 5)
+T12 P0:   [principles] clocks me 32 / them 4 (rate 0 vs 4), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Shere Khan - Khan Industries CEO 5.5, Sven - Leaping Reindeer 5.2
+T12 P0: inks Dumbo - Ninth Wonder of the Universe
+T12 P0: plays Wasabi - Called into Battle for 5
+T13 P1: plays Jafar - Royal Vizier for 2
+T13 P1: plays Strength of a Raging Fire for 3
+T13 P1:     P1 picks Wasabi - Called into Battle (P0's) [damage]
+T13 P1:   Wasabi - Called into Battle: TWIN BLADES
+T13 P1: Wasabi - Called into Battle is banished
+T13 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T13 P1: quests with Sven - Leaping Reindeer (+1, now 7)
+T13 P1: quests with Rafiki - Mystical Fighter (+1, now 8)
+T13 P1: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T14 P0:   [principles] clocks me 32 / them 2 (rate 0 vs 5), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Shere Khan - Khan Industries CEO 3.5, Sven - Leaping Reindeer 3.2
+T14 P0: inks Mulan - Martial Arts Master
+T14 P0: plays Wasabi - Called into Battle for 5
+T15 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T15 P1: plays Luisa Madrigal - Pushing Through for 1
+T15 P1: quests with Jafar - Royal Vizier (+1, now 11)
+T15 P1: quests with Rafiki - Mystical Fighter (+1, now 12)
+T15 P1: quests with Shere Khan - Khan Industries CEO (+1, now 13)
+T15 P1: quests with Sven - Leaping Reindeer (+1, now 14)
+T16 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 6), initiative them (-0.42), posture defend, safe questers 0/1, top threats: Shere Khan - Khan Industries CEO 2.5, Sven - Leaping Reindeer 2.2
+T16 P0:   Wasabi - Called into Battle: TWIN BLADES
+T16 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff]
+T16 P0:   Wasabi - Called into Battle: TWIN BLADES
+T16 P0: Wasabi - Called into Battle challenges Rafiki - Mystical Fighter: deals 4, takes 0
+T16 P0: Rafiki - Mystical Fighter is banished
+T16 P0: Shere Khan - Khan Industries CEO is banished
+T16 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P1: inks Luisa Madrigal - Confident Climber
+T17 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T17 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P1:   Wasabi - Called into Battle: TWIN BLADES
+T17 P1:   Wasabi - Called into Battle: TWIN BLADES
+T17 P1: Sven - Leaping Reindeer challenges Wasabi - Called into Battle: deals 5, takes 4
+T17 P1: Wasabi - Called into Battle is banished
+T17 P1: Sven - Leaping Reindeer is banished
+T17 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 15)
+T17 P1: quests with Luisa Madrigal - Pushing Through (+1, now 16)
+T17 P1: quests with Jafar - Royal Vizier (+1, now 17)
+T18 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 5), initiative them (-0.33), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Jafar - Royal Vizier 2.1
+T18 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T18 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T18 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T18 P0: plays Merlin's Shop and Smithy - Magical Market for 2
+T19 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 18)
+T19 P1: quests with Jafar - Royal Vizier (+1, now 19)
+T19 P1: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T19 P1: GAME OVER: P1 wins

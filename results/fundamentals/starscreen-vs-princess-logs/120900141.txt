@@ -1,0 +1,146 @@
+T0 P1: P1 mulligans 6
+T0 P0: P0 mulligans 1
+T1 P1: inks Mickey Mouse - Amber Champion
+T1 P1: plays Pluto - Friendly Pooch for 1
+T2 P0: inks Dumbo - Ninth Wonder of the Universe
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Nani - Stage Manager
+T3 P1: plays Grandmother Willow - Ancient Advisor for 2
+T3 P1: plays Thomas - Wide-Eyed Recruit for 0
+T4 P0: inks Benja - Guardian of the Dragon Gem
+T4 P0: plays Jafar - Royal Vizier for 2
+T5 P1: inks Mickey Mouse - Amber Champion
+T5 P1: quests with Pluto - Friendly Pooch (+1, now 1)
+T5 P1: plays Dale - Ready for His Shot for 3
+T5 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 2)
+T6 P0: inks Benja - Guardian of the Dragon Gem
+T6 P0: plays Demona - Imperious Spellcaster for 3
+T7 P1: inks Mickey Mouse - Amber Champion
+T7 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T7 P1: plays Elinor - Renowned Diplomat for 3
+T7 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 4)
+T7 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T8 P0: inks Hades - Looking for a Deal
+T8 P0: plays Shere Khan - Khan Industries CEO for 4
+T8 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T8 P0: sings Strength of a Raging Fire with Demona - Imperious Spellcaster
+T8 P0:     P0 picks Dale - Ready for His Shot (P1's) [damage]
+T8 P0: Dale - Ready for His Shot is banished
+T8 P0: Jafar - Royal Vizier challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T8 P0: Grandmother Willow - Ancient Advisor is banished
+T8 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T8 P0: Pluto - Friendly Pooch is banished
+T9 P1: inks Ursula - Deceiver
+T9 P1: plays Mike Wazowski - Heroic Climber for 2
+T9 P1:   P1 takes revealed Pocahontas - Peacekeeper
+T9 P1: plays Mike Wazowski - Heroic Climber for 2
+T9 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T9 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P0: inks Pepita - Watchful Alebrije
+T10 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P0: sings Strength of a Raging Fire with Shere Khan - Khan Industries CEO
+T10 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T10 P0: Elinor - Renowned Diplomat is banished
+T10 P0:     P0 picks Cheshire Cat - Inexplicable [discard_own]
+T10 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T10 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T10 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T10 P0: Demona - Scourge of the Wyvern Clan challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T10 P0: Mike Wazowski - Heroic Climber is banished
+T10 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P0: Jafar - Royal Vizier challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T10 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T10 P0: Rafiki - Mystical Fighter challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T10 P0: Mike Wazowski - Heroic Climber is banished
+T11 P1: inks Pocahontas - Peacekeeper
+T11 P1: plays Lionheart - Incumbent Mayor for 6
+T11 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T11 P1:     P1 picks Thomas - Wide-Eyed Recruit [buff]
+T11 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T12 P0: Demona - Imperious Spellcaster challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T12 P0: Demona - Imperious Spellcaster is banished
+T12 P0: Demona - Scourge of the Wyvern Clan challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T12 P0: Lionheart - Incumbent Mayor is banished
+T12 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P0: plays Can't Hold It Back Anymore for 4
+T12 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T12 P0:     P0 picks Thomas - Wide-Eyed Recruit (P1's) [debuff]
+T12 P0: Thomas - Wide-Eyed Recruit is banished
+T12 P0: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T12 P0: quests with Rafiki - Mystical Fighter (+1, now 2)
+T12 P0: quests with Jafar - Royal Vizier (+1, now 3)
+T13 P1: plays Lionheart - Incumbent Mayor for 6
+T13 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T13 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T14 P0: Demona - Scourge of the Wyvern Clan challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T14 P0: Jafar - Royal Vizier challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T14 P0: Jafar - Royal Vizier is banished
+T14 P0: Lionheart - Incumbent Mayor is banished
+T14 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P0: plays Mrs. Incredible - Super Stretchy for 5
+T14 P0: plays Toulouse - Rough and Tumble for 2
+T14 P0: quests with Shere Khan - Khan Industries CEO (+1, now 4)
+T14 P0: quests with Rafiki - Mystical Fighter (+1, now 5)
+T15 P1: plays Pocahontas - Guiding the Tribe for 2
+T15 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T15 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T15 P1:   P1 plays Pluto - Friendly Pooch for free
+T15 P1: plays Nani - Stage Manager for 3
+T15 P1:     P1 picks Mike Wazowski - Heroic Climber [look_take]
+T16 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T16 P0:     P0 chooses mode 2
+T16 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 7)
+T16 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 9)
+T16 P0: quests with Shere Khan - Khan Industries CEO (+1, now 10)
+T16 P0: quests with Toulouse - Rough and Tumble (+1, now 11)
+T16 P0: plays Junior Woodchuck Guidebook for 2
+T16 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T16 P0: Junior Woodchuck Guidebook is banished
+T16 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T16 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P0:     P0 picks Nani - Stage Manager (P1's) [debuff]
+T16 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T16 P0: Rafiki - Mystical Fighter challenges Nani - Stage Manager: deals 3, takes 3
+T16 P0: Rafiki - Mystical Fighter is banished
+T16 P0: Nani - Stage Manager is banished
+T16 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P1: plays Grandmother Willow - Ancient Advisor for 2
+T17 P1: plays Mike Wazowski - Heroic Climber for 1
+T17 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T17 P1:   P0 takes revealed Dumbo - Ninth Wonder of the Universe
+T17 P1: plays Pocahontas - Guiding the Tribe for 2
+T17 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T18 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T18 P0:     P0 chooses mode 2
+T18 P0: inks Dumbo - Ninth Wonder of the Universe
+T18 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 13)
+T18 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 15)
+T18 P0: plays Luisa Madrigal - Confident Climber for 5
+T18 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T18 P0: quests with Shere Khan - Khan Industries CEO (+1, now 17)
+T18 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P0: quests with Toulouse - Rough and Tumble (+1, now 18)
+T19 P1: quests with Pluto - Friendly Pooch (+1, now 7)
+T19 P1: plays Pocahontas - Guiding the Tribe for 1
+T19 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T19 P1: Pocahontas - Guiding the Tribe challenges Toulouse - Rough and Tumble: deals 2, takes 1
+T19 P1: Toulouse - Rough and Tumble is banished
+T19 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T19 P1:   P1 takes revealed Aurora - Holding Court
+T19 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T19 P1: plays Aurora - Holding Court for 1
+T19 P1: quests with Pocahontas - Guiding the Tribe (+1, now 9)
+T19 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T20 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T20 P0:     P0 chooses mode 2
+T20 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 20)
+T20 P0: GAME OVER: P0 wins

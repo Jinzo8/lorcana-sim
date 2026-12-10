@@ -1,0 +1,104 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Max Goof - Rebellious Teen
+T2 P1: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Max Goof - Rebellious Teen
+T3 P0: plays Strike a Good Match for 2
+T3 P0:     P0 picks Chernabog - Unnatural Force [discard_own]
+T3 P0:   discards Chernabog - Unnatural Force
+T4 P1: inks Mulan - Martial Arts Master
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Malicious, Mean, and Scary
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Circle of Life [look_take]
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 3)
+T7 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.45), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Strike a Good Match
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: quests with Cheshire Cat - Inexplicable (+1, now 4)
+T8 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T9 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 5), initiative them (-0.23), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 7.2, Cheshire Cat - Inexplicable 4.2
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: Ariel - Ethereal Voice challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T9 P0: Pepita - Watchful Alebrije is banished
+T9 P0: plays Akood et Emuti for 3
+T10 P1: inks Luisa Madrigal - Confident Climber
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T10 P1:   P0 puts Ariel - Ethereal Voice on the bottom of their deck
+T10 P1: quests with Mulan - Martial Arts Master (+2, now 8)
+T10 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T10 P1:     P1 picks Hades - Looking for a Deal [buff]
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 9)
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T11 P0:   [principles] clocks me 13 / them 2 (rate 1 vs 5), initiative them (-0.57), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 5.2, Hades - Looking for a Deal 3.5
+T11 P0: inks Prince Phillip - Vanquisher of Foes
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: plays Wasabi - Called into Battle for 5
+T12 P1: quests with Mulan - Martial Arts Master (+2, now 12)
+T12 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T12 P1:     P1 picks Wasabi - Called into Battle [buff]
+T12 P1: quests with Hades - Looking for a Deal (+1, now 13)
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 14)
+T12 P1: quests with Cheshire Cat - Inexplicable (+1, now 15)
+T13 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 7), initiative them (-0.35), posture defend, safe questers 1/2, top threats: Wasabi - Called into Battle 3.6, Mulan - Martial Arts Master 3.2
+T13 P0: inks Meilin Lee - Losing Control
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: Meilin Lee - Losing Control challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: Max Goof - Chart Topper challenges Mulan - Martial Arts Master: deals 4, takes 2
+T13 P0: Mulan - Martial Arts Master is banished
+T13 P0: plays To Wither a Flower for 4
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T13 P0: plays Akood et Emuti for 3
+T13 P0: plays Angel - Siren Singer for 0
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Wasabi - Called into Battle challenges Max Goof - Chart Topper: deals 4, takes 4
+T14 P1: Meilin Lee - Losing Control is banished
+T14 P1: Max Goof - Chart Topper is banished
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Cheshire Cat - Inexplicable challenges Angel - Siren Singer: deals 3, takes 2
+T14 P1: Angel - Siren Singer is banished
+T14 P1: quests with Hades - Looking for a Deal (+1, now 16)
+T15 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 5), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 3.6, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T15 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T15 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T15 P0:     P0 picks Lenny - Toy Binoculars [discard_own]
+T15 P0:   discards Lenny - Toy Binoculars, returns Wasabi - Called into Battle to hand
+T16 P1: inks Jebidiah Farnsworth - Cookie
+T16 P1: plays Wasabi - Called into Battle for 5
+T16 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 17)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 18)
+T16 P1: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T17 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 5), initiative them (-0.37), posture flip, safe questers 1/1, top threats: Wasabi - Called into Battle 3.6, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T17 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T17 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T17 P0:     P0 picks Circle of Life [discard_own]
+T17 P0:   discards Circle of Life, returns Wasabi - Called into Battle to hand
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T18 P1: inks Jebidiah Farnsworth - Cookie
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 20)
+T18 P1: GAME OVER: P1 wins

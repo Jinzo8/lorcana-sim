@@ -1,0 +1,109 @@
+T0 P1: P1 mulligans 1
+T0 P0: P0 mulligans 1
+T1 P1: inks Demona - Scourge of the Wyvern Clan
+T1 P1: plays Rafiki - Mystical Fighter for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Rafiki - Mystical Fighter 5.6
+T2 P0: inks Nani - Stage Manager
+T2 P0: plays Aurora - Holding Court for 1
+T3 P1: inks Jafar - Royal Vizier
+T3 P1: plays Jafar - Royal Vizier for 2
+T3 P1: quests with Rafiki - Mystical Fighter (+1, now 1)
+T4 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.37), posture defend, safe questers 0/1, top threats: Jafar - Royal Vizier 6.2, Rafiki - Mystical Fighter 5.6
+T4 P0: inks Aladdin - Doing His Part
+T4 P0: plays Pocahontas - Guiding the Tribe for 2
+T4 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P0:     P0 picks Aurora - Holding Court [play_free]
+T4 P0:   P0 plays Aurora - Holding Court for free
+T5 P1: inks Luisa Madrigal - Pushing Through
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1:     P1 picks Pocahontas - Guiding the Tribe (P0's) [debuff]
+T5 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P1: Rafiki - Mystical Fighter challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T5 P1: Pocahontas - Guiding the Tribe is banished
+T5 P1: Rafiki - Mystical Fighter is banished
+T5 P1: quests with Jafar - Royal Vizier (+1, now 2)
+T6 P0:   [principles] clocks me 8 / them 7 (rate 2 vs 2), initiative even (-0.14), posture defend, safe questers 0/2, top threats: Jafar - Royal Vizier 6.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T6 P0: inks Dale - Ready for His Shot
+T6 P0: plays Grandmother Willow - Ancient Advisor for 2
+T6 P0: plays Mickey Mouse - Best in Town for 0
+T7 P1: inks Hades - Looking for a Deal
+T7 P1: quests with Jafar - Royal Vizier (+1, now 3)
+T7 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T8 P0:   [principles] clocks me 4 / them 7 (rate 5 vs 2), initiative me (+0.24), posture race, safe questers 1/4, top threats: Jafar - Royal Vizier 5.2, Peter Pan's Shadow - Elusive Prankster 5.1
+T8 P0: inks Nani - Stage Manager
+T8 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T8 P0: quests with Aurora - Holding Court (+1, now 3)
+T8 P0:   Aurora - Holding Court: ROYAL WELCOME
+T8 P0: quests with Aurora - Holding Court (+1, now 4)
+T8 P0:   Aurora - Holding Court: ROYAL WELCOME
+T8 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T8 P0: plays Elinor - Renowned Diplomat for 1
+T8 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P0:     P0 picks Jafar - Royal Vizier (P1's) [debuff]
+T9 P1: inks Junior Woodchuck Guidebook
+T9 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T9 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T9 P1: Peter Pan's Shadow - Elusive Prankster challenges Aurora - Holding Court: deals 2, takes 1
+T9 P1: Aurora - Holding Court is banished
+T9 P1: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T10 P0:   [principles] clocks me 3 / them 4 (rate 5 vs 4), initiative even (-0.05), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 7.8, Jafar - Royal Vizier 4.2
+T10 P0: inks Thomas - Wide-Eyed Recruit
+T10 P0: quests with Aurora - Holding Court (+1, now 7)
+T10 P0:   Aurora - Holding Court: ROYAL WELCOME
+T10 P0: plays Nani - Stage Manager for 2
+T10 P0:     P0 picks Ursula - Deceiver [look_take]
+T10 P0: Elinor - Renowned Diplomat challenges Jafar - Royal Vizier: deals 3, takes 3
+T10 P0: Jafar - Royal Vizier is banished
+T10 P0: plays Ursula - Deceiver for 2
+T10 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T10 P0:     P0 picks Can't Hold It Back Anymore (P1's) [discard_from_opponent]
+T10 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 8)
+T10 P0: plays Mike Wazowski - Heroic Climber for 2
+T10 P0:   P0 takes revealed Pocahontas - Peacekeeper
+T10 P0:   P1 takes revealed Angel - Experiment 624
+T10 P0: quests with Mickey Mouse - Best in Town (+2, now 10)
+T10 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T11 P1: inks Angel - Experiment 624
+T11 P1: Peter Pan's Shadow - Elusive Prankster challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T11 P1: Mickey Mouse - Best in Town is banished
+T11 P1: plays Hades - Looking for a Deal for 5
+T11 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T11 P1:     P1 picks Nani - Stage Manager (P0's) [debuff]
+T11 P1:   P0 puts Nani - Stage Manager on the bottom of their deck
+T11 P1: plays Toulouse - Rough and Tumble for 2
+T11 P1: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T11 P1: Elinor - Renowned Diplomat is banished
+T12 P0:   [principles] clocks me 2 / them 3 (rate 4 vs 5), initiative even (-0.15), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T12 P0: inks Thomas - Wide-Eyed Recruit
+T12 P0: quests with Aurora - Holding Court (+1, now 12)
+T12 P0:   Aurora - Holding Court: ROYAL WELCOME
+T12 P0: plays Pluto - Friendly Pooch for 0
+T12 P0: plays Pocahontas - Peacekeeper for 4
+T12 P0:   Pocahontas - Peacekeeper: CALMING WORDS
+T12 P0: plays Finnick - Tiny Terror for 1
+T12 P0:   Finnick - Tiny Terror: YOU BETTER RUN
+T12 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [bounce]
+T12 P0:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T12 P0: quests with Mike Wazowski - Heroic Climber (+1, now 13)
+T12 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T12 P0:   P1 takes revealed Benja - Guardian of the Dragon Gem
+T12 P0: quests with Ursula - Deceiver (+1, now 14)
+T12 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 15)
+T13 P1: inks Benja - Guardian of the Dragon Gem
+T13 P1: plays Benja - Guardian of the Dragon Gem for 3
+T13 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T13 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P1:     P1 picks Pocahontas - Peacekeeper (P0's) [debuff]
+T13 P1: Hades - Looking for a Deal challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T13 P1: Grandmother Willow - Ancient Advisor is banished
+T13 P1: Toulouse - Rough and Tumble challenges Mike Wazowski - Heroic Climber: deals 1, takes 0
+T14 P0:   [principles] clocks me 1 / them 3 (rate 7 vs 7), initiative even (-0.02), posture race, safe questers 1/6, top threats: Demona - Scourge of the Wyvern Clan 3.9, Benja - Guardian of the Dragon Gem 3.1
+T14 P0: quests with Pocahontas - Peacekeeper (+2, now 17)
+T14 P0: quests with Aurora - Holding Court (+1, now 18)
+T14 P0:   Aurora - Holding Court: ROYAL WELCOME
+T14 P0: quests with Ursula - Deceiver (+1, now 19)
+T14 P0: quests with Mike Wazowski - Heroic Climber (+1, now 20)
+T14 P0: GAME OVER: P0 wins

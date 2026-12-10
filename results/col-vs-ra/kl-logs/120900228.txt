@@ -1,0 +1,100 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Lenny - Toy Binoculars
+T2 P1: inks Hades - Looking for a Deal
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Angel - Siren Singer
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Max Goof - Rebellious Teen
+T5 P0: plays Akood et Emuti for 3
+T6 P1: inks Medallion Weights
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 3)
+T7 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Tod - Clever Fox
+T7 P0: plays Akood et Emuti for 3
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T8 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T8 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T8 P1: quests with Cheshire Cat - Inexplicable (+1, now 6)
+T9 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 4), initiative them (-0.87), posture defend, safe questers 0/0, top threats: Cheshire Cat - Inexplicable 5.2, Peter Pan's Shadow - Elusive Prankster 5.1
+T9 P0: inks Angel - Siren Singer
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [shuffle_away]
+T9 P0:   shuffles Cheshire Cat - Inexplicable into P1's deck
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T10 P1: quests with Pepita - Watchful Alebrije (+1, now 8)
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T11 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 4), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 4.5, Peter Pan's Shadow - Elusive Prankster 4.1
+T11 P0: inks Prince Phillip - Vanquisher of Foes
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: plays Wasabi - Called into Battle for 5
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T12 P1: quests with Pepita - Watchful Alebrije (+1, now 11)
+T12 P1: quests with Hades - Looking for a Deal (+1, now 12)
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 13)
+T13 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 6), initiative them (-0.45), posture flip, safe questers 1/1, top threats: Wasabi - Called into Battle 5.6, Hades - Looking for a Deal 3.5
+T13 P0: inks Max Goof - Chart Topper
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower, returns Wasabi - Called into Battle to hand
+T13 P0: Max Goof - Chart Topper challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T14 P1: inks Luisa Madrigal - Confident Climber
+T14 P1: plays Wasabi - Called into Battle for 5
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 14)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 15)
+T14 P1: quests with Pepita - Watchful Alebrije (+1, now 16)
+T15 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 5), initiative even (-0.08), posture flip, safe questers 2/2, top threats: Wasabi - Called into Battle 3.6, Hades - Looking for a Deal 2.5
+T15 P0: inks Angel - Siren Singer
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0: Max Goof - Chart Topper challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T15 P0: Pepita - Watchful Alebrije is banished
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0: Milo Thatch - Getting His Hands Dirty challenges Hades - Looking for a Deal: deals 5, takes 3
+T15 P0: Hades - Looking for a Deal is banished
+T15 P0: plays Malicious, Mean, and Scary for 3
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1: Wasabi - Called into Battle challenges Milo Thatch - Getting His Hands Dirty: deals 4, takes 5
+T16 P1: Max Goof - Chart Topper is banished
+T16 P1: Milo Thatch - Getting His Hands Dirty is banished
+T16 P1: Wasabi - Called into Battle is banished
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 3), initiative them (-0.67), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 2.1, Peter Pan's Shadow - Elusive Prankster 2.1
+T17 P0: inks Strike a Good Match
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 18)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 19)
+T18 P1: plays Pepita - Watchful Alebrije for 2
+T19 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 3), initiative even (+0.01), posture flip, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 2.1, Peter Pan's Shadow - Elusive Prankster 2.1
+T19 P0: plays Meilin Lee - Losing Control for 3
+T19 P0:     P0 picks Circle of Life [look_take]
+T19 P0: sings Circle of Life with Prince Phillip - Vanquisher of Foes
+T19 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T19 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 20)
+T20 P1: GAME OVER: P1 wins

@@ -1,0 +1,157 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Pocahontas - Guiding the Tribe
+T1 P0: plays Pluto - Friendly Pooch for 1
+T2 P1: inks Pepita - Watchful Alebrije
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Nani - Stage Manager
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Pluto - Friendly Pooch [play_free]
+T3 P0:   P0 plays Pluto - Friendly Pooch for free
+T4 P1: inks Junior Woodchuck Guidebook
+T4 P1: plays Jafar - Royal Vizier for 2
+T5 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative even (+0.14), posture race, safe questers 0/3, top threats: Jafar - Royal Vizier 6.2, Rafiki - Mystical Fighter 5.6
+T5 P0: inks Ursula - Deceiver
+T5 P0: Pluto - Friendly Pooch: GOOD DOG
+T5 P0: plays Elinor - Renowned Diplomat for 3
+T5 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Demona - Imperious Spellcaster for 3
+T6 P1: Jafar - Royal Vizier challenges Pluto - Friendly Pooch: deals 3, takes 0
+T6 P1: Pluto - Friendly Pooch is banished
+T7 P0:   [principles] clocks me 6 / them 6 (rate 3 vs 3), initiative even (+0.00), posture race, safe questers 0/3, top threats: Demona - Imperious Spellcaster 6.4, Jafar - Royal Vizier 6.2
+T7 P0: inks Pocahontas - Guiding the Tribe
+T7 P0: plays Elinor - Renowned Diplomat for 4
+T7 P0: Elinor - Renowned Diplomat challenges Jafar - Royal Vizier: deals 3, takes 3
+T7 P0: Jafar - Royal Vizier is banished
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1: inks Benja - Guardian of the Dragon Gem
+T8 P1: plays Sven - Leaping Reindeer for 4
+T8 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P1: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T8 P1: Elinor - Renowned Diplomat is banished
+T8 P1: Rafiki - Mystical Fighter is banished
+T9 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative even (+0.10), posture race, safe questers 0/3, top threats: Demona - Imperious Spellcaster 6.4, Sven - Leaping Reindeer 6.2
+T9 P0: plays Mike Wazowski - Heroic Climber for 2
+T9 P0:   P0 takes revealed Lionheart - Incumbent Mayor
+T9 P0:   P1 takes revealed Rafiki - Mystical Fighter
+T9 P0: plays Pocahontas - Guiding the Tribe for 2
+T9 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1: inks Rafiki - Mystical Fighter
+T10 P1: plays Mrs. Incredible - Super Stretchy for 5
+T10 P1: quests with Sven - Leaping Reindeer (+1, now 1)
+T11 P0:   [principles] clocks me 4 / them 6 (rate 5 vs 3), initiative even (+0.05), posture race, safe questers 0/5, top threats: Mrs. Incredible - Super Stretchy 5.8, Demona - Imperious Spellcaster 5.4
+T11 P0: plays Pluto - Friendly Pooch for 1
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T12 P1:     P1 chooses mode 2
+T12 P1: inks Jafar - Royal Vizier
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T12 P1: Mike Wazowski - Heroic Climber is banished
+T12 P1: Mrs. Incredible - Super Stretchy challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T12 P1: Elinor - Renowned Diplomat is banished
+T12 P1: Sven - Leaping Reindeer challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T12 P1: Pocahontas - Guiding the Tribe is banished
+T12 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [discard_own]
+T12 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T12 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T12 P1: Demona - Scourge of the Wyvern Clan challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T12 P1: Pocahontas - Guiding the Tribe is banished
+T13 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 5), initiative them (-0.60), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Mrs. Incredible - Super Stretchy 5.8
+T13 P0: plays Nani - Stage Manager for 3
+T13 P0:     P0 picks Mickey Mouse - Best in Town [look_take]
+T13 P0: inks Aurora - Holding Court
+T13 P0: plays Mickey Mouse - Best in Town for 1
+T13 P0: plays Thomas - Wide-Eyed Recruit for 1
+T14 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T14 P1:     P1 chooses mode 2
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1:     P1 picks Mickey Mouse - Best in Town (P0's) [debuff]
+T14 P1:   P0 puts Mickey Mouse - Best in Town on the bottom of their deck
+T14 P1: sings Can't Hold It Back Anymore with Sven - Leaping Reindeer
+T14 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T14 P1:     P1 picks Nani - Stage Manager (P0's) [debuff]
+T14 P1: Nani - Stage Manager is banished
+T14 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 3)
+T14 P1: quests with Demona - Imperious Spellcaster (+1, now 4)
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T15 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 6), initiative them (-0.54), posture defend, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 7.8, Mrs. Incredible - Super Stretchy 4.8
+T15 P0: inks Mickey Mouse - Expedition Leader
+T15 P0: quests with Pluto - Friendly Pooch (+1, now 1)
+T15 P0: Pluto - Friendly Pooch: GOOD DOG
+T15 P0: plays Lionheart - Incumbent Mayor for 5
+T15 P0:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T15 P0:     P0 picks Thomas - Wide-Eyed Recruit [buff]
+T15 P0:     P0 picks Lionheart - Incumbent Mayor [buff]
+T15 P0: quests with Thomas - Wide-Eyed Recruit (+2, now 3)
+T16 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T16 P1:     P1 chooses mode 2
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T16 P1: Demona - Imperious Spellcaster challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T16 P1: Lionheart - Incumbent Mayor is banished
+T16 P1: Demona - Imperious Spellcaster is banished
+T16 P1: Sven - Leaping Reindeer challenges Thomas - Wide-Eyed Recruit: deals 5, takes 0
+T16 P1: Thomas - Wide-Eyed Recruit is banished
+T16 P1: Hades - Looking for a Deal challenges Pluto - Friendly Pooch: deals 3, takes 0
+T16 P1: Pluto - Friendly Pooch is banished
+T16 P1: Mrs. Incredible - Super Stretchy challenges Pluto - Friendly Pooch: deals 5, takes 0
+T16 P1: Pluto - Friendly Pooch is banished
+T16 P1: plays Junior Woodchuck Guidebook for 2
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T16 P1: Junior Woodchuck Guidebook is banished
+T16 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T17 P0:   [principles] clocks me 29 / them 3 (rate 0 vs 6), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Mrs. Incredible - Super Stretchy 4.8
+T17 P0: plays Dale - Ready for His Shot for 4
+T18 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T18 P1:     P1 chooses mode 2
+T18 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T18 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T18 P1: Mrs. Incredible - Super Stretchy challenges Dale - Ready for His Shot: deals 5, takes 4
+T18 P1: Dale - Ready for His Shot is banished
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T18 P1: quests with Hades - Looking for a Deal (+1, now 8)
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 10)
+T18 P1: quests with Sven - Leaping Reindeer (+1, now 11)
+T19 P0:   [principles] clocks me 29 / them 2 (rate 0 vs 8), initiative them (-0.90), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Demona - Scourge of the Wyvern Clan 5.8
+T19 P0: plays Grandmother Willow - Ancient Advisor for 2
+T19 P0: plays Mickey Mouse - Amber Champion for 3
+T19 P0: plays Finnick - Tiny Terror for 1
+T20 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T20 P1:     P1 chooses mode 2
+T20 P1: inks Rafiki - Mystical Fighter
+T20 P1: plays Shere Khan - Khan Industries CEO for 4
+T20 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T20 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T20 P1: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T20 P1: Mickey Mouse - Amber Champion is banished
+T20 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T20 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 13)
+T20 P1: quests with Hades - Looking for a Deal (+1, now 14)
+T20 P1: plays Rafiki - Mystical Fighter for 1
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 15)
+T20 P1: quests with Sven - Leaping Reindeer (+1, now 16)
+T20 P1: plays Strength of a Raging Fire for 3
+T20 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [damage]
+T20 P1: Grandmother Willow - Ancient Advisor is banished
+T21 P0:   [principles] clocks me 11 / them 1 (rate 1 vs 10), initiative them (-0.80), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T21 P0: plays Lionheart - Incumbent Mayor for 6
+T21 P0:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T21 P0:     P0 picks Finnick - Tiny Terror [buff]
+T21 P0:     P0 picks Lionheart - Incumbent Mayor [buff]
+T21 P0: quests with Finnick - Tiny Terror (+2, now 5)
+T22 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T22 P1:     P1 chooses mode 2
+T22 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 18)
+T22 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 20)
+T22 P1: GAME OVER: P1 wins

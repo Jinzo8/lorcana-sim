@@ -1,0 +1,241 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Angel - Siren Singer
+T4 P1: inks Hades - Looking for a Deal
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.78), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Meilin Lee - Losing Control
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Akood et Emuti [discard_own]
+T5 P0:   discards Akood et Emuti
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.46), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Angel - Siren Singer
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Be King Undisputed for 4
+T8 P1:   Be King Undisputed: effect
+T8 P1:     P0 picks Tod - Clever Fox [banish_own]
+T8 P1: Tod - Clever Fox is banished
+T8 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T9 P0:   [principles] clocks me 8 / them 7 (rate 2 vs 2), initiative them (-0.16), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T9 P0: inks Max Goof - Karaoke Star
+T9 P0: plays Akood et Emuti for 3
+T10 P1: inks Jebidiah Farnsworth - Cookie
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T11 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.40), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 9.6, Cheshire Cat - Inexplicable 5.2
+T11 P0: inks Max Goof - Rebellious Teen
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0: Ariel - Ethereal Voice challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T11 P0: Cheshire Cat - Inexplicable is banished
+T12 P1: inks Pepita - Watchful Alebrije
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Wasabi - Called into Battle challenges Ariel - Ethereal Voice: deals 4, takes 3
+T12 P1: Ariel - Ethereal Voice is banished
+T12 P1: plays Luisa Madrigal - Confident Climber for 5
+T12 P1: quests with Pepita - Watchful Alebrije (+1, now 4)
+T13 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.43), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 9.6, Luisa Madrigal - Confident Climber 5.9
+T13 P0: inks Max Goof - Chart Topper
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T13 P0:     P0 picks Max Goof - Chart Topper [discard_own]
+T13 P0:   discards Max Goof - Chart Topper, returns Wasabi - Called into Battle to hand
+T13 P0: sings Malicious, Mean, and Scary with Don Karnage - Debonair Pirate
+T14 P1: inks Dumbo - Ninth Wonder of the Universe
+T14 P1: plays Wasabi - Called into Battle for 5
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Pepita - Watchful Alebrije challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T14 P1: Don Karnage - Debonair Pirate is banished
+T14 P1: Pepita - Watchful Alebrije is banished
+T14 P1: quests with Luisa Madrigal - Confident Climber (+1, now 5)
+T15 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative them (-0.17), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 11.6, Luisa Madrigal - Confident Climber 6.9
+T15 P0: plays Malicious, Mean, and Scary for 3
+T15 P0: plays To Wither a Flower for 4
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0: Luisa Madrigal - Confident Climber is banished
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T16 P1: plays Mulan - Martial Arts Master for 4
+T16 P1:   Mulan - Martial Arts Master: Way of the Hero
+T16 P1:     P1 picks Wasabi - Called into Battle [buff]
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1: Wasabi - Called into Battle challenges Milo Thatch - Getting His Hands Dirty: deals 6, takes 5
+T16 P1: Milo Thatch - Getting His Hands Dirty is banished
+T16 P1: Wasabi - Called into Battle is banished
+T16 P1: plays Medallion Weights for 2
+T17 P0:   [principles] clocks me 29 / them 6 (rate 0 vs 2), initiative them (-0.56), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 11.2
+T17 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T17 P0:     P0 picks Mulan - Martial Arts Master (P1's) [bounce]
+T17 P0:     P0 picks Max Goof - Chart Topper [discard_own]
+T17 P0:   discards Max Goof - Chart Topper, returns Mulan - Martial Arts Master to hand
+T18 P1: plays Mulan - Martial Arts Master for 4
+T18 P1:   Mulan - Martial Arts Master: Way of the Hero
+T18 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T18 P1: plays Medallion Weights for 2
+T19 P0:   [principles] clocks me 5 / them 6 (rate 3 vs 2), initiative me (+0.22), posture race, safe questers 1/1, top threats: Mulan - Martial Arts Master 11.2
+T19 P0: plays Lenny - Toy Binoculars for 3
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 6)
+T20 P1: plays Wasabi - Called into Battle for 5
+T20 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Mulan - Martial Arts Master (+2 strength)
+T20 P1: quests with Mulan - Martial Arts Master (+2, now 7)
+T20 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T20 P1:     P1 picks Wasabi - Called into Battle [buff]
+T21 P0:   [principles] clocks me 4 / them 3 (rate 4 vs 4), initiative even (-0.04), posture defend, safe questers 1/2, top threats: Wasabi - Called into Battle 7.6, Mulan - Martial Arts Master 7.2
+T21 P0: sings Circle of Life with Milo Thatch - Getting His Hands Dirty, Lenny - Toy Binoculars
+T21 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T21 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T21 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T21 P0:     P0 picks Strike a Good Match [discard_own]
+T21 P0:   discards Strike a Good Match, returns Wasabi - Called into Battle to hand
+T22 P1: plays Wasabi - Called into Battle for 5
+T22 P1: plays Pepita - Watchful Alebrije for 2
+T22 P1: quests with Mulan - Martial Arts Master (+2, now 9)
+T22 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T22 P1:     P1 picks Wasabi - Called into Battle [buff]
+T23 P0:   [principles] clocks me 2 / them 2 (rate 7 vs 5), initiative even (+0.10), posture race, safe questers 2/3, top threats: Wasabi - Called into Battle 5.6, Mulan - Martial Arts Master 5.2
+T23 P0:   Wasabi - Called into Battle: TWIN BLADES
+T23 P0:   Wasabi - Called into Battle: TWIN BLADES
+T23 P0: Milo Thatch - Getting His Hands Dirty challenges Mulan - Martial Arts Master: deals 5, takes 2
+T23 P0: Mulan - Martial Arts Master is banished
+T23 P0: plays Meilin Lee - Losing Control for 3
+T23 P0:     P0 picks Circle of Life [look_take]
+T23 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T23 P0: plays Tod - Clever Fox for 3
+T23 P0:     P0 picks Ursula - Vanessa [discard_own]
+T23 P0:   discards Ursula - Vanessa
+T23 P0: quests with Lenny - Toy Binoculars (+1, now 10)
+T24 P1: plays Mulan - Elite Archer for 6
+T24 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1: Wasabi - Called into Battle challenges Lenny - Toy Binoculars: deals 4, takes 0
+T24 P1: Lenny - Toy Binoculars is banished
+T24 P1: Meilin Lee - Losing Control is banished
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1: Pepita - Watchful Alebrije challenges Milo Thatch - Getting His Hands Dirty: deals 4, takes 5
+T24 P1: Milo Thatch - Getting His Hands Dirty is banished
+T24 P1: Pepita - Watchful Alebrije is banished
+T25 P0:   [principles] clocks me 3 / them 3 (rate 4 vs 4), initiative even (-0.08), posture race, safe questers 1/2, top threats: Wasabi - Called into Battle 7.6, Mulan - Elite Archer 7.4
+T25 P0:   Wasabi - Called into Battle: TWIN BLADES
+T25 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T25 P0:   Wasabi - Called into Battle: TWIN BLADES
+T25 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T25 P0: Milo Thatch - Getting His Hands Dirty challenges Wasabi - Called into Battle: deals 5, takes 4
+T25 P0: Wasabi - Called into Battle is banished
+T25 P0: plays Don Karnage - Debonair Pirate for 6
+T25 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T25 P0: quests with Tod - Clever Fox (+1, now 11)
+T26 P1: plays Mulan - Martial Arts Master for 4
+T26 P1:   Mulan - Martial Arts Master: Way of the Hero
+T26 P1:     P1 picks Mulan - Elite Archer [buff]
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1:     P1 picks Tod - Clever Fox (P0's) [damage]
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [damage]
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1: Mulan - Elite Archer challenges Milo Thatch - Getting His Hands Dirty: deals 4, takes 5
+T26 P1: Milo Thatch - Getting His Hands Dirty is banished
+T26 P1: Tod - Clever Fox is banished
+T26 P1: Mulan - Elite Archer is banished
+T26 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T26 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T26 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T27 P0:   [principles] clocks me 4 / them 4 (rate 2 vs 3), initiative them (-0.19), posture race, safe questers 0/1, top threats: Mulan - Martial Arts Master 9.2, Peter Pan's Shadow - Elusive Prankster 5.1
+T27 P0: plays Meilin Lee - Losing Control for 3
+T27 P0:     P0 picks Strike a Good Match [look_take]
+T27 P0: sings Malicious, Mean, and Scary with Don Karnage - Debonair Pirate
+T27 P0: plays Strike a Good Match for 2
+T27 P0:     P0 picks Strike a Good Match [discard_own]
+T27 P0:   discards Strike a Good Match
+T27 P0: plays Ursula - Vanessa for 2
+T28 P1: Peter Pan's Shadow - Elusive Prankster challenges Don Karnage - Debonair Pirate: deals 2, takes 3
+T28 P1: Don Karnage - Debonair Pirate is banished
+T28 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T28 P1: plays Mulan - Martial Arts Master for 4
+T28 P1:   Mulan - Martial Arts Master: Way of the Hero
+T28 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T28 P1: quests with Mulan - Martial Arts Master (+2, now 11)
+T28 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T28 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T29 P0:   [principles] clocks me 4 / them 2 (rate 2 vs 4), initiative even (-0.08), posture flip, safe questers 2/2, top threats: Mulan - Martial Arts Master 5.2, Mulan - Martial Arts Master 5.2
+T29 P0: Meilin Lee - Losing Control challenges Mulan - Martial Arts Master: deals 2, takes 2
+T29 P0: Mulan - Martial Arts Master is banished
+T29 P0: plays Chernabog - Unnatural Force for 5
+T29 P0: quests with Ursula - Vanessa (+1, now 12)
+T29 P0: plays Strike a Good Match for 2
+T29 P0:     P0 picks Ursula - Vanessa [discard_own]
+T29 P0:   discards Ursula - Vanessa
+T30 P1: plays Hades - Looking for a Deal for 5
+T30 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T30 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T30 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T30 P1: Mulan - Martial Arts Master challenges Meilin Lee - Losing Control: deals 2, takes 2
+T30 P1: Meilin Lee - Losing Control is banished
+T31 P0:   [principles] clocks me 5 / them 3 (rate 1 vs 3), initiative them (-0.30), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 7.2, Hades - Looking for a Deal 4.5
+T31 P0: Ursula - Vanessa challenges Mulan - Martial Arts Master: deals 1, takes 2
+T31 P0: Mulan - Martial Arts Master is banished
+T31 P0: plays Ursula - Vanessa for 2
+T31 P0: plays Aladdin - Doing His Part for 2
+T31 P0:     P0 picks Medallion Weights (P1's) [debuff]
+T31 P0:   pays 1 to banish Medallion Weights
+T31 P0: Medallion Weights is banished
+T32 P1: plays Vincenzo Santorini - On the Run for 4
+T32 P1: Hades - Looking for a Deal challenges Ursula - Vanessa: deals 3, takes 1
+T32 P1: Ursula - Vanessa is banished
+T32 P1: plays Luisa Madrigal - Pushing Through for 1
+T32 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T33 P0:   [principles] clocks me 4 / them 2 (rate 2 vs 4), initiative them (-0.20), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 5.5, Hades - Looking for a Deal 3.5
+T33 P0: plays To Wither a Flower for 4
+T33 P0: Ursula - Vanessa challenges Hades - Looking for a Deal: deals 1, takes 3
+T33 P0: Hades - Looking for a Deal is banished
+T34 P1: Vincenzo Santorini - On the Run challenges Ursula - Vanessa: deals 4, takes 1
+T34 P1: Ursula - Vanessa is banished
+T34 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T34 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T34 P1:     P1 picks Aladdin - Doing His Part (P0's) [debuff]
+T34 P1: Luisa Madrigal - Pushing Through challenges Aladdin - Doing His Part: deals 2, takes 3
+T34 P1: Aladdin - Doing His Part is banished
+T34 P1: Luisa Madrigal - Pushing Through is banished
+T34 P1: moves Vincenzo Santorini - On the Run to Merlin's Shop and Smithy - Magical Market
+T34 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T35 P0:   [principles] clocks me 14 / them 3 (rate 0 vs 3), initiative them (-0.73), posture defend, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 7.5, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T35 P0: plays Ariel - Ethereal Voice for 4
+T36 P1: plays Be King Undisputed for 4
+T36 P1:   Be King Undisputed: effect
+T36 P1:     P0 picks Ariel - Ethereal Voice [banish_own]
+T36 P1: Ariel - Ethereal Voice is banished
+T36 P1: quests with Vincenzo Santorini - On the Run (+2, now 14)
+T36 P1: moves Isis Vanderchill - Ice Queen of St. Canard to Merlin's Shop and Smithy - Magical Market
+T36 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T36 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 16)
+T36 P1: plays Luisa Madrigal - Pushing Through for 1
+T37 P0:   [principles] clocks me 14 / them 1 (rate 0 vs 4), initiative them (-0.77), posture defend, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 3.5, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T37 P0: plays Angel - Siren Singer for 2
+T38 P1: quests with Vincenzo Santorini - On the Run (+2, now 18)
+T38 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 19)
+T38 P1: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T38 P1: GAME OVER: P1 wins

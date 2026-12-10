@@ -1,0 +1,150 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Pepita - Watchful Alebrije
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Hades - Looking for a Deal
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Prince Phillip - Vanquisher of Foes
+T5 P0: plays Akood et Emuti for 3
+T6 P1: inks Merlin's Shop and Smithy - Magical Market
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T6 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T7 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.00), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T7 P0: inks Ursula - Vanessa
+T7 P0: plays Malicious, Mean, and Scary for 3
+T7 P0: Ursula - Vanessa challenges Pepita - Watchful Alebrije: deals 1, takes 2
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T8 P1: Ursula - Vanessa is banished
+T8 P1: Pepita - Watchful Alebrije is banished
+T9 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.69), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 11.2
+T9 P0: inks Ursula - Vanessa
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T9 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Be King Undisputed for 4
+T10 P1:   Be King Undisputed: effect
+T10 P1:     P0 picks Chernabog - Unnatural Force [banish_own]
+T10 P1: Chernabog - Unnatural Force is banished
+T10 P1: quests with Pepita - Watchful Alebrije (+1, now 2)
+T11 P0:   [principles] clocks me 34 / them 12 (rate 0 vs 1), initiative them (-0.58), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0
+T11 P0: inks Ariel - Ethereal Voice
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T12 P1: inks Medallion Weights
+T12 P1: plays Wasabi - Called into Battle for 5
+T13 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.16), posture flip, safe questers 1/1, top threats: Wasabi - Called into Battle 11.6, Pepita - Watchful Alebrije 6.0
+T13 P0: inks Milo Thatch - Getting His Hands Dirty
+T13 P0: plays Don Karnage - Debonair Pirate for 6
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: quests with Don Karnage - Debonair Pirate (+2, now 2)
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Wasabi - Called into Battle challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Pepita - Watchful Alebrije challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T14 P1: Don Karnage - Debonair Pirate is banished
+T14 P1: Pepita - Watchful Alebrije is banished
+T15 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 4), initiative them (-0.37), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Wasabi - Called into Battle 9.6
+T15 P0: inks Max Goof - Rebellious Teen
+T15 P0: plays Circle of Life for 8
+T15 P0:     P0 picks Don Karnage - Debonair Pirate [play_from_discard]
+T15 P0:   P0 plays Don Karnage - Debonair Pirate from discard for free
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0: Wasabi - Called into Battle is banished
+T15 P0: Don Karnage - Debonair Pirate challenges Merlin's Shop and Smithy - Magical Market: deals 3, takes 0
+T16 P1: inks Luisa Madrigal - Pushing Through
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Don Karnage - Debonair Pirate: deals 5, takes 3
+T16 P1: Don Karnage - Debonair Pirate is banished
+T16 P1: plays Mulan - Martial Arts Master for 4
+T16 P1:   Mulan - Martial Arts Master: Way of the Hero
+T16 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T16 P1: plays Cheshire Cat - Inexplicable for 3
+T17 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 5), initiative them (-0.31), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Mulan - Martial Arts Master 9.2
+T17 P0: inks Max Goof - Rebellious Teen
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T17 P0: quests with Don Karnage - Debonair Pirate (+2, now 4)
+T18 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T18 P1: plays Jebidiah Farnsworth - Cookie for 2
+T18 P1: quests with Mulan - Martial Arts Master (+2, now 4)
+T18 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T18 P1:     P1 picks Cheshire Cat - Inexplicable [buff]
+T19 P0:   [principles] clocks me 3 / them 4 (rate 5 vs 4), initiative even (+0.00), posture race, safe questers 2/2, top threats: Mulan - Martial Arts Master 7.2, Dumbo - Ninth Wonder of the Universe 4.3
+T19 P0: Prince Phillip - Vanquisher of Foes challenges Mulan - Martial Arts Master: deals 6, takes 2
+T19 P0: Mulan - Martial Arts Master is banished
+T19 P0: plays Max Goof - Chart Topper for 6
+T19 P0: Don Karnage - Debonair Pirate challenges Merlin's Shop and Smithy - Magical Market: deals 3, takes 0
+T19 P0: Merlin's Shop and Smithy - Magical Market is banished
+T20 P1:     P1 picks Jebidiah Farnsworth - Cookie [exert_own]
+T20 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T20 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T20 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T20 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P1: plays Jebidiah Farnsworth - Cookie for 2
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T21 P0:   [principles] clocks me 3 / them 4 (rate 7 vs 3), initiative even (+0.09), posture race, safe questers 3/3, top threats: Dumbo - Ninth Wonder of the Universe 4.3, Cheshire Cat - Inexplicable 4.2
+T21 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T21 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [bounce]
+T21 P0:     P0 picks Circle of Life [discard_own]
+T21 P0:   discards Circle of Life, returns Dumbo - Ninth Wonder of the Universe to hand
+T21 P0: Max Goof - Chart Topper challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T21 P0: Cheshire Cat - Inexplicable is banished
+T21 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 7)
+T21 P0: quests with Don Karnage - Debonair Pirate (+2, now 9)
+T22 P1: plays Mulan - Elite Archer for 6
+T22 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1: Jebidiah Farnsworth - Cookie challenges Max Goof - Chart Topper: deals 3, takes 4
+T22 P1: Max Goof - Chart Topper is banished
+T22 P1: Jebidiah Farnsworth - Cookie is banished
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1: Jebidiah Farnsworth - Cookie challenges Prince Phillip - Vanquisher of Foes: deals 3, takes 6
+T22 P1: Jebidiah Farnsworth - Cookie is banished
+T23 P0:   [principles] clocks me 2 / them 4 (rate 8 vs 3), initiative me (+0.37), posture race, safe questers 2/3, top threats: Mulan - Elite Archer 5.4, Peter Pan's Shadow - Elusive Prankster 3.1
+T23 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 12)
+T23 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 15)
+T23 P0: quests with Don Karnage - Debonair Pirate (+2, now 17)
+T23 P0: plays Angel - Siren Singer for 2
+T24 P1: plays Wasabi - Called into Battle for 5
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [damage]
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1:     P1 picks Angel - Siren Singer (P0's) [damage]
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1: Mulan - Elite Archer challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T24 P1: Prince Phillip - Vanquisher of Foes is banished
+T24 P1: Angel - Siren Singer is banished
+T24 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T24 P1: plays Liquidator - Iced Over for 2
+T25 P0:   [principles] clocks me 1 / them 2 (rate 5 vs 5), initiative even (-0.06), posture race, safe questers 1/2, top threats: Wasabi - Called into Battle 3.6, Mulan - Elite Archer 3.4
+T25 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 20)
+T25 P0: GAME OVER: P0 wins

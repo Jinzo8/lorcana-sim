@@ -6,7 +6,7 @@ The Rust port plays the rules, every card and the bots CODY, MATT and MOOO move 
     tools/bot_league.py, tools/deck_league.py, tools/random_league.py (with --no-reveal), tools/bot_tournament.py
     tools/human_games.py (the replay half)
 
-A game goes to Rust only when both bots have a Rust port (CODY, MATT, MOOO) and the runner uses nothing the port
+A game goes to Rust only when both bots have a Rust port (CODY, MATT, MOOO, KRISTON-LITE) and the runner uses nothing the port
 lacks (Game.reveal_colors / lorcana/matchup.py). Anything else, such as ZACH, Optimus or Megatron, plays in Python
 as before. The Python engine is frozen as the reference: a rule or card change lands in both, with the parity
 checks passing.
@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUST = os.path.join(ROOT, "rust")
 # bots with a Rust port (lorcana/bots.py). Since 2026-12-10 the Rust bots play on the v5 human move model
 # (results/policy-v5), so their games differ from LORCANA_ENGINE=python's; "cody-v4" etc. are the Python ones.
-BOTS = ("cody", "matt", "mooo")
+BOTS = ("cody", "matt", "mooo", "kriston-lite")
 _warned = set()
 
 

@@ -1,0 +1,159 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0: inks Angel - Experiment 624
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Aurora - Holding Court
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0: inks Hades - Looking for a Deal
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T4 P1:   P0 takes revealed Cheshire Cat - Inexplicable
+T5 P0: inks Mrs. Incredible - Super Stretchy
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: inks Nani - Stage Manager
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Pocahontas - Guiding the Tribe for 1
+T6 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T6 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T6 P1:   P1 plays Pluto - Friendly Pooch for free
+T7 P0: inks Dumbo - Ninth Wonder of the Universe
+T7 P0: plays Sven - Leaping Reindeer for 4
+T7 P0: sings Strength of a Raging Fire with Benja - Guardian of the Dragon Gem
+T7 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [damage]
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T8 P1: inks Dale - Ready for His Shot
+T8 P1: plays Elinor - Renowned Diplomat for 3
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: plays Cheshire Cat - Inexplicable for 3
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T9 P0: sings Strength of a Raging Fire with Sven - Leaping Reindeer
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T9 P0: Elinor - Renowned Diplomat is banished
+T10 P1: plays Elinor - Renowned Diplomat for 3
+T10 P1: plays Thomas - Wide-Eyed Recruit for 1
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: quests with Sven - Leaping Reindeer (+1, now 1)
+T12 P1: plays Finnick - Tiny Terror for 0
+T12 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T12 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [bounce]
+T12 P1:   returns Benja - Guardian of the Dragon Gem to hand
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T12 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0: inks Mrs. Incredible - Super Stretchy
+T13 P0: plays Rafiki - Mystical Fighter for 1
+T13 P0: plays Benja - Guardian of the Dragon Gem for 3
+T13 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T14 P1: quests with Aurora - Holding Court (+1, now 1)
+T14 P1:   Aurora - Holding Court: ROYAL WELCOME
+T14 P1: quests with Pluto - Friendly Pooch (+1, now 2)
+T14 P1: plays Mike Wazowski - Heroic Climber for 1
+T14 P1:   P1 takes revealed Pluto - Friendly Pooch
+T14 P1: plays Pluto - Friendly Pooch for 1
+T14 P1: plays Mike Wazowski - Heroic Climber for 2
+T14 P1:   P1 takes revealed Aladdin - Doing His Part
+T14 P1:   P0 takes revealed Hades - Looking for a Deal
+T14 P1: inks Aladdin - Doing His Part
+T14 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T14 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 4)
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T14 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T14 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 6)
+T14 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T14 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T14 P1: quests with Finnick - Tiny Terror (+1, now 7)
+T14 P1: quests with Elinor - Renowned Diplomat (+1, now 8)
+T14 P1: plays Mickey Mouse - Best in Town for 1
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T15 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T15 P0: Aurora - Holding Court is banished
+T15 P0: Jafar - Royal Vizier challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T15 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T15 P0: Pluto - Friendly Pooch is banished
+T15 P0: plays Hades - Looking for a Deal for 5
+T15 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T15 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T15 P0: inks Toulouse - Rough and Tumble
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Finnick - Tiny Terror: deals 3, takes 1
+T15 P0: Finnick - Tiny Terror is banished
+T15 P0: Benja - Guardian of the Dragon Gem challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T16 P1: plays Nani - Stage Manager for 3
+T16 P1:     P1 picks Pocahontas - Guiding the Tribe [look_take]
+T16 P1: inks Pocahontas - Guiding the Tribe
+T16 P1: plays Finnick - Tiny Terror for 1
+T16 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T16 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [bounce]
+T16 P1:   returns Benja - Guardian of the Dragon Gem to hand
+T16 P1: quests with Mickey Mouse - Best in Town (+2, now 11)
+T16 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 12)
+T16 P1: quests with Mike Wazowski - Heroic Climber (+1, now 13)
+T16 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T16 P1:   P0 takes revealed Demona - Imperious Spellcaster
+T16 P1: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T16 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T16 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T16 P1: quests with Mike Wazowski - Heroic Climber (+1, now 15)
+T16 P1:   P1 takes revealed Mickey Mouse - Amber Champion
+T16 P1: quests with Pluto - Friendly Pooch (+1, now 16)
+T17 P0: Luisa Madrigal - Pushing Through challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T17 P0: Jafar - Royal Vizier challenges Thomas - Wide-Eyed Recruit: deals 3, takes 0
+T17 P0: Thomas - Wide-Eyed Recruit is banished
+T17 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T17 P0: Mike Wazowski - Heroic Climber is banished
+T17 P0: Cheshire Cat - Inexplicable challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T17 P0: Mike Wazowski - Heroic Climber is banished
+T17 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T17 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T17 P0: Pluto - Friendly Pooch is banished
+T17 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T17 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T17 P0: Hades - Looking for a Deal challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T17 P0: Mickey Mouse - Best in Town is banished
+T17 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T17 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P0: plays Rafiki - Mystical Fighter for 1
+T18 P1: inks Mickey Mouse - Amber Champion
+T18 P1: plays Grandmother Willow - Ancient Advisor for 2
+T18 P1: plays Mickey Mouse - Expedition Leader for 3
+T18 P1: plays Mickey Mouse - Best in Town for 1
+T18 P1: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T18 P1:   P1 takes revealed Dale - Ready for His Shot
+T18 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T18 P1: quests with Nani - Stage Manager (+1, now 18)
+T18 P1: quests with Finnick - Tiny Terror (+1, now 19)
+T19 P0: plays Shere Khan - Khan Industries CEO for 4
+T19 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T19 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T19 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Expedition Leader: deals 5, takes 2
+T19 P0: Mickey Mouse - Expedition Leader is banished
+T19 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T19 P0: plays Benja - Guardian of the Dragon Gem for 3
+T19 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T19 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T19 P0: Mike Wazowski - Heroic Climber is banished
+T19 P0: Cheshire Cat - Inexplicable challenges Finnick - Tiny Terror: deals 3, takes 1
+T19 P0: Finnick - Tiny Terror is banished
+T19 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T19 P0: Rafiki - Mystical Fighter challenges Nani - Stage Manager: deals 3, takes 3
+T19 P0: Rafiki - Mystical Fighter is banished
+T19 P0: Nani - Stage Manager is banished
+T19 P0: quests with Hades - Looking for a Deal (+1, now 2)
+T19 P0: quests with Rafiki - Mystical Fighter (+1, now 3)
+T19 P0: quests with Jafar - Royal Vizier (+1, now 4)
+T19 P0: quests with Luisa Madrigal - Pushing Through (+1, now 5)
+T19 P0: quests with Rafiki - Mystical Fighter (+1, now 6)
+T20 P1: quests with Mickey Mouse - Best in Town (+2, now 21)
+T20 P1: GAME OVER: P1 wins

@@ -1,0 +1,144 @@
+T0 P1: P1 mulligans 2
+T0 P0: P0 mulligans 0
+T1 P1: inks Thomas - Wide-Eyed Recruit
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0: inks Angel - Experiment 624
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Thomas - Wide-Eyed Recruit
+T3 P1: plays Mike Wazowski - Heroic Climber for 2
+T3 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T3 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0: inks Strength of a Raging Fire
+T4 P0: plays Demona - Imperious Spellcaster for 3
+T4 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T4 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T4 P0:     P0 picks Pepita - Watchful Alebrije [discard_own]
+T4 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T4 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T4 P0: Mickey Mouse - Best in Town is banished
+T5 P1: inks Mickey Mouse - Expedition Leader
+T5 P1: plays Grandmother Willow - Ancient Advisor for 2
+T5 P1: plays Pocahontas - Guiding the Tribe for 1
+T5 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P1:     P1 picks Aurora - Holding Court [play_free]
+T5 P1:   P1 plays Aurora - Holding Court for free
+T6 P0: inks Benja - Guardian of the Dragon Gem
+T6 P0: plays Jafar - Royal Vizier for 2
+T6 P0: plays Luisa Madrigal - Pushing Through for 1
+T7 P1: plays Elinor - Renowned Diplomat for 3
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P0: inks Strength of a Raging Fire
+T8 P0: plays Strength of a Raging Fire for 3
+T8 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T8 P0: Elinor - Renowned Diplomat is banished
+T9 P1: plays Elinor - Renowned Diplomat for 3
+T9 P1: inks Ursula - Deceiver
+T9 P1: quests with Aurora - Holding Court (+1, now 3)
+T9 P1:   Aurora - Holding Court: ROYAL WELCOME
+T9 P1: plays Mike Wazowski - Heroic Climber for 2
+T9 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T9 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T9 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T9 P1: quests with Pocahontas - Guiding the Tribe (+1, now 5)
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T10 P0: inks Pepita - Watchful Alebrije
+T10 P0: plays Sven - Leaping Reindeer for 4
+T10 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T10 P0: Mike Wazowski - Heroic Climber is banished
+T10 P0: Sven - Leaping Reindeer challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T10 P0: Pocahontas - Guiding the Tribe is banished
+T10 P0: Jafar - Royal Vizier challenges Aurora - Holding Court: deals 3, takes 1
+T10 P0: Aurora - Holding Court is banished
+T11 P1: inks Mickey Mouse - Amber Champion
+T11 P1: plays Mickey Mouse - Expedition Leader for 3
+T11 P1: plays Mickey Mouse - Best in Town for 1
+T11 P1: plays Thomas - Wide-Eyed Recruit for 1
+T11 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P0: inks Rafiki - Mystical Fighter
+T12 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T12 P0: Mickey Mouse - Best in Town is banished
+T12 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Expedition Leader: deals 5, takes 2
+T12 P0: Sven - Leaping Reindeer is banished
+T12 P0: Mickey Mouse - Expedition Leader is banished
+T12 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T12 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T12 P0: Grandmother Willow - Ancient Advisor is banished
+T12 P0:     P0 picks Pepita - Watchful Alebrije [discard_own]
+T12 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T12 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T12 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T12 P0: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T12 P0: Elinor - Renowned Diplomat is banished
+T12 P0: quests with Jafar - Royal Vizier (+1, now 1)
+T12 P0: Luisa Madrigal - Pushing Through challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T13 P1: inks Pocahontas - Peacekeeper
+T13 P1: plays Nani - Stage Manager for 3
+T13 P1:     P1 picks Pocahontas - Guiding the Tribe [look_take]
+T13 P1: plays Grandmother Willow - Ancient Advisor for 2
+T13 P1: plays Pocahontas - Guiding the Tribe for 1
+T13 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T13 P1: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T13 P1:   P1 takes revealed Pluto - Friendly Pooch
+T13 P1:   P0 takes revealed Jafar - Royal Vizier
+T14 P0: inks Hades - Looking for a Deal
+T14 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P0: plays Rafiki - Mystical Fighter for 1
+T14 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T14 P0: Rafiki - Mystical Fighter challenges Nani - Stage Manager: deals 3, takes 3
+T14 P0: Rafiki - Mystical Fighter is banished
+T14 P0: Nani - Stage Manager is banished
+T14 P0: Luisa Madrigal - Pushing Through challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T14 P0: Thomas - Wide-Eyed Recruit is banished
+T14 P0: Jafar - Royal Vizier challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T14 P0: Jafar - Royal Vizier is banished
+T14 P0: Pocahontas - Guiding the Tribe is banished
+T14 P0:     P0 picks Jafar - Royal Vizier [discard_own]
+T14 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T14 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T14 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T14 P0: Demona - Scourge of the Wyvern Clan challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T14 P0: Mike Wazowski - Heroic Climber is banished
+T15 P1: inks Lionheart - Incumbent Mayor
+T15 P1: plays Pluto - Friendly Pooch for 0
+T15 P1: plays Mickey Mouse - Expedition Leader for 4
+T16 P0: plays Hades - Looking for a Deal for 5
+T16 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T16 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T16 P0:   P1 puts Mickey Mouse - Expedition Leader on the bottom of their deck
+T16 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 3)
+T16 P0: quests with Demona - Imperious Spellcaster (+1, now 4)
+T16 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T16 P0: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T16 P0: quests with Rafiki - Mystical Fighter (+1, now 8)
+T17 P1: plays Pluto - Friendly Pooch for 0
+T17 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 8)
+T17 P1: plays Elinor - Renowned Diplomat for 4
+T17 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T18 P0: inks Benja - Guardian of the Dragon Gem
+T18 P0: Demona - Imperious Spellcaster challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T18 P0: Grandmother Willow - Ancient Advisor is banished
+T18 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 10)
+T18 P0: plays Cheshire Cat - Inexplicable for 3
+T18 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T18 P0: quests with Hades - Looking for a Deal (+1, now 13)
+T18 P0: quests with Rafiki - Mystical Fighter (+1, now 14)
+T18 P0: quests with Luisa Madrigal - Pushing Through (+1, now 15)
+T19 P1: quests with Pluto - Friendly Pooch (+1, now 9)
+T19 P1: plays Pocahontas - Guiding the Tribe for 2
+T19 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T19 P1: Elinor - Renowned Diplomat challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T19 P1: Luisa Madrigal - Pushing Through is banished
+T19 P1: quests with Pluto - Friendly Pooch (+1, now 10)
+T19 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T20 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T20 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 19)
+T20 P0: quests with Demona - Imperious Spellcaster (+1, now 20)
+T20 P0: GAME OVER: P0 wins

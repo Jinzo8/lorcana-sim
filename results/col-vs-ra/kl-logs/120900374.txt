@@ -1,0 +1,102 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Max Goof - Rebellious Teen
+T2 P1: inks Hades - Looking for a Deal
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Strike a Good Match for 2
+T3 P0:     P0 picks Chernabog - Unnatural Force [discard_own]
+T3 P0:   discards Chernabog - Unnatural Force
+T4 P1: inks Mulan - Martial Arts Master
+T4 P1: plays Medallion Weights for 2
+T5 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T5 P0: inks Prince Phillip - Vanquisher of Foes
+T5 P0: plays Meilin Lee - Losing Control for 3
+T6 P1: inks Liquidator - Iced Over
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.11), posture race, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Malicious, Mean, and Scary
+T7 P0: plays Akood et Emuti for 3
+T7 P0: plays Ursula - Vanessa for 0
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative even (-0.11), posture defend, safe questers 1/2, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Max Goof - Chart Topper
+T9 P0: quests with Ursula - Vanessa (+1, now 1)
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T10 P1:   P0 puts Meilin Lee - Losing Control on the bottom of their deck
+T10 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T10 P1: Mulan - Martial Arts Master challenges Ursula - Vanessa: deals 2, takes 1
+T10 P1: Ursula - Vanessa is banished
+T11 P0:   [principles] clocks me 32 / them 5 (rate 0 vs 4), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 11.2, Hades - Looking for a Deal 6.5
+T11 P0: inks Ursula - Vanessa
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T12 P1: inks Mulan - Martial Arts Master
+T12 P1: plays Mulan - Elite Archer for 6
+T12 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T13 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 6), initiative them (-0.40), posture flip, safe questers 1/1, top threats: Mulan - Elite Archer 9.4, Mulan - Martial Arts Master 9.2
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Mulan - Elite Archer (P1's) [bounce]
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower, returns Mulan - Elite Archer to hand
+T13 P0: quests with Don Karnage - Debonair Pirate (+2, now 3)
+T14 P1: inks Hades - Looking for a Deal
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0:   [principles] clocks me 4 / them 4 (rate 5 vs 6), initiative even (-0.11), posture race, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Mulan - Martial Arts Master 9.2
+T15 P0: sings Circle of Life with Milo Thatch - Getting His Hands Dirty, Don Karnage - Debonair Pirate
+T15 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T15 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T15 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T15 P0: plays Max Goof - Chart Topper for 6
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P0:   [principles] clocks me 2 / them 4 (rate 9 vs 6), initiative me (+0.18), posture race, safe questers 1/4, top threats: Demona - Scourge of the Wyvern Clan 5.8, Mulan - Martial Arts Master 5.2
+T17 P0: plays Don Karnage - Debonair Pirate for 6
+T17 P0: Mulan - Martial Arts Master is banished
+T17 P0: sings To Wither a Flower with Don Karnage - Debonair Pirate
+T17 P0: Cheshire Cat - Inexplicable is banished
+T17 P0: Hades - Looking for a Deal is banished
+T17 P0: quests with Max Goof - Chart Topper (+2, now 5)
+T17 P0:     P0 picks Strike a Good Match [song_from_discard]
+T17 P0:   plays Strike a Good Match from discard for free
+T17 P0:     P0 picks Lenny - Toy Binoculars [discard_own]
+T17 P0:   discards Lenny - Toy Binoculars
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 7)
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 10)
+T18 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T18 P1: Milo Thatch - Getting His Hands Dirty is banished
+T18 P1: Demona - Scourge of the Wyvern Clan is banished
+T18 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T18 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T18 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T19 P0:   [principles] clocks me 2 / them 13 (rate 8 vs 1), initiative me (+0.61), posture race, safe questers 3/4, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5
+T19 P0: quests with Max Goof - Chart Topper (+2, now 12)
+T19 P0:     P0 picks Akood et Emuti [song_from_discard]
+T19 P0:   plays Akood et Emuti from discard for free
+T19 P0: plays Max Goof - Chart Topper for 4
+T19 P0: plays Tod - Clever Fox for 3
+T19 P0:     P0 picks Strike a Good Match [discard_own]
+T19 P0:   discards Strike a Good Match
+T19 P0: sings Circle of Life with Don Karnage - Debonair Pirate, Chernabog - Unnatural Force
+T19 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T19 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T19 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [bounce]
+T19 P0:     P0 picks Strike a Good Match [discard_own]
+T19 P0:   discards Strike a Good Match, returns Isis Vanderchill - Ice Queen of St. Canard to hand
+T19 P0: quests with Don Karnage - Debonair Pirate (+2, now 14)
+T20 P1: plays Mulan - Elite Archer for 6
+T20 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T21 P0:   [principles] clocks me 1 / them 8 (rate 14 vs 2), initiative me (+0.70), posture race, safe questers 6/7, top threats: Mulan - Elite Archer 3.4
+T21 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 17)
+T21 P0: quests with Don Karnage - Debonair Pirate (+2, now 19)
+T21 P0: quests with Chernabog - Unnatural Force (+2, now 21)
+T21 P0: GAME OVER: P0 wins

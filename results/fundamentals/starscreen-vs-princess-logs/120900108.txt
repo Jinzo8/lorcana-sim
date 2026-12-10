@@ -1,0 +1,140 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 3
+T1 P0: inks Luisa Madrigal - Confident Climber
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Thomas - Wide-Eyed Recruit
+T2 P1: plays Pluto - Friendly Pooch for 1
+T3 P0: inks Dumbo - Ninth Wonder of the Universe
+T3 P0: plays Toulouse - Rough and Tumble for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Mickey Mouse - Amber Champion
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [debuff]
+T5 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P0: Rafiki - Mystical Fighter challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T5 P0: Toulouse - Rough and Tumble challenges Mike Wazowski - Heroic Climber: deals 1, takes 0
+T5 P0: Mike Wazowski - Heroic Climber is banished
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Mike Wazowski - Heroic Climber for 1
+T6 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T6 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T7 P0: inks Dumbo - Ninth Wonder of the Universe
+T7 P0: plays Sven - Leaping Reindeer for 4
+T8 P1: inks Aladdin - Doing His Part
+T8 P1: plays Pocahontas - Guiding the Tribe for 1
+T8 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T8 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T8 P1:   P1 plays Pluto - Friendly Pooch for free
+T8 P1: Pluto - Friendly Pooch: GOOD DOG
+T8 P1: plays Mickey Mouse - Amber Champion for 3
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T8 P1:   P1 takes revealed Aurora - Holding Court
+T8 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T9 P0: inks Demona - Imperious Spellcaster
+T9 P0: plays Sven - Leaping Reindeer for 4
+T9 P0: Sven - Leaping Reindeer challenges Pluto - Friendly Pooch: deals 5, takes 0
+T9 P0: Pluto - Friendly Pooch is banished
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T10 P1: inks Aurora - Holding Court
+T10 P1: plays Mike Wazowski - Heroic Climber for 1
+T10 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T10 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T10 P1: plays Mickey Mouse - Best in Town for 1
+T10 P1: plays Thomas - Wide-Eyed Recruit for 1
+T10 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T10 P1: Rafiki - Mystical Fighter is banished
+T11 P0: inks Jafar - Royal Vizier
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T11 P0: Mickey Mouse - Amber Champion is banished
+T11 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T11 P0: Mickey Mouse - Best in Town is banished
+T11 P0: Peter Pan's Shadow - Elusive Prankster challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T12 P1: inks Ursula - Deceiver
+T12 P1: plays Pocahontas - Peacekeeper for 5
+T12 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T12 P1: plays Aurora - Holding Court for 1
+T12 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T12 P1: Rafiki - Mystical Fighter is banished
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 2)
+T12 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T12 P1:   P0 takes revealed Mrs. Incredible - Super Stretchy
+T13 P0: inks Jafar - Royal Vizier
+T13 P0: plays Shere Khan - Khan Industries CEO for 4
+T13 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T13 P0: Demona - Scourge of the Wyvern Clan challenges Thomas - Wide-Eyed Recruit: deals 5, takes 0
+T13 P0: Thomas - Wide-Eyed Recruit is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0: plays Benja - Guardian of the Dragon Gem for 3
+T13 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T13 P0: Sven - Leaping Reindeer challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T13 P0: Sven - Leaping Reindeer is banished
+T13 P0: Pocahontas - Guiding the Tribe is banished
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T14 P1: inks Mickey Mouse - Expedition Leader
+T14 P1: plays Grandmother Willow - Ancient Advisor for 2
+T14 P1: plays Elinor - Renowned Diplomat for 3
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: plays Mrs. Incredible - Super Stretchy for 5
+T15 P0: plays Toulouse - Rough and Tumble for 2
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T15 P0: quests with Sven - Leaping Reindeer (+1, now 5)
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T15 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 8)
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 9)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 10)
+T16 P1: Elinor - Renowned Diplomat challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T16 P1: Benja - Guardian of the Dragon Gem is banished
+T16 P1: quests with Aurora - Holding Court (+1, now 3)
+T16 P1:   Aurora - Holding Court: ROYAL WELCOME
+T16 P1: plays Mickey Mouse - Amber Champion for 3
+T16 P1: quests with Pocahontas - Peacekeeper (+2, now 5)
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T17 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T17 P0:     P0 chooses mode 2
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T17 P0: Shere Khan - Khan Industries CEO challenges Aurora - Holding Court: deals 4, takes 1
+T17 P0: Aurora - Holding Court is banished
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0: Peter Pan's Shadow - Elusive Prankster challenges Elinor - Renowned Diplomat: deals 2, takes 3
+T17 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T17 P0: Elinor - Renowned Diplomat is banished
+T17 P0: plays Luisa Madrigal - Pushing Through for 1
+T17 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 14)
+T17 P0: quests with Toulouse - Rough and Tumble (+1, now 15)
+T17 P0: quests with Toulouse - Rough and Tumble (+1, now 16)
+T17 P0: plays Junior Woodchuck Guidebook for 2
+T17 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T17 P0: Junior Woodchuck Guidebook is banished
+T17 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T17 P0: quests with Sven - Leaping Reindeer (+1, now 17)
+T18 P1: quests with Pocahontas - Peacekeeper (+2, now 8)
+T18 P1: plays Pocahontas - Guiding the Tribe for 1
+T18 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T18 P1: plays Aladdin - Doing His Part for 2
+T18 P1: Mickey Mouse - Amber Champion challenges Toulouse - Rough and Tumble: deals 2, takes 1
+T18 P1: Toulouse - Rough and Tumble is banished
+T18 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T19 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T19 P0:     P0 chooses mode 2
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 19)
+T19 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 21)
+T19 P0: GAME OVER: P0 wins

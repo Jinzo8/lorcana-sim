@@ -1,0 +1,90 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Demona - Scourge of the Wyvern Clan
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Max Goof - Rebellious Teen
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Cheshire Cat - Inexplicable
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Strike a Good Match
+T5 P0: plays Malicious, Mean, and Scary for 3
+T5 P0: sings To Wither a Flower with Ursula - Vanessa
+T5 P0: Pepita - Watchful Alebrije is banished
+T6 P1: inks Demona - Scourge of the Wyvern Clan
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.11), posture race, safe questers 1/1, top threats: Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Ursula - Vanessa
+T7 P0: plays Akood et Emuti for 3
+T7 P0: plays Lenny - Toy Binoculars for 1
+T7 P0: quests with Ursula - Vanessa (+1, now 1)
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T9 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative them (-0.31), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Prince Phillip - Vanquisher of Foes
+T9 P0: plays Akood et Emuti for 3
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Lenny - Toy Binoculars (P0's) [debuff]
+T10 P1:   P0 puts Lenny - Toy Binoculars on the bottom of their deck
+T10 P1: quests with Mulan - Martial Arts Master (+2, now 2)
+T10 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T10 P1:     P1 picks Hades - Looking for a Deal [buff]
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T11 P0:   [principles] clocks me 12 / them 4 (rate 1 vs 4), initiative them (-0.63), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 9.2, Hades - Looking for a Deal 5.5
+T11 P0: inks Circle of Life
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: inks Cheshire Cat - Inexplicable
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Hades - Looking for a Deal challenges Ursula - Vanessa: deals 3, takes 1
+T12 P1: Ursula - Vanessa is banished
+T12 P1: quests with Mulan - Martial Arts Master (+2, now 5)
+T12 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T12 P1: Demona - Scourge of the Wyvern Clan challenges Max Goof - Chart Topper: deals 5, takes 4
+T12 P1: Max Goof - Chart Topper is banished
+T12 P1: quests with Cheshire Cat - Inexplicable (+1, now 6)
+T13 P0:   [principles] clocks me 32 / them 3 (rate 0 vs 6), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Mulan - Martial Arts Master 7.2
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: plays To Wither a Flower for 4
+T13 P0: Demona - Scourge of the Wyvern Clan is banished
+T14 P1: inks Luisa Madrigal - Confident Climber
+T14 P1: plays Mulan - Elite Archer for 6
+T14 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T14 P1: quests with Mulan - Martial Arts Master (+2, now 8)
+T14 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T14 P1:     P1 picks Mulan - Elite Archer [buff]
+T14 P1: quests with Cheshire Cat - Inexplicable (+1, now 9)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 10)
+T15 P0:   [principles] clocks me 32 / them 2 (rate 0 vs 6), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 5.4, Mulan - Martial Arts Master 5.2
+T15 P0: inks Tod - Clever Fox
+T15 P0: plays Circle of Life for 8
+T15 P0:     P0 picks Max Goof - Chart Topper [play_from_discard]
+T15 P0:   P0 plays Max Goof - Chart Topper from discard for free
+T16 P1: plays Hades - Looking for a Deal for 5
+T16 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T16 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T16 P1:   P0 puts Max Goof - Chart Topper on the bottom of their deck
+T16 P1: quests with Mulan - Martial Arts Master (+2, now 12)
+T16 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T16 P1:     P1 picks Mulan - Elite Archer [buff]
+T16 P1: quests with Mulan - Elite Archer (+2, now 14)
+T16 P1: quests with Cheshire Cat - Inexplicable (+1, now 15)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 16)
+T17 P0:   [principles] clocks me 32 / them 1 (rate 0 vs 7), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 3.4, Mulan - Martial Arts Master 3.2
+T17 P0: inks Tod - Clever Fox
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Cheshire Cat - Inexplicable is banished
+T17 P0: Hades - Looking for a Deal is banished
+T18 P1: quests with Mulan - Martial Arts Master (+2, now 18)
+T18 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T18 P1:     P1 picks Mulan - Elite Archer [buff]
+T18 P1: quests with Mulan - Elite Archer (+2, now 20)
+T18 P1: GAME OVER: P1 wins

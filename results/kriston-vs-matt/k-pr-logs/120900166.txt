@@ -1,0 +1,151 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Aurora - Holding Court
+T1 P0: plays Aurora - Holding Court for 1
+T2 P1: inks Luisa Madrigal - Pushing Through
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.10), posture race, safe questers 0/1, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Aladdin - Doing His Part
+T3 P0: plays Mike Wazowski - Heroic Climber for 2
+T3 P0:   P0 takes revealed Nani - Stage Manager
+T3 P0:   P1 takes revealed Hades - Looking for a Deal
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Rafiki - Mystical Fighter (+1, now 1)
+T5 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.00), posture race, safe questers 0/2, top threats: Pepita - Watchful Alebrije 6.0, Rafiki - Mystical Fighter 5.6
+T5 P0: inks Nani - Stage Manager
+T5 P0: plays Pluto - Friendly Pooch for 1
+T5 P0: plays Mickey Mouse - Best in Town for 1
+T5 P0: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T5 P0:   P0 takes revealed Elinor - Renowned Diplomat
+T5 P0:   P1 takes revealed Sven - Leaping Reindeer
+T6 P1: inks Junior Woodchuck Guidebook
+T6 P1: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T6 P1: Mike Wazowski - Heroic Climber is banished
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Mickey Mouse - Best in Town (P0's) [debuff]
+T6 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P1: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T7 P0:   [principles] clocks me 5 / them 6 (rate 4 vs 3), initiative even (-0.09), posture race, safe questers 0/3, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Mickey Mouse - Best in Town
+T7 P0: quests with Aurora - Holding Court (+1, now 2)
+T7 P0:   Aurora - Holding Court: ROYAL WELCOME
+T7 P0: plays Grandmother Willow - Ancient Advisor for 2
+T7 P0: plays Elinor - Renowned Diplomat for 2
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 5)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Pepita - Watchful Alebrije (P1's) [debuff]
+T8 P1: inks Rafiki - Mystical Fighter
+T8 P1: plays Hades - Looking for a Deal for 5
+T8 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T8 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T8 P1:   P0 puts Elinor - Renowned Diplomat on the bottom of their deck
+T8 P1: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T8 P1: Mickey Mouse - Best in Town is banished
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Pluto - Friendly Pooch: deals 2, takes 0
+T8 P1: Pluto - Friendly Pooch is banished
+T8 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P1: Rafiki - Mystical Fighter challenges Aurora - Holding Court: deals 3, takes 1
+T8 P1: Aurora - Holding Court is banished
+T9 P0:   [principles] clocks me 9 / them 5 (rate 1 vs 4), initiative them (-0.58), posture defend, safe questers 0/1, top threats: Hades - Looking for a Deal 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Mickey Mouse - Expedition Leader
+T9 P0: Grandmother Willow - Ancient Advisor challenges Rafiki - Mystical Fighter: deals 1, takes 0
+T9 P0: Rafiki - Mystical Fighter is banished
+T9 P0: plays Elinor - Renowned Diplomat for 3
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1: inks Strength of a Raging Fire
+T10 P1: plays Shere Khan - Khan Industries CEO for 4
+T10 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T10 P1:     P1 picks Hades - Looking for a Deal [buff]
+T10 P1: Peter Pan's Shadow - Elusive Prankster challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T10 P1: Grandmother Willow - Ancient Advisor is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: plays Toulouse - Rough and Tumble for 2
+T10 P1: sings Strength of a Raging Fire with Hades - Looking for a Deal
+T10 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [damage]
+T10 P1: Elinor - Renowned Diplomat is banished
+T10 P1: quests with Pepita - Watchful Alebrije (+1, now 2)
+T11 P0:   [principles] clocks me 24 / them 4 (rate 0 vs 5), initiative them (-0.87), posture defend, safe questers 0/0, top threats: Shere Khan - Khan Industries CEO 5.5, Hades - Looking for a Deal 5.5
+T11 P0: plays Elinor - Renowned Diplomat for 4
+T11 P0: inks Dale - Ready for His Shot
+T11 P0: plays Mike Wazowski - Heroic Climber for 2
+T11 P0:   P0 takes revealed Finnick - Tiny Terror
+T11 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T11 P0: plays Finnick - Tiny Terror for 1
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1: inks Dumbo - Ninth Wonder of the Universe
+T12 P1: plays Shere Khan - Khan Industries CEO for 4
+T12 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T12 P1:     P1 picks Hades - Looking for a Deal [buff]
+T12 P1: Hades - Looking for a Deal challenges Finnick - Tiny Terror: deals 3, takes 1
+T12 P1: Finnick - Tiny Terror is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: plays Sven - Leaping Reindeer for 4
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T12 P1: quests with Shere Khan - Khan Industries CEO (+1, now 4)
+T12 P1: quests with Toulouse - Rough and Tumble (+1, now 5)
+T12 P1: quests with Pepita - Watchful Alebrije (+1, now 6)
+T13 P0:   [principles] clocks me 6 / them 2 (rate 2 vs 7), initiative them (-0.47), posture defend, safe questers 0/2, top threats: Shere Khan - Khan Industries CEO 3.5, Shere Khan - Khan Industries CEO 3.5
+T13 P0: plays Thomas - Wide-Eyed Recruit for 1
+T13 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T14 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T14 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T14 P1: Sven - Leaping Reindeer challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T14 P1: Elinor - Renowned Diplomat is banished
+T14 P1: Sven - Leaping Reindeer is banished
+T14 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P1: plays Junior Woodchuck Guidebook for 2
+T14 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T14 P1: Junior Woodchuck Guidebook is banished
+T14 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T14 P1: quests with Pepita - Watchful Alebrije (+1, now 7)
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T14 P1: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T14 P1: quests with Shere Khan - Khan Industries CEO (+1, now 10)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 11)
+T14 P1: quests with Toulouse - Rough and Tumble (+1, now 12)
+T15 P0:   [principles] clocks me 6 / them 2 (rate 2 vs 7), initiative them (-0.53), posture defend, safe questers 0/2, top threats: Shere Khan - Khan Industries CEO 3.5, Shere Khan - Khan Industries CEO 3.5
+T15 P0: plays Nani - Stage Manager for 3
+T15 P0:     P0 picks Pocahontas - Guiding the Tribe [look_take]
+T15 P0: plays Pocahontas - Guiding the Tribe for 2
+T15 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T15 P0: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T15 P0:   P0 takes revealed Aurora - Holding Court
+T15 P0:   P1 takes revealed Demona - Scourge of the Wyvern Clan
+T15 P0: plays Aurora - Holding Court for 1
+T16 P1: inks Pepita - Watchful Alebrije
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P1: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T16 P1: Mike Wazowski - Heroic Climber is banished
+T16 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P1: Shere Khan - Khan Industries CEO challenges Aurora - Holding Court: deals 4, takes 1
+T16 P1: Aurora - Holding Court is banished
+T16 P1: Hades - Looking for a Deal challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T16 P1: Pocahontas - Guiding the Tribe is banished
+T16 P1: Pepita - Watchful Alebrije challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T16 P1: Thomas - Wide-Eyed Recruit is banished
+T16 P1: plays Can't Hold It Back Anymore for 4
+T16 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T16 P1:     P1 picks Nani - Stage Manager (P0's) [debuff]
+T16 P1: Nani - Stage Manager is banished
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 13)
+T16 P1: quests with Toulouse - Rough and Tumble (+1, now 14)
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 15)
+T17 P0:   [principles] clocks me 22 / them 1 (rate 0 vs 9), initiative them (-0.91), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Shere Khan - Khan Industries CEO 2.5
+T17 P0: inks Aladdin - Doing His Part
+T17 P0: plays Mickey Mouse - Expedition Leader for 4
+T17 P0: plays Pocahontas - Guiding the Tribe for 2
+T17 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T18 P1: quests with Pepita - Watchful Alebrije (+1, now 18)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 19)
+T18 P1: quests with Hades - Looking for a Deal (+1, now 20)
+T18 P1: GAME OVER: P1 wins

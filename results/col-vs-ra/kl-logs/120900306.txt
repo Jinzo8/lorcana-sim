@@ -1,0 +1,114 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Prince Phillip - Vanquisher of Foes
+T2 P1: inks Mulan - Elite Archer
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Lenny - Toy Binoculars
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Liquidator - Iced Over
+T4 P1: plays Jebidiah Farnsworth - Cookie for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative them (-0.20), posture flip, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6, Jebidiah Farnsworth - Cookie 1.1
+T5 P0: inks Max Goof - Rebellious Teen
+T5 P0: plays Malicious, Mean, and Scary for 3
+T5 P0: sings To Wither a Flower with Ursula - Vanessa
+T5 P0: Luisa Madrigal - Pushing Through is banished
+T5 P0: Jebidiah Farnsworth - Cookie is banished
+T6 P1: inks Liquidator - Iced Over
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (-0.11), posture flip, safe questers 1/1, top threats: Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Prince Phillip - Vanquisher of Foes
+T7 P0: quests with Ursula - Vanessa (+1, now 1)
+T8 P1: inks Cheshire Cat - Inexplicable
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T8 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T9 P0:   [principles] clocks me 12 / them 6 (rate 1 vs 3), initiative them (-0.54), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 11.5, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Tod - Clever Fox
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T9 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T9 P0:     P1 picks Luisa Madrigal - Pushing Through [play_from_discard]
+T9 P0:   P1 plays Luisa Madrigal - Pushing Through from discard for free
+T10 P1: inks Demona - Scourge of the Wyvern Clan
+T10 P1: plays Wasabi - Called into Battle for 5
+T11 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 4), initiative them (-0.19), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 11.6, Cheshire Cat - Inexplicable 6.2
+T11 P0: inks Tod - Clever Fox
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T12 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T12 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Wasabi - Called into Battle challenges Max Goof - Chart Topper: deals 4, takes 4
+T12 P1: Chernabog - Unnatural Force is banished
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Luisa Madrigal - Pushing Through challenges Max Goof - Chart Topper: deals 2, takes 4
+T12 P1: Max Goof - Chart Topper is banished
+T12 P1: Luisa Madrigal - Pushing Through is banished
+T12 P1:   Cheshire Cat - Inexplicable: IT'S LOADS OF FUN
+T12 P1:     P1 picks Wasabi - Called into Battle [heal]
+T12 P1:     P1 picks Ursula - Vanessa (P0's) [damage]
+T12 P1: Ursula - Vanessa is banished
+T12 P1: boosts Cheshire Cat - Inexplicable
+T12 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T13 P0:   [principles] clocks me 32 / them 4 (rate 0 vs 4), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 9.6, Cheshire Cat - Inexplicable 5.2
+T13 P0: inks Circle of Life
+T13 P0: plays Tod - Clever Fox for 3
+T13 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [discard_own]
+T13 P0:   discards Milo Thatch - Getting His Hands Dirty
+T14 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T14 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T14 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Wasabi - Called into Battle challenges Tod - Clever Fox: deals 4, takes 1
+T14 P1: Tod - Clever Fox is banished
+T14 P1: plays Luisa Madrigal - Pushing Through for 1
+T14 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T15 P0:   [principles] clocks me 32 / them 3 (rate 0 vs 6), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 7.6, Cheshire Cat - Inexplicable 4.2
+T15 P0: inks Prince Phillip - Vanquisher of Foes
+T15 P0: plays Akood et Emuti for 3
+T15 P0: plays Malicious, Mean, and Scary for 3
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T16 P1: quests with Wasabi - Called into Battle (+2, now 8)
+T16 P1: quests with Cheshire Cat - Inexplicable (+1, now 9)
+T16 P1: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T17 P0:   [principles] clocks me 32 / them 2 (rate 0 vs 7), initiative them (-0.81), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 5.6, Cheshire Cat - Inexplicable 3.2
+T17 P0: plays Strike a Good Match for 2
+T17 P0:     P0 picks Angel - Siren Singer [discard_own]
+T17 P0:   discards Angel - Siren Singer
+T17 P0: plays Malicious, Mean, and Scary for 3
+T17 P0: Wasabi - Called into Battle is banished
+T17 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T17 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P1: plays Mulan - Martial Arts Master for 4
+T18 P1:   Mulan - Martial Arts Master: Way of the Hero
+T18 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 11)
+T18 P1: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 13)
+T19 P0:   [principles] clocks me 32 / them 2 (rate 0 vs 5), initiative them (-0.73), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 5.2, Cheshire Cat - Inexplicable 3.2
+T19 P0: plays Angel - Siren Singer for 2
+T20 P1: plays Hades - Looking for a Deal for 5
+T20 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T20 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T20 P1:   P0 puts Angel - Siren Singer on the bottom of their deck
+T20 P1: quests with Mulan - Martial Arts Master (+2, now 15)
+T20 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T20 P1:     P1 picks Hades - Looking for a Deal [buff]
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 16)
+T20 P1: quests with Luisa Madrigal - Pushing Through (+1, now 17)
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 18)
+T21 P0:   [principles] clocks me 32 / them 1 (rate 0 vs 6), initiative them (-0.79), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 3.2, Hades - Looking for a Deal 2.5
+T21 P0: plays Ariel - Ethereal Voice for 4
+T22 P1: quests with Mulan - Martial Arts Master (+2, now 20)
+T22 P1: GAME OVER: P1 wins

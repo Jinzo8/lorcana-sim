@@ -1,0 +1,135 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Liquidator - Iced Over
+T2 P1: plays Liquidator - Iced Over for 1
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.86), posture race, safe questers 0/0, top threats: Liquidator - Iced Over 1.3
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Pepita - Watchful Alebrije
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative them (-0.27), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Liquidator - Iced Over 1.3
+T5 P0: inks Strike a Good Match
+T5 P0: plays Max Goof - Rebellious Teen for 3
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative them (-0.24), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Max Goof - Chart Topper
+T7 P0: shifts Max Goof - Chart Topper onto Max Goof - Rebellious Teen for 4
+T7 P0: Max Goof - Chart Topper challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T7 P0: Pepita - Watchful Alebrije is banished
+T8 P1: inks Mulan - Martial Arts Master
+T8 P1: Liquidator - Iced Over challenges Max Goof - Chart Topper: deals 4, takes 4
+T8 P1: Max Goof - Chart Topper is banished
+T8 P1: Liquidator - Iced Over is banished
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T9 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.38), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Prince Phillip - Vanquisher of Foes
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T9 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T11 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative even (-0.08), posture defend, safe questers 0/2, top threats: Dumbo - Ninth Wonder of the Universe 6.4, Cheshire Cat - Inexplicable 6.2
+T11 P0: inks Prince Phillip - Vanquisher of Foes
+T12 P1: inks Merlin's Shop and Smithy - Magical Market
+T12 P1: plays Mulan - Elite Archer for 6
+T12 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T12 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 3)
+T13 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 5), initiative them (-0.26), posture defend, safe questers 0/2, top threats: Mulan - Elite Archer 9.4, Dumbo - Ninth Wonder of the Universe 5.4
+T13 P0: inks Milo Thatch - Getting His Hands Dirty
+T13 P0: sings Circle of Life with Chernabog - Unnatural Force, Ursula - Vanessa
+T13 P0:     P0 picks Max Goof - Chart Topper [play_from_discard]
+T13 P0:   P0 plays Max Goof - Chart Topper from discard for free
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T14 P1:   P0 puts Max Goof - Chart Topper on the bottom of their deck
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T14 P1: Ursula - Vanessa is banished
+T14 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P1: quests with Mulan - Elite Archer (+2, now 6)
+T14 P1: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T15 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 6), initiative them (-0.48), posture defend, safe questers 0/1, top threats: Mulan - Elite Archer 5.4, Hades - Looking for a Deal 3.5
+T15 P0: plays Tod - Clever Fox for 3
+T15 P0:     P0 picks Angel - Siren Singer [discard_own]
+T15 P0:   discards Angel - Siren Singer
+T15 P0: plays Meilin Lee - Losing Control for 3
+T15 P0:     P0 picks Circle of Life [look_take]
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0: Chernabog - Unnatural Force challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T15 P0: Cheshire Cat - Inexplicable is banished
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:     P1 picks Tod - Clever Fox (P0's) [damage]
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:     P1 picks Meilin Lee - Losing Control (P0's) [damage]
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Mulan - Elite Archer challenges Chernabog - Unnatural Force: deals 2, takes 5
+T16 P1: Chernabog - Unnatural Force is banished
+T16 P1: Tod - Clever Fox is banished
+T16 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P1: inks Jebidiah Farnsworth - Cookie
+T16 P1: quests with Hades - Looking for a Deal (+1, now 9)
+T16 P1: plays Mulan - Elite Archer for 6
+T16 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T16 P1: quests with Pepita - Watchful Alebrije (+1, now 10)
+T17 P0:   [principles] clocks me 13 / them 2 (rate 1 vs 7), initiative them (-0.69), posture defend, safe questers 0/1, top threats: Mulan - Elite Archer 5.4, Mulan - Elite Archer 5.4
+T17 P0: inks Prince Phillip - Vanquisher of Foes
+T17 P0: plays Circle of Life for 8
+T17 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T17 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T17 P0:     P0 picks Mulan - Elite Archer (P1's) [shuffle_away]
+T17 P0:   shuffles Mulan - Elite Archer into P1's deck
+T17 P0:     P1 picks Cheshire Cat - Inexplicable [play_from_discard]
+T17 P0:   P1 plays Cheshire Cat - Inexplicable from discard for free
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0: Meilin Lee - Losing Control challenges Mulan - Elite Archer: deals 2, takes 2
+T17 P0: Meilin Lee - Losing Control is banished
+T17 P0: Mulan - Elite Archer is banished
+T18 P1: plays Mulan - Martial Arts Master for 4
+T18 P1:   Mulan - Martial Arts Master: Way of the Hero
+T18 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T18 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T18 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T18 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T18 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T18 P1: Chernabog - Unnatural Force is banished
+T18 P1: Pepita - Watchful Alebrije is banished
+T18 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 11)
+T18 P1: quests with Hades - Looking for a Deal (+1, now 12)
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T19 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 6), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 5.2, Hades - Looking for a Deal 3.5
+T19 P0: plays Meilin Lee - Losing Control for 3
+T20 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P1: quests with Mulan - Martial Arts Master (+2, now 16)
+T20 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T20 P1:     P1 picks Hades - Looking for a Deal [buff]
+T20 P1: quests with Hades - Looking for a Deal (+1, now 17)
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 18)
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T20 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T21 P0:   [principles] clocks me 13 / them 1 (rate 1 vs 7), initiative them (-0.65), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 3.2, Hades - Looking for a Deal 2.5
+T21 P0: plays Akood et Emuti for 3
+T21 P0: plays Tod - Clever Fox for 1
+T21 P0:     P0 picks Akood et Emuti [discard_own]
+T21 P0:   discards Akood et Emuti
+T21 P0: Meilin Lee - Losing Control challenges Mulan - Martial Arts Master: deals 2, takes 2
+T21 P0: plays To Wither a Flower for 4
+T21 P0: Mulan - Martial Arts Master is banished
+T22 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T22 P1: GAME OVER: P1 wins

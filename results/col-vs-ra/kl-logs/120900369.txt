@@ -1,0 +1,53 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 5
+T1 P1: inks Luisa Madrigal - Pushing Through
+T1 P1: plays Luisa Madrigal - Pushing Through for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T2 P0: inks Angel - Siren Singer
+T3 P1: inks Dumbo - Ninth Wonder of the Universe
+T3 P1: plays Pepita - Watchful Alebrije for 2
+T3 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.93), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T4 P0: inks Meilin Lee - Losing Control
+T5 P1: inks Merlin's Shop and Smithy - Magical Market
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T5 P1: quests with Pepita - Watchful Alebrije (+1, now 3)
+T6 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.90), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T6 P0: inks Meilin Lee - Losing Control
+T6 P0: plays Akood et Emuti for 3
+T7 P1: inks Cheshire Cat - Inexplicable
+T7 P1: plays Vincenzo Santorini - On the Run for 4
+T7 P1: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T7 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T7 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T8 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 5), initiative them (-0.90), posture defend, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 7.5, Peter Pan's Shadow - Elusive Prankster 4.1
+T8 P0: inks Strike a Good Match
+T8 P0: plays Akood et Emuti for 3
+T9 P1: inks Hades - Looking for a Deal
+T9 P1: plays Wasabi - Called into Battle for 5
+T9 P1: quests with Vincenzo Santorini - On the Run (+2, now 8)
+T9 P1: quests with Luisa Madrigal - Pushing Through (+1, now 9)
+T9 P1: quests with Pepita - Watchful Alebrije (+1, now 10)
+T9 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T10 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 7), initiative them (-0.91), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 5.6, Vincenzo Santorini - On the Run 5.5
+T10 P0: inks Ursula - Vanessa
+T10 P0: plays Chernabog - Unnatural Force for 5
+T10 P0:     P0 picks Wasabi - Called into Battle (P1's) [shuffle_away]
+T10 P0:   shuffles Wasabi - Called into Battle into P1's deck
+T11 P1: plays Be King Undisputed for 4
+T11 P1:   Be King Undisputed: effect
+T11 P1:     P0 picks Chernabog - Unnatural Force [banish_own]
+T11 P1: Chernabog - Unnatural Force is banished
+T11 P1: quests with Vincenzo Santorini - On the Run (+2, now 13)
+T11 P1: quests with Luisa Madrigal - Pushing Through (+1, now 14)
+T11 P1: quests with Pepita - Watchful Alebrije (+1, now 15)
+T11 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T12 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 5), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 3.5, Peter Pan's Shadow - Elusive Prankster 2.1
+T12 P0: inks Max Goof - Chart Topper
+T12 P0: plays Max Goof - Chart Topper for 6
+T13 P1: quests with Vincenzo Santorini - On the Run (+2, now 18)
+T13 P1: quests with Luisa Madrigal - Pushing Through (+1, now 19)
+T13 P1: quests with Pepita - Watchful Alebrije (+1, now 20)
+T13 P1: GAME OVER: P1 wins

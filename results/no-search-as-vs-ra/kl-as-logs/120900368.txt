@@ -1,0 +1,130 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Luisa Madrigal - Confident Climber
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Liquidator - Iced Over
+T3 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.83), posture race, safe questers 1/1, top threats: none
+T3 P0: inks Rafiki - Mystical Fighter
+T3 P0: plays Toulouse - Rough and Tumble for 2
+T3 P0: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.16), posture race, safe questers 0/2, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Jafar - Royal Vizier
+T5 P0: plays Cheshire Cat - Inexplicable for 3
+T6 P1: inks Luisa Madrigal - Pushing Through
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative even (+0.08), posture race, safe questers 0/3, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Junior Woodchuck Guidebook
+T7 P0: plays Can't Hold It Back Anymore for 4
+T7 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T7 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [debuff]
+T7 P0: Cheshire Cat - Inexplicable challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T7 P0: Luisa Madrigal - Pushing Through challenges Cheshire Cat - Inexplicable: deals 2, takes 3
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T7 P0: Cheshire Cat - Inexplicable is banished
+T8 P1: inks Luisa Madrigal - Pushing Through
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Toulouse - Rough and Tumble (P0's) [debuff]
+T8 P1: Pepita - Watchful Alebrije challenges Toulouse - Rough and Tumble: deals 4, takes 1
+T8 P1: Toulouse - Rough and Tumble is banished
+T9 P0:   [principles] clocks me 12 / them 8 (rate 1 vs 2), initiative them (-0.38), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Pepita - Watchful Alebrije 6.0
+T9 P0: inks Demona - Scourge of the Wyvern Clan
+T9 P0: plays Toulouse - Rough and Tumble for 2
+T9 P0:   Cheshire Cat - Inexplicable: IT'S LOADS OF FUN
+T9 P0:     P0 picks Cheshire Cat - Inexplicable [heal]
+T9 P0:     P0 picks Pepita - Watchful Alebrije (P1's) [damage]
+T9 P0: Pepita - Watchful Alebrije is banished
+T9 P0: boosts Cheshire Cat - Inexplicable
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Wasabi - Called into Battle for 5
+T11 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative them (-0.24), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 11.6, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T11 P0: inks Pepita - Watchful Alebrije
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: inks Merlin's Shop and Smithy - Magical Market
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Wasabi - Called into Battle challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T12 P1: Cheshire Cat - Inexplicable is banished
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Toulouse - Rough and Tumble: deals 4, takes 1
+T12 P1: Toulouse - Rough and Tumble is banished
+T13 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 5), initiative them (-0.45), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Wasabi - Called into Battle 9.6
+T13 P0: inks Luisa Madrigal - Pushing Through
+T13 P0: plays Benja - Guardian of the Dragon Gem for 3
+T13 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T13 P0: plays Shere Khan - Khan Industries CEO for 4
+T13 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T13 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T14 P1: inks Hades - Looking for a Deal
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Wasabi - Called into Battle challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T14 P1: Demona - Scourge of the Wyvern Clan is banished
+T14 P1: Benja - Guardian of the Dragon Gem is banished
+T14 P1: Wasabi - Called into Battle is banished
+T14 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Shere Khan - Khan Industries CEO: deals 5, takes 4
+T14 P1: Shere Khan - Khan Industries CEO is banished
+T14 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T14 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T14 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 1)
+T15 P0:   [principles] clocks me 32 / them 4 (rate 0 vs 5), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 9.8, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T15 P0: plays Luisa Madrigal - Confident Climber for 5
+T16 P1: plays Mulan - Elite Archer for 6
+T16 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T16 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 3)
+T16 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 4)
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T17 P0:   [principles] clocks me 12 / them 2 (rate 1 vs 7), initiative them (-0.54), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Mulan - Elite Archer 5.4
+T17 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T17 P0: plays Toulouse - Rough and Tumble for 2
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0: Luisa Madrigal - Confident Climber challenges Demona - Scourge of the Wyvern Clan: deals 6, takes 5
+T17 P0: Luisa Madrigal - Confident Climber is banished
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T18 P1: plays Vincenzo Santorini - On the Run for 4
+T18 P1: quests with Mulan - Elite Archer (+2, now 8)
+T18 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 9)
+T18 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 10)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T19 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 7), initiative them (-0.51), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 5.5, Mulan - Elite Archer 5.4
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0: Dumbo - Ninth Wonder of the Universe challenges Peter Pan's Shadow - Elusive Prankster: deals 3, takes 2
+T19 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T19 P0: plays Strength of a Raging Fire for 3
+T19 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [damage]
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0: Vincenzo Santorini - On the Run is banished
+T20 P1: plays Cheshire Cat - Inexplicable for 3
+T20 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T20 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 12)
+T20 P1: quests with Mulan - Elite Archer (+2, now 14)
+T20 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 15)
+T21 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 6), initiative them (-0.56), posture defend, safe questers 0/2, top threats: Mulan - Elite Archer 3.4, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T21 P0: plays Benja - Guardian of the Dragon Gem for 3
+T21 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T21 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T21 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T21 P0: plays Angel - Experiment 624 for 4
+T22 P1: quests with Mulan - Elite Archer (+2, now 17)
+T22 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 18)
+T22 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 19)
+T22 P1: quests with Cheshire Cat - Inexplicable (+1, now 20)
+T22 P1: GAME OVER: P1 wins

@@ -1,0 +1,107 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Luisa Madrigal - Confident Climber
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Mulan - Elite Archer
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Angel - Siren Singer
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Akood et Emuti [discard_own]
+T5 P0:   discards Akood et Emuti
+T6 P1: inks Liquidator - Iced Over
+T6 P1: plays Medallion Weights for 2
+T7 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.23), posture race, safe questers 0/2, top threats: Pepita - Watchful Alebrije 6.0
+T7 P0: inks Max Goof - Chart Topper
+T8 P1: inks Cheshire Cat - Inexplicable
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T8 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T8 P1: Ursula - Vanessa is banished
+T9 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.44), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Pepita - Watchful Alebrije 6.0
+T9 P0: inks Strike a Good Match
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [shuffle_away]
+T9 P0:   shuffles Isis Vanderchill - Ice Queen of St. Canard into P1's deck
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Wasabi - Called into Battle for 5
+T11 P0:   [principles] clocks me 6 / them 6 (rate 3 vs 3), initiative even (-0.02), posture race, safe questers 0/2, top threats: Wasabi - Called into Battle 11.6, Pepita - Watchful Alebrije 6.0
+T11 P0: inks Tod - Clever Fox
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0: sings To Wither a Flower with Chernabog - Unnatural Force
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0: Pepita - Watchful Alebrije is banished
+T12 P1: inks Dumbo - Ninth Wonder of the Universe
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Wasabi - Called into Battle challenges Tod - Clever Fox: deals 4, takes 1
+T12 P1: Tod - Clever Fox is banished
+T13 P0:   [principles] clocks me 5 / them 5 (rate 4 vs 4), initiative even (-0.04), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 11.8, Wasabi - Called into Battle 11.6
+T13 P0: inks Meilin Lee - Losing Control
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: Don Karnage - Debonair Pirate challenges Wasabi - Called into Battle: deals 3, takes 4
+T13 P0: Don Karnage - Debonair Pirate is banished
+T13 P0: Wasabi - Called into Battle is banished
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 2)
+T14 P1: inks Luisa Madrigal - Confident Climber
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0:   [principles] clocks me 4 / them 8 (rate 5 vs 2), initiative me (+0.27), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8
+T15 P0: plays Chernabog - Unnatural Force for 5
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T15 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T15 P0:     P1 picks Wasabi - Called into Battle [play_from_discard]
+T15 P0:   P1 plays Wasabi - Called into Battle from discard for free
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 5)
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 7)
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1: Wasabi - Called into Battle challenges Chernabog - Unnatural Force: deals 4, takes 5
+T16 P1: Chernabog - Unnatural Force is banished
+T16 P1: Chernabog - Unnatural Force is banished
+T16 P1: Wasabi - Called into Battle is banished
+T17 P0:   [principles] clocks me 4 / them 8 (rate 3 vs 2), initiative even (+0.03), posture race, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8
+T17 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T17 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T17 P0:     P0 picks Max Goof - Rebellious Teen [discard_own]
+T17 P0:   discards Max Goof - Rebellious Teen, returns Demona - Scourge of the Wyvern Clan to hand
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 10)
+T18 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T18 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T19 P0:   [principles] clocks me 2 / them 8 (rate 6 vs 2), initiative me (+0.31), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8
+T19 P0: plays Meilin Lee - Losing Control for 3
+T19 P0:     P0 picks Circle of Life [look_take]
+T19 P0: plays Max Goof - Rebellious Teen for 3
+T19 P0:     P0 picks Akood et Emuti [return_song]
+T19 P0:   pays 1 to return Akood et Emuti
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 13)
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 16)
+T20 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T20 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T20 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T20 P1: Milo Thatch - Getting His Hands Dirty is banished
+T21 P0:   [principles] clocks me 1 / them 5 (rate 5 vs 4), initiative even (+0.07), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T21 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 19)
+T21 P0: quests with Meilin Lee - Losing Control (+1, now 20)
+T21 P0: GAME OVER: P0 wins

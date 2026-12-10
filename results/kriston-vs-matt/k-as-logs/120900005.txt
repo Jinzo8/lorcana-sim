@@ -1,0 +1,151 @@
+T0 P1: P1 mulligans 2
+T0 P0: P0 mulligans 0
+T1 P1: inks Mickey Mouse - Amber Champion
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6
+T2 P0: inks Luisa Madrigal - Pushing Through
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Aurora - Holding Court
+T3 P1: plays Grandmother Willow - Ancient Advisor for 2
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.51), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6, Grandmother Willow - Ancient Advisor 5.9
+T4 P0: inks Jafar - Royal Vizier
+T4 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T4 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T4 P0: plays Toulouse - Rough and Tumble for 2
+T4 P0: plays Luisa Madrigal - Pushing Through for 1
+T5 P1: inks Pocahontas - Guiding the Tribe
+T5 P1: plays Dale - Ready for His Shot for 3
+T5 P1: Grandmother Willow - Ancient Advisor challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T5 P1: Rafiki - Mystical Fighter is banished
+T5 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T6 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.44), posture defend, safe questers 0/2, top threats: Dale - Ready for His Shot 7.5, Mickey Mouse - Best in Town 7.2
+T6 P0: inks Angel - Experiment 624
+T6 P0: plays Shere Khan - Khan Industries CEO for 4
+T6 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T6 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T6 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 2
+T6 P0: Grandmother Willow - Ancient Advisor is banished
+T6 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T6 P0: Toulouse - Rough and Tumble challenges Mickey Mouse - Best in Town: deals 1, takes 4
+T6 P0: Toulouse - Rough and Tumble is banished
+T6 P0: Mickey Mouse - Best in Town is banished
+T7 P1: inks Pocahontas - Guiding the Tribe
+T7 P1: plays Elinor - Renowned Diplomat for 4
+T7 P1: plays Mike Wazowski - Heroic Climber for 2
+T7 P1:   P1 takes revealed Aurora - Holding Court
+T7 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T7 P1: Dale - Ready for His Shot challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T7 P1: Luisa Madrigal - Pushing Through is banished
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.56), posture defend, safe questers 0/1, top threats: Dale - Ready for His Shot 9.5, Elinor - Renowned Diplomat 5.5
+T8 P0: inks Demona - Scourge of the Wyvern Clan
+T8 P0: plays Hades - Looking for a Deal for 5
+T8 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T8 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T8 P0:   P1 puts Dale - Ready for His Shot on the bottom of their deck
+T9 P1: inks Aurora - Holding Court
+T9 P1: plays Pocahontas - Guiding the Tribe for 2
+T9 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T9 P1:     P1 picks Aurora - Holding Court [play_free]
+T9 P1:   P1 plays Aurora - Holding Court for free
+T9 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T9 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T9 P1: quests with Elinor - Renowned Diplomat (+1, now 6)
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.22), posture defend, safe questers 1/2, top threats: Elinor - Renowned Diplomat 5.4, Pocahontas - Guiding the Tribe 5.0
+T10 P0: inks Luisa Madrigal - Confident Climber
+T10 P0: plays Shere Khan - Khan Industries CEO for 4
+T10 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T10 P0:     P0 picks Hades - Looking for a Deal [buff]
+T10 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T10 P0: Mike Wazowski - Heroic Climber is banished
+T10 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P0: Hades - Looking for a Deal challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T10 P0: Pocahontas - Guiding the Tribe is banished
+T10 P0: plays Jafar - Royal Vizier for 2
+T11 P1: quests with Aurora - Holding Court (+1, now 7)
+T11 P1:   Aurora - Holding Court: ROYAL WELCOME
+T11 P1: plays Dale - Ready for His Shot for 4
+T11 P1: Elinor - Renowned Diplomat challenges Hades - Looking for a Deal: deals 4, takes 3
+T11 P1: Hades - Looking for a Deal is banished
+T11 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 4), initiative even (-0.04), posture defend, safe questers 1/3, top threats: Dale - Ready for His Shot 7.5, Elinor - Renowned Diplomat 4.5
+T12 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P0: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T12 P0: Shere Khan - Khan Industries CEO is banished
+T12 P0: Dale - Ready for His Shot is banished
+T12 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P0: Jafar - Royal Vizier challenges Aurora - Holding Court: deals 3, takes 1
+T12 P0: Aurora - Holding Court is banished
+T12 P0: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T12 P0: Shere Khan - Khan Industries CEO is banished
+T12 P0: Elinor - Renowned Diplomat is banished
+T13 P1: inks Finnick - Tiny Terror
+T13 P1: plays Mickey Mouse - Best in Town for 1
+T13 P1: plays Elinor - Renowned Diplomat for 4
+T13 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 3), initiative even (+0.08), posture flip, safe questers 2/2, top threats: Mickey Mouse - Best in Town 8.6, Elinor - Renowned Diplomat 5.4
+T14 P0: inks Junior Woodchuck Guidebook
+T14 P0: plays Sven - Leaping Reindeer for 4
+T14 P0: plays Pepita - Watchful Alebrije for 2
+T14 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 2)
+T15 P1: plays Pluto - Friendly Pooch for 1
+T15 P1: plays Elinor - Renowned Diplomat for 4
+T15 P1: quests with Mickey Mouse - Best in Town (+2, now 9)
+T15 P1: quests with Elinor - Renowned Diplomat (+1, now 10)
+T15 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P0:   [principles] clocks me 4 / them 2 (rate 5 vs 5), initiative even (+0.07), posture defend, safe questers 3/4, top threats: Mickey Mouse - Best in Town 4.6, Elinor - Renowned Diplomat 3.3
+T16 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T16 P0: Mickey Mouse - Best in Town is banished
+T16 P0: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T16 P0: Elinor - Renowned Diplomat is banished
+T16 P0: plays Rafiki - Mystical Fighter for 1
+T16 P0: plays Pepita - Watchful Alebrije for 2
+T17 P1: plays Grandmother Willow - Ancient Advisor for 2
+T17 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T18 P0:   [principles] clocks me 3 / them 3 (rate 7 vs 3), initiative me (+0.37), posture race, safe questers 2/6, top threats: Elinor - Renowned Diplomat 4.3, Grandmother Willow - Ancient Advisor 3.9
+T18 P0: plays Benja - Guardian of the Dragon Gem for 3
+T18 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T18 P0: quests with Sven - Leaping Reindeer (+1, now 3)
+T18 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 5)
+T18 P0: quests with Rafiki - Mystical Fighter (+1, now 6)
+T18 P0: quests with Pepita - Watchful Alebrije (+1, now 7)
+T18 P0: quests with Pepita - Watchful Alebrije (+1, now 8)
+T18 P0: quests with Jafar - Royal Vizier (+1, now 9)
+T19 P1: plays Grandmother Willow - Ancient Advisor for 1
+T19 P1: Elinor - Renowned Diplomat challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T19 P1: Pepita - Watchful Alebrije is banished
+T19 P1: quests with Pluto - Friendly Pooch (+1, now 11)
+T19 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 12)
+T19 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T20 P0:   [principles] clocks me 2 / them 2 (rate 8 vs 4), initiative me (+0.32), posture race, safe questers 2/6, top threats: Elinor - Renowned Diplomat 3.3, Grandmother Willow - Ancient Advisor 2.9
+T20 P0: plays Demona - Imperious Spellcaster for 3
+T20 P0: Sven - Leaping Reindeer challenges Grandmother Willow - Ancient Advisor: deals 5, takes 1
+T20 P0: Grandmother Willow - Ancient Advisor is banished
+T20 P0: Jafar - Royal Vizier challenges Pluto - Friendly Pooch: deals 3, takes 0
+T20 P0: Pluto - Friendly Pooch is banished
+T20 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T20 P0: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T20 P0: Rafiki - Mystical Fighter is banished
+T20 P0: Elinor - Renowned Diplomat is banished
+T20 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T20 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 13)
+T20 P0: quests with Pepita - Watchful Alebrije (+1, now 14)
+T21 P1: plays Nani - Stage Manager for 2
+T21 P1:     P1 picks Mike Wazowski - Heroic Climber [look_take]
+T21 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 14)
+T21 P1: plays Mike Wazowski - Heroic Climber for 2
+T21 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T21 P1: plays Ursula - Deceiver for 2
+T21 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T22 P0:   [principles] clocks me 1 / them 2 (rate 8 vs 4), initiative me (+0.29), posture race, safe questers 2/6, top threats: Nani - Stage Manager 2.2, Ursula - Deceiver 1.8
+T22 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 16)
+T22 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 18)
+T22 P0: quests with Jafar - Royal Vizier (+1, now 19)
+T22 P0: quests with Sven - Leaping Reindeer (+1, now 20)
+T22 P0: GAME OVER: P0 wins

@@ -1,0 +1,150 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0: inks Luisa Madrigal - Pushing Through
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Hades - Looking for a Deal
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Ursula - Deceiver
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Aurora - Holding Court [play_free]
+T4 P1:   P1 plays Aurora - Holding Court for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Strength of a Raging Fire
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T5 P0: plays Rafiki - Mystical Fighter for 1
+T6 P1: inks Mickey Mouse - Expedition Leader
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Ursula - Deceiver for 1
+T6 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T7 P0: inks Pepita - Watchful Alebrije
+T7 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T7 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T7 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T7 P0: Jafar - Royal Vizier challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T7 P0: Jafar - Royal Vizier is banished
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: inks Thomas - Wide-Eyed Recruit
+T8 P1: quests with Aurora - Holding Court (+1, now 3)
+T8 P1:   Aurora - Holding Court: ROYAL WELCOME
+T8 P1: plays Lionheart - Incumbent Mayor for 5
+T8 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T8 P1:     P1 picks Ursula - Deceiver [buff]
+T8 P1:     P1 picks Grandmother Willow - Ancient Advisor [buff]
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+2, now 5)
+T8 P1: quests with Ursula - Deceiver (+2, now 7)
+T9 P0: inks Dumbo - Ninth Wonder of the Universe
+T9 P0: plays Sven - Leaping Reindeer for 4
+T9 P0: Shere Khan - Khan Industries CEO challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T9 P0: Shere Khan - Khan Industries CEO is banished
+T9 P0: Sven - Leaping Reindeer challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T9 P0: Sven - Leaping Reindeer is banished
+T9 P0: Lionheart - Incumbent Mayor is banished
+T9 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Ursula - Deceiver: deals 3, takes 1
+T9 P0: Ursula - Deceiver is banished
+T9 P0: Peter Pan's Shadow - Elusive Prankster challenges Aurora - Holding Court: deals 2, takes 1
+T9 P0: Aurora - Holding Court is banished
+T10 P1: plays Mickey Mouse - Expedition Leader for 4
+T11 P0: plays Rafiki - Mystical Fighter for 1
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Pluto - Friendly Pooch
+T12 P1: plays Aurora - Holding Court for 1
+T12 P1: plays Pluto - Friendly Pooch for 1
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T14 P1: plays Aurora - Holding Court for 1
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T14 P1:   P1 takes revealed Finnick - Tiny Terror
+T14 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T14 P1: plays Finnick - Tiny Terror for 1
+T14 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T14 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T14 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T14 P1: quests with Mickey Mouse - Expedition Leader (+2, now 10)
+T14 P1: quests with Aurora - Holding Court (+1, now 11)
+T14 P1:     P1 picks Luisa Madrigal - Pushing Through (P0's) [debuff_strength]
+T14 P1:   Luisa Madrigal - Pushing Through gets -2 strength
+T14 P1:   Aurora - Holding Court: ROYAL WELCOME
+T14 P1: quests with Pluto - Friendly Pooch (+1, now 12)
+T14 P1:     P1 picks Luisa Madrigal - Pushing Through (P0's) [debuff_strength]
+T14 P1:   Luisa Madrigal - Pushing Through gets -2 strength
+T15 P0: inks Luisa Madrigal - Pushing Through
+T15 P0: plays Cheshire Cat - Inexplicable for 3
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T15 P0: Rafiki - Mystical Fighter is banished
+T15 P0: Mickey Mouse - Expedition Leader is banished
+T15 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T15 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T15 P0:     P0 picks Aurora - Holding Court (P1's) [debuff]
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T15 P0: Pluto - Friendly Pooch is banished
+T16 P1: plays Aurora - Holding Court for 1
+T16 P1: quests with Mike Wazowski - Heroic Climber (+1, now 13)
+T16 P1:   P1 takes revealed Pluto - Friendly Pooch
+T16 P1:   P0 takes revealed Jafar - Royal Vizier
+T16 P1: plays Pluto - Friendly Pooch for 1
+T16 P1: quests with Aurora - Holding Court (+1, now 14)
+T16 P1:   Aurora - Holding Court: ROYAL WELCOME
+T16 P1: quests with Aurora - Holding Court (+1, now 15)
+T16 P1:   Aurora - Holding Court: ROYAL WELCOME
+T16 P1: quests with Finnick - Tiny Terror (+1, now 16)
+T17 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T17 P0: Aurora - Holding Court is banished
+T17 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T17 P0: Rafiki - Mystical Fighter challenges Aurora - Holding Court: deals 3, takes 1
+T17 P0: Aurora - Holding Court is banished
+T17 P0: Cheshire Cat - Inexplicable challenges Finnick - Tiny Terror: deals 3, takes 1
+T17 P0: Finnick - Tiny Terror is banished
+T17 P0: plays Can't Hold It Back Anymore for 4
+T17 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T17 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [debuff]
+T17 P0: Mike Wazowski - Heroic Climber is banished
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T17 P0: plays Jafar - Royal Vizier for 2
+T18 P1: Pluto - Friendly Pooch: GOOD DOG
+T18 P1: plays Pocahontas - Peacekeeper for 4
+T18 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T18 P1: quests with Aurora - Holding Court (+1, now 17)
+T18 P1:   Aurora - Holding Court: ROYAL WELCOME
+T19 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T19 P0: Aurora - Holding Court is banished
+T19 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T19 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T19 P0: Pluto - Friendly Pooch is banished
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T19 P0: quests with Cheshire Cat - Inexplicable (+1, now 5)
+T19 P0: quests with Jafar - Royal Vizier (+1, now 6)
+T19 P0: plays Junior Woodchuck Guidebook for 2
+T19 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T19 P0: Junior Woodchuck Guidebook is banished
+T19 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T20 P1: plays Mickey Mouse - Expedition Leader for 4
+T20 P1: quests with Pocahontas - Peacekeeper (+2, now 19)
+T21 P0: inks Junior Woodchuck Guidebook
+T21 P0: plays Hades - Looking for a Deal for 5
+T21 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T21 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T21 P0:   P1 puts Pocahontas - Peacekeeper on the bottom of their deck
+T21 P0: plays Benja - Guardian of the Dragon Gem for 3
+T21 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T21 P0: quests with Cheshire Cat - Inexplicable (+1, now 8)
+T21 P0: quests with Jafar - Royal Vizier (+1, now 9)
+T21 P0: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T21 P0: quests with Rafiki - Mystical Fighter (+1, now 11)
+T22 P1: quests with Mickey Mouse - Expedition Leader (+2, now 21)
+T22 P1: GAME OVER: P1 wins

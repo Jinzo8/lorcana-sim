@@ -1,0 +1,120 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0: inks Rafiki - Mystical Fighter
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Thomas - Wide-Eyed Recruit
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Rafiki - Mystical Fighter
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Mickey Mouse - Best in Town for 1
+T4 P1: plays Mickey Mouse - Best in Town for 1
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Toulouse - Rough and Tumble
+T5 P0: plays Sven - Leaping Reindeer for 4
+T5 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T6 P1: inks Thomas - Wide-Eyed Recruit
+T6 P1: plays Dale - Ready for His Shot for 4
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 6)
+T7 P0: inks Demona - Imperious Spellcaster
+T7 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T7 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T7 P0: Sven - Leaping Reindeer challenges Dale - Ready for His Shot: deals 5, takes 4
+T7 P0: Sven - Leaping Reindeer is banished
+T7 P0: Dale - Ready for His Shot is banished
+T7 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T8 P1: inks Aurora - Holding Court
+T8 P1: plays Pocahontas - Guiding the Tribe for 2
+T8 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T8 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T8 P1:   P1 plays Pluto - Friendly Pooch for free
+T8 P1: plays Nani - Stage Manager for 3
+T8 P1:     P1 picks Aladdin - Doing His Part [look_take]
+T8 P1: quests with Mickey Mouse - Best in Town (+2, now 8)
+T9 P0: inks Strength of a Raging Fire
+T9 P0: plays Shere Khan - Khan Industries CEO for 4
+T9 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T9 P0: Demona - Scourge of the Wyvern Clan challenges Nani - Stage Manager: deals 5, takes 3
+T9 P0: Nani - Stage Manager is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T9 P0: Mickey Mouse - Best in Town is banished
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T9 P0: Pepita - Watchful Alebrije challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T9 P0: Pocahontas - Guiding the Tribe is banished
+T10 P1: plays Aladdin - Doing His Part for 2
+T10 P1: plays Mickey Mouse - Amber Champion for 4
+T11 P0: inks Junior Woodchuck Guidebook
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T11 P0: Mickey Mouse - Amber Champion is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: plays Luisa Madrigal - Pushing Through for 1
+T11 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0: sings Strength of a Raging Fire with Peter Pan's Shadow - Elusive Prankster
+T11 P0:     P0 picks Aladdin - Doing His Part (P1's) [damage]
+T11 P0: Aladdin - Doing His Part is banished
+T11 P0: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T11 P0: quests with Pepita - Watchful Alebrije (+1, now 2)
+T12 P1: inks Dale - Ready for His Shot
+T12 P1: plays Grandmother Willow - Ancient Advisor for 2
+T12 P1: plays Mike Wazowski - Heroic Climber for 1
+T12 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T12 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T12 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T13 P0: inks Mrs. Incredible - Super Stretchy
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [debuff]
+T13 P0: plays Shere Khan - Khan Industries CEO for 4
+T13 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T13 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: Demona - Scourge of the Wyvern Clan challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 5)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T14 P1: inks Lionheart - Incumbent Mayor
+T14 P1: plays Pocahontas - Guiding the Tribe for 1
+T14 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T14 P1: plays Pocahontas - Guiding the Tribe for 2
+T14 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T15 P0: plays Luisa Madrigal - Pushing Through for 1
+T15 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T15 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T15 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T15 P0: Pocahontas - Guiding the Tribe is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 8)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 10)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 11)
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 13)
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 14)
+T15 P0: quests with Pepita - Watchful Alebrije (+1, now 15)
+T16 P1: plays Mickey Mouse - Expedition Leader for 3
+T16 P1: quests with Pocahontas - Guiding the Tribe (+1, now 9)
+T16 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 19)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T17 P0: GAME OVER: P0 wins

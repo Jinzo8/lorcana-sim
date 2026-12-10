@@ -191,9 +191,11 @@ pub trait Searchable: Policy {
 impl Searchable for HumanPolicy {
     /// log P_human + lean + one-step gain + trade + fundamentals (what HumanPolicy samples from)
     fn move_scores(&mut self, g: &Game, p: u8, actions: &[Action]) -> Vec<f64> {
+        self.turn_assessment(g, p);
         self.instinct(g, p, actions).0
     }
     fn ink_move(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        self.turn_assessment(g, p);
         self.ink_step(g, p, inks, actions)
     }
     /// GreedyPolicy's Support plan and challenge-first, as the bot itself plays them
@@ -268,6 +270,7 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     let v = match cfg.leaf.as_str() {
         "learned" => 1.0 / (1.0 + (-win_logit(h, p).clamp(-50.0, 50.0)).exp()),
         "value" => crate::value::win_prob(h, p),
+        "value+princ" => super::principles::leaf_win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
     };
     if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 {

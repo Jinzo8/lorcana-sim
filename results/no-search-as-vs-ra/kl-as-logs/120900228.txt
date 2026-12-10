@@ -1,0 +1,185 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Mrs. Incredible - Super Stretchy
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Luisa Madrigal - Confident Climber
+T3 P0: plays Junior Woodchuck Guidebook for 2
+T3 P0: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P1: inks Liquidator - Iced Over
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: Luisa Madrigal - Pushing Through challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T5 P0:   [principles] clocks me 12 / them 8 (rate 1 vs 2), initiative them (-0.53), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Hades - Looking for a Deal
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T5 P0:     P0 picks Strength of a Raging Fire [discard_own]
+T5 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T5 P0: Demona - Imperious Spellcaster challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T5 P0: Luisa Madrigal - Pushing Through is banished
+T6 P1: inks Medallion Weights
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Luisa Madrigal - Pushing Through (P0's) [debuff]
+T6 P1: Pepita - Watchful Alebrije challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T6 P1: Luisa Madrigal - Pushing Through is banished
+T7 P0:   [principles] clocks me 12 / them 8 (rate 1 vs 2), initiative them (-0.16), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Jafar - Royal Vizier
+T7 P0: Demona - Imperious Spellcaster challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T7 P0: Pepita - Watchful Alebrije is banished
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: inks Cheshire Cat - Inexplicable
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Demona - Imperious Spellcaster: deals 2, takes 4
+T8 P1: Demona - Imperious Spellcaster is banished
+T8 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T9 P0:   [principles] clocks me 12 / them 8 (rate 1 vs 2), initiative even (-0.09), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 11.5
+T9 P0: inks Pepita - Watchful Alebrije
+T9 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T9 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T9 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T9 P0: Junior Woodchuck Guidebook is banished
+T9 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [debuff]
+T10 P1: inks Pepita - Watchful Alebrije
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1: Vincenzo Santorini - On the Run challenges Dumbo - Ninth Wonder of the Universe: deals 4, takes 3
+T10 P1: Dumbo - Ninth Wonder of the Universe is banished
+T10 P1: Vincenzo Santorini - On the Run is banished
+T11 P0:   [principles] clocks me 12 / them 8 (rate 1 vs 2), initiative them (-0.29), posture flip, safe questers 1/1, top threats: Wasabi - Called into Battle 11.6
+T11 P0: inks Junior Woodchuck Guidebook
+T11 P0: plays Toulouse - Rough and Tumble for 2
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T12 P1: plays Mulan - Martial Arts Master for 4
+T12 P1:   Mulan - Martial Arts Master: Way of the Hero
+T12 P1:     P1 picks Wasabi - Called into Battle [buff]
+T12 P1: quests with Wasabi - Called into Battle (+2, now 2)
+T13 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 4), initiative them (-0.27), posture defend, safe questers 1/2, top threats: Wasabi - Called into Battle 9.6, Mulan - Martial Arts Master 9.2
+T13 P0: plays Jafar - Royal Vizier for 2
+T13 P0: plays Strength of a Raging Fire for 3
+T13 P0:     P0 picks Mulan - Martial Arts Master (P1's) [damage]
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: Mulan - Martial Arts Master is banished
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Jafar - Royal Vizier (P0's) [debuff]
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [debuff]
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Wasabi - Called into Battle challenges Jafar - Royal Vizier: deals 4, takes 3
+T14 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T14 P1: Jafar - Royal Vizier is banished
+T15 P0:   [principles] clocks me 10 / them 5 (rate 1 vs 3), initiative them (-0.48), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 11.6, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T15 P0: plays Jafar - Royal Vizier for 2
+T15 P0: plays Can't Hold It Back Anymore for 4
+T15 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T15 P0:     P0 picks Wasabi - Called into Battle (P1's) [debuff]
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Jafar - Royal Vizier (P0's) [debuff]
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Jafar - Royal Vizier: deals 4, takes 3
+T16 P1: Jafar - Royal Vizier is banished
+T16 P1: quests with Wasabi - Called into Battle (+2, now 4)
+T17 P0:   [principles] clocks me 10 / them 4 (rate 1 vs 4), initiative them (-0.52), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 9.6, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T17 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [debuff]
+T18 P1: plays Pepita - Watchful Alebrije for 2
+T18 P1: quests with Wasabi - Called into Battle (+2, now 6)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T19 P0:   [principles] clocks me 7 / them 3 (rate 2 vs 5), initiative them (-0.40), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 7.6, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T19 P0:   Wasabi - Called into Battle: TWIN BLADES
+T19 P0:   Wasabi - Called into Battle: TWIN BLADES
+T19 P0: Peter Pan's Shadow - Elusive Prankster challenges Wasabi - Called into Battle: deals 2, takes 4
+T19 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T19 P0: Wasabi - Called into Battle is banished
+T19 P0: plays Junior Woodchuck Guidebook for 2
+T19 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T19 P0: Junior Woodchuck Guidebook is banished
+T19 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T19 P0: plays Toulouse - Rough and Tumble for 2
+T20 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 8)
+T20 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T20 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T20 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1: quests with Pepita - Watchful Alebrije (+1, now 10)
+T21 P0:   [principles] clocks me 7 / them 3 (rate 2 vs 4), initiative them (-0.40), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 4.5, Dumbo - Ninth Wonder of the Universe 4.3
+T21 P0: plays Jafar - Royal Vizier for 2
+T21 P0: Toulouse - Rough and Tumble challenges Isis Vanderchill - Ice Queen of St. Canard: deals 1, takes 4
+T21 P0: Toulouse - Rough and Tumble is banished
+T21 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T21 P0: plays Strength of a Raging Fire for 3
+T21 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [damage]
+T21 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T22 P1: inks Liquidator - Iced Over
+T22 P1: plays Mulan - Martial Arts Master for 4
+T22 P1:   Mulan - Martial Arts Master: Way of the Hero
+T22 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T22 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T22 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T23 P0:   [principles] clocks me 7 / them 2 (rate 2 vs 4), initiative them (-0.29), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 5.2, Dumbo - Ninth Wonder of the Universe 3.3
+T23 P0: plays Luisa Madrigal - Pushing Through for 1
+T23 P0: Jafar - Royal Vizier challenges Dumbo - Ninth Wonder of the Universe: deals 3, takes 3
+T23 P0: Jafar - Royal Vizier is banished
+T23 P0: Dumbo - Ninth Wonder of the Universe is banished
+T24 P1: inks Dumbo - Ninth Wonder of the Universe
+T24 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T24 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T24 P1: Pepita - Watchful Alebrije challenges Toulouse - Rough and Tumble: deals 4, takes 1
+T24 P1: Toulouse - Rough and Tumble is banished
+T24 P1: quests with Mulan - Martial Arts Master (+2, now 13)
+T24 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T24 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T24 P1: Demona - Scourge of the Wyvern Clan challenges Luisa Madrigal - Pushing Through: deals 5, takes 0
+T24 P1: Luisa Madrigal - Pushing Through is banished
+T25 P0:   [principles] clocks me 27 / them 2 (rate 0 vs 5), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Mulan - Martial Arts Master 5.2
+T25 P0: inks Rafiki - Mystical Fighter
+T25 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T25 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T26 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T26 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T26 P1: quests with Mulan - Martial Arts Master (+2, now 15)
+T26 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T26 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T26 P1: quests with Pepita - Watchful Alebrije (+1, now 16)
+T26 P1: Demona - Scourge of the Wyvern Clan challenges Demona - Scourge of the Wyvern Clan: deals 5, takes 5
+T27 P0:   [principles] clocks me 7 / them 1 (rate 2 vs 7), initiative them (-0.53), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T27 P0: plays Luisa Madrigal - Confident Climber for 5
+T27 P0: plays Pepita - Watchful Alebrije for 2
+T28 P1: quests with Mulan - Martial Arts Master (+2, now 18)
+T28 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T28 P1:     P1 picks Pepita - Watchful Alebrije [buff]
+T28 P1: Pepita - Watchful Alebrije challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T28 P1: Demona - Scourge of the Wyvern Clan is banished
+T28 P1: Pepita - Watchful Alebrije is banished
+T28 P1: plays Vincenzo Santorini - On the Run for 4
+T28 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T28 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T28 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff]
+T29 P0:   [principles] clocks me 7 / them 1 (rate 2 vs 9), initiative them (-0.41), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T29 P0: Pepita - Watchful Alebrije challenges Mulan - Martial Arts Master: deals 4, takes 2
+T29 P0: Mulan - Martial Arts Master is banished
+T29 P0: plays Shere Khan - Khan Industries CEO for 4
+T29 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T29 P0:     P0 picks Luisa Madrigal - Confident Climber [buff]
+T29 P0: plays Toulouse - Rough and Tumble for 2
+T29 P0: plays Rafiki - Mystical Fighter for 1
+T29 P0: Luisa Madrigal - Confident Climber challenges Demona - Scourge of the Wyvern Clan: deals 6, takes 5
+T29 P0: Luisa Madrigal - Confident Climber is banished
+T29 P0: Demona - Scourge of the Wyvern Clan is banished
+T29 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T30 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 20)
+T30 P1: GAME OVER: P1 wins

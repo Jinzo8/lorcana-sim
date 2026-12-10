@@ -1,0 +1,91 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Nani - Stage Manager
+T1 P0: plays Pluto - Friendly Pooch for 1
+T2 P1: inks Luisa Madrigal - Pushing Through
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Finnick - Tiny Terror
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Aurora - Holding Court [play_free]
+T3 P0:   P0 plays Aurora - Holding Court for free
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Jafar - Royal Vizier for 2
+T5 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative me (+0.17), posture race, safe questers 0/3, top threats: Jafar - Royal Vizier 6.2, Rafiki - Mystical Fighter 5.6
+T5 P0: inks Mickey Mouse - Expedition Leader
+T5 P0: plays Pluto - Friendly Pooch for 1
+T5 P0: quests with Aurora - Holding Court (+1, now 1)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: plays Mike Wazowski - Heroic Climber for 2
+T5 P0:   P0 takes revealed Mickey Mouse - Expedition Leader
+T5 P0:   P1 takes revealed Jafar - Royal Vizier
+T5 P0: quests with Pocahontas - Guiding the Tribe (+1, now 2)
+T5 P0: quests with Pluto - Friendly Pooch (+1, now 3)
+T6 P1: inks Angel - Experiment 624
+T6 P1: plays Toulouse - Rough and Tumble for 2
+T6 P1: Jafar - Royal Vizier challenges Aurora - Holding Court: deals 3, takes 1
+T6 P1: Aurora - Holding Court is banished
+T6 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P1: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T6 P1: Pluto - Friendly Pooch is banished
+T7 P0:   [principles] clocks me 5 / them 6 (rate 3 vs 3), initiative even (+0.06), posture race, safe questers 1/3, top threats: Jafar - Royal Vizier 6.2, Toulouse - Rough and Tumble 5.9
+T7 P0: inks Mickey Mouse - Expedition Leader
+T7 P0: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T7 P0: Rafiki - Mystical Fighter is banished
+T7 P0: plays Elinor - Renowned Diplomat for 4
+T7 P0: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T7 P0:   P0 takes revealed Dale - Ready for His Shot
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 5)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Jafar - Royal Vizier (P1's) [debuff]
+T7 P0: Jafar - Royal Vizier is banished
+T8 P1: inks Jafar - Royal Vizier
+T8 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T9 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative me (+0.30), posture race, safe questers 2/4, top threats: Dumbo - Ninth Wonder of the Universe 5.4, Toulouse - Rough and Tumble 4.9
+T9 P0: inks Dale - Ready for His Shot
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T9 P0:   P0 takes revealed Aurora - Holding Court
+T9 P0:   P1 takes revealed Cheshire Cat - Inexplicable
+T9 P0: plays Aurora - Holding Court for 1
+T9 P0: plays Pluto - Friendly Pooch for 1
+T9 P0: plays Thomas - Wide-Eyed Recruit for 1
+T9 P0: plays Aladdin - Doing His Part for 2
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 8)
+T9 P0: quests with Pocahontas - Guiding the Tribe (+1, now 9)
+T9 P0: quests with Elinor - Renowned Diplomat (+1, now 10)
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [debuff]
+T10 P1: inks Jafar - Royal Vizier
+T10 P1: Dumbo - Ninth Wonder of the Universe challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T10 P1: Pocahontas - Guiding the Tribe is banished
+T10 P1: Dumbo - Ninth Wonder of the Universe is banished
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T10 P1:   P0 puts Elinor - Renowned Diplomat on the bottom of their deck
+T11 P0:   [principles] clocks me 2 / them 8 (rate 6 vs 2), initiative me (+0.35), posture race, safe questers 2/6, top threats: Hades - Looking for a Deal 3.5, Toulouse - Rough and Tumble 2.9
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 12)
+T11 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T11 P0:   P1 takes revealed Demona - Scourge of the Wyvern Clan
+T11 P0: plays Nani - Stage Manager for 3
+T11 P0:     P0 picks Pocahontas - Guiding the Tribe [look_take]
+T11 P0: quests with Pluto - Friendly Pooch (+1, now 13)
+T11 P0: quests with Aurora - Holding Court (+1, now 14)
+T11 P0:   Aurora - Holding Court: ROYAL WELCOME
+T11 P0: quests with Pluto - Friendly Pooch (+1, now 15)
+T11 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 16)
+T11 P0: quests with Aladdin - Doing His Part (+1, now 17)
+T12 P1: inks Toulouse - Rough and Tumble
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Hades - Looking for a Deal challenges Pluto - Friendly Pooch: deals 3, takes 0
+T12 P1: Pluto - Friendly Pooch is banished
+T13 P0:   [principles] clocks me 1 / them 5 (rate 6 vs 4), initiative even (+0.09), posture race, safe questers 0/6, top threats: Demona - Scourge of the Wyvern Clan 3.9, Hades - Looking for a Deal 2.5
+T13 P0: quests with Pluto - Friendly Pooch (+1, now 18)
+T13 P0: quests with Mike Wazowski - Heroic Climber (+1, now 19)
+T13 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T13 P0:   P1 takes revealed Jafar - Royal Vizier
+T13 P0: quests with Aurora - Holding Court (+1, now 20)
+T13 P0: GAME OVER: P0 wins

@@ -1,0 +1,110 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 1
+T1 P0: inks Luisa Madrigal - Pushing Through
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mickey Mouse - Expedition Leader
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Toulouse - Rough and Tumble for 2
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Grandmother Willow - Ancient Advisor for 2
+T4 P1: plays Thomas - Wide-Eyed Recruit for 0
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Luisa Madrigal - Pushing Through
+T5 P0: plays Sven - Leaping Reindeer for 4
+T5 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T6 P1: inks Pocahontas - Guiding the Tribe
+T6 P1: plays Grandmother Willow - Ancient Advisor for 1
+T6 P1: plays Elinor - Renowned Diplomat for 3
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0: inks Luisa Madrigal - Confident Climber
+T7 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T7 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T7 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T7 P0: Sven - Leaping Reindeer challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T7 P0: Sven - Leaping Reindeer is banished
+T7 P0: Elinor - Renowned Diplomat is banished
+T8 P1: inks Mickey Mouse - Expedition Leader
+T8 P1: plays Pluto - Friendly Pooch for 0
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T8 P1: plays Elinor - Renowned Diplomat for 4
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: inks Jafar - Royal Vizier
+T9 P0: plays Pepita - Watchful Alebrije for 2
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P0: plays Strength of a Raging Fire for 3
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T9 P0: Elinor - Renowned Diplomat is banished
+T10 P1: plays Thomas - Wide-Eyed Recruit for 0
+T10 P1: Grandmother Willow - Ancient Advisor challenges Rafiki - Mystical Fighter: deals 1, takes 0
+T10 P1: Rafiki - Mystical Fighter is banished
+T11 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T11 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T11 P0:     P0 picks Thomas - Wide-Eyed Recruit (P1's) [debuff]
+T11 P0: Pepita - Watchful Alebrije challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T11 P0: Thomas - Wide-Eyed Recruit is banished
+T11 P0: Peter Pan's Shadow - Elusive Prankster challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T12 P1: plays Finnick - Tiny Terror for 1
+T12 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T12 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T12 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T13 P0: inks Dumbo - Ninth Wonder of the Universe
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Thomas - Wide-Eyed Recruit (P1's) [debuff]
+T13 P0: Pepita - Watchful Alebrije challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T13 P0: Thomas - Wide-Eyed Recruit is banished
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T14 P1: plays Aurora - Holding Court for 1
+T15 P0: plays Hades - Looking for a Deal for 5
+T15 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P0:     P0 picks Finnick - Tiny Terror (P1's) [debuff]
+T15 P0:   P1 puts Finnick - Tiny Terror on the bottom of their deck
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 4)
+T15 P0: quests with Pepita - Watchful Alebrije (+1, now 5)
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 7)
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T17 P0: plays Junior Woodchuck Guidebook for 2
+T17 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T17 P0: Junior Woodchuck Guidebook is banished
+T17 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T17 P0: plays Toulouse - Rough and Tumble for 2
+T17 P0: quests with Toulouse - Rough and Tumble (+1, now 9)
+T17 P0: quests with Pepita - Watchful Alebrije (+1, now 10)
+T18 P1: inks Lionheart - Incumbent Mayor
+T18 P1: Pluto - Friendly Pooch: GOOD DOG
+T18 P1: plays Lionheart - Incumbent Mayor for 5
+T18 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T18 P1:     P1 picks Aurora - Holding Court [buff]
+T18 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T18 P1: quests with Aurora - Holding Court (+2, now 5)
+T18 P1:   Aurora - Holding Court: ROYAL WELCOME
+T19 P0: plays Shere Khan - Khan Industries CEO for 4
+T19 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T19 P0:     P0 picks Hades - Looking for a Deal [buff]
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T19 P0: quests with Toulouse - Rough and Tumble (+1, now 13)
+T19 P0: quests with Pepita - Watchful Alebrije (+1, now 14)
+T19 P0: quests with Hades - Looking for a Deal (+1, now 15)
+T19 P0: plays Junior Woodchuck Guidebook for 2
+T19 P0: quests with Toulouse - Rough and Tumble (+1, now 16)
+T20 P1: quests with Aurora - Holding Court (+1, now 6)
+T20 P1:   Aurora - Holding Court: ROYAL WELCOME
+T20 P1: quests with Pluto - Friendly Pooch (+1, now 7)
+T20 P1: Lionheart - Incumbent Mayor challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T20 P1: Pepita - Watchful Alebrije is banished
+T20 P1: plays Pocahontas - Guiding the Tribe for 1
+T20 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T21 P0: quests with Toulouse - Rough and Tumble (+1, now 17)
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 18)
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 19)
+T21 P0: quests with Hades - Looking for a Deal (+1, now 20)
+T21 P0: GAME OVER: P0 wins

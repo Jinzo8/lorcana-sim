@@ -400,7 +400,15 @@ def evaluate(g, p, mover=None):
     if W.get("clock_int") and t_op:
         t_op = -(-t_op // 1)
     cap = W["race_cap"]
+    rate_me, rate_op = sum(lv_me), sum(lv_op)
+    if W.get("p_flip"):
+        # STARSCREEN principle 6, switch to scoring: once their lore rate is no faster than ours (we've
+        # stabilised), the race counts for more; while theirs is faster, slowing it comes first
+        w_race *= 1.0 + W["p_flip"] if rate_op <= rate_me else 1.0 - 0.5 * W["p_flip"]
     s += w_race * max(-cap, min(cap, t_op - t_me))
+    if W.get("p_clock"):
+        # STARSCREEN principle 2, clocks not totals: lore per turn on board, ours minus theirs
+        s += W["p_clock"] * (rate_me - opp_mult * rate_op)
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
     we_move = mover == p
@@ -456,6 +464,15 @@ def evaluate(g, p, mover=None):
                 ev = g.has_evasive(u)
                 if all(x[2] < rem or (ev and not x[1]) for x in atk_q):
                     s += sign * iw * lv
+    if W.get("p_threat"):
+        # STARSCREEN principle 3, a threat is worth what it makes while it lives: each opposing quester counts
+        # lore per turn x the turns it is expected to keep questing (the game's horizon, at least 1)
+        life = 1.0 + h
+        s -= opp_mult * W["p_threat"] * life * sum(lv_op)
+    if W.get("p_bodies"):
+        # STARSCREEN principles 1 and 4, initiative and clean exchanges: having more characters in play than
+        # the opponent means choosing which exchanges happen; a clean kill swings this by one, a trade by zero
+        s += W["p_bodies"] * (len(mine) - len(theirs))
     if my_vals and len(my_vals) > W.get("wipe_keep", 3):
         # playing around a board wipe: characters beyond the first few the wipe would clear add little lore but are
         # lost too (characters that survive every wipe they might hold aren't counted, 2026-12-09 audit)
@@ -744,6 +761,9 @@ class GreedyPolicy:
             if style in ("casual", "steady", "racer"):
                 from .matchup import adjust
                 back = adjust(self, g, p, hand, back, style)
+            if getattr(self, "principles", 0) and getattr(self, "pv", 1) >= 2:
+                from .principles import mulligan_v2
+                back = mulligan_v2(g, p, hand, back)
             return back
         on_play = (g.first == p)
         D = lambda u: g.c(u).d
@@ -1709,14 +1729,21 @@ class HumanPolicy(GreedyPolicy):
         them (1-6, default all).
     floor: with temp > 0, moves the human model gives under this share of its top move's odds are never sampled:
         the bot still makes the small slips people make, not the rare blunders.
+    principles: logit per lore of the start-of-turn principles assessment (lorcana/principles.py): the six
+        fundamentals are weighed at the turn's first decision and every move is nudged by principles x its bonus.
+        KRISTON-LITE (lorcana/bots.py) is MOOO plus this, with no search.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
     def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None,
-                 gain=0.0, guard=False, floor=0.0, trade=0.0, fund=0.0, fund_parts=None, **kw):
+                 gain=0.0, guard=False, floor=0.0, trade=0.0, fund=0.0, fund_parts=None, principles=0.0, pv=1, core=0.0, **kw):
         super().__init__(seed, w, feat)
         # fund: weight on the six fundamentals (lorcana/fundamentals.py: initiative, clocks, threat value, challenge
         # exchanges, earning the quest, the defender's flip), added to log P_human in lore-equivalents
         self.fund, self.fund_parts = fund, fund_parts
         self.net_file = _net_path(net_file)
+        self.principles = principles
+        self.pv = pv   # principles version: 1 = the six, 2 = the full fundamentals doc (principles.py)
+        self.core = core   # the shared principles of KRISTON and STARSCREEN (core_principles.py), logit per lore
+        self._assess, self._assess_key = None, None
         self.temp = temp
         self.bias = dict(bias or {})
         self.gain, self.guard, self.floor, self.trade = gain, guard, floor, trade
@@ -1726,10 +1753,28 @@ class HumanPolicy(GreedyPolicy):
         from .hardrules import hard_rule
         return hard_rule(g, p, actions)
 
+    def _turn_assessment(self, g, p):
+        """All the principles, weighed at our first decision of the turn and kept for the rest of it."""
+        key = (id(g), p, g.turn)
+        if self._assess is None or self._assess_key != key:
+            from .principles import make_assessment
+            self._assess, self._assess_key = make_assessment(g, p, self.pv), key
+            if getattr(g, "logging", False):
+                g.log(self._assess.summary(g), p)
+        return self._assess
+
     def _choose_action(self, g, p, actions):
         import numpy as np
+        if self.principles and not self.simulating:
+            self._turn_assessment(g, p)
         inks = [a for a in actions if a[0] == "ink"]
         if inks:
+            if self.core:
+                from .core_principles import ink_choice
+                how, inks2 = ink_choice(g, p, inks, actions)
+                if how == "skip":
+                    return self.choose_action(g, p, [a for a in actions if a[0] != "ink"])
+                return self.choose_ink(g, p, inks2, actions, force=(how == "force"))
             return self.choose_ink(g, p, inks, actions)
         if len(actions) == 1:
             return actions[0]
@@ -1758,6 +1803,14 @@ class HumanPolicy(GreedyPolicy):
         if self.fund:
             from .fundamentals import logits as fund_logits
             lp = lp + np.array(fund_logits(g, p, actions, self.fund, self.fund_parts))
+        if self.principles:
+            from .principles import bonuses
+            A = self._turn_assessment(g, p)
+            lp = lp + self.principles * np.array(bonuses(g, p, actions, A, self.pv))
+        if self.core:
+            from .core_principles import bonuses as core_bonuses
+            A = self._assess if self.principles else None
+            lp = lp + self.core * np.array(core_bonuses(g, p, actions, A))
         if self.temp > 0:
             z = lp / self.temp
             if self.floor > 0:
@@ -1939,8 +1992,16 @@ class LookaheadPolicy(GreedyPolicy):
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
                  futile_pen=3.0, er_plan=True, human_prior=2.0, human_policy="data/human_policy3.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
-                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast", fund=0.0):
+                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast", principles=0.0, fund=0.0, pv=1, core=0.0):
         super().__init__(seed, w, feat)
+        # principles (2026-12-09, lorcana/principles.py): at the start of every turn assess all six fundamentals
+        # (initiative, clocks, threat values, challenge exchanges, quest safety, flip turn), add the principled
+        # challenge and quest to the candidates, and nudge each candidate by principles x its bonus (lore units,
+        # 1 lore = one close call). 0 = off
+        self.principles = principles
+        self.pv = pv   # principles version (lorcana/principles.py): 1 = the six, 2 = the full doc
+        self.core = core   # shared principles (lorcana/core_principles.py), added to the principles bonus
+        self._assess = self._assess_key = None
         # fund: weight of the six fundamentals' position score (lorcana/fundamentals.position) in the evaluation,
         # per lore-equivalent (one lore of score is W["lore_lin"] = 3)
         if fund:
@@ -2103,6 +2164,18 @@ class LookaheadPolicy(GreedyPolicy):
         self.w["_ctx"] = {p: context(g, p, self.deck_prior, self.mtg_ctx)}
         W["_ctx"] = self.w["_ctx"]
 
+    def _turn_assessment(self, g, p):
+        """Hayden's rule: weigh every principle at the start of each turn (lorcana/principles.py). Computed at our
+        first decision of the turn and kept for the rest of it; logged when the game keeps a log."""
+        key = (id(g), p, g.turn)
+        if self._assess is not None and self._assess_key == key:
+            return self._assess
+        from .principles import make_assessment
+        self._assess, self._assess_key = make_assessment(g, p, self.pv), key
+        if getattr(g, "logging", False):
+            g.log(self._assess.summary(g), p)
+        return self._assess
+
     def _futile_pens(self, g, p, top):
         """Soft penalty (not a ban) on suicide chip challenges: the attacker is banished, the defender survives, and
         no other character can finish the defender this turn (sanity.futile_challenge). The look-ahead still picks
@@ -2133,6 +2206,8 @@ class LookaheadPolicy(GreedyPolicy):
             return GreedyPolicy._choose_action(self, g, p, actions)
         if self._hand0[:2] != (p, g.turn):
             self._hand0 = (p, g.turn, len(g.players[p].hand))   # hand at our first decision of the turn (ink_when)
+        if self.principles:
+            self._turn_assessment(g, p)   # every principle, weighed before the turn's first move
         if self.hard:
             # hard rules (lorcana/hardrules.py): take on-board lethal; stop the opponent's lethal with challenges
             from .hardrules import hard_rule
@@ -2209,8 +2284,29 @@ class LookaheadPolicy(GreedyPolicy):
             if lp is not None:
                 order_h = sorted(range(len(rest)), key=lambda j: -lp[j])
                 top += [rest[j] for j in order_h[:self.human_k]]
+        pb = {}
+        if self.principles:
+            # principles: the best exchange and the best quest by the turn's assessment are always looked ahead on
+            from .principles import bonus, bonuses
+            A = self._assess
+            if self.pv >= 2:
+                bl = bonuses(g, p, actions, A, self.pv)
+                if self.core:
+                    from .core_principles import bonuses as core_bonuses
+                    bl = [x + self.core * y for x, y in zip(bl, core_bonuses(g, p, actions, A))]
+                allb = dict(zip(actions, bl))
+            for a in cands:
+                if a[0] in ("challenge", "quest") or a in top:
+                    pb[a] = allb.get(a, 0.0) if self.pv >= 2 else bonus(g, p, a, A, actions)
+            for kind in ("challenge", "quest"):
+                best = max((a for a in pb if a[0] == kind), key=lambda a: pb[a], default=None)
+                if best is not None and pb[best] > 0 and best not in top:
+                    top.append(best)
         if ("end",) in actions:
             top.append(("end",))
+            if self.principles:
+                from .principles import bonus
+                pb[("end",)] = allb.get(("end",), 0.0) if self.pv >= 2 else bonus(g, p, ("end",), self._assess, actions)
         if len(top) == 1:
             return top[0]
         # losing: look further ahead so the search can see its outs (a combo next turn, a lore race it
@@ -2271,6 +2367,12 @@ class LookaheadPolicy(GreedyPolicy):
                     adj = adj / (4.0 * self._wp)
                 if adj:
                     totals[k] = [x + adj for x in totals[k]]
+        if self.principles:
+            unit = self.close / (4.0 * self._wp) if self._wp else self.close   # one lore = one close call
+            for k, a in enumerate(top):
+                b = pb.get(a, 0.0)
+                if b:
+                    totals[k] = [x + self.principles * unit * b for x in totals[k]]
         if self.planner:
             from .planner import plan_bonus
             for k, a in enumerate(top):
@@ -2450,6 +2552,13 @@ class LookaheadPolicy(GreedyPolicy):
         return best
 
     def mulligan(self, g, p, hand):
+        back = self._mulligan_base(g, p, hand)
+        if self.principles and self.pv >= 2:
+            from .principles import mulligan_v2   # Mulligan 3 (docs/fundamentals.md)
+            back = mulligan_v2(g, p, hand, back)
+        return back
+
+    def _mulligan_base(self, g, p, hand):
         if getattr(self, "mull_style", None) == "thinker" and self.mull == "duels-hand":
             from .matchup import thinker_mulligan   # ZACH, opponent's colours shown (lorcana/matchup.py)
             back = thinker_mulligan(self, g, p, hand)

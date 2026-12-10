@@ -1,0 +1,255 @@
+T0 P1: P1 mulligans 2
+T0 P0: P0 mulligans 0
+T1 P1: inks Luisa Madrigal - Pushing Through
+T1 P1: plays Luisa Madrigal - Pushing Through for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T2 P0: inks Pepita - Watchful Alebrije
+T3 P1: inks Mrs. Incredible - Super Stretchy
+T3 P1: plays Junior Woodchuck Guidebook for 2
+T3 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P0:   [principles] clocks me 34 / them 12 (rate 0 vs 1), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T4 P0: inks Dumbo - Ninth Wonder of the Universe
+T4 P0: plays Pepita - Watchful Alebrije for 2
+T5 P1: inks Luisa Madrigal - Confident Climber
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1:     P1 picks Pepita - Watchful Alebrije (P0's) [debuff]
+T6 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.22), posture flip, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Luisa Madrigal - Pushing Through 5.6
+T6 P0: inks Mulan - Martial Arts Master
+T6 P0: plays Cheshire Cat - Inexplicable for 3
+T6 P0: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P1: inks Benja - Guardian of the Dragon Gem
+T7 P1: plays Shere Khan - Khan Industries CEO for 4
+T7 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T7 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T7 P1: Luisa Madrigal - Pushing Through challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T8 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative even (-0.10), posture defend, safe questers 0/2, top threats: Shere Khan - Khan Industries CEO 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T8 P0: inks Merlin's Shop and Smithy - Magical Market
+T8 P0: Pepita - Watchful Alebrije challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T8 P0: Luisa Madrigal - Pushing Through is banished
+T8 P0: plays Mulan - Martial Arts Master for 4
+T8 P0:   Mulan - Martial Arts Master: Way of the Hero
+T8 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T8 P0: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T9 P1: inks Benja - Guardian of the Dragon Gem
+T9 P1: plays Hades - Looking for a Deal for 5
+T9 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P1:     P1 picks Mulan - Martial Arts Master (P0's) [debuff]
+T9 P1:   P0 puts Mulan - Martial Arts Master on the bottom of their deck
+T9 P1: Shere Khan - Khan Industries CEO challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T9 P1: Cheshire Cat - Inexplicable is banished
+T9 P1: Shere Khan - Khan Industries CEO is banished
+T9 P1: Peter Pan's Shadow - Elusive Prankster challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T9 P1: Pepita - Watchful Alebrije is banished
+T9 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T10 P0:   [principles] clocks me 31 / them 12 (rate 0 vs 1), initiative them (-0.70), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5
+T10 P0: inks Luisa Madrigal - Pushing Through
+T10 P0: plays Hades - Looking for a Deal for 5
+T10 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P0:     P0 picks Hades - Looking for a Deal (P1's) [debuff]
+T10 P0:   P1 puts Hades - Looking for a Deal on the bottom of their deck
+T11 P1: plays Sven - Leaping Reindeer for 4
+T11 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T11 P1: Junior Woodchuck Guidebook is banished
+T11 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T12 P0:   [principles] clocks me 12 / them 12 (rate 1 vs 1), initiative even (+0.10), posture race, safe questers 0/1, top threats: Sven - Leaping Reindeer 6.2
+T12 P0: inks Liquidator - Iced Over
+T12 P0: plays Vincenzo Santorini - On the Run for 4
+T13 P1: inks Pepita - Watchful Alebrije
+T13 P1: plays Mrs. Incredible - Super Stretchy for 5
+T13 P1: sings Strength of a Raging Fire with Sven - Leaping Reindeer
+T13 P1:     P1 picks Vincenzo Santorini - On the Run (P0's) [damage]
+T13 P1: Vincenzo Santorini - On the Run is banished
+T14 P0:   [principles] clocks me 12 / them 7 (rate 1 vs 2), initiative them (-0.31), posture defend, safe questers 0/1, top threats: Mrs. Incredible - Super Stretchy 6.8, Sven - Leaping Reindeer 6.2
+T14 P0: plays Hades - Looking for a Deal for 5
+T14 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P0:     P0 picks Mrs. Incredible - Super Stretchy (P1's) [debuff]
+T14 P0:   P1 puts Mrs. Incredible - Super Stretchy on the bottom of their deck
+T15 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T15 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T15 P1:     P1 picks Hades - Looking for a Deal (P0's) [debuff]
+T15 P1: Sven - Leaping Reindeer challenges Hades - Looking for a Deal: deals 5, takes 3
+T15 P1: Hades - Looking for a Deal is banished
+T15 P1: Sven - Leaping Reindeer is banished
+T15 P1: plays Junior Woodchuck Guidebook for 2
+T15 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T15 P1: Junior Woodchuck Guidebook is banished
+T15 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T16 P0:   [principles] clocks me 12 / them 12 (rate 1 vs 1), initiative even (+0.14), posture race, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T16 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [debuff]
+T16 P0: plays Cheshire Cat - Inexplicable for 3
+T16 P0: quests with Hades - Looking for a Deal (+1, now 3)
+T17 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T17 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P1: Peter Pan's Shadow - Elusive Prankster challenges Peter Pan's Shadow - Elusive Prankster: deals 2, takes 2
+T17 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T17 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P0:   [principles] clocks me 7 / them 7 (rate 2 vs 2), initiative even (+0.08), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 11.8
+T18 P0: inks Dumbo - Ninth Wonder of the Universe
+T18 P0: plays Mulan - Martial Arts Master for 4
+T18 P0:   Mulan - Martial Arts Master: Way of the Hero
+T18 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T18 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T18 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T18 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T19 P1: inks Luisa Madrigal - Pushing Through
+T19 P1: plays Luisa Madrigal - Confident Climber for 5
+T19 P1: plays Rafiki - Mystical Fighter for 1
+T20 P0:   [principles] clocks me 4 / them 4 (rate 5 vs 4), initiative even (+0.03), posture race, safe questers 1/4, top threats: Demona - Scourge of the Wyvern Clan 9.8, Luisa Madrigal - Confident Climber 5.9
+T20 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T20 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T20 P0:     P0 picks Luisa Madrigal - Confident Climber (P1's) [debuff]
+T20 P0: plays Jebidiah Farnsworth - Cookie for 2
+T20 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T20 P0: quests with Mulan - Martial Arts Master (+2, now 6)
+T20 P0:   Mulan - Martial Arts Master: Warrior Spirit
+T20 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard [buff]
+T20 P0: Isis Vanderchill - Ice Queen of St. Canard challenges Luisa Madrigal - Confident Climber: deals 4, takes 6
+T20 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T20 P0: Luisa Madrigal - Confident Climber is banished
+T20 P0: quests with Hades - Looking for a Deal (+1, now 7)
+T21 P1: Demona - Scourge of the Wyvern Clan challenges Mulan - Martial Arts Master: deals 5, takes 2
+T21 P1: Mulan - Martial Arts Master is banished
+T21 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T21 P1: plays Pepita - Watchful Alebrije for 2
+T22 P0:   [principles] clocks me 4 / them 4 (rate 3 vs 5), initiative even (-0.03), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Dumbo - Ninth Wonder of the Universe 5.4
+T22 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T22 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T22 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [debuff]
+T22 P0: Jebidiah Farnsworth - Cookie challenges Dumbo - Ninth Wonder of the Universe: deals 3, takes 3
+T22 P0: Jebidiah Farnsworth - Cookie is banished
+T22 P0: Dumbo - Ninth Wonder of the Universe is banished
+T22 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T22 P0: quests with Hades - Looking for a Deal (+1, now 9)
+T23 P1: Demona - Scourge of the Wyvern Clan challenges Hades - Looking for a Deal: deals 5, takes 3
+T23 P1: Hades - Looking for a Deal is banished
+T23 P1: plays Luisa Madrigal - Pushing Through for 1
+T24 P0:   [principles] clocks me 4 / them 4 (rate 3 vs 5), initiative even (-0.09), posture race, safe questers 2/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Pepita - Watchful Alebrije 5.0
+T24 P0: Peter Pan's Shadow - Elusive Prankster challenges Demona - Scourge of the Wyvern Clan: deals 2, takes 5
+T24 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T24 P0: Demona - Scourge of the Wyvern Clan is banished
+T24 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T24 P0: plays Merlin's Shop and Smithy - Magical Market for 2
+T24 P0: moves Cheshire Cat - Inexplicable to Merlin's Shop and Smithy - Magical Market
+T24 P0:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T25 P1: plays Strength of a Raging Fire for 3
+T25 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [damage]
+T25 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T26 P0:   [principles] clocks me 6 / them 5 (rate 1 vs 3), initiative them (-0.22), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Rafiki - Mystical Fighter 5.6
+T26 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T26 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T26 P0: Cheshire Cat - Inexplicable challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T26 P0: Pepita - Watchful Alebrije is banished
+T27 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T27 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T27 P1: plays Rafiki - Mystical Fighter for 1
+T27 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T27 P1: Rafiki - Mystical Fighter challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T27 P1: Cheshire Cat - Inexplicable is banished
+T27 P1: Rafiki - Mystical Fighter is banished
+T27 P1: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T28 P0:   [principles] clocks me 4 / them 4 (rate 2 vs 4), initiative them (-0.20), posture race, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Rafiki - Mystical Fighter 4.6
+T28 P0: plays Mulan - Elite Archer for 6
+T28 P0:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T29 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T29 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T29 P1:     P1 picks Mulan - Elite Archer (P0's) [debuff]
+T29 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P1: Demona - Scourge of the Wyvern Clan challenges Mulan - Elite Archer: deals 5, takes 2
+T29 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P1: Luisa Madrigal - Pushing Through challenges Mulan - Elite Archer: deals 2, takes 2
+T29 P1: Mulan - Elite Archer is banished
+T29 P1: plays Cheshire Cat - Inexplicable for 3
+T29 P1: quests with Rafiki - Mystical Fighter (+1, now 4)
+T30 P0:   [principles] clocks me 4 / them 3 (rate 2 vs 6), initiative them (-0.35), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Cheshire Cat - Inexplicable 4.2
+T30 P0: plays Vincenzo Santorini - On the Run for 4
+T30 P0: moves Demona - Scourge of the Wyvern Clan to Merlin's Shop and Smithy - Magical Market
+T30 P0:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T31 P1: plays Hades - Looking for a Deal for 5
+T31 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T31 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T31 P1:   P0 puts Demona - Scourge of the Wyvern Clan on the bottom of their deck
+T31 P1: plays Jafar - Royal Vizier for 2
+T31 P1: Peter Pan's Shadow - Elusive Prankster challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T31 P1: Demona - Scourge of the Wyvern Clan challenges Merlin's Shop and Smithy - Magical Market: deals 5, takes 0
+T31 P1: Merlin's Shop and Smithy - Magical Market is banished
+T31 P1: quests with Cheshire Cat - Inexplicable (+1, now 5)
+T31 P1: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T31 P1: quests with Rafiki - Mystical Fighter (+1, now 7)
+T32 P0:   [principles] clocks me 4 / them 2 (rate 2 vs 8), initiative them (-0.60), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T32 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T32 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T32 P0:     P0 picks Hades - Looking for a Deal (P1's) [debuff]
+T32 P0: Vincenzo Santorini - On the Run challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T32 P0: Luisa Madrigal - Pushing Through is banished
+T32 P0: plays Liquidator - Iced Over for 2
+T33 P1: plays Can't Hold It Back Anymore for 4
+T33 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T33 P1:     P1 picks Vincenzo Santorini - On the Run (P0's) [debuff]
+T33 P1: Vincenzo Santorini - On the Run is banished
+T33 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T33 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T33 P1: quests with Cheshire Cat - Inexplicable (+1, now 11)
+T33 P1: quests with Jafar - Royal Vizier (+1, now 12)
+T33 P1: quests with Rafiki - Mystical Fighter (+1, now 13)
+T33 P1: quests with Hades - Looking for a Deal (+1, now 14)
+T34 P0:   [principles] clocks me 5 / them 1 (rate 1 vs 7), initiative them (-0.47), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Hades - Looking for a Deal 2.5
+T34 P0: Liquidator - Iced Over challenges Rafiki - Mystical Fighter: deals 4, takes 0
+T34 P0: Rafiki - Mystical Fighter is banished
+T34 P0: plays Be King Undisputed for 4
+T34 P0:   Be King Undisputed: effect
+T34 P0:     P1 picks Peter Pan's Shadow - Elusive Prankster [banish_own]
+T34 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T34 P0: Isis Vanderchill - Ice Queen of St. Canard challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T34 P0: Cheshire Cat - Inexplicable is banished
+T34 P0: plays Liquidator - Iced Over for 2
+T35 P1: Jafar - Royal Vizier challenges Isis Vanderchill - Ice Queen of St. Canard: deals 3, takes 4
+T35 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T35 P1: Jafar - Royal Vizier is banished
+T35 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 16)
+T35 P1: plays Jafar - Royal Vizier for 2
+T35 P1: quests with Hades - Looking for a Deal (+1, now 17)
+T36 P0:   [principles] clocks me 14 / them 1 (rate 0 vs 4), initiative them (-0.38), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Hades - Looking for a Deal 2.5
+T36 P0: Liquidator - Iced Over challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T36 P0: Liquidator - Iced Over is banished
+T36 P0: Liquidator - Iced Over challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T36 P0: Liquidator - Iced Over is banished
+T36 P0: Demona - Scourge of the Wyvern Clan is banished
+T36 P0: plays Pepita - Watchful Alebrije for 2
+T36 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T37 P1: quests with Jafar - Royal Vizier (+1, now 18)
+T37 P1: quests with Hades - Looking for a Deal (+1, now 19)
+T38 P0:   [principles] clocks me 4 / them 1 (rate 2 vs 2), initiative even (-0.03), posture defend, safe questers 1/2, top threats: Hades - Looking for a Deal 2.5, Jafar - Royal Vizier 2.1
+T38 P0: Pepita - Watchful Alebrije challenges Hades - Looking for a Deal: deals 4, takes 3
+T38 P0: Pepita - Watchful Alebrije is banished
+T38 P0: Hades - Looking for a Deal is banished
+T38 P0: Dumbo - Ninth Wonder of the Universe challenges Jafar - Royal Vizier: deals 3, takes 3
+T38 P0: Dumbo - Ninth Wonder of the Universe is banished
+T38 P0: Jafar - Royal Vizier is banished
+T38 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T38 P0: plays Medallion Weights for 2
+T39 P1: plays Demona - Imperious Spellcaster for 3
+T40 P0:   [principles] clocks me 5 / them 1 (rate 1 vs 1), initiative even (-0.04), posture flip, safe questers 1/1, top threats: Demona - Imperious Spellcaster 2.4
+T40 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T40 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T40 P0:     P0 picks Demona - Imperious Spellcaster (P1's) [debuff]
+T40 P0: Dumbo - Ninth Wonder of the Universe challenges Demona - Imperious Spellcaster: deals 3, takes 4
+T40 P0: Dumbo - Ninth Wonder of the Universe is banished
+T40 P0: Demona - Imperious Spellcaster is banished
+T41 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T41 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T41 P1: plays Rafiki - Mystical Fighter for 1
+T42 P0:   [principles] clocks me 5 / them 1 (rate 1 vs 3), initiative them (-0.25), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Rafiki - Mystical Fighter 1.6
+T42 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T42 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T42 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T42 P0: plays Jebidiah Farnsworth - Cookie for 2
+T42 P0: plays Jebidiah Farnsworth - Cookie for 2
+T42 P0: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 13)
+T43 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 21)
+T43 P1: GAME OVER: P1 wins

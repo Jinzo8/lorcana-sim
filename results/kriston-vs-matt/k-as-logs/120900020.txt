@@ -1,0 +1,143 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Toulouse - Rough and Tumble
+T2 P1: inks Mickey Mouse - Best in Town
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Hades - Looking for a Deal
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Aurora - Holding Court [play_free]
+T4 P1:   P1 plays Aurora - Holding Court for free
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.45), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 8.6, Pocahontas - Guiding the Tribe 5.0
+T5 P0: inks Strength of a Raging Fire
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Mickey Mouse - Expedition Leader for 4
+T6 P1: Pocahontas - Guiding the Tribe challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T6 P1: Aurora - Holding Court challenges Pepita - Watchful Alebrije: deals 1, takes 2
+T6 P1: Pepita - Watchful Alebrije is banished
+T6 P1: Aurora - Holding Court is banished
+T6 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.24), posture defend, safe questers 0/1, top threats: Mickey Mouse - Expedition Leader 11.2, Pocahontas - Guiding the Tribe 6.0
+T7 P0: inks Rafiki - Mystical Fighter
+T7 P0: plays Demona - Imperious Spellcaster for 3
+T7 P0: plays Toulouse - Rough and Tumble for 2
+T7 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [discard_own]
+T7 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T7 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T7 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T7 P0: Demona - Imperious Spellcaster challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: inks Dale - Ready for His Shot
+T8 P1: plays Pluto - Friendly Pooch for 1
+T8 P1: plays Grandmother Willow - Ancient Advisor for 2
+T9 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative even (+0.05), posture defend, safe questers 0/3, top threats: Mickey Mouse - Expedition Leader 9.2, Grandmother Willow - Ancient Advisor 4.9
+T9 P0: plays Luisa Madrigal - Confident Climber for 5
+T10 P1: inks Thomas - Wide-Eyed Recruit
+T10 P1: plays Elinor - Renowned Diplomat for 3
+T10 P1: quests with Mickey Mouse - Expedition Leader (+2, now 4)
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:   [principles] clocks me 5 / them 3 (rate 4 vs 5), initiative even (+0.07), posture defend, safe questers 1/4, top threats: Mickey Mouse - Expedition Leader 7.2, Elinor - Renowned Diplomat 4.3
+T11 P0: Luisa Madrigal - Confident Climber challenges Mickey Mouse - Expedition Leader: deals 6, takes 2
+T11 P0: Mickey Mouse - Expedition Leader is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T11 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T11 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T11 P0: plays Cheshire Cat - Inexplicable for 3
+T11 P0:     P0 picks Demona - Scourge of the Wyvern Clan [discard_own]
+T11 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T11 P0: quests with Demona - Imperious Spellcaster (+1, now 1)
+T12 P1: plays Elinor - Renowned Diplomat for 3
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   [principles] clocks me 4 / them 4 (rate 5 vs 4), initiative me (+0.25), posture race, safe questers 2/5, top threats: Elinor - Renowned Diplomat 5.4, Elinor - Renowned Diplomat 5.4
+T13 P0: quests with Luisa Madrigal - Confident Climber (+1, now 2)
+T13 P0: quests with Demona - Imperious Spellcaster (+1, now 3)
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan [discard_own]
+T13 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T13 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T13 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T13 P0: quests with Cheshire Cat - Inexplicable (+1, now 4)
+T13 P0: quests with Toulouse - Rough and Tumble (+1, now 5)
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 6)
+T13 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T14 P1: plays Finnick - Tiny Terror for 0
+T14 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T14 P1:     P1 picks Toulouse - Rough and Tumble (P0's) [bounce]
+T14 P1:   returns Toulouse - Rough and Tumble to hand
+T14 P1: Elinor - Renowned Diplomat challenges Shere Khan - Khan Industries CEO: deals 3, takes 4
+T14 P1: Shere Khan - Khan Industries CEO is banished
+T14 P1: Elinor - Renowned Diplomat is banished
+T14 P1: Elinor - Renowned Diplomat challenges Luisa Madrigal - Confident Climber: deals 3, takes 6
+T14 P1: Luisa Madrigal - Confident Climber is banished
+T14 P1: Elinor - Renowned Diplomat is banished
+T15 P0:   [principles] clocks me 6 / them 5 (rate 2 vs 3), initiative even (+0.10), posture flip, safe questers 2/2, top threats: Grandmother Willow - Ancient Advisor 5.9, Finnick - Tiny Terror 5.8
+T15 P0: plays Shere Khan - Khan Industries CEO for 4
+T15 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T15 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T15 P0: Demona - Imperious Spellcaster challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: plays Toulouse - Rough and Tumble for 2
+T15 P0: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T16 P1: plays Nani - Stage Manager for 3
+T16 P1:     P1 picks Ursula - Deceiver [look_take]
+T16 P1: plays Ursula - Deceiver for 2
+T16 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T17 P0:   [principles] clocks me 3 / them 4 (rate 4 vs 4), initiative even (+0.11), posture race, safe questers 1/4, top threats: Nani - Stage Manager 4.2, Ursula - Deceiver 3.9
+T17 P0: plays Rafiki - Mystical Fighter for 1
+T17 P0: quests with Demona - Imperious Spellcaster (+1, now 8)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T18 P1: inks Lionheart - Incumbent Mayor
+T18 P1: quests with Ursula - Deceiver (+1, now 5)
+T18 P1: quests with Pluto - Friendly Pooch (+1, now 6)
+T18 P1: quests with Finnick - Tiny Terror (+1, now 7)
+T18 P1: quests with Nani - Stage Manager (+1, now 8)
+T19 P0:   [principles] clocks me 2 / them 3 (rate 5 vs 4), initiative me (+0.16), posture race, safe questers 1/5, top threats: Nani - Stage Manager 3.2, Ursula - Deceiver 2.9
+T19 P0: Cheshire Cat - Inexplicable challenges Nani - Stage Manager: deals 3, takes 3
+T19 P0: Nani - Stage Manager is banished
+T19 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T19 P0: Demona - Imperious Spellcaster challenges Ursula - Deceiver: deals 4, takes 1
+T19 P0: Ursula - Deceiver is banished
+T19 P0: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T19 P0: Pluto - Friendly Pooch is banished
+T19 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T19 P0: Rafiki - Mystical Fighter challenges Finnick - Tiny Terror: deals 3, takes 1
+T19 P0: Finnick - Tiny Terror is banished
+T19 P0: quests with Toulouse - Rough and Tumble (+1, now 10)
+T20 P1: plays Grandmother Willow - Ancient Advisor for 2
+T21 P0:   [principles] clocks me 2 / them 8 (rate 5 vs 1), initiative me (+0.59), posture race, safe questers 2/5, top threats: Grandmother Willow - Ancient Advisor 2.9
+T21 P0: quests with Shere Khan - Khan Industries CEO (+1, now 11)
+T21 P0: quests with Demona - Imperious Spellcaster (+1, now 12)
+T21 P0: plays Jafar - Royal Vizier for 2
+T21 P0: plays Jafar - Royal Vizier for 2
+T21 P0: quests with Toulouse - Rough and Tumble (+1, now 13)
+T21 P0: quests with Cheshire Cat - Inexplicable (+1, now 14)
+T21 P0: quests with Rafiki - Mystical Fighter (+1, now 15)
+T22 P1: plays Mike Wazowski - Heroic Climber for 1
+T22 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T22 P1: plays Elinor - Renowned Diplomat for 4
+T22 P1: Grandmother Willow - Ancient Advisor challenges Rafiki - Mystical Fighter: deals 1, takes 0
+T22 P1: Rafiki - Mystical Fighter is banished
+T22 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T23 P0:   [principles] clocks me 1 / them 4 (rate 6 vs 3), initiative me (+0.29), posture race, safe questers 2/6, top threats: Elinor - Renowned Diplomat 2.3, Grandmother Willow - Ancient Advisor 1.8
+T23 P0: quests with Demona - Imperious Spellcaster (+1, now 16)
+T23 P0: quests with Cheshire Cat - Inexplicable (+1, now 17)
+T23 P0: quests with Shere Khan - Khan Industries CEO (+1, now 18)
+T23 P0: quests with Toulouse - Rough and Tumble (+1, now 19)
+T23 P0: quests with Jafar - Royal Vizier (+1, now 20)
+T23 P0: GAME OVER: P0 wins

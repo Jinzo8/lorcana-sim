@@ -1,0 +1,79 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Pocahontas - Peacekeeper
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Demona - Imperious Spellcaster
+T3 P0:   [principles] clocks me 8 / them 34 (rate 2 vs 0), initiative me (+0.89), posture race, safe questers 1/1, top threats: none
+T3 P0: inks Aladdin - Doing His Part
+T3 P0: plays Grandmother Willow - Ancient Advisor for 2
+T3 P0: plays Aurora - Holding Court for 0
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Jafar - Royal Vizier
+T4 P1: plays Benja - Guardian of the Dragon Gem for 3
+T4 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T5 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative me (+0.31), posture race, safe questers 1/3, top threats: Benja - Guardian of the Dragon Gem 9.1
+T5 P0: inks Mickey Mouse - Amber Champion
+T5 P0: plays Grandmother Willow - Ancient Advisor for 1
+T5 P0: quests with Aurora - Holding Court (+1, now 3)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: plays Mickey Mouse - Amber Champion for 3
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T5 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Shere Khan - Khan Industries CEO for 4
+T6 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T6 P1:     P1 picks Benja - Guardian of the Dragon Gem [buff]
+T6 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T7 P0:   [principles] clocks me 3 / them 5 (rate 6 vs 3), initiative me (+0.38), posture race, safe questers 2/5, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T7 P0: inks Mickey Mouse - Expedition Leader
+T7 P0: quests with Aurora - Holding Court (+1, now 7)
+T7 P0:   Aurora - Holding Court: ROYAL WELCOME
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 9)
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 11)
+T7 P0: quests with Mickey Mouse - Amber Champion (+1, now 12)
+T7 P0: plays Mike Wazowski - Heroic Climber for 0
+T7 P0:   P0 takes revealed Nani - Stage Manager
+T7 P0:   P1 takes revealed Luisa Madrigal - Pushing Through
+T7 P0: plays Nani - Stage Manager for 3
+T7 P0:     P0 picks Mickey Mouse - Best in Town [look_take]
+T7 P0: plays Mickey Mouse - Best in Town for 1
+T8 P1: inks Luisa Madrigal - Pushing Through
+T8 P1: plays Sven - Leaping Reindeer for 4
+T8 P1: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T8 P1: Sven - Leaping Reindeer challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T8 P1: Mickey Mouse - Amber Champion is banished
+T8 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: Mickey Mouse - Best in Town is banished
+T8 P1: sings Strength of a Raging Fire with Benja - Guardian of the Dragon Gem
+T8 P1:     P1 picks Nani - Stage Manager (P0's) [damage]
+T8 P1: Nani - Stage Manager is banished
+T9 P0:   [principles] clocks me 2 / them 4 (rate 6 vs 4), initiative even (+0.13), posture race, safe questers 0/5, top threats: Benja - Guardian of the Dragon Gem 5.1, Shere Khan - Khan Industries CEO 3.5
+T9 P0: plays Thomas - Wide-Eyed Recruit for 0
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 13)
+T9 P0:   P0 takes revealed Aurora - Holding Court
+T9 P0: plays Aurora - Holding Court for 1
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 15)
+T9 P0: quests with Aurora - Holding Court (+1, now 16)
+T9 P0:   Aurora - Holding Court: ROYAL WELCOME
+T9 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 17)
+T9 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 18)
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P1: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T10 P1: Mike Wazowski - Heroic Climber is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T10 P1: Mickey Mouse - Best in Town is banished
+T10 P1: Benja - Guardian of the Dragon Gem challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T10 P1: Grandmother Willow - Ancient Advisor is banished
+T10 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T10 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T10 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [debuff]
+T11 P0:   [principles] clocks me 1 / them 3 (rate 4 vs 7), initiative them (-0.32), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 3.9, Benja - Guardian of the Dragon Gem 3.1
+T11 P0: quests with Aurora - Holding Court (+1, now 19)
+T11 P0:   Aurora - Holding Court: ROYAL WELCOME
+T11 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 20)
+T11 P0: GAME OVER: P0 wins

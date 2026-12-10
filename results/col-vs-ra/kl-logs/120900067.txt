@@ -1,0 +1,116 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 5
+T1 P1: inks Liquidator - Iced Over
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Max Goof - Rebellious Teen
+T2 P0: plays Angel - Siren Singer for 1
+T3 P1: inks Dumbo - Ninth Wonder of the Universe
+T3 P1: plays Liquidator - Iced Over for 2
+T4 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative even (-0.04), posture race, safe questers 0/1, top threats: Liquidator - Iced Over 1.3
+T4 P0: inks Max Goof - Rebellious Teen
+T4 P0: plays Ursula - Vanessa for 2
+T5 P1: inks Merlin's Shop and Smithy - Magical Market
+T5 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative even (-0.08), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Liquidator - Iced Over 1.3
+T6 P0: inks Circle of Life
+T6 P0: plays Akood et Emuti for 3
+T7 P1: inks Merlin's Shop and Smithy - Magical Market
+T7 P1: plays Vincenzo Santorini - On the Run for 4
+T7 P1: quests with Cheshire Cat - Inexplicable (+1, now 1)
+T8 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative them (-0.30), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 11.5, Cheshire Cat - Inexplicable 6.2
+T8 P0: inks Prince Phillip - Vanquisher of Foes
+T8 P0: plays Ariel - Ethereal Voice for 4
+T9 P1: inks Merlin's Shop and Smithy - Magical Market
+T9 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T9 P1: quests with Vincenzo Santorini - On the Run (+2, now 3)
+T9 P1: quests with Cheshire Cat - Inexplicable (+1, now 4)
+T10 P0:   [principles] clocks me 5 / them 4 (rate 4 vs 4), initiative them (-0.15), posture defend, safe questers 0/3, top threats: Vincenzo Santorini - On the Run 9.5, Dumbo - Ninth Wonder of the Universe 5.4
+T10 P0: inks Prince Phillip - Vanquisher of Foes
+T10 P0: plays Chernabog - Unnatural Force for 5
+T10 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T10 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T11 P1: inks Luisa Madrigal - Confident Climber
+T11 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P1: Liquidator - Iced Over challenges Ariel - Ethereal Voice: deals 4, takes 3
+T11 P1: Ariel - Ethereal Voice is banished
+T11 P1: Liquidator - Iced Over is banished
+T11 P1: Dumbo - Ninth Wonder of the Universe challenges Angel - Siren Singer: deals 3, takes 2
+T11 P1: Angel - Siren Singer is banished
+T11 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T12 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.24), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Dumbo - Ninth Wonder of the Universe 5.4
+T12 P0: inks Circle of Life
+T12 P0: Chernabog - Unnatural Force challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T12 P0: Cheshire Cat - Inexplicable is banished
+T12 P0: plays To Wither a Flower for 4
+T12 P0: Dumbo - Ninth Wonder of the Universe is banished
+T13 P1: inks Luisa Madrigal - Pushing Through
+T13 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T13 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P1: Demona - Scourge of the Wyvern Clan challenges Chernabog - Unnatural Force: deals 5, takes 5
+T13 P1: Chernabog - Unnatural Force is banished
+T14 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.61), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Demona - Scourge of the Wyvern Clan 9.8
+T14 P0: inks Tod - Clever Fox
+T14 P0: plays Don Karnage - Debonair Pirate for 6
+T14 P0: Demona - Scourge of the Wyvern Clan is banished
+T15 P1: plays Hades - Looking for a Deal for 5
+T15 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T15 P1:   P0 puts Don Karnage - Debonair Pirate on the bottom of their deck
+T15 P1: plays Medallion Weights for 2
+T15 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T16 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 3), initiative them (-0.56), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T16 P0: plays Meilin Lee - Losing Control for 3
+T16 P0:     P0 picks Strike a Good Match [look_take]
+T16 P0: plays Akood et Emuti for 3
+T17 P1: plays Vincenzo Santorini - On the Run for 4
+T17 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 8)
+T17 P1: plays Jebidiah Farnsworth - Cookie for 2
+T17 P1: quests with Hades - Looking for a Deal (+1, now 9)
+T18 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 5), initiative them (-0.49), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Vincenzo Santorini - On the Run 5.5
+T18 P0: plays Max Goof - Chart Topper for 6
+T19 P1: plays Mulan - Martial Arts Master for 4
+T19 P1:   Mulan - Martial Arts Master: Way of the Hero
+T19 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T19 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T19 P1: quests with Vincenzo Santorini - On the Run (+2, now 13)
+T19 P1: quests with Hades - Looking for a Deal (+1, now 14)
+T20 P0:   [principles] clocks me 5 / them 1 (rate 4 vs 7), initiative them (-0.30), posture defend, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 3.9, Vincenzo Santorini - On the Run 3.5
+T20 P0: Ursula - Vanessa challenges Demona - Scourge of the Wyvern Clan: deals 1, takes 5
+T20 P0: Ursula - Vanessa is banished
+T20 P0: Max Goof - Chart Topper challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T20 P0: Max Goof - Chart Topper is banished
+T20 P0: Demona - Scourge of the Wyvern Clan is banished
+T20 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T20 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [bounce]
+T20 P0:     P0 picks Strike a Good Match [discard_own]
+T20 P0:   discards Strike a Good Match, returns Vincenzo Santorini - On the Run to hand
+T21 P1: quests with Mulan - Martial Arts Master (+2, now 16)
+T21 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T21 P1:     P1 picks Hades - Looking for a Deal [buff]
+T21 P1: plays Vincenzo Santorini - On the Run for 4
+T21 P1: quests with Hades - Looking for a Deal (+1, now 17)
+T21 P1: plays Jebidiah Farnsworth - Cookie for 2
+T22 P0:   [principles] clocks me 5 / them 1 (rate 4 vs 5), initiative them (-0.24), posture defend, safe questers 1/2, top threats: Vincenzo Santorini - On the Run 3.5, Mulan - Martial Arts Master 3.2
+T22 P0: Meilin Lee - Losing Control challenges Mulan - Martial Arts Master: deals 2, takes 2
+T22 P0: Milo Thatch - Getting His Hands Dirty challenges Hades - Looking for a Deal: deals 5, takes 3
+T22 P0: Hades - Looking for a Deal is banished
+T22 P0: plays Malicious, Mean, and Scary for 3
+T22 P0: Mulan - Martial Arts Master is banished
+T22 P0: plays Ariel - Ethereal Voice for 4
+T23 P1: plays Hades - Looking for a Deal for 5
+T23 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T23 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T23 P1:   P0 puts Ariel - Ethereal Voice on the bottom of their deck
+T23 P1: Jebidiah Farnsworth - Cookie challenges Milo Thatch - Getting His Hands Dirty: deals 3, takes 5
+T23 P1: Milo Thatch - Getting His Hands Dirty is banished
+T23 P1: Jebidiah Farnsworth - Cookie is banished
+T23 P1: quests with Vincenzo Santorini - On the Run (+2, now 19)
+T23 P1: Jebidiah Farnsworth - Cookie challenges Meilin Lee - Losing Control: deals 3, takes 2
+T23 P1: Meilin Lee - Losing Control is banished
+T23 P1: Jebidiah Farnsworth - Cookie is banished
+T24 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 3), initiative them (-0.72), posture defend, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 3.5, Hades - Looking for a Deal 2.5
+T24 P0: plays Chernabog - Unnatural Force for 5
+T24 P0: plays Ursula - Vanessa for 2
+T25 P1: quests with Vincenzo Santorini - On the Run (+2, now 21)
+T25 P1: GAME OVER: P1 wins

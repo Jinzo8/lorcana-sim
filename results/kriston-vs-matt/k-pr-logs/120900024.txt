@@ -1,0 +1,126 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 5
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Mickey Mouse - Best in Town
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Pepita - Watchful Alebrije
+T3 P0:   [principles] clocks me 8 / them 34 (rate 2 vs 0), initiative me (+0.89), posture race, safe questers 1/1, top threats: none
+T3 P0: inks Aurora - Holding Court
+T3 P0: plays Grandmother Willow - Ancient Advisor for 2
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Angel - Experiment 624
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 5 / them 13 (rate 3 vs 1), initiative me (+0.27), posture race, safe questers 0/2, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Thomas - Wide-Eyed Recruit
+T5 P0: plays Pluto - Friendly Pooch for 0
+T5 P0: plays Elinor - Renowned Diplomat for 4
+T5 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T5 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P1: inks Toulouse - Rough and Tumble
+T6 P1: plays Hades - Looking for a Deal for 5
+T6 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T6 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T6 P1:   P0 puts Elinor - Renowned Diplomat on the bottom of their deck
+T6 P1: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T6 P1: Mickey Mouse - Best in Town is banished
+T7 P0:   [principles] clocks me 6 / them 8 (rate 2 vs 2), initiative them (-0.25), posture race, safe questers 0/2, top threats: Hades - Looking for a Deal 6.5, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Mickey Mouse - Expedition Leader
+T7 P0: plays Mickey Mouse - Best in Town for 0
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 6)
+T7 P0: plays Elinor - Renowned Diplomat for 4
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 7)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1: inks Luisa Madrigal - Pushing Through
+T8 P1: plays Shere Khan - Khan Industries CEO for 4
+T8 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P1:     P1 picks Hades - Looking for a Deal [buff]
+T8 P1: Hades - Looking for a Deal challenges Pluto - Friendly Pooch: deals 3, takes 0
+T8 P1: Pluto - Friendly Pooch is banished
+T8 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: Pepita - Watchful Alebrije challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T9 P0:   [principles] clocks me 4 / them 6 (rate 3 vs 3), initiative even (-0.14), posture race, safe questers 0/2, top threats: Shere Khan - Khan Industries CEO 5.5, Hades - Looking for a Deal 5.5
+T9 P0: Elinor - Renowned Diplomat challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T9 P0: Pepita - Watchful Alebrije is banished
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 9)
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1: inks Pepita - Watchful Alebrije
+T10 P1: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T10 P1: Mickey Mouse - Best in Town is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P1: Hades - Looking for a Deal challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T10 P1: Elinor - Renowned Diplomat is banished
+T10 P1: plays Jafar - Royal Vizier for 2
+T11 P0:   [principles] clocks me 19 / them 4 (rate 0 vs 5), initiative them (-0.90), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 9.8, Shere Khan - Khan Industries CEO 5.5
+T11 P0: inks Aladdin - Doing His Part
+T11 P0: plays Grandmother Willow - Ancient Advisor for 2
+T11 P0: plays Lionheart - Incumbent Mayor for 5
+T11 P0:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T11 P0:     P0 picks Grandmother Willow - Ancient Advisor [buff]
+T11 P0:     P0 picks Lionheart - Incumbent Mayor [buff]
+T12 P1: Demona - Scourge of the Wyvern Clan challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T12 P1: Hades - Looking for a Deal challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T12 P1: Lionheart - Incumbent Mayor is banished
+T12 P1: Hades - Looking for a Deal is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: plays Toulouse - Rough and Tumble for 2
+T12 P1: plays Rafiki - Mystical Fighter for 1
+T12 P1: plays Junior Woodchuck Guidebook for 2
+T12 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T12 P1: Junior Woodchuck Guidebook is banished
+T12 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T12 P1: sings Strength of a Raging Fire with Shere Khan - Khan Industries CEO
+T12 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [damage]
+T12 P1: Grandmother Willow - Ancient Advisor is banished
+T12 P1: quests with Jafar - Royal Vizier (+1, now 1)
+T13 P0:   [principles] clocks me 19 / them 3 (rate 0 vs 6), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Shere Khan - Khan Industries CEO 4.5
+T13 P0: inks Dale - Ready for His Shot
+T13 P0: plays Lionheart - Incumbent Mayor for 6
+T13 P0:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T13 P0:     P0 picks Lionheart - Incumbent Mayor [buff]
+T14 P1: Shere Khan - Khan Industries CEO challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T14 P1: Shere Khan - Khan Industries CEO is banished
+T14 P1: Jafar - Royal Vizier challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T14 P1: Lionheart - Incumbent Mayor is banished
+T14 P1: Jafar - Royal Vizier is banished
+T14 P1: plays Luisa Madrigal - Confident Climber for 5
+T14 P1: quests with Toulouse - Rough and Tumble (+1, now 2)
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T14 P1: quests with Rafiki - Mystical Fighter (+1, now 5)
+T15 P0:   [principles] clocks me 19 / them 3 (rate 0 vs 5), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Luisa Madrigal - Confident Climber 4.9
+T15 P0: plays Pocahontas - Guiding the Tribe for 2
+T15 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T16 P1: plays Luisa Madrigal - Pushing Through for 1
+T16 P1: plays Jafar - Royal Vizier for 2
+T16 P1: quests with Toulouse - Rough and Tumble (+1, now 6)
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 8)
+T16 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P1: quests with Rafiki - Mystical Fighter (+1, now 9)
+T16 P1: quests with Luisa Madrigal - Confident Climber (+1, now 10)
+T17 P0:   [principles] clocks me 7 / them 2 (rate 1 vs 7), initiative them (-0.65), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Luisa Madrigal - Confident Climber 3.9
+T17 P0: plays Thomas - Wide-Eyed Recruit for 1
+T17 P0: Pocahontas - Guiding the Tribe challenges Toulouse - Rough and Tumble: deals 2, takes 1
+T17 P0: Toulouse - Rough and Tumble is banished
+T18 P1: Luisa Madrigal - Pushing Through challenges Pocahontas - Guiding the Tribe: deals 2, takes 2
+T18 P1: Pocahontas - Guiding the Tribe is banished
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T18 P1: plays Luisa Madrigal - Pushing Through for 1
+T18 P1: quests with Rafiki - Mystical Fighter (+1, now 13)
+T18 P1: quests with Luisa Madrigal - Confident Climber (+1, now 14)
+T18 P1: quests with Jafar - Royal Vizier (+1, now 15)
+T19 P0:   [principles] clocks me 7 / them 1 (rate 1 vs 7), initiative them (-0.66), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Confident Climber 2.9
+T19 P0: plays Nani - Stage Manager for 3
+T19 P0:     P0 picks Mike Wazowski - Heroic Climber [look_take]
+T19 P0: plays Mike Wazowski - Heroic Climber for 2
+T19 P0:   P0 takes revealed Dale - Ready for His Shot
+T19 P0:   P1 takes revealed Shere Khan - Khan Industries CEO
+T19 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 10)
+T20 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T20 P1: quests with Rafiki - Mystical Fighter (+1, now 18)
+T20 P1: quests with Luisa Madrigal - Confident Climber (+1, now 19)
+T20 P1: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T20 P1: GAME OVER: P1 wins

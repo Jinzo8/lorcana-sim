@@ -1,0 +1,97 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 5
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Toulouse - Rough and Tumble
+T2 P1: inks Aurora - Holding Court
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Aurora - Holding Court 5.8
+T3 P0: inks Luisa Madrigal - Confident Climber
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Grandmother Willow - Ancient Advisor for 2
+T4 P1: plays Aurora - Holding Court for 0
+T5 P0:   [principles] clocks me 13 / them 6 (rate 1 vs 3), initiative them (-0.33), posture flip, safe questers 1/1, top threats: Grandmother Willow - Ancient Advisor 5.9, Aurora - Holding Court 5.8
+T5 P0: inks Demona - Imperious Spellcaster
+T5 P0: plays Toulouse - Rough and Tumble for 2
+T5 P0: plays Rafiki - Mystical Fighter for 1
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Mickey Mouse - Expedition Leader for 3
+T7 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 5), initiative them (-0.19), posture defend, safe questers 1/3, top threats: Mickey Mouse - Expedition Leader 9.2, Grandmother Willow - Ancient Advisor 4.9
+T7 P0: inks Junior Woodchuck Guidebook
+T7 P0: plays Sven - Leaping Reindeer for 4
+T8 P1: inks Ursula - Deceiver
+T8 P1: plays Elinor - Renowned Diplomat for 3
+T8 P1: plays Mickey Mouse - Best in Town for 1
+T8 P1: quests with Mickey Mouse - Expedition Leader (+2, now 2)
+T8 P1: quests with Aurora - Holding Court (+1, now 3)
+T8 P1:     P1 picks Pepita - Watchful Alebrije (P0's) [debuff_strength]
+T8 P1:   Pepita - Watchful Alebrije gets -2 strength
+T8 P1:   Aurora - Holding Court: ROYAL WELCOME
+T8 P1: quests with Aurora - Holding Court (+1, now 4)
+T8 P1:     P1 picks Sven - Leaping Reindeer (P0's) [debuff_strength]
+T8 P1:   Sven - Leaping Reindeer gets -2 strength
+T8 P1:   Aurora - Holding Court: ROYAL WELCOME
+T8 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T8 P1:     P1 picks Toulouse - Rough and Tumble (P0's) [debuff_strength]
+T8 P1:   Toulouse - Rough and Tumble gets -2 strength
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1:     P1 picks Sven - Leaping Reindeer (P0's) [debuff]
+T9 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 8), initiative them (-0.39), posture defend, safe questers 1/4, top threats: Mickey Mouse - Expedition Leader 5.2, Mickey Mouse - Best in Town 4.6
+T9 P0: inks Luisa Madrigal - Confident Climber
+T9 P0: plays Shere Khan - Khan Industries CEO for 4
+T9 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T9 P0: Sven - Leaping Reindeer challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Toulouse - Rough and Tumble for 2
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T9 P0: Rafiki - Mystical Fighter is banished
+T9 P0: Mickey Mouse - Expedition Leader is banished
+T9 P0: Pepita - Watchful Alebrije challenges Aurora - Holding Court: deals 2, takes 1
+T9 P0: Aurora - Holding Court is banished
+T10 P1: inks Finnick - Tiny Terror
+T10 P1: plays Pocahontas - Peacekeeper for 5
+T10 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T10 P1: Elinor - Renowned Diplomat challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T10 P1: Pepita - Watchful Alebrije is banished
+T10 P1: quests with Mickey Mouse - Best in Town (+2, now 8)
+T10 P1: quests with Aurora - Holding Court (+1, now 9)
+T10 P1:   Aurora - Holding Court: ROYAL WELCOME
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T11 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 6), initiative them (-0.18), posture defend, safe questers 1/4, top threats: Pocahontas - Peacekeeper 5.5, Mickey Mouse - Best in Town 4.6
+T11 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T11 P0: Mickey Mouse - Best in Town is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: plays Rafiki - Mystical Fighter for 1
+T12 P1: plays Dale - Ready for His Shot for 4
+T12 P1: quests with Pocahontas - Peacekeeper (+2, now 12)
+T12 P1: quests with Aurora - Holding Court (+1, now 13)
+T12 P1:   Aurora - Holding Court: ROYAL WELCOME
+T12 P1: quests with Elinor - Renowned Diplomat (+1, now 14)
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T12 P1: Shere Khan - Khan Industries CEO is banished
+T13 P0:   [principles] clocks me 5 / them 1 (rate 4 vs 6), initiative them (-0.35), posture defend, safe questers 1/4, top threats: Pocahontas - Peacekeeper 3.9, Dale - Ready for His Shot 3.5
+T13 P0: Sven - Leaping Reindeer challenges Aurora - Holding Court: deals 5, takes 2
+T13 P0: Sven - Leaping Reindeer is banished
+T13 P0: Aurora - Holding Court is banished
+T13 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T13 P0: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 4
+T13 P0: Rafiki - Mystical Fighter is banished
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: plays Jafar - Royal Vizier for 2
+T14 P1: inks Nani - Stage Manager
+T14 P1: quests with Pocahontas - Peacekeeper (+2, now 17)
+T14 P1: quests with Dale - Ready for His Shot (+2, now 19)
+T14 P1: plays Pluto - Friendly Pooch for 1
+T14 P1: plays Dale - Ready for His Shot for 4
+T15 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 7), initiative them (-0.43), posture defend, safe questers 1/3, top threats: Pocahontas - Peacekeeper 3.9, Dale - Ready for His Shot 3.5
+T15 P0: plays Angel - Experiment 624 for 4
+T15 P0: quests with Jafar - Royal Vizier (+1, now 1)
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 2)
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 3)
+T16 P1: quests with Pocahontas - Peacekeeper (+2, now 21)
+T16 P1: GAME OVER: P1 wins

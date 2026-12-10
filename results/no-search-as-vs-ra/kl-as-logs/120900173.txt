@@ -1,0 +1,128 @@
+T0 P1: P1 mulligans 2
+T0 P0: P0 mulligans 0
+T1 P1: inks Cheshire Cat - Inexplicable
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Demona - Scourge of the Wyvern Clan
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Jebidiah Farnsworth - Cookie
+T4 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.64), posture race, safe questers 1/1, top threats: none
+T4 P0: inks Rafiki - Mystical Fighter
+T4 P0: plays Pepita - Watchful Alebrije for 2
+T4 P0: quests with Rafiki - Mystical Fighter (+1, now 1)
+T5 P1: inks Demona - Scourge of the Wyvern Clan
+T5 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative even (+0.07), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2
+T6 P0: inks Pepita - Watchful Alebrije
+T6 P0: plays Benja - Guardian of the Dragon Gem for 3
+T6 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P1: inks Luisa Madrigal - Pushing Through
+T7 P1: plays Be King Undisputed for 4
+T7 P1:   Be King Undisputed: effect
+T7 P1:     P0 picks Rafiki - Mystical Fighter [banish_own]
+T7 P1: Rafiki - Mystical Fighter is banished
+T8 P0:   [principles] clocks me 6 / them 13 (rate 3 vs 1), initiative me (+0.23), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2
+T8 P0: inks Jafar - Royal Vizier
+T8 P0: plays Strength of a Raging Fire for 3
+T8 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [damage]
+T8 P0: quests with Pepita - Watchful Alebrije (+1, now 2)
+T9 P1: inks Luisa Madrigal - Pushing Through
+T9 P1: plays Hades - Looking for a Deal for 5
+T9 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T9 P1:   P0 puts Benja - Guardian of the Dragon Gem on the bottom of their deck
+T9 P1: Cheshire Cat - Inexplicable challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T9 P1: Pepita - Watchful Alebrije is banished
+T9 P1: Cheshire Cat - Inexplicable is banished
+T10 P0:   [principles] clocks me 31 / them 13 (rate 0 vs 1), initiative them (-0.70), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5
+T10 P0: inks Hades - Looking for a Deal
+T10 P0: plays Mrs. Incredible - Super Stretchy for 5
+T11 P1: inks Jebidiah Farnsworth - Cookie
+T11 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P1: sings Be King Undisputed with Hades - Looking for a Deal
+T11 P1:   Be King Undisputed: effect
+T11 P1:     P0 picks Mrs. Incredible - Super Stretchy [banish_own]
+T11 P1: Mrs. Incredible - Super Stretchy is banished
+T12 P0:   [principles] clocks me 31 / them 6 (rate 0 vs 3), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 11.8, Hades - Looking for a Deal 6.5
+T12 P0: inks Demona - Scourge of the Wyvern Clan
+T12 P0: plays Shere Khan - Khan Industries CEO for 4
+T12 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T12 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T13 P1: plays Be King Undisputed for 4
+T13 P1:   Be King Undisputed: effect
+T13 P1:     P0 picks Shere Khan - Khan Industries CEO [banish_own]
+T13 P1: Shere Khan - Khan Industries CEO is banished
+T13 P1: quests with Hades - Looking for a Deal (+1, now 1)
+T13 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 3)
+T14 P0:   [principles] clocks me 31 / them 5 (rate 0 vs 3), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 11.8, Hades - Looking for a Deal 6.5
+T14 P0: plays Sven - Leaping Reindeer for 4
+T14 P0: Sven - Leaping Reindeer challenges Hades - Looking for a Deal: deals 5, takes 3
+T14 P0: Sven - Leaping Reindeer is banished
+T14 P0: Hades - Looking for a Deal is banished
+T15 P1: plays Wasabi - Called into Battle for 5
+T15 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 5)
+T16 P0:   [principles] clocks me 31 / them 4 (rate 0 vs 4), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 9.8, Wasabi - Called into Battle 9.6
+T16 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P0:     P0 picks Wasabi - Called into Battle (P1's) [debuff]
+T16 P0: plays Junior Woodchuck Guidebook for 2
+T16 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T16 P0: Junior Woodchuck Guidebook is banished
+T16 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T17 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T17 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [debuff]
+T17 P1: quests with Wasabi - Called into Battle (+2, now 7)
+T17 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T18 P0:   [principles] clocks me 12 / them 2 (rate 1 vs 5), initiative them (-0.61), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Wasabi - Called into Battle 5.6
+T18 P0: inks Luisa Madrigal - Pushing Through
+T18 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T18 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T18 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [debuff]
+T18 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T18 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T19 P1:   Wasabi - Called into Battle: TWIN BLADES
+T19 P1:   Wasabi - Called into Battle: TWIN BLADES
+T19 P1: Peter Pan's Shadow - Elusive Prankster challenges Peter Pan's Shadow - Elusive Prankster: deals 2, takes 2
+T19 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T19 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T19 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T19 P1: quests with Wasabi - Called into Battle (+2, now 13)
+T19 P1: plays Jebidiah Farnsworth - Cookie for 2
+T19 P1: moves Wasabi - Called into Battle to Merlin's Shop and Smithy - Magical Market
+T19 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T19 P1: plays Liquidator - Iced Over for 2
+T20 P0:   [principles] clocks me 7 / them 2 (rate 2 vs 4), initiative them (-0.42), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Wasabi - Called into Battle 5.6
+T20 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T20 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P0: plays Luisa Madrigal - Pushing Through for 1
+T20 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P0: plays Luisa Madrigal - Pushing Through for 1
+T20 P0: plays Strength of a Raging Fire for 3
+T20 P0:     P0 picks Liquidator - Iced Over (P1's) [damage]
+T20 P0:   Wasabi - Called into Battle: TWIN BLADES
+T20 P0: Liquidator - Iced Over is banished
+T21 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 16)
+T21 P1: plays Hades - Looking for a Deal for 5
+T21 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T21 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T21 P1:   P0 puts Dumbo - Ninth Wonder of the Universe on the bottom of their deck
+T21 P1:   Wasabi - Called into Battle: TWIN BLADES
+T21 P1:   Wasabi - Called into Battle: TWIN BLADES
+T21 P1: Jebidiah Farnsworth - Cookie challenges Peter Pan's Shadow - Elusive Prankster: deals 3, takes 2
+T21 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T21 P1: quests with Wasabi - Called into Battle (+2, now 18)
+T22 P0:   [principles] clocks me 6 / them 1 (rate 2 vs 5), initiative them (-0.53), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 3.9, Wasabi - Called into Battle 3.6
+T22 P0: plays Strength of a Raging Fire for 3
+T22 P0:     P0 picks Jebidiah Farnsworth - Cookie (P1's) [damage]
+T22 P0:   Wasabi - Called into Battle: TWIN BLADES
+T22 P0: Jebidiah Farnsworth - Cookie is banished
+T22 P0:   Wasabi - Called into Battle: TWIN BLADES
+T22 P0: Luisa Madrigal - Pushing Through challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T22 P0:   Wasabi - Called into Battle: TWIN BLADES
+T22 P0: Luisa Madrigal - Pushing Through challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T23 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 20)
+T23 P1: GAME OVER: P1 wins

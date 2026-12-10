@@ -1,0 +1,134 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Liquidator - Iced Over
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Lenny - Toy Binoculars
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Pepita - Watchful Alebrije
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Max Goof - Rebellious Teen
+T5 P0: plays Max Goof - Karaoke Star for 3
+T5 P0:     P0 picks Akood et Emuti [discard_song_draw2]
+T5 P0:   discards Akood et Emuti, draws 2
+T6 P1: inks Medallion Weights
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.09), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Milo Thatch - Getting His Hands Dirty
+T7 P0: shifts Max Goof - Chart Topper onto Max Goof - Karaoke Star for 4
+T7 P0: Max Goof - Chart Topper challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T7 P0: Pepita - Watchful Alebrije is banished
+T7 P0: quests with Ursula - Vanessa (+1, now 1)
+T8 P1: inks Jebidiah Farnsworth - Cookie
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Cheshire Cat - Inexplicable challenges Max Goof - Chart Topper: deals 3, takes 4
+T8 P1: Max Goof - Chart Topper is banished
+T8 P1: Cheshire Cat - Inexplicable is banished
+T9 P0:   [principles] clocks me 12 / them 8 (rate 1 vs 2), initiative even (-0.10), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 11.2
+T9 P0: inks Circle of Life
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0:     P1 picks Cheshire Cat - Inexplicable [play_from_discard]
+T9 P0:   P1 plays Cheshire Cat - Inexplicable from discard for free
+T9 P0: quests with Ursula - Vanessa (+1, now 2)
+T10 P1: inks Mulan - Martial Arts Master
+T10 P1: plays Vincenzo Santorini - On the Run for 4
+T11 P0:   [principles] clocks me 5 / them 6 (rate 3 vs 3), initiative even (+0.02), posture race, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 11.5, Cheshire Cat - Inexplicable 6.2
+T11 P0: inks Prince Phillip - Vanquisher of Foes
+T11 P0: plays Meilin Lee - Losing Control for 3
+T11 P0:     P0 picks Meilin Lee - Losing Control [look_take]
+T11 P0: plays Meilin Lee - Losing Control for 3
+T11 P0:     P0 picks Akood et Emuti [look_take]
+T11 P0: sings Circle of Life with Chernabog - Unnatural Force, Ursula - Vanessa
+T11 P0:     P0 picks Max Goof - Chart Topper [play_from_discard]
+T11 P0:   P0 plays Max Goof - Chart Topper from discard for free
+T12 P1: inks Mulan - Elite Archer
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Vincenzo Santorini - On the Run challenges Ursula - Vanessa: deals 4, takes 1
+T12 P1: Ursula - Vanessa is banished
+T12 P1: Cheshire Cat - Inexplicable challenges Meilin Lee - Losing Control: deals 3, takes 2
+T12 P1: Meilin Lee - Losing Control is banished
+T13 P0:   [principles] clocks me 4 / them 4 (rate 5 vs 5), initiative even (+0.03), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Vincenzo Santorini - On the Run 9.5
+T13 P0: inks Milo Thatch - Getting His Hands Dirty
+T13 P0: plays Chernabog - Unnatural Force for 5
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T13 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T13 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T13 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T13 P0: Chernabog - Unnatural Force challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T13 P0: Cheshire Cat - Inexplicable is banished
+T13 P0: quests with Max Goof - Chart Topper (+2, now 4)
+T13 P0:     P0 picks Akood et Emuti [song_from_discard]
+T13 P0:   plays Akood et Emuti from discard for free
+T14 P1: inks Dumbo - Ninth Wonder of the Universe
+T14 P1: plays Mulan - Elite Archer for 6
+T14 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T14 P1: Chernabog - Unnatural Force is banished
+T14 P1: Pepita - Watchful Alebrije is banished
+T14 P1: quests with Vincenzo Santorini - On the Run (+2, now 3)
+T15 P0:   [principles] clocks me 3 / them 4 (rate 5 vs 4), initiative me (+0.20), posture race, safe questers 1/3, top threats: Vincenzo Santorini - On the Run 7.5, Mulan - Elite Archer 7.4
+T15 P0: plays Chernabog - Unnatural Force for 5
+T15 P0:     P0 picks Mulan - Elite Archer (P1's) [shuffle_away]
+T15 P0:   shuffles Mulan - Elite Archer into P1's deck
+T15 P0:     P1 picks Cheshire Cat - Inexplicable [play_from_discard]
+T15 P0:   P1 plays Cheshire Cat - Inexplicable from discard for free
+T15 P0: sings Circle of Life with Max Goof - Chart Topper, Meilin Lee - Losing Control
+T15 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T15 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T15 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T15 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T15 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T15 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 6)
+T16 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T16 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T16 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T16 P1: Pepita - Watchful Alebrije challenges Meilin Lee - Losing Control: deals 4, takes 2
+T16 P1: Meilin Lee - Losing Control is banished
+T17 P0:   [principles] clocks me 2 / them 4 (rate 8 vs 4), initiative me (+0.25), posture race, safe questers 1/4, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5, Cheshire Cat - Inexplicable 3.2
+T17 P0: Chernabog - Unnatural Force challenges Pepita - Watchful Alebrije: deals 5, takes 2
+T17 P0: Pepita - Watchful Alebrije is banished
+T17 P0: quests with Max Goof - Chart Topper (+2, now 8)
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 10)
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 12)
+T18 P1: Cheshire Cat - Inexplicable challenges Chernabog - Unnatural Force: deals 3, takes 5
+T18 P1: Chernabog - Unnatural Force is banished
+T18 P1: Cheshire Cat - Inexplicable is banished
+T18 P1: plays Vincenzo Santorini - On the Run for 4
+T18 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T18 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T18 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T18 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Chernabog - Unnatural Force: deals 4, takes 5
+T18 P1: Chernabog - Unnatural Force is banished
+T18 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T19 P0:   [principles] clocks me 2 / them 4 (rate 4 vs 4), initiative even (+0.07), posture race, safe questers 1/2, top threats: Vincenzo Santorini - On the Run 5.5, Peter Pan's Shadow - Elusive Prankster 3.1
+T19 P0: quests with Max Goof - Chart Topper (+2, now 14)
+T19 P0: quests with Chernabog - Unnatural Force (+2, now 16)
+T19 P0: plays Tod - Clever Fox for 3
+T19 P0:     P0 picks Angel - Siren Singer [discard_own]
+T19 P0:   discards Angel - Siren Singer
+T19 P0: plays Tod - Clever Fox for 3
+T19 P0:     P0 picks To Wither a Flower [discard_own]
+T19 P0:   discards To Wither a Flower
+T20 P1: plays Liquidator - Iced Over for 2
+T20 P1: quests with Vincenzo Santorini - On the Run (+2, now 6)
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T21 P0:   [principles] clocks me 1 / them 3 (rate 6 vs 4), initiative even (+0.11), posture race, safe questers 1/4, top threats: Vincenzo Santorini - On the Run 3.5, Peter Pan's Shadow - Elusive Prankster 2.1
+T21 P0: quests with Max Goof - Chart Topper (+2, now 18)
+T21 P0: quests with Chernabog - Unnatural Force (+2, now 20)
+T21 P0: GAME OVER: P0 wins

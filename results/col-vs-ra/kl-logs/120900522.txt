@@ -1,0 +1,88 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Strike a Good Match
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Demona - Scourge of the Wyvern Clan
+T4 P1: plays Liquidator - Iced Over for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative them (-0.20), posture defend, safe questers 0/1, top threats: Luisa Madrigal - Pushing Through 5.6, Liquidator - Iced Over 1.3
+T5 P0: inks Angel - Siren Singer
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Prince Phillip - Vanquisher of Foes [discard_own]
+T5 P0:   discards Prince Phillip - Vanquisher of Foes
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T6 P1: Liquidator - Iced Over challenges Ursula - Vanessa: deals 4, takes 1
+T6 P1: Ursula - Vanessa is banished
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 13 / them 7 (rate 1 vs 2), initiative them (-0.46), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Max Goof - Rebellious Teen
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T9 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.22), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 9.5, Peter Pan's Shadow - Elusive Prankster 5.1
+T9 P0: inks Strike a Good Match
+T9 P0: plays Max Goof - Rebellious Teen for 3
+T10 P1: inks Liquidator - Iced Over
+T10 P1: plays Luisa Madrigal - Confident Climber for 5
+T10 P1: quests with Vincenzo Santorini - On the Run (+2, now 5)
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T11 P0:   [principles] clocks me 5 / them 3 (rate 4 vs 5), initiative them (-0.25), posture defend, safe questers 0/3, top threats: Vincenzo Santorini - On the Run 7.5, Luisa Madrigal - Confident Climber 4.9
+T11 P0: inks Prince Phillip - Vanquisher of Foes
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: inks Hades - Looking for a Deal
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Luisa Madrigal - Confident Climber challenges Ariel - Ethereal Voice: deals 6, takes 3
+T12 P1: Ariel - Ethereal Voice is banished
+T12 P1: Luisa Madrigal - Pushing Through challenges Max Goof - Rebellious Teen: deals 2, takes 2
+T12 P1: Max Goof - Rebellious Teen is banished
+T12 P1: Peter Pan's Shadow - Elusive Prankster challenges Tod - Clever Fox: deals 2, takes 1
+T12 P1: Tod - Clever Fox is banished
+T12 P1: sings Be King Undisputed with Vincenzo Santorini - On the Run
+T12 P1:   Be King Undisputed: effect
+T12 P1:     P0 picks Max Goof - Chart Topper [banish_own]
+T12 P1: Max Goof - Chart Topper is banished
+T13 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 7), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Vincenzo Santorini - On the Run 5.5
+T13 P0: inks Malicious, Mean, and Scary
+T13 P0: plays Akood et Emuti for 3
+T13 P0: plays To Wither a Flower for 4
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T13 P0: Liquidator - Iced Over is banished
+T13 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T13 P0: Luisa Madrigal - Confident Climber is banished
+T14 P1: plays Mulan - Elite Archer for 6
+T14 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 8)
+T14 P1: quests with Vincenzo Santorini - On the Run (+2, now 10)
+T15 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 6), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Vincenzo Santorini - On the Run 5.5
+T15 P0: inks Circle of Life
+T15 P0: plays Circle of Life for 8
+T15 P0:     P0 picks Prince Phillip - Vanquisher of Foes [play_from_discard]
+T15 P0:   P0 plays Prince Phillip - Vanquisher of Foes from discard for free
+T16 P1: plays Be King Undisputed for 4
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Prince Phillip - Vanquisher of Foes [banish_own]
+T16 P1: Prince Phillip - Vanquisher of Foes is banished
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T16 P1: quests with Vincenzo Santorini - On the Run (+2, now 14)
+T16 P1: quests with Mulan - Elite Archer (+2, now 16)
+T16 P1: plays Pepita - Watchful Alebrije for 2
+T17 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 7), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Vincenzo Santorini - On the Run 3.5
+T17 P0: inks Prince Phillip - Vanquisher of Foes
+T17 P0: plays Chernabog - Unnatural Force for 5
+T17 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T17 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T17 P0:     P1 picks Luisa Madrigal - Confident Climber [play_from_discard]
+T17 P0:   P1 plays Luisa Madrigal - Confident Climber from discard for free
+T18 P1: quests with Vincenzo Santorini - On the Run (+2, now 18)
+T18 P1: quests with Mulan - Elite Archer (+2, now 20)
+T18 P1: GAME OVER: P1 wins

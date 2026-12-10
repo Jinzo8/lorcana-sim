@@ -1,0 +1,96 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Pocahontas - Guiding the Tribe
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Demona - Scourge of the Wyvern Clan
+T3 P0:   [principles] clocks me 8 / them 34 (rate 2 vs 0), initiative me (+0.89), posture race, safe questers 1/1, top threats: none
+T3 P0: inks Dale - Ready for His Shot
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Demona - Imperious Spellcaster for 3
+T4 P1:     P1 picks Shere Khan - Khan Industries CEO [discard_own]
+T4 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T4 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T4 P1: Mickey Mouse - Best in Town is banished
+T5 P0:   [principles] clocks me 12 / them 13 (rate 1 vs 1), initiative even (-0.11), posture race, safe questers 0/1, top threats: Demona - Imperious Spellcaster 6.4
+T5 P0: inks Dale - Ready for His Shot
+T5 P0: plays Grandmother Willow - Ancient Advisor for 2
+T5 P0: plays Mike Wazowski - Heroic Climber for 1
+T5 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T5 P0:   P1 takes revealed Peter Pan's Shadow - Elusive Prankster
+T5 P0: plays Mickey Mouse - Best in Town for 1
+T5 P0: quests with Pocahontas - Guiding the Tribe (+1, now 3)
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Mickey Mouse - Best in Town (P0's) [debuff]
+T7 P0:   [principles] clocks me 4 / them 8 (rate 5 vs 2), initiative me (+0.25), posture race, safe questers 0/4, top threats: Demona - Imperious Spellcaster 5.4, Peter Pan's Shadow - Elusive Prankster 5.1
+T7 P0: inks Aladdin - Doing His Part
+T7 P0: plays Mike Wazowski - Heroic Climber for 1
+T7 P0:   P0 takes revealed Finnick - Tiny Terror
+T7 P0:   P1 takes revealed Jafar - Royal Vizier
+T7 P0: plays Mike Wazowski - Heroic Climber for 2
+T7 P0:   P0 takes revealed Lionheart - Incumbent Mayor
+T7 P0:   P1 takes revealed Jafar - Royal Vizier
+T7 P0: quests with Pocahontas - Guiding the Tribe (+1, now 4)
+T7 P0: plays Finnick - Tiny Terror for 1
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 6)
+T7 P0: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T7 P0:   P0 takes revealed Nani - Stage Manager
+T7 P0:   P1 takes revealed Rafiki - Mystical Fighter
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 8)
+T8 P1: inks Jafar - Royal Vizier
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T8 P1: plays Pepita - Watchful Alebrije for 2
+T8 P1: plays Jafar - Royal Vizier for 2
+T8 P1: plays Rafiki - Mystical Fighter for 1
+T9 P0:   [principles] clocks me 2 / them 4 (rate 7 vs 5), initiative even (+0.08), posture race, safe questers 0/6, top threats: Demona - Imperious Spellcaster 3.4, Jafar - Royal Vizier 3.2
+T9 P0: plays Nani - Stage Manager for 3
+T9 P0:     P0 picks Mickey Mouse - Best in Town [look_take]
+T9 P0: inks Mickey Mouse - Best in Town
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 10)
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 11)
+T9 P0:   P0 takes revealed Aurora - Holding Court
+T9 P0:   P1 takes revealed Demona - Scourge of the Wyvern Clan
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 12)
+T9 P0:   P0 takes revealed Aurora - Holding Court
+T9 P0:   P1 takes revealed Cheshire Cat - Inexplicable
+T9 P0: plays Aurora - Holding Court for 1
+T9 P0: plays Aurora - Holding Court for 1
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 13)
+T9 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T9 P0:   P1 takes revealed Mrs. Incredible - Super Stretchy
+T9 P0: quests with Pocahontas - Guiding the Tribe (+1, now 14)
+T9 P0: quests with Finnick - Tiny Terror (+1, now 15)
+T10 P1: inks Jafar - Royal Vizier
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P1: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T10 P1: Mickey Mouse - Best in Town is banished
+T10 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T10 P1: Rafiki - Mystical Fighter challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T10 P1: Pocahontas - Guiding the Tribe is banished
+T10 P1: Rafiki - Mystical Fighter is banished
+T10 P1: sings Strength of a Raging Fire with Peter Pan's Shadow - Elusive Prankster
+T10 P1:     P1 picks Nani - Stage Manager (P0's) [damage]
+T10 P1: Nani - Stage Manager is banished
+T10 P1: Jafar - Royal Vizier challenges Aurora - Holding Court: deals 3, takes 1
+T10 P1: Aurora - Holding Court is banished
+T11 P0:   [principles] clocks me 1 / them 4 (rate 5 vs 6), initiative them (-0.19), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Imperious Spellcaster 2.4
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 16)
+T11 P0:   P0 takes revealed Elinor - Renowned Diplomat
+T11 P0:   P1 takes revealed Benja - Guardian of the Dragon Gem
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T11 P0:   P0 takes revealed Elinor - Renowned Diplomat
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T11 P0:   P0 takes revealed Dale - Ready for His Shot
+T11 P0:   P1 takes revealed Hades - Looking for a Deal
+T11 P0: quests with Finnick - Tiny Terror (+1, now 19)
+T11 P0: quests with Aurora - Holding Court (+1, now 20)
+T11 P0: GAME OVER: P0 wins

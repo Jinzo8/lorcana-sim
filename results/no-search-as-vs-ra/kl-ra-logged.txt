@@ -1,0 +1,7 @@
+  250 games, amethyst-ruby-glasgow wins 150
+  500 games, amethyst-ruby-glasgow wins 302
+amethyst-ruby-glasgow (kriston-lite) vs amethyst-steel-ccq (cody): 600 games in 142s
+  amethyst-ruby-glasgow win rate 60.5% +/- 3.9 (95%)  [363-237, draws 0]
+  amethyst-ruby-glasgow going first 69.0%, going second 52.0%
+  avg turns 28.2; avg final lore 14.2 vs 11.3
+  missed ink drops (first 6 turns) per game: 0.24 vs 0.34

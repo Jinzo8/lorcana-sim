@@ -1,0 +1,2 @@
+kriston-lite+search:leaf=value (circle-of-life-worlds) vs mooo (amethyst-ruby-glasgow) w=None: 2000 games 965s  A 73.5% ±1.9  A first 78% second 69%
+mooo+search:leaf=value (circle-of-life-worlds) vs mooo (amethyst-ruby-glasgow) w=None: 2000 games 835s  A 74.1% ±1.9  A first 79% second 69%

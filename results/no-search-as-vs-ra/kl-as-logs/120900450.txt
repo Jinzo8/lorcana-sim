@@ -1,0 +1,165 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Luisa Madrigal - Confident Climber
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Mulan - Elite Archer
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Pepita - Watchful Alebrije
+T3 P0: plays Jafar - Royal Vizier for 2
+T3 P0: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Jebidiah Farnsworth - Cookie for 2
+T4 P1: Luisa Madrigal - Pushing Through challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T5 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative even (-0.04), posture race, safe questers 0/2, top threats: Luisa Madrigal - Pushing Through 5.6, Jebidiah Farnsworth - Cookie 1.1
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: Jafar - Royal Vizier challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T5 P0: Luisa Madrigal - Pushing Through is banished
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Jebidiah Farnsworth - Cookie (P1's) [debuff]
+T6 P1: inks Liquidator - Iced Over
+T6 P1: Jebidiah Farnsworth - Cookie challenges Jafar - Royal Vizier: deals 3, takes 3
+T6 P1: Jafar - Royal Vizier is banished
+T6 P1: Jebidiah Farnsworth - Cookie is banished
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative even (+0.00), posture race, safe questers 1/2, top threats: Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Junior Woodchuck Guidebook
+T7 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T7 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T7 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [debuff]
+T7 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T8 P1: inks Luisa Madrigal - Pushing Through
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 5 / them 6 (rate 3 vs 3), initiative even (-0.08), posture race, safe questers 2/3, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Rafiki - Mystical Fighter
+T9 P0: plays Jafar - Royal Vizier for 2
+T9 P0: plays Strength of a Raging Fire for 3
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [damage]
+T9 P0: Mulan - Martial Arts Master is banished
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Jafar - Royal Vizier (P0's) [debuff]
+T10 P1: Cheshire Cat - Inexplicable challenges Jafar - Royal Vizier: deals 3, takes 3
+T10 P1: Jafar - Royal Vizier is banished
+T11 P0:   [principles] clocks me 5 / them 8 (rate 3 vs 2), initiative even (-0.03), posture race, safe questers 2/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T11 P0: plays Shere Khan - Khan Industries CEO for 4
+T11 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T11 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T11 P0: Luisa Madrigal - Pushing Through challenges Cheshire Cat - Inexplicable: deals 2, takes 3
+T11 P0: Luisa Madrigal - Pushing Through is banished
+T11 P0: Cheshire Cat - Inexplicable is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T12 P1: inks Liquidator - Iced Over
+T12 P1: plays Mulan - Elite Archer for 6
+T12 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T12 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 1)
+T13 P0:   [principles] clocks me 4 / them 6 (rate 3 vs 3), initiative even (-0.05), posture race, safe questers 2/3, top threats: Mulan - Elite Archer 9.4, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T13 P0: plays Cheshire Cat - Inexplicable for 3
+T13 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T13 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T13 P0: Shere Khan - Khan Industries CEO challenges Isis Vanderchill - Ice Queen of St. Canard: deals 4, takes 4
+T13 P0: Shere Khan - Khan Industries CEO is banished
+T13 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [damage]
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [damage]
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1: Mulan - Elite Archer challenges Cheshire Cat - Inexplicable: deals 2, takes 3
+T14 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T14 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T15 P0:   [principles] clocks me 8 / them 6 (rate 1 vs 3), initiative them (-0.40), posture defend, safe questers 0/1, top threats: Mulan - Elite Archer 11.4, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T15 P0: plays Hades - Looking for a Deal for 5
+T15 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P0:     P0 picks Mulan - Elite Archer (P1's) [debuff]
+T15 P0:   P1 puts Mulan - Elite Archer on the bottom of their deck
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Hades - Looking for a Deal (P0's) [debuff]
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Hades - Looking for a Deal: deals 4, takes 3
+T16 P1: Hades - Looking for a Deal is banished
+T16 P1: plays Cheshire Cat - Inexplicable for 3
+T17 P0:   [principles] clocks me 8 / them 6 (rate 1 vs 3), initiative them (-0.45), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T17 P0: plays Mrs. Incredible - Super Stretchy for 5
+T18 P1: plays Mulan - Martial Arts Master for 4
+T18 P1:   Mulan - Martial Arts Master: Way of the Hero
+T18 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T18 P1:   Cheshire Cat - Inexplicable: IT'S LOADS OF FUN
+T18 P1:     P1 picks Isis Vanderchill - Ice Queen of St. Canard [heal]
+T18 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [damage]
+T18 P1: Cheshire Cat - Inexplicable is banished
+T18 P1: boosts Cheshire Cat - Inexplicable
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T19 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T19 P0:     P0 chooses mode 2
+T19 P0:   [principles] clocks me 5 / them 4 (rate 2 vs 5), initiative them (-0.35), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 9.2, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T19 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 10)
+T19 P0: plays Junior Woodchuck Guidebook for 2
+T19 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T19 P0: Junior Woodchuck Guidebook is banished
+T19 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T19 P0: plays Strength of a Raging Fire for 3
+T19 P0:     P0 picks Mulan - Martial Arts Master (P1's) [damage]
+T20 P1: plays Hades - Looking for a Deal for 5
+T20 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T20 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T20 P1:   P0 puts Mrs. Incredible - Super Stretchy on the bottom of their deck
+T20 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 3)
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T20 P1: quests with Mulan - Martial Arts Master (+2, now 6)
+T20 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T20 P1:     P1 picks Hades - Looking for a Deal [buff]
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T21 P0:   [principles] clocks me 17 / them 2 (rate 0 vs 6), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 5.2, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T21 P0: plays Luisa Madrigal - Pushing Through for 1
+T22 P1: plays Cheshire Cat - Inexplicable for 3
+T22 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 8)
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T22 P1: quests with Mulan - Martial Arts Master (+2, now 11)
+T22 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T22 P1:     P1 picks Hades - Looking for a Deal [buff]
+T22 P1: quests with Hades - Looking for a Deal (+1, now 12)
+T22 P1: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T23 P0:   [principles] clocks me 7 / them 1 (rate 1 vs 7), initiative them (-0.75), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 3.2, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T23 P0: inks Strength of a Raging Fire
+T23 P0: Luisa Madrigal - Pushing Through challenges Mulan - Martial Arts Master: deals 2, takes 2
+T23 P0: Mulan - Martial Arts Master is banished
+T23 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T23 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T24 P1: inks Pepita - Watchful Alebrije
+T24 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T24 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T24 P1: Peter Pan's Shadow - Elusive Prankster challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T24 P1: Luisa Madrigal - Pushing Through is banished
+T24 P1: sings Be King Undisputed with Isis Vanderchill - Ice Queen of St. Canard
+T24 P1:   Be King Undisputed: effect
+T24 P1:     P0 picks Demona - Scourge of the Wyvern Clan [banish_own]
+T24 P1: Demona - Scourge of the Wyvern Clan is banished
+T24 P1: quests with Cheshire Cat - Inexplicable (+1, now 14)
+T24 P1: quests with Hades - Looking for a Deal (+1, now 15)
+T24 P1: quests with Cheshire Cat - Inexplicable (+1, now 16)
+T25 P0:   [principles] clocks me 17 / them 1 (rate 0 vs 7), initiative them (-0.91), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T25 P0: inks Pepita - Watchful Alebrije
+T25 P0: plays Jafar - Royal Vizier for 2
+T25 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T25 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T25 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T26 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 18)
+T26 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 19)
+T26 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 20)
+T26 P1: GAME OVER: P1 wins

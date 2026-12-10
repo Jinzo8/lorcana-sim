@@ -1,0 +1,83 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Prince Phillip - Vanquisher of Foes
+T2 P1: inks Dumbo - Ninth Wonder of the Universe
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Tod - Clever Fox
+T3 P0: plays Strike a Good Match for 2
+T3 P0:     P0 picks Tod - Clever Fox [discard_own]
+T3 P0:   discards Tod - Clever Fox
+T4 P1: inks Liquidator - Iced Over
+T4 P1: plays Medallion Weights for 2
+T5 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T5 P0: inks Prince Phillip - Vanquisher of Foes
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks To Wither a Flower [look_take]
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.11), posture race, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Max Goof - Rebellious Teen
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Cheshire Cat - Inexplicable
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 6 / them 6 (rate 3 vs 3), initiative even (+0.00), posture race, safe questers 1/2, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Tod - Clever Fox
+T9 P0: plays Max Goof - Karaoke Star for 3
+T9 P0:     P0 picks To Wither a Flower [discard_song_draw2]
+T9 P0:   discards To Wither a Flower, draws 2
+T9 P0: plays Ursula - Vanessa for 2
+T9 P0: quests with Ariel - Ethereal Voice (+2, now 2)
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Vincenzo Santorini - On the Run for 4
+T10 P1: sings Be King Undisputed with Mulan - Martial Arts Master
+T10 P1:   Be King Undisputed: effect
+T10 P1:     P0 picks Max Goof - Karaoke Star [banish_own]
+T10 P1: Max Goof - Karaoke Star is banished
+T11 P0:   [principles] clocks me 4 / them 4 (rate 4 vs 5), initiative even (-0.05), posture race, safe questers 0/3, top threats: Vincenzo Santorini - On the Run 9.5, Mulan - Martial Arts Master 9.2
+T11 P0: inks Max Goof - Chart Topper
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T11 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T11 P0: Ariel - Ethereal Voice challenges Mulan - Martial Arts Master: deals 3, takes 2
+T11 P0: Mulan - Martial Arts Master is banished
+T11 P0: quests with Ursula - Vanessa (+1, now 3)
+T12 P1: inks Luisa Madrigal - Pushing Through
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Cheshire Cat - Inexplicable challenges Ariel - Ethereal Voice: deals 3, takes 3
+T12 P1: Ariel - Ethereal Voice is banished
+T13 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative even (+0.11), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Cheshire Cat - Inexplicable 5.2
+T13 P0: inks Meilin Lee - Losing Control
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0: Ursula - Vanessa challenges Cheshire Cat - Inexplicable: deals 1, takes 3
+T13 P0: Cheshire Cat - Inexplicable is banished
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 5)
+T13 P0: quests with Meilin Lee - Losing Control (+1, now 6)
+T14 P1: inks Vincenzo Santorini - On the Run
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0:   [principles] clocks me 2 / them 8 (rate 7 vs 2), initiative me (+0.40), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 5.8
+T15 P0: inks Ursula - Vanessa
+T15 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T15 P0:     P0 picks To Wither a Flower [discard_own]
+T15 P0:   discards To Wither a Flower, returns Demona - Scourge of the Wyvern Clan to hand
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 11)
+T15 P0: quests with Meilin Lee - Losing Control (+1, now 12)
+T15 P0: quests with Ursula - Vanessa (+1, now 13)
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P1: plays Luisa Madrigal - Pushing Through for 1
+T17 P0:   [principles] clocks me 1 / them 6 (rate 10 vs 3), initiative me (+0.44), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Pushing Through 1.6
+T17 P0: inks Max Goof - Rebellious Teen
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 16)
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 19)
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 21)
+T17 P0: GAME OVER: P0 wins

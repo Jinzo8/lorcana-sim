@@ -1,0 +1,94 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Pepita - Watchful Alebrije
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Tod - Clever Fox
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Max Goof - Rebellious Teen
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Chernabog - Unnatural Force [discard_own]
+T5 P0:   discards Chernabog - Unnatural Force
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Luisa Madrigal - Pushing Through for 1
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 3)
+T7 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.48), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Prince Phillip - Vanquisher of Foes
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Luisa Madrigal - Confident Climber
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T9 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 5), initiative them (-0.23), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 9.5, Pepita - Watchful Alebrije 5.0
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T9 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T10 P1: inks Demona - Scourge of the Wyvern Clan
+T10 P1: plays Wasabi - Called into Battle for 5
+T11 P0:   [principles] clocks me 4 / them 4 (rate 5 vs 5), initiative even (-0.02), posture race, safe questers 0/3, top threats: Wasabi - Called into Battle 9.6, Pepita - Watchful Alebrije 5.0
+T11 P0: inks Prince Phillip - Vanquisher of Foes
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Wasabi - Called into Battle (P1's) [shuffle_away]
+T11 P0:   shuffles Wasabi - Called into Battle into P1's deck
+T12 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T12 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T12 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T12 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T12 P1: Chernabog - Unnatural Force is banished
+T12 P1: Pepita - Watchful Alebrije is banished
+T13 P0:   [principles] clocks me 4 / them 5 (rate 5 vs 3), initiative me (+0.17), posture race, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Luisa Madrigal - Pushing Through 4.6
+T13 P0: inks Tod - Clever Fox
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [bounce]
+T13 P0:     P0 picks Akood et Emuti [discard_own]
+T13 P0:   discards Akood et Emuti, returns Isis Vanderchill - Ice Queen of St. Canard to hand
+T13 P0: quests with Ariel - Ethereal Voice (+2, now 2)
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 4)
+T13 P0: quests with Tod - Clever Fox (+1, now 5)
+T14 P1: inks Dumbo - Ninth Wonder of the Universe
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T14 P1: Luisa Madrigal - Pushing Through challenges Tod - Clever Fox: deals 2, takes 1
+T14 P1: Tod - Clever Fox is banished
+T15 P0:   [principles] clocks me 2 / them 5 (rate 7 vs 3), initiative me (+0.33), posture race, safe questers 1/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5, Luisa Madrigal - Pushing Through 2.6
+T15 P0: plays Max Goof - Chart Topper for 6
+T15 P0: Chernabog - Unnatural Force challenges Luisa Madrigal - Pushing Through: deals 5, takes 0
+T15 P0: Luisa Madrigal - Pushing Through is banished
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 8)
+T15 P0: quests with Ariel - Ethereal Voice (+2, now 10)
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ariel - Ethereal Voice: deals 4, takes 3
+T16 P1: Ariel - Ethereal Voice is banished
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T17 P0:   [principles] clocks me 2 / them 4 (rate 7 vs 4), initiative me (+0.26), posture race, safe questers 2/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5, Peter Pan's Shadow - Elusive Prankster 3.1
+T17 P0: quests with Max Goof - Chart Topper (+2, now 12)
+T17 P0:     P0 picks Akood et Emuti [song_from_discard]
+T17 P0:   plays Akood et Emuti from discard for free
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 15)
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 17)
+T17 P0: plays Max Goof - Rebellious Teen for 1
+T17 P0: plays Ursula - Vanessa for 2
+T17 P0: plays Akood et Emuti for 3
+T17 P0: plays Meilin Lee - Losing Control for 1
+T17 P0:     P0 picks To Wither a Flower [look_take]
+T18 P1: plays Vincenzo Santorini - On the Run for 4
+T18 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Chernabog - Unnatural Force: deals 4, takes 5
+T18 P1: Chernabog - Unnatural Force is banished
+T18 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T18 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T18 P1: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T19 P0:   [principles] clocks me 1 / them 3 (rate 8 vs 5), initiative me (+0.27), posture race, safe questers 2/5, top threats: Vincenzo Santorini - On the Run 3.5, Peter Pan's Shadow - Elusive Prankster 2.1
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 20)
+T19 P0: GAME OVER: P0 wins

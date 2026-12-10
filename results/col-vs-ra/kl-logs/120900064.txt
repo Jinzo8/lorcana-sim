@@ -1,0 +1,158 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Max Goof - Rebellious Teen
+T2 P1: inks Luisa Madrigal - Pushing Through
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Tod - Clever Fox
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Pepita - Watchful Alebrije
+T4 P1: plays Medallion Weights for 2
+T5 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.78), posture race, safe questers 1/1, top threats: none
+T5 P0: inks Strike a Good Match
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Akood et Emuti [look_take]
+T5 P0: quests with Ursula - Vanessa (+1, now 1)
+T6 P1: inks Medallion Weights
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.19), posture race, safe questers 1/2, top threats: Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Lenny - Toy Binoculars
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Akood et Emuti [discard_own]
+T7 P0:   discards Akood et Emuti
+T7 P0: quests with Ursula - Vanessa (+1, now 2)
+T8 P1: inks Liquidator - Iced Over
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T9 P0:   [principles] clocks me 5 / them 6 (rate 3 vs 3), initiative even (-0.03), posture race, safe questers 0/3, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Ariel - Ethereal Voice
+T9 P0: plays Malicious, Mean, and Scary for 3
+T9 P0: sings To Wither a Flower with Ursula - Vanessa
+T9 P0: Cheshire Cat - Inexplicable is banished
+T9 P0: Mulan - Martial Arts Master is banished
+T9 P0: quests with Meilin Lee - Losing Control (+1, now 3)
+T9 P0: quests with Tod - Clever Fox (+1, now 4)
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T11 P0:   [principles] clocks me 5 / them 13 (rate 3 vs 1), initiative me (+0.19), posture race, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5
+T11 P0: inks Milo Thatch - Getting His Hands Dirty
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T12 P1: inks Luisa Madrigal - Pushing Through
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ursula - Vanessa: deals 4, takes 1
+T12 P1: Ursula - Vanessa is banished
+T13 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative even (+0.04), posture race, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T13 P0: inks Aladdin - Doing His Part
+T13 P0: plays Don Karnage - Debonair Pirate for 6
+T13 P0: Don Karnage - Debonair Pirate challenges Isis Vanderchill - Ice Queen of St. Canard: deals 3, takes 4
+T13 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T13 P0: quests with Tod - Clever Fox (+1, now 5)
+T13 P0: quests with Meilin Lee - Losing Control (+1, now 6)
+T14 P1: inks Merlin's Shop and Smithy - Magical Market
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Don Karnage - Debonair Pirate: deals 5, takes 3
+T14 P1: Don Karnage - Debonair Pirate is banished
+T15 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative even (+0.08), posture race, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T15 P0: Don Karnage - Debonair Pirate challenges Demona - Scourge of the Wyvern Clan: deals 3, takes 5
+T15 P0: Demona - Scourge of the Wyvern Clan is banished
+T15 P0: plays Ursula - Vanessa for 2
+T15 P0: plays Akood et Emuti for 3
+T15 P0: quests with Tod - Clever Fox (+1, now 7)
+T15 P0: quests with Meilin Lee - Losing Control (+1, now 8)
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T16 P1: Don Karnage - Debonair Pirate is banished
+T16 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T16 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T16 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T17 P0:   [principles] clocks me 4 / them 8 (rate 3 vs 2), initiative even (+0.05), posture race, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T17 P0: plays Chernabog - Unnatural Force for 5
+T17 P0: sings Circle of Life with Ursula - Vanessa, Meilin Lee - Losing Control, Tod - Clever Fox
+T17 P0:     P0 picks Don Karnage - Debonair Pirate [play_from_discard]
+T17 P0:   P0 plays Don Karnage - Debonair Pirate from discard for free
+T17 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T18 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ursula - Vanessa: deals 4, takes 1
+T18 P1: Ursula - Vanessa is banished
+T18 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T18 P1: plays Jebidiah Farnsworth - Cookie for 2
+T19 P0:   [principles] clocks me 2 / them 8 (rate 6 vs 2), initiative me (+0.24), posture race, safe questers 1/4, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5, Dumbo - Ninth Wonder of the Universe 3.3
+T19 P0: plays Meilin Lee - Losing Control for 3
+T19 P0:     P0 picks Strike a Good Match [look_take]
+T19 P0: Don Karnage - Debonair Pirate challenges Isis Vanderchill - Ice Queen of St. Canard: deals 3, takes 4
+T19 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T19 P0: quests with Chernabog - Unnatural Force (+2, now 10)
+T19 P0: quests with Tod - Clever Fox (+1, now 11)
+T19 P0: quests with Meilin Lee - Losing Control (+1, now 12)
+T20 P1: plays Hades - Looking for a Deal for 5
+T20 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T20 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T20 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T20 P1: Jebidiah Farnsworth - Cookie challenges Don Karnage - Debonair Pirate: deals 3, takes 3
+T20 P1: Don Karnage - Debonair Pirate is banished
+T20 P1: Jebidiah Farnsworth - Cookie is banished
+T20 P1: Dumbo - Ninth Wonder of the Universe challenges Meilin Lee - Losing Control: deals 3, takes 2
+T20 P1: Meilin Lee - Losing Control is banished
+T21 P0:   [principles] clocks me 4 / them 8 (rate 2 vs 2), initiative even (-0.09), posture race, safe questers 0/2, top threats: Hades - Looking for a Deal 5.5, Dumbo - Ninth Wonder of the Universe 5.4
+T21 P0: plays Malicious, Mean, and Scary for 3
+T21 P0: Dumbo - Ninth Wonder of the Universe is banished
+T21 P0: plays Strike a Good Match for 2
+T21 P0:     P0 picks Angel - Siren Singer [discard_own]
+T21 P0:   discards Angel - Siren Singer
+T21 P0: quests with Tod - Clever Fox (+1, now 13)
+T21 P0: quests with Meilin Lee - Losing Control (+1, now 14)
+T22 P1: Hades - Looking for a Deal challenges Meilin Lee - Losing Control: deals 3, takes 2
+T22 P1: Meilin Lee - Losing Control is banished
+T22 P1: plays Be King Undisputed for 4
+T22 P1:   Be King Undisputed: effect
+T22 P1:     P0 picks Tod - Clever Fox [banish_own]
+T22 P1: Tod - Clever Fox is banished
+T22 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T22 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T23 P0:   [principles] clocks me 11 / them 8 (rate 0 vs 2), initiative them (-0.63), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T23 P0: plays To Wither a Flower for 4
+T23 P0: Hades - Looking for a Deal is banished
+T23 P0: plays Akood et Emuti for 3
+T23 P0: inks Prince Phillip - Vanquisher of Foes
+T24 P1: plays Cheshire Cat - Inexplicable for 3
+T24 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T25 P0:   [principles] clocks me 11 / them 8 (rate 0 vs 2), initiative them (-0.64), posture defend, safe questers 0/0, top threats: Cheshire Cat - Inexplicable 6.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T25 P0: plays Max Goof - Karaoke Star for 3
+T25 P0:     P0 picks Circle of Life [discard_song_draw2]
+T25 P0:   discards Circle of Life, draws 2
+T25 P0: plays Max Goof - Rebellious Teen for 3
+T25 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T25 P0:   pays 1 to return Malicious, Mean, and Scary
+T26 P1: plays Vincenzo Santorini - On the Run for 4
+T26 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T27 P0:   [principles] clocks me 2 / them 4 (rate 5 vs 4), initiative even (-0.13), posture race, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 5.5, Cheshire Cat - Inexplicable 3.2
+T27 P0: quests with Max Goof - Karaoke Star (+4, now 18)
+T27 P0: plays Circle of Life for 8
+T27 P0:     P0 picks Don Karnage - Debonair Pirate [play_from_discard]
+T27 P0:   P0 plays Don Karnage - Debonair Pirate from discard for free
+T27 P0: quests with Max Goof - Rebellious Teen (+1, now 19)
+T28 P1: Peter Pan's Shadow - Elusive Prankster challenges Max Goof - Rebellious Teen: deals 2, takes 2
+T28 P1: Max Goof - Rebellious Teen is banished
+T28 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T28 P1: Cheshire Cat - Inexplicable challenges Max Goof - Karaoke Star: deals 3, takes 1
+T28 P1: Max Goof - Karaoke Star is banished
+T28 P1: plays Be King Undisputed for 4
+T28 P1:   Be King Undisputed: effect
+T28 P1:     P0 picks Don Karnage - Debonair Pirate [banish_own]
+T28 P1: Don Karnage - Debonair Pirate is banished
+T28 P1: quests with Vincenzo Santorini - On the Run (+2, now 4)
+T29 P0:   [principles] clocks me 2 / them 5 (rate 0 vs 3), initiative them (-0.66), posture race, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 5.5, Cheshire Cat - Inexplicable 3.2
+T29 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T29 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [bounce]
+T29 P0:     P0 picks Ursula - Vanessa [discard_own]
+T29 P0:   discards Ursula - Vanessa, returns Vincenzo Santorini - On the Run to hand
+T30 P1: plays Wasabi - Called into Battle for 5
+T30 P1: quests with Cheshire Cat - Inexplicable (+1, now 5)
+T31 P0:   [principles] clocks me 1 / them 5 (rate 3 vs 3), initiative even (-0.08), posture race, safe questers 1/1, top threats: Wasabi - Called into Battle 3.6, Cheshire Cat - Inexplicable 2.2
+T31 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 22)
+T31 P0: GAME OVER: P0 wins

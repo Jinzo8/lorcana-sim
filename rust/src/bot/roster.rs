@@ -61,7 +61,21 @@ pub fn starscreen_search() -> SearchConfig {
 /// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
 /// may be given it; ZACH is MOOO with the search on.
 pub fn spec(name: &str) -> Option<BotSpec> {
+    // "kriston-lite@8": the bot with its principles weight set to 8
+    if let Some((bot, w)) = name.split_once('@') {
+        let w: f64 = w.parse().ok()?;
+        let mut s = spec(bot)?;
+        s.cfg.principles = w;
+        return Some(s);
+    }
     let lower = name.to_ascii_lowercase();
+    // "<bot>-nocore": the bot without the shared principles (bot/core.rs), for KRISTON and STARSCREEN
+    if let Some(base) = lower.strip_suffix("-nocore") {
+        let mut s = spec(base)?;
+        s.cfg.core = 0.0;
+        s.name = crate::state::intern(&lower);
+        return Some(s);
+    }
     // "<bot>-er": the bot with the Emerald/Ruby Leviathan plan and the Malicious + To Wither a Flower combo on
     // "<bot>-erx" / "-erd" / "-erb": the "-er" bot plus digging for the combo pieces (d), an early board (b), or both
     for (suf, dig, block) in [("-erx", 2.0, 2.0), ("-erd", 2.0, 0.0), ("-erb", 0.0, 2.0)] {
@@ -82,10 +96,11 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     }
     let (bot, allow_search, search) = match lower.as_str() {
         "cody" | "matt" | "mooo" => (lower.as_str(), true, None),
+        // STARSCREEN: MOOO's instincts plus the shared principles (bot/core.rs), with its own search
+        "starscreen" => ("starscreen", true, Some(starscreen_search())),
         // any other bot that bot_config knows (e.g. new model versions) may search too
         other if bot_config(other).is_some() => (other, true, None),
         "zach" => ("mooo", true, Some(zach_search())),
-        "starscreen" => ("mooo", true, Some(starscreen_search())),
         _ => return None,
     };
     let mut cfg = bot_config(bot)?;

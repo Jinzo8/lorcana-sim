@@ -1,0 +1,110 @@
+T0 P1: P1 mulligans 6
+T0 P0: P0 mulligans 1
+T1 P1: inks Hades - Looking for a Deal
+T1 P1: plays Rafiki - Mystical Fighter for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Rafiki - Mystical Fighter 5.6
+T2 P0: inks Dale - Ready for His Shot
+T2 P0: plays Mickey Mouse - Best in Town for 1
+T3 P1: inks Luisa Madrigal - Pushing Through
+T3 P1: plays Jafar - Royal Vizier for 2
+T4 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative them (-0.17), posture race, safe questers 1/1, top threats: Jafar - Royal Vizier 6.2, Rafiki - Mystical Fighter 5.6
+T4 P0: inks Lionheart - Incumbent Mayor
+T4 P0: plays Pocahontas - Guiding the Tribe for 2
+T4 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P0:     P0 picks Pluto - Friendly Pooch [play_free]
+T4 P0:   P0 plays Pluto - Friendly Pooch for free
+T4 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P1: inks Pepita - Watchful Alebrije
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1:     P1 picks Pocahontas - Guiding the Tribe (P0's) [debuff]
+T5 P1: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P1: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P1: Mickey Mouse - Best in Town is banished
+T6 P0:   [principles] clocks me 7 / them 6 (rate 2 vs 3), initiative them (-0.21), posture defend, safe questers 0/2, top threats: Jafar - Royal Vizier 6.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T6 P0: inks Dale - Ready for His Shot
+T6 P0: plays Grandmother Willow - Ancient Advisor for 2
+T6 P0: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T6 P0: Rafiki - Mystical Fighter is banished
+T6 P0: plays Pluto - Friendly Pooch for 0
+T6 P0: plays Mike Wazowski - Heroic Climber for 2
+T6 P0:   P0 takes revealed Aladdin - Doing His Part
+T6 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T7 P1: inks Angel - Experiment 624
+T7 P1: plays Luisa Madrigal - Confident Climber for 5
+T7 P1: sings Strength of a Raging Fire with Peter Pan's Shadow - Elusive Prankster
+T7 P1:     P1 picks Pocahontas - Guiding the Tribe (P0's) [damage]
+T7 P1: Pocahontas - Guiding the Tribe is banished
+T8 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative even (-0.14), posture race, safe questers 0/4, top threats: Luisa Madrigal - Confident Climber 5.9, Jafar - Royal Vizier 5.2
+T8 P0: inks Aladdin - Doing His Part
+T8 P0: Pluto - Friendly Pooch: GOOD DOG
+T8 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T8 P0: Pluto - Friendly Pooch: GOOD DOG
+T8 P0: plays Lionheart - Incumbent Mayor for 3
+T8 P0:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T8 P0:     P0 picks Mike Wazowski - Heroic Climber [buff]
+T8 P0:     P0 picks Lionheart - Incumbent Mayor [buff]
+T8 P0: quests with Mike Wazowski - Heroic Climber (+2, now 5)
+T8 P0:   P0 takes revealed Pocahontas - Guiding the Tribe
+T8 P0:   P1 takes revealed Benja - Guardian of the Dragon Gem
+T9 P1: inks Benja - Guardian of the Dragon Gem
+T9 P1: plays Benja - Guardian of the Dragon Gem for 3
+T9 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T10 P0:   [principles] clocks me 3 / them 4 (rate 6 vs 5), initiative even (-0.01), posture race, safe questers 1/5, top threats: Benja - Guardian of the Dragon Gem 7.1, Luisa Madrigal - Confident Climber 4.9
+T10 P0: inks Nani - Stage Manager
+T10 P0: quests with Pluto - Friendly Pooch (+1, now 6)
+T10 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 7)
+T10 P0: quests with Pluto - Friendly Pooch (+1, now 8)
+T10 P0: plays Pocahontas - Guiding the Tribe for 1
+T10 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T10 P0:     P0 picks Pluto - Friendly Pooch [play_free]
+T10 P0:   P0 plays Pluto - Friendly Pooch for free
+T10 P0: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T10 P0:   P0 takes revealed Pocahontas - Guiding the Tribe
+T10 P0:   P1 takes revealed Peter Pan's Shadow - Elusive Prankster
+T10 P0: plays Pocahontas - Guiding the Tribe for 2
+T10 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T10 P0: quests with Lionheart - Incumbent Mayor (+2, now 11)
+T11 P1: inks Pepita - Watchful Alebrije
+T11 P1: Jafar - Royal Vizier challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T11 P1: Jafar - Royal Vizier is banished
+T11 P1: Luisa Madrigal - Confident Climber challenges Lionheart - Incumbent Mayor: deals 6, takes 4
+T11 P1: Lionheart - Incumbent Mayor is banished
+T11 P1: Luisa Madrigal - Confident Climber is banished
+T11 P1: Peter Pan's Shadow - Elusive Prankster challenges Pluto - Friendly Pooch: deals 2, takes 0
+T11 P1: Pluto - Friendly Pooch is banished
+T11 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T11 P1: Benja - Guardian of the Dragon Gem challenges Pluto - Friendly Pooch: deals 2, takes 0
+T11 P1: Pluto - Friendly Pooch is banished
+T12 P0:   [principles] clocks me 2 / them 5 (rate 5 vs 4), initiative even (+0.10), posture race, safe questers 1/5, top threats: Benja - Guardian of the Dragon Gem 5.1, Dumbo - Ninth Wonder of the Universe 3.3
+T12 P0: inks Mickey Mouse - Expedition Leader
+T12 P0: quests with Mike Wazowski - Heroic Climber (+1, now 12)
+T12 P0:   P0 takes revealed Finnick - Tiny Terror
+T12 P0:   P1 takes revealed Demona - Imperious Spellcaster
+T12 P0: plays Finnick - Tiny Terror for 0
+T12 P0:   Finnick - Tiny Terror: YOU BETTER RUN
+T12 P0:     P0 picks Benja - Guardian of the Dragon Gem (P1's) [bounce]
+T12 P0:   returns Benja - Guardian of the Dragon Gem to hand
+T12 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 13)
+T12 P0: quests with Pluto - Friendly Pooch (+1, now 14)
+T12 P0: quests with Pocahontas - Guiding the Tribe (+1, now 15)
+T12 P0: quests with Pocahontas - Guiding the Tribe (+1, now 16)
+T13 P1: inks Junior Woodchuck Guidebook
+T13 P1: Peter Pan's Shadow - Elusive Prankster challenges Pluto - Friendly Pooch: deals 2, takes 0
+T13 P1: Pluto - Friendly Pooch is banished
+T13 P1: Dumbo - Ninth Wonder of the Universe challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T13 P1: Pocahontas - Guiding the Tribe is banished
+T13 P1: plays Can't Hold It Back Anymore for 4
+T13 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T13 P1:     P1 picks Pocahontas - Guiding the Tribe (P0's) [debuff]
+T13 P1: plays Benja - Guardian of the Dragon Gem for 3
+T13 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T14 P0:   [principles] clocks me 1 / them 5 (rate 4 vs 4), initiative even (-0.05), posture race, safe questers 1/4, top threats: Benja - Guardian of the Dragon Gem 3.1, Dumbo - Ninth Wonder of the Universe 2.3
+T14 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 17)
+T14 P0: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T14 P0:   P0 takes revealed Thomas - Wide-Eyed Recruit
+T14 P0:   P1 takes revealed Demona - Scourge of the Wyvern Clan
+T14 P0: quests with Pocahontas - Guiding the Tribe (+1, now 19)
+T14 P0: quests with Finnick - Tiny Terror (+1, now 20)
+T14 P0: GAME OVER: P0 wins

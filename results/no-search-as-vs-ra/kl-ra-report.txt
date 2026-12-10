@@ -1,0 +1,32 @@
+600 games, player 0 won 363 (60.5%)
+
+Lore after each player's own turn N (average), split by whether player 0 won
+| Own turn | P0 lore (P0 won) | P1 lore (P0 won) | P0 lore (P0 lost) | P1 lore (P0 lost) |
+| --- | --- | --- | --- | --- |
+| 1 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 2 | 0.2 | 0.2 | 0.1 | 0.3 |
+| 3 | 0.4 | 0.4 | 0.2 | 0.7 |
+| 4 | 0.8 | 0.8 | 0.5 | 1.4 |
+| 5 | 1.4 | 1.3 | 0.8 | 2.4 |
+| 6 | 2.2 | 1.7 | 1.0 | 3.5 |
+| 7 | 3.3 | 2.1 | 1.4 | 4.9 |
+| 8 | 5.0 | 2.5 | 1.8 | 6.8 |
+| 9 | 7.1 | 3.0 | 2.3 | 8.9 |
+| 10 | 8.8 | 3.6 | 3.1 | 10.6 |
+
+P0: first quest on own turn 5.6 on average (never quested in 57 games); lore after own turn 3: 0.3
+    quests 6005, challenges 4198, quest share 0.59; plays 9686
+    challenge outcomes: clean kill 2401 (57%), trade 1466 (35%), no kill 185 (4%), lost attacker 146 (3%)
+    most lore from: Peter Pan's Shadow/Elusive Prankster 925, Hades/Looking for a Deal 853, Demona/Scourge of the Wyvern Clan 840, Mulan/Martial Arts Master 782, Cheshire Cat/Inexplicable 680, Isis Vanderchill/Ice Queen of St. Canard 633
+    most banished (opponent's cards): Benja/Guardian of the Dragon Gem 404, Rafiki/Mystical Fighter 321, Demona/Scourge of the Wyvern Clan 320, Toulouse/Rough and Tumble 315, Pepita/Watchful Alebrije 308, Luisa Madrigal/Pushing Through 302
+
+P1: first quest on own turn 4.8 on average (never quested in 59 games); lore after own turn 3: 0.5
+    quests 5263, challenges 4534, quest share 0.54; plays 10276
+    challenge outcomes: clean kill 2063 (46%), trade 1969 (43%), no kill 454 (10%), lost attacker 48 (1%)
+    most lore from: Demona/Scourge of the Wyvern Clan 844, Peter Pan's Shadow/Elusive Prankster 737, Benja/Guardian of the Dragon Gem 632, Mrs. Incredible/Super Stretchy 566, Hades/Looking for a Deal 450, Luisa Madrigal/Pushing Through 432
+    most banished (opponent's cards): Mulan/Martial Arts Master 459, Merlin's Shop and Smithy/Magical Market 431, Cheshire Cat/Inexplicable 410, Luisa Madrigal/Pushing Through 397, Pepita/Watchful Alebrije 347, Demona/Scourge of the Wyvern Clan 324
+
+Player 0 win rate by when player 0 first quested
+  turn 1-2: 60/87 (69%)
+  turn 3-4: 110/169 (65%)
+  turn 5+: 193/344 (56%)

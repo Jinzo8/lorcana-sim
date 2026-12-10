@@ -1,0 +1,75 @@
+T0 P1: P1 mulligans 4
+T0 P0: P0 mulligans 1
+T1 P1: inks Thomas - Wide-Eyed Recruit
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0: inks Rafiki - Mystical Fighter
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Aurora - Holding Court
+T3 P1: plays Pocahontas - Guiding the Tribe for 2
+T3 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T3 P1:   P1 plays Mickey Mouse - Best in Town for free
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0: inks Benja - Guardian of the Dragon Gem
+T4 P0: plays Demona - Imperious Spellcaster for 3
+T4 P0:     P0 picks Luisa Madrigal - Pushing Through [discard_own]
+T4 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T4 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T4 P0: Mickey Mouse - Best in Town is banished
+T5 P1: plays Grandmother Willow - Ancient Advisor for 2
+T5 P1: plays Mike Wazowski - Heroic Climber for 1
+T5 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T5 P1:   P0 takes revealed Hades - Looking for a Deal
+T5 P1: quests with Pocahontas - Guiding the Tribe (+1, now 3)
+T5 P1: quests with Mickey Mouse - Best in Town (+2, now 5)
+T6 P0: inks Luisa Madrigal - Pushing Through
+T6 P0: plays Shere Khan - Khan Industries CEO for 4
+T6 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T6 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T7 P1: inks Ursula - Deceiver
+T7 P1: plays Pluto - Friendly Pooch for 0
+T7 P1: plays Elinor - Renowned Diplomat for 4
+T7 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T7 P1: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T7 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T7 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T7 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T7 P1: quests with Mickey Mouse - Best in Town (+2, now 10)
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T8 P0: inks Hades - Looking for a Deal
+T8 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T8 P0: Mike Wazowski - Heroic Climber is banished
+T8 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T8 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T8 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P0: Rafiki - Mystical Fighter challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T8 P0: Rafiki - Mystical Fighter is banished
+T8 P0: Pocahontas - Guiding the Tribe is banished
+T8 P0:     P0 picks Luisa Madrigal - Pushing Through [discard_own]
+T8 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T8 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T8 P0: Mickey Mouse - Best in Town is banished
+T9 P1: inks Mickey Mouse - Best in Town
+T9 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 12)
+T9 P1: Pluto - Friendly Pooch: GOOD DOG
+T9 P1: plays Lionheart - Incumbent Mayor for 4
+T9 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T9 P1:     P1 picks Elinor - Renowned Diplomat [buff]
+T9 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T9 P1: quests with Elinor - Renowned Diplomat (+2, now 14)
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T10 P0: inks Jafar - Royal Vizier
+T10 P0: plays Mrs. Incredible - Super Stretchy for 5
+T10 P0: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T11 P1: quests with Lionheart - Incumbent Mayor (+2, now 17)
+T11 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 18)
+T11 P1: quests with Pluto - Friendly Pooch (+1, now 19)
+T11 P1: quests with Elinor - Renowned Diplomat (+1, now 20)
+T11 P1: GAME OVER: P1 wins

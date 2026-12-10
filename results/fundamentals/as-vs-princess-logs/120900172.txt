@@ -1,0 +1,119 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0: inks Pepita - Watchful Alebrije
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Pocahontas - Guiding the Tribe
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Pepita - Watchful Alebrije
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Nani - Stage Manager
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Jafar - Royal Vizier
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T6 P1: inks Aladdin - Doing His Part
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: shifts Pocahontas - Peacekeeper onto Pocahontas - Guiding the Tribe for 2
+T6 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T7 P0: inks Jafar - Royal Vizier
+T7 P0: plays Hades - Looking for a Deal for 5
+T7 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T7 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T7 P0:   P1 puts Pocahontas - Peacekeeper on the bottom of their deck
+T8 P1: inks Mickey Mouse - Amber Champion
+T8 P1: plays Elinor - Renowned Diplomat for 3
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T9 P0: inks Pepita - Watchful Alebrije
+T9 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T9 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T9 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T9 P0: quests with Hades - Looking for a Deal (+1, now 2)
+T9 P0: quests with Shere Khan - Khan Industries CEO (+1, now 3)
+T10 P1: plays Grandmother Willow - Ancient Advisor for 1
+T10 P1: plays Dale - Ready for His Shot for 3
+T10 P1: Grandmother Willow - Ancient Advisor challenges Shere Khan - Khan Industries CEO: deals 2, takes 4
+T10 P1: Shere Khan - Khan Industries CEO is banished
+T10 P1: Grandmother Willow - Ancient Advisor is banished
+T10 P1: Elinor - Renowned Diplomat challenges Hades - Looking for a Deal: deals 4, takes 3
+T10 P1: Hades - Looking for a Deal is banished
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: inks Luisa Madrigal - Confident Climber
+T11 P0: plays Luisa Madrigal - Confident Climber for 5
+T11 P0: plays Luisa Madrigal - Pushing Through for 1
+T11 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 4)
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 4
+T11 P0: Rafiki - Mystical Fighter is banished
+T11 P0: Elinor - Renowned Diplomat is banished
+T11 P0: quests with Jafar - Royal Vizier (+1, now 5)
+T12 P1: plays Pocahontas - Guiding the Tribe for 1
+T12 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Finnick - Tiny Terror
+T12 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T12 P1: plays Finnick - Tiny Terror for 1
+T12 P1: Dale - Ready for His Shot challenges Jafar - Royal Vizier: deals 4, takes 3
+T12 P1: Jafar - Royal Vizier is banished
+T13 P0: plays Toulouse - Rough and Tumble for 2
+T13 P0: plays Luisa Madrigal - Pushing Through for 1
+T13 P0: Luisa Madrigal - Pushing Through challenges Dale - Ready for His Shot: deals 2, takes 4
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T13 P0: Dale - Ready for His Shot is banished
+T13 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0: quests with Luisa Madrigal - Confident Climber (+1, now 7)
+T14 P1: plays Mickey Mouse - Best in Town for 0
+T15 P0: plays Shere Khan - Khan Industries CEO for 4
+T15 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T15 P0:     P0 picks Luisa Madrigal - Confident Climber [buff]
+T15 P0: Luisa Madrigal - Confident Climber challenges Mickey Mouse - Best in Town: deals 6, takes 0
+T15 P0: Mickey Mouse - Best in Town is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P1: inks Thomas - Wide-Eyed Recruit
+T17 P0: plays Shere Khan - Khan Industries CEO for 4
+T17 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T17 P0:     P0 picks Luisa Madrigal - Confident Climber [buff]
+T17 P0: Luisa Madrigal - Confident Climber challenges Mike Wazowski - Heroic Climber: deals 6, takes 0
+T17 P0: Mike Wazowski - Heroic Climber is banished
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0: plays Angel - Experiment 624 for 4
+T17 P0:     P0 picks Dumbo - Ninth Wonder of the Universe [discard_own]
+T17 P0: Angel - Experiment 624: GOOD AIM, discards Dumbo - Ninth Wonder of the Universe
+T17 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [damage]
+T17 P0: Grandmother Willow - Ancient Advisor is banished
+T17 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T17 P0: quests with Toulouse - Rough and Tumble (+1, now 11)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 12)
+T18 P1: plays Nani - Stage Manager for 3
+T19 P0: plays Demona - Imperious Spellcaster for 3
+T19 P0: quests with Shere Khan - Khan Industries CEO (+1, now 13)
+T19 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T19 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T19 P0: quests with Luisa Madrigal - Confident Climber (+1, now 15)
+T19 P0: quests with Luisa Madrigal - Pushing Through (+1, now 16)
+T19 P0: quests with Toulouse - Rough and Tumble (+1, now 17)
+T19 P0: quests with Angel - Experiment 624 (+1, now 18)
+T19 P0: quests with Shere Khan - Khan Industries CEO (+1, now 19)
+T20 P1: plays Ursula - Deceiver for 2
+T20 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T20 P1: Pocahontas - Guiding the Tribe challenges Toulouse - Rough and Tumble: deals 2, takes 1
+T20 P1: Toulouse - Rough and Tumble is banished
+T20 P1: Nani - Stage Manager challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T20 P1: Luisa Madrigal - Pushing Through is banished
+T20 P1: quests with Finnick - Tiny Terror (+1, now 3)
+T21 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T21 P0: GAME OVER: P0 wins

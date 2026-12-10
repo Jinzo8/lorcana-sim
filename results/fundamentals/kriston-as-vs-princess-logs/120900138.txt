@@ -1,0 +1,132 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Dale - Ready for His Shot
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.21), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Grandmother Willow - Ancient Advisor for 2
+T4 P1: plays Aurora - Holding Court for 0
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.19), posture flip, safe questers 2/2, top threats: Mickey Mouse - Best in Town 8.6, Grandmother Willow - Ancient Advisor 4.9
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Grandmother Willow - Ancient Advisor for 1
+T6 P1: plays Pluto - Friendly Pooch for 0
+T6 P1: quests with Aurora - Holding Court (+1, now 3)
+T6 P1:   Aurora - Holding Court: ROYAL WELCOME
+T6 P1: plays Mike Wazowski - Heroic Climber for 2
+T6 P1:   P1 takes revealed Pluto - Friendly Pooch
+T6 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T6 P1: plays Pluto - Friendly Pooch for 1
+T7 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 6), initiative them (-0.15), posture flip, safe questers 3/3, top threats: Grandmother Willow - Ancient Advisor 3.9, Grandmother Willow - Ancient Advisor 3.9
+T7 P0: inks Luisa Madrigal - Confident Climber
+T7 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T7 P0: Aurora - Holding Court is banished
+T7 P0: plays Sven - Leaping Reindeer for 4
+T7 P0: plays Rafiki - Mystical Fighter for 1
+T7 P0: sings Strength of a Raging Fire with Demona - Imperious Spellcaster
+T7 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [damage]
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T8 P1: inks Aurora - Holding Court
+T8 P1: plays Finnick - Tiny Terror for 0
+T8 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T8 P1:     P1 picks Sven - Leaping Reindeer (P0's) [bounce]
+T8 P1:   returns Sven - Leaping Reindeer to hand
+T9 P0:   [principles] clocks me 5 / them 4 (rate 4 vs 5), initiative even (+0.02), posture flip, safe questers 4/4, top threats: Grandmother Willow - Ancient Advisor 4.9, Grandmother Willow - Ancient Advisor 4.9
+T9 P0: inks Jafar - Royal Vizier
+T9 P0: plays Luisa Madrigal - Pushing Through for 1
+T9 P0: plays Sven - Leaping Reindeer for 4
+T11 P0:   [principles] clocks me 4 / them 4 (rate 6 vs 5), initiative me (+0.21), posture race, safe questers 6/6, top threats: Grandmother Willow - Ancient Advisor 4.9, Grandmother Willow - Ancient Advisor 4.9
+T11 P0: plays Benja - Guardian of the Dragon Gem for 3
+T11 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T12 P1: quests with Pluto - Friendly Pooch (+1, now 4)
+T12 P1: quests with Pluto - Friendly Pooch (+1, now 5)
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T12 P1: plays Nani - Stage Manager for 1
+T12 P1:     P1 picks Mickey Mouse - Best in Town [look_take]
+T12 P1: plays Pocahontas - Guiding the Tribe for 2
+T12 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T12 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T12 P1:   P1 plays Mickey Mouse - Best in Town for free
+T13 P0:   [principles] clocks me 3 / them 2 (rate 8 vs 9), initiative even (-0.01), posture defend, safe questers 1/7, top threats: Mickey Mouse - Best in Town 4.6, Nani - Stage Manager 3.2
+T13 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: plays Strength of a Raging Fire for 3
+T13 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [damage]
+T13 P0: Mickey Mouse - Best in Town is banished
+T13 P0: Demona - Imperious Spellcaster challenges Pluto - Friendly Pooch: deals 4, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T13 P0: Sven - Leaping Reindeer challenges Pluto - Friendly Pooch: deals 5, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T14 P1: plays Aladdin - Doing His Part for 1
+T15 P0:   [principles] clocks me 3 / them 3 (rate 8 vs 5), initiative me (+0.16), posture race, safe questers 1/7, top threats: Nani - Stage Manager 4.2, Aladdin - Doing His Part 4.2
+T16 P1: plays Mickey Mouse - Amber Champion for 3
+T17 P0:   [principles] clocks me 3 / them 3 (rate 8 vs 6), initiative even (-0.03), posture race, safe questers 1/7, top threats: Nani - Stage Manager 4.2, Mickey Mouse - Amber Champion 4.2
+T17 P0: inks Junior Woodchuck Guidebook
+T17 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T17 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T17 P0: Mickey Mouse - Amber Champion is banished
+T17 P0: Demona - Imperious Spellcaster challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T17 P0: Pocahontas - Guiding the Tribe is banished
+T17 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T17 P0: Rafiki - Mystical Fighter challenges Nani - Stage Manager: deals 3, takes 3
+T17 P0: Rafiki - Mystical Fighter is banished
+T17 P0: Nani - Stage Manager is banished
+T17 P0: Pepita - Watchful Alebrije challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T17 P0: Grandmother Willow - Ancient Advisor is banished
+T17 P0: Luisa Madrigal - Pushing Through challenges Finnick - Tiny Terror: deals 2, takes 1
+T17 P0: Finnick - Tiny Terror is banished
+T17 P0: Luisa Madrigal - Pushing Through challenges Aladdin - Doing His Part: deals 2, takes 3
+T17 P0: Luisa Madrigal - Pushing Through is banished
+T17 P0: Aladdin - Doing His Part is banished
+T17 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T18 P1: inks Mickey Mouse - Expedition Leader
+T18 P1: plays Mickey Mouse - Expedition Leader for 4
+T19 P0:   [principles] clocks me 3 / them 6 (rate 8 vs 2), initiative me (+0.62), posture race, safe questers 3/6, top threats: Mickey Mouse - Expedition Leader 7.2
+T19 P0: inks Dumbo - Ninth Wonder of the Universe
+T19 P0: plays Cheshire Cat - Inexplicable for 3
+T19 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T19 P0: plays Luisa Madrigal - Pushing Through for 1
+T19 P0: plays Rafiki - Mystical Fighter for 1
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T19 P0: quests with Sven - Leaping Reindeer (+1, now 7)
+T19 P0: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T20 P1: inks Ursula - Deceiver
+T20 P1: plays Mike Wazowski - Heroic Climber for 2
+T20 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T20 P1: quests with Mickey Mouse - Expedition Leader (+2, now 8)
+T21 P0:   [principles] clocks me 2 / them 4 (rate 11 vs 3), initiative me (+0.58), posture race, safe questers 5/9, top threats: Mickey Mouse - Expedition Leader 5.2, Mike Wazowski - Heroic Climber 2.7
+T21 P0: Cheshire Cat - Inexplicable challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T21 P0: Mickey Mouse - Expedition Leader is banished
+T21 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 10)
+T21 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 12)
+T21 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T21 P0: quests with Demona - Imperious Spellcaster (+1, now 13)
+T21 P0:     P0 picks Sven - Leaping Reindeer [exert_own]
+T21 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T21 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T21 P0: quests with Luisa Madrigal - Pushing Through (+1, now 15)
+T21 P0: quests with Luisa Madrigal - Pushing Through (+1, now 16)
+T21 P0: quests with Pepita - Watchful Alebrije (+1, now 17)
+T21 P0: quests with Rafiki - Mystical Fighter (+1, now 18)
+T22 P1: inks Lionheart - Incumbent Mayor
+T22 P1: plays Lionheart - Incumbent Mayor for 6
+T22 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T22 P1:     P1 picks Mike Wazowski - Heroic Climber [buff]
+T22 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T22 P1: quests with Mike Wazowski - Heroic Climber (+2, now 10)
+T22 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T22 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T22 P1: plays Thomas - Wide-Eyed Recruit for 1
+T23 P0:   [principles] clocks me 1 / them 3 (rate 12 vs 4), initiative me (+0.41), posture race, safe questers 3/10, top threats: Lionheart - Incumbent Mayor 3.7, Mike Wazowski - Heroic Climber 1.7
+T23 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 20)
+T23 P0: GAME OVER: P0 wins

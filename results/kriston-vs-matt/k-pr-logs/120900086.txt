@@ -1,0 +1,83 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Thomas - Wide-Eyed Recruit
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.21), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Finnick - Tiny Terror
+T3 P0: plays Grandmother Willow - Ancient Advisor for 2
+T3 P0: plays Aurora - Holding Court for 0
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Junior Woodchuck Guidebook
+T4 P1: plays Demona - Imperious Spellcaster for 3
+T4 P1:     P1 picks Pepita - Watchful Alebrije [discard_own]
+T4 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T4 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T4 P1: Mickey Mouse - Best in Town is banished
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 7 / them 8 (rate 2 vs 2), initiative them (-0.15), posture race, safe questers 0/2, top threats: Demona - Imperious Spellcaster 6.4, Luisa Madrigal - Pushing Through 5.6
+T5 P0: plays Elinor - Renowned Diplomat for 3
+T5 P0: inks Pocahontas - Guiding the Tribe
+T5 P0: quests with Aurora - Holding Court (+1, now 3)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: plays Pocahontas - Guiding the Tribe for 1
+T5 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P1: inks Rafiki - Mystical Fighter
+T6 P1: plays Toulouse - Rough and Tumble for 2
+T6 P1: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T6 P1: Aurora - Holding Court is banished
+T7 P0:   [principles] clocks me 5 / them 6 (rate 3 vs 3), initiative even (+0.07), posture race, safe questers 0/3, top threats: Demona - Imperious Spellcaster 6.4, Toulouse - Rough and Tumble 5.9
+T7 P0: inks Pocahontas - Guiding the Tribe
+T7 P0: plays Dale - Ready for His Shot for 3
+T7 P0: Grandmother Willow - Ancient Advisor challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T7 P0: Pocahontas - Guiding the Tribe challenges Demona - Imperious Spellcaster: deals 3, takes 4
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T7 P0: Demona - Imperious Spellcaster is banished
+T7 P0: quests with Elinor - Renowned Diplomat (+1, now 4)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1: inks Cheshire Cat - Inexplicable
+T8 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T9 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative me (+0.33), posture race, safe questers 2/3, top threats: Dumbo - Ninth Wonder of the Universe 5.4, Toulouse - Rough and Tumble 4.9
+T9 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T9 P0: plays Nani - Stage Manager for 2
+T9 P0:     P0 picks Aladdin - Doing His Part [look_take]
+T9 P0: plays Aladdin - Doing His Part for 2
+T9 P0: quests with Elinor - Renowned Diplomat (+1, now 6)
+T9 P0: quests with Dale - Ready for His Shot (+2, now 8)
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [debuff]
+T10 P1: inks Demona - Scourge of the Wyvern Clan
+T10 P1: plays Shere Khan - Khan Industries CEO for 4
+T10 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T10 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T10 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T10 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T11 P0:   [principles] clocks me 2 / them 5 (rate 6 vs 3), initiative me (+0.32), posture race, safe questers 0/5, top threats: Shere Khan - Khan Industries CEO 3.5, Dumbo - Ninth Wonder of the Universe 3.3
+T11 P0: plays Mickey Mouse - Best in Town for 0
+T11 P0: plays Mickey Mouse - Best in Town for 1
+T11 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T11 P0: quests with Aladdin - Doing His Part (+1, now 11)
+T11 P0: quests with Nani - Stage Manager (+1, now 12)
+T11 P0: quests with Elinor - Renowned Diplomat (+1, now 13)
+T11 P0: quests with Dale - Ready for His Shot (+2, now 15)
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff]
+T12 P1: inks Dumbo - Ninth Wonder of the Universe
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T12 P1: Dale - Ready for His Shot is banished
+T12 P1: Shere Khan - Khan Industries CEO is banished
+T12 P1: Dumbo - Ninth Wonder of the Universe challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T12 P1: Grandmother Willow - Ancient Advisor is banished
+T12 P1: Toulouse - Rough and Tumble challenges Mickey Mouse - Best in Town: deals 1, takes 0
+T13 P0:   [principles] clocks me 1 / them 4 (rate 7 vs 4), initiative me (+0.17), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Dumbo - Ninth Wonder of the Universe 2.3
+T13 P0: quests with Mickey Mouse - Best in Town (+2, now 18)
+T13 P0: quests with Mickey Mouse - Best in Town (+2, now 20)
+T13 P0: GAME OVER: P0 wins

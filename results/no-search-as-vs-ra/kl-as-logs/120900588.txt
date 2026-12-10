@@ -1,0 +1,112 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Cheshire Cat - Inexplicable
+T2 P1: inks Liquidator - Iced Over
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Benja - Guardian of the Dragon Gem
+T3 P0: plays Toulouse - Rough and Tumble for 2
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.37), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Rafiki - Mystical Fighter
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: shifts Luisa Madrigal - Confident Climber onto Luisa Madrigal - Pushing Through for 3
+T6 P1: quests with Luisa Madrigal - Confident Climber (+1, now 1)
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 2)
+T7 P0:   [principles] clocks me 6 / them 7 (rate 3 vs 2), initiative even (-0.14), posture race, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 6.9, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Jafar - Royal Vizier
+T7 P0: plays Benja - Guardian of the Dragon Gem for 3
+T7 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T8 P1: inks Medallion Weights
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T8 P1: Luisa Madrigal - Confident Climber challenges Benja - Guardian of the Dragon Gem: deals 6, takes 2
+T8 P1: Benja - Guardian of the Dragon Gem is banished
+T8 P1: quests with Pepita - Watchful Alebrije (+1, now 3)
+T9 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative them (-0.29), posture defend, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 6.9, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T9 P0: inks Pepita - Watchful Alebrije
+T9 P0: plays Cheshire Cat - Inexplicable for 3
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T10 P1:   P0 puts Benja - Guardian of the Dragon Gem on the bottom of their deck
+T10 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 4)
+T10 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T10 P1: quests with Luisa Madrigal - Confident Climber (+1, now 6)
+T11 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.40), posture defend, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 5.9, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T11 P0: inks Demona - Scourge of the Wyvern Clan
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Cheshire Cat - Inexplicable challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T11 P0: Pepita - Watchful Alebrije is banished
+T12 P1: inks Merlin's Shop and Smithy - Magical Market
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T12 P1: Cheshire Cat - Inexplicable is banished
+T12 P1: Luisa Madrigal - Confident Climber challenges Toulouse - Rough and Tumble: deals 6, takes 1
+T12 P1: Toulouse - Rough and Tumble is banished
+T12 P1: quests with Hades - Looking for a Deal (+1, now 7)
+T13 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.41), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Luisa Madrigal - Confident Climber 4.9
+T13 P0: inks Luisa Madrigal - Pushing Through
+T13 P0: plays Toulouse - Rough and Tumble for 2
+T13 P0: plays Can't Hold It Back Anymore for 4
+T13 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T13 P0: Demona - Scourge of the Wyvern Clan is banished
+T14 P1: inks Mulan - Elite Archer
+T14 P1: Luisa Madrigal - Confident Climber challenges Demona - Scourge of the Wyvern Clan: deals 6, takes 5
+T14 P1: Demona - Scourge of the Wyvern Clan is banished
+T14 P1: Luisa Madrigal - Confident Climber is banished
+T14 P1: plays Mulan - Elite Archer for 6
+T14 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T14 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 8)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 9)
+T15 P0:   [principles] clocks me 13 / them 3 (rate 1 vs 4), initiative them (-0.60), posture defend, safe questers 0/1, top threats: Mulan - Elite Archer 7.4, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T15 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T15 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T15 P0:     P0 picks Mulan - Elite Archer (P1's) [debuff]
+T15 P0: plays Strength of a Raging Fire for 3
+T15 P0:     P0 picks Mulan - Elite Archer (P1's) [damage]
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: plays Cheshire Cat - Inexplicable for 3
+T16 P1: plays Be King Undisputed for 4
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Toulouse - Rough and Tumble [banish_own]
+T16 P1: Toulouse - Rough and Tumble is banished
+T16 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 10)
+T16 P1: quests with Mulan - Elite Archer (+2, now 12)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 13)
+T17 P0:   [principles] clocks me 13 / them 2 (rate 1 vs 5), initiative them (-0.63), posture flip, safe questers 1/1, top threats: Mulan - Elite Archer 5.4, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T17 P0: plays Sven - Leaping Reindeer for 4
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0: Sven - Leaping Reindeer challenges Mulan - Elite Archer: deals 5, takes 2
+T17 P0: Mulan - Elite Archer is banished
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T18 P1: plays Jebidiah Farnsworth - Cookie for 2
+T18 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T18 P1: moves Isis Vanderchill - Ice Queen of St. Canard to Merlin's Shop and Smithy - Magical Market
+T18 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T18 P1: quests with Hades - Looking for a Deal (+1, now 15)
+T18 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 16)
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 17)
+T19 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 3), initiative them (-0.44), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 2.5, Hades - Looking for a Deal 2.5
+T19 P0: Sven - Leaping Reindeer challenges Isis Vanderchill - Ice Queen of St. Canard: deals 5, takes 4
+T19 P0: Sven - Leaping Reindeer is banished
+T19 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T19 P0: plays Mrs. Incredible - Super Stretchy for 5
+T19 P0: Peter Pan's Shadow - Elusive Prankster challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T20 P1: Jebidiah Farnsworth - Cookie challenges Peter Pan's Shadow - Elusive Prankster: deals 3, takes 2
+T20 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T20 P1: moves Cheshire Cat - Inexplicable to Merlin's Shop and Smithy - Magical Market
+T20 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T20 P1: quests with Hades - Looking for a Deal (+1, now 19)
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 20)
+T20 P1: GAME OVER: P1 wins

@@ -783,7 +783,9 @@ def _fire_others(g, p, trig, subject, ctx, check=None):
 
 
 def _cls_ok(g, subject):
-    return lambda u, ab: (len(ab.trigger) < 2 or not ab.trigger[1] or g.has_class(subject, ab.trigger[1]))
+    """Class filter of a "one of your [other] [Class] characters ..." trigger; "other" (trigger[2]) skips the card itself."""
+    return lambda u, ab: ((len(ab.trigger) < 3 or not ab.trigger[2] or u != subject)
+                          and (len(ab.trigger) < 2 or not ab.trigger[1] or g.has_class(subject, ab.trigger[1])))
 
 
 def on_challenge(g, att, dfn):

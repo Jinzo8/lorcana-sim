@@ -1,0 +1,5 @@
+amethyst-steel-ccq (zach) vs princess-aggro-worlds (zachp): 200 games in 2021s
+  amethyst-steel-ccq win rate 50.5% +/- 6.9 (95%)  [101-99, draws 0]
+  amethyst-steel-ccq going first 67.0%, going second 34.0%
+  avg turns 18.7; avg final lore 12.2 vs 15.2
+  missed ink drops (first 6 turns) per game: 0.55 vs 1.01

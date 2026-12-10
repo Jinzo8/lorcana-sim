@@ -1,0 +1,64 @@
+T0 P1: P1 mulligans 6
+T0 P0: P0 mulligans 1
+T1 P1: inks Lionheart - Incumbent Mayor
+T1 P1: plays Aurora - Holding Court for 1
+T2 P0: inks Hades - Looking for a Deal
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Ursula - Deceiver
+T3 P1: plays Pocahontas - Guiding the Tribe for 2
+T3 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P1:     P1 picks Thomas - Wide-Eyed Recruit [play_free]
+T3 P1:   P1 plays Thomas - Wide-Eyed Recruit for free
+T4 P0: inks Rafiki - Mystical Fighter
+T4 P0: plays Toulouse - Rough and Tumble for 2
+T5 P1: inks Dale - Ready for His Shot
+T5 P1: shifts Pocahontas - Peacekeeper onto Pocahontas - Guiding the Tribe for 3
+T5 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T5 P1: quests with Pocahontas - Peacekeeper (+2, now 2)
+T5 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 3)
+T5 P1: quests with Aurora - Holding Court (+1, now 4)
+T5 P1:   Aurora - Holding Court: ROYAL WELCOME
+T6 P0: inks Pepita - Watchful Alebrije
+T6 P0: plays Benja - Guardian of the Dragon Gem for 3
+T6 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P1: inks Dale - Ready for His Shot
+T7 P1: quests with Aurora - Holding Court (+1, now 5)
+T7 P1:   Aurora - Holding Court: ROYAL WELCOME
+T7 P1: plays Elinor - Renowned Diplomat for 3
+T7 P1: plays Mickey Mouse - Best in Town for 1
+T7 P1: quests with Pocahontas - Peacekeeper (+2, now 7)
+T7 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 8)
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T8 P0: inks Strength of a Raging Fire
+T8 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P0: Rafiki - Mystical Fighter challenges Aurora - Holding Court: deals 3, takes 1
+T8 P0: Aurora - Holding Court is banished
+T8 P0: plays Can't Hold It Back Anymore for 4
+T8 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T8 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T9 P1: Pocahontas - Peacekeeper challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T9 P1: Rafiki - Mystical Fighter is banished
+T9 P1: plays Ursula - Deceiver for 2
+T9 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T9 P1: quests with Mickey Mouse - Best in Town (+2, now 11)
+T9 P1: quests with Elinor - Renowned Diplomat (+1, now 12)
+T9 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 13)
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T10 P0: inks Junior Woodchuck Guidebook
+T10 P0: plays Sven - Leaping Reindeer for 4
+T10 P0: Sven - Leaping Reindeer challenges Pocahontas - Peacekeeper: deals 5, takes 3
+T10 P0: Sven - Leaping Reindeer is banished
+T10 P0: Pocahontas - Peacekeeper is banished
+T10 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T10 P0: Toulouse - Rough and Tumble challenges Mickey Mouse - Best in Town: deals 1, takes 0
+T11 P1: inks Aladdin - Doing His Part
+T11 P1: plays Lionheart - Incumbent Mayor for 6
+T11 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T11 P1:     P1 picks Elinor - Renowned Diplomat [buff]
+T11 P1:     P1 picks Mickey Mouse - Best in Town [buff]
+T11 P1: quests with Mickey Mouse - Best in Town (+3, now 17)
+T11 P1: quests with Elinor - Renowned Diplomat (+2, now 19)
+T11 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 20)
+T11 P1: GAME OVER: P1 wins

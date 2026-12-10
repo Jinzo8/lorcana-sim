@@ -1,0 +1,120 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Ursula - Vanessa
+T2 P1: inks Demona - Scourge of the Wyvern Clan
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Max Goof - Rebellious Teen
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Mulan - Elite Archer
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Max Goof - Rebellious Teen
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Akood et Emuti [discard_own]
+T5 P0:   discards Akood et Emuti
+T6 P1: inks Luisa Madrigal - Pushing Through
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.13), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Strike a Good Match
+T7 P0: plays Meilin Lee - Losing Control for 3
+T7 P0:     P0 picks To Wither a Flower [look_take]
+T7 P0: sings Malicious, Mean, and Scary with Tod - Clever Fox
+T7 P0: sings To Wither a Flower with Ursula - Vanessa
+T7 P0: Pepita - Watchful Alebrije is banished
+T8 P1: inks Jebidiah Farnsworth - Cookie
+T8 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T8 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T8 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T9 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative me (+0.20), posture race, safe questers 1/3, top threats: Cheshire Cat - Inexplicable 6.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Max Goof - Karaoke Star
+T9 P0: plays Akood et Emuti for 3
+T9 P0: quests with Ursula - Vanessa (+1, now 1)
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Luisa Madrigal - Confident Climber for 5
+T10 P1: Peter Pan's Shadow - Elusive Prankster challenges Ursula - Vanessa: deals 2, takes 1
+T10 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T10 P1: Ursula - Vanessa is banished
+T10 P1: Cheshire Cat - Inexplicable is banished
+T11 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.15), posture race, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 6.9, Peter Pan's Shadow - Elusive Prankster 6.1
+T11 P0: inks Max Goof - Chart Topper
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T11 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T12 P1: inks Demona - Scourge of the Wyvern Clan
+T12 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T12 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T12 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T12 P1: Luisa Madrigal - Confident Climber challenges Don Karnage - Debonair Pirate: deals 6, takes 3
+T12 P1: Don Karnage - Debonair Pirate is banished
+T12 P1: Luisa Madrigal - Confident Climber is banished
+T13 P0:   [principles] clocks me 8 / them 12 (rate 2 vs 1), initiative even (+0.07), posture race, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5
+T13 P0: inks Tod - Clever Fox
+T13 P0: plays Chernabog - Unnatural Force for 5
+T14 P1: plays Vincenzo Santorini - On the Run for 4
+T14 P1: sings Be King Undisputed with Isis Vanderchill - Ice Queen of St. Canard
+T14 P1:   Be King Undisputed: effect
+T14 P1:     P0 picks Tod - Clever Fox [banish_own]
+T14 P1: Tod - Clever Fox is banished
+T15 P0:   [principles] clocks me 6 / them 6 (rate 3 vs 3), initiative even (+0.01), posture race, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 11.5, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T15 P0: inks Prince Phillip - Vanquisher of Foes
+T15 P0: plays Lenny - Toy Binoculars for 3
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Chernabog - Unnatural Force: deals 4, takes 5
+T16 P1: Chernabog - Unnatural Force is banished
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T16 P1: quests with Vincenzo Santorini - On the Run (+2, now 3)
+T17 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.25), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 9.5, Peter Pan's Shadow - Elusive Prankster 5.1
+T17 P0: plays Circle of Life for 8
+T17 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T17 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T17 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T17 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T17 P0:     P1 picks Isis Vanderchill - Ice Queen of St. Canard [play_from_discard]
+T17 P0:   P1 plays Isis Vanderchill - Ice Queen of St. Canard from discard for free
+T17 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T17 P0:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T18 P1: plays Hades - Looking for a Deal for 5
+T18 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T18 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T18 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T18 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 6)
+T19 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.39), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Hades - Looking for a Deal 5.5
+T19 P0: plays Akood et Emuti for 3
+T19 P0: plays Angel - Siren Singer for 0
+T20 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T20 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T20 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1: plays Luisa Madrigal - Pushing Through for 1
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T20 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 9)
+T20 P1: quests with Hades - Looking for a Deal (+1, now 10)
+T21 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 6), initiative them (-0.38), posture defend, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5, Hades - Looking for a Deal 3.5
+T22 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T22 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T22 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T22 P1: Dumbo - Ninth Wonder of the Universe challenges Meilin Lee - Losing Control: deals 3, takes 2
+T22 P1: Meilin Lee - Losing Control is banished
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T22 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 13)
+T22 P1: quests with Hades - Looking for a Deal (+1, now 14)
+T22 P1: quests with Luisa Madrigal - Pushing Through (+1, now 15)
+T23 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 7), initiative them (-0.59), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 2.5, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T23 P0: inks Circle of Life
+T23 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T23 P0: Dumbo - Ninth Wonder of the Universe is banished
+T24 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T24 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T24 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 18)
+T24 P1: quests with Hades - Looking for a Deal (+1, now 19)
+T24 P1: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T24 P1: GAME OVER: P1 wins

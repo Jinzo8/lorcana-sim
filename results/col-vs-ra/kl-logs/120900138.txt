@@ -1,0 +1,92 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Liquidator - Iced Over
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.14), posture flip, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Meilin Lee - Losing Control
+T5 P0: plays Akood et Emuti for 3
+T5 P0: quests with Ursula - Vanessa (+1, now 1)
+T6 P1: inks Mulan - Elite Archer
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: Luisa Madrigal - Pushing Through challenges Ursula - Vanessa: deals 2, takes 1
+T7 P0:   [principles] clocks me 12 / them 8 (rate 1 vs 2), initiative them (-0.38), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Prince Phillip - Vanquisher of Foes
+T7 P0: plays To Wither a Flower for 4
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T8 P1: inks Jebidiah Farnsworth - Cookie
+T8 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T8 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T8 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T8 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T8 P1: Ursula - Vanessa is banished
+T9 P0:   [principles] clocks me 32 / them 8 (rate 0 vs 2), initiative them (-0.78), posture defend, safe questers 0/0, top threats: Cheshire Cat - Inexplicable 6.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [shuffle_away]
+T9 P0:   shuffles Cheshire Cat - Inexplicable into P1's deck
+T9 P0:     P1 picks Luisa Madrigal - Pushing Through [play_from_discard]
+T9 P0:   P1 plays Luisa Madrigal - Pushing Through from discard for free
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T11 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.26), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 9.6, Peter Pan's Shadow - Elusive Prankster 5.1
+T11 P0: inks Milo Thatch - Getting His Hands Dirty
+T11 P0: plays Akood et Emuti for 3
+T11 P0: plays Akood et Emuti for 3
+T11 P0: plays Ursula - Vanessa for 0
+T12 P1: inks Merlin's Shop and Smithy - Magical Market
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Wasabi - Called into Battle challenges Ursula - Vanessa: deals 4, takes 1
+T12 P1: Chernabog - Unnatural Force is banished
+T12 P1: Ursula - Vanessa is banished
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T13 P0:   [principles] clocks me 32 / them 3 (rate 0 vs 6), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Wasabi - Called into Battle 7.6
+T13 P0: inks Meilin Lee - Losing Control
+T13 P0: plays Don Karnage - Debonair Pirate for 6
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: plays Be King Undisputed for 4
+T14 P1:   Be King Undisputed: effect
+T14 P1:     P0 picks Don Karnage - Debonair Pirate [banish_own]
+T14 P1: Don Karnage - Debonair Pirate is banished
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T14 P1: quests with Wasabi - Called into Battle (+2, now 9)
+T14 P1: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T15 P0:   [principles] clocks me 32 / them 2 (rate 0 vs 6), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Wasabi - Called into Battle 5.6
+T16 P1: inks Luisa Madrigal - Pushing Through
+T16 P1: plays Wasabi - Called into Battle for 5
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T16 P1: quests with Wasabi - Called into Battle (+2, now 13)
+T16 P1: quests with Luisa Madrigal - Pushing Through (+1, now 14)
+T17 P0:   [principles] clocks me 32 / them 1 (rate 0 vs 8), initiative them (-0.87), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Wasabi - Called into Battle 3.6
+T17 P0: plays To Wither a Flower for 4
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T17 P0: Luisa Madrigal - Pushing Through is banished
+T18 P1: quests with Wasabi - Called into Battle (+2, now 16)
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 18)
+T18 P1: quests with Wasabi - Called into Battle (+2, now 20)
+T18 P1: GAME OVER: P1 wins

@@ -1,0 +1,85 @@
+T0 P1: P1 mulligans 1
+T0 P0: P0 mulligans 4
+T1 P1: inks Luisa Madrigal - Confident Climber
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Mickey Mouse - Expedition Leader
+T2 P0: plays Mickey Mouse - Best in Town for 1
+T3 P1: inks Angel - Experiment 624
+T4 P0:   [principles] clocks me 8 / them 34 (rate 2 vs 0), initiative me (+0.79), posture race, safe questers 1/1, top threats: none
+T4 P0: inks Finnick - Tiny Terror
+T4 P0: plays Pocahontas - Guiding the Tribe for 2
+T4 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P0:     P0 picks Mickey Mouse - Best in Town [play_free]
+T4 P0:   P0 plays Mickey Mouse - Best in Town for free
+T4 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P1: inks Pepita - Watchful Alebrije
+T5 P1: plays Benja - Guardian of the Dragon Gem for 3
+T5 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P0:   [principles] clocks me 4 / them 8 (rate 5 vs 2), initiative me (+0.39), posture race, safe questers 3/3, top threats: Benja - Guardian of the Dragon Gem 9.1
+T6 P0: inks Ursula - Deceiver
+T6 P0: plays Elinor - Renowned Diplomat for 4
+T6 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T6 P0: quests with Mickey Mouse - Best in Town (+2, now 6)
+T6 P0: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T6 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P0:     P0 picks Benja - Guardian of the Dragon Gem (P1's) [debuff]
+T7 P1: inks Hades - Looking for a Deal
+T7 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T7 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T8 P0:   [principles] clocks me 2 / them 5 (rate 6 vs 4), initiative even (+0.15), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 5.8, Benja - Guardian of the Dragon Gem 5.1
+T8 P0: inks Pocahontas - Peacekeeper
+T8 P0: plays Elinor - Renowned Diplomat for 4
+T8 P0: plays Mike Wazowski - Heroic Climber for 2
+T8 P0:   P0 takes revealed Pluto - Friendly Pooch
+T8 P0: quests with Mickey Mouse - Best in Town (+2, now 10)
+T8 P0: quests with Mickey Mouse - Best in Town (+2, now 12)
+T8 P0: quests with Pocahontas - Guiding the Tribe (+1, now 13)
+T8 P0: quests with Elinor - Renowned Diplomat (+1, now 14)
+T8 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T8 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T9 P1: inks Pepita - Watchful Alebrije
+T9 P1: plays Hades - Looking for a Deal for 5
+T9 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T9 P1:   P0 puts Elinor - Renowned Diplomat on the bottom of their deck
+T9 P1: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T9 P1: Mickey Mouse - Best in Town is banished
+T9 P1: plays Demona - Imperious Spellcaster for 3
+T9 P1:     P1 picks Sven - Leaping Reindeer [discard_own]
+T9 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T9 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T9 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T9 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T9 P1: Mickey Mouse - Best in Town is banished
+T9 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T10 P0:   [principles] clocks me 2 / them 3 (rate 3 vs 6), initiative them (-0.27), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 5.8, Benja - Guardian of the Dragon Gem 5.1
+T10 P0: inks Aurora - Holding Court
+T10 P0: plays Grandmother Willow - Ancient Advisor for 2
+T10 P0: Pocahontas - Guiding the Tribe challenges Benja - Guardian of the Dragon Gem: deals 2, takes 2
+T10 P0: Benja - Guardian of the Dragon Gem is banished
+T10 P0: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T10 P0:   P0 takes revealed Pluto - Friendly Pooch
+T10 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T10 P0: plays Mike Wazowski - Heroic Climber for 1
+T10 P0:   P0 takes revealed Aurora - Holding Court
+T10 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T10 P0: plays Pluto - Friendly Pooch for 1
+T10 P0: plays Aurora - Holding Court for 1
+T10 P0: quests with Elinor - Renowned Diplomat (+1, now 18)
+T10 P0: plays Ursula - Deceiver for 2
+T10 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T10 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T11 P1: inks Dumbo - Ninth Wonder of the Universe
+T11 P1: plays Cheshire Cat - Inexplicable for 3
+T11 P1: Hades - Looking for a Deal challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T11 P1: Pocahontas - Guiding the Tribe is banished
+T11 P1:     P1 picks Dumbo - Ninth Wonder of the Universe [discard_own]
+T11 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T12 P0:   [principles] clocks me 1 / them 4 (rate 7 vs 5), initiative even (+0.04), posture race, safe questers 0/7, top threats: Demona - Scourge of the Wyvern Clan 3.9, Hades - Looking for a Deal 2.5
+T12 P0: quests with Elinor - Renowned Diplomat (+1, now 20)
+T12 P0: GAME OVER: P0 wins

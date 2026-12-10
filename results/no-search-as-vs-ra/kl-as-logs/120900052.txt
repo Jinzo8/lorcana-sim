@@ -1,0 +1,162 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Pepita - Watchful Alebrije
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Liquidator - Iced Over
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Benja - Guardian of the Dragon Gem
+T3 P0: plays Jafar - Royal Vizier for 2
+T3 P0: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P1: inks Hades - Looking for a Deal
+T4 P1: plays Jebidiah Farnsworth - Cookie for 2
+T5 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative even (+0.04), posture race, safe questers 0/2, top threats: Luisa Madrigal - Pushing Through 5.6, Jebidiah Farnsworth - Cookie 1.1
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: inks Liquidator - Iced Over
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T6 P1: Jebidiah Farnsworth - Cookie challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T6 P1: Benja - Guardian of the Dragon Gem is banished
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.10), posture race, safe questers 0/2, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Luisa Madrigal - Pushing Through
+T7 P0: plays Jafar - Royal Vizier for 2
+T8 P1: inks Cheshire Cat - Inexplicable
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 4), initiative even (-0.11), posture defend, safe questers 0/3, top threats: Mulan - Martial Arts Master 11.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Hades - Looking for a Deal
+T9 P0: plays Luisa Madrigal - Confident Climber for 5
+T9 P0: Jafar - Royal Vizier challenges Peter Pan's Shadow - Elusive Prankster: deals 3, takes 2
+T9 P0: Jafar - Royal Vizier is banished
+T9 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T10 P1: inks Merlin's Shop and Smithy - Magical Market
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff]
+T10 P1:   P0 puts Luisa Madrigal - Confident Climber on the bottom of their deck
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T10 P1: quests with Mulan - Martial Arts Master (+2, now 4)
+T10 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T10 P1:     P1 picks Hades - Looking for a Deal [buff]
+T11 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.34), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 9.2, Hades - Looking for a Deal 5.5
+T11 P0: inks Luisa Madrigal - Confident Climber
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Jafar - Royal Vizier challenges Mulan - Martial Arts Master: deals 3, takes 2
+T11 P0: Jafar - Royal Vizier is banished
+T11 P0: Mulan - Martial Arts Master is banished
+T12 P1: inks Merlin's Shop and Smithy - Magical Market
+T12 P1: plays Mulan - Elite Archer for 6
+T12 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T12 P1: quests with Hades - Looking for a Deal (+1, now 5)
+T13 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.18), posture defend, safe questers 1/2, top threats: Mulan - Elite Archer 9.4, Hades - Looking for a Deal 5.5
+T13 P0: inks Jafar - Royal Vizier
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T13 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T13 P0: Demona - Scourge of the Wyvern Clan challenges Hades - Looking for a Deal: deals 5, takes 3
+T13 P0: Hades - Looking for a Deal is banished
+T13 P0: plays Toulouse - Rough and Tumble for 2
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1: Jebidiah Farnsworth - Cookie challenges Demona - Scourge of the Wyvern Clan: deals 3, takes 5
+T14 P1: Demona - Scourge of the Wyvern Clan is banished
+T14 P1: Jebidiah Farnsworth - Cookie is banished
+T14 P1: plays Wasabi - Called into Battle for 5
+T14 P1: quests with Mulan - Elite Archer (+2, now 7)
+T14 P1: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T15 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 5), initiative even (-0.13), posture defend, safe questers 0/3, top threats: Wasabi - Called into Battle 7.6, Mulan - Elite Archer 7.4
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0: Luisa Madrigal - Confident Climber challenges Mulan - Elite Archer: deals 6, takes 2
+T15 P0: Mulan - Elite Archer is banished
+T15 P0: plays Sven - Leaping Reindeer for 4
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0: Sven - Leaping Reindeer challenges Luisa Madrigal - Pushing Through: deals 5, takes 0
+T15 P0: Luisa Madrigal - Pushing Through is banished
+T15 P0: plays Rafiki - Mystical Fighter for 1
+T16 P1: plays Mulan - Elite Archer for 6
+T16 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T16 P1: quests with Wasabi - Called into Battle (+2, now 10)
+T17 P0:   [principles] clocks me 4 / them 3 (rate 5 vs 4), initiative even (+0.10), posture defend, safe questers 1/5, top threats: Wasabi - Called into Battle 7.6, Mulan - Elite Archer 7.4
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0: Sven - Leaping Reindeer challenges Wasabi - Called into Battle: deals 5, takes 4
+T17 P0: Sven - Leaping Reindeer is banished
+T17 P0: Wasabi - Called into Battle is banished
+T17 P0: plays Rafiki - Mystical Fighter for 1
+T17 P0: quests with Luisa Madrigal - Confident Climber (+1, now 2)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [damage]
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:     P1 picks Toulouse - Rough and Tumble (P0's) [damage]
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1: Mulan - Elite Archer challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T18 P1: Luisa Madrigal - Confident Climber is banished
+T18 P1: Toulouse - Rough and Tumble is banished
+T18 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T18 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T18 P1:     P1 picks Rafiki - Mystical Fighter (P0's) [debuff]
+T18 P1: plays Pepita - Watchful Alebrije for 2
+T19 P0:   [principles] clocks me 5 / them 3 (rate 3 vs 4), initiative them (-0.38), posture defend, safe questers 0/3, top threats: Mulan - Elite Archer 7.4, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T19 P0: plays Cheshire Cat - Inexplicable for 3
+T20 P1: plays Cheshire Cat - Inexplicable for 3
+T20 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 11)
+T20 P1: quests with Mulan - Elite Archer (+2, now 13)
+T20 P1: quests with Pepita - Watchful Alebrije (+1, now 14)
+T21 P0:   [principles] clocks me 4 / them 2 (rate 4 vs 5), initiative them (-0.27), posture defend, safe questers 0/4, top threats: Mulan - Elite Archer 5.4, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0: Cheshire Cat - Inexplicable challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T21 P0: Pepita - Watchful Alebrije is banished
+T21 P0: plays Junior Woodchuck Guidebook for 2
+T21 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T21 P0: Junior Woodchuck Guidebook is banished
+T21 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T21 P0: plays Angel - Experiment 624 for 4
+T21 P0:     P0 picks Strength of a Raging Fire [discard_own]
+T21 P0: Angel - Experiment 624: GOOD AIM, discards Strength of a Raging Fire
+T21 P0:     P0 picks Mulan - Elite Archer (P1's) [damage]
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1:     P1 picks Rafiki - Mystical Fighter (P0's) [damage]
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1:     P1 picks Rafiki - Mystical Fighter (P0's) [damage]
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1: Mulan - Elite Archer challenges Cheshire Cat - Inexplicable: deals 2, takes 3
+T22 P1: Rafiki - Mystical Fighter is banished
+T22 P1: Rafiki - Mystical Fighter is banished
+T22 P1: Cheshire Cat - Inexplicable is banished
+T22 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 15)
+T22 P1: plays Wasabi - Called into Battle for 5
+T22 P1: quests with Cheshire Cat - Inexplicable (+1, now 16)
+T23 P0:   [principles] clocks me 7 / them 1 (rate 2 vs 6), initiative them (-0.49), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 3.6, Mulan - Elite Archer 3.4
+T23 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T23 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T23 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T23 P0:   Wasabi - Called into Battle: TWIN BLADES
+T23 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T23 P0:   Wasabi - Called into Battle: TWIN BLADES
+T23 P0: Angel - Experiment 624 challenges Mulan - Elite Archer: deals 3, takes 2
+T23 P0: Mulan - Elite Archer is banished
+T23 P0:     P0 picks Jafar - Royal Vizier [discard_own]
+T23 P0: Angel - Experiment 624: GOOD AIM, discards Jafar - Royal Vizier
+T23 P0:     P0 picks Wasabi - Called into Battle (P1's) [damage]
+T23 P0:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1: inks Luisa Madrigal - Pushing Through
+T24 P1: quests with Wasabi - Called into Battle (+2, now 18)
+T24 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 19)
+T24 P1: quests with Cheshire Cat - Inexplicable (+1, now 20)
+T24 P1: GAME OVER: P1 wins

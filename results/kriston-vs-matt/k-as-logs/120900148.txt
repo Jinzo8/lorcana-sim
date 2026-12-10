@@ -1,0 +1,186 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Dale - Ready for His Shot
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Junior Woodchuck Guidebook for 2
+T4 P1: inks Dale - Ready for His Shot
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Aladdin - Doing His Part
+T4 P1:   P0 takes revealed Dumbo - Ninth Wonder of the Universe
+T5 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.75), posture defend, safe questers 0/0, top threats: Mike Wazowski - Heroic Climber 5.7
+T5 P0: inks Cheshire Cat - Inexplicable
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T6 P1: inks Pocahontas - Guiding the Tribe
+T6 P1: plays Pocahontas - Guiding the Tribe for 2
+T6 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T6 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T6 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T6 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T6 P1: plays Mickey Mouse - Best in Town for 1
+T7 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 4), initiative them (-0.36), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6, Pocahontas - Guiding the Tribe 6.0
+T7 P0: inks Rafiki - Mystical Fighter
+T7 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: inks Aladdin - Doing His Part
+T8 P1: plays Dale - Ready for His Shot for 4
+T8 P1: Pocahontas - Guiding the Tribe challenges Demona - Imperious Spellcaster: deals 3, takes 4
+T8 P1: Demona - Imperious Spellcaster is banished
+T8 P1: Pocahontas - Guiding the Tribe is banished
+T8 P1: quests with Mickey Mouse - Best in Town (+2, now 3)
+T9 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.44), posture flip, safe questers 1/1, top threats: Dale - Ready for His Shot 9.5, Mickey Mouse - Best in Town 9.2
+T9 P0: inks Demona - Scourge of the Wyvern Clan
+T9 P0: plays Sven - Leaping Reindeer for 4
+T9 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 4
+T9 P0: Sven - Leaping Reindeer is banished
+T9 P0: Mickey Mouse - Best in Town is banished
+T9 P0: plays Pepita - Watchful Alebrije for 2
+T9 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 1)
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Lionheart - Incumbent Mayor for 6
+T10 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T10 P1:     P1 picks Dale - Ready for His Shot [buff]
+T10 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T10 P1: quests with Dale - Ready for His Shot (+3, now 6)
+T11 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.30), posture defend, safe questers 1/2, top threats: Lionheart - Incumbent Mayor 10.2, Dale - Ready for His Shot 9.5
+T11 P0: plays Hades - Looking for a Deal for 5
+T11 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T11 P0:     P0 picks Lionheart - Incumbent Mayor (P1's) [debuff]
+T11 P0:   P1 puts Lionheart - Incumbent Mayor on the bottom of their deck
+T11 P0: inks Luisa Madrigal - Pushing Through
+T11 P0: Pepita - Watchful Alebrije challenges Dale - Ready for His Shot: deals 4, takes 4
+T11 P0: Pepita - Watchful Alebrije is banished
+T11 P0: Dale - Ready for His Shot is banished
+T11 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T11 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T12 P1: inks Pocahontas - Peacekeeper
+T12 P1: plays Pluto - Friendly Pooch for 1
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   [principles] clocks me 7 / them 6 (rate 2 vs 2), initiative even (+0.11), posture flip, safe questers 2/2, top threats: Elinor - Renowned Diplomat 6.4, Pluto - Friendly Pooch 5.6
+T13 P0: inks Luisa Madrigal - Pushing Through
+T13 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Pluto - Friendly Pooch (P1's) [debuff]
+T13 P0: Hades - Looking for a Deal challenges Pluto - Friendly Pooch: deals 3, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: plays Mike Wazowski - Heroic Climber for 2
+T14 P1:   P1 takes revealed Pluto - Friendly Pooch
+T14 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T14 P1: quests with Elinor - Renowned Diplomat (+1, now 7)
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:   [principles] clocks me 4 / them 4 (rate 4 vs 3), initiative even (+0.09), posture race, safe questers 4/4, top threats: Elinor - Renowned Diplomat 5.4, Elinor - Renowned Diplomat 5.4
+T15 P0: inks Demona - Scourge of the Wyvern Clan
+T15 P0: Hades - Looking for a Deal challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T15 P0: plays Hades - Looking for a Deal for 5
+T15 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T15 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T15 P0: Peter Pan's Shadow - Elusive Prankster challenges Elinor - Renowned Diplomat: deals 2, takes 3
+T15 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T15 P0: Elinor - Renowned Diplomat is banished
+T15 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T15 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T15 P0: Junior Woodchuck Guidebook is banished
+T15 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T16 P1: plays Pluto - Friendly Pooch for 1
+T16 P1: plays Finnick - Tiny Terror for 1
+T16 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T16 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T16 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T16 P1: plays Grandmother Willow - Ancient Advisor for 2
+T16 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T16 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T17 P0:   [principles] clocks me 5 / them 3 (rate 3 vs 4), initiative even (+0.08), posture defend, safe questers 2/3, top threats: Grandmother Willow - Ancient Advisor 3.9, Finnick - Tiny Terror 3.8
+T17 P0: inks Luisa Madrigal - Confident Climber
+T17 P0: plays Shere Khan - Khan Industries CEO for 4
+T17 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T17 P0:     P0 picks Hades - Looking for a Deal [buff]
+T17 P0: Hades - Looking for a Deal challenges Pluto - Friendly Pooch: deals 3, takes 0
+T17 P0: Pluto - Friendly Pooch is banished
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [debuff]
+T17 P0: Dumbo - Ninth Wonder of the Universe challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T17 P0: Grandmother Willow - Ancient Advisor is banished
+T17 P0: plays Rafiki - Mystical Fighter for 1
+T17 P0: plays Jafar - Royal Vizier for 2
+T17 P0: sings Can't Hold It Back Anymore with Hades - Looking for a Deal
+T17 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T17 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [debuff]
+T17 P0: Mike Wazowski - Heroic Climber is banished
+T18 P1: plays Lionheart - Incumbent Mayor for 6
+T18 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T18 P1:     P1 picks Finnick - Tiny Terror [buff]
+T18 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T18 P1: quests with Finnick - Tiny Terror (+2, now 10)
+T19 P0:   [principles] clocks me 2 / them 3 (rate 7 vs 3), initiative me (+0.41), posture race, safe questers 3/7, top threats: Lionheart - Incumbent Mayor 5.7, Finnick - Tiny Terror 2.8
+T19 P0: plays Toulouse - Rough and Tumble for 2
+T19 P0: plays Jafar - Royal Vizier for 2
+T19 P0: Shere Khan - Khan Industries CEO challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T19 P0: Shere Khan - Khan Industries CEO is banished
+T19 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T19 P0: Rafiki - Mystical Fighter challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T19 P0: Rafiki - Mystical Fighter is banished
+T19 P0: Lionheart - Incumbent Mayor is banished
+T19 P0: Dumbo - Ninth Wonder of the Universe challenges Finnick - Tiny Terror: deals 3, takes 1
+T19 P0: Finnick - Tiny Terror is banished
+T19 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T19 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P0: quests with Hades - Looking for a Deal (+1, now 7)
+T19 P0: quests with Hades - Looking for a Deal (+1, now 8)
+T19 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T19 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P0: plays Demona - Imperious Spellcaster for 3
+T20 P1: plays Finnick - Tiny Terror for 1
+T20 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T20 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T20 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T20 P1: plays Grandmother Willow - Ancient Advisor for 2
+T21 P0:   [principles] clocks me 2 / them 4 (rate 7 vs 2), initiative me (+0.63), posture race, safe questers 7/7, top threats: Grandmother Willow - Ancient Advisor 2.9, Finnick - Tiny Terror 2.8
+T21 P0: plays Luisa Madrigal - Confident Climber for 5
+T21 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T21 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T21 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [debuff]
+T21 P0: Demona - Imperious Spellcaster challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T21 P0: Grandmother Willow - Ancient Advisor is banished
+T21 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 10)
+T21 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T21 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T21 P0: sings Can't Hold It Back Anymore with Hades - Looking for a Deal
+T21 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T21 P0:     P0 picks Finnick - Tiny Terror (P1's) [debuff]
+T21 P0: Finnick - Tiny Terror is banished
+T21 P0: quests with Hades - Looking for a Deal (+1, now 11)
+T21 P0: quests with Toulouse - Rough and Tumble (+1, now 12)
+T21 P0: quests with Jafar - Royal Vizier (+1, now 13)
+T21 P0: quests with Jafar - Royal Vizier (+1, now 14)
+T22 P1: plays Finnick - Tiny Terror for 1
+T22 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T22 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T22 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T23 P0:   [principles] clocks me 1 / them 7 (rate 8 vs 1), initiative me (+0.80), posture race, safe questers 8/8, top threats: Finnick - Tiny Terror 1.8
+T23 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 15)
+T23 P0: quests with Hades - Looking for a Deal (+1, now 16)
+T23 P0: quests with Hades - Looking for a Deal (+1, now 17)
+T23 P0: quests with Jafar - Royal Vizier (+1, now 18)
+T23 P0: quests with Toulouse - Rough and Tumble (+1, now 19)
+T23 P0: quests with Jafar - Royal Vizier (+1, now 20)
+T23 P0: GAME OVER: P0 wins

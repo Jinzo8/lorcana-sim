@@ -1,0 +1,112 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 1
+T1 P0: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: inks Aurora - Holding Court
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0: inks Rafiki - Mystical Fighter
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Dale - Ready for His Shot
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T4 P1:   P1 plays Mickey Mouse - Best in Town for free
+T5 P0: inks Demona - Imperious Spellcaster
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T6 P1: inks Mickey Mouse - Amber Champion
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Grandmother Willow - Ancient Advisor for 1
+T6 P1: Pocahontas - Guiding the Tribe challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T6 P1: Aurora - Holding Court challenges Pepita - Watchful Alebrije: deals 1, takes 2
+T6 P1: Pepita - Watchful Alebrije is banished
+T6 P1: Aurora - Holding Court is banished
+T6 P1: plays Pluto - Friendly Pooch for 0
+T7 P0: inks Junior Woodchuck Guidebook
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T7 P0: Peter Pan's Shadow - Elusive Prankster challenges Pocahontas - Guiding the Tribe: deals 2, takes 2
+T7 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: inks Pocahontas - Peacekeeper
+T8 P1: plays Elinor - Renowned Diplomat for 2
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: plays Hades - Looking for a Deal for 5
+T9 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T9 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T9 P0: inks Hades - Looking for a Deal
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 1)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 2)
+T10 P1: plays Elinor - Renowned Diplomat for 2
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: inks Demona - Scourge of the Wyvern Clan
+T11 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: Hades - Looking for a Deal challenges Pluto - Friendly Pooch: deals 3, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T11 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T11 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T11 P0: plays Pepita - Watchful Alebrije for 2
+T12 P1: plays Mickey Mouse - Expedition Leader for 3
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0: plays Angel - Experiment 624 for 4
+T14 P1: plays Pluto - Friendly Pooch for 0
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: plays Pepita - Watchful Alebrije for 2
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 2)
+T16 P1: plays Thomas - Wide-Eyed Recruit for 0
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0: plays Benja - Guardian of the Dragon Gem for 3
+T17 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 4)
+T18 P1: plays Finnick - Tiny Terror for 0
+T18 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T18 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [bounce]
+T18 P1:   returns Benja - Guardian of the Dragon Gem to hand
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P0: plays Benja - Guardian of the Dragon Gem for 3
+T19 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T19 P0: plays Jafar - Royal Vizier for 2
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T19 P0: quests with Hades - Looking for a Deal (+1, now 6)
+T19 P0: quests with Angel - Experiment 624 (+1, now 7)
+T20 P1: inks Ursula - Deceiver
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T21 P0: plays Strength of a Raging Fire for 3
+T21 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [damage]
+T21 P0: Mickey Mouse - Expedition Leader is banished
+T21 P0: quests with Jafar - Royal Vizier (+1, now 8)
+T21 P0: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T21 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 11)
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T21 P0: quests with Hades - Looking for a Deal (+1, now 13)
+T21 P0: quests with Angel - Experiment 624 (+1, now 14)
+T22 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T22 P1: Grandmother Willow - Ancient Advisor challenges Jafar - Royal Vizier: deals 1, takes 3
+T22 P1: Grandmother Willow - Ancient Advisor is banished
+T22 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T22 P1: Elinor - Renowned Diplomat challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T22 P1: Benja - Guardian of the Dragon Gem is banished
+T22 P1: Finnick - Tiny Terror challenges Jafar - Royal Vizier: deals 1, takes 3
+T22 P1: Jafar - Royal Vizier is banished
+T22 P1: Finnick - Tiny Terror is banished
+T22 P1: plays Nani - Stage Manager for 2
+T22 P1:     P1 picks Mickey Mouse - Best in Town [look_take]
+T22 P1: plays Mickey Mouse - Best in Town for 1
+T22 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T23 P0: quests with Shere Khan - Khan Industries CEO (+1, now 15)
+T23 P0: quests with Hades - Looking for a Deal (+1, now 16)
+T23 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T23 P0: quests with Pepita - Watchful Alebrije (+1, now 18)
+T23 P0: quests with Angel - Experiment 624 (+1, now 19)
+T23 P0: quests with Pepita - Watchful Alebrije (+1, now 20)
+T23 P0: GAME OVER: P0 wins

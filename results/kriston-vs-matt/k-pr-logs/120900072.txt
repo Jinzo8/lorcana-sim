@@ -1,0 +1,115 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Dale - Ready for His Shot
+T1 P0: plays Aurora - Holding Court for 1
+T2 P1: inks Hades - Looking for a Deal
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Finnick - Tiny Terror
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Pluto - Friendly Pooch [play_free]
+T3 P0:   P0 plays Pluto - Friendly Pooch for free
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Jafar - Royal Vizier for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative even (+0.13), posture race, safe questers 0/3, top threats: Jafar - Royal Vizier 6.2, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Ursula - Deceiver
+T5 P0: plays Mickey Mouse - Best in Town for 1
+T5 P0: plays Mike Wazowski - Heroic Climber for 2
+T5 P0:   P0 takes revealed Pluto - Friendly Pooch
+T5 P0: Pocahontas - Guiding the Tribe challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T5 P0: Aurora - Holding Court challenges Luisa Madrigal - Pushing Through: deals 1, takes 0
+T5 P0: Luisa Madrigal - Pushing Through is banished
+T6 P1: inks Luisa Madrigal - Pushing Through
+T6 P1: Jafar - Royal Vizier challenges Aurora - Holding Court: deals 3, takes 1
+T6 P1: Aurora - Holding Court is banished
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Mickey Mouse - Best in Town (P0's) [debuff]
+T7 P0:   [principles] clocks me 4 / them 8 (rate 5 vs 2), initiative me (+0.33), posture race, safe questers 2/4, top threats: Jafar - Royal Vizier 5.2, Peter Pan's Shadow - Elusive Prankster 5.1
+T7 P0: inks Aladdin - Doing His Part
+T7 P0: plays Mike Wazowski - Heroic Climber for 2
+T7 P0:   P0 takes revealed Mickey Mouse - Expedition Leader
+T7 P0:   P1 takes revealed Sven - Leaping Reindeer
+T7 P0: plays Pluto - Friendly Pooch for 1
+T7 P0: Pocahontas - Guiding the Tribe challenges Jafar - Royal Vizier: deals 2, takes 3
+T7 P0: Pocahontas - Guiding the Tribe is banished
+T7 P0: Jafar - Royal Vizier is banished
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T7 P0: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T7 P0:   P0 takes revealed Aurora - Holding Court
+T7 P0:   P1 takes revealed Jafar - Royal Vizier
+T7 P0: plays Aurora - Holding Court for 1
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 4)
+T8 P1: inks Jafar - Royal Vizier
+T8 P1: plays Hades - Looking for a Deal for 5
+T8 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T8 P1:     P1 picks Mickey Mouse - Best in Town (P0's) [debuff]
+T8 P1:   P0 puts Mickey Mouse - Best in Town on the bottom of their deck
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Pluto - Friendly Pooch: deals 2, takes 0
+T8 P1: Pluto - Friendly Pooch is banished
+T9 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative even (+0.15), posture race, safe questers 2/4, top threats: Hades - Looking for a Deal 5.5, Peter Pan's Shadow - Elusive Prankster 5.1
+T9 P0: inks Mickey Mouse - Expedition Leader
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T9 P0:   P0 takes revealed Pocahontas - Guiding the Tribe
+T9 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 6)
+T9 P0:   P0 takes revealed Dale - Ready for His Shot
+T9 P0:   P1 takes revealed Toulouse - Rough and Tumble
+T9 P0: plays Dale - Ready for His Shot for 4
+T9 P0: quests with Aurora - Holding Court (+1, now 7)
+T9 P0:   Aurora - Holding Court: ROYAL WELCOME
+T9 P0: plays Mike Wazowski - Heroic Climber for 2
+T9 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T9 P0:   P1 takes revealed Benja - Guardian of the Dragon Gem
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 8)
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Benja - Guardian of the Dragon Gem for 3
+T10 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T10 P1: plays Toulouse - Rough and Tumble for 2
+T10 P1: Hades - Looking for a Deal challenges Aurora - Holding Court: deals 3, takes 2
+T10 P1: Aurora - Holding Court is banished
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T11 P0:   [principles] clocks me 2 / them 4 (rate 6 vs 5), initiative me (+0.26), posture race, safe questers 4/5, top threats: Benja - Guardian of the Dragon Gem 5.1, Hades - Looking for a Deal 3.5
+T11 P0: inks Pocahontas - Guiding the Tribe
+T11 P0: Mike Wazowski - Heroic Climber challenges Hades - Looking for a Deal: deals 4, takes 3
+T11 P0: Hades - Looking for a Deal is banished
+T11 P0: quests with Pluto - Friendly Pooch (+1, now 9)
+T11 P0: plays Mike Wazowski - Heroic Climber for 2
+T11 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T11 P0:   P1 takes revealed Rafiki - Mystical Fighter
+T11 P0: plays Mickey Mouse - Best in Town for 1
+T11 P0: plays Ursula - Deceiver for 2
+T11 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 10)
+T11 P0:   P0 takes revealed Grandmother Willow - Ancient Advisor
+T11 P0:   P1 takes revealed Peter Pan's Shadow - Elusive Prankster
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 11)
+T11 P0:   P0 takes revealed Thomas - Wide-Eyed Recruit
+T11 P0:   P1 takes revealed Sven - Leaping Reindeer
+T11 P0: quests with Dale - Ready for His Shot (+2, now 13)
+T11 P0: plays Thomas - Wide-Eyed Recruit for 1
+T12 P1: inks Angel - Experiment 624
+T12 P1: plays Shere Khan - Khan Industries CEO for 4
+T12 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T12 P1:     P1 picks Benja - Guardian of the Dragon Gem [buff]
+T12 P1: plays Rafiki - Mystical Fighter for 1
+T12 P1: Benja - Guardian of the Dragon Gem challenges Pluto - Friendly Pooch: deals 2, takes 2
+T12 P1: Pluto - Friendly Pooch is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T12 P1: Toulouse - Rough and Tumble challenges Mike Wazowski - Heroic Climber: deals 1, takes 4
+T12 P1: Mike Wazowski - Heroic Climber is banished
+T12 P1: Toulouse - Rough and Tumble is banished
+T13 P0:   [principles] clocks me 1 / them 4 (rate 9 vs 5), initiative me (+0.46), posture race, safe questers 0/7, top threats: Benja - Guardian of the Dragon Gem 3.1, Shere Khan - Khan Industries CEO 2.5
+T13 P0: quests with Dale - Ready for His Shot (+2, now 15)
+T13 P0: quests with Mickey Mouse - Best in Town (+2, now 17)
+T13 P0: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T13 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T13 P0:   P1 takes revealed Rafiki - Mystical Fighter
+T13 P0: quests with Mike Wazowski - Heroic Climber (+1, now 19)
+T13 P0:   P0 takes revealed Ursula - Deceiver
+T13 P0: quests with Mike Wazowski - Heroic Climber (+1, now 20)
+T13 P0: GAME OVER: P0 wins

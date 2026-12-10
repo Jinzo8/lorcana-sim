@@ -1,0 +1,151 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Max Goof - Rebellious Teen
+T2 P1: inks Mulan - Elite Archer
+T2 P1: plays Liquidator - Iced Over for 1
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.86), posture race, safe questers 0/0, top threats: Liquidator - Iced Over 1.3
+T3 P0: inks Strike a Good Match
+T3 P0: plays Aladdin - Doing His Part for 2
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T5 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative even (+0.07), posture race, safe questers 0/1, top threats: Liquidator - Iced Over 1.3
+T5 P0: inks Meilin Lee - Losing Control
+T5 P0: plays Max Goof - Karaoke Star for 3
+T5 P0:     P0 picks Akood et Emuti [discard_song_draw2]
+T5 P0:   discards Akood et Emuti, draws 2
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Jebidiah Farnsworth - Cookie for 2
+T7 P0:   [principles] clocks me 8 / them 34 (rate 2 vs 0), initiative even (+0.04), posture race, safe questers 0/2, top threats: Liquidator - Iced Over 1.3, Jebidiah Farnsworth - Cookie 1.1
+T7 P0: inks Max Goof - Chart Topper
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Medallion Weights
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T9 P0:   [principles] clocks me 5 / them 8 (rate 4 vs 2), initiative even (+0.04), posture race, safe questers 0/3, top threats: Vincenzo Santorini - On the Run 11.5, Liquidator - Iced Over 1.3
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T9 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T9 P0: Aladdin - Doing His Part challenges Merlin's Shop and Smithy - Magical Market: deals 3, takes 0
+T9 P0: Ariel - Ethereal Voice challenges Merlin's Shop and Smithy - Magical Market: deals 3, takes 0
+T9 P0: Merlin's Shop and Smithy - Magical Market is banished
+T10 P1: inks Merlin's Shop and Smithy - Magical Market
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1: Liquidator - Iced Over challenges Ariel - Ethereal Voice: deals 4, takes 3
+T10 P1: Ariel - Ethereal Voice is banished
+T10 P1: Liquidator - Iced Over is banished
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1: Jebidiah Farnsworth - Cookie challenges Aladdin - Doing His Part: deals 3, takes 3
+T10 P1: Aladdin - Doing His Part is banished
+T10 P1: Jebidiah Farnsworth - Cookie is banished
+T11 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative me (+0.16), posture race, safe questers 0/2, top threats: Wasabi - Called into Battle 11.6
+T11 P0: inks Strike a Good Match
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: inks Dumbo - Ninth Wonder of the Universe
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Wasabi - Called into Battle challenges Max Goof - Chart Topper: deals 4, takes 4
+T12 P1: Chernabog - Unnatural Force is banished
+T13 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 4), initiative them (-0.20), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 11.8, Wasabi - Called into Battle 11.6
+T13 P0: inks Angel - Siren Singer
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: Max Goof - Karaoke Star challenges Wasabi - Called into Battle: deals 1, takes 4
+T13 P0: Max Goof - Karaoke Star is banished
+T13 P0: Wasabi - Called into Battle is banished
+T13 P0: quests with Max Goof - Chart Topper (+2, now 2)
+T13 P0:     P0 picks Akood et Emuti [song_from_discard]
+T13 P0:   plays Akood et Emuti from discard for free
+T14 P1: inks Pepita - Watchful Alebrije
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0:   [principles] clocks me 4 / them 8 (rate 5 vs 2), initiative me (+0.21), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8
+T15 P0: plays Max Goof - Chart Topper for 6
+T15 P0: quests with Max Goof - Chart Topper (+2, now 4)
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 7)
+T16 P1: plays Hades - Looking for a Deal for 5
+T16 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T16 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T16 P1:   P0 puts Max Goof - Chart Topper on the bottom of their deck
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T16 P1: Milo Thatch - Getting His Hands Dirty is banished
+T17 P0:   [principles] clocks me 5 / them 6 (rate 2 vs 3), initiative them (-0.29), posture race, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 11.8, Hades - Looking for a Deal 6.5
+T17 P0: quests with Max Goof - Chart Topper (+2, now 9)
+T17 P0:     P0 picks To Wither a Flower [song_from_discard]
+T17 P0:   plays To Wither a Flower from discard for free
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T17 P0: plays Meilin Lee - Losing Control for 3
+T17 P0:     P0 picks Circle of Life [look_take]
+T18 P1: plays Wasabi - Called into Battle for 5
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1: Hades - Looking for a Deal challenges Max Goof - Chart Topper: deals 3, takes 4
+T18 P1: Max Goof - Chart Topper is banished
+T18 P1: Hades - Looking for a Deal is banished
+T19 P0:   [principles] clocks me 7 / them 8 (rate 1 vs 2), initiative them (-0.22), posture race, safe questers 0/1, top threats: Wasabi - Called into Battle 11.6
+T19 P0: plays Tod - Clever Fox for 3
+T19 P0:     P0 picks Strike a Good Match [discard_own]
+T19 P0:   discards Strike a Good Match
+T19 P0: plays Malicious, Mean, and Scary for 3
+T20 P1: plays Vincenzo Santorini - On the Run for 4
+T20 P1: plays Cheshire Cat - Inexplicable for 3
+T20 P1: quests with Wasabi - Called into Battle (+2, now 2)
+T21 P0:   [principles] clocks me 5 / them 4 (rate 2 vs 5), initiative them (-0.38), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 9.6, Vincenzo Santorini - On the Run 9.5
+T21 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T21 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T21 P0:     P0 picks To Wither a Flower [discard_own]
+T21 P0:   discards To Wither a Flower, returns Wasabi - Called into Battle to hand
+T22 P1: plays Wasabi - Called into Battle for 5
+T22 P1: plays Luisa Madrigal - Pushing Through for 1
+T22 P1: quests with Vincenzo Santorini - On the Run (+2, now 4)
+T23 P0:   [principles] clocks me 2 / them 3 (rate 5 vs 6), initiative even (-0.12), posture race, safe questers 1/3, top threats: Wasabi - Called into Battle 5.6, Vincenzo Santorini - On the Run 5.5
+T23 P0: inks Circle of Life
+T23 P0: plays Circle of Life for 8
+T23 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T23 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T23 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T23 P0:     P0 picks Prince Phillip - Vanquisher of Foes [discard_own]
+T23 P0:   discards Prince Phillip - Vanquisher of Foes, returns Wasabi - Called into Battle to hand
+T23 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 12)
+T23 P0: quests with Tod - Clever Fox (+1, now 13)
+T23 P0: quests with Meilin Lee - Losing Control (+1, now 14)
+T24 P1: Cheshire Cat - Inexplicable challenges Milo Thatch - Getting His Hands Dirty: deals 3, takes 5
+T24 P1: Cheshire Cat - Inexplicable is banished
+T24 P1: Luisa Madrigal - Pushing Through challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T24 P1: Milo Thatch - Getting His Hands Dirty is banished
+T24 P1: Luisa Madrigal - Pushing Through is banished
+T24 P1: plays Mulan - Martial Arts Master for 4
+T24 P1:   Mulan - Martial Arts Master: Way of the Hero
+T24 P1:     P1 picks Vincenzo Santorini - On the Run [buff]
+T24 P1: Vincenzo Santorini - On the Run challenges Tod - Clever Fox: deals 6, takes 1
+T24 P1: Tod - Clever Fox is banished
+T25 P0:   [principles] clocks me 2 / them 4 (rate 4 vs 4), initiative even (+0.11), posture race, safe questers 1/2, top threats: Vincenzo Santorini - On the Run 5.5, Mulan - Martial Arts Master 5.2
+T25 P0: inks Malicious, Mean, and Scary
+T25 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T25 P0: Vincenzo Santorini - On the Run is banished
+T25 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 17)
+T25 P0: quests with Meilin Lee - Losing Control (+1, now 18)
+T26 P1: plays Wasabi - Called into Battle for 5
+T26 P1: quests with Mulan - Martial Arts Master (+2, now 6)
+T26 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T26 P1:     P1 picks Wasabi - Called into Battle [buff]
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1: Wasabi - Called into Battle challenges Meilin Lee - Losing Control: deals 4, takes 2
+T26 P1: Meilin Lee - Losing Control is banished
+T27 P0:   [principles] clocks me 1 / them 4 (rate 6 vs 4), initiative me (+0.19), posture race, safe questers 2/2, top threats: Wasabi - Called into Battle 3.6, Mulan - Martial Arts Master 3.2
+T27 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 21)
+T27 P0: GAME OVER: P0 wins

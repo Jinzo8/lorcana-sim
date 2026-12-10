@@ -1,0 +1,115 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0: inks Angel - Experiment 624
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mickey Mouse - Amber Champion
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Dumbo - Ninth Wonder of the Universe
+T3 P0: plays Junior Woodchuck Guidebook for 2
+T4 P1: inks Ursula - Deceiver
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T4 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Benja - Guardian of the Dragon Gem
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T6 P1: inks Mickey Mouse - Best in Town
+T6 P1: plays Elinor - Renowned Diplomat for 4
+T6 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T6 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T6 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 5)
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0: inks Toulouse - Rough and Tumble
+T7 P0: plays Mrs. Incredible - Super Stretchy for 5
+T7 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T7 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T7 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T7 P0: Junior Woodchuck Guidebook is banished
+T7 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T8 P1: inks Mickey Mouse - Expedition Leader
+T8 P1: plays Grandmother Willow - Ancient Advisor for 2
+T8 P1: plays Elinor - Renowned Diplomat for 3
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T9 P0:     P0 chooses mode 2
+T9 P0: inks Strength of a Raging Fire
+T9 P0: plays Luisa Madrigal - Confident Climber for 5
+T9 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 2)
+T10 P1: inks Nani - Stage Manager
+T10 P1: plays Lionheart - Incumbent Mayor for 5
+T10 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T10 P1:     P1 picks Elinor - Renowned Diplomat [buff]
+T10 P1:     P1 picks Elinor - Renowned Diplomat [buff]
+T10 P1: quests with Elinor - Renowned Diplomat (+2, now 7)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 8)
+T10 P1: quests with Elinor - Renowned Diplomat (+2, now 10)
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff]
+T11 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T11 P0:     P0 chooses mode 2
+T11 P0: inks Pepita - Watchful Alebrije
+T11 P0: plays Luisa Madrigal - Confident Climber for 5
+T11 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 4)
+T11 P0: Shere Khan - Khan Industries CEO challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T11 P0: Shere Khan - Khan Industries CEO is banished
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T11 P0: Rafiki - Mystical Fighter is banished
+T11 P0: Lionheart - Incumbent Mayor is banished
+T11 P0: Luisa Madrigal - Confident Climber challenges Grandmother Willow - Ancient Advisor: deals 6, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T11 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T11 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T12 P1: inks Mickey Mouse - Expedition Leader
+T12 P1: plays Grandmother Willow - Ancient Advisor for 2
+T12 P1: plays Grandmother Willow - Ancient Advisor for 1
+T12 P1: plays Elinor - Renowned Diplomat for 3
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T13 P0:     P0 chooses mode 2
+T13 P0: inks Jafar - Royal Vizier
+T13 P0: plays Demona - Imperious Spellcaster for 3
+T13 P0: plays Benja - Guardian of the Dragon Gem for 3
+T13 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T13 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [discard_own]
+T13 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T13 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T13 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T13 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 6)
+T13 P0: quests with Luisa Madrigal - Confident Climber (+1, now 7)
+T13 P0: quests with Luisa Madrigal - Confident Climber (+1, now 8)
+T14 P1: inks Dale - Ready for His Shot
+T14 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 13)
+T14 P1: plays Pocahontas - Peacekeeper for 3
+T14 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T14 P1: plays Mike Wazowski - Heroic Climber for 2
+T14 P1:   P1 takes revealed Ursula - Deceiver
+T14 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T14 P1: plays Ursula - Deceiver for 2
+T14 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T14 P1: quests with Elinor - Renowned Diplomat (+1, now 14)
+T14 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 15)
+T14 P1: quests with Elinor - Renowned Diplomat (+1, now 16)
+T14 P1: quests with Elinor - Renowned Diplomat (+1, now 17)
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Mrs. Incredible - Super Stretchy (P0's) [debuff]
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff]
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff]
+T14 P1: GAME OVER: P1 wins

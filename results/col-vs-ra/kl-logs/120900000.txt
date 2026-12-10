@@ -1,0 +1,76 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Hades - Looking for a Deal
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Max Goof - Rebellious Teen
+T4 P1: inks Mulan - Elite Archer
+T4 P1: plays Luisa Madrigal - Pushing Through for 1
+T5 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.71), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Milo Thatch - Getting His Hands Dirty
+T5 P0: plays Max Goof - Karaoke Star for 3
+T5 P0:     P0 picks Akood et Emuti [discard_song_draw2]
+T5 P0:   discards Akood et Emuti, draws 2
+T6 P1: inks Demona - Scourge of the Wyvern Clan
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Max Goof - Karaoke Star (P0's) [debuff]
+T6 P1: Luisa Madrigal - Pushing Through challenges Max Goof - Karaoke Star: deals 2, takes 1
+T7 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.35), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Ursula - Vanessa
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Vincenzo Santorini - On the Run
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0:   [principles] clocks me 6 / them 6 (rate 3 vs 3), initiative even (-0.13), posture race, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Tod - Clever Fox
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [shuffle_away]
+T9 P0:   shuffles Isis Vanderchill - Ice Queen of St. Canard into P1's deck
+T9 P0: quests with Ariel - Ethereal Voice (+2, now 2)
+T10 P1: inks Mulan - Martial Arts Master
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T11 P0:   [principles] clocks me 5 / them 5 (rate 3 vs 3), initiative even (-0.10), posture race, safe questers 1/2, top threats: Hades - Looking for a Deal 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T11 P0: inks Prince Phillip - Vanquisher of Foes
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T11 P0: quests with Ariel - Ethereal Voice (+2, now 4)
+T12 P1: inks Medallion Weights
+T12 P1: plays Be King Undisputed for 4
+T12 P1:   Be King Undisputed: effect
+T12 P1:     P0 picks Max Goof - Karaoke Star [banish_own]
+T12 P1: Max Goof - Karaoke Star is banished
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T13 P0:   [principles] clocks me 4 / them 5 (rate 4 vs 3), initiative me (+0.17), posture race, safe questers 2/2, top threats: Hades - Looking for a Deal 5.5, Peter Pan's Shadow - Elusive Prankster 5.1
+T13 P0: inks Strike a Good Match
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Hades - Looking for a Deal (P1's) [bounce]
+T13 P0:     P0 picks Akood et Emuti [discard_own]
+T13 P0:   discards Akood et Emuti, returns Hades - Looking for a Deal to hand
+T13 P0: quests with Don Karnage - Debonair Pirate (+2, now 6)
+T13 P0: quests with Ariel - Ethereal Voice (+2, now 8)
+T14 P1: inks Hades - Looking for a Deal
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0:   [principles] clocks me 2 / them 4 (rate 7 vs 4), initiative me (+0.24), posture race, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 5.8, Peter Pan's Shadow - Elusive Prankster 3.1
+T15 P0: plays Chernabog - Unnatural Force for 5
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T15 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T15 P0: quests with Don Karnage - Debonair Pirate (+2, now 10)
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 13)
+T15 P0: quests with Ariel - Ethereal Voice (+2, now 15)
+T16 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T16 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T16 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T16 P1: plays Luisa Madrigal - Pushing Through for 1
+T16 P1: plays Liquidator - Iced Over for 2
+T17 P0:   [principles] clocks me 1 / them 4 (rate 9 vs 4), initiative me (+0.27), posture race, safe questers 2/4, top threats: Isis Vanderchill - Ice Queen of St. Canard 2.5, Peter Pan's Shadow - Elusive Prankster 2.1
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 18)
+T17 P0: quests with Ariel - Ethereal Voice (+2, now 20)
+T17 P0: GAME OVER: P0 wins

@@ -1,0 +1,4 @@
+kriston-lite (amethyst-steel-ccq) vs cody (princess-aggro-worlds) w=None: 2000 games 23s  A 58.1% ±2.2  A first 71% second 45%
+kriston-lite (princess-aggro-worlds) vs cody (amethyst-steel-ccq) w=None: 2000 games 24s  A 59.4% ±2.2  A first 71% second 47%
+kriston-lite-nocore (amethyst-steel-ccq) vs cody (princess-aggro-worlds) w=None: 2000 games 23s  A 57.2% ±2.2  A first 70% second 45%
+kriston-lite-nocore (princess-aggro-worlds) vs cody (amethyst-steel-ccq) w=None: 2000 games 24s  A 58.2% ±2.2  A first 72% second 45%

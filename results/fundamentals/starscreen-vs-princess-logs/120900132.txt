@@ -1,0 +1,140 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 6
+T1 P0: inks Rafiki - Mystical Fighter
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Finnick - Tiny Terror for 1
+T3 P0: inks Rafiki - Mystical Fighter
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T4 P1:   P1 plays Pluto - Friendly Pooch for free
+T5 P0: inks Luisa Madrigal - Confident Climber
+T5 P0: plays Strength of a Raging Fire for 3
+T5 P0:     P0 picks Finnick - Tiny Terror (P1's) [damage]
+T5 P0: Finnick - Tiny Terror is banished
+T6 P1: inks Pocahontas - Guiding the Tribe
+T6 P1: plays Nani - Stage Manager for 3
+T6 P1:     P1 picks Aladdin - Doing His Part [look_take]
+T7 P0: inks Cheshire Cat - Inexplicable
+T7 P0: plays Angel - Experiment 624 for 4
+T7 P0:     P0 picks Dumbo - Ninth Wonder of the Universe [discard_own]
+T7 P0: Angel - Experiment 624: GOOD AIM, discards Dumbo - Ninth Wonder of the Universe
+T7 P0:     P0 picks Pluto - Friendly Pooch (P1's) [damage]
+T7 P0: Pluto - Friendly Pooch is banished
+T8 P1: inks Dale - Ready for His Shot
+T8 P1: plays Mickey Mouse - Expedition Leader for 4
+T9 P0: inks Demona - Scourge of the Wyvern Clan
+T9 P0: plays Hades - Looking for a Deal for 5
+T9 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T9 P0:   P1 puts Mickey Mouse - Expedition Leader on the bottom of their deck
+T9 P0: quests with Jafar - Royal Vizier (+1, now 1)
+T9 P0: quests with Angel - Experiment 624 (+1, now 2)
+T10 P1: inks Aladdin - Doing His Part
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: plays Strength of a Raging Fire for 3
+T11 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T11 P0: Elinor - Renowned Diplomat is banished
+T12 P1: inks Mickey Mouse - Amber Champion
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Pocahontas - Peacekeeper
+T12 P1:   P0 takes revealed Jafar - Royal Vizier
+T12 P1: shifts Pocahontas - Peacekeeper onto Pocahontas - Guiding the Tribe for 3
+T12 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T12 P1: plays Thomas - Wide-Eyed Recruit for 1
+T13 P0: plays Jafar - Royal Vizier for 2
+T14 P1: plays Ursula - Deceiver for 2
+T14 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T14 P1: quests with Pocahontas - Peacekeeper (+2, now 2)
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T14 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T14 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T14 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 4)
+T15 P0: inks Junior Woodchuck Guidebook
+T15 P0: plays Cheshire Cat - Inexplicable for 3
+T15 P0: plays Luisa Madrigal - Pushing Through for 1
+T15 P0: Jafar - Royal Vizier challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T15 P0: Hades - Looking for a Deal challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: Angel - Experiment 624 challenges Thomas - Wide-Eyed Recruit: deals 3, takes 0
+T15 P0: Luisa Madrigal - Pushing Through challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T15 P0: Thomas - Wide-Eyed Recruit is banished
+T16 P1: plays Lionheart - Incumbent Mayor for 6
+T16 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T16 P1:     P1 picks Pocahontas - Peacekeeper [buff]
+T16 P1:     P1 picks Nani - Stage Manager [buff]
+T16 P1: quests with Pocahontas - Peacekeeper (+3, now 7)
+T16 P1: Nani - Stage Manager challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T16 P1: Luisa Madrigal - Pushing Through is banished
+T16 P1: quests with Ursula - Deceiver (+1, now 8)
+T17 P0: plays Benja - Guardian of the Dragon Gem for 3
+T17 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T18 P1: plays Aurora - Holding Court for 1
+T18 P1: quests with Pocahontas - Peacekeeper (+2, now 10)
+T18 P1: plays Ursula - Deceiver for 2
+T18 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T18 P1: quests with Lionheart - Incumbent Mayor (+2, now 12)
+T18 P1: quests with Nani - Stage Manager (+1, now 13)
+T18 P1: quests with Ursula - Deceiver (+1, now 14)
+T19 P0: Jafar - Royal Vizier challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T19 P0: Jafar - Royal Vizier is banished
+T19 P0: Angel - Experiment 624 challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T19 P0: Angel - Experiment 624 is banished
+T19 P0: Hades - Looking for a Deal challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T19 P0: Hades - Looking for a Deal is banished
+T19 P0: Lionheart - Incumbent Mayor is banished
+T19 P0: Jafar - Royal Vizier challenges Nani - Stage Manager: deals 3, takes 3
+T19 P0: Jafar - Royal Vizier is banished
+T19 P0: Nani - Stage Manager is banished
+T19 P0: plays Cheshire Cat - Inexplicable for 3
+T19 P0: Cheshire Cat - Inexplicable challenges Ursula - Deceiver: deals 3, takes 1
+T19 P0: Ursula - Deceiver is banished
+T19 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T20 P1: quests with Pocahontas - Peacekeeper (+2, now 16)
+T20 P1: quests with Aurora - Holding Court (+1, now 17)
+T20 P1:   Aurora - Holding Court: ROYAL WELCOME
+T20 P1: plays Ursula - Deceiver for 2
+T20 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T20 P1: quests with Ursula - Deceiver (+1, now 18)
+T21 P0: shifts Luisa Madrigal - Confident Climber onto Luisa Madrigal - Pushing Through for 3
+T21 P0: Cheshire Cat - Inexplicable challenges Aurora - Holding Court: deals 3, takes 1
+T21 P0: Aurora - Holding Court is banished
+T21 P0: Luisa Madrigal - Confident Climber challenges Pocahontas - Peacekeeper: deals 6, takes 3
+T21 P0: Pocahontas - Peacekeeper is banished
+T21 P0: Cheshire Cat - Inexplicable challenges Ursula - Deceiver: deals 3, takes 1
+T21 P0: Ursula - Deceiver is banished
+T21 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T21 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T21 P0:     P0 picks Ursula - Deceiver (P1's) [debuff]
+T21 P0: Ursula - Deceiver is banished
+T21 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 6)
+T22 P1: plays Mickey Mouse - Best in Town for 1
+T23 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T23 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T23 P0: Luisa Madrigal - Confident Climber challenges Mickey Mouse - Best in Town: deals 6, takes 0
+T23 P0: Mickey Mouse - Best in Town is banished
+T23 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 8)
+T23 P0: quests with Cheshire Cat - Inexplicable (+1, now 9)
+T23 P0: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T24 P1: inks Aurora - Holding Court
+T24 P1: plays Dale - Ready for His Shot for 4
+T24 P1: plays Mickey Mouse - Best in Town for 1
+T25 P0: inks Jafar - Royal Vizier
+T25 P0: plays Shere Khan - Khan Industries CEO for 4
+T25 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T25 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T25 P0: Demona - Scourge of the Wyvern Clan challenges Dale - Ready for His Shot: deals 5, takes 4
+T25 P0: Dale - Ready for His Shot is banished
+T25 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T25 P0: plays Benja - Guardian of the Dragon Gem for 3
+T25 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T25 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 12)
+T25 P0: quests with Luisa Madrigal - Confident Climber (+1, now 13)
+T25 P0: quests with Cheshire Cat - Inexplicable (+1, now 14)
+T25 P0: quests with Cheshire Cat - Inexplicable (+1, now 15)
+T26 P1: quests with Mickey Mouse - Best in Town (+2, now 20)
+T26 P1: GAME OVER: P1 wins

@@ -1,0 +1,193 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Prince Phillip - Vanquisher of Foes
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Dumbo - Ninth Wonder of the Universe
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Ursula - Vanessa
+T5 P0: plays Akood et Emuti for 3
+T6 P1: inks Demona - Scourge of the Wyvern Clan
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.35), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Strike a Good Match
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 4), initiative even (-0.15), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Tod - Clever Fox
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T10 P1: inks Hades - Looking for a Deal
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T10 P1: Chernabog - Unnatural Force is banished
+T10 P1: Pepita - Watchful Alebrije is banished
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T11 P0:   [principles] clocks me 6 / them 7 (rate 3 vs 2), initiative even (-0.02), posture race, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T11 P0: inks Ursula - Vanessa
+T11 P0: plays Malicious, Mean, and Scary for 3
+T11 P0: Ariel - Ethereal Voice challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T11 P0: Cheshire Cat - Inexplicable is banished
+T12 P1: inks Liquidator - Iced Over
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ursula - Vanessa: deals 4, takes 1
+T12 P1: Ursula - Vanessa is banished
+T13 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.41), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 11.8, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T13 P0: inks Milo Thatch - Getting His Hands Dirty
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks Akood et Emuti [discard_own]
+T13 P0:   discards Akood et Emuti, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0: sings To Wither a Flower with Ariel - Ethereal Voice
+T13 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T14 P1: inks Jebidiah Farnsworth - Cookie
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0:   [principles] clocks me 4 / them 7 (rate 5 vs 2), initiative me (+0.20), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8
+T15 P0: inks Strike a Good Match
+T15 P0: plays Ursula - Vanessa for 2
+T15 P0: plays Malicious, Mean, and Scary for 3
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Ariel - Ethereal Voice: deals 5, takes 3
+T16 P1: Ariel - Ethereal Voice is banished
+T16 P1: plays Be King Undisputed for 4
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Ursula - Vanessa [banish_own]
+T16 P1: Ursula - Vanessa is banished
+T17 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative even (-0.01), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 11.8, Peter Pan's Shadow - Elusive Prankster 6.1
+T17 P0: inks Tod - Clever Fox
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T18 P1: plays Luisa Madrigal - Confident Climber for 5
+T18 P1: plays Jebidiah Farnsworth - Cookie for 2
+T19 P0:   [principles] clocks me 3 / them 7 (rate 6 vs 2), initiative me (+0.17), posture race, safe questers 1/2, top threats: Luisa Madrigal - Confident Climber 4.9, Peter Pan's Shadow - Elusive Prankster 4.1
+T19 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 6)
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T20 P1: Luisa Madrigal - Confident Climber challenges Milo Thatch - Getting His Hands Dirty: deals 6, takes 5
+T20 P1: Milo Thatch - Getting His Hands Dirty is banished
+T20 P1: Luisa Madrigal - Confident Climber is banished
+T20 P1: plays Cheshire Cat - Inexplicable for 3
+T20 P1: plays Liquidator - Iced Over for 2
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T20 P1: Jebidiah Farnsworth - Cookie challenges Prince Phillip - Vanquisher of Foes: deals 3, takes 6
+T20 P1: Jebidiah Farnsworth - Cookie is banished
+T21 P0:   [principles] clocks me 4 / them 7 (rate 3 vs 2), initiative even (-0.11), posture race, safe questers 1/1, top threats: Cheshire Cat - Inexplicable 5.2, Peter Pan's Shadow - Elusive Prankster 5.1
+T21 P0: Prince Phillip - Vanquisher of Foes challenges Peter Pan's Shadow - Elusive Prankster: deals 6, takes 2
+T21 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T21 P0: plays Aladdin - Doing His Part for 2
+T22 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T22 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T22 P1:     P1 picks Aladdin - Doing His Part (P0's) [debuff]
+T22 P1: Cheshire Cat - Inexplicable challenges Aladdin - Doing His Part: deals 3, takes 3
+T22 P1: Aladdin - Doing His Part is banished
+T22 P1:   Cheshire Cat - Inexplicable: IT'S LOADS OF FUN
+T22 P1:     P1 picks Cheshire Cat - Inexplicable [heal]
+T22 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [damage]
+T22 P1: Prince Phillip - Vanquisher of Foes is banished
+T22 P1: boosts Cheshire Cat - Inexplicable
+T23 P0:   [principles] clocks me 19 / them 7 (rate 0 vs 2), initiative them (-0.72), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T23 P0: plays Max Goof - Chart Topper for 6
+T23 P0: plays Malicious, Mean, and Scary for 3
+T24 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T24 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T24 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T24 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 4)
+T24 P1: Liquidator - Iced Over challenges Max Goof - Chart Topper: deals 4, takes 4
+T24 P1: Liquidator - Iced Over is banished
+T24 P1: Cheshire Cat - Inexplicable challenges Max Goof - Chart Topper: deals 3, takes 4
+T24 P1: Max Goof - Chart Topper is banished
+T24 P1: Cheshire Cat - Inexplicable is banished
+T25 P0:   [principles] clocks me 19 / them 7 (rate 0 vs 2), initiative them (-0.61), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T25 P0: plays Don Karnage - Debonair Pirate for 6
+T26 P1: plays Luisa Madrigal - Confident Climber for 5
+T26 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T26 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T26 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T26 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T26 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T26 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 6)
+T27 P0:   [principles] clocks me 5 / them 4 (rate 2 vs 3), initiative them (-0.24), posture defend, safe questers 0/1, top threats: Luisa Madrigal - Confident Climber 5.9, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T27 P0: Don Karnage - Debonair Pirate challenges Isis Vanderchill - Ice Queen of St. Canard: deals 3, takes 4
+T27 P0: plays Akood et Emuti for 3
+T27 P0: plays To Wither a Flower for 4
+T27 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T27 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T27 P0: Luisa Madrigal - Confident Climber is banished
+T28 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T28 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T28 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T29 P0:   [principles] clocks me 5 / them 9 (rate 2 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5
+T29 P0: plays Ariel - Ethereal Voice for 4
+T29 P0: quests with Don Karnage - Debonair Pirate (+2, now 11)
+T30 P1: plays Mulan - Elite Archer for 6
+T30 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T30 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T30 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T30 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T30 P1: Don Karnage - Debonair Pirate is banished
+T31 P0:   [principles] clocks me 4 / them 4 (rate 2 vs 3), initiative them (-0.18), posture race, safe questers 0/1, top threats: Mulan - Elite Archer 9.4, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T31 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T31 P0: quests with Ariel - Ethereal Voice (+2, now 13)
+T32 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T32 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T32 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ariel - Ethereal Voice: deals 4, takes 3
+T32 P1: Ariel - Ethereal Voice is banished
+T32 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T32 P1: quests with Mulan - Elite Archer (+2, now 8)
+T32 P1: plays Jebidiah Farnsworth - Cookie for 2
+T33 P0:   [principles] clocks me 2 / them 5 (rate 3 vs 2), initiative even (-0.02), posture race, safe questers 1/1, top threats: Mulan - Elite Archer 5.4, Jebidiah Farnsworth - Cookie 1.1
+T33 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 16)
+T33 P0: plays Meilin Lee - Losing Control for 3
+T33 P0:     P0 picks Circle of Life [look_take]
+T34 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T34 P1:     P1 picks Meilin Lee - Losing Control (P0's) [damage]
+T34 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T34 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T34 P1: Mulan - Elite Archer challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T34 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T34 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T34 P1: Jebidiah Farnsworth - Cookie challenges Milo Thatch - Getting His Hands Dirty: deals 3, takes 5
+T34 P1: Milo Thatch - Getting His Hands Dirty is banished
+T34 P1: Jebidiah Farnsworth - Cookie is banished
+T34 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T35 P0:   [principles] clocks me 3 / them 4 (rate 1 vs 3), initiative them (-0.32), posture race, safe questers 0/1, top threats: Mulan - Elite Archer 7.4, Dumbo - Ninth Wonder of the Universe 4.3
+T35 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T35 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T35 P0: Meilin Lee - Losing Control challenges Mulan - Elite Archer: deals 2, takes 2
+T35 P0: Meilin Lee - Losing Control is banished
+T35 P0: Mulan - Elite Archer is banished
+T35 P0: plays Circle of Life for 8
+T35 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T35 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T35 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [bounce]
+T35 P0:     P0 picks Max Goof - Rebellious Teen [discard_own]
+T35 P0:   discards Max Goof - Rebellious Teen, returns Dumbo - Ninth Wonder of the Universe to hand
+T36 P1: plays Mulan - Martial Arts Master for 4
+T36 P1:   Mulan - Martial Arts Master: Way of the Hero
+T36 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T37 P0:   [principles] clocks me 2 / them 5 (rate 3 vs 2), initiative me (+0.24), posture race, safe questers 1/1, top threats: Mulan - Martial Arts Master 5.2
+T37 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 19)
+T37 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T38 P1: plays Pepita - Watchful Alebrije for 2
+T38 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T38 P1: quests with Mulan - Martial Arts Master (+2, now 10)
+T38 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T38 P1:     P1 picks Dumbo - Ninth Wonder of the Universe [buff]
+T39 P0:   [principles] clocks me 1 / them 3 (rate 6 vs 4), initiative me (+0.17), posture race, safe questers 2/2, top threats: Mulan - Martial Arts Master 3.2, Dumbo - Ninth Wonder of the Universe 2.3
+T39 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 22)
+T39 P0: GAME OVER: P0 wins

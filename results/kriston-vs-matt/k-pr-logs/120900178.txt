@@ -1,0 +1,81 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Lionheart - Incumbent Mayor
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Luisa Madrigal - Pushing Through
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.31), posture race, safe questers 1/1, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Aurora - Holding Court
+T3 P0: plays Mike Wazowski - Heroic Climber for 2
+T3 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T3 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Dumbo - Ninth Wonder of the Universe
+T4 P1: plays Cheshire Cat - Inexplicable for 3
+T4 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T4 P1: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0:   [principles] clocks me 5 / them 8 (rate 3 vs 2), initiative even (-0.08), posture race, safe questers 1/2, top threats: Cheshire Cat - Inexplicable 6.2, Rafiki - Mystical Fighter 5.6
+T5 P0: inks Thomas - Wide-Eyed Recruit
+T5 P0: plays Dale - Ready for His Shot for 4
+T5 P0: Mike Wazowski - Heroic Climber challenges Rafiki - Mystical Fighter: deals 4, takes 0
+T5 P0: Rafiki - Mystical Fighter is banished
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T6 P1: inks Junior Woodchuck Guidebook
+T6 P1: plays Shere Khan - Khan Industries CEO for 4
+T6 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T6 P1:     P1 picks Cheshire Cat - Inexplicable [buff]
+T6 P1: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T6 P1:     P1 picks Mickey Mouse - Best in Town (P0's) [damage]
+T6 P1: Mickey Mouse - Best in Town is banished
+T7 P0:   [principles] clocks me 5 / them 8 (rate 3 vs 2), initiative even (+0.12), posture race, safe questers 0/2, top threats: Shere Khan - Khan Industries CEO 6.5, Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Aurora - Holding Court
+T7 P0: Mike Wazowski - Heroic Climber challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T7 P0: Cheshire Cat - Inexplicable is banished
+T7 P0: plays Mickey Mouse - Amber Champion for 4
+T7 P0: plays Mickey Mouse - Best in Town for 1
+T7 P0: quests with Dale - Ready for His Shot (+2, now 6)
+T8 P1: inks Toulouse - Rough and Tumble
+T8 P1: plays Demona - Imperious Spellcaster for 3
+T9 P0:   [principles] clocks me 3 / them 8 (rate 6 vs 2), initiative me (+0.50), posture race, safe questers 3/4, top threats: Shere Khan - Khan Industries CEO 4.5, Demona - Imperious Spellcaster 4.4
+T9 P0: inks Mickey Mouse - Expedition Leader
+T9 P0: plays Elinor - Renowned Diplomat for 4
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 8)
+T9 P0: quests with Dale - Ready for His Shot (+2, now 10)
+T9 P0: quests with Mike Wazowski - Heroic Climber (+1, now 11)
+T9 P0:   P0 takes revealed Ursula - Deceiver
+T9 P0:   P1 takes revealed Jafar - Royal Vizier
+T9 P0: quests with Mickey Mouse - Amber Champion (+1, now 12)
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:     P0 picks Demona - Imperious Spellcaster (P1's) [debuff]
+T10 P1: inks Jafar - Royal Vizier
+T10 P1: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 6
+T10 P1: Shere Khan - Khan Industries CEO is banished
+T10 P1: Demona - Imperious Spellcaster challenges Dale - Ready for His Shot: deals 4, takes 6
+T10 P1: Dale - Ready for His Shot is banished
+T10 P1: Demona - Imperious Spellcaster is banished
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0:   [principles] clocks me 2 / them 8 (rate 5 vs 2), initiative me (+0.34), posture race, safe questers 1/4, top threats: Demona - Scourge of the Wyvern Clan 5.8
+T11 P0: inks Ursula - Deceiver
+T11 P0: plays Pocahontas - Guiding the Tribe for 2
+T11 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T11 P0:     P0 picks Pluto - Friendly Pooch [play_free]
+T11 P0:   P0 plays Pluto - Friendly Pooch for free
+T11 P0: plays Ursula - Deceiver for 2
+T11 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T11 P0:   P0 takes revealed Mickey Mouse - Expedition Leader
+T11 P0:   P1 takes revealed Jafar - Royal Vizier
+T11 P0: quests with Mickey Mouse - Best in Town (+2, now 16)
+T11 P0: quests with Elinor - Renowned Diplomat (+1, now 17)
+T11 P0: quests with Mickey Mouse - Amber Champion (+1, now 18)
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T12 P1: inks Jafar - Royal Vizier
+T12 P1: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T12 P1: Mickey Mouse - Amber Champion is banished
+T12 P1: plays Mrs. Incredible - Super Stretchy for 5
+T13 P0:   [principles] clocks me 1 / them 6 (rate 7 vs 3), initiative me (+0.18), posture race, safe questers 0/6, top threats: Demona - Scourge of the Wyvern Clan 3.9, Mrs. Incredible - Super Stretchy 2.8
+T13 P0: quests with Mickey Mouse - Best in Town (+2, now 21)
+T13 P0: GAME OVER: P0 wins

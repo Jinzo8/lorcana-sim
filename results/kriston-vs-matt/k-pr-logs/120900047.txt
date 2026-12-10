@@ -1,0 +1,176 @@
+T0 P1: P1 mulligans 4
+T0 P0: P0 mulligans 4
+T1 P1: inks Pepita - Watchful Alebrije
+T1 P1: plays Luisa Madrigal - Pushing Through for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T2 P0: inks Lionheart - Incumbent Mayor
+T2 P0: plays Mickey Mouse - Best in Town for 1
+T3 P1: inks Luisa Madrigal - Confident Climber
+T3 P1: plays Pepita - Watchful Alebrije for 2
+T3 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative them (-0.21), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T4 P0: inks Lionheart - Incumbent Mayor
+T4 P0: plays Mike Wazowski - Heroic Climber for 2
+T4 P0:   P0 takes revealed Ursula - Deceiver
+T4 P0:   P1 takes revealed Mrs. Incredible - Super Stretchy
+T4 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P1: inks Junior Woodchuck Guidebook
+T5 P1: plays Shere Khan - Khan Industries CEO for 4
+T5 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T5 P1: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P1: Mickey Mouse - Best in Town is banished
+T5 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T5 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T6 P0:   [principles] clocks me 12 / them 5 (rate 1 vs 3), initiative them (-0.51), posture defend, safe questers 0/1, top threats: Shere Khan - Khan Industries CEO 6.5, Pepita - Watchful Alebrije 6.0
+T6 P0: inks Dale - Ready for His Shot
+T6 P0: plays Dale - Ready for His Shot for 4
+T6 P0: Mike Wazowski - Heroic Climber challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T6 P0: Luisa Madrigal - Pushing Through is banished
+T7 P1: inks Benja - Guardian of the Dragon Gem
+T7 P1: plays Mrs. Incredible - Super Stretchy for 5
+T7 P1: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 4
+T7 P1: Mike Wazowski - Heroic Climber is banished
+T7 P1: Pepita - Watchful Alebrije is banished
+T7 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P1: quests with Shere Khan - Khan Industries CEO (+1, now 3)
+T8 P0:   [principles] clocks me 7 / them 7 (rate 2 vs 2), initiative them (-0.26), posture race, safe questers 0/1, top threats: Mrs. Incredible - Super Stretchy 6.8, Shere Khan - Khan Industries CEO 6.5
+T8 P0: inks Dale - Ready for His Shot
+T8 P0: plays Elinor - Renowned Diplomat for 4
+T8 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T9 P1:     P1 chooses mode 2
+T9 P1: inks Demona - Imperious Spellcaster
+T9 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T9 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T9 P1: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 4
+T9 P1: Elinor - Renowned Diplomat is banished
+T9 P1: Shere Khan - Khan Industries CEO is banished
+T9 P1: Mrs. Incredible - Super Stretchy challenges Dale - Ready for His Shot: deals 5, takes 4
+T9 P1: Dale - Ready for His Shot is banished
+T10 P0:   [principles] clocks me 31 / them 5 (rate 0 vs 3), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 11.8, Mrs. Incredible - Super Stretchy 6.8
+T10 P0: inks Ursula - Deceiver
+T10 P0: plays Mike Wazowski - Heroic Climber for 2
+T10 P0:   P0 takes revealed Dale - Ready for His Shot
+T10 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T10 P0: plays Mike Wazowski - Heroic Climber for 2
+T10 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T10 P0:   P1 takes revealed Rafiki - Mystical Fighter
+T10 P0: plays Pluto - Friendly Pooch for 1
+T11 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T11 P1:     P1 chooses mode 2
+T11 P1: inks Dumbo - Ninth Wonder of the Universe
+T11 P1: plays Hades - Looking for a Deal for 5
+T11 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T11 P1:     P1 picks Mike Wazowski - Heroic Climber (P0's) [debuff]
+T11 P1:   P0 puts Mike Wazowski - Heroic Climber on the bottom of their deck
+T11 P1: plays Rafiki - Mystical Fighter for 1
+T11 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 5)
+T11 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 7)
+T12 P0:   [principles] clocks me 7 / them 3 (rate 2 vs 5), initiative them (-0.52), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 7.8, Mrs. Incredible - Super Stretchy 4.8
+T12 P0: inks Finnick - Tiny Terror
+T12 P0: plays Dale - Ready for His Shot for 4
+T12 P0: plays Mike Wazowski - Heroic Climber for 2
+T12 P0:   P0 takes revealed Elinor - Renowned Diplomat
+T12 P0:   P1 takes revealed Jafar - Royal Vizier
+T12 P0: Pluto - Friendly Pooch challenges Mrs. Incredible - Super Stretchy: deals 2, takes 5
+T12 P0: Pluto - Friendly Pooch is banished
+T12 P0: Mrs. Incredible - Super Stretchy is banished
+T13 P1: inks Angel - Experiment 624
+T13 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T13 P1: plays Jafar - Royal Vizier for 2
+T13 P1: quests with Hades - Looking for a Deal (+1, now 8)
+T13 P1: quests with Rafiki - Mystical Fighter (+1, now 9)
+T14 P0:   [principles] clocks me 4 / them 2 (rate 4 vs 6), initiative even (-0.14), posture defend, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T14 P0: plays Mickey Mouse - Amber Champion for 4
+T14 P0: Mike Wazowski - Heroic Climber challenges Demona - Scourge of the Wyvern Clan: deals 6, takes 5
+T14 P0: Demona - Scourge of the Wyvern Clan is banished
+T14 P0: Mike Wazowski - Heroic Climber challenges Rafiki - Mystical Fighter: deals 6, takes 0
+T14 P0: Rafiki - Mystical Fighter is banished
+T14 P0: plays Pluto - Friendly Pooch for 1
+T14 P0: Dale - Ready for His Shot challenges Hades - Looking for a Deal: deals 6, takes 3
+T14 P0: Hades - Looking for a Deal is banished
+T15 P1: plays Sven - Leaping Reindeer for 4
+T15 P1: plays Pepita - Watchful Alebrije for 2
+T15 P1: Sven - Leaping Reindeer challenges Dale - Ready for His Shot: deals 5, takes 6
+T15 P1: Dale - Ready for His Shot is banished
+T15 P1: Sven - Leaping Reindeer is banished
+T15 P1: Dumbo - Ninth Wonder of the Universe challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T15 P1: Mike Wazowski - Heroic Climber is banished
+T15 P1:     P1 picks Jafar - Royal Vizier [exert_own]
+T15 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T16 P0:   [principles] clocks me 5 / them 3 (rate 3 vs 3), initiative even (+0.01), posture defend, safe questers 2/3, top threats: Dumbo - Ninth Wonder of the Universe 4.3, Jafar - Royal Vizier 4.2
+T16 P0: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T16 P0:   P0 takes revealed Pocahontas - Peacekeeper
+T16 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T16 P0: plays Pluto - Friendly Pooch for 1
+T16 P0: plays Pocahontas - Peacekeeper for 5
+T16 P0:   Pocahontas - Peacekeeper: CALMING WORDS
+T16 P0: Mickey Mouse - Amber Champion challenges Jafar - Royal Vizier: deals 2, takes 3
+T16 P0: Jafar - Royal Vizier is banished
+T17 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T17 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P1: Dumbo - Ninth Wonder of the Universe challenges Mickey Mouse - Amber Champion: deals 3, takes 2
+T17 P1: Mickey Mouse - Amber Champion is banished
+T17 P1: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T17 P1: Mike Wazowski - Heroic Climber is banished
+T18 P0:   [principles] clocks me 4 / them 3 (rate 4 vs 4), initiative even (-0.14), posture defend, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 7.8, Dumbo - Ninth Wonder of the Universe 4.3
+T18 P0: inks Lionheart - Incumbent Mayor
+T18 P0: Pocahontas - Peacekeeper challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T18 P0: Pepita - Watchful Alebrije is banished
+T18 P0: quests with Pluto - Friendly Pooch (+1, now 4)
+T18 P0: plays Nani - Stage Manager for 3
+T18 P0:     P0 picks Ursula - Deceiver [look_take]
+T18 P0: plays Elinor - Renowned Diplomat for 4
+T18 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P1: plays Hades - Looking for a Deal for 5
+T19 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T19 P1:     P1 picks Pocahontas - Peacekeeper (P0's) [debuff]
+T19 P1:   P0 puts Pocahontas - Peacekeeper on the bottom of their deck
+T19 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T19 P1: sings Strength of a Raging Fire with Dumbo - Ninth Wonder of the Universe
+T19 P1:     P1 picks Nani - Stage Manager (P0's) [damage]
+T19 P1: Nani - Stage Manager is banished
+T20 P0:   [principles] clocks me 5 / them 2 (rate 3 vs 4), initiative them (-0.24), posture defend, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T20 P0: quests with Pluto - Friendly Pooch (+1, now 5)
+T20 P0: plays Pocahontas - Guiding the Tribe for 2
+T20 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T20 P0:     P0 picks Finnick - Tiny Terror [play_free]
+T20 P0:   P0 plays Finnick - Tiny Terror for free
+T20 P0:   Finnick - Tiny Terror: YOU BETTER RUN
+T20 P0: plays Ursula - Deceiver for 2
+T20 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T20 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T21 P1: Hades - Looking for a Deal challenges Pluto - Friendly Pooch: deals 3, takes 0
+T21 P1: Pluto - Friendly Pooch is banished
+T21 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 14)
+T21 P1: plays Cheshire Cat - Inexplicable for 3
+T21 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 15)
+T21 P1: plays Sven - Leaping Reindeer for 4
+T22 P0:   [principles] clocks me 3 / them 1 (rate 5 vs 6), initiative them (-0.18), posture defend, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Hades - Looking for a Deal 2.5
+T22 P0: Elinor - Renowned Diplomat challenges Demona - Scourge of the Wyvern Clan: deals 3, takes 5
+T22 P0: Elinor - Renowned Diplomat is banished
+T22 P0: Pocahontas - Guiding the Tribe challenges Demona - Scourge of the Wyvern Clan: deals 2, takes 5
+T22 P0: Pocahontas - Guiding the Tribe is banished
+T22 P0: Finnick - Tiny Terror challenges Demona - Scourge of the Wyvern Clan: deals 1, takes 5
+T22 P0: Finnick - Tiny Terror is banished
+T22 P0: Demona - Scourge of the Wyvern Clan is banished
+T22 P0: plays Mickey Mouse - Expedition Leader for 4
+T23 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T23 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T23 P1: plays Hades - Looking for a Deal for 5
+T23 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T23 P1:     P1 picks Mickey Mouse - Expedition Leader (P0's) [debuff]
+T23 P1:   P0 puts Mickey Mouse - Expedition Leader on the bottom of their deck
+T23 P1:     P1 picks Sven - Leaping Reindeer [exert_own]
+T23 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T23 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T23 P1: quests with Hades - Looking for a Deal (+1, now 18)
+T23 P1: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T24 P0:   [principles] clocks me 6 / them 1 (rate 2 vs 5), initiative them (-0.53), posture defend, safe questers 0/2, top threats: Hades - Looking for a Deal 2.5, Hades - Looking for a Deal 2.5
+T24 P0: plays Pluto - Friendly Pooch for 1
+T24 P0: quests with Ursula - Deceiver (+1, now 6)
+T24 P0: quests with Pluto - Friendly Pooch (+1, now 7)
+T25 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T25 P1: GAME OVER: P1 wins

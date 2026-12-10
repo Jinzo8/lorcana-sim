@@ -1,0 +1,160 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Liquidator - Iced Over
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Mulan - Martial Arts Master
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Strike a Good Match
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Meilin Lee - Losing Control [look_take]
+T6 P1: inks Hades - Looking for a Deal
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 8 / them 12 (rate 2 vs 1), initiative me (+0.29), posture race, safe questers 0/2, top threats: Pepita - Watchful Alebrije 6.0
+T7 P0: inks Meilin Lee - Losing Control
+T7 P0: plays Akood et Emuti for 3
+T8 P1: inks Mulan - Martial Arts Master
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: quests with Pepita - Watchful Alebrije (+1, now 2)
+T9 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative even (-0.06), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 11.2, Pepita - Watchful Alebrije 6.0
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0: Meilin Lee - Losing Control challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T9 P0: Ursula - Vanessa challenges Pepita - Watchful Alebrije: deals 1, takes 2
+T9 P0: Pepita - Watchful Alebrije is banished
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T11 P0:   [principles] clocks me 8 / them 12 (rate 2 vs 1), initiative even (+0.04), posture race, safe questers 0/2, top threats: Hades - Looking for a Deal 6.5
+T11 P0: inks Max Goof - Rebellious Teen
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T12 P1: inks Jebidiah Farnsworth - Cookie
+T12 P1: plays Mulan - Elite Archer for 6
+T12 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T13 P0:   [principles] clocks me 5 / them 5 (rate 4 vs 3), initiative even (+0.06), posture race, safe questers 1/3, top threats: Mulan - Elite Archer 11.4, Hades - Looking for a Deal 6.5
+T13 P0: inks Strike a Good Match
+T13 P0: plays Max Goof - Chart Topper for 6
+T13 P0: quests with Don Karnage - Debonair Pirate (+2, now 2)
+T14 P1: inks Pepita - Watchful Alebrije
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1: Hades - Looking for a Deal challenges Ursula - Vanessa: deals 3, takes 1
+T14 P1: Ursula - Vanessa is banished
+T14 P1: quests with Mulan - Elite Archer (+2, now 4)
+T15 P0:   [principles] clocks me 4 / them 3 (rate 5 vs 5), initiative even (-0.04), posture defend, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 7.8, Mulan - Elite Archer 7.4
+T15 P0: inks Strike a Good Match
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0: Don Karnage - Debonair Pirate challenges Mulan - Elite Archer: deals 3, takes 2
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0: Max Goof - Chart Topper challenges Mulan - Elite Archer: deals 4, takes 2
+T15 P0: Mulan - Elite Archer is banished
+T15 P0: plays Circle of Life for 8
+T15 P0:     P0 picks Ursula - Vanessa [play_from_discard]
+T15 P0:   P0 plays Ursula - Vanessa from discard for free
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Don Karnage - Debonair Pirate: deals 5, takes 3
+T16 P1: Don Karnage - Debonair Pirate is banished
+T16 P1: Hades - Looking for a Deal challenges Max Goof - Chart Topper: deals 3, takes 4
+T16 P1: Max Goof - Chart Topper is banished
+T16 P1: Hades - Looking for a Deal is banished
+T16 P1: plays Vincenzo Santorini - On the Run for 4
+T16 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T17 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 4), initiative them (-0.23), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Vincenzo Santorini - On the Run 9.5
+T17 P0: inks Tod - Clever Fox
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T17 P0: quests with Meilin Lee - Losing Control (+1, now 3)
+T18 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T18 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T18 P1: Vincenzo Santorini - On the Run challenges Ursula - Vanessa: deals 4, takes 1
+T18 P1: Ursula - Vanessa is banished
+T19 P0:   [principles] clocks me 4 / them 4 (rate 4 vs 4), initiative even (+0.00), posture race, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Vincenzo Santorini - On the Run 9.5
+T19 P0: Prince Phillip - Vanquisher of Foes challenges Vincenzo Santorini - On the Run: deals 6, takes 4
+T19 P0: Vincenzo Santorini - On the Run is banished
+T19 P0: plays Circle of Life for 8
+T19 P0:     P0 picks Don Karnage - Debonair Pirate [play_from_discard]
+T19 P0:   P0 plays Don Karnage - Debonair Pirate from discard for free
+T19 P0: Meilin Lee - Losing Control challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T20 P1: plays Vincenzo Santorini - On the Run for 4
+T20 P1: moves Demona - Scourge of the Wyvern Clan to Merlin's Shop and Smithy - Magical Market
+T20 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T20 P1: Demona - Scourge of the Wyvern Clan challenges Meilin Lee - Losing Control: deals 5, takes 2
+T20 P1: Meilin Lee - Losing Control is banished
+T21 P0:   [principles] clocks me 4 / them 4 (rate 5 vs 4), initiative even (+0.11), posture race, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Vincenzo Santorini - On the Run 9.5
+T21 P0: plays Malicious, Mean, and Scary for 3
+T21 P0: Don Karnage - Debonair Pirate challenges Demona - Scourge of the Wyvern Clan: deals 3, takes 5
+T21 P0: Demona - Scourge of the Wyvern Clan is banished
+T21 P0: plays To Wither a Flower for 4
+T21 P0: Vincenzo Santorini - On the Run is banished
+T21 P0: Prince Phillip - Vanquisher of Foes challenges Merlin's Shop and Smithy - Magical Market: deals 6, takes 0
+T21 P0: Merlin's Shop and Smithy - Magical Market is banished
+T21 P0: plays Angel - Siren Singer for 2
+T22 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T22 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T23 P0:   [principles] clocks me 3 / them 6 (rate 6 vs 2), initiative me (+0.27), posture race, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 7.8
+T23 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 6)
+T23 P0: plays Meilin Lee - Losing Control for 3
+T23 P0: plays Max Goof - Rebellious Teen for 3
+T23 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T23 P0:   pays 1 to return Malicious, Mean, and Scary
+T23 P0: plays Angel - Siren Singer for 2
+T23 P0: quests with Don Karnage - Debonair Pirate (+2, now 8)
+T23 P0: quests with Angel - Siren Singer (+1, now 9)
+T24 P1: plays Mulan - Martial Arts Master for 4
+T24 P1:   Mulan - Martial Arts Master: Way of the Hero
+T24 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T24 P1: Demona - Scourge of the Wyvern Clan challenges Don Karnage - Debonair Pirate: deals 7, takes 3
+T24 P1: Don Karnage - Debonair Pirate is banished
+T24 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T24 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T24 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T25 P0:   [principles] clocks me 2 / them 3 (rate 7 vs 5), initiative me (+0.18), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 5.8, Mulan - Martial Arts Master 5.2
+T25 P0: plays Chernabog - Unnatural Force for 5
+T25 P0: plays Malicious, Mean, and Scary for 3
+T25 P0: Angel - Siren Singer challenges Demona - Scourge of the Wyvern Clan: deals 2, takes 5
+T25 P0: Angel - Siren Singer is banished
+T25 P0: Demona - Scourge of the Wyvern Clan is banished
+T25 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 12)
+T25 P0: quests with Angel - Siren Singer (+1, now 13)
+T25 P0: quests with Max Goof - Rebellious Teen (+1, now 14)
+T25 P0: quests with Meilin Lee - Losing Control (+1, now 15)
+T26 P1: Peter Pan's Shadow - Elusive Prankster challenges Prince Phillip - Vanquisher of Foes: deals 2, takes 6
+T26 P1: Prince Phillip - Vanquisher of Foes is banished
+T26 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T26 P1: plays Be King Undisputed for 4
+T26 P1:   Be King Undisputed: effect
+T26 P1:     P0 picks Angel - Siren Singer [banish_own]
+T26 P1: Angel - Siren Singer is banished
+T26 P1: plays Liquidator - Iced Over for 2
+T26 P1: quests with Mulan - Martial Arts Master (+2, now 7)
+T26 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T26 P1:     P1 picks Liquidator - Iced Over [buff]
+T26 P1: Liquidator - Iced Over challenges Meilin Lee - Losing Control: deals 4, takes 2
+T26 P1: Meilin Lee - Losing Control is banished
+T26 P1: Liquidator - Iced Over is banished
+T27 P0:   [principles] clocks me 2 / them 5 (rate 3 vs 2), initiative me (+0.34), posture race, safe questers 1/2, top threats: Mulan - Martial Arts Master 5.2
+T27 P0: Chernabog - Unnatural Force challenges Mulan - Martial Arts Master: deals 5, takes 2
+T27 P0: Mulan - Martial Arts Master is banished
+T27 P0: plays Ariel - Ethereal Voice for 4
+T27 P0: quests with Max Goof - Rebellious Teen (+1, now 16)
+T27 P0: plays Akood et Emuti for 3
+T28 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T28 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T28 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T29 P0:   [principles] clocks me 1 / them 9 (rate 5 vs 1), initiative me (+0.41), posture race, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 2.5
+T29 P0: quests with Chernabog - Unnatural Force (+2, now 18)
+T29 P0: quests with Ariel - Ethereal Voice (+2, now 20)
+T29 P0: GAME OVER: P0 wins

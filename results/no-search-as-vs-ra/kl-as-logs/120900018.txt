@@ -1,0 +1,75 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Junior Woodchuck Guidebook
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mulan - Elite Archer
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.10), posture race, safe questers 0/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Rafiki - Mystical Fighter
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Mulan - Martial Arts Master
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T5 P0:   [principles] clocks me 8 / them 12 (rate 2 vs 1), initiative me (+0.33), posture race, safe questers 1/2, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P0: Rafiki - Mystical Fighter challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T5 P0: Luisa Madrigal - Pushing Through is banished
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T5 P0: Pepita - Watchful Alebrije challenges Merlin's Shop and Smithy - Magical Market: deals 4, takes 0
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T7 P0:   [principles] clocks me 5 / them 32 (rate 4 vs 0), initiative me (+0.87), posture race, safe questers 3/3, top threats: none
+T7 P0: inks Junior Woodchuck Guidebook
+T7 P0: Rafiki - Mystical Fighter challenges Merlin's Shop and Smithy - Magical Market: deals 3, takes 0
+T7 P0: Merlin's Shop and Smithy - Magical Market is banished
+T7 P0: plays Demona - Imperious Spellcaster for 3
+T7 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T7 P0: quests with Pepita - Watchful Alebrije (+1, now 3)
+T8 P1: inks Hades - Looking for a Deal
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 4 / them 8 (rate 5 vs 2), initiative me (+0.48), posture race, safe questers 3/4, top threats: Mulan - Martial Arts Master 9.2
+T9 P0: inks Pepita - Watchful Alebrije
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [debuff]
+T9 P0: Demona - Imperious Spellcaster challenges Mulan - Martial Arts Master: deals 4, takes 2
+T9 P0: Mulan - Martial Arts Master is banished
+T9 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 5)
+T9 P0: quests with Rafiki - Mystical Fighter (+1, now 6)
+T9 P0: quests with Pepita - Watchful Alebrije (+1, now 7)
+T9 P0: plays Jafar - Royal Vizier for 2
+T10 P1: inks Liquidator - Iced Over
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Jafar - Royal Vizier (P0's) [debuff]
+T11 P0:   [principles] clocks me 2 / them 12 (rate 7 vs 1), initiative me (+0.55), posture race, safe questers 2/6, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T11 P0: plays Can't Hold It Back Anymore for 4
+T11 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T11 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [debuff]
+T11 P0: Demona - Imperious Spellcaster challenges Isis Vanderchill - Ice Queen of St. Canard: deals 4, takes 4
+T11 P0: Demona - Imperious Spellcaster is banished
+T11 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T11 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 10)
+T11 P0: quests with Rafiki - Mystical Fighter (+1, now 11)
+T11 P0: quests with Pepita - Watchful Alebrije (+1, now 12)
+T11 P0: quests with Jafar - Royal Vizier (+1, now 13)
+T12 P1: inks Demona - Scourge of the Wyvern Clan
+T12 P1: plays Be King Undisputed for 4
+T12 P1:   Be King Undisputed: effect
+T12 P1:     P0 picks Rafiki - Mystical Fighter [banish_own]
+T12 P1: Rafiki - Mystical Fighter is banished
+T13 P0:   [principles] clocks me 2 / them 32 (rate 5 vs 0), initiative me (+0.83), posture race, safe questers 4/4, top threats: none
+T13 P0: plays Cheshire Cat - Inexplicable for 3
+T13 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 15)
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 16)
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T13 P0: quests with Jafar - Royal Vizier (+1, now 18)
+T14 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T15 P0:   [principles] clocks me 1 / them 12 (rate 6 vs 1), initiative me (+0.57), posture race, safe questers 1/5, top threats: Dumbo - Ninth Wonder of the Universe 2.3
+T15 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 20)
+T15 P0: GAME OVER: P0 wins

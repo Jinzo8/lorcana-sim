@@ -1,0 +1,149 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 5
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Strength of a Raging Fire
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Ursula - Deceiver for 2
+T4 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T4 P1:     P1 picks Can't Hold It Back Anymore (P0's) [discard_from_opponent]
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.30), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6, Ursula - Deceiver 5.9
+T5 P0: inks Cheshire Cat - Inexplicable
+T5 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: plays Toulouse - Rough and Tumble for 2
+T5 P0: plays Jafar - Royal Vizier for 2
+T6 P1: inks Aladdin - Doing His Part
+T6 P1: plays Mickey Mouse - Expedition Leader for 4
+T7 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative even (+0.11), posture defend, safe questers 2/3, top threats: Mickey Mouse - Expedition Leader 11.2, Ursula - Deceiver 5.9
+T7 P0: inks Hades - Looking for a Deal
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T8 P1: inks Aurora - Holding Court
+T8 P1: plays Pluto - Friendly Pooch for 1
+T8 P1: plays Mike Wazowski - Heroic Climber for 2
+T8 P1:   P1 takes revealed Ursula - Deceiver
+T8 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T9 P0:   [principles] clocks me 5 / them 4 (rate 4 vs 5), initiative even (+0.04), posture defend, safe questers 2/4, top threats: Mickey Mouse - Expedition Leader 9.2, Ursula - Deceiver 4.9
+T9 P0: inks Luisa Madrigal - Confident Climber
+T9 P0: plays Mrs. Incredible - Super Stretchy for 5
+T9 P0: sings Strength of a Raging Fire with Shere Khan - Khan Industries CEO
+T9 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [damage]
+T9 P0: Mickey Mouse - Expedition Leader is banished
+T10 P1: inks Ursula - Deceiver
+T10 P1: plays Pocahontas - Peacekeeper for 5
+T10 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T10 P1:   P1 takes revealed Dale - Ready for His Shot
+T10 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T11 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T11 P0:     P0 chooses mode 2
+T11 P0:   [principles] clocks me 4 / them 4 (rate 6 vs 5), initiative me (+0.17), posture race, safe questers 2/5, top threats: Pocahontas - Peacekeeper 9.4, Ursula - Deceiver 4.9
+T11 P0: plays Luisa Madrigal - Confident Climber for 5
+T11 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: plays Luisa Madrigal - Pushing Through for 1
+T11 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 2)
+T11 P0: quests with Toulouse - Rough and Tumble (+1, now 3)
+T11 P0: quests with Pepita - Watchful Alebrije (+1, now 4)
+T12 P1: inks Ursula - Deceiver
+T12 P1: plays Dale - Ready for His Shot for 4
+T12 P1: Pocahontas - Peacekeeper challenges Mrs. Incredible - Super Stretchy: deals 6, takes 5
+T12 P1: Mrs. Incredible - Super Stretchy is banished
+T12 P1: Ursula - Deceiver challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T12 P1: Pepita - Watchful Alebrije is banished
+T12 P1: Pluto - Friendly Pooch challenges Toulouse - Rough and Tumble: deals 2, takes 1
+T12 P1: Toulouse - Rough and Tumble is banished
+T13 P0:   [principles] clocks me 4 / them 3 (rate 4 vs 6), initiative even (-0.03), posture defend, safe questers 1/4, top threats: Pocahontas - Peacekeeper 7.9, Dale - Ready for His Shot 7.5
+T13 P0: plays Rafiki - Mystical Fighter for 1
+T13 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 2
+T13 P0: Pluto - Friendly Pooch is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: Shere Khan - Khan Industries CEO challenges Pocahontas - Peacekeeper: deals 4, takes 6
+T13 P0: Shere Khan - Khan Industries CEO is banished
+T13 P0: Pocahontas - Peacekeeper is banished
+T13 P0: Luisa Madrigal - Confident Climber challenges Ursula - Deceiver: deals 6, takes 3
+T13 P0: Ursula - Deceiver is banished
+T13 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T13 P0: Dale - Ready for His Shot is banished
+T13 P0: quests with Jafar - Royal Vizier (+1, now 5)
+T14 P1: plays Dale - Ready for His Shot for 4
+T15 P0:   [principles] clocks me 4 / them 7 (rate 4 vs 2), initiative me (+0.33), posture race, safe questers 1/4, top threats: Dale - Ready for His Shot 9.5
+T15 P0: plays Can't Hold It Back Anymore for 4
+T15 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T15 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Dale - Ready for His Shot: deals 3, takes 4
+T15 P0: Rafiki - Mystical Fighter is banished
+T15 P0: Dale - Ready for His Shot is banished
+T15 P0: quests with Jafar - Royal Vizier (+1, now 6)
+T15 P0: quests with Luisa Madrigal - Confident Climber (+1, now 7)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T16 P1: plays Mickey Mouse - Best in Town for 1
+T16 P1: plays Elinor - Renowned Diplomat for 4
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0:   [principles] clocks me 4 / them 5 (rate 3 vs 3), initiative even (+0.14), posture race, safe questers 2/3, top threats: Mickey Mouse - Best in Town 8.6, Elinor - Renowned Diplomat 5.4
+T17 P0: plays Luisa Madrigal - Pushing Through for 1
+T17 P0: quests with Jafar - Royal Vizier (+1, now 9)
+T17 P0: quests with Luisa Madrigal - Confident Climber (+1, now 10)
+T18 P1: plays Dale - Ready for His Shot for 4
+T18 P1: Elinor - Renowned Diplomat challenges Jafar - Royal Vizier: deals 4, takes 3
+T18 P1: Jafar - Royal Vizier is banished
+T18 P1: quests with Mickey Mouse - Best in Town (+2, now 5)
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P0:   [principles] clocks me 3 / them 3 (rate 3 vs 5), initiative them (-0.16), posture race, safe questers 0/3, top threats: Dale - Ready for His Shot 7.5, Mickey Mouse - Best in Town 7.2
+T19 P0: plays Toulouse - Rough and Tumble for 2
+T19 P0: Luisa Madrigal - Confident Climber challenges Mickey Mouse - Best in Town: deals 6, takes 4
+T19 P0: Luisa Madrigal - Confident Climber is banished
+T19 P0: Mickey Mouse - Best in Town is banished
+T19 P0: Luisa Madrigal - Pushing Through challenges Elinor - Renowned Diplomat: deals 2, takes 4
+T19 P0: Luisa Madrigal - Pushing Through is banished
+T19 P0: Elinor - Renowned Diplomat is banished
+T20 P1: plays Mickey Mouse - Expedition Leader for 4
+T20 P1: quests with Dale - Ready for His Shot (+2, now 7)
+T20 P1:     P1 picks Toulouse - Rough and Tumble (P0's) [debuff_strength]
+T20 P1:   Toulouse - Rough and Tumble gets -2 strength
+T21 P0:   [principles] clocks me 4 / them 3 (rate 2 vs 4), initiative them (-0.37), posture defend, safe questers 0/2, top threats: Dale - Ready for His Shot 7.5, Mickey Mouse - Expedition Leader 7.4
+T21 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T22 P1: plays Mickey Mouse - Amber Champion for 4
+T22 P1: quests with Mickey Mouse - Expedition Leader (+2, now 9)
+T22 P1: quests with Dale - Ready for His Shot (+2, now 11)
+T22 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff_strength]
+T22 P1:   Dumbo - Ninth Wonder of the Universe gets -2 strength
+T23 P0:   [principles] clocks me 3 / them 2 (rate 3 vs 5), initiative them (-0.42), posture defend, safe questers 1/3, top threats: Dale - Ready for His Shot 5.8, Mickey Mouse - Expedition Leader 5.7
+T23 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T23 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T23 P0: plays Demona - Imperious Spellcaster for 3
+T23 P0: plays Jafar - Royal Vizier for 2
+T24 P1: plays Mickey Mouse - Amber Champion for 4
+T24 P1: plays Pocahontas - Guiding the Tribe for 2
+T24 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T24 P1: quests with Mickey Mouse - Expedition Leader (+2, now 13)
+T24 P1: quests with Dale - Ready for His Shot (+2, now 15)
+T24 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff_strength]
+T24 P1:   Demona - Imperious Spellcaster gets -2 strength
+T24 P1: quests with Mickey Mouse - Amber Champion (+1, now 16)
+T24 P1:     P1 picks Jafar - Royal Vizier (P0's) [debuff_strength]
+T24 P1:   Jafar - Royal Vizier gets -2 strength
+T25 P0:   [principles] clocks me 2 / them 1 (rate 5 vs 7), initiative them (-0.47), posture defend, safe questers 2/5, top threats: Dale - Ready for His Shot 4.1, Mickey Mouse - Expedition Leader 4.0
+T25 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T25 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T25 P0: plays Cheshire Cat - Inexplicable for 3
+T25 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T25 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T25 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T25 P0: quests with Luisa Madrigal - Pushing Through (+1, now 14)
+T25 P0: quests with Toulouse - Rough and Tumble (+1, now 15)
+T25 P0: quests with Demona - Imperious Spellcaster (+1, now 16)
+T26 P1: quests with Dale - Ready for His Shot (+2, now 18)
+T26 P1: quests with Mickey Mouse - Expedition Leader (+2, now 20)
+T26 P1: GAME OVER: P1 wins

@@ -1,0 +1,95 @@
+T0 P0: P0 mulligans 7
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Pocahontas - Peacekeeper
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Hades - Looking for a Deal
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.31), posture race, safe questers 1/1, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Aladdin - Doing His Part
+T3 P0: plays Grandmother Willow - Ancient Advisor for 2
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T3 P0: plays Mickey Mouse - Best in Town for 0
+T4 P1: inks Pepita - Watchful Alebrije
+T4 P1: plays Demona - Imperious Spellcaster for 3
+T4 P1:     P1 picks Pepita - Watchful Alebrije [discard_own]
+T4 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T4 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T4 P1: Mickey Mouse - Best in Town is banished
+T5 P0:   [principles] clocks me 5 / them 8 (rate 3 vs 2), initiative even (+0.00), posture race, safe questers 0/2, top threats: Demona - Imperious Spellcaster 6.4, Rafiki - Mystical Fighter 5.6
+T5 P0: inks Mickey Mouse - Best in Town
+T5 P0: plays Pluto - Friendly Pooch for 0
+T5 P0: plays Finnick - Tiny Terror for 1
+T5 P0:   Finnick - Tiny Terror: YOU BETTER RUN
+T5 P0:   returns Rafiki - Mystical Fighter to hand
+T5 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 5)
+T6 P1: inks Junior Woodchuck Guidebook
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: plays Rafiki - Mystical Fighter for 1
+T7 P0:   [principles] clocks me 3 / them 6 (rate 5 vs 3), initiative even (+0.00), posture race, safe questers 0/4, top threats: Demona - Imperious Spellcaster 4.4, Cheshire Cat - Inexplicable 4.2
+T7 P0: inks Mickey Mouse - Expedition Leader
+T7 P0: quests with Pluto - Friendly Pooch (+1, now 6)
+T7 P0: plays Elinor - Renowned Diplomat for 3
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 8)
+T7 P0: quests with Finnick - Tiny Terror (+1, now 9)
+T7 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 10)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Demona - Imperious Spellcaster (P1's) [debuff]
+T8 P1: inks Junior Woodchuck Guidebook
+T8 P1: plays Luisa Madrigal - Confident Climber for 5
+T8 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T8 P1: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T8 P1: Cheshire Cat - Inexplicable challenges Pluto - Friendly Pooch: deals 3, takes 0
+T8 P1: Pluto - Friendly Pooch is banished
+T9 P0:   [principles] clocks me 2 / them 5 (rate 4 vs 4), initiative them (-0.17), posture race, safe questers 0/3, top threats: Luisa Madrigal - Confident Climber 3.9, Demona - Imperious Spellcaster 3.4
+T9 P0: plays Aurora - Holding Court for 1
+T9 P0: plays Elinor - Renowned Diplomat for 4
+T9 P0: Finnick - Tiny Terror challenges Rafiki - Mystical Fighter: deals 1, takes 0
+T9 P0: Rafiki - Mystical Fighter is banished
+T9 P0: quests with Mickey Mouse - Best in Town (+2, now 13)
+T9 P0: quests with Elinor - Renowned Diplomat (+1, now 14)
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:     P0 picks Luisa Madrigal - Confident Climber (P1's) [debuff]
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:     P0 picks Luisa Madrigal - Confident Climber (P1's) [debuff]
+T10 P1: inks Strength of a Raging Fire
+T10 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T10 P1: Mickey Mouse - Best in Town is banished
+T10 P1: plays Strength of a Raging Fire for 3
+T10 P1:     P1 picks Finnick - Tiny Terror (P0's) [damage]
+T10 P1: Finnick - Tiny Terror is banished
+T10 P1: Luisa Madrigal - Confident Climber challenges Elinor - Renowned Diplomat: deals 6, takes 3
+T10 P1: Elinor - Renowned Diplomat is banished
+T10 P1: Luisa Madrigal - Confident Climber is banished
+T10 P1: plays Jafar - Royal Vizier for 2
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 1)
+T11 P0:   [principles] clocks me 2 / them 6 (rate 2 vs 3), initiative them (-0.25), posture race, safe questers 0/2, top threats: Demona - Imperious Spellcaster 3.4, Cheshire Cat - Inexplicable 3.2
+T11 P0: inks Ursula - Deceiver
+T11 P0: plays Mike Wazowski - Heroic Climber for 2
+T11 P0:   P0 takes revealed Dale - Ready for His Shot
+T11 P0:   P1 takes revealed Demona - Scourge of the Wyvern Clan
+T11 P0: plays Dale - Ready for His Shot for 4
+T11 P0: plays Thomas - Wide-Eyed Recruit for 1
+T11 P0: quests with Aurora - Holding Court (+1, now 17)
+T11 P0:   Aurora - Holding Court: ROYAL WELCOME
+T11 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1: inks Demona - Scourge of the Wyvern Clan
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Demona - Imperious Spellcaster challenges Dale - Ready for His Shot: deals 4, takes 4
+T12 P1: Dale - Ready for His Shot is banished
+T12 P1: Demona - Imperious Spellcaster is banished
+T12 P1: Jafar - Royal Vizier challenges Aurora - Holding Court: deals 3, takes 1
+T12 P1: Aurora - Holding Court is banished
+T12 P1: Cheshire Cat - Inexplicable challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T13 P0:   [principles] clocks me 1 / them 5 (rate 3 vs 4), initiative them (-0.23), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 3.9, Cheshire Cat - Inexplicable 2.2
+T13 P0: quests with Elinor - Renowned Diplomat (+1, now 18)
+T13 P0: quests with Mike Wazowski - Heroic Climber (+1, now 19)
+T13 P0:   P0 takes revealed Pluto - Friendly Pooch
+T13 P0:   P1 takes revealed Mrs. Incredible - Super Stretchy
+T13 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 20)
+T13 P0: GAME OVER: P0 wins

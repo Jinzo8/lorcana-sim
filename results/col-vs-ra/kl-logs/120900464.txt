@@ -1,0 +1,225 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Milo Thatch - Getting His Hands Dirty
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Strike a Good Match
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Liquidator - Iced Over
+T4 P1: plays Jebidiah Farnsworth - Cookie for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative them (-0.20), posture flip, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6, Jebidiah Farnsworth - Cookie 1.1
+T5 P0: inks Tod - Clever Fox
+T5 P0: plays Akood et Emuti for 3
+T5 P0: quests with Ursula - Vanessa (+1, now 1)
+T6 P1: inks Medallion Weights
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: Jebidiah Farnsworth - Cookie challenges Ursula - Vanessa: deals 3, takes 1
+T6 P1: Luisa Madrigal - Pushing Through challenges Ursula - Vanessa: deals 2, takes 1
+T6 P1: Ursula - Vanessa is banished
+T7 P0:   [principles] clocks me 32 / them 8 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Cheshire Cat - Inexplicable 6.2, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Malicious, Mean, and Scary
+T7 P0: plays Akood et Emuti for 3
+T7 P0: plays Angel - Siren Singer for 0
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 12 / them 5 (rate 1 vs 4), initiative them (-0.57), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T10 P1: Jebidiah Farnsworth - Cookie challenges Chernabog - Unnatural Force: deals 3, takes 5
+T10 P1: Jebidiah Farnsworth - Cookie is banished
+T11 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative even (-0.15), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T11 P0: inks Malicious, Mean, and Scary
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T11 P0: Angel - Siren Singer challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T11 P0: Luisa Madrigal - Pushing Through is banished
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Angel - Siren Singer: deals 4, takes 2
+T12 P1: Angel - Siren Singer is banished
+T12 P1: plays Be King Undisputed for 4
+T12 P1:   Be King Undisputed: effect
+T12 P1:     P0 picks Chernabog - Unnatural Force [banish_own]
+T12 P1: Chernabog - Unnatural Force is banished
+T13 P0:   [principles] clocks me 8 / them 7 (rate 2 vs 2), initiative even (-0.03), posture flip, safe questers 1/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: Don Karnage - Debonair Pirate challenges Isis Vanderchill - Ice Queen of St. Canard: deals 3, takes 4
+T13 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T13 P0: plays Chernabog - Unnatural Force for 5
+T14 P1: inks Merlin's Shop and Smithy - Magical Market
+T14 P1: plays Wasabi - Called into Battle for 5
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Cheshire Cat - Inexplicable challenges Don Karnage - Debonair Pirate: deals 3, takes 3
+T14 P1: Don Karnage - Debonair Pirate is banished
+T14 P1: Cheshire Cat - Inexplicable is banished
+T15 P0:   [principles] clocks me 8 / them 7 (rate 2 vs 2), initiative even (+0.03), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 11.6
+T15 P0: plays Ursula - Vanessa for 2
+T16 P1: inks Demona - Scourge of the Wyvern Clan
+T16 P1: plays Be King Undisputed for 4
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Ursula - Vanessa [banish_own]
+T16 P1: Ursula - Vanessa is banished
+T16 P1: quests with Wasabi - Called into Battle (+2, now 5)
+T17 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 2), initiative even (+0.02), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 11.6
+T17 P0: plays Lenny - Toy Binoculars for 3
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0: Chernabog - Unnatural Force challenges Wasabi - Called into Battle: deals 5, takes 4
+T17 P0: Chernabog - Unnatural Force is banished
+T17 P0: Wasabi - Called into Battle is banished
+T18 P1: plays Vincenzo Santorini - On the Run for 4
+T19 P0:   [principles] clocks me 12 / them 6 (rate 1 vs 2), initiative them (-0.27), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 11.5
+T20 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T20 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T20 P1:     P1 picks Lenny - Toy Binoculars (P0's) [debuff]
+T20 P1: Vincenzo Santorini - On the Run challenges Lenny - Toy Binoculars: deals 4, takes 0
+T20 P1: Lenny - Toy Binoculars is banished
+T20 P1: plays Medallion Weights for 2
+T21 P0:   [principles] clocks me 32 / them 5 (rate 0 vs 3), initiative them (-0.69), posture defend, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 11.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T21 P0: plays Malicious, Mean, and Scary for 3
+T21 P0: plays To Wither a Flower for 4
+T21 P0: Vincenzo Santorini - On the Run is banished
+T21 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T22 P1: plays Luisa Madrigal - Pushing Through for 1
+T23 P0:   [principles] clocks me 32 / them 10 (rate 0 vs 1), initiative them (-0.39), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T23 P0: plays Tod - Clever Fox for 3
+T23 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [discard_own]
+T23 P0:   discards Milo Thatch - Getting His Hands Dirty
+T23 P0: inks Prince Phillip - Vanquisher of Foes
+T24 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T24 P1: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T25 P0:   [principles] clocks me 12 / them 6 (rate 1 vs 2), initiative them (-0.28), posture defend, safe questers 0/1, top threats: Dumbo - Ninth Wonder of the Universe 6.4, Luisa Madrigal - Pushing Through 5.6
+T25 P0: plays Circle of Life for 8
+T25 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T25 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T25 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [bounce]
+T25 P0:     P0 picks Meilin Lee - Losing Control [discard_own]
+T25 P0:   discards Meilin Lee - Losing Control, returns Dumbo - Ninth Wonder of the Universe to hand
+T26 P1: plays Mulan - Elite Archer for 6
+T26 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T27 P0:   [principles] clocks me 5 / them 4 (rate 4 vs 3), initiative even (+0.11), posture defend, safe questers 1/2, top threats: Mulan - Elite Archer 9.4, Luisa Madrigal - Pushing Through 4.6
+T27 P0: plays Max Goof - Karaoke Star for 3
+T27 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 4)
+T28 P1: plays Hades - Looking for a Deal for 5
+T28 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T28 P1:     P1 picks Max Goof - Karaoke Star (P0's) [debuff]
+T28 P1:   P0 puts Max Goof - Karaoke Star on the bottom of their deck
+T28 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T28 P1:     P1 picks Tod - Clever Fox (P0's) [damage]
+T28 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T28 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T28 P1: Mulan - Elite Archer challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T28 P1: Tod - Clever Fox is banished
+T29 P0:   [principles] clocks me 5 / them 4 (rate 3 vs 4), initiative even (-0.14), posture defend, safe questers 0/1, top threats: Mulan - Elite Archer 9.4, Hades - Looking for a Deal 5.5
+T29 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P0: Milo Thatch - Getting His Hands Dirty challenges Mulan - Elite Archer: deals 5, takes 2
+T29 P0: Mulan - Elite Archer is banished
+T29 P0: plays Max Goof - Chart Topper for 6
+T30 P1: Luisa Madrigal - Pushing Through challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T30 P1: Milo Thatch - Getting His Hands Dirty is banished
+T30 P1: Luisa Madrigal - Pushing Through is banished
+T30 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T31 P0:   [principles] clocks me 7 / them 6 (rate 2 vs 2), initiative even (-0.08), posture flip, safe questers 1/1, top threats: Hades - Looking for a Deal 6.5, Dumbo - Ninth Wonder of the Universe 6.4
+T31 P0: plays Ariel - Ethereal Voice for 4
+T31 P0: quests with Max Goof - Chart Topper (+2, now 6)
+T31 P0:     P0 picks Akood et Emuti [song_from_discard]
+T31 P0:   plays Akood et Emuti from discard for free
+T31 P0: plays Akood et Emuti for 3
+T32 P1: plays Hades - Looking for a Deal for 5
+T32 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T32 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T32 P1:   P0 puts Max Goof - Chart Topper on the bottom of their deck
+T32 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T32 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T32 P1: quests with Hades - Looking for a Deal (+1, now 8)
+T33 P0:   [principles] clocks me 6 / them 4 (rate 2 vs 3), initiative them (-0.32), posture flip, safe questers 1/1, top threats: Hades - Looking for a Deal 5.5, Hades - Looking for a Deal 5.5
+T33 P0: plays Circle of Life for 8
+T33 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T33 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T33 P0:     P0 picks Hades - Looking for a Deal (P1's) [bounce]
+T33 P0:     P0 picks Strike a Good Match [discard_own]
+T33 P0:   discards Strike a Good Match, returns Hades - Looking for a Deal to hand
+T33 P0: quests with Ariel - Ethereal Voice (+2, now 8)
+T34 P1: inks Dumbo - Ninth Wonder of the Universe
+T34 P1: plays Hades - Looking for a Deal for 5
+T34 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T34 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T34 P1:   P0 puts Ariel - Ethereal Voice on the bottom of their deck
+T34 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T34 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T35 P0:   [principles] clocks me 4 / them 4 (rate 3 vs 3), initiative them (-0.19), posture race, safe questers 1/1, top threats: Hades - Looking for a Deal 5.5, Hades - Looking for a Deal 5.5
+T35 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T35 P0:     P0 picks Hades - Looking for a Deal (P1's) [bounce]
+T35 P0:     P0 picks Strike a Good Match [discard_own]
+T35 P0:   discards Strike a Good Match, returns Hades - Looking for a Deal to hand
+T35 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 11)
+T36 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T36 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T36 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T36 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T36 P1: quests with Hades - Looking for a Deal (+1, now 11)
+T37 P0:   [principles] clocks me 2 / them 2 (rate 6 vs 4), initiative even (+0.01), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T37 P0: plays Ariel - Ethereal Voice for 4
+T37 P0: plays Tod - Clever Fox for 3
+T37 P0:     P0 picks Strike a Good Match [discard_own]
+T37 P0:   discards Strike a Good Match
+T37 P0: Milo Thatch - Getting His Hands Dirty challenges Hades - Looking for a Deal: deals 5, takes 3
+T37 P0: Hades - Looking for a Deal is banished
+T37 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 14)
+T38 P1: Dumbo - Ninth Wonder of the Universe challenges Milo Thatch - Getting His Hands Dirty: deals 3, takes 5
+T38 P1: Milo Thatch - Getting His Hands Dirty is banished
+T38 P1: Dumbo - Ninth Wonder of the Universe is banished
+T38 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T38 P1: Milo Thatch - Getting His Hands Dirty is banished
+T38 P1: plays Hades - Looking for a Deal for 5
+T38 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T38 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T38 P1:   P0 puts Ariel - Ethereal Voice on the bottom of their deck
+T39 P0:   [principles] clocks me 4 / them 3 (rate 1 vs 3), initiative them (-0.43), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Hades - Looking for a Deal 4.5
+T39 P0: plays Circle of Life for 8
+T39 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T39 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T39 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T39 P0:     P0 picks Akood et Emuti [discard_own]
+T39 P0:   discards Akood et Emuti, returns Demona - Scourge of the Wyvern Clan to hand
+T40 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T40 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T40 P1: Hades - Looking for a Deal challenges Tod - Clever Fox: deals 3, takes 1
+T40 P1: Tod - Clever Fox is banished
+T41 P0:   [principles] clocks me 2 / them 3 (rate 3 vs 3), initiative even (-0.14), posture race, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T41 P0: plays Don Karnage - Debonair Pirate for 6
+T41 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 17)
+T41 P0: plays Aladdin - Doing His Part for 2
+T42 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T42 P1: Milo Thatch - Getting His Hands Dirty is banished
+T42 P1: Demona - Scourge of the Wyvern Clan is banished
+T42 P1: plays Be King Undisputed for 4
+T42 P1:   Be King Undisputed: effect
+T42 P1:     P0 picks Aladdin - Doing His Part [banish_own]
+T42 P1: Aladdin - Doing His Part is banished
+T42 P1: plays Cheshire Cat - Inexplicable for 3
+T42 P1: quests with Hades - Looking for a Deal (+1, now 12)
+T43 P0:   [principles] clocks me 2 / them 4 (rate 2 vs 2), initiative even (-0.07), posture race, safe questers 1/1, top threats: Hades - Looking for a Deal 3.5, Cheshire Cat - Inexplicable 3.2
+T43 P0: inks Meilin Lee - Losing Control
+T43 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T43 P0: Hades - Looking for a Deal is banished
+T43 P0: quests with Don Karnage - Debonair Pirate (+2, now 19)
+T44 P1: plays Mulan - Martial Arts Master for 4
+T44 P1:   Mulan - Martial Arts Master: Way of the Hero
+T44 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T44 P1: plays Pepita - Watchful Alebrije for 2
+T44 P1: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T45 P0:   [principles] clocks me 1 / them 2 (rate 5 vs 4), initiative even (+0.11), posture race, safe questers 2/2, top threats: Mulan - Martial Arts Master 3.2, Cheshire Cat - Inexplicable 2.2
+T45 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 22)
+T45 P0: GAME OVER: P0 wins

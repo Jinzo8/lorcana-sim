@@ -1,0 +1,113 @@
+T0 P0: P0 mulligans 7
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Thomas - Wide-Eyed Recruit
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Demona - Scourge of the Wyvern Clan
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.21), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Mickey Mouse - Amber Champion
+T3 P0: plays Grandmother Willow - Ancient Advisor for 2
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T3 P0: plays Finnick - Tiny Terror for 0
+T4 P1: inks Demona - Scourge of the Wyvern Clan
+T4 P1: shifts Luisa Madrigal - Confident Climber onto Luisa Madrigal - Pushing Through for 3
+T4 P1: Luisa Madrigal - Confident Climber challenges Mickey Mouse - Best in Town: deals 6, takes 0
+T4 P1: Mickey Mouse - Best in Town is banished
+T5 P0:   [principles] clocks me 7 / them 13 (rate 2 vs 1), initiative even (-0.08), posture race, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 6.9
+T5 P0: inks Aladdin - Doing His Part
+T5 P0: plays Grandmother Willow - Ancient Advisor for 1
+T5 P0: plays Elinor - Renowned Diplomat for 3
+T5 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P1: inks Angel - Experiment 624
+T7 P0:   [principles] clocks me 4 / them 13 (rate 4 vs 1), initiative me (+0.31), posture race, safe questers 0/4, top threats: Luisa Madrigal - Confident Climber 5.9
+T7 P0: inks Nani - Stage Manager
+T7 P0: plays Pluto - Friendly Pooch for 0
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Shere Khan - Khan Industries CEO for 4
+T8 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P1:     P1 picks Luisa Madrigal - Confident Climber [buff]
+T8 P1: Luisa Madrigal - Confident Climber challenges Elinor - Renowned Diplomat: deals 6, takes 3
+T8 P1: Elinor - Renowned Diplomat is banished
+T8 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T8 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T8 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [debuff]
+T8 P1: Grandmother Willow - Ancient Advisor is banished
+T9 P0:   [principles] clocks me 5 / them 8 (rate 3 vs 2), initiative them (-0.16), posture race, safe questers 0/3, top threats: Luisa Madrigal - Confident Climber 6.9, Shere Khan - Khan Industries CEO 6.5
+T9 P0: plays Finnick - Tiny Terror for 0
+T9 P0:   Finnick - Tiny Terror: YOU BETTER RUN
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [debuff]
+T10 P1:   P0 puts Grandmother Willow - Ancient Advisor on the bottom of their deck
+T10 P1: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T10 P1: quests with Luisa Madrigal - Confident Climber (+1, now 2)
+T11 P0:   [principles] clocks me 5 / them 5 (rate 3 vs 3), initiative them (-0.33), posture race, safe questers 0/3, top threats: Luisa Madrigal - Confident Climber 6.9, Shere Khan - Khan Industries CEO 6.5
+T11 P0: plays Mickey Mouse - Expedition Leader for 4
+T12 P1: inks Pepita - Watchful Alebrije
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T12 P1: Pluto - Friendly Pooch is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: Hades - Looking for a Deal challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T12 P1: Mickey Mouse - Expedition Leader is banished
+T12 P1: Luisa Madrigal - Confident Climber challenges Finnick - Tiny Terror: deals 6, takes 1
+T12 P1: Finnick - Tiny Terror is banished
+T12 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T12 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0:   [principles] clocks me 12 / them 4 (rate 1 vs 5), initiative them (-0.73), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Luisa Madrigal - Confident Climber 5.9
+T13 P0: inks Pocahontas - Peacekeeper
+T13 P0: plays Elinor - Renowned Diplomat for 4
+T13 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1: inks Cheshire Cat - Inexplicable
+T14 P1: plays Sven - Leaping Reindeer for 4
+T14 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T14 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T14 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [debuff]
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T14 P1: quests with Luisa Madrigal - Confident Climber (+1, now 5)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 6)
+T15 P0:   [principles] clocks me 7 / them 3 (rate 2 vs 6), initiative them (-0.60), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 7.8, Luisa Madrigal - Confident Climber 4.9
+T15 P0: inks Ursula - Deceiver
+T15 P0: plays Grandmother Willow - Ancient Advisor for 2
+T15 P0: plays Mickey Mouse - Expedition Leader for 3
+T15 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P1: plays Demona - Imperious Spellcaster for 3
+T16 P1: plays Sven - Leaping Reindeer for 4
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 8)
+T16 P1: quests with Sven - Leaping Reindeer (+1, now 9)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 10)
+T16 P1: quests with Luisa Madrigal - Confident Climber (+1, now 11)
+T16 P1: quests with Shere Khan - Khan Industries CEO (+1, now 12)
+T17 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 8), initiative them (-0.43), posture defend, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Confident Climber 2.9
+T17 P0: Elinor - Renowned Diplomat challenges Shere Khan - Khan Industries CEO: deals 3, takes 4
+T17 P0: Elinor - Renowned Diplomat is banished
+T17 P0: Shere Khan - Khan Industries CEO is banished
+T17 P0: plays Pluto - Friendly Pooch for 0
+T17 P0: quests with Mickey Mouse - Expedition Leader (+2, now 4)
+T18 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Expedition Leader: deals 4, takes 2
+T18 P1: Mickey Mouse - Expedition Leader is banished
+T18 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 14)
+T18 P1: quests with Hades - Looking for a Deal (+1, now 15)
+T18 P1: quests with Sven - Leaping Reindeer (+1, now 16)
+T18 P1:     P1 picks Sven - Leaping Reindeer [exert_own]
+T18 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T18 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T18 P1: quests with Luisa Madrigal - Confident Climber (+1, now 18)
+T18 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:   [principles] clocks me 5 / them 1 (rate 3 vs 8), initiative them (-0.60), posture defend, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Confident Climber 2.9
+T19 P0: quests with Pluto - Friendly Pooch (+1, now 5)
+T19 P0: plays Pocahontas - Guiding the Tribe for 1
+T19 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T19 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T19 P0: quests with Finnick - Tiny Terror (+1, now 7)
+T20 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 20)
+T20 P1: GAME OVER: P1 wins

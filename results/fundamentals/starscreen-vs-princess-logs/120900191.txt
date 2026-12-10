@@ -1,0 +1,107 @@
+T0 P1: P1 mulligans 4
+T0 P0: P0 mulligans 0
+T1 P1: inks Aladdin - Doing His Part
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0: inks Toulouse - Rough and Tumble
+T3 P1: inks Aurora - Holding Court
+T3 P1: plays Grandmother Willow - Ancient Advisor for 2
+T3 P1: plays Finnick - Tiny Terror for 0
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0: inks Strength of a Raging Fire
+T4 P0: plays Pepita - Watchful Alebrije for 2
+T5 P1: inks Mickey Mouse - Expedition Leader
+T5 P1: plays Grandmother Willow - Ancient Advisor for 1
+T5 P1: plays Pluto - Friendly Pooch for 0
+T5 P1: plays Pocahontas - Guiding the Tribe for 2
+T5 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P1: quests with Finnick - Tiny Terror (+1, now 3)
+T5 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
+T5 P1: quests with Mickey Mouse - Best in Town (+2, now 6)
+T6 P0: inks Rafiki - Mystical Fighter
+T6 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T6 P0: Mickey Mouse - Best in Town is banished
+T6 P0: plays Toulouse - Rough and Tumble for 2
+T6 P0: plays Jafar - Royal Vizier for 2
+T7 P1: inks Dale - Ready for His Shot
+T7 P1: quests with Finnick - Tiny Terror (+1, now 7)
+T7 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 8)
+T7 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T7 P1: quests with Pocahontas - Guiding the Tribe (+1, now 10)
+T7 P1: quests with Pluto - Friendly Pooch (+1, now 11)
+T8 P0: inks Strength of a Raging Fire
+T8 P0: plays Hades - Looking for a Deal for 5
+T8 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T8 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T8 P0:   P1 puts Pocahontas - Guiding the Tribe on the bottom of their deck
+T8 P0: Pepita - Watchful Alebrije challenges Pluto - Friendly Pooch: deals 4, takes 0
+T8 P0: Pluto - Friendly Pooch is banished
+T8 P0: Jafar - Royal Vizier challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T8 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P1: plays Thomas - Wide-Eyed Recruit for 0
+T10 P0: inks Dumbo - Ninth Wonder of the Universe
+T10 P0: plays Luisa Madrigal - Confident Climber for 5
+T10 P0: sings Can't Hold It Back Anymore with Hades - Looking for a Deal
+T10 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T10 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [debuff]
+T10 P0: Pepita - Watchful Alebrije challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T10 P0: Grandmother Willow - Ancient Advisor is banished
+T10 P0: quests with Toulouse - Rough and Tumble (+1, now 1)
+T11 P1: plays Pocahontas - Peacekeeper for 5
+T11 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T12 P0: inks Benja - Guardian of the Dragon Gem
+T12 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P0: Luisa Madrigal - Confident Climber challenges Pocahontas - Peacekeeper: deals 6, takes 3
+T12 P0: Pocahontas - Peacekeeper is banished
+T12 P0: Hades - Looking for a Deal challenges Finnick - Tiny Terror: deals 3, takes 1
+T12 P0: Finnick - Tiny Terror is banished
+T12 P0: Pepita - Watchful Alebrije challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T12 P0: Thomas - Wide-Eyed Recruit is banished
+T12 P0: quests with Toulouse - Rough and Tumble (+1, now 2)
+T12 P0: quests with Jafar - Royal Vizier (+1, now 3)
+T13 P1: inks Pocahontas - Guiding the Tribe
+T13 P1: plays Lionheart - Incumbent Mayor for 6
+T13 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T13 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T14 P0: inks Demona - Scourge of the Wyvern Clan
+T14 P0: plays Demona - Imperious Spellcaster for 3
+T14 P0: plays Shere Khan - Khan Industries CEO for 4
+T14 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T14 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T14 P0: Demona - Scourge of the Wyvern Clan challenges Lionheart - Incumbent Mayor: deals 5, takes 4
+T14 P0: Pepita - Watchful Alebrije challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T14 P0: Pepita - Watchful Alebrije is banished
+T14 P0: Lionheart - Incumbent Mayor is banished
+T14 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P0: quests with Hades - Looking for a Deal (+1, now 4)
+T14 P0: quests with Luisa Madrigal - Confident Climber (+1, now 5)
+T14 P0: quests with Toulouse - Rough and Tumble (+1, now 6)
+T14 P0: quests with Jafar - Royal Vizier (+1, now 7)
+T15 P1: plays Elinor - Renowned Diplomat for 4
+T15 P1: inks Mickey Mouse - Expedition Leader
+T15 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T16 P0: Elinor - Renowned Diplomat is banished
+T16 P0: plays Benja - Guardian of the Dragon Gem for 3
+T16 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T16 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T16 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P0: quests with Shere Khan - Khan Industries CEO (+1, now 10)
+T16 P0: quests with Demona - Imperious Spellcaster (+1, now 11)
+T16 P0: quests with Hades - Looking for a Deal (+1, now 12)
+T16 P0: quests with Luisa Madrigal - Confident Climber (+1, now 13)
+T16 P0: quests with Toulouse - Rough and Tumble (+1, now 14)
+T16 P0: quests with Jafar - Royal Vizier (+1, now 15)
+T17 P1: plays Elinor - Renowned Diplomat for 4
+T17 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T18 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T18 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 19)
+T18 P0: quests with Toulouse - Rough and Tumble (+1, now 20)
+T18 P0: GAME OVER: P0 wins

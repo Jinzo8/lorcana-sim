@@ -1,0 +1,184 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Liquidator - Iced Over
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Ursula - Vanessa
+T5 P0: plays Akood et Emuti for 3
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T6 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T6 P1: Ursula - Vanessa is banished
+T7 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Malicious, Mean, and Scary
+T7 P0: plays To Wither a Flower for 4
+T7 P0: Pepita - Watchful Alebrije is banished
+T8 P1: inks Pepita - Watchful Alebrije
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0:   [principles] clocks me 34 / them 6 (rate 0 vs 3), initiative them (-0.79), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 11.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Tod - Clever Fox
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T9 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T10 P1: inks Merlin's Shop and Smithy - Magical Market
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T10 P1: quests with Pepita - Watchful Alebrije (+1, now 3)
+T11 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.81), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T11 P0: inks Angel - Siren Singer
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T12 P1: inks Liquidator - Iced Over
+T12 P1: plays Wasabi - Called into Battle for 5
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T12 P1: quests with Hades - Looking for a Deal (+1, now 5)
+T13 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.37), posture flip, safe questers 1/1, top threats: Wasabi - Called into Battle 7.6, Hades - Looking for a Deal 4.5
+T13 P0: inks Malicious, Mean, and Scary
+T13 P0: plays Don Karnage - Debonair Pirate for 6
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T13 P0: quests with Don Karnage - Debonair Pirate (+2, now 2)
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Wasabi - Called into Battle challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Pepita - Watchful Alebrije challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T14 P1: Don Karnage - Debonair Pirate is banished
+T14 P1: Pepita - Watchful Alebrije is banished
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Hades - Looking for a Deal challenges Don Karnage - Debonair Pirate: deals 3, takes 3
+T14 P1: Don Karnage - Debonair Pirate is banished
+T14 P1: Hades - Looking for a Deal is banished
+T15 P0:   [principles] clocks me 31 / them 4 (rate 0 vs 4), initiative them (-0.77), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 9.8, Wasabi - Called into Battle 9.6
+T15 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T15 P0:     P0 picks Aladdin - Doing His Part [discard_own]
+T15 P0:   discards To Wither a Flower, returns Demona - Scourge of the Wyvern Clan to hand
+T16 P1: inks Jebidiah Farnsworth - Cookie
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P1: quests with Wasabi - Called into Battle (+2, now 7)
+T17 P0:   [principles] clocks me 5 / them 3 (rate 3 vs 4), initiative them (-0.17), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Wasabi - Called into Battle 7.6
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0: Milo Thatch - Getting His Hands Dirty challenges Wasabi - Called into Battle: deals 5, takes 4
+T17 P0: Wasabi - Called into Battle is banished
+T17 P0: plays Max Goof - Karaoke Star for 3
+T17 P0:     P0 picks Circle of Life [discard_song_draw2]
+T17 P0:   discards Circle of Life, draws 2
+T17 P0: inks Aladdin - Doing His Part
+T17 P0: plays Meilin Lee - Losing Control for 3
+T17 P0:     P0 picks Strike a Good Match [look_take]
+T17 P0: plays Strike a Good Match for 2
+T17 P0:     P0 picks Ursula - Vanessa [discard_own]
+T17 P0:   discards Ursula - Vanessa
+T18 P1: plays Mulan - Martial Arts Master for 4
+T18 P1:   Mulan - Martial Arts Master: Way of the Hero
+T18 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T18 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 7, takes 5
+T18 P1: Milo Thatch - Getting His Hands Dirty is banished
+T18 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T18 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T18 P1:     P1 picks Max Goof - Karaoke Star (P0's) [debuff]
+T19 P0:   [principles] clocks me 4 / them 3 (rate 5 vs 5), initiative even (-0.11), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 7.8, Mulan - Martial Arts Master 7.2
+T19 P0: inks Max Goof - Rebellious Teen
+T19 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T19 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T19 P0:     P0 picks Tod - Clever Fox [discard_own]
+T19 P0:   discards Tod - Clever Fox, returns Demona - Scourge of the Wyvern Clan to hand
+T19 P0: quests with Max Goof - Karaoke Star (+4, now 6)
+T19 P0: quests with Meilin Lee - Losing Control (+1, now 7)
+T20 P1: plays Hades - Looking for a Deal for 5
+T20 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T20 P1:     P1 picks Max Goof - Karaoke Star (P0's) [debuff]
+T20 P1:   P0 puts Max Goof - Karaoke Star on the bottom of their deck
+T20 P1: plays Pepita - Watchful Alebrije for 2
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T20 P1: quests with Mulan - Martial Arts Master (+2, now 10)
+T20 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T20 P1:     P1 picks Hades - Looking for a Deal [buff]
+T20 P1: Hades - Looking for a Deal challenges Meilin Lee - Losing Control: deals 3, takes 2
+T20 P1: Meilin Lee - Losing Control is banished
+T21 P0:   [principles] clocks me 4 / them 2 (rate 3 vs 5), initiative them (-0.23), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 5.2, Hades - Looking for a Deal 3.5
+T21 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T21 P0: Hades - Looking for a Deal is banished
+T21 P0: Milo Thatch - Getting His Hands Dirty challenges Mulan - Martial Arts Master: deals 5, takes 2
+T21 P0: Mulan - Martial Arts Master is banished
+T22 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T22 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T22 P1: Pepita - Watchful Alebrije challenges Milo Thatch - Getting His Hands Dirty: deals 4, takes 5
+T22 P1: Milo Thatch - Getting His Hands Dirty is banished
+T22 P1: Pepita - Watchful Alebrije is banished
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T23 P0:   [principles] clocks me 4 / them 3 (rate 3 vs 3), initiative even (-0.04), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Peter Pan's Shadow - Elusive Prankster 4.1
+T23 P0: plays Circle of Life for 8
+T23 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T23 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T23 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T23 P0:     P0 picks Lenny - Toy Binoculars [discard_own]
+T23 P0:   discards Lenny - Toy Binoculars, returns Demona - Scourge of the Wyvern Clan to hand
+T23 P0: Prince Phillip - Vanquisher of Foes challenges Peter Pan's Shadow - Elusive Prankster: deals 6, takes 2
+T23 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T24 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T24 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T25 P0:   [principles] clocks me 2 / them 4 (rate 6 vs 2), initiative me (+0.33), posture race, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 5.8
+T25 P0: plays Chernabog - Unnatural Force for 5
+T25 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T25 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T25 P0:     P1 picks Wasabi - Called into Battle [play_from_discard]
+T25 P0:   P1 plays Wasabi - Called into Battle from discard for free
+T25 P0: plays Ariel - Ethereal Voice for 4
+T25 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 10)
+T25 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 13)
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1: Wasabi - Called into Battle challenges Milo Thatch - Getting His Hands Dirty: deals 4, takes 5
+T26 P1: Prince Phillip - Vanquisher of Foes is banished
+T26 P1: Wasabi - Called into Battle is banished
+T26 P1: plays Be King Undisputed for 4
+T26 P1:   Be King Undisputed: effect
+T26 P1:     P0 picks Ariel - Ethereal Voice [banish_own]
+T26 P1: Ariel - Ethereal Voice is banished
+T26 P1: plays Cheshire Cat - Inexplicable for 3
+T27 P0:   [principles] clocks me 2 / them 6 (rate 5 vs 1), initiative me (+0.40), posture race, safe questers 1/2, top threats: Cheshire Cat - Inexplicable 3.2
+T27 P0: plays Max Goof - Chart Topper for 6
+T27 P0: plays Meilin Lee - Losing Control for 3
+T27 P0:     P0 picks Akood et Emuti [look_take]
+T27 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 16)
+T27 P0: quests with Chernabog - Unnatural Force (+2, now 18)
+T28 P1: plays Mulan - Martial Arts Master for 4
+T28 P1:   Mulan - Martial Arts Master: Way of the Hero
+T28 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T28 P1: plays Cheshire Cat - Inexplicable for 3
+T28 P1: Cheshire Cat - Inexplicable challenges Milo Thatch - Getting His Hands Dirty: deals 3, takes 5
+T28 P1: Milo Thatch - Getting His Hands Dirty is banished
+T28 P1: Cheshire Cat - Inexplicable is banished
+T29 P0:   [principles] clocks me 1 / them 3 (rate 5 vs 3), initiative me (+0.27), posture race, safe questers 2/3, top threats: Mulan - Martial Arts Master 3.2, Cheshire Cat - Inexplicable 2.2
+T29 P0: quests with Chernabog - Unnatural Force (+2, now 20)
+T29 P0: GAME OVER: P0 wins

@@ -1,0 +1,129 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 3
+T1 P0: inks Junior Woodchuck Guidebook
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Jafar - Royal Vizier
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T4 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T5 P0: plays Rafiki - Mystical Fighter for 1
+T5 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T5 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T6 P1: plays Nani - Stage Manager for 3
+T6 P1:     P1 picks Mickey Mouse - Best in Town [look_take]
+T6 P1: inks Mickey Mouse - Expedition Leader
+T6 P1: plays Mickey Mouse - Best in Town for 1
+T7 P0: inks Benja - Guardian of the Dragon Gem
+T7 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T7 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T7 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T7 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0: quests with Jafar - Royal Vizier (+1, now 1)
+T8 P1: inks Ursula - Deceiver
+T8 P1: plays Dale - Ready for His Shot for 4
+T8 P1: Mike Wazowski - Heroic Climber challenges Jafar - Royal Vizier: deals 4, takes 3
+T8 P1: Jafar - Royal Vizier is banished
+T8 P1: Nani - Stage Manager challenges Demona - Imperious Spellcaster: deals 3, takes 4
+T8 P1: Demona - Imperious Spellcaster is banished
+T8 P1: Nani - Stage Manager is banished
+T9 P0: inks Luisa Madrigal - Pushing Through
+T9 P0: plays Luisa Madrigal - Confident Climber for 5
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Mike Wazowski - Heroic Climber: deals 3, takes 4
+T9 P0: Rafiki - Mystical Fighter is banished
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1: plays Aurora - Holding Court for 1
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: inks Mrs. Incredible - Super Stretchy
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Luisa Madrigal - Confident Climber challenges Dale - Ready for His Shot: deals 6, takes 4
+T11 P0: Luisa Madrigal - Confident Climber is banished
+T11 P0: Dale - Ready for His Shot is banished
+T11 P0: Peter Pan's Shadow - Elusive Prankster challenges Aurora - Holding Court: deals 2, takes 1
+T11 P0: Aurora - Holding Court is banished
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1: inks Mickey Mouse - Expedition Leader
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Finnick - Tiny Terror
+T12 P1:   P0 takes revealed Hades - Looking for a Deal
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0: plays Hades - Looking for a Deal for 5
+T13 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T13 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T13 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T13 P0: inks Rafiki - Mystical Fighter
+T13 P0: plays Toulouse - Rough and Tumble for 2
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T13 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 5)
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 6)
+T14 P1: plays Pluto - Friendly Pooch for 1
+T14 P1: plays Mike Wazowski - Heroic Climber for 2
+T14 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T14 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T14 P1: plays Grandmother Willow - Ancient Advisor for 2
+T14 P1: plays Finnick - Tiny Terror for 0
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: inks Luisa Madrigal - Confident Climber
+T15 P0: plays Shere Khan - Khan Industries CEO for 4
+T15 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T15 P0:     P0 picks Hades - Looking for a Deal [buff]
+T15 P0: Hades - Looking for a Deal challenges Pluto - Friendly Pooch: deals 3, takes 0
+T15 P0: Pluto - Friendly Pooch is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: plays Cheshire Cat - Inexplicable for 3
+T15 P0: plays Jafar - Royal Vizier for 2
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T16 P1: plays Dale - Ready for His Shot for 3
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T17 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T17 P0: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T17 P0: Shere Khan - Khan Industries CEO is banished
+T17 P0: Dale - Ready for His Shot is banished
+T18 P1: plays Nani - Stage Manager for 2
+T18 P1:     P1 picks Grandmother Willow - Ancient Advisor [look_take]
+T18 P1: plays Grandmother Willow - Ancient Advisor for 2
+T18 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T19 P0: plays Cheshire Cat - Inexplicable for 3
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T20 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T20 P1: plays Mickey Mouse - Amber Champion for 2
+T20 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T20 P1:   P1 takes revealed Aurora - Holding Court
+T20 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T20 P1: plays Aurora - Holding Court for 1
+T20 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T20 P1:   P1 takes revealed Pocahontas - Peacekeeper
+T20 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T20 P1: quests with Finnick - Tiny Terror (+1, now 6)
+T20 P1: quests with Nani - Stage Manager (+1, now 7)
+T20 P1: quests with Elinor - Renowned Diplomat (+1, now 8)
+T20 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T20 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T21 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 14)
+T21 P0: quests with Rafiki - Mystical Fighter (+1, now 15)
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T21 P0: quests with Hades - Looking for a Deal (+1, now 17)
+T21 P0: quests with Toulouse - Rough and Tumble (+1, now 18)
+T21 P0: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T21 P0: quests with Jafar - Royal Vizier (+1, now 20)
+T21 P0: GAME OVER: P0 wins

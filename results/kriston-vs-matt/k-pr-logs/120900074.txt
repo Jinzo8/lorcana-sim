@@ -1,0 +1,93 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Lionheart - Incumbent Mayor
+T1 P0: plays Aurora - Holding Court for 1
+T2 P1: inks Luisa Madrigal - Pushing Through
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Pocahontas - Guiding the Tribe
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Aurora - Holding Court [play_free]
+T3 P0:   P0 plays Aurora - Holding Court for free
+T4 P1: inks Jafar - Royal Vizier
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative me (+0.16), posture race, safe questers 0/3, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Nani - Stage Manager
+T5 P0: quests with Aurora - Holding Court (+1, now 1)
+T5 P0:   Aurora - Holding Court: ROYAL WELCOME
+T5 P0: plays Elinor - Renowned Diplomat for 3
+T5 P0: Pocahontas - Guiding the Tribe challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T5 P0: Aurora - Holding Court challenges Luisa Madrigal - Pushing Through: deals 1, takes 0
+T5 P0: Luisa Madrigal - Pushing Through is banished
+T5 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T5 P0:     P0 picks Pepita - Watchful Alebrije (P1's) [debuff]
+T6 P1: inks Rafiki - Mystical Fighter
+T6 P1: plays Benja - Guardian of the Dragon Gem for 3
+T6 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: Pepita - Watchful Alebrije challenges Aurora - Holding Court: deals 4, takes 1
+T6 P1: Aurora - Holding Court is banished
+T7 P0:   [principles] clocks me 5 / them 6 (rate 3 vs 3), initiative me (+0.18), posture race, safe questers 0/3, top threats: Benja - Guardian of the Dragon Gem 11.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Mickey Mouse - Expedition Leader
+T7 P0: plays Grandmother Willow - Ancient Advisor for 2
+T7 P0: shifts Pocahontas - Peacekeeper onto Pocahontas - Guiding the Tribe for 2
+T7 P0:   Pocahontas - Peacekeeper: CALMING WORDS
+T7 P0: quests with Pocahontas - Peacekeeper (+2, now 4)
+T7 P0: quests with Aurora - Holding Court (+1, now 5)
+T7 P0:   Aurora - Holding Court: ROYAL WELCOME
+T7 P0: quests with Elinor - Renowned Diplomat (+1, now 6)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Benja - Guardian of the Dragon Gem (P1's) [debuff]
+T8 P1: inks Jafar - Royal Vizier
+T8 P1: plays Shere Khan - Khan Industries CEO for 4
+T8 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P1:     P1 picks Benja - Guardian of the Dragon Gem [buff]
+T8 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 3)
+T9 P0:   [principles] clocks me 3 / them 4 (rate 5 vs 4), initiative me (+0.19), posture race, safe questers 1/4, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T9 P0: Pocahontas - Peacekeeper challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T9 P0: Benja - Guardian of the Dragon Gem is banished
+T9 P0: plays Grandmother Willow - Ancient Advisor for 1
+T9 P0: quests with Aurora - Holding Court (+1, now 8)
+T9 P0:   Aurora - Holding Court: ROYAL WELCOME
+T9 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T9 P0: plays Mike Wazowski - Heroic Climber for 1
+T9 P0:   P0 takes revealed Mickey Mouse - Best in Town
+T9 P0:   P1 takes revealed Peter Pan's Shadow - Elusive Prankster
+T9 P0: plays Mickey Mouse - Best in Town for 1
+T9 P0: quests with Elinor - Renowned Diplomat (+1, now 10)
+T9 P0: plays Mickey Mouse - Best in Town for 1
+T9 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff]
+T10 P1: inks Toulouse - Rough and Tumble
+T10 P1: Pepita - Watchful Alebrije challenges Pocahontas - Peacekeeper: deals 4, takes 3
+T10 P1: Pocahontas - Peacekeeper is banished
+T10 P1: Pepita - Watchful Alebrije is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T10 P1: Elinor - Renowned Diplomat is banished
+T10 P1: Shere Khan - Khan Industries CEO is banished
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0:   [principles] clocks me 2 / them 7 (rate 8 vs 2), initiative me (+0.38), posture race, safe questers 0/6, top threats: Demona - Scourge of the Wyvern Clan 5.8
+T11 P0: inks Mickey Mouse - Expedition Leader
+T11 P0: quests with Aurora - Holding Court (+1, now 12)
+T11 P0:   Aurora - Holding Court: ROYAL WELCOME
+T11 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 13)
+T11 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 14)
+T11 P0: quests with Mickey Mouse - Best in Town (+2, now 16)
+T11 P0: quests with Mickey Mouse - Best in Town (+2, now 18)
+T11 P0: quests with Mike Wazowski - Heroic Climber (+1, now 19)
+T11 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T11 P0:   P1 takes revealed Pepita - Watchful Alebrije
+T12 P1: inks Mrs. Incredible - Super Stretchy
+T12 P1: plays Mrs. Incredible - Super Stretchy for 5
+T12 P1: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T12 P1: Mickey Mouse - Best in Town is banished
+T12 P1: plays Strength of a Raging Fire for 3
+T12 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [damage]
+T12 P1: Grandmother Willow - Ancient Advisor is banished
+T13 P0:   [principles] clocks me 1 / them 5 (rate 5 vs 3), initiative even (-0.08), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 3.9, Mrs. Incredible - Super Stretchy 2.8
+T13 P0: quests with Mickey Mouse - Best in Town (+2, now 21)
+T13 P0: GAME OVER: P0 wins

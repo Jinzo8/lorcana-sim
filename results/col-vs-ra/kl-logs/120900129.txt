@@ -1,0 +1,265 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 5
+T1 P1: inks Dumbo - Ninth Wonder of the Universe
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Max Goof - Chart Topper
+T2 P0: plays Angel - Siren Singer for 1
+T3 P1: inks Liquidator - Iced Over
+T4 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.73), posture race, safe questers 1/1, top threats: none
+T4 P0: inks Lenny - Toy Binoculars
+T4 P0: sings Akood et Emuti with Angel - Siren Singer
+T4 P0: plays Ariel - Ethereal Voice for 2
+T5 P1: inks Dumbo - Ninth Wonder of the Universe
+T5 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P0:   [principles] clocks me 6 / them 13 (rate 3 vs 1), initiative me (+0.26), posture race, safe questers 1/2, top threats: Cheshire Cat - Inexplicable 6.2
+T6 P0: inks Tod - Clever Fox
+T6 P0: plays Tod - Clever Fox for 3
+T6 P0:     P0 picks Strike a Good Match [discard_own]
+T6 P0:   discards Strike a Good Match
+T6 P0: quests with Ariel - Ethereal Voice (+2, now 2)
+T7 P1: inks Dumbo - Ninth Wonder of the Universe
+T7 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T7 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T7 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T7 P1: Cheshire Cat - Inexplicable challenges Angel - Siren Singer: deals 3, takes 2
+T7 P1: Angel - Siren Singer is banished
+T8 P0:   [principles] clocks me 5 / them 8 (rate 3 vs 2), initiative even (-0.04), posture race, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T8 P0: inks Tod - Clever Fox
+T8 P0: Ariel - Ethereal Voice challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T8 P0: Cheshire Cat - Inexplicable is banished
+T8 P0: plays Meilin Lee - Losing Control for 3
+T8 P0:     P0 picks Malicious, Mean, and Scary [look_take]
+T9 P1: inks Merlin's Shop and Smithy - Magical Market
+T9 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ariel - Ethereal Voice: deals 4, takes 3
+T9 P1: Ariel - Ethereal Voice is banished
+T9 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T10 P0:   [principles] clocks me 7 / them 8 (rate 2 vs 2), initiative even (-0.05), posture race, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T10 P0: inks Malicious, Mean, and Scary
+T10 P0: plays Malicious, Mean, and Scary for 3
+T10 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T10 P0: quests with Meilin Lee - Losing Control (+1, now 3)
+T10 P0: quests with Tod - Clever Fox (+1, now 4)
+T11 P1: inks Vincenzo Santorini - On the Run
+T11 P1: plays Mulan - Elite Archer for 6
+T11 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T11 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T11 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T11 P1: Peter Pan's Shadow - Elusive Prankster challenges Tod - Clever Fox: deals 2, takes 1
+T11 P1: Tod - Clever Fox is banished
+T11 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T12 P0:   [principles] clocks me 10 / them 8 (rate 1 vs 2), initiative them (-0.22), posture flip, safe questers 1/1, top threats: Mulan - Elite Archer 11.4
+T12 P0: inks Max Goof - Karaoke Star
+T12 P0: plays Max Goof - Chart Topper for 6
+T12 P0: quests with Meilin Lee - Losing Control (+1, now 5)
+T13 P1: plays Be King Undisputed for 4
+T13 P1:   Be King Undisputed: effect
+T13 P1:     P0 picks Meilin Lee - Losing Control [banish_own]
+T13 P1: Meilin Lee - Losing Control is banished
+T13 P1: sings Be King Undisputed with Mulan - Elite Archer
+T13 P1:   Be King Undisputed: effect
+T13 P1:     P0 picks Max Goof - Chart Topper [banish_own]
+T13 P1: Max Goof - Chart Topper is banished
+T13 P1: plays Liquidator - Iced Over for 2
+T14 P0:   [principles] clocks me 26 / them 8 (rate 0 vs 2), initiative them (-0.75), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 11.4, Liquidator - Iced Over 1.3
+T14 P0: inks Prince Phillip - Vanquisher of Foes
+T14 P0: plays Don Karnage - Debonair Pirate for 6
+T14 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P1: plays Medallion Weights for 2
+T15 P1: quests with Mulan - Elite Archer (+2, now 2)
+T16 P0:   [principles] clocks me 6 / them 7 (rate 2 vs 2), initiative even (-0.07), posture race, safe questers 1/1, top threats: Mulan - Elite Archer 11.4, Liquidator - Iced Over 1.3
+T16 P0: quests with Don Karnage - Debonair Pirate (+2, now 7)
+T16 P0: plays Ursula - Vanessa for 2
+T16 P0: plays Akood et Emuti for 3
+T17 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Liquidator - Iced Over (+2 strength)
+T17 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P1: Liquidator - Iced Over challenges Don Karnage - Debonair Pirate: deals 6, takes 3
+T17 P1: Liquidator - Iced Over: Medallion Weights, draws a card
+T17 P1: Don Karnage - Debonair Pirate is banished
+T17 P1: Liquidator - Iced Over is banished
+T17 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T17 P1: quests with Mulan - Elite Archer (+2, now 4)
+T18 P0:   [principles] clocks me 9 / them 5 (rate 1 vs 3), initiative them (-0.31), posture flip, safe questers 1/1, top threats: Mulan - Elite Archer 11.4, Peter Pan's Shadow - Elusive Prankster 6.1
+T18 P0: plays Max Goof - Rebellious Teen for 3
+T18 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T18 P0:   pays 1 to return Malicious, Mean, and Scary
+T18 P0: plays Malicious, Mean, and Scary for 3
+T18 P0: sings To Wither a Flower with Ursula - Vanessa
+T18 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T19 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P1:     P1 picks Max Goof - Rebellious Teen (P0's) [damage]
+T19 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P1: Mulan - Elite Archer challenges Ursula - Vanessa: deals 2, takes 1
+T19 P1: Max Goof - Rebellious Teen is banished
+T19 P1: plays Pepita - Watchful Alebrije for 2
+T20 P0:   [principles] clocks me 9 / them 5 (rate 1 vs 3), initiative them (-0.33), posture defend, safe questers 0/1, top threats: Mulan - Elite Archer 11.4, Pepita - Watchful Alebrije 6.0
+T20 P0: plays Chernabog - Unnatural Force for 5
+T20 P0:     P0 picks Mulan - Elite Archer (P1's) [shuffle_away]
+T20 P0:   shuffles Mulan - Elite Archer into P1's deck
+T20 P0:     P1 picks Isis Vanderchill - Ice Queen of St. Canard [play_from_discard]
+T20 P0:   P1 plays Isis Vanderchill - Ice Queen of St. Canard from discard for free
+T20 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T20 P0:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T21 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T21 P1: Chernabog - Unnatural Force is banished
+T21 P1: Pepita - Watchful Alebrije is banished
+T21 P1: plays Luisa Madrigal - Pushing Through for 1
+T21 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 5)
+T22 P0:   [principles] clocks me 9 / them 6 (rate 1 vs 2), initiative them (-0.36), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Luisa Madrigal - Pushing Through 5.6
+T22 P0: plays Max Goof - Rebellious Teen for 3
+T22 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T22 P0:   pays 1 to return Malicious, Mean, and Scary
+T22 P0: plays Malicious, Mean, and Scary for 3
+T23 P1: plays Mulan - Elite Archer for 6
+T23 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T23 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 6)
+T23 P1: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T24 P0:   [principles] clocks me 5 / them 3 (rate 2 vs 4), initiative them (-0.32), posture defend, safe questers 0/2, top threats: Mulan - Elite Archer 7.4, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T24 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T24 P0:     P0 picks Mulan - Elite Archer (P1's) [bounce]
+T24 P0:     P0 picks Circle of Life [discard_own]
+T24 P0:   discards Circle of Life, returns Mulan - Elite Archer to hand
+T24 P0: Max Goof - Rebellious Teen challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T24 P0: Luisa Madrigal - Pushing Through is banished
+T25 P1: plays Mulan - Elite Archer for 6
+T25 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T25 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T25 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T25 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Max Goof - Rebellious Teen: deals 4, takes 2
+T25 P1: Max Goof - Rebellious Teen is banished
+T26 P0:   [principles] clocks me 3 / them 4 (rate 4 vs 3), initiative even (+0.05), posture race, safe questers 1/2, top threats: Mulan - Elite Archer 7.4, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T26 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P0: Milo Thatch - Getting His Hands Dirty challenges Isis Vanderchill - Ice Queen of St. Canard: deals 5, takes 4
+T26 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T27 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T27 P1:     P1 picks Ursula - Vanessa (P0's) [damage]
+T27 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T27 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T27 P1: Mulan - Elite Archer challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T27 P1: Ursula - Vanessa is banished
+T27 P1: Milo Thatch - Getting His Hands Dirty is banished
+T27 P1: plays Luisa Madrigal - Pushing Through for 1
+T27 P1: plays Liquidator - Iced Over for 2
+T28 P0:   [principles] clocks me 22 / them 4 (rate 0 vs 3), initiative them (-0.71), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 9.4, Luisa Madrigal - Pushing Through 4.6
+T28 P0: inks Prince Phillip - Vanquisher of Foes
+T28 P0: plays Angel - Siren Singer for 2
+T29 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T29 P1: moves Mulan - Elite Archer to Merlin's Shop and Smithy - Magical Market
+T29 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T29 P1: quests with Mulan - Elite Archer (+2, now 10)
+T29 P1: quests with Luisa Madrigal - Pushing Through (+1, now 11)
+T30 P0:   [principles] clocks me 9 / them 3 (rate 1 vs 3), initiative them (-0.35), posture defend, safe questers 0/1, top threats: Mulan - Elite Archer 7.4, Luisa Madrigal - Pushing Through 3.6
+T30 P0: plays Circle of Life for 8
+T30 P0:     P0 picks Don Karnage - Debonair Pirate [play_from_discard]
+T30 P0:   P0 plays Don Karnage - Debonair Pirate from discard for free
+T30 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T30 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T30 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T30 P0: Mulan - Elite Archer is banished
+T30 P0: Angel - Siren Singer challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T30 P0: Luisa Madrigal - Pushing Through is banished
+T31 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T31 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T31 P1: Liquidator - Iced Over challenges Angel - Siren Singer: deals 4, takes 2
+T31 P1: Angel - Siren Singer is banished
+T31 P1: Liquidator - Iced Over is banished
+T32 P0:   [principles] clocks me 5 / them 4 (rate 2 vs 2), initiative even (-0.03), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 9.8
+T32 P0: plays Don Karnage - Debonair Pirate for 6
+T32 P0: quests with Don Karnage - Debonair Pirate (+2, now 9)
+T32 P0: plays Aladdin - Doing His Part for 2
+T33 P1: inks Cheshire Cat - Inexplicable
+T33 P1: plays Hades - Looking for a Deal for 5
+T33 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T33 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T33 P1:   P0 puts Don Karnage - Debonair Pirate on the bottom of their deck
+T33 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 13)
+T33 P1: moves Demona - Scourge of the Wyvern Clan to Merlin's Shop and Smithy - Magical Market
+T33 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T34 P0:   [principles] clocks me 4 / them 2 (rate 3 vs 3), initiative even (-0.05), posture defend, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T34 P0: plays Chernabog - Unnatural Force for 5
+T34 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T34 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T34 P0:     P1 picks Mulan - Elite Archer [play_from_discard]
+T34 P0:   P1 plays Mulan - Elite Archer from discard for free
+T34 P0:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T34 P0: plays Tod - Clever Fox for 3
+T34 P0:     P0 picks Angel - Siren Singer [discard_own]
+T34 P0:   discards Angel - Siren Singer
+T34 P0: sings Malicious, Mean, and Scary with Don Karnage - Debonair Pirate
+T35 P1: plays Wasabi - Called into Battle for 5
+T35 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T35 P1:     P1 picks Aladdin - Doing His Part (P0's) [damage]
+T35 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T35 P1:   Wasabi - Called into Battle: TWIN BLADES
+T35 P1:     P1 picks Tod - Clever Fox (P0's) [damage]
+T35 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T35 P1:   Wasabi - Called into Battle: TWIN BLADES
+T35 P1:   Wasabi - Called into Battle: TWIN BLADES
+T35 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T35 P1:   Wasabi - Called into Battle: TWIN BLADES
+T35 P1: Mulan - Elite Archer challenges Don Karnage - Debonair Pirate: deals 2, takes 3
+T35 P1: Aladdin - Doing His Part is banished
+T35 P1: Tod - Clever Fox is banished
+T35 P1: moves Hades - Looking for a Deal to Merlin's Shop and Smithy - Magical Market
+T35 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T36 P0:   [principles] clocks me 3 / them 1 (rate 4 vs 5), initiative even (-0.07), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 3.6, Mulan - Elite Archer 3.4
+T36 P0: inks Ursula - Vanessa
+T36 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T36 P0:   Wasabi - Called into Battle: TWIN BLADES
+T36 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T36 P0:   Wasabi - Called into Battle: TWIN BLADES
+T36 P0: Don Karnage - Debonair Pirate challenges Mulan - Elite Archer: deals 3, takes 2
+T36 P0: Mulan - Elite Archer is banished
+T36 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T36 P0: Hades - Looking for a Deal is banished
+T36 P0: quests with Chernabog - Unnatural Force (+2, now 11)
+T37 P1:   Wasabi - Called into Battle: TWIN BLADES
+T37 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T37 P1:   Wasabi - Called into Battle: TWIN BLADES
+T37 P1:   Wasabi - Called into Battle: TWIN BLADES
+T37 P1: Wasabi - Called into Battle challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T37 P1: Don Karnage - Debonair Pirate is banished
+T37 P1: plays Mulan - Martial Arts Master for 4
+T37 P1:   Mulan - Martial Arts Master: Way of the Hero
+T37 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T37 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T37 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T37 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T38 P0:   [principles] clocks me 2 / them 1 (rate 5 vs 5), initiative even (+0.05), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 3.6, Mulan - Martial Arts Master 3.2
+T38 P0:   Wasabi - Called into Battle: TWIN BLADES
+T38 P0:   Wasabi - Called into Battle: TWIN BLADES
+T38 P0: Chernabog - Unnatural Force challenges Wasabi - Called into Battle: deals 5, takes 4
+T38 P0: Chernabog - Unnatural Force is banished
+T38 P0: Wasabi - Called into Battle is banished
+T38 P0: plays Malicious, Mean, and Scary for 3
+T38 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 14)
+T39 P1: Peter Pan's Shadow - Elusive Prankster challenges Prince Phillip - Vanquisher of Foes: deals 2, takes 6
+T39 P1: Prince Phillip - Vanquisher of Foes is banished
+T39 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T39 P1: quests with Mulan - Martial Arts Master (+2, now 17)
+T39 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T39 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T39 P1: plays Mulan - Elite Archer for 6
+T39 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T40 P0:   [principles] clocks me 11 / them 1 (rate 0 vs 4), initiative them (-0.68), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 3.4, Mulan - Martial Arts Master 3.2
+T40 P0: plays Strike a Good Match for 2
+T40 P0:     P0 picks Strike a Good Match [discard_own]
+T40 P0:   discards Strike a Good Match
+T40 P0: plays Max Goof - Rebellious Teen for 3
+T40 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T40 P0:   pays 1 to return Malicious, Mean, and Scary
+T40 P0: plays Malicious, Mean, and Scary for 3
+T41 P1: quests with Mulan - Martial Arts Master (+2, now 19)
+T41 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T41 P1:     P1 picks Mulan - Elite Archer [buff]
+T41 P1: quests with Mulan - Elite Archer (+2, now 21)
+T41 P1: GAME OVER: P1 wins

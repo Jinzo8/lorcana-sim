@@ -1,0 +1,125 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Hades - Looking for a Deal
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Prince Phillip - Vanquisher of Foes
+T3 P0: plays Strike a Good Match for 2
+T3 P0:     P0 picks Akood et Emuti [discard_own]
+T3 P0:   discards Akood et Emuti
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Ursula - Vanessa
+T5 P0: plays Meilin Lee - Losing Control for 3
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T6 P1: Pepita - Watchful Alebrije challenges Meilin Lee - Losing Control: deals 4, takes 2
+T6 P1: Meilin Lee - Losing Control is banished
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Milo Thatch - Getting His Hands Dirty
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Pepita - Watchful Alebrije
+T8 P1: plays Be King Undisputed for 4
+T8 P1:   Be King Undisputed: effect
+T8 P1:     P0 picks Ariel - Ethereal Voice [banish_own]
+T8 P1: Ariel - Ethereal Voice is banished
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T8 P1: quests with Pepita - Watchful Alebrije (+1, now 4)
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T9 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T9 P0: inks Max Goof - Rebellious Teen
+T9 P0: plays Malicious, Mean, and Scary for 3
+T9 P0: Pepita - Watchful Alebrije is banished
+T10 P1: inks Cheshire Cat - Inexplicable
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T11 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 4), initiative them (-0.81), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 7.6, Peter Pan's Shadow - Elusive Prankster 4.1
+T11 P0: inks Milo Thatch - Getting His Hands Dirty
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Wasabi - Called into Battle (P1's) [shuffle_away]
+T11 P0:   shuffles Wasabi - Called into Battle into P1's deck
+T11 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T11 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T12 P1: inks Mulan - Martial Arts Master
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T12 P1: Chernabog - Unnatural Force is banished
+T12 P1: Pepita - Watchful Alebrije is banished
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T13 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 4), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Peter Pan's Shadow - Elusive Prankster 4.1
+T13 P0: inks Max Goof - Rebellious Teen
+T13 P0: plays Malicious, Mean, and Scary for 3
+T13 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T13 P0: plays To Wither a Flower for 4
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T14 P1: inks Luisa Madrigal - Pushing Through
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T15 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 3), initiative them (-0.75), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Hades - Looking for a Deal 4.5
+T15 P0: plays Aladdin - Doing His Part for 2
+T15 P0: plays Akood et Emuti for 3
+T15 P0: plays Angel - Siren Singer for 0
+T16 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Aladdin - Doing His Part (P0's) [debuff]
+T16 P1: Hades - Looking for a Deal challenges Aladdin - Doing His Part: deals 3, takes 3
+T16 P1: Aladdin - Doing His Part is banished
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 13)
+T17 P0:   [principles] clocks me 13 / them 2 (rate 1 vs 5), initiative them (-0.58), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T17 P0: plays Max Goof - Rebellious Teen for 3
+T17 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T17 P0:   pays 1 to return Malicious, Mean, and Scary
+T17 P0: plays Malicious, Mean, and Scary for 3
+T17 P0: Hades - Looking for a Deal is banished
+T17 P0: Angel - Siren Singer challenges Demona - Scourge of the Wyvern Clan: deals 2, takes 5
+T17 P0: Angel - Siren Singer is banished
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T18 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T18 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 15)
+T19 P0:   [principles] clocks me 13 / them 2 (rate 1 vs 4), initiative them (-0.53), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Dumbo - Ninth Wonder of the Universe 3.3
+T19 P0: inks Angel - Siren Singer
+T19 P0: plays Meilin Lee - Losing Control for 3
+T19 P0:     P0 picks Circle of Life [look_take]
+T19 P0: plays Akood et Emuti for 3
+T20 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T20 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 18)
+T20 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T20 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1: plays Wasabi - Called into Battle for 5
+T21 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 6), initiative them (-0.44), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 3.9, Wasabi - Called into Battle 3.6
+T21 P0: inks Ariel - Ethereal Voice
+T21 P0: sings Malicious, Mean, and Scary with Max Goof - Rebellious Teen
+T21 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T21 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T21 P0: Dumbo - Ninth Wonder of the Universe is banished
+T21 P0: Demona - Scourge of the Wyvern Clan is banished
+T21 P0: Wasabi - Called into Battle is banished
+T21 P0: quests with Meilin Lee - Losing Control (+1, now 1)
+T22 P1: plays Vincenzo Santorini - On the Run for 4
+T22 P1: plays Cheshire Cat - Inexplicable for 3
+T23 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 3), initiative me (+0.22), posture defend, safe questers 1/3, top threats: Vincenzo Santorini - On the Run 3.5, Cheshire Cat - Inexplicable 2.2
+T23 P0: plays Circle of Life for 8
+T23 P0:     P0 picks Ariel - Ethereal Voice [play_from_discard]
+T23 P0:   P0 plays Ariel - Ethereal Voice from discard for free
+T23 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 4)
+T23 P0: quests with Meilin Lee - Losing Control (+1, now 5)
+T23 P0: quests with Max Goof - Rebellious Teen (+1, now 6)
+T24 P1: quests with Vincenzo Santorini - On the Run (+2, now 21)
+T24 P1: GAME OVER: P1 wins

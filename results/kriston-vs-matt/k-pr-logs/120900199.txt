@@ -1,0 +1,146 @@
+T0 P1: P1 mulligans 4
+T0 P0: P0 mulligans 2
+T1 P1: inks Demona - Imperious Spellcaster
+T1 P1: plays Rafiki - Mystical Fighter for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Rafiki - Mystical Fighter 5.6
+T2 P0: inks Dale - Ready for His Shot
+T2 P0: plays Mickey Mouse - Best in Town for 1
+T3 P1: inks Demona - Scourge of the Wyvern Clan
+T4 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.26), posture race, safe questers 1/1, top threats: Rafiki - Mystical Fighter 5.6
+T4 P0: inks Pocahontas - Guiding the Tribe
+T4 P0: plays Pocahontas - Guiding the Tribe for 2
+T4 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P0:     P0 picks Aurora - Holding Court [play_free]
+T4 P0:   P0 plays Aurora - Holding Court for free
+T4 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P1: inks Jafar - Royal Vizier
+T5 P1: plays Demona - Imperious Spellcaster for 3
+T5 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [discard_own]
+T5 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T5 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T5 P1: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T5 P1: Mickey Mouse - Best in Town is banished
+T6 P0:   [principles] clocks me 7 / them 8 (rate 2 vs 2), initiative even (-0.05), posture race, safe questers 0/2, top threats: Demona - Imperious Spellcaster 6.4, Rafiki - Mystical Fighter 5.6
+T6 P0: inks Dale - Ready for His Shot
+T6 P0: plays Mickey Mouse - Expedition Leader for 4
+T7 P1: inks Cheshire Cat - Inexplicable
+T7 P1: plays Shere Khan - Khan Industries CEO for 4
+T7 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T8 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative even (-0.01), posture race, safe questers 0/3, top threats: Shere Khan - Khan Industries CEO 5.5, Demona - Imperious Spellcaster 5.4
+T8 P0: inks Lionheart - Incumbent Mayor
+T8 P0: plays Pluto - Friendly Pooch for 1
+T8 P0: plays Mike Wazowski - Heroic Climber for 2
+T8 P0:   P0 takes revealed Pocahontas - Guiding the Tribe
+T8 P0:   P1 takes revealed Pepita - Watchful Alebrije
+T8 P0: quests with Mickey Mouse - Expedition Leader (+2, now 4)
+T8 P0: quests with Aurora - Holding Court (+1, now 5)
+T8 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff_strength]
+T8 P0:   Shere Khan - Khan Industries CEO gets -2 strength
+T8 P0:   Aurora - Holding Court: ROYAL WELCOME
+T8 P0: plays Pocahontas - Guiding the Tribe for 1
+T8 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T8 P0: quests with Pocahontas - Guiding the Tribe (+1, now 6)
+T8 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff_strength]
+T8 P0:   Shere Khan - Khan Industries CEO gets -2 strength
+T9 P1: inks Pepita - Watchful Alebrije
+T9 P1: plays Shere Khan - Khan Industries CEO for 4
+T9 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T9 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P1: Rafiki - Mystical Fighter challenges Aurora - Holding Court: deals 3, takes 1
+T9 P1: Aurora - Holding Court is banished
+T9 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P1: plays Sven - Leaping Reindeer for 4
+T9 P1: Sven - Leaping Reindeer challenges Mickey Mouse - Expedition Leader: deals 5, takes 2
+T9 P1: Mickey Mouse - Expedition Leader is banished
+T9 P1: sings Strength of a Raging Fire with Shere Khan - Khan Industries CEO
+T9 P1:     P1 picks Pocahontas - Guiding the Tribe (P0's) [damage]
+T9 P1: Pocahontas - Guiding the Tribe is banished
+T10 P0:   [principles] clocks me 4 / them 4 (rate 3 vs 5), initiative them (-0.30), posture race, safe questers 0/3, top threats: Shere Khan - Khan Industries CEO 5.5, Shere Khan - Khan Industries CEO 5.5
+T10 P0: plays Elinor - Renowned Diplomat for 4
+T10 P0: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T10 P0: Rafiki - Mystical Fighter is banished
+T10 P0: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T10 P0:   P0 takes revealed Grandmother Willow - Ancient Advisor
+T10 P0: quests with Pluto - Friendly Pooch (+1, now 8)
+T10 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P0:     P0 picks Demona - Imperious Spellcaster (P1's) [debuff]
+T11 P1: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T11 P1: Mike Wazowski - Heroic Climber is banished
+T11 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P1: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T11 P1: Pluto - Friendly Pooch is banished
+T11 P1: Sven - Leaping Reindeer challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T11 P1: Pocahontas - Guiding the Tribe is banished
+T11 P1: Sven - Leaping Reindeer is banished
+T11 P1: plays Junior Woodchuck Guidebook for 2
+T11 P1: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T11 P1: Junior Woodchuck Guidebook is banished
+T11 P1:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T11 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T11 P1: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T12 P0:   [principles] clocks me 7 / them 5 (rate 1 vs 4), initiative them (-0.52), posture defend, safe questers 0/1, top threats: Shere Khan - Khan Industries CEO 6.5, Shere Khan - Khan Industries CEO 6.5
+T12 P0: inks Thomas - Wide-Eyed Recruit
+T12 P0: plays Grandmother Willow - Ancient Advisor for 2
+T12 P0: plays Mickey Mouse - Expedition Leader for 3
+T12 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P1: plays Mrs. Incredible - Super Stretchy for 5
+T13 P1: quests with Shere Khan - Khan Industries CEO (+1, now 2)
+T13 P1: quests with Demona - Imperious Spellcaster (+1, now 3)
+T13 P1: quests with Shere Khan - Khan Industries CEO (+1, now 4)
+T13 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 5)
+T14 P0:   [principles] clocks me 3 / them 3 (rate 4 vs 5), initiative them (-0.30), posture race, safe questers 0/3, top threats: Mrs. Incredible - Super Stretchy 4.8, Shere Khan - Khan Industries CEO 4.5
+T14 P0: plays Grandmother Willow - Ancient Advisor for 1
+T14 P0: plays Elinor - Renowned Diplomat for 3
+T14 P0: quests with Mickey Mouse - Expedition Leader (+2, now 11)
+T14 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T15 P1:     P1 chooses mode 2
+T15 P1: Dumbo - Ninth Wonder of the Universe challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T15 P1: Mickey Mouse - Expedition Leader is banished
+T15 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P1: plays Angel - Experiment 624 for 4
+T15 P1: quests with Demona - Imperious Spellcaster (+1, now 6)
+T15 P1: quests with Shere Khan - Khan Industries CEO (+1, now 7)
+T15 P1: quests with Shere Khan - Khan Industries CEO (+1, now 8)
+T15 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 10)
+T15 P1:     P1 picks Can't Hold It Back Anymore [discard_own]
+T15 P1: Angel - Experiment 624: GOOD AIM, discards Can't Hold It Back Anymore
+T15 P1:     P1 picks Grandmother Willow - Ancient Advisor (P0's) [damage]
+T15 P1: Grandmother Willow - Ancient Advisor is banished
+T16 P0:   [principles] clocks me 3 / them 2 (rate 3 vs 6), initiative them (-0.35), posture defend, safe questers 0/3, top threats: Mrs. Incredible - Super Stretchy 3.8, Shere Khan - Khan Industries CEO 3.5
+T16 P0: plays Mickey Mouse - Best in Town for 0
+T16 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T16 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T17 P1:     P1 chooses mode 2
+T17 P1: quests with Demona - Imperious Spellcaster (+1, now 11)
+T17 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 13)
+T17 P1: quests with Shere Khan - Khan Industries CEO (+1, now 14)
+T17 P1: quests with Shere Khan - Khan Industries CEO (+1, now 15)
+T17 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 16)
+T17 P1: quests with Angel - Experiment 624 (+1, now 17)
+T17 P1: plays Luisa Madrigal - Pushing Through for 1
+T18 P0:   [principles] clocks me 2 / them 1 (rate 5 vs 7), initiative them (-0.27), posture defend, safe questers 0/4, top threats: Mrs. Incredible - Super Stretchy 2.8, Shere Khan - Khan Industries CEO 2.5
+T18 P0: quests with Mickey Mouse - Best in Town (+2, now 13)
+T18 P0: plays Ursula - Deceiver for 1
+T18 P0:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T18 P0: quests with Grandmother Willow - Ancient Advisor (+1, now 14)
+T18 P0: quests with Elinor - Renowned Diplomat (+1, now 15)
+T18 P0: Elinor - Renowned Diplomat challenges Shere Khan - Khan Industries CEO: deals 3, takes 4
+T18 P0: Elinor - Renowned Diplomat is banished
+T18 P0: Shere Khan - Khan Industries CEO is banished
+T18 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T18 P0:     P0 picks Mrs. Incredible - Super Stretchy (P1's) [debuff]
+T19 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T19 P1:     P1 chooses mode 2
+T19 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 19)
+T19 P1: quests with Demona - Imperious Spellcaster (+1, now 20)
+T19 P1: GAME OVER: P1 wins

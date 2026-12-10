@@ -1,0 +1,106 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Pocahontas - Peacekeeper
+T1 P0: plays Mickey Mouse - Best in Town for 1
+T2 P1: inks Hades - Looking for a Deal
+T3 P0:   [principles] clocks me 8 / them 34 (rate 2 vs 0), initiative me (+0.89), posture race, safe questers 1/1, top threats: none
+T3 P0: inks Lionheart - Incumbent Mayor
+T3 P0: plays Pocahontas - Guiding the Tribe for 2
+T3 P0:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P0:     P0 picks Thomas - Wide-Eyed Recruit [play_free]
+T3 P0:   P0 plays Thomas - Wide-Eyed Recruit for free
+T3 P0: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P1: inks Pepita - Watchful Alebrije
+T4 P1: plays Benja - Guardian of the Dragon Gem for 3
+T4 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T5 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative me (+0.38), posture race, safe questers 3/3, top threats: Benja - Guardian of the Dragon Gem 9.1
+T5 P0: plays Nani - Stage Manager for 3
+T5 P0:     P0 picks Pocahontas - Guiding the Tribe [look_take]
+T5 P0: inks Pocahontas - Guiding the Tribe
+T5 P0: quests with Mickey Mouse - Best in Town (+2, now 4)
+T5 P0: quests with Pocahontas - Guiding the Tribe (+1, now 5)
+T5 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 6)
+T6 P1: inks Jafar - Royal Vizier
+T6 P1: plays Shere Khan - Khan Industries CEO for 4
+T6 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T6 P1:     P1 picks Benja - Guardian of the Dragon Gem [buff]
+T7 P0:   [principles] clocks me 3 / them 6 (rate 5 vs 3), initiative me (+0.24), posture race, safe questers 0/4, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T7 P0: plays Elinor - Renowned Diplomat for 4
+T7 P0: inks Lionheart - Incumbent Mayor
+T7 P0: plays Pluto - Friendly Pooch for 1
+T7 P0: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T7 P0: quests with Mickey Mouse - Best in Town (+2, now 9)
+T7 P0: quests with Nani - Stage Manager (+1, now 10)
+T7 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 11)
+T7 P0:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0:     P0 picks Benja - Guardian of the Dragon Gem (P1's) [debuff]
+T8 P1: inks Strength of a Raging Fire
+T8 P1: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T8 P1: Mickey Mouse - Best in Town is banished
+T8 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: plays Demona - Imperious Spellcaster for 3
+T8 P1: plays Jafar - Royal Vizier for 2
+T8 P1:     P1 picks Can't Hold It Back Anymore [discard_own]
+T8 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T8 P1: Demona - Imperious Spellcaster challenges Pocahontas - Guiding the Tribe: deals 4, takes 2
+T8 P1: Pocahontas - Guiding the Tribe is banished
+T8 P1: sings Strength of a Raging Fire with Benja - Guardian of the Dragon Gem
+T8 P1:     P1 picks Elinor - Renowned Diplomat (P0's) [damage]
+T8 P1: Elinor - Renowned Diplomat is banished
+T9 P0:   [principles] clocks me 3 / them 4 (rate 3 vs 5), initiative them (-0.23), posture race, safe questers 0/3, top threats: Benja - Guardian of the Dragon Gem 7.1, Shere Khan - Khan Industries CEO 4.5
+T9 P0: inks Dale - Ready for His Shot
+T9 P0: Nani - Stage Manager challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T9 P0: Benja - Guardian of the Dragon Gem is banished
+T9 P0: plays Mike Wazowski - Heroic Climber for 2
+T9 P0:   P0 takes revealed Aurora - Holding Court
+T9 P0:   P1 takes revealed Shere Khan - Khan Industries CEO
+T9 P0: plays Aurora - Holding Court for 1
+T9 P0: plays Mike Wazowski - Heroic Climber for 2
+T9 P0:   P0 takes revealed Lionheart - Incumbent Mayor
+T9 P0:   P1 takes revealed Demona - Scourge of the Wyvern Clan
+T9 P0: quests with Pluto - Friendly Pooch (+1, now 13)
+T9 P0: quests with Thomas - Wide-Eyed Recruit (+1, now 14)
+T10 P1: inks Hades - Looking for a Deal
+T10 P1: Shere Khan - Khan Industries CEO challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T10 P1: Thomas - Wide-Eyed Recruit is banished
+T10 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P1: Jafar - Royal Vizier challenges Aurora - Holding Court: deals 3, takes 1
+T10 P1: Aurora - Holding Court is banished
+T10 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [discard_own]
+T10 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T10 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T10 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T10 P1: Demona - Scourge of the Wyvern Clan challenges Nani - Stage Manager: deals 5, takes 3
+T10 P1: Nani - Stage Manager is banished
+T11 P0:   [principles] clocks me 2 / them 4 (rate 3 vs 5), initiative them (-0.31), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 5.8, Shere Khan - Khan Industries CEO 3.5
+T11 P0: inks Pocahontas - Guiding the Tribe
+T11 P0: plays Pluto - Friendly Pooch for 1
+T11 P0: plays Lionheart - Incumbent Mayor for 6
+T11 P0:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T11 P0:     P0 picks Mike Wazowski - Heroic Climber [buff]
+T11 P0:     P0 picks Mike Wazowski - Heroic Climber [buff]
+T11 P0: quests with Mike Wazowski - Heroic Climber (+2, now 16)
+T11 P0:   P0 takes revealed Mike Wazowski - Heroic Climber
+T11 P0:   P1 takes revealed Dumbo - Ninth Wonder of the Universe
+T11 P0: quests with Mike Wazowski - Heroic Climber (+2, now 18)
+T11 P0:   P0 takes revealed Mickey Mouse - Amber Champion
+T11 P0:   P1 takes revealed Shere Khan - Khan Industries CEO
+T11 P0: quests with Pluto - Friendly Pooch (+1, now 19)
+T12 P1: inks Benja - Guardian of the Dragon Gem
+T12 P1: plays Shere Khan - Khan Industries CEO for 4
+T12 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T12 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T12 P1: plays Cheshire Cat - Inexplicable for 3
+T12 P1:     P1 picks Shere Khan - Khan Industries CEO [discard_own]
+T12 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T12 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T12 P1: quests with Jafar - Royal Vizier (+1, now 1)
+T13 P0:   [principles] clocks me 1 / them 3 (rate 6 vs 7), initiative them (-0.16), posture race, safe questers 1/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Shere Khan - Khan Industries CEO 2.5
+T13 P0: quests with Lionheart - Incumbent Mayor (+2, now 21)
+T13 P0: GAME OVER: P0 wins

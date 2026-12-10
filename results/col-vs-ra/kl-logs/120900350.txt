@@ -1,0 +1,161 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Meilin Lee - Losing Control
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Strike a Good Match
+T4 P1: inks Liquidator - Iced Over
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 12 (rate 0 vs 1), initiative them (-0.71), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Angel - Siren Singer
+T5 P0: plays Akood et Emuti for 3
+T6 P1: inks Hades - Looking for a Deal
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 34 / them 7 (rate 0 vs 2), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Cheshire Cat - Inexplicable 6.2, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Malicious, Mean, and Scary
+T7 P0: plays Akood et Emuti for 3
+T7 P0: plays Meilin Lee - Losing Control for 1
+T7 P0:     P0 picks Circle of Life [look_take]
+T8 P1: inks Pepita - Watchful Alebrije
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T8 P1: Cheshire Cat - Inexplicable challenges Meilin Lee - Losing Control: deals 3, takes 2
+T8 P1: Meilin Lee - Losing Control is banished
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T9 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Tod - Clever Fox
+T9 P0: plays To Wither a Flower for 4
+T9 P0: Cheshire Cat - Inexplicable is banished
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T10 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 5)
+T11 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Hades - Looking for a Deal 6.5
+T11 P0: inks Max Goof - Karaoke Star
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T12 P1: inks Pepita - Watchful Alebrije
+T12 P1: quests with Hades - Looking for a Deal (+1, now 6)
+T12 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 7)
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T13 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 3), initiative them (-0.20), posture flip, safe questers 1/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Hades - Looking for a Deal 5.5
+T13 P0: inks Ursula - Vanessa
+T13 P0: Don Karnage - Debonair Pirate challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T13 P0: plays Max Goof - Chart Topper for 6
+T14 P1: inks Demona - Scourge of the Wyvern Clan
+T14 P1: plays Wasabi - Called into Battle for 5
+T15 P0:   [principles] clocks me 5 / them 3 (rate 4 vs 4), initiative even (-0.06), posture flip, safe questers 2/2, top threats: Wasabi - Called into Battle 7.6, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T15 P0: inks Malicious, Mean, and Scary
+T15 P0: quests with Don Karnage - Debonair Pirate (+2, now 2)
+T15 P0: quests with Max Goof - Chart Topper (+2, now 4)
+T15 P0:     P0 picks To Wither a Flower [song_from_discard]
+T15 P0:   plays To Wither a Flower from discard for free
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0:   Wasabi - Called into Battle: TWIN BLADES
+T15 P0: plays Circle of Life for 8
+T15 P0:     P0 picks Meilin Lee - Losing Control [play_from_discard]
+T15 P0:   P0 plays Meilin Lee - Losing Control from discard for free
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T16 P1: plays Cheshire Cat - Inexplicable for 3
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1: Hades - Looking for a Deal challenges Meilin Lee - Losing Control: deals 3, takes 2
+T16 P1: Meilin Lee - Losing Control is banished
+T16 P1: Hades - Looking for a Deal is banished
+T16 P1: quests with Wasabi - Called into Battle (+2, now 10)
+T17 P0:   [principles] clocks me 4 / them 2 (rate 4 vs 5), initiative even (-0.12), posture flip, safe questers 2/2, top threats: Wasabi - Called into Battle 5.6, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T17 P0: inks Max Goof - Rebellious Teen
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T17 P0: quests with Max Goof - Chart Topper (+2, now 6)
+T17 P0:     P0 picks Akood et Emuti [song_from_discard]
+T17 P0:   plays Akood et Emuti from discard for free
+T17 P0: quests with Don Karnage - Debonair Pirate (+2, now 8)
+T18 P1: plays Be King Undisputed for 4
+T18 P1:   Be King Undisputed: effect
+T18 P1:     P0 picks Don Karnage - Debonair Pirate [banish_own]
+T18 P1: Don Karnage - Debonair Pirate is banished
+T18 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T18 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T18 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1: Wasabi - Called into Battle challenges Max Goof - Chart Topper: deals 4, takes 4
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1: Peter Pan's Shadow - Elusive Prankster challenges Prince Phillip - Vanquisher of Foes: deals 2, takes 6
+T18 P1: Prince Phillip - Vanquisher of Foes is banished
+T18 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1: Cheshire Cat - Inexplicable challenges Max Goof - Chart Topper: deals 3, takes 4
+T18 P1: Max Goof - Chart Topper is banished
+T18 P1: Cheshire Cat - Inexplicable is banished
+T19 P0:   [principles] clocks me 21 / them 3 (rate 0 vs 3), initiative them (-0.61), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 7.6, Peter Pan's Shadow - Elusive Prankster 4.1
+T19 P0: plays Malicious, Mean, and Scary for 3
+T19 P0: Wasabi - Called into Battle is banished
+T19 P0: plays To Wither a Flower for 4
+T19 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T20 P1: plays Luisa Madrigal - Confident Climber for 5
+T21 P0:   [principles] clocks me 21 / them 7 (rate 0 vs 1), initiative them (-0.55), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Confident Climber 6.9
+T21 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T22 P1: plays Jebidiah Farnsworth - Cookie for 2
+T22 P1: quests with Luisa Madrigal - Confident Climber (+1, now 11)
+T23 P0:   [principles] clocks me 4 / them 6 (rate 3 vs 1), initiative even (+0.02), posture race, safe questers 1/1, top threats: Luisa Madrigal - Confident Climber 5.9, Jebidiah Farnsworth - Cookie 1.1
+T23 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 11)
+T23 P0: plays Max Goof - Rebellious Teen for 3
+T23 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T23 P0:   pays 1 to return Malicious, Mean, and Scary
+T24 P1: plays Vincenzo Santorini - On the Run for 4
+T24 P1: quests with Luisa Madrigal - Confident Climber (+1, now 12)
+T24 P1: Jebidiah Farnsworth - Cookie challenges Prince Phillip - Vanquisher of Foes: deals 3, takes 6
+T24 P1: Jebidiah Farnsworth - Cookie is banished
+T25 P0:   [principles] clocks me 2 / them 3 (rate 4 vs 3), initiative even (+0.00), posture race, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 5.5, Luisa Madrigal - Confident Climber 3.9
+T25 P0: plays Angel - Siren Singer for 2
+T25 P0: plays Malicious, Mean, and Scary for 3
+T25 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 14)
+T25 P0: quests with Max Goof - Rebellious Teen (+1, now 15)
+T25 P0: plays Akood et Emuti for 3
+T26 P1: Luisa Madrigal - Confident Climber challenges Max Goof - Rebellious Teen: deals 6, takes 2
+T26 P1: Max Goof - Rebellious Teen is banished
+T26 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T26 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T26 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T26 P1: Prince Phillip - Vanquisher of Foes is banished
+T26 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T26 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T26 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T26 P1: Vincenzo Santorini - On the Run challenges Angel - Siren Singer: deals 4, takes 2
+T26 P1: Angel - Siren Singer is banished
+T26 P1: Vincenzo Santorini - On the Run is banished
+T27 P0:   [principles] clocks me 9 / them 4 (rate 0 vs 2), initiative them (-0.70), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Confident Climber 5.9, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T27 P0: plays Chernabog - Unnatural Force for 5
+T28 P1: plays Mulan - Martial Arts Master for 4
+T28 P1:   Mulan - Martial Arts Master: Way of the Hero
+T28 P1:     P1 picks Luisa Madrigal - Confident Climber [buff]
+T28 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 13)
+T28 P1: quests with Luisa Madrigal - Confident Climber (+1, now 14)
+T29 P0:   [principles] clocks me 2 / them 2 (rate 2 vs 4), initiative them (-0.33), posture race, safe questers 0/1, top threats: Mulan - Martial Arts Master 5.2, Luisa Madrigal - Confident Climber 3.9
+T29 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T29 P0: quests with Chernabog - Unnatural Force (+2, now 17)
+T30 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T30 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T30 P1: quests with Mulan - Martial Arts Master (+2, now 16)
+T30 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T30 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T30 P1: Demona - Scourge of the Wyvern Clan challenges Chernabog - Unnatural Force: deals 5, takes 5
+T30 P1: Chernabog - Unnatural Force is banished
+T30 P1: quests with Luisa Madrigal - Confident Climber (+1, now 17)
+T30 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 18)
+T31 P0:   [principles] clocks me 1 / them 1 (rate 3 vs 6), initiative them (-0.33), posture race, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Mulan - Martial Arts Master 3.2
+T31 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 20)
+T31 P0: GAME OVER: P0 wins

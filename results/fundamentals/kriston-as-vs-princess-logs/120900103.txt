@@ -1,0 +1,146 @@
+T0 P1: P1 mulligans 2
+T0 P0: P0 mulligans 0
+T1 P1: inks Dale - Ready for His Shot
+T1 P1: plays Pluto - Friendly Pooch for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Pluto - Friendly Pooch 5.6
+T2 P0: inks Toulouse - Rough and Tumble
+T2 P0: plays Luisa Madrigal - Pushing Through for 1
+T3 P1: inks Thomas - Wide-Eyed Recruit
+T3 P1: plays Mike Wazowski - Heroic Climber for 2
+T3 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T3 P1:   P0 takes revealed Hades - Looking for a Deal
+T4 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.33), posture flip, safe questers 1/1, top threats: Mike Wazowski - Heroic Climber 5.7, Pluto - Friendly Pooch 5.6
+T4 P0: inks Hades - Looking for a Deal
+T4 P0: plays Pepita - Watchful Alebrije for 2
+T5 P1: inks Pocahontas - Guiding the Tribe
+T5 P1: plays Grandmother Willow - Ancient Advisor for 2
+T5 P1: plays Mike Wazowski - Heroic Climber for 1
+T5 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T5 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T6 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 4), initiative them (-0.27), posture flip, safe questers 2/2, top threats: Grandmother Willow - Ancient Advisor 5.9, Mike Wazowski - Heroic Climber 5.7
+T6 P0: inks Jafar - Royal Vizier
+T6 P0: plays Demona - Imperious Spellcaster for 3
+T7 P1: inks Nani - Stage Manager
+T7 P1: plays Grandmother Willow - Ancient Advisor for 1
+T7 P1: quests with Pluto - Friendly Pooch (+1, now 1)
+T7 P1: plays Elinor - Renowned Diplomat for 3
+T7 P1: quests with Mike Wazowski - Heroic Climber (+1, now 2)
+T7 P1:   P1 takes revealed Aladdin - Doing His Part
+T7 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T7 P1:   P1 takes revealed Pluto - Friendly Pooch
+T7 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T8 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 6), initiative them (-0.26), posture defend, safe questers 0/3, top threats: Elinor - Renowned Diplomat 4.3, Grandmother Willow - Ancient Advisor 3.9
+T8 P0: inks Benja - Guardian of the Dragon Gem
+T8 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T8 P0: Mike Wazowski - Heroic Climber is banished
+T8 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T8 P0: Mike Wazowski - Heroic Climber is banished
+T8 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T8 P0: Pluto - Friendly Pooch is banished
+T8 P0: plays Cheshire Cat - Inexplicable for 3
+T8 P0: plays Rafiki - Mystical Fighter for 1
+T9 P1: inks Pocahontas - Guiding the Tribe
+T9 P1: plays Pluto - Friendly Pooch for 0
+T9 P1: plays Mickey Mouse - Best in Town for 1
+T9 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T9 P1: plays Elinor - Renowned Diplomat for 4
+T9 P1: Elinor - Renowned Diplomat challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T9 P1: Pepita - Watchful Alebrije is banished
+T9 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T10 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 7), initiative them (-0.22), posture defend, safe questers 0/4, top threats: Mickey Mouse - Best in Town 4.6, Elinor - Renowned Diplomat 3.3
+T10 P0: inks Pepita - Watchful Alebrije
+T10 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T10 P0: Grandmother Willow - Ancient Advisor is banished
+T10 P0: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T10 P0: Grandmother Willow - Ancient Advisor is banished
+T10 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T10 P0: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T10 P0: Rafiki - Mystical Fighter is banished
+T10 P0: Elinor - Renowned Diplomat is banished
+T10 P0: plays Can't Hold It Back Anymore for 4
+T10 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T10 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T10 P0: Elinor - Renowned Diplomat is banished
+T11 P1: inks Aladdin - Doing His Part
+T11 P1: plays Aurora - Holding Court for 1
+T11 P1: plays Mickey Mouse - Best in Town for 1
+T11 P1: plays Elinor - Renowned Diplomat for 4
+T11 P1: quests with Mickey Mouse - Best in Town (+2, now 10)
+T11 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 7), initiative them (-0.18), posture defend, safe questers 1/3, top threats: Mickey Mouse - Best in Town 4.6, Mickey Mouse - Best in Town 4.6
+T12 P0: inks Dumbo - Ninth Wonder of the Universe
+T12 P0: Cheshire Cat - Inexplicable challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T12 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T12 P0: Mickey Mouse - Best in Town is banished
+T12 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P0:     P0 picks Toulouse - Rough and Tumble [discard_own]
+T12 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T12 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T12 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T12 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T12 P0: Mickey Mouse - Best in Town is banished
+T13 P1: inks Nani - Stage Manager
+T13 P1: quests with Aurora - Holding Court (+1, now 11)
+T13 P1:   Aurora - Holding Court: ROYAL WELCOME
+T13 P1: plays Pocahontas - Peacekeeper for 4
+T13 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T13 P1: quests with Pluto - Friendly Pooch (+1, now 12)
+T13 P1: plays Nani - Stage Manager for 3
+T13 P1:     P1 picks Aladdin - Doing His Part [look_take]
+T13 P1: Elinor - Renowned Diplomat challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T13 P1: Luisa Madrigal - Pushing Through is banished
+T13 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T14 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 6), initiative even (-0.10), posture defend, safe questers 2/3, top threats: Pocahontas - Peacekeeper 5.5, Elinor - Renowned Diplomat 3.3
+T14 P0: Demona - Imperious Spellcaster challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T14 P0: Demona - Imperious Spellcaster is banished
+T14 P0: Elinor - Renowned Diplomat is banished
+T14 P0: plays Benja - Guardian of the Dragon Gem for 3
+T14 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T14 P0: Demona - Scourge of the Wyvern Clan challenges Aurora - Holding Court: deals 5, takes 1
+T14 P0: Aurora - Holding Court is banished
+T14 P0: Cheshire Cat - Inexplicable challenges Pluto - Friendly Pooch: deals 3, takes 0
+T14 P0: Pluto - Friendly Pooch is banished
+T14 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T15 P1: inks Aladdin - Doing His Part
+T15 P1: plays Pocahontas - Guiding the Tribe for 2
+T15 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T15 P1: plays Ursula - Deceiver for 2
+T15 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T15 P1: plays Ursula - Deceiver for 2
+T15 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T15 P1: quests with Pocahontas - Peacekeeper (+2, now 15)
+T15 P1: quests with Nani - Stage Manager (+1, now 16)
+T16 P0:   [principles] clocks me 4 / them 1 (rate 6 vs 6), initiative even (-0.02), posture defend, safe questers 3/4, top threats: Pocahontas - Peacekeeper 3.5, Nani - Stage Manager 2.2
+T16 P0: Cheshire Cat - Inexplicable challenges Pocahontas - Peacekeeper: deals 3, takes 3
+T16 P0: Dumbo - Ninth Wonder of the Universe challenges Pocahontas - Peacekeeper: deals 3, takes 3
+T16 P0: Dumbo - Ninth Wonder of the Universe is banished
+T16 P0: Pocahontas - Peacekeeper is banished
+T16 P0: plays Strength of a Raging Fire for 3
+T16 P0:     P0 picks Nani - Stage Manager (P1's) [damage]
+T16 P0: Nani - Stage Manager is banished
+T16 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 2)
+T16 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T17 P1: quests with Ursula - Deceiver (+1, now 17)
+T17 P1: quests with Pocahontas - Guiding the Tribe (+1, now 18)
+T17 P1: plays Pluto - Friendly Pooch for 1
+T17 P1: quests with Ursula - Deceiver (+1, now 19)
+T18 P0:   [principles] clocks me 3 / them 1 (rate 5 vs 4), initiative even (+0.07), posture defend, safe questers 2/3, top threats: Pocahontas - Guiding the Tribe 2.0, Ursula - Deceiver 1.8
+T18 P0: Demona - Scourge of the Wyvern Clan challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T18 P0: Pocahontas - Guiding the Tribe is banished
+T18 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 6)
+T18 P0: plays Angel - Experiment 624 for 4
+T18 P0: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T18 P0:     P0 picks Dumbo - Ninth Wonder of the Universe [discard_own]
+T18 P0: Angel - Experiment 624: GOOD AIM, discards Dumbo - Ninth Wonder of the Universe
+T18 P0:     P0 picks Pluto - Friendly Pooch (P1's) [damage]
+T18 P0: Pluto - Friendly Pooch is banished
+T19 P1: quests with Ursula - Deceiver (+1, now 20)
+T19 P1: GAME OVER: P1 wins

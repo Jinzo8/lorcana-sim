@@ -1,0 +1,4 @@
+200 shared seeds: baseline 96 wins (48.0%), new 92 (46.0%), diff -2.0 +/- 6.2
+flips: new won where baseline lost 18 | new lost where baseline won 22
+ Am/St first: baseline 67/100, new 62/100
+ Am/St second: baseline 29/100, new 30/100

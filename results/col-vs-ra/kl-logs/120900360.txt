@@ -1,0 +1,160 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Lenny - Toy Binoculars
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Strike a Good Match for 2
+T3 P0:     P0 picks Akood et Emuti [discard_own]
+T3 P0:   discards Akood et Emuti
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Liquidator - Iced Over for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 12 (rate 0 vs 1), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6, Liquidator - Iced Over 1.3
+T5 P0: inks Ursula - Vanessa
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Meilin Lee - Losing Control [look_take]
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T6 P1: Liquidator - Iced Over challenges Meilin Lee - Losing Control: deals 4, takes 2
+T6 P1: Meilin Lee - Losing Control is banished
+T6 P1: Liquidator - Iced Over is banished
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 34 / them 7 (rate 0 vs 2), initiative them (-0.79), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Max Goof - Rebellious Teen
+T7 P0: plays Meilin Lee - Losing Control for 3
+T7 P0:     P0 picks Circle of Life [look_take]
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T9 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.44), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Ursula - Vanessa
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [shuffle_away]
+T9 P0:   shuffles Isis Vanderchill - Ice Queen of St. Canard into P1's deck
+T9 P0:     P1 picks Liquidator - Iced Over [play_from_discard]
+T9 P0:   P1 plays Liquidator - Iced Over from discard for free
+T10 P1: inks Liquidator - Iced Over
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 5)
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T11 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 3), initiative them (-0.50), posture defend, safe questers 0/1, top threats: Hades - Looking for a Deal 5.5, Peter Pan's Shadow - Elusive Prankster 5.1
+T11 P0: inks Tod - Clever Fox
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: inks Mulan - Martial Arts Master
+T12 P1: plays Wasabi - Called into Battle for 5
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T12 P1: quests with Hades - Looking for a Deal (+1, now 8)
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 9)
+T13 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 5), initiative them (-0.29), posture defend, safe questers 1/2, top threats: Wasabi - Called into Battle 5.6, Hades - Looking for a Deal 3.5
+T13 P0: inks Max Goof - Chart Topper
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T13 P0:     P0 picks Akood et Emuti [discard_own]
+T13 P0:   discards Akood et Emuti, returns Wasabi - Called into Battle to hand
+T13 P0: Max Goof - Chart Topper challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T14 P1: plays Mulan - Elite Archer for 6
+T14 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 11)
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T14 P1: Liquidator - Iced Over challenges Max Goof - Chart Topper: deals 4, takes 4
+T14 P1: Liquidator - Iced Over is banished
+T15 P0:   [principles] clocks me 4 / them 2 (rate 6 vs 4), initiative even (+0.08), posture defend, safe questers 1/3, top threats: Mulan - Elite Archer 5.4, Hades - Looking for a Deal 3.5
+T15 P0: inks Max Goof - Rebellious Teen
+T15 P0: plays Circle of Life for 8
+T15 P0:     P0 picks Meilin Lee - Losing Control [play_from_discard]
+T15 P0:   P0 plays Meilin Lee - Losing Control from discard for free
+T15 P0:     P0 picks Circle of Life [look_take]
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0: Milo Thatch - Getting His Hands Dirty challenges Hades - Looking for a Deal: deals 5, takes 3
+T15 P0: Hades - Looking for a Deal is banished
+T15 P0: quests with Meilin Lee - Losing Control (+1, now 1)
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:     P1 picks Max Goof - Chart Topper (P0's) [damage]
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:     P1 picks Meilin Lee - Losing Control (P0's) [damage]
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Mulan - Elite Archer challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T16 P1: Max Goof - Chart Topper is banished
+T16 P1: Milo Thatch - Getting His Hands Dirty is banished
+T16 P1: plays Wasabi - Called into Battle for 5
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Wasabi - Called into Battle: TWIN BLADES
+T16 P1: Peter Pan's Shadow - Elusive Prankster challenges Meilin Lee - Losing Control: deals 2, takes 2
+T16 P1: Meilin Lee - Losing Control is banished
+T16 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T17 P0:   [principles] clocks me 12 / them 2 (rate 1 vs 4), initiative them (-0.35), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 5.6, Mulan - Elite Archer 5.4
+T17 P0: inks Milo Thatch - Getting His Hands Dirty
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Mulan - Elite Archer is banished
+T18 P1: plays Pepita - Watchful Alebrije for 2
+T18 P1: plays Cheshire Cat - Inexplicable for 3
+T18 P1: quests with Wasabi - Called into Battle (+2, now 13)
+T19 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 4), initiative even (-0.04), posture defend, safe questers 1/2, top threats: Wasabi - Called into Battle 5.6, Cheshire Cat - Inexplicable 3.2
+T19 P0: plays Circle of Life for 8
+T19 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T19 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T19 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T19 P0:     P0 picks Akood et Emuti [discard_own]
+T19 P0:   discards Akood et Emuti, returns Wasabi - Called into Battle to hand
+T19 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 4)
+T20 P1: plays Wasabi - Called into Battle for 5
+T20 P1: quests with Pepita - Watchful Alebrije (+1, now 14)
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 15)
+T21 P0:   [principles] clocks me 3 / them 2 (rate 7 vs 4), initiative me (+0.17), posture defend, safe questers 2/3, top threats: Wasabi - Called into Battle 5.6, Cheshire Cat - Inexplicable 3.2
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0: Prince Phillip - Vanquisher of Foes challenges Cheshire Cat - Inexplicable: deals 6, takes 3
+T21 P0: Cheshire Cat - Inexplicable is banished
+T21 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 7)
+T21 P0: plays Ursula - Vanessa for 2
+T21 P0: plays Strike a Good Match for 2
+T21 P0:     P0 picks Tod - Clever Fox [discard_own]
+T21 P0:   discards Tod - Clever Fox
+T22 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T22 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T22 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T22 P1:   Wasabi - Called into Battle: TWIN BLADES
+T22 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T22 P1:   Wasabi - Called into Battle: TWIN BLADES
+T22 P1:   Wasabi - Called into Battle: TWIN BLADES
+T22 P1: Wasabi - Called into Battle challenges Meilin Lee - Losing Control: deals 4, takes 2
+T22 P1: Meilin Lee - Losing Control is banished
+T22 P1: Prince Phillip - Vanquisher of Foes is banished
+T22 P1: quests with Pepita - Watchful Alebrije (+1, now 16)
+T22 P1: plays Pepita - Watchful Alebrije for 2
+T23 P0:   [principles] clocks me 3 / them 1 (rate 4 vs 5), initiative them (-0.16), posture defend, safe questers 1/2, top threats: Wasabi - Called into Battle 3.6, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T23 P0:   Wasabi - Called into Battle: TWIN BLADES
+T23 P0:   Wasabi - Called into Battle: TWIN BLADES
+T23 P0: Milo Thatch - Getting His Hands Dirty challenges Wasabi - Called into Battle: deals 5, takes 4
+T23 P0: Wasabi - Called into Battle is banished
+T23 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T24 P1: Pepita - Watchful Alebrije challenges Milo Thatch - Getting His Hands Dirty: deals 4, takes 5
+T24 P1: Milo Thatch - Getting His Hands Dirty is banished
+T24 P1: Pepita - Watchful Alebrije is banished
+T24 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T24 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 17)
+T24 P1: quests with Pepita - Watchful Alebrije (+1, now 18)
+T25 P0:   [principles] clocks me 3 / them 1 (rate 4 vs 3), initiative even (+0.03), posture defend, safe questers 1/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 2.5, Dumbo - Ninth Wonder of the Universe 2.3
+T25 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T25 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 10)
+T26 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 19)
+T26 P1: quests with Pepita - Watchful Alebrije (+1, now 20)
+T26 P1: GAME OVER: P1 wins
