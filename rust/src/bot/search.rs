@@ -134,13 +134,17 @@ pub struct SearchConfig {
     /// turn lines (bot/lines.rs): add the planner's multi-move lines (a set-up move, then its payoff) as extra
     /// candidates, played out whole in their rollouts. Flat search only.
     pub lines: bool,
-    /// focus fire (bot/focus.rs, opt-in): offer two challenges on one target that neither banishes alone as a
-    /// two-move line
-    #[serde(default)]
+    /// focus fire (bot/focus.rs, on by default; `-nofocus` or `focus=false` turns it off): offer two challenges on
+    /// one target that neither banishes alone as a two-move line
+    #[serde(default = "focus_on")]
     pub focus: bool,
     /// with `lines`: keep the cards of the best line available now or with this many more ink out of the inkwell
     /// while another card can be inked (0 = only this turn's line)
     pub hold: i32,
+}
+
+fn focus_on() -> bool {
+    true
 }
 
 impl Default for SearchConfig {
@@ -181,7 +185,7 @@ impl Default for SearchConfig {
             leaf_turns: 2,
             fpu: 0.05,
             lines: false,
-            focus: false,
+            focus: true,
             hold: 2,
         }
     }

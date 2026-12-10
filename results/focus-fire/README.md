@@ -12,3 +12,6 @@ each pair as a two-move turn line, and its rollouts decide. Tests: `rust/tests/f
   focus). It leans positive but is not proven, and it fires rarely.
 
 Background: the focus-fire gap in `results/spectate-2026-12-10/README.md` (humans 16 turns of 252, the bot's line 4).
+
+**On by default (Hayden, 2026-12-10)** for every bot with a search: mooo+search, zach, cody and matt. `-nofocus` or
+`+search:focus=false` turns it off. The ladder gauntlet is pinned with `-nofocus`, so earlier ratings stay comparable.

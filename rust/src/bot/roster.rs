@@ -11,6 +11,7 @@
 //!                                          settings, "mooo+turnplan+search" keeps it on under the search
 //!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
 //!                                          default when its own deck matches one (bot_config alone keeps them off)
+//!   "zach-nofocus"                         the search without focus fire (bot/focus.rs), on by default
 //!   "mooo+cfg:principles=1,race=0.5"       any numeric or on/off BotConfig field set by name (BotConfig::set);
 //!                                          goes last, after any search switch: "mooo+search:sims=24+cfg:fund=3"
 //! A bot whose `allow_search` is false refuses "+search" (and plays without search even if it had a default).
@@ -215,6 +216,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-nodeep": play without the deep principles (bot/deep.rs), which every roster bot applies by default
     let no_deep = name.contains("-nodeep");
     let name = &name.replace("-nodeep", "");
+    // "-nofocus": the search without focus fire (bot/focus.rs), which every search bot uses by default
+    let no_focus = name.contains("-nofocus");
+    let name = &name.replace("-nofocus", "");
     // "-turnplan": play without the turn planner, which the plain roster bots use by default
     let no_plan = name.contains("-turnplan");
     let name = &name.replace("-turnplan", "");
@@ -287,6 +291,11 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             if !name.contains("race=") && !name.contains("\"race\"") {
                 c.race = true;
             }
+        }
+    }
+    if no_focus {
+        if let Some(c) = s.search.as_mut() {
+            c.focus = false;
         }
     }
     if no_deep {

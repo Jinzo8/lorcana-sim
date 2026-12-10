@@ -72,3 +72,19 @@ fn no_pair_when_one_attacker_is_enough() {
     let acts = g.legal_actions();
     assert!(gangs(&g, 0, &acts, 2).is_empty());
 }
+
+#[test]
+fn on_by_default_and_nofocus_turns_it_off() {
+    use lorcana::bot::roster::resolve;
+    for name in ["mooo+search", "zach", "cody", "matt"] {
+        let s = resolve(name).unwrap();
+        if let Some(c) = s.search {
+            assert!(c.focus, "{name}");
+        }
+        let off = resolve(&format!("{name}-nofocus")).unwrap();
+        if let Some(c) = off.search {
+            assert!(!c.focus, "{name}-nofocus");
+        }
+    }
+    assert!(!resolve("mooo+search:focus=false").unwrap().search.unwrap().focus);
+}
