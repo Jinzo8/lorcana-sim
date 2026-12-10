@@ -1,10 +1,11 @@
-//! Circle of life, data step: the human-style bots (no search) play each other on the Rust engine and every move
+//! Circle of life, data step: the human-style bots (search optional) play each other on the Rust engine and every move
 //! decision is written as a training row for the human move model, in the format `HumanNet.fit` trains on
 //! (lorcana/humannet.py raw_rows): dense position features, one (kind, card, target, phi) row per legal non-ink
 //! move, the index of the move played, plus who won. Train on it, put the new net back in the bots, play again.
 //!
 //! Usage: circle --out DIR [--secs 300] [--games N] [--seed 500000] [--threads 4]
 //!               [--hero mooo] [--opps cody,matt] [--hero-deck <deck>] [--record all|hero] [--events]
+//! Bots are roster names (bot/roster.rs), so "mooo+search" or "mooo-mmsw2+search:depth=3" give the hero the search.
 //!
 //! Games: hero vs each opponent in turn, seats alternating, both decks drawn at random from the league pool (or the
 //! hero always on --hero-deck). Stops at --games or when --secs have passed (games already started finish).
@@ -28,7 +29,7 @@ use flate2::write::GzEncoder;
 use flate2::Compression;
 use lorcana::bot::eval::evaluate;
 use lorcana::bot::greedy::Greedy;
-use lorcana::bot::human::{bot_config, HumanPolicy};
+use lorcana::bot::roster;
 use lorcana::bot::nets::{act_card, action_kind, dense, human_net, move_features};
 use lorcana::cards::deck;
 use lorcana::policy::{AskInfo, Choice, Policy};
@@ -50,7 +51,7 @@ type Rec = (u8, i32, Value, Value, usize);
 
 /// Wraps a bot and records each move it makes among 2+ legal non-ink moves.
 struct Recorder {
-    inner: HumanPolicy,
+    inner: Box<dyn Policy>,
     gr: Greedy,
     on: bool,
     buf: Rc<RefCell<Vec<Rec>>>,
@@ -149,7 +150,7 @@ fn play(job: &Job, hero_deck: Option<&str>, record_all: bool, events: bool) -> (
     let ev: Option<Rc<RefCell<Vec<Value>>>> = if events { Some(Rc::new(RefCell::new(vec![]))) } else { None };
     let mk = |q: u8| -> Box<dyn Policy> {
         Box::new(Recorder {
-            inner: HumanPolicy::new(bot_config(&job.bots[q as usize]).expect("unknown bot"), s * 13 + 1 + q as u64),
+            inner: roster::build(&job.bots[q as usize], s * 13 + 1 + q as u64).expect("unknown bot"),
             gr: Greedy::default(),
             on: record_all || q == job.hero,
             buf: buf.clone(),
@@ -207,8 +208,12 @@ fn main() {
     });
     let record_all = get("--record").map_or(true, |r| r != "hero");
     let events = args.iter().any(|a| a == "--events");
+
     for b in std::iter::once(&hero).chain(opps.iter()) {
-        bot_config(b).unwrap_or_else(|| panic!("unknown bot {b} (search bots are left out)"));
+        let sp = roster::resolve(b).unwrap_or_else(|e| panic!("{e}"));
+        if let Some(sc) = &sp.search {
+            eprintln!("{b}: search {}", serde_json::to_string(sc).unwrap());
+        }
     }
     std::fs::create_dir_all(&out).unwrap();
     let games_f = Arc::new(Mutex::new(std::fs::File::create(format!("{out}/games.jsonl")).unwrap()));

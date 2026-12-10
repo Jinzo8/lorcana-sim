@@ -16,6 +16,8 @@ ap.add_argument("--threads", type=int, default=16)
 ap.add_argument("--out", default="results/bo3-league/plan")
 ap.add_argument("--configs", default="base,w15,w3m")
 ap.add_argument("--league", type=int, default=1, help="also run the 3-round quick league with all bots on the plan")
+ap.add_argument("--er", type=int, default=0, help="also A/B STARSCREEN on Emerald/Ruby (starscreen-er) in the quick field")
+ap.add_argument("--only", default="", help="comma list of entrants to A/B (default all)")
 a = ap.parse_args()
 
 CONFIGS = {
@@ -23,7 +25,8 @@ CONFIGS = {
     "w15": "plan=race/stabilize/develop",
     "w3m": "plan=race/stabilize/develop,plan_w=3,plan_margin=0.01",
     "w15a": "plan=race/stabilize/develop/assemble",
-    "asm": "plan=assemble",
+    "w15c": "plan=race/stabilize/develop/combo",
+    "w15ac": "plan=race/stabilize/develop/assemble/combo",
 }
 BIN = os.path.abspath(os.environ.get("PLAN_AB_BIN", "rust/target/release/bo3_league.exe"))
 os.makedirs(a.out, exist_ok=True)
@@ -77,22 +80,28 @@ def matches(path, who):
 
 cfgs = a.configs.split(",")
 rows = []
-for e in entries:
-    X = e["name"]
+fields = [(e["name"], entries, "") for e in entries if not a.only or e["name"] in a.only.split(",")]
+if a.er:
+    er = [dict(x) for x in entries]
+    for x in er:
+        if x["name"] == "STARSCREEN":
+            x["bot"], x["deck"] = "starscreen-er", "emerald-ruby-worlds"
+    fields.append(("STARSCREEN", er, "ER-"))
+for X, field, tag in fields:
     res = {}
     for c in cfgs:
-        ents = [dict(x) for x in entries]
+        ents = [dict(x) for x in field]
         for x in ents:
             if x["name"] == X:
                 x["bot"] = with_opts(x["bot"], CONFIGS[c])
-        p = run(f"{X}-{c}", ents, ["--focus", X, "--rounds", str(a.rounds)])
+        p = run(f"{tag}{X}-{c}", ents, ["--focus", X, "--rounds", str(a.rounds)])
         res[c] = (games(p, X), matches(p, X))
-    rows.append((X, res))
+    rows.append((tag + X, res))
     line = X + "  " + "  ".join(f"{c}: games {g[0]}/{g[1]} matches {m[0]}/{m[1]}" for c, (g, m) in res.items())
     print(line, flush=True)
 
-with open(f"{a.out}/summary.md", "w") as f:
-    f.write(f"# Plan-level search A/B (fixed deals, --rounds {a.rounds}, seed {a.seed})\n\n")
+with open(f"{a.out}/summary-{'-'.join(cfgs)}{'-er' if a.er else ''}.md", "w") as f:
+    f.write(f"# Plan-level search A/B, configs {cfgs} (fixed deals, --rounds {a.rounds}, seed {a.seed})\n\n")
     f.write("| bot | " + " | ".join(f"{c} games | {c} matches" for c in cfgs) + " |\n")
     f.write("|---|" + "---|---|" * len(cfgs) + "\n")
     tot = {c: [0, 0, 0, 0] for c in cfgs}
@@ -104,7 +113,7 @@ with open(f"{a.out}/summary.md", "w") as f:
             cells += [f"{gw}/{gn} ({100*gw/max(gn,1):.0f}%)", f"{mw}/{mn}"]
         f.write(f"| {X} | " + " | ".join(cells) + " |\n")
     f.write("| **all** | " + " | ".join(f"{t[0]}/{t[1]} ({100*t[0]/max(t[1],1):.1f}%) | {t[2]}/{t[3]}" for t in tot.values()) + " |\n")
-print(open(f"{a.out}/summary.md").read(), flush=True)
+print(open(f"{a.out}/summary-{'-'.join(cfgs)}{'-er' if a.er else ''}.md").read(), flush=True)
 
 if a.league:
     for c in cfgs:

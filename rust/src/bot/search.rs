@@ -66,8 +66,8 @@ pub struct SearchConfig {
     pub sure: f64,
     /// keep the bot's own move unless another candidate's score beats it by at least this much (chance to win)
     pub margin: f64,
-    /// leaf score: "eval" (win_prob of ai.evaluate), "learned" (the learned win model, learned.win_logit) or "value"
-    /// (the value model, src/value: judged only from what the searching player can see)
+    /// leaf score: "value" (default: the value model, src/value, judged only from what the searching player can
+    /// see), "eval" (win_prob of ai.evaluate) or "learned" (the learned win model, learned.win_logit)
     pub leaf: String,
     /// add this x the fundamentals position score (bot/fundamentals.rs, in lore) to the leaf's win logit; 0 = off
     /// (STARSCREEN)
@@ -103,7 +103,7 @@ impl Default for SearchConfig {
             infer: false,
             roll_gain: None,
             margin: 0.0,
-            leaf: "eval".into(),
+            leaf: "value".into(),
             leaf_fund: 0.0,
             leaf_combo: 0.0,
             hide: true,
@@ -122,7 +122,7 @@ pub struct SearchStats {
     pub changed: u64,
     pub rollouts: u64,
     /// turns planned, per goal (Goal::ALL order)
-    pub goals: [u64; 5],
+    pub goals: [u64; 6],
 }
 
 /// What a bot gives the search. Every method has a default, so any bot can be wrapped.
@@ -158,6 +158,12 @@ pub trait Searchable: Policy {
     fn note_move(&mut self, g: &Game, p: u8, a: &Action) {
         let _ = (g, p, a);
     }
+    /// The human move model's part of `move_scores` (log P over `actions`), for recording what the search
+    /// teaches (learn::distill): move_scores minus this is what the bot adds to the model. Default: none.
+    fn model_logp(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Vec<f64>> {
+        let _ = (g, p, actions);
+        None
+    }
 }
 
 impl Searchable for HumanPolicy {
@@ -186,6 +192,9 @@ impl Searchable for HumanPolicy {
     fn note_move(&mut self, g: &Game, _p: u8, a: &Action) {
         HumanPolicy::note_move(self, g, a)
     }
+    fn model_logp(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Vec<f64>> {
+        Some(self.logp(g, p, actions, None))
+    }
 }
 
 pub struct SearchPolicy {
@@ -200,6 +209,15 @@ pub struct SearchPolicy {
     /// the goal for this turn (plan-level search) and the (turn, player) it was chosen for
     pub goal: Goal,
     goal_at: (i32, u8),
+    /// when set, every searched decision is recorded here as a training position for the no-search bots
+    /// (learn::distill): what the bot saw, its own scores and the move the search chose
+    pub rec: Option<Vec<crate::learn::distill::Rec>>,
+    /// the turn context of this player's moves (for `rec`)
+    ctx: crate::learn::policy::CtxTracker,
+    /// the last decision, for the overlay's advise binary: how it was made ("ink", "only", "hard_rule", "sure",
+    /// "search") and each searched candidate's mean rollout win chance and rollout count
+    pub last_how: &'static str,
+    pub last_scores: Vec<(Action, f64, usize)>,
 }
 
 /// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
@@ -346,7 +364,7 @@ impl SearchPolicy {
 
     /// The search on top of any bot.
     pub fn wrap(base: Box<dyn Searchable>, cfg: SearchConfig, seed: u64) -> Self {
-        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default(), goal: Goal::None, goal_at: (-1, 0) }
+        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default(), rec: None, ctx: Default::default(), last_how: "", last_scores: Vec::new(), goal: Goal::None, goal_at: (-1, 0) }
     }
 
     /// A redealt copy of g as p could know it (for the bot's own ranking and choices under `hide`).
@@ -485,6 +503,7 @@ impl SearchPolicy {
         if self.cfg.sims == 0
             || (plan.is_none() && self.cfg.sure > 0.0 && order.len() > 1 && lp[top] - lp[order[1]] > self.cfg.sure)
         {
+            self.last_how = "sure";
             return top;
         }
         order.truncate(self.cfg.cands.max(1));
@@ -494,8 +513,10 @@ impl SearchPolicy {
             }
         }
         if order.len() == 1 {
+            self.last_how = "only";
             return top;
         }
+        self.last_how = "search";
         self.stats.searched += 1;
         self.n += 1;
         let dseed = mix(self.seed ^ mix(self.n ^ ((g.turn as u64) << 32)));
@@ -534,17 +555,32 @@ impl SearchPolicy {
         if best != top {
             self.stats.changed += 1;
         }
+        self.last_scores =
+            order.iter().filter(|&&i| cnt[i] > 0).map(|&i| (acts[i].clone(), sum[i] / cnt[i] as f64, cnt[i])).collect();
+        if self.rec.is_some() {
+            if let Some(lm) = self.base.model_logp(seen, p, acts) {
+                let ctx = self.ctx.get(g);
+                let q: Vec<Option<f32>> = (0..acts.len()).map(|i| (cnt[i] > 0).then(|| (sum[i] / cnt[i] as f64) as f32)).collect();
+                let r = crate::learn::distill::Rec::new(seen, p, acts, &ctx, &lp, &lm, best, top, q);
+                self.rec.as_mut().unwrap().push(r);
+            }
+        }
         best
     }
 
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        self.last_scores.clear();
+        self.last_how = "";
         let copy = if self.cfg.hide { Some(self.hidden_copy(g, p)) } else { None };
         let seen: &Game = copy.as_ref().unwrap_or(g);
         let mut acts: Vec<Action> = actions.to_vec();
         let inks: Vec<Action> = acts.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         if !inks.is_empty() {
             match self.base.ink_move(seen, p, inks, &acts) {
-                Ok(a) => return a,
+                Ok(a) => {
+                    self.last_how = "ink";
+                    return a;
+                }
                 Err(rest) => acts = rest,
             }
         }
@@ -552,9 +588,11 @@ impl SearchPolicy {
             acts = sanity::prune(seen, p, &acts, true);
         }
         if acts.len() == 1 {
+            self.last_how = "only";
             return acts[0].clone();
         }
         if let Some(a) = hardrules::hard_rule(seen, p, &acts) {
+            self.last_how = "hard_rule";
             return a;
         }
         if !self.cfg.plan.is_empty() && self.goal_at != (g.turn, p) {
@@ -578,10 +616,12 @@ impl Policy for SearchPolicy {
         self.stats.decisions += 1;
         if actions.len() == 1 {
             self.base.note_move(g, p, &actions[0]);
+            self.ctx.record(g, &actions[0]);
             return 0;
         }
         let a = self.pick(g, p, actions);
         self.base.note_move(g, p, &a);
+        self.ctx.record(g, &a);
         actions.iter().position(|b| *b == a).expect("search picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {

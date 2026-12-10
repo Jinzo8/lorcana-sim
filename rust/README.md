@@ -27,6 +27,7 @@ there is a native look-ahead search (`src/bot/search.rs`, below) that any bot ca
 | `src/replay/` | `advisor/duels.py`, `advisor/state.py`, `tools/human_games.py` (replay half) | duels.ink replays: snapshot + JSON-patch reader, snapshot -> advisor state, building sim positions (with stand-ins for unknown cards), the per-move sim check, match-history.json |
 | `src/value/`, `data/value_model.json`, `src/bin/valuedata.rs` | (new, Rust only; trained by `tools/value_train.py`) | the value model: a player's chance to win from what that player can see (`value::observe`, `value::win_prob`); the search's `leaf: "value"` |
 | `src/learn/` | (new, Rust only) | the v5 human move model: visible-only features, network, trainer, replay extractor (`bin/policy_data`, `bin/policy_train`); weights in `data/policy_v5.json` and `data/policy_v5_fast.json`. See results/policy-v5 |
+| `src/learn/distill.rs`, `src/bin/distill_data.rs`, `data/policy_d1.json` | (new, Rust only) | v5 retrained on the search's own choices (AlphaZero-style distillation); the `-d1` bots. See results/distill |
 | `parity/` | | parity harnesses (Python side of each check) |
 
 Function names follow the Python files so the two can be read side by side. `PY_QUIRK` marks Python behaviour
@@ -72,6 +73,7 @@ rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bo
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
 rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 rust/target/release/circle --out data/circle --secs 300 --threads 4   # circle of life: MOOO vs CODY/MATT -> human-model training rows
+rust/target/release/advise < requests.jsonl       # the overlay's move choice (advisor/advise.py calls it; results/advisor-rust)
 ```
 
 Bot names: `cody`, `matt`, `mooo` play on the v5 human move model (the default since 2026-12-10, results/policy-v5;

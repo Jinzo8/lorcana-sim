@@ -616,7 +616,7 @@
       }
       if (advice.ranking && advice.ranking.length > 1) {
         body += `<details><summary>Other options</summary><table>${advice.ranking.slice(0, 10).map((r) =>
-          `<tr><td>${r.score == null ? "" : esc(r.score)}</td><td>${esc(r.text)}</td></tr>`).join("")}</table></details>`;
+          `<tr><td>${r.score == null ? "" : esc(r.score) + (advice.score_kind ? "%" : "")}</td><td>${esc(r.text)}</td></tr>`).join("")}</table></details>`;
       }
       if (advice.unknown_cards && advice.unknown_cards.length) body += `<div class="warn">Cards the sim doesn't know yet: ${esc(advice.unknown_cards.join(", "))}</div>`;
       if (s && !(s._meta && s._meta.activeKnown) && tracker.source === "generic") body += `<div class="warn">Couldn't tell whose turn it is from the game data; assuming yours.</div>`;
