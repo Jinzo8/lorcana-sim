@@ -1,0 +1,179 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Max Goof - Rebellious Teen
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Dumbo - Ninth Wonder of the Universe
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Prince Phillip - Vanquisher of Foes
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Strike a Good Match [discard_own]
+T5 P0:   discards Strike a Good Match
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T6 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T6 P1: Ursula - Vanessa is banished
+T7 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.35), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Max Goof - Rebellious Teen
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Akood et Emuti [discard_own]
+T7 P0:   discards Akood et Emuti
+T8 P1: inks Medallion Weights
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T8 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T9 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.33), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 9.5, Peter Pan's Shadow - Elusive Prankster 5.1
+T9 P0: inks Ursula - Vanessa
+T9 P0: plays Lenny - Toy Binoculars for 3
+T9 P0:     P0 picks Be King Undisputed (P1's) [discard_from_opponent]
+T9 P0:   P1 discards Be King Undisputed
+T10 P1: inks Hades - Looking for a Deal
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1: quests with Vincenzo Santorini - On the Run (+2, now 4)
+T10 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T11 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 6), initiative them (-0.39), posture defend, safe questers 0/3, top threats: Wasabi - Called into Battle 7.6, Vincenzo Santorini - On the Run 7.5
+T11 P0: inks Malicious, Mean, and Scary
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Wasabi - Called into Battle (P1's) [shuffle_away]
+T11 P0:   shuffles Wasabi - Called into Battle into P1's deck
+T11 P0: sings Circle of Life with Lenny - Toy Binoculars, Tod - Clever Fox, Tod - Clever Fox
+T11 P0:     P0 picks Ursula - Vanessa [play_from_discard]
+T11 P0:   P0 plays Ursula - Vanessa from discard for free
+T12 P1: inks Luisa Madrigal - Confident Climber
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T12 P1: Chernabog - Unnatural Force is banished
+T12 P1: Pepita - Watchful Alebrije is banished
+T12 P1: Peter Pan's Shadow - Elusive Prankster challenges Lenny - Toy Binoculars: deals 2, takes 0
+T12 P1: Lenny - Toy Binoculars is banished
+T12 P1: Vincenzo Santorini - On the Run challenges Ursula - Vanessa: deals 4, takes 1
+T12 P1: Ursula - Vanessa is banished
+T13 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.43), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 7.8, Vincenzo Santorini - On the Run 7.5
+T13 P0: inks Strike a Good Match
+T13 P0: plays Don Karnage - Debonair Pirate for 6
+T13 P0: Vincenzo Santorini - On the Run is banished
+T14 P1: inks Pepita - Watchful Alebrije
+T14 P1: plays Mulan - Martial Arts Master for 4
+T14 P1:   Mulan - Martial Arts Master: Way of the Hero
+T14 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 8)
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T15 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 5), initiative even (-0.09), posture defend, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 5.8, Mulan - Martial Arts Master 5.2
+T15 P0: inks Max Goof - Rebellious Teen
+T15 P0: plays Max Goof - Chart Topper for 6
+T15 P0: quests with Don Karnage - Debonair Pirate (+2, now 2)
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Don Karnage - Debonair Pirate: deals 5, takes 3
+T16 P1: Peter Pan's Shadow - Elusive Prankster challenges Don Karnage - Debonair Pirate: deals 2, takes 3
+T16 P1: Don Karnage - Debonair Pirate is banished
+T16 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T16 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T16 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T16 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T16 P1: Mulan - Martial Arts Master challenges Tod - Clever Fox: deals 2, takes 1
+T16 P1: Tod - Clever Fox is banished
+T17 P0:   [principles] clocks me 5 / them 2 (rate 3 vs 6), initiative them (-0.27), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Mulan - Martial Arts Master 5.2
+T17 P0: inks Milo Thatch - Getting His Hands Dirty
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T17 P0: Mulan - Martial Arts Master is banished
+T17 P0: quests with Max Goof - Chart Topper (+2, now 4)
+T17 P0:     P0 picks Strike a Good Match [song_from_discard]
+T17 P0:   plays Strike a Good Match from discard for free
+T17 P0:     P0 picks Angel - Siren Singer [discard_own]
+T17 P0:   discards Angel - Siren Singer
+T18 P1: plays Luisa Madrigal - Pushing Through for 1
+T18 P1: plays Medallion Weights for 2
+T18 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Isis Vanderchill - Ice Queen of St. Canard (+2 strength)
+T18 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Max Goof - Chart Topper: deals 6, takes 4
+T18 P1: Isis Vanderchill - Ice Queen of St. Canard: Medallion Weights, draws a card
+T18 P1: Max Goof - Chart Topper is banished
+T18 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T19 P0:   [principles] clocks me 4 / them 4 (rate 4 vs 2), initiative me (+0.31), posture race, safe questers 1/2, top threats: Peter Pan's Shadow - Elusive Prankster 5.1, Luisa Madrigal - Pushing Through 4.6
+T19 P0: Prince Phillip - Vanquisher of Foes challenges Peter Pan's Shadow - Elusive Prankster: deals 6, takes 2
+T19 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T19 P0: plays Circle of Life for 8
+T19 P0:     P0 picks Don Karnage - Debonair Pirate [play_from_discard]
+T19 P0:   P0 plays Don Karnage - Debonair Pirate from discard for free
+T19 P0: quests with Tod - Clever Fox (+1, now 5)
+T20 P1: plays Pepita - Watchful Alebrije for 2
+T20 P1: Luisa Madrigal - Pushing Through challenges Tod - Clever Fox: deals 2, takes 1
+T20 P1: Tod - Clever Fox is banished
+T20 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T20 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T21 P0:   [principles] clocks me 3 / them 3 (rate 5 vs 3), initiative me (+0.26), posture race, safe questers 2/2, top threats: Peter Pan's Shadow - Elusive Prankster 4.1, Pepita - Watchful Alebrije 4.0
+T21 P0: Don Karnage - Debonair Pirate challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T21 P0: Luisa Madrigal - Pushing Through is banished
+T21 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 8)
+T21 P0: plays Meilin Lee - Losing Control for 3
+T22 P1: plays Luisa Madrigal - Confident Climber for 5
+T22 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Peter Pan's Shadow - Elusive Prankster (+2 strength)
+T22 P1: Peter Pan's Shadow - Elusive Prankster challenges Prince Phillip - Vanquisher of Foes: deals 4, takes 6
+T22 P1: Peter Pan's Shadow - Elusive Prankster: Medallion Weights, draws a card
+T22 P1: Prince Phillip - Vanquisher of Foes is banished
+T22 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T23 P0:   [principles] clocks me 4 / them 4 (rate 3 vs 2), initiative even (+0.04), posture race, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 5.9, Pepita - Watchful Alebrije 5.0
+T23 P0: plays Tod - Clever Fox for 3
+T23 P0:     P0 picks To Wither a Flower [discard_own]
+T23 P0:   discards To Wither a Flower
+T23 P0: plays Don Karnage - Debonair Pirate for 6
+T23 P0: quests with Don Karnage - Debonair Pirate (+2, now 10)
+T23 P0: quests with Meilin Lee - Losing Control (+1, now 11)
+T24 P1: plays Mulan - Elite Archer for 6
+T24 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1: Luisa Madrigal - Confident Climber challenges Don Karnage - Debonair Pirate: deals 6, takes 3
+T24 P1: Don Karnage - Debonair Pirate is banished
+T24 P1: Luisa Madrigal - Confident Climber is banished
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T24 P1: Pepita - Watchful Alebrije challenges Meilin Lee - Losing Control: deals 4, takes 2
+T24 P1: Meilin Lee - Losing Control is banished
+T24 P1: Pepita - Watchful Alebrije is banished
+T25 P0:   [principles] clocks me 3 / them 4 (rate 3 vs 2), initiative me (+0.18), posture race, safe questers 1/2, top threats: Mulan - Elite Archer 7.4
+T25 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T25 P0: quests with Don Karnage - Debonair Pirate (+2, now 13)
+T25 P0: quests with Tod - Clever Fox (+1, now 14)
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [damage]
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [damage]
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1: Mulan - Elite Archer challenges Tod - Clever Fox: deals 2, takes 1
+T26 P1: Tod - Clever Fox is banished
+T26 P1: plays Mulan - Martial Arts Master for 4
+T26 P1:   Mulan - Martial Arts Master: Way of the Hero
+T26 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T27 P0:   [principles] clocks me 2 / them 3 (rate 5 vs 4), initiative even (+0.15), posture race, safe questers 2/2, top threats: Mulan - Elite Archer 5.4, Mulan - Martial Arts Master 5.2
+T27 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T27 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T27 P0: Prince Phillip - Vanquisher of Foes challenges Mulan - Elite Archer: deals 6, takes 2
+T27 P0: Mulan - Elite Archer is banished
+T27 P0: quests with Don Karnage - Debonair Pirate (+2, now 16)
+T27 P0: plays Max Goof - Chart Topper for 6
+T27 P0: plays Malicious, Mean, and Scary for 3
+T28 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T28 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T28 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T28 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Mulan - Martial Arts Master (+2 strength)
+T28 P1: Mulan - Martial Arts Master challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T28 P1: Mulan - Martial Arts Master: Medallion Weights, draws a card
+T28 P1: Don Karnage - Debonair Pirate is banished
+T28 P1: Mulan - Martial Arts Master is banished
+T29 P0:   [principles] clocks me 1 / them 7 (rate 5 vs 1), initiative me (+0.40), posture race, safe questers 2/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 2.5
+T29 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 19)
+T29 P0: quests with Max Goof - Chart Topper (+2, now 21)
+T29 P0: GAME OVER: P0 wins

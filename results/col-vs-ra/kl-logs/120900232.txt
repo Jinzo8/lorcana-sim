@@ -1,0 +1,116 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Hades - Looking for a Deal
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Ursula - Vanessa
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Vincenzo Santorini - On the Run
+T4 P1: plays Medallion Weights for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.14), posture flip, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Angel - Siren Singer
+T5 P0: plays Ursula - Vanessa for 2
+T5 P0: quests with Ursula - Vanessa (+1, now 1)
+T6 P1: inks Cheshire Cat - Inexplicable
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T6 P1: Luisa Madrigal - Pushing Through challenges Ursula - Vanessa: deals 2, takes 1
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.08), posture race, safe questers 1/2, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Milo Thatch - Getting His Hands Dirty
+T7 P0: plays Akood et Emuti for 3
+T7 P0: plays Tod - Clever Fox for 1
+T7 P0:     P0 picks Ursula - Vanessa [discard_own]
+T7 P0:   discards Ursula - Vanessa
+T7 P0: sings Circle of Life with Ursula - Vanessa, Ursula - Vanessa
+T7 P0:     P0 picks Ursula - Vanessa [play_from_discard]
+T7 P0:   P0 plays Ursula - Vanessa from discard for free
+T8 P1: inks Liquidator - Iced Over
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Ursula - Vanessa: deals 2, takes 1
+T8 P1: Ursula - Vanessa is banished
+T9 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 4), initiative even (+0.02), posture defend, safe questers 2/3, top threats: Mulan - Martial Arts Master 11.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Max Goof - Chart Topper
+T9 P0: plays Malicious, Mean, and Scary for 3
+T9 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T9 P0: quests with Ursula - Vanessa (+1, now 2)
+T9 P0: quests with Ursula - Vanessa (+1, now 3)
+T10 P1: inks Mulan - Elite Archer
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T10 P1: sings Be King Undisputed with Mulan - Martial Arts Master
+T10 P1:   Be King Undisputed: effect
+T10 P1:     P0 picks Tod - Clever Fox [banish_own]
+T10 P1: Tod - Clever Fox is banished
+T11 P0:   [principles] clocks me 7 / them 5 (rate 2 vs 4), initiative them (-0.17), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 11.2, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T11 P0: inks Milo Thatch - Getting His Hands Dirty
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T11 P0: Luisa Madrigal - Pushing Through is banished
+T11 P0: Ursula - Vanessa challenges Mulan - Martial Arts Master: deals 1, takes 2
+T11 P0: Mulan - Martial Arts Master is banished
+T12 P1: inks Demona - Scourge of the Wyvern Clan
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ursula - Vanessa: deals 4, takes 1
+T12 P1: Ursula - Vanessa is banished
+T13 P0:   [principles] clocks me 5 / them 6 (rate 3 vs 3), initiative even (-0.11), posture race, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 11.8, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T13 P0: inks Meilin Lee - Losing Control
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks Meilin Lee - Losing Control [discard_own]
+T13 P0:   discards Meilin Lee - Losing Control, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0: Don Karnage - Debonair Pirate challenges Isis Vanderchill - Ice Queen of St. Canard: deals 3, takes 4
+T13 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T13 P0: quests with Ursula - Vanessa (+1, now 4)
+T14 P1: inks Vincenzo Santorini - On the Run
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0:   [principles] clocks me 3 / them 8 (rate 6 vs 2), initiative me (+0.29), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 7.8
+T15 P0: plays Max Goof - Chart Topper for 6
+T15 P0: quests with Don Karnage - Debonair Pirate (+2, now 6)
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T15 P0: quests with Ursula - Vanessa (+1, now 10)
+T16 P1: plays Mulan - Elite Archer for 6
+T16 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Don Karnage - Debonair Pirate: deals 5, takes 3
+T16 P1: Don Karnage - Debonair Pirate is banished
+T17 P0:   [principles] clocks me 2 / them 5 (rate 6 vs 4), initiative me (+0.15), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 5.8, Mulan - Elite Archer 5.4
+T17 P0: plays Tod - Clever Fox for 3
+T17 P0:     P0 picks Max Goof - Rebellious Teen [discard_own]
+T17 P0:   discards Max Goof - Rebellious Teen
+T17 P0: plays Tod - Clever Fox for 3
+T17 P0:     P0 picks Angel - Siren Singer [discard_own]
+T17 P0:   discards Angel - Siren Singer
+T17 P0: quests with Max Goof - Chart Topper (+2, now 12)
+T17 P0:     P0 picks Akood et Emuti [song_from_discard]
+T17 P0:   plays Akood et Emuti from discard for free
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 15)
+T17 P0: quests with Ursula - Vanessa (+1, now 16)
+T17 P0: plays Max Goof - Rebellious Teen for 1
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:     P1 picks Max Goof - Rebellious Teen (P0's) [damage]
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:     P1 picks Tod - Clever Fox (P0's) [damage]
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1: Mulan - Elite Archer challenges Ursula - Vanessa: deals 2, takes 1
+T18 P1: Ursula - Vanessa is banished
+T18 P1: Tod - Clever Fox is banished
+T18 P1: Max Goof - Rebellious Teen is banished
+T18 P1: plays Hades - Looking for a Deal for 5
+T18 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T18 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T18 P1:   P0 puts Max Goof - Chart Topper on the bottom of their deck
+T19 P0:   [principles] clocks me 1 / them 4 (rate 4 vs 5), initiative them (-0.18), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 3.9, Mulan - Elite Archer 3.4
+T19 P0: inks Strike a Good Match
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 19)
+T19 P0: quests with Tod - Clever Fox (+1, now 20)
+T19 P0: GAME OVER: P0 wins

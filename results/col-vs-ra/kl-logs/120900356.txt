@@ -1,0 +1,160 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Ursula - Vanessa
+T2 P1: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: plays Liquidator - Iced Over for 1
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.86), posture race, safe questers 0/0, top threats: Liquidator - Iced Over 1.3
+T3 P0: inks Lenny - Toy Binoculars
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Demona - Scourge of the Wyvern Clan
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative them (-0.27), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Liquidator - Iced Over 1.3
+T5 P0: inks Max Goof - Rebellious Teen
+T5 P0: plays Max Goof - Karaoke Star for 3
+T5 P0:     P0 picks Akood et Emuti [discard_song_draw2]
+T5 P0:   discards Akood et Emuti, draws 2
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T6 P1: Liquidator - Iced Over challenges Ursula - Vanessa: deals 4, takes 1
+T6 P1: Ursula - Vanessa is banished
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.44), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Malicious, Mean, and Scary
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T9 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.21), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 9.2, Peter Pan's Shadow - Elusive Prankster 5.1
+T9 P0: inks Milo Thatch - Getting His Hands Dirty
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T11 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative them (-0.20), posture defend, safe questers 0/2, top threats: Hades - Looking for a Deal 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T11 P0: inks Max Goof - Rebellious Teen
+T11 P0: plays Don Karnage - Debonair Pirate for 6
+T11 P0: Liquidator - Iced Over is banished
+T12 P1: inks Merlin's Shop and Smithy - Magical Market
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Pepita - Watchful Alebrije challenges Ariel - Ethereal Voice: deals 4, takes 3
+T12 P1: Ariel - Ethereal Voice is banished
+T12 P1: Pepita - Watchful Alebrije is banished
+T12 P1: Hades - Looking for a Deal challenges Max Goof - Karaoke Star: deals 3, takes 1
+T12 P1: Max Goof - Karaoke Star is banished
+T13 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.30), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T13 P0: inks Meilin Lee - Losing Control
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0: Don Karnage - Debonair Pirate challenges Hades - Looking for a Deal: deals 3, takes 3
+T13 P0: Hades - Looking for a Deal is banished
+T14 P1: inks Luisa Madrigal - Confident Climber
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T14 P1:   P0 puts Don Karnage - Debonair Pirate on the bottom of their deck
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T15 P0:   [principles] clocks me 6 / them 7 (rate 3 vs 2), initiative even (+0.05), posture race, safe questers 1/1, top threats: Hades - Looking for a Deal 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 6)
+T17 P0:   [principles] clocks me 5 / them 4 (rate 3 vs 4), initiative them (-0.25), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T17 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T17 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T17 P0:     P0 picks Angel - Siren Singer [discard_own]
+T17 P0:   discards Angel - Siren Singer, returns Demona - Scourge of the Wyvern Clan to hand
+T17 P0: Milo Thatch - Getting His Hands Dirty challenges Hades - Looking for a Deal: deals 5, takes 3
+T17 P0: Hades - Looking for a Deal is banished
+T18 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T18 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T18 P1: Peter Pan's Shadow - Elusive Prankster challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T18 P1: Milo Thatch - Getting His Hands Dirty is banished
+T18 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T19 P0:   [principles] clocks me 5 / them 6 (rate 3 vs 2), initiative even (+0.03), posture race, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 11.8
+T19 P0: plays Strike a Good Match for 2
+T19 P0:     P0 picks Tod - Clever Fox [discard_own]
+T19 P0:   discards Tod - Clever Fox
+T19 P0: plays Chernabog - Unnatural Force for 5
+T19 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T19 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T19 P0:     P1 picks Hades - Looking for a Deal [play_from_discard]
+T19 P0:   P1 plays Hades - Looking for a Deal from discard for free
+T19 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T19 P0:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T19 P0:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 6)
+T20 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T20 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T21 P0:   [principles] clocks me 4 / them 4 (rate 3 vs 3), initiative them (-0.17), posture race, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T21 P0: plays Ursula - Vanessa for 2
+T21 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T22 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T22 P1: Milo Thatch - Getting His Hands Dirty is banished
+T22 P1: plays Wasabi - Called into Battle for 5
+T22 P1: plays Jebidiah Farnsworth - Cookie for 2
+T22 P1: quests with Hades - Looking for a Deal (+1, now 7)
+T23 P0:   [principles] clocks me 7 / them 3 (rate 1 vs 5), initiative them (-0.60), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Wasabi - Called into Battle 7.6
+T23 P0: plays Max Goof - Rebellious Teen for 3
+T23 P0:     P0 picks Akood et Emuti [return_song]
+T23 P0:   pays 1 to return Akood et Emuti
+T23 P0: plays Malicious, Mean, and Scary for 3
+T23 P0: Demona - Scourge of the Wyvern Clan is banished
+T24 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T24 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1:     P1 picks Max Goof - Rebellious Teen (P0's) [debuff]
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1:   Wasabi - Called into Battle: TWIN BLADES
+T24 P1: Wasabi - Called into Battle challenges Ursula - Vanessa: deals 4, takes 1
+T24 P1: Ursula - Vanessa is banished
+T24 P1: Max Goof - Rebellious Teen is banished
+T24 P1: quests with Hades - Looking for a Deal (+1, now 8)
+T25 P0:   [principles] clocks me 19 / them 3 (rate 0 vs 5), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Wasabi - Called into Battle 7.6
+T25 P0: plays Akood et Emuti for 3
+T25 P0: plays Max Goof - Rebellious Teen for 1
+T25 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T25 P0:   pays 1 to return Malicious, Mean, and Scary
+T26 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T26 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1: Demona - Scourge of the Wyvern Clan challenges Max Goof - Rebellious Teen: deals 5, takes 2
+T26 P1: Max Goof - Rebellious Teen is banished
+T26 P1: quests with Wasabi - Called into Battle (+2, now 10)
+T26 P1: quests with Hades - Looking for a Deal (+1, now 11)
+T27 P0:   [principles] clocks me 19 / them 2 (rate 0 vs 7), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Demona - Scourge of the Wyvern Clan 5.8
+T27 P0: plays Max Goof - Chart Topper for 6
+T28 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 13)
+T28 P1: plays Mulan - Martial Arts Master for 4
+T28 P1:   Mulan - Martial Arts Master: Way of the Hero
+T28 P1:     P1 picks Wasabi - Called into Battle [buff]
+T28 P1: plays Cheshire Cat - Inexplicable for 3
+T28 P1: quests with Wasabi - Called into Battle (+2, now 15)
+T28 P1: quests with Hades - Looking for a Deal (+1, now 16)
+T29 P0:   [principles] clocks me 5 / them 1 (rate 2 vs 10), initiative them (-0.63), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T29 P0:   Wasabi - Called into Battle: TWIN BLADES
+T29 P0:   Wasabi - Called into Battle: TWIN BLADES
+T29 P0: Max Goof - Chart Topper challenges Wasabi - Called into Battle: deals 4, takes 4
+T29 P0: Wasabi - Called into Battle is banished
+T29 P0: plays Strike a Good Match for 2
+T29 P0:     P0 picks Angel - Siren Singer [discard_own]
+T29 P0:   discards Angel - Siren Singer
+T29 P0: plays To Wither a Flower for 4
+T29 P0: Jebidiah Farnsworth - Cookie is banished
+T30 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 18)
+T30 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 20)
+T30 P1: GAME OVER: P1 wins

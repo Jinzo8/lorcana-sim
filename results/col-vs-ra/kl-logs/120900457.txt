@@ -1,0 +1,84 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 3
+T1 P1: inks Medallion Weights
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Angel - Siren Singer
+T3 P1: inks Jebidiah Farnsworth - Cookie
+T3 P1: plays Pepita - Watchful Alebrije for 2
+T4 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0
+T4 P0: inks Ursula - Vanessa
+T4 P0: plays Ursula - Vanessa for 2
+T5 P1: inks Liquidator - Iced Over
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T5 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T5 P1: Ursula - Vanessa is banished
+T6 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T6 P0: inks Strike a Good Match
+T6 P0: plays Lenny - Toy Binoculars for 3
+T6 P0:     P0 picks Be King Undisputed (P1's) [discard_from_opponent]
+T6 P0:   P1 discards Be King Undisputed
+T7 P1: inks Medallion Weights
+T7 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T7 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T7 P1:     P1 picks Lenny - Toy Binoculars (P0's) [debuff]
+T7 P1: Pepita - Watchful Alebrije challenges Lenny - Toy Binoculars: deals 4, takes 0
+T7 P1: Lenny - Toy Binoculars is banished
+T7 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T8 P0:   [principles] clocks me 34 / them 6 (rate 0 vs 3), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Peter Pan's Shadow - Elusive Prankster 6.1
+T8 P0: inks Max Goof - Rebellious Teen
+T8 P0: plays Ariel - Ethereal Voice for 4
+T9 P1: inks Pepita - Watchful Alebrije
+T9 P1: plays Hades - Looking for a Deal for 5
+T9 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T9 P1:   P0 puts Ariel - Ethereal Voice on the bottom of their deck
+T9 P1: quests with Pepita - Watchful Alebrije (+1, now 2)
+T9 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T9 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T10 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 4), initiative them (-0.87), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 5.5, Peter Pan's Shadow - Elusive Prankster 5.1
+T10 P0: inks Ursula - Vanessa
+T10 P0: plays Tod - Clever Fox for 3
+T10 P0:     P0 picks Akood et Emuti [discard_own]
+T10 P0:   discards Akood et Emuti
+T11 P1: plays Wasabi - Called into Battle for 5
+T11 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T11 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T11 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T11 P1: quests with Hades - Looking for a Deal (+1, now 8)
+T12 P0:   [principles] clocks me 13 / them 2 (rate 1 vs 6), initiative them (-0.70), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 5.6, Hades - Looking for a Deal 3.5
+T12 P0: inks Ariel - Ethereal Voice
+T12 P0: plays Akood et Emuti for 3
+T12 P0: plays Max Goof - Rebellious Teen for 1
+T12 P0:     P0 picks Akood et Emuti [return_song]
+T12 P0:   pays 1 to return Akood et Emuti
+T13 P1: plays Cheshire Cat - Inexplicable for 3
+T13 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T13 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T13 P1: quests with Wasabi - Called into Battle (+2, now 12)
+T13 P1: quests with Hades - Looking for a Deal (+1, now 13)
+T13 P1: quests with Pepita - Watchful Alebrije (+1, now 14)
+T14 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 7), initiative them (-0.57), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 3.6, Hades - Looking for a Deal 2.5
+T14 P0: inks Prince Phillip - Vanquisher of Foes
+T14 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T14 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T14 P0:     P0 picks Akood et Emuti [discard_own]
+T14 P0:   discards Akood et Emuti, returns Wasabi - Called into Battle to hand
+T15 P1: plays Wasabi - Called into Battle for 5
+T15 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 15)
+T15 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T15 P1: quests with Pepita - Watchful Alebrije (+1, now 17)
+T15 P1: quests with Hades - Looking for a Deal (+1, now 18)
+T15 P1: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T16 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 7), initiative them (-0.26), posture defend, safe questers 1/3, top threats: Wasabi - Called into Battle 3.6, Hades - Looking for a Deal 2.5
+T16 P0: plays Chernabog - Unnatural Force for 5
+T16 P0:     P0 picks Wasabi - Called into Battle (P1's) [shuffle_away]
+T16 P0:   shuffles Wasabi - Called into Battle into P1's deck
+T16 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T16 P0: Max Goof - Rebellious Teen challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T16 P0: Max Goof - Rebellious Teen is banished
+T16 P0: Pepita - Watchful Alebrije is banished
+T17 P1: inks Jebidiah Farnsworth - Cookie
+T17 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 20)
+T17 P1: GAME OVER: P1 wins

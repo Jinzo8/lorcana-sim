@@ -1,0 +1,113 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Luisa Madrigal - Confident Climber
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Tod - Clever Fox
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Liquidator - Iced Over
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.24), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Max Goof - Rebellious Teen
+T5 P0: plays Max Goof - Karaoke Star for 3
+T5 P0:     P0 picks Akood et Emuti [discard_song_draw2]
+T5 P0:   discards Akood et Emuti, draws 2
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T6 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T6 P1: Ursula - Vanessa is banished
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.42), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Ursula - Vanessa
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [discard_own]
+T7 P0:   discards Milo Thatch - Getting His Hands Dirty
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T8 P1: quests with Pepita - Watchful Alebrije (+1, now 4)
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T9 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.35), posture defend, safe questers 0/2, top threats: Dumbo - Ninth Wonder of the Universe 5.4, Peter Pan's Shadow - Elusive Prankster 5.1
+T9 P0: inks Strike a Good Match
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [shuffle_away]
+T9 P0:   shuffles Dumbo - Ninth Wonder of the Universe into P1's deck
+T9 P0: sings Malicious, Mean, and Scary with Tod - Clever Fox
+T9 P0: Max Goof - Karaoke Star challenges Pepita - Watchful Alebrije: deals 1, takes 2
+T9 P0: Pepita - Watchful Alebrije is banished
+T10 P1: inks Luisa Madrigal - Confident Climber
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: Luisa Madrigal - Pushing Through challenges Max Goof - Karaoke Star: deals 2, takes 1
+T10 P1: Max Goof - Karaoke Star is banished
+T10 P1: Peter Pan's Shadow - Elusive Prankster challenges Tod - Clever Fox: deals 2, takes 1
+T10 P1: Tod - Clever Fox is banished
+T10 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T11 P0:   [principles] clocks me 34 / them 6 (rate 0 vs 2), initiative them (-0.71), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5, Luisa Madrigal - Pushing Through 5.6
+T11 P0: inks Max Goof - Chart Topper
+T11 P0: plays Akood et Emuti for 3
+T11 P0: plays Meilin Lee - Losing Control for 1
+T11 P0:     P0 picks To Wither a Flower [look_take]
+T12 P1: plays Wasabi - Called into Battle for 5
+T12 P1: quests with Hades - Looking for a Deal (+1, now 6)
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T13 P0:   [principles] clocks me 13 / them 3 (rate 1 vs 4), initiative them (-0.47), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 7.6, Hades - Looking for a Deal 4.5
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower, returns Wasabi - Called into Battle to hand
+T13 P0: Meilin Lee - Losing Control challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T14 P1: inks Vincenzo Santorini - On the Run
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1: Hades - Looking for a Deal challenges Meilin Lee - Losing Control: deals 3, takes 2
+T14 P1: Meilin Lee - Losing Control is banished
+T15 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 3), initiative even (-0.12), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T15 P0: inks Circle of Life
+T15 P0: plays Circle of Life for 8
+T15 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T15 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T15 P0:     P0 picks Chernabog - Unnatural Force [discard_own]
+T15 P0:   discards Chernabog - Unnatural Force, returns Demona - Scourge of the Wyvern Clan to hand
+T15 P0: Milo Thatch - Getting His Hands Dirty challenges Hades - Looking for a Deal: deals 5, takes 3
+T15 P0: Hades - Looking for a Deal is banished
+T16 P1: inks Luisa Madrigal - Pushing Through
+T16 P1: plays Wasabi - Called into Battle for 5
+T17 P0:   [principles] clocks me 4 / them 5 (rate 6 vs 2), initiative me (+0.33), posture race, safe questers 1/2, top threats: Wasabi - Called into Battle 9.6
+T17 P0: inks Angel - Siren Singer
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 6)
+T18 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T18 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T18 P1: quests with Wasabi - Called into Battle (+2, now 9)
+T19 P0:   [principles] clocks me 2 / them 3 (rate 9 vs 4), initiative me (+0.24), posture race, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 5.8, Wasabi - Called into Battle 5.6
+T19 P0:   Wasabi - Called into Battle: TWIN BLADES
+T19 P0:   Wasabi - Called into Battle: TWIN BLADES
+T19 P0: Prince Phillip - Vanquisher of Foes challenges Wasabi - Called into Battle: deals 6, takes 4
+T19 P0: Wasabi - Called into Battle is banished
+T19 P0: plays Meilin Lee - Losing Control for 3
+T19 P0:     P0 picks Circle of Life [look_take]
+T19 P0: plays Angel - Siren Singer for 2
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 12)
+T20 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T20 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T20 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T20 P1: Milo Thatch - Getting His Hands Dirty is banished
+T21 P0:   [principles] clocks me 1 / them 3 (rate 8 vs 4), initiative me (+0.22), posture race, safe questers 1/4, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T21 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 15)
+T21 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 18)
+T21 P0: quests with Meilin Lee - Losing Control (+1, now 19)
+T21 P0: quests with Angel - Siren Singer (+1, now 20)
+T21 P0: GAME OVER: P0 wins

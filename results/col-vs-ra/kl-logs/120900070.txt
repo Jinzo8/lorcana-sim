@@ -1,0 +1,133 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Strike a Good Match
+T2 P1: inks Demona - Scourge of the Wyvern Clan
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Tod - Clever Fox
+T3 P0: plays Aladdin - Doing His Part for 2
+T4 P1: inks Liquidator - Iced Over
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.24), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Strike a Good Match
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Meilin Lee - Losing Control [look_take]
+T6 P1: inks Cheshire Cat - Inexplicable
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative them (-0.18), posture defend, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Angel - Siren Singer
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Max Goof - Rebellious Teen [discard_own]
+T7 P0:   discards Max Goof - Rebellious Teen
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 5), initiative them (-0.21), posture defend, safe questers 0/3, top threats: Mulan - Martial Arts Master 9.2, Cheshire Cat - Inexplicable 5.2
+T9 P0: inks Meilin Lee - Losing Control
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T11 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.20), posture defend, safe questers 0/3, top threats: Hades - Looking for a Deal 5.5, Cheshire Cat - Inexplicable 5.2
+T11 P0: inks Malicious, Mean, and Scary
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Hades - Looking for a Deal (P1's) [shuffle_away]
+T11 P0:   shuffles Hades - Looking for a Deal into P1's deck
+T11 P0: Aladdin - Doing His Part challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T11 P0: Aladdin - Doing His Part is banished
+T11 P0: Pepita - Watchful Alebrije is banished
+T12 P1: inks Mulan - Martial Arts Master
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Luisa Madrigal - Pushing Through challenges Tod - Clever Fox: deals 2, takes 1
+T12 P1: Tod - Clever Fox is banished
+T12 P1: Cheshire Cat - Inexplicable challenges Meilin Lee - Losing Control: deals 3, takes 2
+T12 P1: Meilin Lee - Losing Control is banished
+T13 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.29), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Cheshire Cat - Inexplicable 5.2
+T13 P0: inks Tod - Clever Fox
+T13 P0: plays To Wither a Flower for 4
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T13 P0: Cheshire Cat - Inexplicable is banished
+T13 P0: plays Akood et Emuti for 3
+T14 P1: inks Medallion Weights
+T14 P1: plays Mulan - Elite Archer for 6
+T14 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T15 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.30), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Mulan - Elite Archer 9.4
+T15 P0: plays Lenny - Toy Binoculars for 3
+T15 P0: plays Malicious, Mean, and Scary for 3
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 2)
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Chernabog - Unnatural Force: deals 5, takes 5
+T16 P1: Chernabog - Unnatural Force is banished
+T16 P1: Demona - Scourge of the Wyvern Clan is banished
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Lenny - Toy Binoculars (P0's) [debuff]
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Mulan - Elite Archer challenges Lenny - Toy Binoculars: deals 2, takes 0
+T16 P1: Lenny - Toy Binoculars is banished
+T16 P1: plays Cheshire Cat - Inexplicable for 3
+T17 P0:   [principles] clocks me 31 / them 4 (rate 0 vs 4), initiative them (-0.79), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 9.4, Cheshire Cat - Inexplicable 5.2
+T17 P0: plays Malicious, Mean, and Scary for 3
+T18 P1: plays Pepita - Watchful Alebrije for 2
+T18 P1: plays Liquidator - Iced Over for 2
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T18 P1: quests with Mulan - Elite Archer (+2, now 7)
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 8)
+T19 P0:   [principles] clocks me 31 / them 3 (rate 0 vs 5), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 7.4, Cheshire Cat - Inexplicable 4.2
+T19 P0: plays To Wither a Flower for 4
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T20 P1: plays Jebidiah Farnsworth - Cookie for 2
+T20 P1: quests with Mulan - Elite Archer (+2, now 10)
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 11)
+T20 P1: quests with Pepita - Watchful Alebrije (+1, now 12)
+T21 P0:   [principles] clocks me 31 / them 2 (rate 0 vs 4), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 5.4, Cheshire Cat - Inexplicable 3.2
+T21 P0: plays Max Goof - Karaoke Star for 3
+T21 P0:     P0 picks Circle of Life [discard_song_draw2]
+T21 P0:   discards Circle of Life, draws 2
+T21 P0: plays Max Goof - Rebellious Teen for 3
+T21 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T21 P0:   pays 1 to return Malicious, Mean, and Scary
+T22 P1: plays Mulan - Martial Arts Master for 4
+T22 P1:   Mulan - Martial Arts Master: Way of the Hero
+T22 P1:     P1 picks Mulan - Elite Archer [buff]
+T22 P1: quests with Mulan - Elite Archer (+2, now 14)
+T22 P1: quests with Pepita - Watchful Alebrije (+1, now 15)
+T22 P1: quests with Cheshire Cat - Inexplicable (+1, now 16)
+T23 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 6), initiative them (-0.36), posture defend, safe questers 0/2, top threats: Mulan - Elite Archer 3.4, Mulan - Martial Arts Master 3.2
+T23 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T23 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T23 P0: Max Goof - Rebellious Teen challenges Mulan - Elite Archer: deals 2, takes 2
+T23 P0: Max Goof - Rebellious Teen is banished
+T23 P0: Mulan - Elite Archer is banished
+T23 P0: plays Malicious, Mean, and Scary for 3
+T23 P0: Cheshire Cat - Inexplicable is banished
+T23 P0: quests with Max Goof - Karaoke Star (+4, now 6)
+T23 P0: plays Strike a Good Match for 2
+T23 P0:     P0 picks Angel - Siren Singer [discard_own]
+T23 P0:   discards Angel - Siren Singer
+T24 P1: Pepita - Watchful Alebrije challenges Max Goof - Karaoke Star: deals 4, takes 1
+T24 P1: Max Goof - Karaoke Star is banished
+T24 P1: quests with Mulan - Martial Arts Master (+2, now 18)
+T24 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T24 P1:     P1 picks Liquidator - Iced Over [buff]
+T25 P0:   [principles] clocks me 24 / them 1 (rate 0 vs 3), initiative them (-0.77), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 3.2, Pepita - Watchful Alebrije 2.0
+T25 P0: plays Ursula - Vanessa for 2
+T25 P0: plays Akood et Emuti for 3
+T25 P0: plays Meilin Lee - Losing Control for 1
+T25 P0:     P0 picks Circle of Life [look_take]
+T26 P1: quests with Mulan - Martial Arts Master (+2, now 20)
+T26 P1: GAME OVER: P1 wins

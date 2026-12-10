@@ -1,0 +1,135 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 4
+T1 P1: inks Mulan - Martial Arts Master
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Ursula - Vanessa
+T3 P1: inks Liquidator - Iced Over
+T3 P1: plays Pepita - Watchful Alebrije for 2
+T4 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0
+T4 P0: inks Ursula - Vanessa
+T5 P1: inks Luisa Madrigal - Pushing Through
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T6 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.87), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T6 P0: inks Angel - Siren Singer
+T6 P0: plays Meilin Lee - Losing Control for 3
+T6 P0:     P0 picks Malicious, Mean, and Scary [look_take]
+T7 P1: inks Mulan - Martial Arts Master
+T7 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T7 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T7 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T7 P1: Pepita - Watchful Alebrije challenges Meilin Lee - Losing Control: deals 4, takes 2
+T7 P1: Meilin Lee - Losing Control is banished
+T7 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T8 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T8 P0: inks Max Goof - Chart Topper
+T8 P0: plays Malicious, Mean, and Scary for 3
+T8 P0: Pepita - Watchful Alebrije is banished
+T9 P1: inks Liquidator - Iced Over
+T9 P1: plays Wasabi - Called into Battle for 5
+T9 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T9 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 4)
+T10 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 4), initiative them (-0.87), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 9.6, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T10 P0: inks Milo Thatch - Getting His Hands Dirty
+T10 P0: plays To Wither a Flower for 4
+T10 P0:   Wasabi - Called into Battle: TWIN BLADES
+T10 P0:   Wasabi - Called into Battle: TWIN BLADES
+T10 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T11 P1: inks Vincenzo Santorini - On the Run
+T11 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 5)
+T11 P1: quests with Wasabi - Called into Battle (+2, now 7)
+T12 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 5), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Wasabi - Called into Battle 7.6
+T12 P0: inks Milo Thatch - Getting His Hands Dirty
+T12 P0: plays Don Karnage - Debonair Pirate for 6
+T12 P0:   Wasabi - Called into Battle: TWIN BLADES
+T12 P0:   Wasabi - Called into Battle: TWIN BLADES
+T12 P0:   Wasabi - Called into Battle: TWIN BLADES
+T12 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T13 P1: inks Pepita - Watchful Alebrije
+T13 P1: plays Cheshire Cat - Inexplicable for 3
+T13 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T13 P1: plays Pepita - Watchful Alebrije for 2
+T13 P1: plays Luisa Madrigal - Pushing Through for 1
+T13 P1: quests with Wasabi - Called into Battle (+2, now 11)
+T14 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 7), initiative them (-0.52), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Wasabi - Called into Battle 5.6
+T14 P0: inks Strike a Good Match
+T14 P0: plays Don Karnage - Debonair Pirate for 6
+T14 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P0: Don Karnage - Debonair Pirate challenges Wasabi - Called into Battle: deals 3, takes 4
+T14 P0: Wasabi - Called into Battle is banished
+T15 P1: Demona - Scourge of the Wyvern Clan challenges Don Karnage - Debonair Pirate: deals 5, takes 3
+T15 P1: Don Karnage - Debonair Pirate is banished
+T15 P1: plays Cheshire Cat - Inexplicable for 3
+T15 P1: quests with Pepita - Watchful Alebrije (+1, now 12)
+T15 P1: quests with Luisa Madrigal - Pushing Through (+1, now 13)
+T15 P1: quests with Cheshire Cat - Inexplicable (+1, now 14)
+T16 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 6), initiative them (-0.42), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Cheshire Cat - Inexplicable 2.2
+T16 P0: plays To Wither a Flower for 4
+T16 P0: Demona - Scourge of the Wyvern Clan is banished
+T16 P0: Pepita - Watchful Alebrije is banished
+T16 P0: Luisa Madrigal - Pushing Through is banished
+T16 P0: plays Meilin Lee - Losing Control for 3
+T16 P0:     P0 picks Akood et Emuti [look_take]
+T16 P0: quests with Don Karnage - Debonair Pirate (+2, now 2)
+T17 P1: quests with Cheshire Cat - Inexplicable (+1, now 15)
+T17 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T17 P1: moves Cheshire Cat - Inexplicable to Merlin's Shop and Smithy - Magical Market
+T17 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T18 P0:   [principles] clocks me 5 / them 2 (rate 3 vs 2), initiative even (+0.12), posture defend, safe questers 1/2, top threats: Cheshire Cat - Inexplicable 3.2, Cheshire Cat - Inexplicable 3.2
+T18 P0: sings Circle of Life with Don Karnage - Debonair Pirate, Meilin Lee - Losing Control
+T18 P0:     P0 picks Don Karnage - Debonair Pirate [play_from_discard]
+T18 P0:   P0 plays Don Karnage - Debonair Pirate from discard for free
+T18 P0: Cheshire Cat - Inexplicable is banished
+T18 P0: plays Tod - Clever Fox for 3
+T18 P0:     P0 picks Akood et Emuti [discard_own]
+T18 P0:   discards Akood et Emuti
+T18 P0: plays Meilin Lee - Losing Control for 3
+T18 P0:     P0 picks Akood et Emuti [look_take]
+T19 P1: plays Mulan - Martial Arts Master for 4
+T19 P1:   Mulan - Martial Arts Master: Way of the Hero
+T19 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T19 P1: moves Cheshire Cat - Inexplicable to Merlin's Shop and Smithy - Magical Market
+T19 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T19 P1: Cheshire Cat - Inexplicable challenges Meilin Lee - Losing Control: deals 3, takes 2
+T19 P1: Meilin Lee - Losing Control is banished
+T20 P0:   [principles] clocks me 3 / them 1 (rate 6 vs 3), initiative me (+0.38), posture defend, safe questers 2/4, top threats: Mulan - Martial Arts Master 3.2, Cheshire Cat - Inexplicable 2.2
+T20 P0: plays Malicious, Mean, and Scary for 3
+T20 P0: Cheshire Cat - Inexplicable is banished
+T20 P0: quests with Don Karnage - Debonair Pirate (+2, now 4)
+T20 P0: quests with Don Karnage - Debonair Pirate (+2, now 6)
+T20 P0: quests with Meilin Lee - Losing Control (+1, now 7)
+T20 P0: plays Akood et Emuti for 3
+T20 P0: quests with Tod - Clever Fox (+1, now 8)
+T21 P1: moves Mulan - Martial Arts Master to Merlin's Shop and Smithy - Magical Market
+T21 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T21 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T21 P1: quests with Mulan - Martial Arts Master (+1, now 19)
+T21 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T21 P1:     P1 picks Dumbo - Ninth Wonder of the Universe [buff]
+T21 P1: Dumbo - Ninth Wonder of the Universe challenges Meilin Lee - Losing Control: deals 3, takes 2
+T21 P1: Meilin Lee - Losing Control is banished
+T22 P0:   [principles] clocks me 3 / them 1 (rate 5 vs 3), initiative me (+0.33), posture defend, safe questers 2/3, top threats: Mulan - Martial Arts Master 3.2, Dumbo - Ninth Wonder of the Universe 2.3
+T22 P0: Tod - Clever Fox challenges Mulan - Martial Arts Master: deals 1, takes 2
+T22 P0: Tod - Clever Fox is banished
+T22 P0: plays Malicious, Mean, and Scary for 3
+T22 P0: Mulan - Martial Arts Master is banished
+T22 P0: Dumbo - Ninth Wonder of the Universe is banished
+T22 P0: quests with Don Karnage - Debonair Pirate (+2, now 10)
+T22 P0: quests with Don Karnage - Debonair Pirate (+2, now 12)
+T22 P0: plays Akood et Emuti for 3
+T22 P0: inks Max Goof - Chart Topper
+T23 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T23 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T23 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T23 P1: moves Peter Pan's Shadow - Elusive Prankster to Merlin's Shop and Smithy - Magical Market
+T23 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T23 P1: GAME OVER: P1 wins

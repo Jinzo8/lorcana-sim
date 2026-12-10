@@ -1,0 +1,120 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Milo Thatch - Getting His Hands Dirty
+T2 P1: inks Luisa Madrigal - Pushing Through
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Ursula - Vanessa
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Liquidator - Iced Over
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.14), posture flip, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Tod - Clever Fox
+T5 P0: plays Malicious, Mean, and Scary for 3
+T5 P0: sings To Wither a Flower with Ursula - Vanessa
+T5 P0: Luisa Madrigal - Pushing Through is banished
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T7 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.06), posture flip, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T7 P0: plays Akood et Emuti for 3
+T7 P0: quests with Ursula - Vanessa (+1, now 1)
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Ursula - Vanessa: deals 2, takes 1
+T9 P0:   [principles] clocks me 12 / them 6 (rate 1 vs 3), initiative them (-0.42), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 11.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: plays To Wither a Flower for 4
+T9 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T10 P1:   P0 puts Ursula - Vanessa on the bottom of their deck
+T10 P1: quests with Mulan - Martial Arts Master (+2, now 3)
+T10 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T10 P1:     P1 picks Hades - Looking for a Deal [buff]
+T11 P0:   [principles] clocks me 32 / them 5 (rate 0 vs 3), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Mulan - Martial Arts Master 11.2, Hades - Looking for a Deal 6.5
+T11 P0: inks Tod - Clever Fox
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T11 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T11 P0:     P1 picks Luisa Madrigal - Pushing Through [play_from_discard]
+T11 P0:   P1 plays Luisa Madrigal - Pushing Through from discard for free
+T12 P1: inks Cheshire Cat - Inexplicable
+T12 P1: plays Be King Undisputed for 4
+T12 P1:   Be King Undisputed: effect
+T12 P1:     P0 picks Chernabog - Unnatural Force [banish_own]
+T12 P1: Chernabog - Unnatural Force is banished
+T12 P1: quests with Hades - Looking for a Deal (+1, now 4)
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 5)
+T13 P0:   [principles] clocks me 32 / them 6 (rate 0 vs 2), initiative them (-0.74), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5, Luisa Madrigal - Pushing Through 5.6
+T13 P0: inks Milo Thatch - Getting His Hands Dirty
+T13 P0: plays Don Karnage - Debonair Pirate for 6
+T14 P1: plays Mulan - Elite Archer for 6
+T14 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T15 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.26), posture flip, safe questers 1/1, top threats: Mulan - Elite Archer 9.4, Hades - Looking for a Deal 5.5
+T15 P0: quests with Don Karnage - Debonair Pirate (+2, now 3)
+T15 P0: plays Max Goof - Rebellious Teen for 3
+T15 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T15 P0:   pays 1 to return Malicious, Mean, and Scary
+T16 P1: quests with Mulan - Elite Archer (+2, now 7)
+T16 P1: plays Jebidiah Farnsworth - Cookie for 2
+T16 P1: plays Liquidator - Iced Over for 2
+T16 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T17 P0:   [principles] clocks me 5 / them 3 (rate 3 vs 4), initiative them (-0.28), posture defend, safe questers 1/2, top threats: Mulan - Elite Archer 7.4, Hades - Looking for a Deal 4.5
+T17 P0: plays Malicious, Mean, and Scary for 3
+T17 P0: quests with Don Karnage - Debonair Pirate (+2, now 5)
+T17 P0: plays Tod - Clever Fox for 3
+T17 P0:     P0 picks Akood et Emuti [discard_own]
+T17 P0:   discards Akood et Emuti
+T17 P0: inks Circle of Life
+T18 P1: plays Vincenzo Santorini - On the Run for 4
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:     P1 picks Max Goof - Rebellious Teen (P0's) [damage]
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:     P1 picks Tod - Clever Fox (P0's) [damage]
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1: Mulan - Elite Archer challenges Don Karnage - Debonair Pirate: deals 2, takes 3
+T18 P1: Max Goof - Rebellious Teen is banished
+T18 P1: Tod - Clever Fox is banished
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1: Liquidator - Iced Over challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T18 P1: Don Karnage - Debonair Pirate is banished
+T18 P1: Liquidator - Iced Over is banished
+T18 P1: moves Luisa Madrigal - Pushing Through to Merlin's Shop and Smithy - Magical Market
+T18 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T18 P1: quests with Hades - Looking for a Deal (+1, now 9)
+T18 P1: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T19 P0:   [principles] clocks me 26 / them 2 (rate 0 vs 6), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 5.5, Mulan - Elite Archer 5.4
+T19 P0: plays Max Goof - Karaoke Star for 3
+T19 P0:     P0 picks To Wither a Flower [discard_song_draw2]
+T19 P0:   discards To Wither a Flower, draws 2
+T19 P0: plays Angel - Siren Singer for 2
+T20 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T20 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T20 P1:     P1 picks Max Goof - Karaoke Star (P0's) [debuff]
+T20 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T20 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T20 P1: Hades - Looking for a Deal challenges Max Goof - Karaoke Star: deals 3, takes 1
+T20 P1: Max Goof - Karaoke Star is banished
+T20 P1: quests with Vincenzo Santorini - On the Run (+2, now 12)
+T20 P1: quests with Mulan - Elite Archer (+2, now 14)
+T20 P1: quests with Luisa Madrigal - Pushing Through (+1, now 15)
+T20 P1: moves Hades - Looking for a Deal to Merlin's Shop and Smithy - Magical Market
+T20 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T21 P0:   [principles] clocks me 10 / them 1 (rate 1 vs 7), initiative them (-0.65), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 3.5, Mulan - Elite Archer 3.4
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0: Angel - Siren Singer challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T21 P0: Luisa Madrigal - Pushing Through is banished
+T21 P0: plays Akood et Emuti for 3
+T21 P0: plays Max Goof - Chart Topper for 4
+T22 P1: quests with Mulan - Elite Archer (+2, now 18)
+T22 P1: quests with Vincenzo Santorini - On the Run (+2, now 20)
+T22 P1: GAME OVER: P1 wins

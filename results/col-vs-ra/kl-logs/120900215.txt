@@ -1,0 +1,214 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 5
+T1 P1: inks Hades - Looking for a Deal
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Prince Phillip - Vanquisher of Foes
+T2 P0: plays Angel - Siren Singer for 1
+T3 P1: inks Demona - Scourge of the Wyvern Clan
+T3 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T4 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.73), posture race, safe questers 1/1, top threats: none
+T4 P0: inks Prince Phillip - Vanquisher of Foes
+T4 P0: Angel - Siren Singer challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T5 P1: inks Jebidiah Farnsworth - Cookie
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T6 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.03), posture race, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T6 P0: inks Ursula - Vanessa
+T6 P0: plays Tod - Clever Fox for 3
+T6 P0:     P0 picks Strike a Good Match [discard_own]
+T6 P0:   discards Strike a Good Match
+T6 P0: Angel - Siren Singer challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T7 P1: inks Merlin's Shop and Smithy - Magical Market
+T7 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T7 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T7 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T7 P1: Peter Pan's Shadow - Elusive Prankster challenges Tod - Clever Fox: deals 2, takes 1
+T7 P1: Tod - Clever Fox is banished
+T8 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.39), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T8 P0: inks Max Goof - Rebellious Teen
+T8 P0: plays Meilin Lee - Losing Control for 3
+T8 P0:     P0 picks Circle of Life [look_take]
+T8 P0: sings Malicious, Mean, and Scary with Angel - Siren Singer
+T8 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T9 P1: inks Mulan - Elite Archer
+T9 P1: plays Hades - Looking for a Deal for 5
+T9 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T9 P1:   P0 puts Meilin Lee - Losing Control on the bottom of their deck
+T9 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Angel - Siren Singer: deals 4, takes 2
+T9 P1: Angel - Siren Singer is banished
+T10 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Hades - Looking for a Deal 6.5
+T10 P0: inks Malicious, Mean, and Scary
+T10 P0: plays Chernabog - Unnatural Force for 5
+T10 P0:     P0 picks Hades - Looking for a Deal (P1's) [shuffle_away]
+T10 P0:   shuffles Hades - Looking for a Deal into P1's deck
+T10 P0:     P1 picks Peter Pan's Shadow - Elusive Prankster [play_from_discard]
+T10 P0:   P1 plays Peter Pan's Shadow - Elusive Prankster from discard for free
+T10 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T10 P0:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T11 P1: inks Demona - Scourge of the Wyvern Clan
+T11 P1: plays Be King Undisputed for 4
+T11 P1:   Be King Undisputed: effect
+T11 P1:     P0 picks Chernabog - Unnatural Force [banish_own]
+T11 P1: Chernabog - Unnatural Force is banished
+T11 P1: moves Isis Vanderchill - Ice Queen of St. Canard to Merlin's Shop and Smithy - Magical Market
+T11 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T11 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 2)
+T11 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T12 P0:   [principles] clocks me 34 / them 7 (rate 0 vs 2), initiative them (-0.73), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T12 P0: inks Meilin Lee - Losing Control
+T12 P0: plays Akood et Emuti for 3
+T13 P1: plays Wasabi - Called into Battle for 5
+T13 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 4)
+T13 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T14 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 4), initiative them (-0.81), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 9.6, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T14 P0: inks Max Goof - Rebellious Teen
+T14 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T14 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T14 P0:     P0 picks Circle of Life [discard_own]
+T14 P0:   discards Circle of Life, returns Wasabi - Called into Battle to hand
+T15 P1: inks Cheshire Cat - Inexplicable
+T15 P1: plays Wasabi - Called into Battle for 5
+T15 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T15 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 7)
+T15 P1: moves Peter Pan's Shadow - Elusive Prankster to Merlin's Shop and Smithy - Magical Market
+T15 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T16 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 4), initiative them (-0.20), posture flip, safe questers 1/1, top threats: Wasabi - Called into Battle 7.6, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T16 P0: inks Tod - Clever Fox
+T16 P0: plays Circle of Life for 8
+T16 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T16 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T16 P0:     P0 picks Wasabi - Called into Battle (P1's) [shuffle_away]
+T16 P0:   shuffles Wasabi - Called into Battle into P1's deck
+T16 P0: Milo Thatch - Getting His Hands Dirty challenges Isis Vanderchill - Ice Queen of St. Canard: deals 5, takes 4
+T16 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T17 P1: plays Mulan - Martial Arts Master for 4
+T17 P1:   Mulan - Martial Arts Master: Way of the Hero
+T17 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T17 P1: Peter Pan's Shadow - Elusive Prankster challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T17 P1: Milo Thatch - Getting His Hands Dirty is banished
+T17 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T17 P1: moves Mulan - Martial Arts Master to Merlin's Shop and Smithy - Magical Market
+T17 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T18 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 2), initiative me (+0.15), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 11.2
+T18 P0: inks Ursula - Vanessa
+T18 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T18 P0: Chernabog - Unnatural Force challenges Merlin's Shop and Smithy - Magical Market: deals 5, takes 0
+T18 P0: Merlin's Shop and Smithy - Magical Market is banished
+T19 P1: plays Mulan - Martial Arts Master for 4
+T19 P1:   Mulan - Martial Arts Master: Way of the Hero
+T19 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T19 P1: sings Be King Undisputed with Mulan - Martial Arts Master
+T19 P1:   Be King Undisputed: effect
+T19 P1:     P0 picks Chernabog - Unnatural Force [banish_own]
+T19 P1: Chernabog - Unnatural Force is banished
+T19 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T19 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T19 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T20 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 5), initiative even (-0.10), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 5.2, Mulan - Martial Arts Master 5.2
+T20 P0: Prince Phillip - Vanquisher of Foes challenges Mulan - Martial Arts Master: deals 6, takes 2
+T20 P0: Mulan - Martial Arts Master is banished
+T20 P0: plays Max Goof - Rebellious Teen for 3
+T20 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T20 P0:   pays 1 to return Malicious, Mean, and Scary
+T21 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T21 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T21 P1:     P1 picks Max Goof - Rebellious Teen (P0's) [debuff]
+T21 P1: Mulan - Martial Arts Master challenges Max Goof - Rebellious Teen: deals 2, takes 2
+T21 P1: Max Goof - Rebellious Teen is banished
+T21 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T21 P1: plays Jebidiah Farnsworth - Cookie for 2
+T22 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 4), initiative them (-0.23), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 7.2, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T22 P0: plays Malicious, Mean, and Scary for 3
+T22 P0: Mulan - Martial Arts Master is banished
+T22 P0: Prince Phillip - Vanquisher of Foes challenges Peter Pan's Shadow - Elusive Prankster: deals 6, takes 2
+T22 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T22 P0: plays Akood et Emuti for 3
+T22 P0: plays Ariel - Ethereal Voice for 2
+T23 P1: Jebidiah Farnsworth - Cookie challenges Prince Phillip - Vanquisher of Foes: deals 3, takes 6
+T23 P1: Prince Phillip - Vanquisher of Foes is banished
+T23 P1: Jebidiah Farnsworth - Cookie is banished
+T23 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T23 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T23 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T23 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ariel - Ethereal Voice: deals 4, takes 3
+T23 P1: Ariel - Ethereal Voice is banished
+T23 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T24 P0:   [principles] clocks me 34 / them 7 (rate 0 vs 1), initiative them (-0.36), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T24 P0: plays Max Goof - Chart Topper for 6
+T25 P1: plays Pepita - Watchful Alebrije for 2
+T25 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T26 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 2), initiative even (+0.03), posture flip, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 5.1, Pepita - Watchful Alebrije 5.0
+T26 P0: plays Max Goof - Chart Topper for 6
+T26 P0: quests with Max Goof - Chart Topper (+2, now 2)
+T26 P0:     P0 picks Strike a Good Match [song_from_discard]
+T26 P0:   plays Strike a Good Match from discard for free
+T26 P0:     P0 picks Max Goof - Karaoke Star [discard_own]
+T26 P0:   discards Max Goof - Karaoke Star
+T27 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T27 P1: plays Jebidiah Farnsworth - Cookie for 2
+T27 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T27 P1: moves Peter Pan's Shadow - Elusive Prankster to Merlin's Shop and Smithy - Magical Market
+T27 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T27 P1: quests with Pepita - Watchful Alebrije (+1, now 14)
+T28 P0:   [principles] clocks me 4 / them 3 (rate 4 vs 2), initiative me (+0.15), posture flip, safe questers 2/2, top threats: Peter Pan's Shadow - Elusive Prankster 4.1, Pepita - Watchful Alebrije 4.0
+T28 P0: plays Don Karnage - Debonair Pirate for 6
+T28 P0: quests with Max Goof - Chart Topper (+2, now 4)
+T28 P0:     P0 picks Malicious, Mean, and Scary [song_from_discard]
+T28 P0:   plays Malicious, Mean, and Scary from discard for free
+T28 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T28 P0: Max Goof - Chart Topper challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T28 P0: Pepita - Watchful Alebrije is banished
+T28 P0: plays Meilin Lee - Losing Control for 3
+T29 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T29 P1: Jebidiah Farnsworth - Cookie challenges Max Goof - Chart Topper: deals 3, takes 4
+T29 P1: Max Goof - Chart Topper is banished
+T29 P1: Jebidiah Farnsworth - Cookie is banished
+T29 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T29 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T29 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T30 P0:   [principles] clocks me 3 / them 3 (rate 5 vs 2), initiative me (+0.36), posture race, safe questers 2/3, top threats: Dumbo - Ninth Wonder of the Universe 4.3, Peter Pan's Shadow - Elusive Prankster 4.1
+T30 P0: plays Tod - Clever Fox for 3
+T30 P0:     P0 picks Strike a Good Match [discard_own]
+T30 P0:   discards Strike a Good Match
+T30 P0: quests with Max Goof - Chart Topper (+2, now 6)
+T30 P0:     P0 picks Akood et Emuti [song_from_discard]
+T30 P0:   plays Akood et Emuti from discard for free
+T30 P0: quests with Don Karnage - Debonair Pirate (+2, now 8)
+T30 P0: plays Akood et Emuti for 3
+T30 P0: plays Angel - Siren Singer for 0
+T30 P0: quests with Meilin Lee - Losing Control (+1, now 9)
+T31 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T31 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T31 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T31 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T31 P1: Peter Pan's Shadow - Elusive Prankster challenges Tod - Clever Fox: deals 2, takes 1
+T31 P1: Tod - Clever Fox is banished
+T32 P0:   [principles] clocks me 2 / them 2 (rate 6 vs 4), initiative me (+0.16), posture race, safe questers 1/4, top threats: Demona - Scourge of the Wyvern Clan 5.8, Dumbo - Ninth Wonder of the Universe 3.3
+T32 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T32 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T32 P0:     P0 picks Ursula - Vanessa [discard_own]
+T32 P0:   discards Ursula - Vanessa, returns Demona - Scourge of the Wyvern Clan to hand
+T32 P0: quests with Max Goof - Chart Topper (+2, now 11)
+T32 P0:     P0 picks Akood et Emuti [song_from_discard]
+T32 P0:   plays Akood et Emuti from discard for free
+T32 P0: sings Malicious, Mean, and Scary with Meilin Lee - Losing Control
+T32 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T32 P0: quests with Don Karnage - Debonair Pirate (+2, now 13)
+T32 P0: plays Meilin Lee - Losing Control for 1
+T32 P0:     P0 picks Malicious, Mean, and Scary [look_take]
+T32 P0: quests with Angel - Siren Singer (+1, now 14)
+T33 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T33 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T33 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T33 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T34 P0:   [principles] clocks me 1 / them 2 (rate 10 vs 3), initiative me (+0.45), posture race, safe questers 1/6, top threats: Demona - Scourge of the Wyvern Clan 3.9, Dumbo - Ninth Wonder of the Universe 2.3
+T34 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 17)
+T34 P0: quests with Max Goof - Chart Topper (+2, now 19)
+T34 P0:     P0 picks Strike a Good Match [song_from_discard]
+T34 P0:   plays Strike a Good Match from discard for free
+T34 P0:     P0 picks Lenny - Toy Binoculars [discard_own]
+T34 P0:   discards Lenny - Toy Binoculars
+T34 P0: quests with Don Karnage - Debonair Pirate (+2, now 21)
+T34 P0: GAME OVER: P0 wins

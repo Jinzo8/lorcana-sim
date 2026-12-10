@@ -1,0 +1,103 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Luisa Madrigal - Pushing Through
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Tod - Clever Fox
+T3 P0: plays Angel - Siren Singer for 2
+T4 P1: inks Luisa Madrigal - Pushing Through
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.30), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Malicious, Mean, and Scary
+T5 P0: plays Max Goof - Karaoke Star for 3
+T5 P0:     P0 picks Akood et Emuti [discard_song_draw2]
+T5 P0:   discards Akood et Emuti, draws 2
+T6 P1: inks Liquidator - Iced Over
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Max Goof - Karaoke Star (P0's) [debuff]
+T6 P1: Pepita - Watchful Alebrije challenges Max Goof - Karaoke Star: deals 4, takes 1
+T6 P1: Max Goof - Karaoke Star is banished
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.42), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Ursula - Vanessa
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Ursula - Vanessa [discard_own]
+T7 P0:   discards Ursula - Vanessa
+T8 P1: inks Jebidiah Farnsworth - Cookie
+T8 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T8 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T9 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.35), posture defend, safe questers 0/2, top threats: Dumbo - Ninth Wonder of the Universe 5.4, Peter Pan's Shadow - Elusive Prankster 5.1
+T9 P0: inks Strike a Good Match
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [shuffle_away]
+T9 P0:   shuffles Dumbo - Ninth Wonder of the Universe into P1's deck
+T9 P0: sings Malicious, Mean, and Scary with Tod - Clever Fox
+T9 P0: Angel - Siren Singer challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T9 P0: Luisa Madrigal - Pushing Through is banished
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1: Pepita - Watchful Alebrije challenges Angel - Siren Singer: deals 4, takes 2
+T10 P1: Angel - Siren Singer is banished
+T10 P1: Pepita - Watchful Alebrije is banished
+T11 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 3), initiative even (+0.00), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 9.6, Peter Pan's Shadow - Elusive Prankster 5.1
+T11 P0: inks Meilin Lee - Losing Control
+T11 P0: plays Malicious, Mean, and Scary for 3
+T11 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T11 P0: plays Akood et Emuti for 3
+T12 P1: inks Cheshire Cat - Inexplicable
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Wasabi - Called into Battle challenges Tod - Clever Fox: deals 4, takes 1
+T12 P1: Tod - Clever Fox is banished
+T12 P1: Chernabog - Unnatural Force is banished
+T13 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 4), initiative them (-0.81), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 9.8, Wasabi - Called into Battle 9.6
+T13 P0: inks Angel - Siren Singer
+T13 P0: plays Strike a Good Match for 2
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower
+T13 P0: plays Angel - Siren Singer for 2
+T14 P1: inks Jebidiah Farnsworth - Cookie
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T14 P1:   P0 puts Angel - Siren Singer on the bottom of their deck
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 8)
+T14 P1: quests with Wasabi - Called into Battle (+2, now 10)
+T15 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 5), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Wasabi - Called into Battle 5.6
+T15 P0: inks Prince Phillip - Vanquisher of Foes
+T15 P0: plays Circle of Life for 8
+T15 P0:     P0 picks Max Goof - Karaoke Star [play_from_discard]
+T15 P0:   P0 plays Max Goof - Karaoke Star from discard for free
+T15 P0:     P0 picks To Wither a Flower [discard_song_draw2]
+T15 P0:   discards To Wither a Flower, draws 2
+T16 P1: plays Wasabi - Called into Battle for 5
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T16 P1: quests with Wasabi - Called into Battle (+2, now 14)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 15)
+T17 P0:   [principles] clocks me 5 / them 1 (rate 4 vs 7), initiative them (-0.53), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Wasabi - Called into Battle 3.6
+T17 P0: plays Max Goof - Rebellious Teen for 3
+T17 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T17 P0:   pays 1 to return Malicious, Mean, and Scary
+T17 P0: plays Ursula - Vanessa for 2
+T17 P0: plays Strike a Good Match for 2
+T17 P0:     P0 picks Meilin Lee - Losing Control [discard_own]
+T17 P0:   discards Meilin Lee - Losing Control
+T17 P0: inks Malicious, Mean, and Scary
+T17 P0: quests with Max Goof - Karaoke Star (+4, now 4)
+T18 P1: quests with Wasabi - Called into Battle (+2, now 17)
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 19)
+T18 P1: quests with Wasabi - Called into Battle (+2, now 21)
+T18 P1: GAME OVER: P1 wins

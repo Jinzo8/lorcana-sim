@@ -1,0 +1,152 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Tod - Clever Fox
+T2 P1: inks Mulan - Elite Archer
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Tod - Clever Fox
+T3 P0: plays Angel - Siren Singer for 2
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Medallion Weights for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.08), posture defend, safe questers 0/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Ursula - Vanessa
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Akood et Emuti [look_take]
+T5 P0: Angel - Siren Singer challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T6 P1: inks Liquidator - Iced Over
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: Luisa Madrigal - Pushing Through challenges Angel - Siren Singer: deals 2, takes 2
+T6 P1: Angel - Siren Singer is banished
+T6 P1: Luisa Madrigal - Pushing Through is banished
+T7 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (-0.11), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Angel - Siren Singer
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Ursula - Vanessa [discard_own]
+T7 P0:   discards Ursula - Vanessa
+T8 P1: inks Pepita - Watchful Alebrije
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T8 P1: Cheshire Cat - Inexplicable challenges Meilin Lee - Losing Control: deals 3, takes 2
+T8 P1: Meilin Lee - Losing Control is banished
+T9 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.46), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Strike a Good Match
+T9 P0: plays Tod - Clever Fox for 3
+T9 P0:     P0 picks Akood et Emuti [discard_own]
+T9 P0:   discards Akood et Emuti
+T10 P1: inks Merlin's Shop and Smithy - Magical Market
+T10 P1: plays Luisa Madrigal - Confident Climber for 5
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T10 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 3)
+T11 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.43), posture defend, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 6.9, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T11 P0: inks Malicious, Mean, and Scary
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: inks Demona - Scourge of the Wyvern Clan
+T12 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T12 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T12 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T12 P1: Luisa Madrigal - Confident Climber challenges Max Goof - Chart Topper: deals 6, takes 4
+T12 P1: Max Goof - Chart Topper is banished
+T12 P1: Luisa Madrigal - Confident Climber is banished
+T12 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T12 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T12 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Tod - Clever Fox: deals 4, takes 1
+T12 P1: Tod - Clever Fox is banished
+T12 P1: quests with Cheshire Cat - Inexplicable (+1, now 4)
+T13 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.59), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Cheshire Cat - Inexplicable 5.2
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [bounce]
+T13 P0:     P0 picks Akood et Emuti [discard_own]
+T13 P0:   discards Akood et Emuti, returns Isis Vanderchill - Ice Queen of St. Canard to hand
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T14 P1: Peter Pan's Shadow - Elusive Prankster challenges Tod - Clever Fox: deals 2, takes 1
+T14 P1: Tod - Clever Fox is banished
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T14 P1: quests with Cheshire Cat - Inexplicable (+1, now 6)
+T15 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.23), posture flip, safe questers 1/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Cheshire Cat - Inexplicable 5.2
+T15 P0: plays To Wither a Flower for 4
+T15 P0: Cheshire Cat - Inexplicable is banished
+T15 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T15 P0: plays Meilin Lee - Losing Control for 3
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T16 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T16 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T16 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Meilin Lee - Losing Control: deals 4, takes 2
+T16 P1: Meilin Lee - Losing Control is banished
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T17 P0:   [principles] clocks me 5 / them 4 (rate 3 vs 3), initiative them (-0.16), posture flip, safe questers 1/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T17 P0: plays Max Goof - Rebellious Teen for 3
+T17 P0:     P0 picks Akood et Emuti [return_song]
+T17 P0:   pays 1 to return Akood et Emuti
+T17 P0: Milo Thatch - Getting His Hands Dirty challenges Isis Vanderchill - Ice Queen of St. Canard: deals 5, takes 4
+T17 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T17 P0: plays Akood et Emuti for 3
+T18 P1: Peter Pan's Shadow - Elusive Prankster challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T18 P1: Milo Thatch - Getting His Hands Dirty is banished
+T18 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P1: plays Cheshire Cat - Inexplicable for 3
+T18 P1: sings Be King Undisputed with Isis Vanderchill - Ice Queen of St. Canard
+T18 P1:   Be King Undisputed: effect
+T18 P1:     P0 picks Max Goof - Rebellious Teen [banish_own]
+T18 P1: Max Goof - Rebellious Teen is banished
+T19 P0:   [principles] clocks me 29 / them 5 (rate 0 vs 2), initiative them (-0.73), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T19 P0: plays Max Goof - Chart Topper for 6
+T20 P1: plays Be King Undisputed for 4
+T20 P1:   Be King Undisputed: effect
+T20 P1:     P0 picks Max Goof - Chart Topper [banish_own]
+T20 P1: Max Goof - Chart Topper is banished
+T20 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 8)
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 9)
+T21 P0:   [principles] clocks me 29 / them 5 (rate 0 vs 2), initiative them (-0.73), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T21 P0: plays Ariel - Ethereal Voice for 4
+T21 P0: plays Strike a Good Match for 2
+T21 P0:     P0 picks Chernabog - Unnatural Force [discard_own]
+T21 P0:   discards Chernabog - Unnatural Force
+T22 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T22 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T22 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T22 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ariel - Ethereal Voice: deals 4, takes 3
+T22 P1: Ariel - Ethereal Voice is banished
+T22 P1: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T23 P0:   [principles] clocks me 29 / them 3 (rate 0 vs 3), initiative them (-0.75), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 4.5, Cheshire Cat - Inexplicable 4.2
+T23 P0: plays Meilin Lee - Losing Control for 3
+T23 P0:     P0 picks Circle of Life [look_take]
+T24 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 11)
+T24 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 12)
+T24 P1: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T25 P0:   [principles] clocks me 11 / them 2 (rate 1 vs 3), initiative them (-0.41), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5, Cheshire Cat - Inexplicable 3.2
+T25 P0: plays Max Goof - Rebellious Teen for 3
+T25 P0:     P0 picks Akood et Emuti [return_song]
+T25 P0:   pays 1 to return Akood et Emuti
+T25 P0: plays Akood et Emuti for 3
+T26 P1: plays Cheshire Cat - Inexplicable for 3
+T26 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 14)
+T26 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 15)
+T26 P1: quests with Cheshire Cat - Inexplicable (+1, now 16)
+T26 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T27 P0:   [principles] clocks me 7 / them 1 (rate 2 vs 4), initiative them (-0.35), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 2.5, Cheshire Cat - Inexplicable 2.2
+T27 P0: plays Malicious, Mean, and Scary for 3
+T27 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T27 P0: plays Akood et Emuti for 3
+T27 P0: Max Goof - Rebellious Teen challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T27 P0: Meilin Lee - Losing Control challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T28 P1: plays Hades - Looking for a Deal for 5
+T28 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T28 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T28 P1:   P0 puts Meilin Lee - Losing Control on the bottom of their deck
+T28 P1: Cheshire Cat - Inexplicable challenges Max Goof - Rebellious Teen: deals 3, takes 2
+T28 P1: Max Goof - Rebellious Teen is banished
+T28 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T28 P1: quests with Cheshire Cat - Inexplicable (+1, now 18)
+T29 P0:   [principles] clocks me 29 / them 1 (rate 0 vs 4), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 2.5, Cheshire Cat - Inexplicable 2.2
+T29 P0: plays Chernabog - Unnatural Force for 5
+T30 P1: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T30 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 20)
+T30 P1: GAME OVER: P1 wins

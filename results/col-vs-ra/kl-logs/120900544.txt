@@ -1,0 +1,142 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Lenny - Toy Binoculars
+T2 P1: inks Hades - Looking for a Deal
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Ursula - Vanessa
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Medallion Weights for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.14), posture flip, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Strike a Good Match
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks To Wither a Flower [look_take]
+T5 P0: Ursula - Vanessa challenges Luisa Madrigal - Pushing Through: deals 1, takes 0
+T6 P1: inks Mulan - Elite Archer
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.03), posture race, safe questers 1/2, top threats: Cheshire Cat - Inexplicable 6.2, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Tod - Clever Fox
+T7 P0: plays To Wither a Flower for 4
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T7 P0: quests with Ursula - Vanessa (+1, now 1)
+T8 P1: inks Liquidator - Iced Over
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T9 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative them (-0.19), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Tod - Clever Fox
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0:     P1 picks Luisa Madrigal - Pushing Through [play_from_discard]
+T9 P0:   P1 plays Luisa Madrigal - Pushing Through from discard for free
+T10 P1: inks Hades - Looking for a Deal
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 3)
+T11 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.29), posture defend, safe questers 0/2, top threats: Hades - Looking for a Deal 6.5, Cheshire Cat - Inexplicable 6.2
+T11 P0: inks Tod - Clever Fox
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: inks Medallion Weights
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Luisa Madrigal - Pushing Through challenges Ursula - Vanessa: deals 2, takes 1
+T12 P1: Ursula - Vanessa is banished
+T12 P1: Cheshire Cat - Inexplicable challenges Meilin Lee - Losing Control: deals 3, takes 2
+T12 P1: Meilin Lee - Losing Control is banished
+T12 P1: sings Be King Undisputed with Hades - Looking for a Deal
+T12 P1:   Be King Undisputed: effect
+T12 P1:     P0 picks Max Goof - Chart Topper [banish_own]
+T12 P1: Max Goof - Chart Topper is banished
+T13 P0:   [principles] clocks me 32 / them 4 (rate 0 vs 5), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks Akood et Emuti [discard_own]
+T13 P0:   discards Akood et Emuti, returns Demona - Scourge of the Wyvern Clan to hand
+T14 P1: inks Jebidiah Farnsworth - Cookie
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1: quests with Hades - Looking for a Deal (+1, now 4)
+T14 P1: quests with Cheshire Cat - Inexplicable (+1, now 5)
+T14 P1: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T15 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 5), initiative them (-0.32), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Hades - Looking for a Deal 4.5
+T15 P0: plays Ariel - Ethereal Voice for 4
+T15 P0: plays Meilin Lee - Losing Control for 3
+T15 P0:     P0 picks Circle of Life [look_take]
+T15 P0: Milo Thatch - Getting His Hands Dirty challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T15 P0: Cheshire Cat - Inexplicable is banished
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T16 P1: Milo Thatch - Getting His Hands Dirty is banished
+T16 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T16 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T16 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T16 P1: Hades - Looking for a Deal challenges Meilin Lee - Losing Control: deals 3, takes 2
+T16 P1: Meilin Lee - Losing Control is banished
+T16 P1: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T17 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 6), initiative them (-0.47), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T17 P0: plays Ursula - Vanessa for 2
+T17 P0: plays Aladdin - Doing His Part for 2
+T17 P0:     P0 picks Medallion Weights (P1's) [debuff]
+T17 P0:   pays 1 to banish Medallion Weights
+T17 P0: Medallion Weights is banished
+T17 P0: Ariel - Ethereal Voice challenges Hades - Looking for a Deal: deals 3, takes 3
+T17 P0: Hades - Looking for a Deal is banished
+T18 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ariel - Ethereal Voice: deals 4, takes 3
+T18 P1: Ariel - Ethereal Voice is banished
+T18 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T18 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T18 P1:     P1 picks Aladdin - Doing His Part (P0's) [debuff]
+T18 P1: plays Cheshire Cat - Inexplicable for 3
+T18 P1: Luisa Madrigal - Pushing Through challenges Aladdin - Doing His Part: deals 2, takes 3
+T18 P1: Aladdin - Doing His Part is banished
+T18 P1: Luisa Madrigal - Pushing Through is banished
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 10)
+T19 P0:   [principles] clocks me 12 / them 2 (rate 1 vs 6), initiative them (-0.62), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T19 P0: plays Malicious, Mean, and Scary for 3
+T19 P0: Demona - Scourge of the Wyvern Clan is banished
+T19 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T20 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T20 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T20 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1: sings Be King Undisputed with Isis Vanderchill - Ice Queen of St. Canard
+T20 P1:   Be King Undisputed: effect
+T20 P1:     P0 picks Ursula - Vanessa [banish_own]
+T20 P1: Ursula - Vanessa is banished
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 12)
+T20 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T21 P0:   [principles] clocks me 32 / them 2 (rate 0 vs 4), initiative them (-0.81), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5, Dumbo - Ninth Wonder of the Universe 3.3
+T21 P0: plays Akood et Emuti for 3
+T21 P0: plays Chernabog - Unnatural Force for 3
+T22 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T22 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T22 P1: plays Mulan - Martial Arts Master for 4
+T22 P1:   Mulan - Martial Arts Master: Way of the Hero
+T22 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T22 P1: plays Liquidator - Iced Over for 2
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 14)
+T22 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 15)
+T22 P1: quests with Cheshire Cat - Inexplicable (+1, now 16)
+T23 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 6), initiative them (-0.49), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 3.2, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T23 P0: Chernabog - Unnatural Force challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T23 P0: Cheshire Cat - Inexplicable is banished
+T23 P0: plays Malicious, Mean, and Scary for 3
+T23 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T24 P1: quests with Mulan - Martial Arts Master (+2, now 18)
+T24 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T24 P1:     P1 picks Isis Vanderchill - Ice Queen of St. Canard [buff]
+T24 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 19)
+T24 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T24 P1: GAME OVER: P1 wins

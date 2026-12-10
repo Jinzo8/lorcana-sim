@@ -1,0 +1,7 @@
+  250 games, circle-of-life-worlds wins 129
+  500 games, circle-of-life-worlds wins 262
+circle-of-life-worlds (kriston-lite) vs amethyst-ruby-glasgow (mooo): 600 games in 69s
+  circle-of-life-worlds win rate 52.8% +/- 4.0 (95%)  [317-283, draws 0]
+  circle-of-life-worlds going first 61.7%, going second 44.0%
+  avg turns 24.6; avg final lore 13.4 vs 14.5
+  missed ink drops (first 6 turns) per game: 0.01 vs 0.30

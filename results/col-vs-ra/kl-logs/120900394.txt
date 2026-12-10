@@ -1,0 +1,147 @@
+T0 P0: P0 mulligans 3
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Meilin Lee - Losing Control
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Ursula - Vanessa
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Dumbo - Ninth Wonder of the Universe
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Meilin Lee - Losing Control
+T5 P0: plays Max Goof - Karaoke Star for 3
+T6 P1: inks Luisa Madrigal - Confident Climber
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.09), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Meilin Lee - Losing Control
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Mulan - Martial Arts Master
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T8 P1: Pepita - Watchful Alebrije challenges Ariel - Ethereal Voice: deals 4, takes 3
+T8 P1: Ariel - Ethereal Voice is banished
+T8 P1: Pepita - Watchful Alebrije is banished
+T8 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T9 P0:   [principles] clocks me 8 / them 7 (rate 2 vs 2), initiative them (-0.17), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [shuffle_away]
+T9 P0:   shuffles Isis Vanderchill - Ice Queen of St. Canard into P1's deck
+T9 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T9 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T10 P1: inks Mulan - Martial Arts Master
+T10 P1: plays Wasabi - Called into Battle for 5
+T11 P0:   [principles] clocks me 5 / them 4 (rate 4 vs 4), initiative even (-0.05), posture defend, safe questers 0/3, top threats: Wasabi - Called into Battle 9.6, Cheshire Cat - Inexplicable 5.2
+T11 P0: inks Strike a Good Match
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Wasabi - Called into Battle (P1's) [shuffle_away]
+T11 P0:   shuffles Wasabi - Called into Battle into P1's deck
+T12 P1: inks Pepita - Watchful Alebrije
+T12 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T12 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T12 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T12 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T12 P1: Chernabog - Unnatural Force is banished
+T12 P1: Pepita - Watchful Alebrije is banished
+T13 P0:   [principles] clocks me 5 / them 7 (rate 4 vs 2), initiative even (+0.14), posture race, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T13 P0: inks Milo Thatch - Getting His Hands Dirty
+T13 P0: plays Chernabog - Unnatural Force for 5
+T13 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [shuffle_away]
+T13 P0:   shuffles Isis Vanderchill - Ice Queen of St. Canard into P1's deck
+T13 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T13 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T14 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T15 P0:   [principles] clocks me 5 / them 5 (rate 4 vs 3), initiative even (+0.03), posture race, safe questers 0/3, top threats: Hades - Looking for a Deal 6.5, Cheshire Cat - Inexplicable 6.2
+T16 P1: plays Be King Undisputed for 4
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Max Goof - Karaoke Star [banish_own]
+T16 P1: Max Goof - Karaoke Star is banished
+T17 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative even (-0.09), posture defend, safe questers 0/2, top threats: Hades - Looking for a Deal 6.5, Cheshire Cat - Inexplicable 6.2
+T17 P0: inks Prince Phillip - Vanquisher of Foes
+T18 P1: plays Be King Undisputed for 4
+T18 P1:   Be King Undisputed: effect
+T18 P1:     P0 picks Ursula - Vanessa [banish_own]
+T18 P1: Ursula - Vanessa is banished
+T18 P1: quests with Hades - Looking for a Deal (+1, now 3)
+T18 P1: quests with Pepita - Watchful Alebrije (+1, now 4)
+T19 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.24), posture defend, safe questers 0/1, top threats: Hades - Looking for a Deal 6.5, Cheshire Cat - Inexplicable 6.2
+T19 P0: plays Max Goof - Chart Topper for 6
+T19 P0: Chernabog - Unnatural Force challenges Pepita - Watchful Alebrije: deals 5, takes 2
+T19 P0: Pepita - Watchful Alebrije is banished
+T20 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T20 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T20 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T20 P1: Hades - Looking for a Deal challenges Chernabog - Unnatural Force: deals 3, takes 5
+T20 P1: Chernabog - Unnatural Force is banished
+T20 P1: Hades - Looking for a Deal is banished
+T20 P1: plays Luisa Madrigal - Pushing Through for 1
+T21 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative even (-0.15), posture flip, safe questers 1/1, top threats: Cheshire Cat - Inexplicable 6.2, Peter Pan's Shadow - Elusive Prankster 6.1
+T21 P0: plays Tod - Clever Fox for 3
+T21 P0:     P0 picks Akood et Emuti [discard_own]
+T21 P0:   discards Akood et Emuti
+T21 P0: quests with Max Goof - Chart Topper (+2, now 2)
+T21 P0:     P0 picks Akood et Emuti [song_from_discard]
+T21 P0:   plays Akood et Emuti from discard for free
+T21 P0: plays Max Goof - Chart Topper for 4
+T22 P1: plays Cheshire Cat - Inexplicable for 3
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T23 P0:   [principles] clocks me 4 / them 4 (rate 5 vs 4), initiative even (+0.04), posture race, safe questers 2/3, top threats: Cheshire Cat - Inexplicable 5.2, Cheshire Cat - Inexplicable 5.2
+T23 P0: plays Circle of Life for 8
+T23 P0:     P0 picks Ariel - Ethereal Voice [play_from_discard]
+T23 P0:   P0 plays Ariel - Ethereal Voice from discard for free
+T23 P0: quests with Max Goof - Chart Topper (+2, now 4)
+T23 P0: quests with Max Goof - Chart Topper (+2, now 6)
+T24 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T24 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T24 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T24 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T25 P0:   [principles] clocks me 2 / them 3 (rate 7 vs 5), initiative even (+0.07), posture race, safe questers 3/4, top threats: Dumbo - Ninth Wonder of the Universe 3.3, Cheshire Cat - Inexplicable 3.2
+T25 P0: plays Circle of Life for 8
+T25 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T25 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T25 P0: quests with Max Goof - Chart Topper (+2, now 8)
+T25 P0: quests with Max Goof - Chart Topper (+2, now 10)
+T25 P0: quests with Ariel - Ethereal Voice (+2, now 12)
+T25 P0: quests with Tod - Clever Fox (+1, now 13)
+T26 P1: Cheshire Cat - Inexplicable challenges Max Goof - Chart Topper: deals 3, takes 4
+T26 P1: Cheshire Cat - Inexplicable is banished
+T26 P1: Peter Pan's Shadow - Elusive Prankster challenges Max Goof - Chart Topper: deals 2, takes 4
+T26 P1: Max Goof - Chart Topper is banished
+T26 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T26 P1: Luisa Madrigal - Pushing Through challenges Tod - Clever Fox: deals 2, takes 1
+T26 P1: Tod - Clever Fox is banished
+T26 P1: plays Hades - Looking for a Deal for 5
+T26 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T26 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T26 P1:   P0 puts Max Goof - Chart Topper on the bottom of their deck
+T26 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T26 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T26 P1: Cheshire Cat - Inexplicable challenges Ariel - Ethereal Voice: deals 3, takes 3
+T27 P0:   [principles] clocks me 2 / them 3 (rate 4 vs 4), initiative even (-0.09), posture race, safe questers 1/2, top threats: Hades - Looking for a Deal 3.5, Dumbo - Ninth Wonder of the Universe 3.3
+T27 P0: plays To Wither a Flower for 4
+T27 P0: Luisa Madrigal - Pushing Through is banished
+T27 P0: Cheshire Cat - Inexplicable is banished
+T27 P0: quests with Chernabog - Unnatural Force (+2, now 15)
+T27 P0: quests with Ariel - Ethereal Voice (+2, now 17)
+T27 P0: plays Ursula - Vanessa for 2
+T27 P0: plays Strike a Good Match for 2
+T27 P0:     P0 picks Akood et Emuti [discard_own]
+T27 P0:   discards Akood et Emuti
+T28 P1: inks Pepita - Watchful Alebrije
+T28 P1: Hades - Looking for a Deal challenges Ariel - Ethereal Voice: deals 3, takes 3
+T28 P1: Ariel - Ethereal Voice is banished
+T28 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T28 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T28 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T28 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T28 P1: Dumbo - Ninth Wonder of the Universe challenges Ursula - Vanessa: deals 3, takes 1
+T29 P0:   [principles] clocks me 1 / them 3 (rate 3 vs 4), initiative them (-0.18), posture race, safe questers 1/2, top threats: Hades - Looking for a Deal 2.5, Dumbo - Ninth Wonder of the Universe 2.3
+T29 P0: quests with Chernabog - Unnatural Force (+2, now 19)
+T29 P0: quests with Ursula - Vanessa (+1, now 20)
+T29 P0: GAME OVER: P0 wins

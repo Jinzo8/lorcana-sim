@@ -1,0 +1,170 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Meilin Lee - Losing Control
+T2 P1: inks Hades - Looking for a Deal
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Angel - Siren Singer
+T4 P1: inks Dumbo - Ninth Wonder of the Universe
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 12 (rate 0 vs 1), initiative them (-0.71), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Ursula - Vanessa
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Circle of Life [look_take]
+T6 P1: inks Hades - Looking for a Deal
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 13 / them 7 (rate 1 vs 2), initiative them (-0.19), posture flip, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Angel - Siren Singer
+T7 P0: plays Ariel - Ethereal Voice for 4
+T7 P0: Meilin Lee - Losing Control challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T9 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative even (-0.02), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Malicious, Mean, and Scary
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [shuffle_away]
+T9 P0:   shuffles Isis Vanderchill - Ice Queen of St. Canard into P1's deck
+T9 P0: sings To Wither a Flower with Ariel - Ethereal Voice
+T9 P0: Luisa Madrigal - Pushing Through is banished
+T9 P0: quests with Meilin Lee - Losing Control (+1, now 1)
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T11 P0:   [principles] clocks me 4 / them 5 (rate 5 vs 3), initiative me (+0.22), posture race, safe questers 0/3, top threats: Wasabi - Called into Battle 9.6, Peter Pan's Shadow - Elusive Prankster 5.1
+T11 P0: inks Circle of Life
+T11 P0: plays Max Goof - Chart Topper for 6
+T11 P0: quests with Chernabog - Unnatural Force (+2, now 3)
+T11 P0: quests with Ariel - Ethereal Voice (+2, now 5)
+T11 P0: quests with Meilin Lee - Losing Control (+1, now 6)
+T12 P1: inks Dumbo - Ninth Wonder of the Universe
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Wasabi - Called into Battle challenges Ariel - Ethereal Voice: deals 4, takes 3
+T12 P1: Ariel - Ethereal Voice is banished
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Peter Pan's Shadow - Elusive Prankster challenges Max Goof - Chart Topper: deals 2, takes 4
+T12 P1: Max Goof - Chart Topper is banished
+T12 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T13 P0:   [principles] clocks me 4 / them 4 (rate 3 vs 4), initiative even (-0.10), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Wasabi - Called into Battle 9.6
+T13 P0: inks Max Goof - Rebellious Teen
+T13 P0: plays Don Karnage - Debonair Pirate for 6
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: Meilin Lee - Losing Control challenges Wasabi - Called into Battle: deals 2, takes 4
+T13 P0: Meilin Lee - Losing Control is banished
+T13 P0: Wasabi - Called into Battle is banished
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 8)
+T14 P1: inks Vincenzo Santorini - On the Run
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T14 P1:   P0 puts Don Karnage - Debonair Pirate on the bottom of their deck
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Chernabog - Unnatural Force: deals 5, takes 5
+T14 P1: Chernabog - Unnatural Force is banished
+T14 P1: Demona - Scourge of the Wyvern Clan is banished
+T14 P1: plays Medallion Weights for 2
+T15 P0:   [principles] clocks me 21 / them 10 (rate 0 vs 1), initiative them (-0.56), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5
+T15 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T15 P0:     P0 picks Hades - Looking for a Deal (P1's) [bounce]
+T15 P0:     P0 picks Akood et Emuti [discard_own]
+T15 P0:   discards Akood et Emuti, returns Hades - Looking for a Deal to hand
+T16 P1: plays Hades - Looking for a Deal for 5
+T16 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T16 P1: plays Pepita - Watchful Alebrije for 2
+T17 P0:   [principles] clocks me 4 / them 7 (rate 3 vs 2), initiative even (+0.00), posture race, safe questers 1/1, top threats: Hades - Looking for a Deal 5.5, Pepita - Watchful Alebrije 5.0
+T17 P0: plays Chernabog - Unnatural Force for 5
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 11)
+T18 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T18 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T18 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T18 P1: plays Liquidator - Iced Over for 2
+T18 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Hades - Looking for a Deal (+2 strength)
+T18 P1: Hades - Looking for a Deal challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T18 P1: Hades - Looking for a Deal: Medallion Weights, draws a card
+T18 P1: Milo Thatch - Getting His Hands Dirty is banished
+T18 P1: Hades - Looking for a Deal is banished
+T18 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T18 P1: Chernabog - Unnatural Force is banished
+T18 P1: Pepita - Watchful Alebrije is banished
+T19 P0:   [principles] clocks me 16 / them 10 (rate 0 vs 1), initiative them (-0.63), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Liquidator - Iced Over 1.3
+T20 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T20 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T21 P0:   [principles] clocks me 16 / them 6 (rate 0 vs 2), initiative them (-0.76), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T21 P0: plays Malicious, Mean, and Scary for 3
+T22 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T22 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T22 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 7)
+T23 P0:   [principles] clocks me 16 / them 3 (rate 0 vs 4), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T23 P0: plays Strike a Good Match for 2
+T23 P0:     P0 picks Akood et Emuti [discard_own]
+T23 P0:   discards Akood et Emuti
+T23 P0: plays To Wither a Flower for 4
+T23 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T23 P0: Liquidator - Iced Over is banished
+T24 P1: plays Hades - Looking for a Deal for 5
+T24 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T24 P1: plays Pepita - Watchful Alebrije for 2
+T24 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T24 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 10)
+T25 P0:   [principles] clocks me 16 / them 2 (rate 0 vs 5), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T25 P0: plays Max Goof - Rebellious Teen for 3
+T25 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T25 P0:   pays 1 to return Malicious, Mean, and Scary
+T25 P0: plays Malicious, Mean, and Scary for 3
+T25 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T26 P1: plays Luisa Madrigal - Confident Climber for 5
+T26 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T26 P1: quests with Hades - Looking for a Deal (+1, now 13)
+T26 P1: quests with Pepita - Watchful Alebrije (+1, now 14)
+T26 P1: plays Jebidiah Farnsworth - Cookie for 2
+T27 P0:   [principles] clocks me 6 / them 2 (rate 1 vs 5), initiative them (-0.68), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Luisa Madrigal - Confident Climber 3.9
+T27 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T27 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T27 P0:     P0 picks Akood et Emuti [discard_own]
+T27 P0:   discards Akood et Emuti, returns Demona - Scourge of the Wyvern Clan to hand
+T27 P0: Max Goof - Rebellious Teen challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T27 P0: Max Goof - Rebellious Teen is banished
+T27 P0: Pepita - Watchful Alebrije is banished
+T28 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T28 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T28 P1: Luisa Madrigal - Confident Climber challenges Milo Thatch - Getting His Hands Dirty: deals 6, takes 5
+T28 P1: Milo Thatch - Getting His Hands Dirty is banished
+T28 P1: Luisa Madrigal - Confident Climber is banished
+T28 P1: quests with Hades - Looking for a Deal (+1, now 15)
+T29 P0:   [principles] clocks me 16 / them 2 (rate 0 vs 3), initiative them (-0.81), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Hades - Looking for a Deal 3.5
+T29 P0: plays Chernabog - Unnatural Force for 5
+T29 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T29 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T29 P0:     P1 picks Hades - Looking for a Deal [play_from_discard]
+T29 P0:   P1 plays Hades - Looking for a Deal from discard for free
+T29 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T29 P0:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T29 P0:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T30 P1: plays Mulan - Elite Archer for 6
+T30 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T30 P1: quests with Hades - Looking for a Deal (+1, now 16)
+T30 P1: quests with Hades - Looking for a Deal (+1, now 17)
+T31 P0:   [principles] clocks me 16 / them 1 (rate 0 vs 4), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 3.4, Hades - Looking for a Deal 2.5
+T31 P0: plays Ursula - Vanessa for 2
+T31 P0: plays Akood et Emuti for 3
+T31 P0: plays Meilin Lee - Losing Control for 1
+T31 P0:     P0 picks To Wither a Flower [look_take]
+T32 P1: quests with Mulan - Elite Archer (+2, now 19)
+T32 P1: quests with Hades - Looking for a Deal (+1, now 20)
+T32 P1: GAME OVER: P1 wins

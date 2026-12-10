@@ -1,0 +1,195 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Demona - Scourge of the Wyvern Clan
+T2 P1: plays Liquidator - Iced Over for 1
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.86), posture race, safe questers 0/0, top threats: Liquidator - Iced Over 1.3
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Liquidator - Iced Over
+T4 P1: plays Jebidiah Farnsworth - Cookie for 2
+T5 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative them (-0.24), posture race, safe questers 0/1, top threats: Liquidator - Iced Over 1.3, Jebidiah Farnsworth - Cookie 1.1
+T5 P0: inks Max Goof - Rebellious Teen
+T5 P0: plays Meilin Lee - Losing Control for 3
+T6 P1: inks Liquidator - Iced Over
+T6 P1: plays Medallion Weights for 2
+T7 P0:   [principles] clocks me 8 / them 34 (rate 2 vs 0), initiative even (+0.07), posture race, safe questers 0/2, top threats: Liquidator - Iced Over 1.3, Jebidiah Farnsworth - Cookie 1.1
+T7 P0: inks Max Goof - Rebellious Teen
+T7 P0: plays Malicious, Mean, and Scary for 3
+T7 P0: sings Malicious, Mean, and Scary with Ursula - Vanessa
+T7 P0: Liquidator - Iced Over is banished
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Jebidiah Farnsworth - Cookie challenges Ursula - Vanessa: deals 3, takes 1
+T8 P1: Jebidiah Farnsworth - Cookie is banished
+T9 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.08), posture race, safe questers 1/2, top threats: Mulan - Martial Arts Master 11.2
+T9 P0: inks Max Goof - Chart Topper
+T9 P0: plays Akood et Emuti for 3
+T9 P0: plays Strike a Good Match for 2
+T9 P0:     P0 picks Ursula - Vanessa [discard_own]
+T9 P0:   discards Ursula - Vanessa
+T9 P0: quests with Meilin Lee - Losing Control (+1, now 1)
+T10 P1: inks Jebidiah Farnsworth - Cookie
+T10 P1: plays Be King Undisputed for 4
+T10 P1:   Be King Undisputed: effect
+T10 P1:     P0 picks Ursula - Vanessa [banish_own]
+T10 P1: Ursula - Vanessa is banished
+T10 P1: quests with Mulan - Martial Arts Master (+2, now 2)
+T10 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T10 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T11 P0:   [principles] clocks me 12 / them 7 (rate 1 vs 2), initiative even (-0.10), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 11.2
+T11 P0: inks Tod - Clever Fox
+T11 P0: plays Max Goof - Chart Topper for 6
+T11 P0: Meilin Lee - Losing Control challenges Mulan - Martial Arts Master: deals 2, takes 2
+T12 P1: inks Jebidiah Farnsworth - Cookie
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: quests with Mulan - Martial Arts Master (+2, now 4)
+T12 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T12 P1: Demona - Scourge of the Wyvern Clan challenges Max Goof - Chart Topper: deals 5, takes 4
+T12 P1: Max Goof - Chart Topper is banished
+T13 P0:   [principles] clocks me 12 / them 4 (rate 1 vs 4), initiative them (-0.45), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Mulan - Martial Arts Master 9.2
+T13 P0: inks Aladdin - Doing His Part
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks Chernabog - Unnatural Force [discard_own]
+T13 P0:   discards Chernabog - Unnatural Force, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0: Meilin Lee - Losing Control challenges Mulan - Martial Arts Master: deals 2, takes 2
+T13 P0: Meilin Lee - Losing Control is banished
+T13 P0: Mulan - Martial Arts Master is banished
+T14 P1: inks Dumbo - Ninth Wonder of the Universe
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0:   [principles] clocks me 6 / them 7 (rate 3 vs 2), initiative even (+0.03), posture race, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 11.8
+T15 P0: plays Chernabog - Unnatural Force for 5
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T15 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T15 P0:     P1 picks Mulan - Martial Arts Master [play_from_discard]
+T15 P0:   P1 plays Mulan - Martial Arts Master from discard for free
+T15 P0:   Mulan - Martial Arts Master: Way of the Hero
+T15 P0:     P1 picks Mulan - Martial Arts Master [buff]
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 4)
+T16 P1: plays Hades - Looking for a Deal for 5
+T16 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T16 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T16 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T16 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Mulan - Martial Arts Master (+2 strength)
+T16 P1: quests with Mulan - Martial Arts Master (+2, now 6)
+T16 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T16 P1:     P1 picks Hades - Looking for a Deal [buff]
+T17 P0:   [principles] clocks me 5 / them 4 (rate 3 vs 3), initiative even (-0.05), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 9.2, Hades - Looking for a Deal 5.5
+T17 P0: Milo Thatch - Getting His Hands Dirty challenges Mulan - Martial Arts Master: deals 5, takes 2
+T17 P0: Mulan - Martial Arts Master is banished
+T17 P0: plays Max Goof - Rebellious Teen for 3
+T17 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T17 P0:   pays 1 to return Malicious, Mean, and Scary
+T17 P0: plays Max Goof - Rebellious Teen for 3
+T18 P1: plays Mulan - Elite Archer for 6
+T18 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1: Hades - Looking for a Deal challenges Milo Thatch - Getting His Hands Dirty: deals 3, takes 5
+T18 P1: Milo Thatch - Getting His Hands Dirty is banished
+T18 P1: Hades - Looking for a Deal is banished
+T19 P0:   [principles] clocks me 7 / them 6 (rate 2 vs 2), initiative even (+0.00), posture defend, safe questers 0/2, top threats: Mulan - Elite Archer 11.4
+T19 P0: plays Akood et Emuti for 3
+T19 P0: plays Strike a Good Match for 2
+T19 P0:     P0 picks Angel - Siren Singer [discard_own]
+T19 P0:   discards Angel - Siren Singer
+T20 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T20 P1: quests with Mulan - Elite Archer (+2, now 8)
+T21 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 3), initiative them (-0.21), posture defend, safe questers 0/2, top threats: Mulan - Elite Archer 9.4, Dumbo - Ninth Wonder of the Universe 5.4
+T21 P0: plays Meilin Lee - Losing Control for 3
+T21 P0:     P0 picks To Wither a Flower [look_take]
+T21 P0: sings Malicious, Mean, and Scary with Max Goof - Rebellious Teen
+T21 P0: plays To Wither a Flower for 4
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0: Dumbo - Ninth Wonder of the Universe is banished
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1:     P1 picks Max Goof - Rebellious Teen (P0's) [damage]
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1:     P1 picks Meilin Lee - Losing Control (P0's) [damage]
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1: Mulan - Elite Archer challenges Max Goof - Rebellious Teen: deals 2, takes 2
+T22 P1: Max Goof - Rebellious Teen is banished
+T22 P1: Max Goof - Rebellious Teen is banished
+T22 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T22 P1: plays Cheshire Cat - Inexplicable for 3
+T23 P0:   [principles] clocks me 10 / them 3 (rate 1 vs 4), initiative them (-0.53), posture defend, safe questers 0/1, top threats: Mulan - Elite Archer 7.4, Dumbo - Ninth Wonder of the Universe 4.3
+T23 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T23 P0:     P0 picks Mulan - Elite Archer (P1's) [bounce]
+T23 P0:     P0 picks Akood et Emuti [discard_own]
+T23 P0:   discards Akood et Emuti, returns Mulan - Elite Archer to hand
+T24 P1: plays Mulan - Elite Archer for 6
+T24 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T24 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T24 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T25 P0:   [principles] clocks me 4 / them 3 (rate 4 vs 4), initiative even (-0.14), posture defend, safe questers 1/2, top threats: Mulan - Elite Archer 7.4, Dumbo - Ninth Wonder of the Universe 4.3
+T25 P0: sings Circle of Life with Milo Thatch - Getting His Hands Dirty, Meilin Lee - Losing Control
+T25 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T25 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T25 P0:     P0 picks Mulan - Elite Archer (P1's) [bounce]
+T25 P0:     P0 picks Ursula - Vanessa [discard_own]
+T25 P0:   discards Ursula - Vanessa, returns Mulan - Elite Archer to hand
+T26 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T26 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T26 P1: Dumbo - Ninth Wonder of the Universe challenges Meilin Lee - Losing Control: deals 3, takes 2
+T26 P1: Meilin Lee - Losing Control is banished
+T27 P0:   [principles] clocks me 3 / them 3 (rate 6 vs 4), initiative even (+0.03), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 7.8, Dumbo - Ninth Wonder of the Universe 4.3
+T27 P0: inks Strike a Good Match
+T27 P0: plays Circle of Life for 8
+T27 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T27 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T27 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T27 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T27 P0:     P1 picks Hades - Looking for a Deal [play_from_discard]
+T27 P0:   P1 plays Hades - Looking for a Deal from discard for free
+T27 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T27 P0:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T27 P0:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T27 P0: sings Malicious, Mean, and Scary with Milo Thatch - Getting His Hands Dirty
+T27 P0: Dumbo - Ninth Wonder of the Universe is banished
+T27 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 7)
+T28 P1: plays Mulan - Martial Arts Master for 4
+T28 P1:   Mulan - Martial Arts Master: Way of the Hero
+T28 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T28 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T28 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T28 P1: quests with Hades - Looking for a Deal (+1, now 10)
+T29 P0:   [principles] clocks me 2 / them 2 (rate 6 vs 5), initiative even (+0.02), posture race, safe questers 2/2, top threats: Mulan - Martial Arts Master 5.2, Hades - Looking for a Deal 3.5
+T29 P0: inks Ursula - Vanessa
+T29 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T29 P0: Cheshire Cat - Inexplicable is banished
+T29 P0: Hades - Looking for a Deal is banished
+T29 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 10)
+T29 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 13)
+T30 P1: plays Hades - Looking for a Deal for 5
+T30 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T30 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T30 P1:   P0 puts Prince Phillip - Vanquisher of Foes on the bottom of their deck
+T30 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Mulan - Martial Arts Master (+2 strength)
+T30 P1: quests with Mulan - Martial Arts Master (+2, now 12)
+T30 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T30 P1:     P1 picks Hades - Looking for a Deal [buff]
+T30 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 13)
+T31 P0:   [principles] clocks me 2 / them 2 (rate 6 vs 4), initiative even (+0.14), posture race, safe questers 2/2, top threats: Mulan - Martial Arts Master 5.2, Hades - Looking for a Deal 3.5
+T31 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T31 P0:     P0 picks Mulan - Martial Arts Master (P1's) [bounce]
+T31 P0:     P0 picks Ariel - Ethereal Voice [discard_own]
+T31 P0:   discards Ariel - Ethereal Voice, returns Mulan - Martial Arts Master to hand
+T31 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 16)
+T31 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 19)
+T32 P1: plays Mulan - Elite Archer for 6
+T32 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T32 P1: plays Luisa Madrigal - Pushing Through for 1
+T32 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 14)
+T32 P1: quests with Hades - Looking for a Deal (+1, now 15)
+T33 P0:   [principles] clocks me 1 / them 1 (rate 9 vs 5), initiative me (+0.19), posture race, safe questers 3/3, top threats: Mulan - Elite Archer 3.4, Hades - Looking for a Deal 2.5
+T33 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 22)
+T33 P0: GAME OVER: P0 wins

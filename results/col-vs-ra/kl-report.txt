@@ -1,0 +1,32 @@
+600 games, player 0 won 317 (52.8%)
+
+Lore after each player's own turn N (average), split by whether player 0 won
+| Own turn | P0 lore (P0 won) | P1 lore (P0 won) | P0 lore (P0 lost) | P1 lore (P0 lost) |
+| --- | --- | --- | --- | --- |
+| 1 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 2 | 0.0 | 0.4 | 0.0 | 0.4 |
+| 3 | 0.3 | 1.0 | 0.2 | 1.1 |
+| 4 | 0.4 | 1.9 | 0.3 | 2.1 |
+| 5 | 0.7 | 3.0 | 0.5 | 3.7 |
+| 6 | 1.2 | 3.8 | 0.7 | 5.0 |
+| 7 | 2.5 | 4.6 | 1.0 | 7.3 |
+| 8 | 5.1 | 5.4 | 1.6 | 9.2 |
+| 9 | 7.9 | 6.4 | 2.2 | 11.1 |
+| 10 | 9.9 | 7.5 | 3.1 | 12.7 |
+
+P0: first quest on own turn 6.8 on average (never quested in 85 games); lore after own turn 3: 0.2
+    quests 3930, challenges 1619, quest share 0.71; plays 7805
+    challenge outcomes: clean kill 1156 (71%), trade 219 (14%), no kill 206 (13%), lost attacker 38 (2%)
+    most lore from: Milo Thatch/Getting His Hands Dirty 2859, Chernabog/Unnatural Force 920, Prince Phillip/Vanquisher of Foes 903, Don Karnage/Debonair Pirate 834, Max Goof/Chart Topper 706, Ariel/Ethereal Voice 412
+    most banished (opponent's cards): Mulan/Martial Arts Master 217, Luisa Madrigal/Pushing Through 205, Cheshire Cat/Inexplicable 202, Pepita/Watchful Alebrije 150, Hades/Looking for a Deal 121, Isis Vanderchill/Ice Queen of St. Canard 101
+
+P1: first quest on own turn 3.3 on average (never quested in 17 games); lore after own turn 3: 1.0
+    quests 6512, challenges 3202, quest share 0.67; plays 7892
+    challenge outcomes: clean kill 1822 (57%), trade 1061 (33%), no kill 173 (5%), lost attacker 146 (5%)
+    most lore from: Peter Pan's Shadow/Elusive Prankster 1225, Mulan/Martial Arts Master 1062, Luisa Madrigal/Pushing Through 1038, Cheshire Cat/Inexplicable 749, Pepita/Watchful Alebrije 704, Hades/Looking for a Deal 588
+    most banished (opponent's cards): Ursula/Vanessa 390, Milo Thatch/Getting His Hands Dirty 382, Chernabog/Unnatural Force 374, Meilin Lee/Losing Control 339, Tod/Clever Fox 316, Ariel/Ethereal Voice 214
+
+Player 0 win rate by when player 0 first quested
+  turn 1-2: 11/17 (65%)
+  turn 3-4: 71/127 (56%)
+  turn 5+: 235/456 (52%)

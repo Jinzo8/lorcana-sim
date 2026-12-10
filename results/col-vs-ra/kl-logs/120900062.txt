@@ -1,0 +1,116 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Tod - Clever Fox
+T2 P1: inks Mulan - Elite Archer
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Tod - Clever Fox
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Hades - Looking for a Deal
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.24), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Max Goof - Chart Topper
+T5 P0: plays Malicious, Mean, and Scary for 3
+T5 P0: sings To Wither a Flower with Ursula - Vanessa
+T5 P0: Luisa Madrigal - Pushing Through is banished
+T5 P0: Pepita - Watchful Alebrije is banished
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (-0.11), posture flip, safe questers 1/1, top threats: Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Max Goof - Chart Topper
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Ursula - Vanessa [discard_own]
+T7 P0:   discards Ursula - Vanessa
+T7 P0: quests with Ursula - Vanessa (+1, now 1)
+T8 P1: inks Cheshire Cat - Inexplicable
+T8 P1: plays Cheshire Cat - Inexplicable for 3
+T8 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T9 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative them (-0.27), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Angel - Siren Singer
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [shuffle_away]
+T9 P0:   shuffles Cheshire Cat - Inexplicable into P1's deck
+T9 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T9 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T10 P1: inks Medallion Weights
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T10 P1: quests with Pepita - Watchful Alebrije (+1, now 3)
+T11 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.39), posture defend, safe questers 0/2, top threats: Hades - Looking for a Deal 6.5, Cheshire Cat - Inexplicable 6.2
+T11 P0: inks Milo Thatch - Getting His Hands Dirty
+T11 P0: plays Meilin Lee - Losing Control for 3
+T11 P0:     P0 picks Akood et Emuti [look_take]
+T11 P0: plays Akood et Emuti for 3
+T12 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T12 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T12 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T12 P1: Hades - Looking for a Deal challenges Meilin Lee - Losing Control: deals 3, takes 2
+T12 P1: Meilin Lee - Losing Control is banished
+T12 P1: quests with Cheshire Cat - Inexplicable (+1, now 4)
+T12 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T13 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.48), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Hades - Looking for a Deal 5.5
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: plays To Wither a Flower for 4
+T13 P0: Hades - Looking for a Deal is banished
+T13 P0: Ursula - Vanessa challenges Cheshire Cat - Inexplicable: deals 1, takes 3
+T13 P0: Ursula - Vanessa is banished
+T13 P0: Cheshire Cat - Inexplicable is banished
+T14 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T14 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T14 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T14 P1: Pepita - Watchful Alebrije challenges Tod - Clever Fox: deals 4, takes 1
+T14 P1: Tod - Clever Fox is banished
+T14 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 6)
+T15 P0:   [principles] clocks me 32 / them 4 (rate 0 vs 3), initiative them (-0.75), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Peter Pan's Shadow - Elusive Prankster 5.1
+T15 P0: plays Strike a Good Match for 2
+T15 P0:     P0 picks Circle of Life [discard_own]
+T15 P0:   discards Circle of Life
+T15 P0: inks Prince Phillip - Vanquisher of Foes
+T16 P1: inks Dumbo - Ninth Wonder of the Universe
+T16 P1: plays Mulan - Elite Archer for 6
+T16 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T16 P1: quests with Pepita - Watchful Alebrije (+1, now 7)
+T16 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 8)
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T17 P0:   [principles] clocks me 32 / them 2 (rate 0 vs 5), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Mulan - Elite Archer 5.4, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T17 P0: inks Circle of Life
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Pepita - Watchful Alebrije is banished
+T18 P1: plays Mulan - Martial Arts Master for 4
+T18 P1:   Mulan - Martial Arts Master: Way of the Hero
+T18 P1:     P1 picks Mulan - Elite Archer [buff]
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 10)
+T18 P1: quests with Mulan - Elite Archer (+2, now 12)
+T18 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 13)
+T19 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 6), initiative them (-0.28), posture flip, safe questers 1/1, top threats: Mulan - Elite Archer 5.4, Mulan - Martial Arts Master 5.2
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0: Prince Phillip - Vanquisher of Foes challenges Mulan - Elite Archer: deals 6, takes 2
+T19 P0: Mulan - Elite Archer is banished
+T19 P0: plays Akood et Emuti for 3
+T19 P0: plays Lenny - Toy Binoculars for 1
+T20 P1: quests with Mulan - Martial Arts Master (+2, now 15)
+T20 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T20 P1:     P1 picks Isis Vanderchill - Ice Queen of St. Canard [buff]
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T20 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 17)
+T20 P1: plays Jebidiah Farnsworth - Cookie for 2
+T21 P0:   [principles] clocks me 5 / them 1 (rate 4 vs 4), initiative them (-0.16), posture defend, safe questers 1/2, top threats: Mulan - Martial Arts Master 3.2, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T21 P0: Prince Phillip - Vanquisher of Foes challenges Mulan - Martial Arts Master: deals 6, takes 2
+T21 P0: Mulan - Martial Arts Master is banished
+T21 P0: plays Chernabog - Unnatural Force for 5
+T22 P1: Jebidiah Farnsworth - Cookie challenges Prince Phillip - Vanquisher of Foes: deals 3, takes 6
+T22 P1: Prince Phillip - Vanquisher of Foes is banished
+T22 P1: Jebidiah Farnsworth - Cookie is banished
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 18)
+T22 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 19)
+T22 P1: plays Luisa Madrigal - Confident Climber for 5
+T23 P0:   [principles] clocks me 6 / them 1 (rate 3 vs 3), initiative them (-0.18), posture defend, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 2.9, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T23 P0: plays Ursula - Vanessa for 2
+T24 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 20)
+T24 P1: GAME OVER: P1 wins

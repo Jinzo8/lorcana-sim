@@ -1,0 +1,114 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Liquidator - Iced Over
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Angel - Siren Singer for 2
+T4 P1: inks Luisa Madrigal - Confident Climber
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.07), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Ursula - Vanessa
+T5 P0: plays Ursula - Vanessa for 2
+T6 P1: inks Luisa Madrigal - Pushing Through
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.09), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Aladdin - Doing His Part
+T7 P0: plays Malicious, Mean, and Scary for 3
+T8 P1: inks Medallion Weights
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 4), initiative them (-0.25), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Prince Phillip - Vanquisher of Foes
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T10 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T10 P1: Ursula - Vanessa is banished
+T10 P1: quests with Mulan - Martial Arts Master (+2, now 3)
+T10 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T10 P1:     P1 picks Isis Vanderchill - Ice Queen of St. Canard [buff]
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 4)
+T11 P0:   [principles] clocks me 13 / them 3 (rate 1 vs 5), initiative them (-0.60), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 7.2, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T11 P0: inks Milo Thatch - Getting His Hands Dirty
+T11 P0: plays Max Goof - Rebellious Teen for 3
+T11 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T11 P0:   pays 1 to return Malicious, Mean, and Scary
+T11 P0: sings Malicious, Mean, and Scary with Angel - Siren Singer
+T11 P0: Pepita - Watchful Alebrije is banished
+T12 P1: inks Dumbo - Ninth Wonder of the Universe
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Angel - Siren Singer: deals 4, takes 2
+T12 P1: Angel - Siren Singer is banished
+T12 P1: plays Luisa Madrigal - Confident Climber for 5
+T12 P1: quests with Mulan - Martial Arts Master (+2, now 6)
+T12 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T12 P1:     P1 picks Luisa Madrigal - Confident Climber [buff]
+T12 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T12 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P0:   [principles] clocks me 13 / them 3 (rate 1 vs 5), initiative them (-0.61), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 7.2, Luisa Madrigal - Confident Climber 4.9
+T13 P0: inks Max Goof - Karaoke Star
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Luisa Madrigal - Confident Climber (P1's) [bounce]
+T13 P0:     P0 picks Prince Phillip - Vanquisher of Foes [discard_own]
+T13 P0:   discards Prince Phillip - Vanquisher of Foes, returns Luisa Madrigal - Confident Climber to hand
+T13 P0: Max Goof - Rebellious Teen challenges Isis Vanderchill - Ice Queen of St. Canard: deals 2, takes 4
+T13 P0: Max Goof - Rebellious Teen is banished
+T13 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T14 P1: inks Merlin's Shop and Smithy - Magical Market
+T14 P1: plays Luisa Madrigal - Confident Climber for 5
+T14 P1: quests with Mulan - Martial Arts Master (+2, now 8)
+T14 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T14 P1:     P1 picks Luisa Madrigal - Confident Climber [buff]
+T14 P1: quests with Cheshire Cat - Inexplicable (+1, now 9)
+T15 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 4), initiative them (-0.24), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 7.2, Luisa Madrigal - Confident Climber 4.9
+T15 P0: plays Ariel - Ethereal Voice for 4
+T15 P0: Milo Thatch - Getting His Hands Dirty challenges Mulan - Martial Arts Master: deals 5, takes 2
+T15 P0: Mulan - Martial Arts Master is banished
+T15 P0: plays Lenny - Toy Binoculars for 3
+T16 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T16 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T16 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T16 P1: Luisa Madrigal - Confident Climber challenges Ariel - Ethereal Voice: deals 6, takes 3
+T16 P1: Ariel - Ethereal Voice is banished
+T16 P1: Cheshire Cat - Inexplicable challenges Milo Thatch - Getting His Hands Dirty: deals 3, takes 5
+T16 P1: Milo Thatch - Getting His Hands Dirty is banished
+T16 P1: Cheshire Cat - Inexplicable is banished
+T16 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P1:     P1 picks Lenny - Toy Binoculars (P0's) [debuff]
+T16 P1: Lenny - Toy Binoculars is banished
+T16 P1: plays Luisa Madrigal - Pushing Through for 1
+T17 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 3), initiative them (-0.79), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Confident Climber 5.9, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T18 P1: plays Jebidiah Farnsworth - Cookie for 2
+T18 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T18 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T18 P1: quests with Luisa Madrigal - Confident Climber (+1, now 10)
+T18 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 11)
+T18 P1: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T19 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 4), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Confident Climber 3.9, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T19 P0: plays Strike a Good Match for 2
+T19 P0:     P0 picks Strike a Good Match [discard_own]
+T19 P0:   discards Strike a Good Match
+T19 P0: plays Akood et Emuti for 3
+T19 P0: plays Meilin Lee - Losing Control for 1
+T19 P0:     P0 picks Circle of Life [look_take]
+T20 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T20 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T20 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Meilin Lee - Losing Control: deals 4, takes 2
+T20 P1: Meilin Lee - Losing Control is banished
+T20 P1: quests with Luisa Madrigal - Confident Climber (+1, now 13)
+T20 P1: quests with Luisa Madrigal - Pushing Through (+1, now 14)
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 15)
+T20 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T20 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T21 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 6), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Confident Climber 2.9
+T21 P0: plays Max Goof - Chart Topper for 6
+T22 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T22 P1: quests with Luisa Madrigal - Confident Climber (+1, now 18)
+T22 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 19)
+T22 P1: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T22 P1: GAME OVER: P1 wins

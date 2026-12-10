@@ -1,0 +1,116 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Max Goof - Rebellious Teen
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Max Goof - Rebellious Teen
+T3 P0: plays Angel - Siren Singer for 2
+T4 P1: inks Demona - Scourge of the Wyvern Clan
+T4 P1: plays Jebidiah Farnsworth - Cookie for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative them (-0.26), posture defend, safe questers 0/1, top threats: Luisa Madrigal - Pushing Through 5.6, Jebidiah Farnsworth - Cookie 1.1
+T5 P0: inks Tod - Clever Fox
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Meilin Lee - Losing Control [look_take]
+T5 P0: Angel - Siren Singer challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T6 P1: inks Merlin's Shop and Smithy - Magical Market
+T6 P1: Jebidiah Farnsworth - Cookie challenges Angel - Siren Singer: deals 3, takes 2
+T6 P1: Angel - Siren Singer is banished
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.35), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Meilin Lee - Losing Control
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Akood et Emuti [discard_own]
+T7 P0:   discards Akood et Emuti
+T7 P0: sings Malicious, Mean, and Scary with Meilin Lee - Losing Control
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T7 P0: Jebidiah Farnsworth - Cookie is banished
+T8 P1: inks Medallion Weights
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T8 P1: Cheshire Cat - Inexplicable challenges Meilin Lee - Losing Control: deals 3, takes 2
+T8 P1: Meilin Lee - Losing Control is banished
+T9 P0:   [principles] clocks me 13 / them 6 (rate 1 vs 3), initiative them (-0.42), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Circle of Life
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0:     P1 picks Luisa Madrigal - Pushing Through [play_from_discard]
+T9 P0:   P1 plays Luisa Madrigal - Pushing Through from discard for free
+T9 P0: Tod - Clever Fox challenges Cheshire Cat - Inexplicable: deals 1, takes 3
+T9 P0: Tod - Clever Fox is banished
+T9 P0: Cheshire Cat - Inexplicable is banished
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T10 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T11 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.07), posture race, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Luisa Madrigal - Pushing Through 5.6
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0: quests with Chernabog - Unnatural Force (+2, now 2)
+T12 P1: inks Liquidator - Iced Over
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T13 P0:   [principles] clocks me 4 / them 4 (rate 4 vs 4), initiative even (-0.01), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Peter Pan's Shadow - Elusive Prankster 5.1
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: plays Akood et Emuti for 3
+T13 P0: plays Meilin Lee - Losing Control for 1
+T13 P0:     P0 picks Malicious, Mean, and Scary [look_take]
+T13 P0: sings Malicious, Mean, and Scary with Chernabog - Unnatural Force
+T13 P0: sings To Wither a Flower with Chernabog - Unnatural Force
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T13 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T14 P1: inks Liquidator - Iced Over
+T14 P1: plays Vincenzo Santorini - On the Run for 4
+T14 P1: sings Be King Undisputed with Demona - Scourge of the Wyvern Clan
+T14 P1:   Be King Undisputed: effect
+T14 P1:     P0 picks Meilin Lee - Losing Control [banish_own]
+T14 P1: Meilin Lee - Losing Control is banished
+T14 P1: moves Demona - Scourge of the Wyvern Clan to Merlin's Shop and Smithy - Magical Market
+T14 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T15 P0:   [principles] clocks me 4 / them 4 (rate 4 vs 4), initiative even (+0.06), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Vincenzo Santorini - On the Run 9.5
+T15 P0: plays Akood et Emuti for 3
+T15 P0: plays Akood et Emuti for 3
+T15 P0: Chernabog - Unnatural Force challenges Demona - Scourge of the Wyvern Clan: deals 5, takes 5
+T15 P0: Chernabog - Unnatural Force is banished
+T15 P0: Demona - Scourge of the Wyvern Clan is banished
+T16 P1: plays Mulan - Elite Archer for 6
+T16 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T16 P1: quests with Vincenzo Santorini - On the Run (+2, now 5)
+T17 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 4), initiative them (-0.23), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 9.5, Mulan - Elite Archer 9.4
+T17 P0: inks Strike a Good Match
+T17 P0: plays Malicious, Mean, and Scary for 3
+T18 P1: plays Cheshire Cat - Inexplicable for 3
+T18 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T18 P1: quests with Vincenzo Santorini - On the Run (+2, now 7)
+T18 P1: quests with Mulan - Elite Archer (+2, now 9)
+T19 P0:   [principles] clocks me 7 / them 2 (rate 2 vs 6), initiative them (-0.42), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 5.5, Mulan - Elite Archer 5.4
+T19 P0: inks Prince Phillip - Vanquisher of Foes
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0: Chernabog - Unnatural Force challenges Mulan - Elite Archer: deals 5, takes 2
+T19 P0: Mulan - Elite Archer is banished
+T19 P0: plays Ursula - Vanessa for 2
+T20 P1: plays Hades - Looking for a Deal for 5
+T20 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T20 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T20 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T20 P1: quests with Vincenzo Santorini - On the Run (+2, now 11)
+T20 P1: moves Vincenzo Santorini - On the Run to Merlin's Shop and Smithy - Magical Market
+T20 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T20 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 14)
+T21 P0:   [principles] clocks me 12 / them 2 (rate 1 vs 5), initiative them (-0.56), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 5.5, Hades - Looking for a Deal 3.5
+T21 P0: plays Angel - Siren Singer for 2
+T22 P1: quests with Vincenzo Santorini - On the Run (+2, now 16)
+T22 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T22 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T22 P1: moves Dumbo - Ninth Wonder of the Universe to Merlin's Shop and Smithy - Magical Market
+T22 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T22 P1: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T22 P1: quests with Hades - Looking for a Deal (+1, now 20)
+T22 P1: GAME OVER: P1 wins

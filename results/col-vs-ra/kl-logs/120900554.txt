@@ -1,0 +1,126 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Max Goof - Rebellious Teen
+T2 P1: inks Mulan - Elite Archer
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Meilin Lee - Losing Control
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Aladdin - Doing His Part [discard_own]
+T5 P0:   discards Ariel - Ethereal Voice
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T6 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T6 P1: Ursula - Vanessa is banished
+T7 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.35), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Aladdin - Doing His Part
+T7 P0: plays Max Goof - Karaoke Star for 3
+T7 P0:     P0 picks Malicious, Mean, and Scary [discard_song_draw2]
+T7 P0:   discards Malicious, Mean, and Scary, draws 2
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Max Goof - Karaoke Star (P0's) [debuff]
+T8 P1: Pepita - Watchful Alebrije challenges Max Goof - Karaoke Star: deals 4, takes 1
+T8 P1: Max Goof - Karaoke Star is banished
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0:   [principles] clocks me 13 / them 6 (rate 1 vs 3), initiative them (-0.53), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Angel - Siren Singer
+T9 P0: plays Max Goof - Rebellious Teen for 3
+T9 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T9 P0:   pays 1 to return Malicious, Mean, and Scary
+T9 P0: sings Malicious, Mean, and Scary with Tod - Clever Fox
+T9 P0: Pepita - Watchful Alebrije is banished
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Max Goof - Rebellious Teen (P0's) [debuff]
+T10 P1:   P0 puts Max Goof - Rebellious Teen on the bottom of their deck
+T10 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Tod - Clever Fox: deals 4, takes 1
+T10 P1: Tod - Clever Fox is banished
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T11 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.81), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Hades - Looking for a Deal 6.5
+T11 P0: inks Max Goof - Chart Topper
+T11 P0: plays Akood et Emuti for 3
+T11 P0: plays Tod - Clever Fox for 1
+T11 P0:     P0 picks Akood et Emuti [discard_own]
+T11 P0:   discards Akood et Emuti
+T12 P1: inks Cheshire Cat - Inexplicable
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Tod - Clever Fox: deals 4, takes 1
+T12 P1: Tod - Clever Fox is banished
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T12 P1: quests with Hades - Looking for a Deal (+1, now 4)
+T13 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 5), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T13 P0: inks Tod - Clever Fox
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [discard_own]
+T13 P0:   discards Milo Thatch - Getting His Hands Dirty, returns Demona - Scourge of the Wyvern Clan to hand
+T14 P1: inks Luisa Madrigal - Confident Climber
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T14 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 6)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 7)
+T15 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 5), initiative them (-0.34), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T15 P0: plays Ariel - Ethereal Voice for 4
+T15 P0: plays Lenny - Toy Binoculars for 3
+T15 P0: Milo Thatch - Getting His Hands Dirty challenges Hades - Looking for a Deal: deals 5, takes 3
+T15 P0: Hades - Looking for a Deal is banished
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Ariel - Ethereal Voice: deals 5, takes 3
+T16 P1: Ariel - Ethereal Voice is banished
+T16 P1: Peter Pan's Shadow - Elusive Prankster challenges Milo Thatch - Getting His Hands Dirty: deals 2, takes 5
+T16 P1: Milo Thatch - Getting His Hands Dirty is banished
+T16 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Lenny - Toy Binoculars: deals 4, takes 0
+T16 P1: Lenny - Toy Binoculars is banished
+T17 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 5), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Demona - Scourge of the Wyvern Clan 7.8
+T17 P0: plays Malicious, Mean, and Scary for 3
+T17 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T17 P0: plays Strike a Good Match for 2
+T17 P0:     P0 picks Don Karnage - Debonair Pirate [discard_own]
+T17 P0:   discards Don Karnage - Debonair Pirate
+T18 P1: plays Wasabi - Called into Battle for 5
+T18 P1: plays Jebidiah Farnsworth - Cookie for 2
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T19 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 6), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Demona - Scourge of the Wyvern Clan 5.8
+T19 P0: plays Ursula - Vanessa for 2
+T19 P0: plays Malicious, Mean, and Scary for 3
+T20 P1: plays Mulan - Elite Archer for 6
+T20 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T20 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T20 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 13)
+T20 P1: quests with Wasabi - Called into Battle (+2, now 15)
+T21 P0:   [principles] clocks me 13 / them 1 (rate 1 vs 8), initiative them (-0.68), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0: Ursula - Vanessa challenges Demona - Scourge of the Wyvern Clan: deals 1, takes 5
+T21 P0: Ursula - Vanessa is banished
+T21 P0: Demona - Scourge of the Wyvern Clan is banished
+T21 P0: plays Akood et Emuti for 3
+T21 P0: plays Don Karnage - Debonair Pirate for 4
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T22 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T22 P1: quests with Wasabi - Called into Battle (+2, now 19)
+T22 P1: quests with Mulan - Elite Archer (+2, now 21)
+T22 P1: GAME OVER: P1 wins

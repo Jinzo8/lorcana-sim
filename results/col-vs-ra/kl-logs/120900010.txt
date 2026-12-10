@@ -1,0 +1,67 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Angel - Siren Singer
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Dumbo - Ninth Wonder of the Universe
+T5 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.78), posture race, safe questers 1/1, top threats: none
+T5 P0: inks Tod - Clever Fox
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Strike a Good Match [look_take]
+T5 P0: quests with Ursula - Vanessa (+1, now 1)
+T6 P1: inks Luisa Madrigal - Confident Climber
+T7 P0:   [principles] clocks me 8 / them 34 (rate 2 vs 0), initiative me (+0.82), posture race, safe questers 2/2, top threats: none
+T7 P0: inks Strike a Good Match
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Max Goof - Rebellious Teen [discard_own]
+T7 P0:   discards Max Goof - Rebellious Teen
+T7 P0: quests with Ursula - Vanessa (+1, now 2)
+T7 P0: quests with Meilin Lee - Losing Control (+1, now 3)
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 5 / them 8 (rate 3 vs 2), initiative me (+0.31), posture race, safe questers 2/3, top threats: Mulan - Martial Arts Master 11.2
+T9 P0: inks Meilin Lee - Losing Control
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T9 P0: quests with Ursula - Vanessa (+1, now 4)
+T9 P0: quests with Meilin Lee - Losing Control (+1, now 5)
+T9 P0: quests with Tod - Clever Fox (+1, now 6)
+T10 P1: inks Medallion Weights
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T11 P0:   [principles] clocks me 3 / them 13 (rate 5 vs 1), initiative me (+0.47), posture race, safe questers 0/4, top threats: Isis Vanderchill - Ice Queen of St. Canard 4.5
+T11 P0: inks Ursula - Vanessa
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [shuffle_away]
+T11 P0:   shuffles Isis Vanderchill - Ice Queen of St. Canard into P1's deck
+T11 P0: quests with Chernabog - Unnatural Force (+2, now 8)
+T11 P0: quests with Ursula - Vanessa (+1, now 9)
+T11 P0: quests with Meilin Lee - Losing Control (+1, now 10)
+T11 P0: quests with Tod - Clever Fox (+1, now 11)
+T12 P1: inks Demona - Scourge of the Wyvern Clan
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0:   [principles] clocks me 2 / them 8 (rate 7 vs 2), initiative me (+0.45), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 5.8
+T13 P0: inks Malicious, Mean, and Scary
+T13 P0: quests with Tod - Clever Fox (+1, now 12)
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 14)
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 16)
+T13 P0: quests with Meilin Lee - Losing Control (+1, now 17)
+T13 P0: quests with Ursula - Vanessa (+1, now 18)
+T14 P1: inks Demona - Scourge of the Wyvern Clan
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Chernabog - Unnatural Force: deals 5, takes 5
+T14 P1: Chernabog - Unnatural Force is banished
+T15 P0:   [principles] clocks me 1 / them 6 (rate 5 vs 3), initiative me (+0.20), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 3.9, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T15 P0: inks Ursula - Vanessa
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 20)
+T15 P0: GAME OVER: P0 wins

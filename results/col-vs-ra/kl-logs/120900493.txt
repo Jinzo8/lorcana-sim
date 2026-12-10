@@ -1,0 +1,87 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 5
+T1 P1: inks Mulan - Elite Archer
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Angel - Siren Singer
+T2 P0: plays Angel - Siren Singer for 1
+T3 P1: inks Liquidator - Iced Over
+T3 P1: plays Pepita - Watchful Alebrije for 2
+T4 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.10), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T4 P0: inks Max Goof - Chart Topper
+T4 P0: plays Ursula - Vanessa for 2
+T5 P1: inks Mulan - Elite Archer
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T5 P1: Pepita - Watchful Alebrije challenges Ursula - Vanessa: deals 4, takes 1
+T5 P1: Ursula - Vanessa is banished
+T6 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.32), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Pepita - Watchful Alebrije 6.0
+T6 P0: inks Strike a Good Match
+T6 P0: plays Tod - Clever Fox for 3
+T6 P0:     P0 picks Angel - Siren Singer [discard_own]
+T6 P0:   discards Angel - Siren Singer
+T7 P1: inks Liquidator - Iced Over
+T7 P1: plays Mulan - Martial Arts Master for 4
+T7 P1:   Mulan - Martial Arts Master: Way of the Hero
+T7 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T7 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T7 P1: quests with Pepita - Watchful Alebrije (+1, now 2)
+T8 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.30), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 9.2, Peter Pan's Shadow - Elusive Prankster 5.1
+T8 P0: inks Max Goof - Rebellious Teen
+T8 P0: plays Lenny - Toy Binoculars for 3
+T8 P0:     P0 picks Be King Undisputed (P1's) [discard_from_opponent]
+T8 P0:   P1 discards Be King Undisputed
+T9 P1: inks Dumbo - Ninth Wonder of the Universe
+T9 P1: plays Hades - Looking for a Deal for 5
+T9 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T9 P1:   P0 puts Angel - Siren Singer on the bottom of their deck
+T9 P1: quests with Mulan - Martial Arts Master (+2, now 4)
+T9 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T9 P1:     P1 picks Hades - Looking for a Deal [buff]
+T9 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T9 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T10 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.49), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 7.2, Hades - Looking for a Deal 4.5
+T10 P0: inks Tod - Clever Fox
+T10 P0: plays Meilin Lee - Losing Control for 3
+T11 P1: plays Luisa Madrigal - Confident Climber for 5
+T11 P1: quests with Mulan - Martial Arts Master (+2, now 8)
+T11 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T11 P1:     P1 picks Luisa Madrigal - Confident Climber [buff]
+T11 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T11 P1: quests with Hades - Looking for a Deal (+1, now 10)
+T11 P1: quests with Pepita - Watchful Alebrije (+1, now 11)
+T12 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 6), initiative them (-0.41), posture defend, safe questers 0/3, top threats: Mulan - Martial Arts Master 5.2, Luisa Madrigal - Confident Climber 3.9
+T12 P0: inks Max Goof - Chart Topper
+T12 P0: plays Max Goof - Chart Topper for 6
+T12 P0: Meilin Lee - Losing Control challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T12 P0: Pepita - Watchful Alebrije is banished
+T13 P1: Luisa Madrigal - Confident Climber challenges Meilin Lee - Losing Control: deals 6, takes 2
+T13 P1: Meilin Lee - Losing Control is banished
+T13 P1: quests with Mulan - Martial Arts Master (+2, now 13)
+T13 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T13 P1:     P1 picks Hades - Looking for a Deal [buff]
+T13 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 14)
+T13 P1: quests with Hades - Looking for a Deal (+1, now 15)
+T13 P1: plays Liquidator - Iced Over for 2
+T14 P0:   [principles] clocks me 5 / them 1 (rate 4 vs 5), initiative them (-0.26), posture defend, safe questers 0/3, top threats: Mulan - Martial Arts Master 3.2, Luisa Madrigal - Confident Climber 2.9
+T14 P0: inks Malicious, Mean, and Scary
+T14 P0: Max Goof - Chart Topper challenges Mulan - Martial Arts Master: deals 4, takes 2
+T14 P0: Mulan - Martial Arts Master is banished
+T14 P0: plays Akood et Emuti for 3
+T14 P0: plays To Wither a Flower for 4
+T14 P0: Luisa Madrigal - Confident Climber is banished
+T15 P1: plays Wasabi - Called into Battle for 5
+T15 P1:   Wasabi - Called into Battle: TWIN BLADES
+T15 P1:   Wasabi - Called into Battle: TWIN BLADES
+T15 P1: Liquidator - Iced Over challenges Max Goof - Chart Topper: deals 4, takes 4
+T15 P1: Max Goof - Chart Topper is banished
+T15 P1: Liquidator - Iced Over is banished
+T15 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T15 P1: quests with Hades - Looking for a Deal (+1, now 17)
+T16 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 4), initiative them (-0.42), posture defend, safe questers 0/2, top threats: Wasabi - Called into Battle 3.6, Hades - Looking for a Deal 2.5
+T16 P0: inks Prince Phillip - Vanquisher of Foes
+T16 P0: plays Ursula - Vanessa for 2
+T17 P1: quests with Wasabi - Called into Battle (+2, now 19)
+T17 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 20)
+T17 P1: GAME OVER: P1 wins

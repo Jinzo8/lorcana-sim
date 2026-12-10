@@ -1,0 +1,102 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Milo Thatch - Getting His Hands Dirty
+T2 P1: inks Liquidator - Iced Over
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Ursula - Vanessa
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 12 (rate 0 vs 1), initiative them (-0.71), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Meilin Lee - Losing Control
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Angel - Siren Singer [discard_own]
+T5 P0:   discards Angel - Siren Singer
+T6 P1: inks Luisa Madrigal - Confident Climber
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 13 / them 7 (rate 1 vs 2), initiative them (-0.41), posture defend, safe questers 0/1, top threats: Cheshire Cat - Inexplicable 6.2, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Tod - Clever Fox
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Mulan - Martial Arts Master
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T8 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T9 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.18), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 9.5, Cheshire Cat - Inexplicable 5.2
+T9 P0: inks Meilin Lee - Losing Control
+T9 P0: plays Malicious, Mean, and Scary for 3
+T9 P0: sings To Wither a Flower with Ariel - Ethereal Voice
+T9 P0: Luisa Madrigal - Pushing Through is banished
+T9 P0: Vincenzo Santorini - On the Run is banished
+T9 P0: Tod - Clever Fox challenges Cheshire Cat - Inexplicable: deals 1, takes 3
+T9 P0: Tod - Clever Fox is banished
+T9 P0: Cheshire Cat - Inexplicable is banished
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T10 P1:   P0 puts Ariel - Ethereal Voice on the bottom of their deck
+T11 P0:   [principles] clocks me 34 / them 11 (rate 0 vs 1), initiative them (-0.64), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5
+T11 P0: inks Meilin Lee - Losing Control
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: inks Merlin's Shop and Smithy - Magical Market
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: sings Be King Undisputed with Hades - Looking for a Deal
+T12 P1:   Be King Undisputed: effect
+T12 P1:     P0 picks Max Goof - Chart Topper [banish_own]
+T12 P1: Max Goof - Chart Topper is banished
+T13 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 11.8, Hades - Looking for a Deal 6.5
+T13 P0: inks Tod - Clever Fox
+T13 P0: plays Max Goof - Chart Topper for 6
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Max Goof - Chart Topper: deals 5, takes 4
+T14 P1: Max Goof - Chart Topper is banished
+T14 P1: quests with Hades - Looking for a Deal (+1, now 4)
+T15 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 5), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Demona - Scourge of the Wyvern Clan 7.8
+T15 P0: plays Akood et Emuti for 3
+T15 P0: inks Strike a Good Match
+T15 P0: plays Akood et Emuti for 3
+T16 P1: inks Liquidator - Iced Over
+T16 P1: plays Mulan - Martial Arts Master for 4
+T16 P1:   Mulan - Martial Arts Master: Way of the Hero
+T16 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T16 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 7)
+T16 P1: plays Luisa Madrigal - Pushing Through for 1
+T16 P1: moves Hades - Looking for a Deal to Merlin's Shop and Smithy - Magical Market
+T16 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T17 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 8), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 5.8, Demona - Scourge of the Wyvern Clan 5.8
+T17 P0: inks Strike a Good Match
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T18 P1: plays Hades - Looking for a Deal for 5
+T18 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T18 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T18 P1:   P0 puts Prince Phillip - Vanquisher of Foes on the bottom of their deck
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 10)
+T18 P1: quests with Mulan - Martial Arts Master (+2, now 12)
+T18 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T18 P1:     P1 picks Hades - Looking for a Deal [buff]
+T18 P1: quests with Hades - Looking for a Deal (+1, now 13)
+T18 P1: quests with Luisa Madrigal - Pushing Through (+1, now 14)
+T18 P1: plays Pepita - Watchful Alebrije for 2
+T19 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 8), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Mulan - Martial Arts Master 3.2
+T19 P0: plays Chernabog - Unnatural Force for 5
+T19 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T19 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T19 P0:     P1 picks Demona - Scourge of the Wyvern Clan [play_from_discard]
+T19 P0:   P1 plays Demona - Scourge of the Wyvern Clan from discard for free
+T19 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T19 P0: plays Max Goof - Rebellious Teen for 3
+T19 P0:     P0 picks Malicious, Mean, and Scary [return_song]
+T19 P0:   pays 1 to return Malicious, Mean, and Scary
+T20 P1: quests with Mulan - Martial Arts Master (+2, now 16)
+T20 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T20 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T20 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 18)
+T20 P1: quests with Hades - Looking for a Deal (+1, now 19)
+T20 P1: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T20 P1: GAME OVER: P1 wins

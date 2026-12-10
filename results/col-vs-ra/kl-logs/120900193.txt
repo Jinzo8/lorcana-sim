@@ -1,0 +1,121 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 3
+T1 P1: inks Dumbo - Ninth Wonder of the Universe
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Ursula - Vanessa
+T3 P1: inks Mulan - Martial Arts Master
+T3 P1: plays Medallion Weights for 2
+T4 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.33), posture race, safe questers 0/0, top threats: none
+T4 P0: inks Milo Thatch - Getting His Hands Dirty
+T4 P0: plays Ursula - Vanessa for 2
+T5 P1: inks Luisa Madrigal - Pushing Through
+T5 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T6 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.03), posture race, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T6 P0: inks Tod - Clever Fox
+T6 P0: plays Akood et Emuti for 3
+T6 P0: quests with Ursula - Vanessa (+1, now 1)
+T7 P1: inks Liquidator - Iced Over
+T7 P1: plays Vincenzo Santorini - On the Run for 4
+T7 P1: Peter Pan's Shadow - Elusive Prankster challenges Ursula - Vanessa: deals 2, takes 1
+T8 P0:   [principles] clocks me 12 / them 6 (rate 1 vs 3), initiative them (-0.45), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 11.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T8 P0: inks Strike a Good Match
+T8 P0: plays To Wither a Flower for 4
+T8 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T9 P1: inks Dumbo - Ninth Wonder of the Universe
+T9 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T9 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T9 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T9 P1: Vincenzo Santorini - On the Run challenges Ursula - Vanessa: deals 4, takes 1
+T9 P1: Ursula - Vanessa is banished
+T10 P0:   [principles] clocks me 32 / them 6 (rate 0 vs 3), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 11.5, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T10 P0: inks Circle of Life
+T10 P0: plays Chernabog - Unnatural Force for 5
+T10 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T10 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T10 P0:     P1 picks Peter Pan's Shadow - Elusive Prankster [play_from_discard]
+T10 P0:   P1 plays Peter Pan's Shadow - Elusive Prankster from discard for free
+T10 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T10 P0:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T11 P1: inks Cheshire Cat - Inexplicable
+T11 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P1: sings Be King Undisputed with Isis Vanderchill - Ice Queen of St. Canard
+T11 P1:   Be King Undisputed: effect
+T11 P1:     P0 picks Chernabog - Unnatural Force [banish_own]
+T11 P1: Chernabog - Unnatural Force is banished
+T11 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T12 P0:   [principles] clocks me 32 / them 5 (rate 0 vs 4), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 11.8, Isis Vanderchill - Ice Queen of St. Canard 6.5
+T12 P0: inks Ariel - Ethereal Voice
+T12 P0: plays Chernabog - Unnatural Force for 5
+T12 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T12 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T13 P1: plays Mulan - Martial Arts Master for 4
+T13 P1:   Mulan - Martial Arts Master: Way of the Hero
+T13 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T13 P1: plays Jebidiah Farnsworth - Cookie for 2
+T13 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T13 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 3)
+T14 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.36), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 9.2, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T14 P0: inks Ariel - Ethereal Voice
+T14 P0: plays Akood et Emuti for 3
+T14 P0: plays Aladdin - Doing His Part for 0
+T14 P0:     P0 picks Medallion Weights (P1's) [debuff]
+T14 P0:   pays 1 to banish Medallion Weights
+T14 P0: Medallion Weights is banished
+T15 P1: plays Luisa Madrigal - Confident Climber for 5
+T15 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T15 P1: quests with Mulan - Martial Arts Master (+2, now 6)
+T15 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T15 P1:     P1 picks Luisa Madrigal - Confident Climber [buff]
+T15 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 7)
+T16 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 5), initiative them (-0.32), posture defend, safe questers 0/2, top threats: Mulan - Martial Arts Master 7.2, Luisa Madrigal - Confident Climber 4.9
+T16 P0: Chernabog - Unnatural Force challenges Mulan - Martial Arts Master: deals 5, takes 2
+T16 P0: Mulan - Martial Arts Master is banished
+T17 P1: Jebidiah Farnsworth - Cookie challenges Chernabog - Unnatural Force: deals 3, takes 5
+T17 P1: Chernabog - Unnatural Force is banished
+T17 P1: Jebidiah Farnsworth - Cookie is banished
+T17 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T17 P1: plays Pepita - Watchful Alebrije for 2
+T17 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 8)
+T17 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T17 P1: quests with Luisa Madrigal - Confident Climber (+1, now 10)
+T18 P0:   [principles] clocks me 12 / them 2 (rate 1 vs 5), initiative them (-0.63), posture defend, safe questers 0/1, top threats: Luisa Madrigal - Confident Climber 3.9, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T18 P0: plays Angel - Siren Singer for 2
+T19 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T19 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T19 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T19 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 13)
+T19 P1: quests with Luisa Madrigal - Confident Climber (+1, now 14)
+T19 P1: quests with Pepita - Watchful Alebrije (+1, now 15)
+T19 P1: plays Cheshire Cat - Inexplicable for 3
+T20 P0:   [principles] clocks me 8 / them 1 (rate 2 vs 6), initiative them (-0.54), posture defend, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 2.9, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T20 P0: Aladdin - Doing His Part challenges Isis Vanderchill - Ice Queen of St. Canard: deals 3, takes 4
+T20 P0: Aladdin - Doing His Part is banished
+T20 P0: Angel - Siren Singer challenges Luisa Madrigal - Confident Climber: deals 2, takes 6
+T20 P0: Angel - Siren Singer is banished
+T20 P0: plays To Wither a Flower for 4
+T20 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T20 P0: Luisa Madrigal - Confident Climber is banished
+T20 P0: plays Meilin Lee - Losing Control for 3
+T20 P0:     P0 picks Strike a Good Match [look_take]
+T21 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T21 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T21 P1: inks Vincenzo Santorini - On the Run
+T21 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T21 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T21 P1: Pepita - Watchful Alebrije challenges Meilin Lee - Losing Control: deals 4, takes 2
+T21 P1: Meilin Lee - Losing Control is banished
+T21 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T21 P1: quests with Cheshire Cat - Inexplicable (+1, now 18)
+T22 P0:   [principles] clocks me 32 / them 1 (rate 0 vs 6), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Dumbo - Ninth Wonder of the Universe 2.3
+T22 P0: plays Strike a Good Match for 2
+T22 P0:     P0 picks Ursula - Vanessa [discard_own]
+T22 P0:   discards Ursula - Vanessa
+T22 P0: plays Malicious, Mean, and Scary for 3
+T22 P0: Pepita - Watchful Alebrije is banished
+T23 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 20)
+T23 P1: GAME OVER: P1 wins

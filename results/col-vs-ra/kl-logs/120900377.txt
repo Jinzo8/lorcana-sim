@@ -1,0 +1,132 @@
+T0 P1: P1 mulligans 0
+T0 P0: P0 mulligans 5
+T1 P1: inks Liquidator - Iced Over
+T2 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative them (-0.50), posture race, safe questers 0/0, top threats: none
+T2 P0: inks Max Goof - Chart Topper
+T3 P1: inks Liquidator - Iced Over
+T3 P1: plays Pepita - Watchful Alebrije for 2
+T4 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0
+T4 P0: inks Milo Thatch - Getting His Hands Dirty
+T4 P0: plays Strike a Good Match for 2
+T4 P0:     P0 picks Max Goof - Chart Topper [discard_own]
+T4 P0:   discards Max Goof - Chart Topper
+T5 P1: inks Hades - Looking for a Deal
+T5 P1: plays Pepita - Watchful Alebrije for 2
+T5 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T6 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0, Pepita - Watchful Alebrije 6.0
+T6 P0: inks Tod - Clever Fox
+T6 P0: plays Meilin Lee - Losing Control for 3
+T6 P0:     P0 picks Akood et Emuti [look_take]
+T7 P1: inks Luisa Madrigal - Pushing Through
+T7 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T7 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T7 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T7 P1: Pepita - Watchful Alebrije challenges Meilin Lee - Losing Control: deals 4, takes 2
+T7 P1: Meilin Lee - Losing Control is banished
+T7 P1: quests with Pepita - Watchful Alebrije (+1, now 2)
+T8 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Pepita - Watchful Alebrije 6.0
+T8 P0: inks Angel - Siren Singer
+T8 P0: plays Ariel - Ethereal Voice for 4
+T9 P1: inks Dumbo - Ninth Wonder of the Universe
+T9 P1: plays Wasabi - Called into Battle for 5
+T9 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 3)
+T9 P1: quests with Pepita - Watchful Alebrije (+1, now 4)
+T10 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.49), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 7.6, Isis Vanderchill - Ice Queen of St. Canard 4.5
+T10 P0: inks Ursula - Vanessa
+T10 P0: plays Tod - Clever Fox for 3
+T10 P0:     P0 picks Akood et Emuti [discard_own]
+T10 P0:   discards Akood et Emuti
+T10 P0:   Wasabi - Called into Battle: TWIN BLADES
+T10 P0:   Wasabi - Called into Battle: TWIN BLADES
+T10 P0: Ariel - Ethereal Voice challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T10 P0: Pepita - Watchful Alebrije is banished
+T11 P1:   Wasabi - Called into Battle: TWIN BLADES
+T11 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T11 P1:   Wasabi - Called into Battle: TWIN BLADES
+T11 P1:   Wasabi - Called into Battle: TWIN BLADES
+T11 P1: Wasabi - Called into Battle challenges Ariel - Ethereal Voice: deals 4, takes 3
+T11 P1: Ariel - Ethereal Voice is banished
+T11 P1: Tod - Clever Fox is banished
+T11 P1: plays Luisa Madrigal - Confident Climber for 5
+T11 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T11 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 6)
+T12 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 5), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 7.6, Luisa Madrigal - Confident Climber 4.9
+T12 P0: inks Max Goof - Rebellious Teen
+T12 P0: plays Don Karnage - Debonair Pirate for 6
+T12 P0:   Wasabi - Called into Battle: TWIN BLADES
+T12 P0:   Wasabi - Called into Battle: TWIN BLADES
+T12 P0:   Wasabi - Called into Battle: TWIN BLADES
+T12 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T13 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T13 P1: quests with Wasabi - Called into Battle (+2, now 8)
+T13 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 9)
+T13 P1: quests with Luisa Madrigal - Confident Climber (+1, now 10)
+T13 P1: quests with Pepita - Watchful Alebrije (+1, now 11)
+T14 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 5), initiative them (-0.51), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 5.6, Luisa Madrigal - Confident Climber 3.9
+T14 P0: inks Angel - Siren Singer
+T14 P0: plays Max Goof - Chart Topper for 6
+T14 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P0:   Wasabi - Called into Battle: TWIN BLADES
+T14 P0: Don Karnage - Debonair Pirate challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T14 P0: Pepita - Watchful Alebrije is banished
+T15 P1: inks Liquidator - Iced Over
+T15 P1:   Wasabi - Called into Battle: TWIN BLADES
+T15 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T15 P1:   Wasabi - Called into Battle: TWIN BLADES
+T15 P1:   Wasabi - Called into Battle: TWIN BLADES
+T15 P1: Wasabi - Called into Battle challenges Don Karnage - Debonair Pirate: deals 4, takes 3
+T15 P1: Don Karnage - Debonair Pirate is banished
+T15 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P1:     P1 picks Max Goof - Chart Topper (P0's) [debuff]
+T15 P1: Max Goof - Chart Topper is banished
+T15 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 12)
+T15 P1: quests with Luisa Madrigal - Confident Climber (+1, now 13)
+T15 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P0:   [principles] clocks me 34 / them 2 (rate 0 vs 4), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 5.6, Luisa Madrigal - Confident Climber 3.9
+T16 P0: plays Angel - Siren Singer for 2
+T16 P0: plays Akood et Emuti for 3
+T16 P0: plays Strike a Good Match for 2
+T16 P0:     P0 picks Strike a Good Match [discard_own]
+T16 P0:   discards Strike a Good Match
+T16 P0: inks Ariel - Ethereal Voice
+T17 P1: inks Medallion Weights
+T17 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T17 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P1:   Wasabi - Called into Battle: TWIN BLADES
+T17 P1:   Wasabi - Called into Battle: TWIN BLADES
+T17 P1: Wasabi - Called into Battle challenges Angel - Siren Singer: deals 4, takes 2
+T17 P1: Angel - Siren Singer is banished
+T17 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 14)
+T17 P1: quests with Luisa Madrigal - Confident Climber (+1, now 15)
+T18 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 6), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Wasabi - Called into Battle 3.6
+T18 P0: inks Malicious, Mean, and Scary
+T18 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T18 P0: Wasabi - Called into Battle is banished
+T18 P0: Luisa Madrigal - Confident Climber is banished
+T19 P1: plays Hades - Looking for a Deal for 5
+T19 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T19 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T19 P1:   P0 puts Prince Phillip - Vanquisher of Foes on the bottom of their deck
+T19 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T19 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 18)
+T20 P0:   [principles] clocks me 34 / them 1 (rate 0 vs 4), initiative them (-0.79), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Isis Vanderchill - Ice Queen of St. Canard 2.5
+T20 P0: plays Circle of Life for 8
+T20 P0:     P0 picks Don Karnage - Debonair Pirate [play_from_discard]
+T20 P0:   P0 plays Don Karnage - Debonair Pirate from discard for free
+T21 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 19)
+T21 P1: quests with Hades - Looking for a Deal (+1, now 20)
+T21 P1: GAME OVER: P1 wins

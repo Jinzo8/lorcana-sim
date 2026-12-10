@@ -1,0 +1,113 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Tod - Clever Fox
+T2 P1: inks Liquidator - Iced Over
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Aladdin - Doing His Part
+T3 P0: plays Ursula - Vanessa for 2
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Meilin Lee - Losing Control
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Max Goof - Rebellious Teen [discard_own]
+T5 P0:   discards Max Goof - Rebellious Teen
+T6 P1: inks Liquidator - Iced Over
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.13), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Malicious, Mean, and Scary
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Medallion Weights
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 5 / them 5 (rate 4 vs 4), initiative even (-0.04), posture race, safe questers 0/3, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Meilin Lee - Losing Control
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Mulan - Martial Arts Master (P1's) [shuffle_away]
+T9 P0:   shuffles Mulan - Martial Arts Master into P1's deck
+T10 P1: inks Mulan - Martial Arts Master
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T11 P0:   [principles] clocks me 5 / them 6 (rate 4 vs 3), initiative even (-0.04), posture race, safe questers 0/3, top threats: Hades - Looking for a Deal 6.5, Cheshire Cat - Inexplicable 6.2
+T11 P0: inks Strike a Good Match
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: inks Hades - Looking for a Deal
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Pepita - Watchful Alebrije challenges Ariel - Ethereal Voice: deals 4, takes 3
+T12 P1: Ariel - Ethereal Voice is banished
+T12 P1: Pepita - Watchful Alebrije is banished
+T12 P1: Hades - Looking for a Deal challenges Tod - Clever Fox: deals 3, takes 1
+T12 P1: Tod - Clever Fox is banished
+T12 P1: Cheshire Cat - Inexplicable challenges Ursula - Vanessa: deals 3, takes 1
+T13 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 4), initiative them (-0.26), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 11.8, Hades - Looking for a Deal 6.5
+T13 P0: inks Max Goof - Karaoke Star
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0: Max Goof - Chart Topper challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T13 P0: Cheshire Cat - Inexplicable is banished
+T14 P1: inks Merlin's Shop and Smithy - Magical Market
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1: Hades - Looking for a Deal challenges Ursula - Vanessa: deals 3, takes 1
+T14 P1: Ursula - Vanessa is banished
+T15 P0:   [principles] clocks me 4 / them 6 (rate 5 vs 3), initiative even (+0.07), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T15 P0: plays Don Karnage - Debonair Pirate for 6
+T15 P0: quests with Max Goof - Chart Topper (+2, now 2)
+T15 P0:     P0 picks To Wither a Flower [song_from_discard]
+T15 P0:   plays To Wither a Flower from discard for free
+T15 P0: Hades - Looking for a Deal is banished
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P1: plays Luisa Madrigal - Pushing Through for 1
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T16 P1: Milo Thatch - Getting His Hands Dirty is banished
+T16 P1: Demona - Scourge of the Wyvern Clan is banished
+T17 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative even (+0.06), posture race, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Luisa Madrigal - Pushing Through 4.6
+T17 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T17 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T17 P0:     P0 picks Akood et Emuti [discard_own]
+T17 P0:   discards Akood et Emuti, returns Demona - Scourge of the Wyvern Clan to hand
+T17 P0: sings Circle of Life with Don Karnage - Debonair Pirate, Max Goof - Chart Topper
+T17 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T17 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T17 P0:     P0 picks Luisa Madrigal - Pushing Through (P1's) [bounce]
+T17 P0:     P0 picks Max Goof - Chart Topper [discard_own]
+T17 P0:   discards Max Goof - Chart Topper, returns Luisa Madrigal - Pushing Through to hand
+T18 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T18 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T18 P1: plays Luisa Madrigal - Pushing Through for 1
+T19 P0:   [principles] clocks me 2 / them 6 (rate 10 vs 3), initiative me (+0.43), posture race, safe questers 1/4, top threats: Demona - Scourge of the Wyvern Clan 5.8, Luisa Madrigal - Pushing Through 2.6
+T19 P0: plays Don Karnage - Debonair Pirate for 6
+T19 P0: quests with Don Karnage - Debonair Pirate (+2, now 4)
+T19 P0: quests with Max Goof - Chart Topper (+2, now 6)
+T19 P0:     P0 picks Akood et Emuti [song_from_discard]
+T19 P0:   plays Akood et Emuti from discard for free
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 12)
+T19 P0: plays Angel - Siren Singer for 0
+T20 P1: Luisa Madrigal - Pushing Through challenges Max Goof - Chart Topper: deals 2, takes 4
+T20 P1: Max Goof - Chart Topper is banished
+T20 P1: Luisa Madrigal - Pushing Through is banished
+T20 P1: Demona - Scourge of the Wyvern Clan challenges Milo Thatch - Getting His Hands Dirty: deals 5, takes 5
+T20 P1: Milo Thatch - Getting His Hands Dirty is banished
+T20 P1: Demona - Scourge of the Wyvern Clan is banished
+T20 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T20 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T20 P1:     P1 picks Don Karnage - Debonair Pirate (P0's) [debuff]
+T20 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T20 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T20 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T21 P0:   [principles] clocks me 1 / them 8 (rate 8 vs 2), initiative me (+0.54), posture race, safe questers 3/4, top threats: Peter Pan's Shadow - Elusive Prankster 2.1, Peter Pan's Shadow - Elusive Prankster 2.1
+T21 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 15)
+T21 P0: quests with Don Karnage - Debonair Pirate (+2, now 17)
+T21 P0: quests with Don Karnage - Debonair Pirate (+2, now 19)
+T21 P0: quests with Angel - Siren Singer (+1, now 20)
+T21 P0: GAME OVER: P0 wins

@@ -1,0 +1,118 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Liquidator - Iced Over
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Prince Phillip - Vanquisher of Foes
+T4 P1: inks Dumbo - Ninth Wonder of the Universe
+T5 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T5 P0: inks Circle of Life
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks To Wither a Flower [look_take]
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Meilin Lee - Losing Control (P0's) [debuff]
+T7 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.06), posture race, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T7 P0: inks Ursula - Vanessa
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks To Wither a Flower [discard_own]
+T7 P0:   discards To Wither a Flower
+T7 P0: quests with Meilin Lee - Losing Control (+1, now 1)
+T8 P1: inks Luisa Madrigal - Confident Climber
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 3), initiative even (-0.12), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 11.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Tod - Clever Fox
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T9 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T9 P0: quests with Meilin Lee - Losing Control (+1, now 2)
+T10 P1: inks Mulan - Martial Arts Master
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T11 P0:   [principles] clocks me 4 / them 7 (rate 4 vs 2), initiative me (+0.20), posture race, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Peter Pan's Shadow - Elusive Prankster 5.1
+T11 P0: inks Ariel - Ethereal Voice
+T11 P0: plays Max Goof - Chart Topper for 6
+T12 P1: inks Merlin's Shop and Smithy - Magical Market
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Peter Pan's Shadow - Elusive Prankster challenges Tod - Clever Fox: deals 2, takes 1
+T12 P1: Tod - Clever Fox is banished
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Meilin Lee - Losing Control: deals 4, takes 2
+T12 P1: Meilin Lee - Losing Control is banished
+T13 P0:   [principles] clocks me 4 / them 4 (rate 4 vs 4), initiative even (-0.03), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T13 P0: inks Malicious, Mean, and Scary
+T13 P0: quests with Max Goof - Chart Topper (+2, now 4)
+T13 P0:     P0 picks To Wither a Flower [song_from_discard]
+T13 P0:   plays To Wither a Flower from discard for free
+T13 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T13 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T13 P0: plays Akood et Emuti for 3
+T13 P0: plays Ursula - Vanessa for 0
+T13 P0: quests with Chernabog - Unnatural Force (+2, now 6)
+T14 P1: inks Mulan - Martial Arts Master
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Ursula - Vanessa (P0's) [debuff]
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Max Goof - Chart Topper: deals 5, takes 4
+T14 P1: Max Goof - Chart Topper is banished
+T14 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T14 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T14 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T15 P0:   [principles] clocks me 4 / them 4 (rate 3 vs 4), initiative even (-0.13), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T15 P0: inks Prince Phillip - Vanquisher of Foes
+T15 P0: plays To Wither a Flower for 4
+T15 P0: Demona - Scourge of the Wyvern Clan is banished
+T15 P0: sings Circle of Life with Chernabog - Unnatural Force, Ursula - Vanessa
+T15 P0:     P0 picks Max Goof - Chart Topper [play_from_discard]
+T15 P0:   P0 plays Max Goof - Chart Topper from discard for free
+T16 P1: plays Mulan - Elite Archer for 6
+T16 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Ursula - Vanessa: deals 4, takes 1
+T16 P1: Ursula - Vanessa is banished
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T17 P0:   [principles] clocks me 4 / them 4 (rate 4 vs 4), initiative even (-0.01), posture race, safe questers 1/2, top threats: Mulan - Elite Archer 9.4, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T17 P0: inks Tod - Clever Fox
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T17 P0: quests with Max Goof - Chart Topper (+2, now 8)
+T17 P0:     P0 picks Akood et Emuti [song_from_discard]
+T17 P0:   plays Akood et Emuti from discard for free
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 10)
+T18 P1: plays Be King Undisputed for 4
+T18 P1:   Be King Undisputed: effect
+T18 P1:     P0 picks Chernabog - Unnatural Force [banish_own]
+T18 P1: Chernabog - Unnatural Force is banished
+T18 P1: plays Luisa Madrigal - Pushing Through for 1
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T18 P1: quests with Mulan - Elite Archer (+2, now 6)
+T19 P0:   [principles] clocks me 2 / them 4 (rate 5 vs 4), initiative even (+0.15), posture race, safe questers 2/2, top threats: Mulan - Elite Archer 5.4, Peter Pan's Shadow - Elusive Prankster 3.1
+T19 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T19 P0:     P0 picks Mulan - Elite Archer (P1's) [bounce]
+T19 P0:     P0 picks Strike a Good Match [discard_own]
+T19 P0:   discards Strike a Good Match, returns Mulan - Elite Archer to hand
+T19 P0: quests with Max Goof - Chart Topper (+2, now 12)
+T19 P0:     P0 picks Strike a Good Match [song_from_discard]
+T19 P0:   plays Strike a Good Match from discard for free
+T19 P0:     P0 picks Strike a Good Match [discard_own]
+T19 P0:   discards Strike a Good Match
+T19 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 15)
+T19 P0: plays Strike a Good Match for 2
+T19 P0:     P0 picks Ursula - Vanessa [discard_own]
+T19 P0:   discards Ursula - Vanessa
+T20 P1: plays Hades - Looking for a Deal for 5
+T20 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T20 P1:     P1 picks Prince Phillip - Vanquisher of Foes (P0's) [debuff]
+T20 P1:   P0 puts Prince Phillip - Vanquisher of Foes on the bottom of their deck
+T20 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T20 P1: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T21 P0:   [principles] clocks me 1 / them 4 (rate 5 vs 3), initiative me (+0.18), posture race, safe questers 2/2, top threats: Hades - Looking for a Deal 2.5, Peter Pan's Shadow - Elusive Prankster 2.1
+T21 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 18)
+T21 P0: quests with Max Goof - Chart Topper (+2, now 20)
+T21 P0: GAME OVER: P0 wins

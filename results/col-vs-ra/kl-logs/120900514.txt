@@ -1,0 +1,119 @@
+T0 P0: P0 mulligans 6
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Milo Thatch - Getting His Hands Dirty
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Milo Thatch - Getting His Hands Dirty
+T4 P1: inks Pepita - Watchful Alebrije
+T4 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T5 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T5 P0: inks Prince Phillip - Vanquisher of Foes
+T5 P0: plays Tod - Clever Fox for 3
+T5 P0:     P0 picks Angel - Siren Singer [discard_own]
+T5 P0:   discards Angel - Siren Singer
+T6 P1: inks Luisa Madrigal - Pushing Through
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Tod - Clever Fox (P0's) [debuff]
+T7 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.07), posture race, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T7 P0: inks Angel - Siren Singer
+T7 P0: plays Max Goof - Rebellious Teen for 3
+T8 P1: inks Hades - Looking for a Deal
+T8 P1: plays Be King Undisputed for 4
+T8 P1:   Be King Undisputed: effect
+T8 P1:     P0 picks Tod - Clever Fox [banish_own]
+T8 P1: Tod - Clever Fox is banished
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0:   [principles] clocks me 13 / them 12 (rate 1 vs 1), initiative even (+0.00), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Aladdin - Doing His Part
+T9 P0: plays Akood et Emuti for 3
+T9 P0: Max Goof - Rebellious Teen challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T10 P1: inks Dumbo - Ninth Wonder of the Universe
+T10 P1: plays Wasabi - Called into Battle for 5
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1:   Wasabi - Called into Battle: TWIN BLADES
+T10 P1: Peter Pan's Shadow - Elusive Prankster challenges Max Goof - Rebellious Teen: deals 2, takes 2
+T10 P1: Max Goof - Rebellious Teen is banished
+T10 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T11 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.72), posture defend, safe questers 0/0, top threats: Wasabi - Called into Battle 11.6
+T11 P0: inks Malicious, Mean, and Scary
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Wasabi - Called into Battle (P1's) [shuffle_away]
+T11 P0:   shuffles Wasabi - Called into Battle into P1's deck
+T11 P0:     P1 picks Peter Pan's Shadow - Elusive Prankster [play_from_discard]
+T11 P0:   P1 plays Peter Pan's Shadow - Elusive Prankster from discard for free
+T11 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T11 P0:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T12 P1: inks Luisa Madrigal - Confident Climber
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T13 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.20), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 11.8, Peter Pan's Shadow - Elusive Prankster 6.1
+T13 P0: inks Prince Phillip - Vanquisher of Foes
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks Chernabog - Unnatural Force [discard_own]
+T13 P0:   discards Chernabog - Unnatural Force, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0: Chernabog - Unnatural Force challenges Merlin's Shop and Smithy - Magical Market: deals 5, takes 0
+T13 P0: Merlin's Shop and Smithy - Magical Market is banished
+T14 P1: inks Hades - Looking for a Deal
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T15 P0:   [principles] clocks me 4 / them 5 (rate 5 vs 3), initiative even (+0.14), posture race, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Peter Pan's Shadow - Elusive Prankster 5.1
+T15 P0: sings Circle of Life with Milo Thatch - Getting His Hands Dirty, Chernabog - Unnatural Force
+T15 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T15 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T15 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T15 P0: plays Don Karnage - Debonair Pirate for 6
+T16 P1: plays Be King Undisputed for 4
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Chernabog - Unnatural Force [banish_own]
+T16 P1: Chernabog - Unnatural Force is banished
+T16 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T16 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T16 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T17 P0:   [principles] clocks me 3 / them 7 (rate 7 vs 2), initiative me (+0.52), posture race, safe questers 3/3, top threats: Peter Pan's Shadow - Elusive Prankster 4.1, Peter Pan's Shadow - Elusive Prankster 4.1
+T17 P0: plays Meilin Lee - Losing Control for 3
+T17 P0:     P0 picks Meilin Lee - Losing Control [look_take]
+T17 P0: plays Meilin Lee - Losing Control for 3
+T17 P0:     P0 picks Akood et Emuti [look_take]
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T17 P0: quests with Chernabog - Unnatural Force (+2, now 5)
+T17 P0: quests with Don Karnage - Debonair Pirate (+2, now 7)
+T18 P1: plays Medallion Weights for 2
+T18 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Peter Pan's Shadow - Elusive Prankster (+2 strength)
+T18 P1: Peter Pan's Shadow - Elusive Prankster challenges Chernabog - Unnatural Force: deals 4, takes 5
+T18 P1: Peter Pan's Shadow - Elusive Prankster: Medallion Weights, draws a card
+T18 P1: Chernabog - Unnatural Force is banished
+T18 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P1: plays Jebidiah Farnsworth - Cookie for 2
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T19 P0:   [principles] clocks me 2 / them 10 (rate 7 vs 1), initiative me (+0.50), posture race, safe questers 2/4, top threats: Peter Pan's Shadow - Elusive Prankster 3.1, Jebidiah Farnsworth - Cookie 1.1
+T19 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 10)
+T19 P0: quests with Don Karnage - Debonair Pirate (+2, now 12)
+T19 P0: plays Angel - Siren Singer for 2
+T19 P0: plays Angel - Siren Singer for 2
+T19 P0: plays Akood et Emuti for 3
+T19 P0: inks Strike a Good Match
+T19 P0: quests with Meilin Lee - Losing Control (+1, now 13)
+T19 P0: quests with Meilin Lee - Losing Control (+1, now 14)
+T20 P1: Jebidiah Farnsworth - Cookie challenges Meilin Lee - Losing Control: deals 3, takes 2
+T20 P1: Meilin Lee - Losing Control is banished
+T20 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Peter Pan's Shadow - Elusive Prankster (+2 strength)
+T20 P1: Peter Pan's Shadow - Elusive Prankster challenges Meilin Lee - Losing Control: deals 4, takes 2
+T20 P1: Peter Pan's Shadow - Elusive Prankster: Medallion Weights, draws a card
+T20 P1: Meilin Lee - Losing Control is banished
+T20 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T20 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T20 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T20 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T20 P1: plays Liquidator - Iced Over for 2
+T21 P0:   [principles] clocks me 1 / them 10 (rate 7 vs 1), initiative me (+0.40), posture race, safe questers 2/4, top threats: Peter Pan's Shadow - Elusive Prankster 2.1, Liquidator - Iced Over 1.3
+T21 P0: inks Ursula - Vanessa
+T21 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 17)
+T21 P0: quests with Don Karnage - Debonair Pirate (+2, now 19)
+T21 P0: quests with Angel - Siren Singer (+1, now 20)
+T21 P0: GAME OVER: P0 wins

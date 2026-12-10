@@ -1,0 +1,112 @@
+T0 P0: P0 mulligans 4
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Ursula - Vanessa
+T2 P1: inks Liquidator - Iced Over
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Prince Phillip - Vanquisher of Foes
+T4 P1: inks Liquidator - Iced Over
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Tod - Clever Fox
+T5 P0: plays Akood et Emuti for 3
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 3)
+T7 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Lenny - Toy Binoculars
+T7 P0: plays Ariel - Ethereal Voice for 4
+T8 P1: inks Merlin's Shop and Smithy - Magical Market
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Ariel - Ethereal Voice (P0's) [debuff]
+T8 P1: Pepita - Watchful Alebrije challenges Ariel - Ethereal Voice: deals 4, takes 3
+T8 P1: Ariel - Ethereal Voice is banished
+T8 P1: Pepita - Watchful Alebrije is banished
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T8 P1: quests with Cheshire Cat - Inexplicable (+1, now 5)
+T9 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Angel - Siren Singer
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [shuffle_away]
+T9 P0:   shuffles Isis Vanderchill - Ice Queen of St. Canard into P1's deck
+T9 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T9 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Chernabog - Unnatural Force (P0's) [debuff]
+T10 P1:   P0 puts Chernabog - Unnatural Force on the bottom of their deck
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T10 P1: quests with Pepita - Watchful Alebrije (+1, now 8)
+T11 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 4), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 4.5, Cheshire Cat - Inexplicable 4.2
+T11 P0: inks Prince Phillip - Vanquisher of Foes
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Hades - Looking for a Deal (P1's) [shuffle_away]
+T11 P0:   shuffles Hades - Looking for a Deal into P1's deck
+T12 P1: plays Wasabi - Called into Battle for 5
+T12 P1: quests with Pepita - Watchful Alebrije (+1, now 9)
+T12 P1: quests with Luisa Madrigal - Pushing Through (+1, now 10)
+T12 P1: quests with Cheshire Cat - Inexplicable (+1, now 11)
+T13 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 5), initiative them (-0.39), posture defend, safe questers 0/1, top threats: Wasabi - Called into Battle 5.6, Cheshire Cat - Inexplicable 3.2
+T13 P0: inks Milo Thatch - Getting His Hands Dirty
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Wasabi - Called into Battle (P1's) [bounce]
+T13 P0:     P0 picks To Wither a Flower [discard_own]
+T13 P0:   discards To Wither a Flower, returns Wasabi - Called into Battle to hand
+T13 P0: Chernabog - Unnatural Force challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T13 P0: Cheshire Cat - Inexplicable is banished
+T14 P1: inks Jebidiah Farnsworth - Cookie
+T14 P1: plays Wasabi - Called into Battle for 5
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1:   Wasabi - Called into Battle: TWIN BLADES
+T14 P1: Luisa Madrigal - Pushing Through challenges Chernabog - Unnatural Force: deals 2, takes 5
+T14 P1: Chernabog - Unnatural Force is banished
+T14 P1: Luisa Madrigal - Pushing Through is banished
+T14 P1: quests with Pepita - Watchful Alebrije (+1, now 12)
+T15 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 3), initiative even (-0.08), posture flip, safe questers 1/1, top threats: Wasabi - Called into Battle 7.6, Pepita - Watchful Alebrije 4.0
+T15 P0: plays Max Goof - Chart Topper for 6
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T16 P1: plays Be King Undisputed for 4
+T16 P1:   Be King Undisputed: effect
+T16 P1:     P0 picks Max Goof - Chart Topper [banish_own]
+T16 P1: Max Goof - Chart Topper is banished
+T16 P1: quests with Wasabi - Called into Battle (+2, now 14)
+T16 P1: quests with Pepita - Watchful Alebrije (+1, now 15)
+T17 P0:   [principles] clocks me 5 / them 2 (rate 3 vs 3), initiative even (-0.08), posture flip, safe questers 1/1, top threats: Wasabi - Called into Battle 5.6, Pepita - Watchful Alebrije 3.0
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0: Milo Thatch - Getting His Hands Dirty challenges Wasabi - Called into Battle: deals 5, takes 4
+T17 P0: Wasabi - Called into Battle is banished
+T17 P0: plays Angel - Siren Singer for 2
+T18 P1: plays Mulan - Martial Arts Master for 4
+T18 P1:   Mulan - Martial Arts Master: Way of the Hero
+T18 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T18 P1: Pepita - Watchful Alebrije challenges Milo Thatch - Getting His Hands Dirty: deals 4, takes 5
+T18 P1: Milo Thatch - Getting His Hands Dirty is banished
+T18 P1: Pepita - Watchful Alebrije is banished
+T18 P1: plays Liquidator - Iced Over for 2
+T19 P0:   [principles] clocks me 11 / them 2 (rate 1 vs 2), initiative them (-0.31), posture defend, safe questers 0/1, top threats: Mulan - Martial Arts Master 5.2, Liquidator - Iced Over 1.3
+T19 P0: plays Malicious, Mean, and Scary for 3
+T20 P1: quests with Mulan - Martial Arts Master (+2, now 17)
+T20 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T20 P1:     P1 picks Liquidator - Iced Over [buff]
+T20 P1: plays Mulan - Elite Archer for 6
+T20 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T21 P0:   [principles] clocks me 11 / them 1 (rate 1 vs 4), initiative them (-0.49), posture defend, safe questers 0/1, top threats: Mulan - Elite Archer 3.4, Mulan - Martial Arts Master 3.2
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T21 P0: Angel - Siren Singer challenges Mulan - Martial Arts Master: deals 2, takes 2
+T21 P0: Angel - Siren Singer is banished
+T21 P0: Mulan - Martial Arts Master is banished
+T21 P0: plays Ursula - Vanessa for 2
+T22 P1: quests with Mulan - Elite Archer (+2, now 19)
+T22 P1: plays Vincenzo Santorini - On the Run for 4
+T23 P0:   [principles] clocks me 11 / them 1 (rate 1 vs 4), initiative them (-0.48), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 3.5, Mulan - Elite Archer 3.4
+T23 P0: plays Max Goof - Chart Topper for 6
+T24 P1: quests with Mulan - Elite Archer (+2, now 21)
+T24 P1: GAME OVER: P1 wins

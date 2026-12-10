@@ -1,0 +1,123 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Angel - Siren Singer
+T2 P1: inks Vincenzo Santorini - On the Run
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Circle of Life
+T3 P0: plays Angel - Siren Singer for 2
+T4 P1: inks Mulan - Elite Archer
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (-0.07), posture race, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Max Goof - Rebellious Teen
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Circle of Life [look_take]
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 1)
+T7 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (-0.09), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Strike a Good Match
+T7 P0: plays Malicious, Mean, and Scary for 3
+T7 P0: Meilin Lee - Losing Control challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T7 P0: Pepita - Watchful Alebrije is banished
+T8 P1: inks Medallion Weights
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T8 P1: Cheshire Cat - Inexplicable challenges Meilin Lee - Losing Control: deals 3, takes 2
+T8 P1: Meilin Lee - Losing Control is banished
+T9 P0:   [principles] clocks me 13 / them 6 (rate 1 vs 3), initiative them (-0.38), posture defend, safe questers 0/1, top threats: Vincenzo Santorini - On the Run 11.5, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Tod - Clever Fox
+T9 P0: plays Tod - Clever Fox for 3
+T9 P0:     P0 picks Ursula - Vanessa [discard_own]
+T9 P0:   discards Ursula - Vanessa
+T10 P1: inks Cheshire Cat - Inexplicable
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Angel - Siren Singer (P0's) [debuff]
+T10 P1:   P0 puts Angel - Siren Singer on the bottom of their deck
+T10 P1: sings Be King Undisputed with Vincenzo Santorini - On the Run
+T10 P1:   Be King Undisputed: effect
+T10 P1:     P0 picks Tod - Clever Fox [banish_own]
+T10 P1: Tod - Clever Fox is banished
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T11 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 4), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Vincenzo Santorini - On the Run 9.5, Hades - Looking for a Deal 5.5
+T11 P0: inks Tod - Clever Fox
+T11 P0: plays Chernabog - Unnatural Force for 5
+T11 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [shuffle_away]
+T11 P0:   shuffles Vincenzo Santorini - On the Run into P1's deck
+T11 P0:     P1 picks Pepita - Watchful Alebrije [play_from_discard]
+T11 P0:   P1 plays Pepita - Watchful Alebrije from discard for free
+T12 P1: inks Dumbo - Ninth Wonder of the Universe
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Pepita - Watchful Alebrije challenges Chernabog - Unnatural Force: deals 4, takes 5
+T12 P1: Chernabog - Unnatural Force is banished
+T12 P1: Pepita - Watchful Alebrije is banished
+T12 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T12 P1: quests with Hades - Looking for a Deal (+1, now 4)
+T13 P0:   [principles] clocks me 34 / them 4 (rate 0 vs 4), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T13 P0: inks Circle of Life
+T13 P0: plays To Wither a Flower for 4
+T13 P0: Cheshire Cat - Inexplicable is banished
+T14 P1: inks Luisa Madrigal - Pushing Through
+T14 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T14 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T14 P1: plays Cheshire Cat - Inexplicable for 3
+T14 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 7)
+T15 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 5), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Hades - Looking for a Deal 4.5
+T15 P0: inks Strike a Good Match
+T15 P0: plays Circle of Life for 8
+T15 P0:     P0 picks Chernabog - Unnatural Force [play_from_discard]
+T15 P0:   P0 plays Chernabog - Unnatural Force from discard for free
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [shuffle_away]
+T15 P0:   shuffles Demona - Scourge of the Wyvern Clan into P1's deck
+T15 P0:     P1 picks Cheshire Cat - Inexplicable [play_from_discard]
+T15 P0:   P1 plays Cheshire Cat - Inexplicable from discard for free
+T16 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T16 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T16 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T16 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T16 P1: quests with Hades - Looking for a Deal (+1, now 9)
+T16 P1: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T16 P1: quests with Cheshire Cat - Inexplicable (+1, now 11)
+T17 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 5), initiative them (-0.45), posture flip, safe questers 1/1, top threats: Hades - Looking for a Deal 3.5, Dumbo - Ninth Wonder of the Universe 3.3
+T17 P0: inks Milo Thatch - Getting His Hands Dirty
+T17 P0: plays Prince Phillip - Vanquisher of Foes for 9
+T17 P0: Chernabog - Unnatural Force challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T17 P0: Cheshire Cat - Inexplicable is banished
+T18 P1: plays Mulan - Elite Archer for 6
+T18 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T18 P1: Peter Pan's Shadow - Elusive Prankster challenges Chernabog - Unnatural Force: deals 2, takes 5
+T18 P1: Chernabog - Unnatural Force is banished
+T18 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1: quests with Hades - Looking for a Deal (+1, now 13)
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 14)
+T19 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 5), initiative them (-0.30), posture flip, safe questers 1/1, top threats: Mulan - Elite Archer 5.4, Hades - Looking for a Deal 3.5
+T19 P0: plays Don Karnage - Debonair Pirate for 6
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T19 P0: Prince Phillip - Vanquisher of Foes challenges Dumbo - Ninth Wonder of the Universe: deals 6, takes 3
+T19 P0: Dumbo - Ninth Wonder of the Universe is banished
+T20 P1: plays Mulan - Martial Arts Master for 4
+T20 P1:   Mulan - Martial Arts Master: Way of the Hero
+T20 P1:     P1 picks Mulan - Elite Archer [buff]
+T20 P1: quests with Mulan - Elite Archer (+2, now 16)
+T20 P1: quests with Hades - Looking for a Deal (+1, now 17)
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 18)
+T20 P1: plays Luisa Madrigal - Pushing Through for 1
+T21 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 7), initiative them (-0.16), posture flip, safe questers 2/2, top threats: Mulan - Elite Archer 3.4, Mulan - Martial Arts Master 3.2
+T21 P0: quests with Don Karnage - Debonair Pirate (+2, now 2)
+T21 P0: quests with Prince Phillip - Vanquisher of Foes (+3, now 5)
+T21 P0: plays Akood et Emuti for 3
+T21 P0: plays Malicious, Mean, and Scary for 3
+T22 P1: quests with Mulan - Elite Archer (+1, now 19)
+T22 P1: quests with Mulan - Martial Arts Master (+1, now 20)
+T22 P1: GAME OVER: P1 wins

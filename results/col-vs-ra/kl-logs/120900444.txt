@@ -1,0 +1,91 @@
+T0 P0: P0 mulligans 5
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Tod - Clever Fox
+T2 P1: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Meilin Lee - Losing Control
+T3 P0: plays Angel - Siren Singer for 2
+T4 P1: inks Dumbo - Ninth Wonder of the Universe
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.30), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Prince Phillip - Vanquisher of Foes
+T5 P0: plays Meilin Lee - Losing Control for 3
+T5 P0:     P0 picks Circle of Life [look_take]
+T6 P1: inks Jebidiah Farnsworth - Cookie
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T6 P1: quests with Pepita - Watchful Alebrije (+1, now 3)
+T7 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.22), posture defend, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2, Pepita - Watchful Alebrije 6.0
+T7 P0: inks Circle of Life
+T7 P0: plays Tod - Clever Fox for 3
+T7 P0:     P0 picks Max Goof - Rebellious Teen [discard_own]
+T7 P0:   discards Max Goof - Rebellious Teen
+T8 P1: inks Medallion Weights
+T8 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T8 P1: quests with Pepita - Watchful Alebrije (+1, now 5)
+T8 P1: quests with Cheshire Cat - Inexplicable (+1, now 6)
+T9 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.22), posture defend, safe questers 0/3, top threats: Dumbo - Ninth Wonder of the Universe 5.4, Cheshire Cat - Inexplicable 5.2
+T9 P0: inks Meilin Lee - Losing Control
+T9 P0: plays Chernabog - Unnatural Force for 5
+T9 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [shuffle_away]
+T9 P0:   shuffles Dumbo - Ninth Wonder of the Universe into P1's deck
+T10 P1: inks Merlin's Shop and Smithy - Magical Market
+T10 P1: plays Be King Undisputed for 4
+T10 P1:   Be King Undisputed: effect
+T10 P1:     P0 picks Tod - Clever Fox [banish_own]
+T10 P1: Tod - Clever Fox is banished
+T11 P0:   [principles] clocks me 5 / them 4 (rate 4 vs 3), initiative even (+0.10), posture defend, safe questers 0/3, top threats: Cheshire Cat - Inexplicable 5.2, Pepita - Watchful Alebrije 5.0
+T11 P0: inks Prince Phillip - Vanquisher of Foes
+T11 P0: plays Akood et Emuti for 3
+T11 P0: plays Akood et Emuti for 3
+T11 P0: plays Tod - Clever Fox for 0
+T11 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [discard_own]
+T11 P0:   discards Milo Thatch - Getting His Hands Dirty
+T11 P0: sings Circle of Life with Chernabog - Unnatural Force, Angel - Siren Singer
+T11 P0:     P0 picks Milo Thatch - Getting His Hands Dirty [play_from_discard]
+T11 P0:   P0 plays Milo Thatch - Getting His Hands Dirty from discard for free
+T11 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [bounce]
+T11 P0:     P0 picks Don Karnage - Debonair Pirate [discard_own]
+T11 P0:   discards Don Karnage - Debonair Pirate, returns Cheshire Cat - Inexplicable to hand
+T12 P1: inks Cheshire Cat - Inexplicable
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Luisa Madrigal - Pushing Through challenges Tod - Clever Fox: deals 2, takes 1
+T12 P1: Tod - Clever Fox is banished
+T12 P1: Pepita - Watchful Alebrije challenges Meilin Lee - Losing Control: deals 4, takes 2
+T12 P1: Meilin Lee - Losing Control is banished
+T13 P0:   [principles] clocks me 4 / them 4 (rate 6 vs 4), initiative me (+0.17), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Pepita - Watchful Alebrije 5.0
+T13 P0: inks Meilin Lee - Losing Control
+T13 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T13 P0:     P0 picks Malicious, Mean, and Scary [discard_own]
+T13 P0:   discards Malicious, Mean, and Scary, returns Demona - Scourge of the Wyvern Clan to hand
+T13 P0: Angel - Siren Singer challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T13 P0: Luisa Madrigal - Pushing Through is banished
+T13 P0: Chernabog - Unnatural Force challenges Pepita - Watchful Alebrije: deals 5, takes 2
+T13 P0: Pepita - Watchful Alebrije is banished
+T13 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 3)
+T14 P1: inks Hades - Looking for a Deal
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0:   [principles] clocks me 2 / them 6 (rate 9 vs 2), initiative me (+0.48), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 5.8
+T15 P0: plays Milo Thatch - Getting His Hands Dirty for 7
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [bounce]
+T15 P0:     P0 picks Strike a Good Match [discard_own]
+T15 P0:   discards Strike a Good Match, returns Demona - Scourge of the Wyvern Clan to hand
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 6)
+T15 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 9)
+T15 P0: quests with Chernabog - Unnatural Force (+2, now 11)
+T15 P0: quests with Angel - Siren Singer (+1, now 12)
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P1: plays Luisa Madrigal - Pushing Through for 1
+T17 P0:   [principles] clocks me 1 / them 4 (rate 12 vs 3), initiative me (+0.49), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Pushing Through 1.6
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 15)
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 18)
+T17 P0: quests with Milo Thatch - Getting His Hands Dirty (+3, now 21)
+T17 P0: GAME OVER: P0 wins
