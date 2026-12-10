@@ -1,0 +1,8 @@
+player=mooo+search:guess=oracle search={"base":"mooo","roll":"mooo","roll_temp":null,"roll_gain":null,"cands":6,"sims":36,"depth":3,"prior":0.004,"wp_t":25.0,"infer":false,"sure":0.0,"margin":0.03,"leaf":"value","hide":true,"guess":"oracle"} games/opp=288 seed=4001 (1278s)
+  vs cody : 227-61-0  win 78.8% +- 4.7  (5.82 s/game, 27 searched moves/game, 218 ms/search, overruled 11%)
+  vs matt : 192-96-0  win 66.7% +- 5.4  (5.65 s/game, 26 searched moves/game, 215 ms/search, overruled 10%)
+  vs mooo : 208-80-0  win 72.2% +- 5.2  (6.08 s/game, 26 searched moves/game, 230 ms/search, overruled 10%)
+player=mooo+search:guess=uniform search={"base":"mooo","roll":"mooo","roll_temp":null,"roll_gain":null,"cands":6,"sims":36,"depth":3,"prior":0.004,"wp_t":25.0,"infer":false,"sure":0.0,"margin":0.03,"leaf":"value","hide":true,"guess":"uniform"} games/opp=288 seed=4001 (1346s)
+  vs cody : 210-78-0  win 72.9% +- 5.1  (6.42 s/game, 28 searched moves/game, 233 ms/search, overruled 10%)
+  vs matt : 189-99-0  win 65.6% +- 5.5  (5.87 s/game, 27 searched moves/game, 215 ms/search, overruled 10%)
+  vs mooo : 193-95-0  win 67.0% +- 5.4  (6.27 s/game, 26 searched moves/game, 240 ms/search, overruled 10%)

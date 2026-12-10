@@ -82,6 +82,9 @@ pub struct SearchConfig {
     pub leaf_combo: f64,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
+    /// how a redeal fills the opponent's hidden hand (src/guess): "uniform" (every unseen card alike), "model"
+    /// (the hand guesser's weights) or "oracle" (their real hand: cheating, an upper bound for any guesser)
+    pub guess: String,
     /// plan-level search (bot/plan.rs): the goals to choose from at the start of each of our turns, separated by
     /// "/" ("race/stabilize/develop"; "," in JSON); "none" (the bot as it is) is always a choice. Empty = off.
     pub plan: String,
@@ -138,6 +141,7 @@ impl Default for SearchConfig {
             leaf_fund: 0.0,
             leaf_combo: 0.0,
             hide: true,
+            guess: "uniform".into(),
             plan: String::new(),
             plan_sims: 16,
             plan_w: 1.5,
@@ -271,7 +275,7 @@ pub struct SearchPolicy {
     pub rec: Option<Vec<crate::learn::distill::Rec>>,
     /// the turn context of this player's moves (for `rec`, and the tree's priors)
     pub(crate) ctx: crate::learn::policy::CtxTracker,
-    /// fills in the hidden cards (default `Uniform`)
+    /// fills in the hidden cards (from cfg.guess: `Uniform` by default, or src/guess's model or oracle)
     pub guess: std::sync::Arc<dyn HandGuess>,
     /// the last decision, for the overlay's advise binary: how it was made ("ink", "only", "hard_rule", "sure",
     /// "search") and each searched candidate's mean rollout (or tree walk) win chance and count
@@ -428,6 +432,7 @@ impl SearchPolicy {
 
     /// The search on top of any bot.
     pub fn wrap(base: Box<dyn Searchable>, cfg: SearchConfig, seed: u64) -> Self {
+        let cfg_guess = cfg.guess.clone();
         SearchPolicy {
             cfg,
             base,
@@ -437,7 +442,7 @@ impl SearchPolicy {
             stats: SearchStats::default(),
             rec: None,
             ctx: Default::default(),
-            guess: std::sync::Arc::new(Uniform),
+            guess: crate::guess::from_config(&cfg_guess),
             last_how: "",
             last_scores: Vec::new(),
             goal: Goal::None,
