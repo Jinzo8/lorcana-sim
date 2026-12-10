@@ -14,7 +14,6 @@ total, split evenly over the 6 pairings; the seat order alternates within a pair
 import argparse
 import itertools
 import json
-import multiprocessing as mp
 import os
 import random
 import sys
@@ -28,6 +27,7 @@ import h2h_all as H  # noqa: E402
 from lorcana.bots import BOTS  # noqa: E402
 from lorcana.decks import DECKS, EXTRA_DECKS  # noqa: E402
 from lorcana.engine import Game  # noqa: E402
+from lorcana import rust  # noqa: E402
 from lorcana.matchup import deck_colors, profile  # noqa: E402
 from tools import bot_league as BL  # noqa: E402
 
@@ -49,9 +49,7 @@ def jobs(bots, games, seed, pool, reveal):
 
 def play(job):
     names, s, pool, reveal = job
-    rng = random.Random(s * 7919 + 17)
-    decks = [rng.choice(pool), rng.choice(pool)]
-    first = rng.randrange(2)
+    decks, first = _deal(s, pool)
     pols = [H.make(H.config(names[0]), s * 13 + 1), H.make(H.config(names[1]), s * 13 + 2)]
     g = Game([ALL_DECKS[decks[0]], ALL_DECKS[decks[1]]], pols, seed=s, first=first)
     g.reveal_colors = reveal
@@ -64,6 +62,30 @@ def play(job):
             "mull": [pl.mulligan_n for pl in g.players], "opp_speed": speeds,
             "turns": sum(len(p.turn_stats) for p in g.players), "lore": [p.lore for p in g.players],
             "turn_stats": [[list(t) for t in p.turn_stats] for p in g.players]}
+
+
+def _deal(s, pool):
+    rng = random.Random(s * 7919 + 17)
+    decks = [rng.choice(pool), rng.choice(pool)]
+    return decks, rng.randrange(2)
+
+
+def rust_job(job):
+    names, s, pool, reveal = job
+    decks, first = _deal(s, pool)
+    return rust.job(names, [s * 13 + 1, s * 13 + 2], [ALL_DECKS[decks[0]], ALL_DECKS[decks[1]]], s, first)
+
+
+def rust_row(job, r):
+    names, s, pool, reveal = job
+    decks, first = _deal(s, pool)
+    speeds = []
+    for q in (0, 1):
+        pr = profile(deck_colors(ALL_DECKS[decks[1 - q]]))
+        speeds.append(pr["speed"] if pr else None)
+    return {"bots": names, "decks": decks, "first": first, "winner": r["winner"], "seed": s, "reveal": reveal,
+            "mull": r["mull"], "opp_speed": speeds, "turns": rust.turns(r), "lore": r["lore"],
+            "turn_stats": r["turn_stats"]}
 
 
 def sc(r, seat):
@@ -161,14 +183,13 @@ def main():
         js.sort(key=lambda j: -("zach" in j[0]))   # slowest (search-bot) games first
         games = []
         f = open(a.out, "w") if a.out else None
-        with mp.Pool(a.procs) as p:
-            for i, r in enumerate(p.imap_unordered(play, js, chunksize=1)):
-                games.append(r)
-                if f:
-                    f.write(json.dumps(r) + "\n")
-                    f.flush()
-                if (i + 1) % 25 == 0:
-                    print(f"{i + 1}/{len(js)} games", file=sys.stderr, flush=True)
+        for i, r in enumerate(rust.imap(play, rust_job, rust_row, js, a.procs, lambda j: rust.usable(j[0], reveal=j[3]))):
+            games.append(r)
+            if f:
+                f.write(json.dumps(r) + "\n")
+                f.flush()
+            if (i + 1) % 25 == 0:
+                print(f"{i + 1}/{len(js)} games", file=sys.stderr, flush=True)
         if f:
             f.close()
     print(f"Deck pool ({len(pool)}): {', '.join(pool)}. Opponent colours shown before mulligan: "

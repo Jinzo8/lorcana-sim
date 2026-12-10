@@ -209,8 +209,8 @@ pub fn build_game(state: &Value, policies: [Box<dyn Policy>; 2], seed: u64) -> R
         info: Option<&Value>,
     ) -> Result<Uid, String> {
         let uid = g.cards.len();
-        if uid >= 128 {
-            return Err("ValueError: more than 128 cards in the position".into());
+        if uid >= 256 {
+            return Err("ValueError: more than 256 cards in the position".into());
         }
         let cid = ensure_card(cid, defs, unknown);
         let d: &'static CardDef = reg::get(&reg::canon(&cid)).ok_or_else(|| format!("KeyError: '{cid}'"))?;

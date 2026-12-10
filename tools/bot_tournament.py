@@ -22,6 +22,7 @@ import h2h_all as H  # noqa: E402
 from lorcana.bots import BOTS  # noqa: E402
 from lorcana.decks import DECKS, EXTRA_DECKS  # noqa: E402
 from lorcana.engine import Game  # noqa: E402
+from lorcana import rust  # noqa: E402
 
 ALL_DECKS = {**DECKS, **EXTRA_DECKS}
 
@@ -30,14 +31,20 @@ def match(a, b, decks, bo, rng, log):
     need, wins, first, games = bo // 2 + 1, {a: 0, b: 0}, rng.randrange(2), []
     while max(wins.values()) < need:
         s = rng.randrange(10 ** 9)
-        g = Game([ALL_DECKS[decks[a]], ALL_DECKS[decks[b]]],
-                 [H.make(H.config(a), s * 13 + 1), H.make(H.config(b), s * 13 + 2)], seed=s, first=first)
-        w = g.play_game()
+        if rust.usable([a, b]):
+            r = rust.play_one(rust.job([a, b], [s * 13 + 1, s * 13 + 2], [ALL_DECKS[decks[a]], ALL_DECKS[decks[b]]],
+                                       s, first))
+            w, lore, turn = r["winner"], r["lore"], r["turn"]
+        else:
+            g = Game([ALL_DECKS[decks[a]], ALL_DECKS[decks[b]]],
+                     [H.make(H.config(a), s * 13 + 1), H.make(H.config(b), s * 13 + 2)], seed=s, first=first)
+            w = g.play_game()
+            lore, turn = [p.lore for p in g.players], g.turn
         if w is None:   # draw / turn limit: replay with a new shuffle
             continue
         winner, loser = (a, b) if w == 0 else (b, a)
         wins[winner] += 1
-        games.append({"winner": winner, "first": (a, b)[first], "lore": [p.lore for p in g.players], "turns": g.turn})
+        games.append({"winner": winner, "first": (a, b)[first], "lore": lore, "turns": turn})
         first = 1 if winner == a else 0
     winner = a if wins[a] > wins[b] else b
     log.append({"a": a, "b": b, "score": [wins[a], wins[b]], "winner": winner, "games": games})

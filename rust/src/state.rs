@@ -171,21 +171,21 @@ impl CardInst {
     }
 }
 
-/// A set of uids (games hold at most 128 cards).
+/// A set of uids (games hold at most 256 cards: Uid is a u8).
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
-pub struct UidSet(pub u128);
+pub struct UidSet(pub [u128; 2]);
 impl UidSet {
     #[inline]
     pub fn add(&mut self, u: Uid) {
-        self.0 |= 1u128 << u;
+        self.0[(u >> 7) as usize] |= 1u128 << (u & 127);
     }
     #[inline]
     pub fn remove(&mut self, u: Uid) {
-        self.0 &= !(1u128 << u);
+        self.0[(u >> 7) as usize] &= !(1u128 << (u & 127));
     }
     #[inline]
     pub fn contains(&self, u: Uid) -> bool {
-        self.0 & (1u128 << u) != 0
+        self.0[(u >> 7) as usize] & (1u128 << (u & 127)) != 0
     }
 }
 

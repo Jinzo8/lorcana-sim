@@ -17,7 +17,6 @@ gaps as noise and look at the big ones.
 import argparse
 import itertools
 import json
-import multiprocessing as mp
 import os
 import sys
 from collections import defaultdict
@@ -32,6 +31,7 @@ from lorcana.decks import DECKS, EXTRA_DECKS  # noqa: E402
 
 ALL_DECKS = {**DECKS, **EXTRA_DECKS}
 from lorcana.engine import Game  # noqa: E402
+from lorcana import rust  # noqa: E402
 
 HUMAN_FILE = os.path.join(ROOT, "lorcana", "data", "human_style.json")
 STATS = ("quest_share", "ink_left", "chars", "turns")
@@ -69,6 +69,23 @@ def play(job):
     return {"bots": names, "decks": [da, db], "first": first, "winner": w, "block": block,
             "turns": sum(len(p.turn_stats) for p in g.players), "lore": [p.lore for p in g.players],
             "turn_stats": [[list(t) for t in p.turn_stats] for p in g.players]}
+
+
+def rust_job(job):
+    a, b, block, k, (da, db), seed = job
+    a_seat, first = k % 2, k // 2
+    s = seed + block
+    bots, seeds = [a, b], [s * 13 + 1 + a_seat, s * 13 + 2 - a_seat]
+    if a_seat == 1:
+        bots, seeds = bots[::-1], seeds[::-1]
+    return rust.job(bots, seeds, [ALL_DECKS[da], ALL_DECKS[db]], s, first)
+
+
+def rust_row(job, r):
+    a, b, block, k, (da, db), seed = job
+    names = [a, b] if k % 2 == 0 else [b, a]
+    return {"bots": names, "decks": [da, db], "first": k // 2, "winner": r["winner"], "block": block,
+            "turns": rust.turns(r), "lore": r["lore"], "turn_stats": r["turn_stats"]}
 
 
 def habits(games, bot):
@@ -154,14 +171,13 @@ def main():
         js = jobs(bots, a.games, a.seed, [x for x in a.decks.split(",") if x])
         games = []
         f = open(a.out, "w") if a.out else None
-        with mp.Pool(a.procs) as pool:
-            for i, r in enumerate(pool.imap_unordered(play, js, chunksize=1)):
-                games.append(r)
-                if f:
-                    f.write(json.dumps(r) + "\n")
-                    f.flush()
-                if (i + 1) % 50 == 0:
-                    print(f"{i + 1}/{len(js)} games", file=sys.stderr, flush=True)
+        for i, r in enumerate(rust.imap(play, rust_job, rust_row, js, a.procs, lambda j: rust.usable(j[:2]))):
+            games.append(r)
+            if f:
+                f.write(json.dumps(r) + "\n")
+                f.flush()
+            if (i + 1) % 50 == 0:
+                print(f"{i + 1}/{len(js)} games", file=sys.stderr, flush=True)
         if f:
             f.close()
     print(report(games, bots))

@@ -285,6 +285,20 @@ def _load_legacy():
 _load_legacy()
 
 
+def _flatten_aliases():
+    """Point every alias straight at its card: some old printings were registered as aliases of another alias
+    (4-114 -> 9-CC1-4 -> 9-126), and canon() takes one step, so such a card lost its parsed abilities."""
+    for a in list(ALIASES):
+        c, seen = ALIASES[a], {a}
+        while c in ALIASES and c not in seen:
+            seen.add(c)
+            c = ALIASES[c]
+        ALIASES[a] = c
+
+
+_flatten_aliases()
+
+
 def canon(id):
     return ALIASES.get(id, id)
 

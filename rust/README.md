@@ -3,10 +3,14 @@
 A Rust port of the lorcana-sim rules engine, every card and deck, the duels.ink game-data tools and the
 human-style bots CODY, MATT and MOOO. Every part is checked against the Python code with a parity harness:
 same seeds give the same shuffles, the same legal actions in the same order, the same choices and the same
-results, decision by decision. The Python package is unchanged and stays the reference until Hayden switches.
+results, decision by decision.
 
-Not ported on purpose: the Optimus (LookaheadPolicy) and Megatron (MCTS) AIs and the ZACH bot, which is built
-on the look-ahead. A look-ahead engine is to be written natively on this engine later.
+**Status (2026-12-10): Rust is the default engine** for the bot tools and the replay check (`lorcana/rust.py`,
+see the top-level README). The Python package is frozen as the reference: rule or card changes go into both,
+with the parity checks below passing.
+
+Not ported on purpose: the Optimus (LookaheadPolicy) and Megatron (MCTS) AIs and the old Python ZACH. Instead
+there is a native look-ahead search (`src/bot/search.rs`, below) that any bot can use; ZACH is now MOOO with it on.
 
 ## Layout
 
@@ -26,6 +30,36 @@ on the look-ahead. A look-ahead engine is to be written natively on this engine 
 Function names follow the Python files so the two can be read side by side. `PY_QUIRK` marks Python behaviour
 copied on purpose so parity holds (e.g. `ask(...) or opts[0]` treating uid 0 as "no pick").
 
+## Look-ahead search (any bot)
+
+`src/bot/search.rs` is a layer, not a bot: `SearchPolicy` wraps any policy that implements `Searchable` (all
+three methods have defaults: move scores, the ink decision, a last look at the move). At each move with a real
+choice it keeps the bot's top moves, plays each out on determinized copies (the opponent's unseen hand and deck
+redealt, our deck reshuffled, a fresh RNG; same copies and seeds for every move), finishes our turn plus `depth`
+more turns with human-style bots, scores the leaf as a chance to win (`leaf_value`, the one place a leaf is
+judged) and picks the best, with a pull toward the bot's own move. With `hide` (default) the bot's own ranking,
+inking, effect choices and the hard rules also see a redealt copy, so nothing reads hidden cards. The
+opponent's decklist is taken as known unless `infer` is set.
+
+Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
+
+| Name | Plays |
+|---|---|
+| `mooo`, `cody`, `matt` | the bot as before (no search; still identical to Python) |
+| `mooo+search` | MOOO with the search, `roster::default_search` settings |
+| `mooo+search:depth=3,sims=36,leaf=learned` or `mooo+search:{"depth":3}` | with these `SearchConfig` fields changed |
+| `zach` | MOOO + search (`roster::zach_search`) |
+| `zach-search` | ZACH without search (= MOOO) |
+
+A bot with `allow_search: false` refuses `+search`. To give a new bot the search, implement `Searchable` for it
+and add it to `roster::spec`. Every runner that builds bots through the roster (`games`, `league`,
+`search_league`) takes these names.
+
+```sh
+rust/target/release/search_league --player 'mooo+search:depth=3' --opp cody,matt,mooo --games 192   # vs the bots
+rust/target/release/league --games 504 --seed 110000 --zach '{"depth":3}'                             # random-deck league
+```
+
 ## Use
 
 ```sh
@@ -34,6 +68,7 @@ python tools/gen_cards.py                         # after card/deck changes in l
 rust/target/release/bench porfiry amber-steel-worlds 20000 1
 rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bot-vs-bot games, one trace line per decision
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
+rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 ```
 
 `replays` reads every `*.replay.gz` under the folder (and any `match-history.json` there) and writes
@@ -62,12 +97,18 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
   ~18x (10 CODY vs MATT games: 6.7 s vs 0.37 s); replays ~6x (50 replays with the sim check: 12.4 s vs
   2.0 s; about half of what's left is unzipping and parsing the JSON).
 
+- **Full replay check (2026-12-10, Hayden's PC):** all of his duels.ink replays, 8,450 games and 668,020 moves.
+  The first run found 22 games (28 moves) that differed, all Mulan cards; both engines were fixed (old
+  printings that alias an alias now resolve fully in Python, and Triple Shot no longer damages a location).
+  The re-check after the fix: 8,450 of 8,450 games and 668,020 of 668,020 moves identical (Python 1,702 s,
+  Rust 196 s). The alias fix also lifted Python's sim-check "ok" moves from 471,134 to 476,631.
+- **Tools switched (2026-12-10):** `bot_league`, `deck_league`, `random_league --no-reveal`, `bot_tournament` and
+  `human_games` give byte-identical output with `LORCANA_ENGINE=python` and with Rust.
+
 ## Python quirks copied for parity
 
 - `g.ask(...) or opts[0]` treats a pick of uid 0 as "no pick" (Elisa Maza, Mickey Expedition Leader, Goliath,
   Good Aim, ...).
-- A few old printings alias another alias (1-147 -> 9-237, whose card is 9-151), and `canon()` follows one
-  step only, so the replay check compares 9-237 against the sim's 9-151 and reports a mapping problem.
 - The replay check's retry of other choices logs each question's option list, and `generic.pick` later removes
   the pick from that same list, so the retries see one option fewer (`Policy::options_shrunk`).
 - In `sim_check`, a card placed into a hidden hand rebinds `hidden`, so cards milled from an unknown deck stop

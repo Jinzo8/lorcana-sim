@@ -546,6 +546,10 @@ def evaluate(g, p, mover=None):
             # the plan only counts while there is time for it (er_clock=0 turns this off)
             f *= clock_scale(g, seat, W.get("er_clock", 3.0))
         s += (1.0 if seat == p else -opp_mult) * W["er_plan"] * f
+    if W.get("fund"):
+        # the six fundamentals as a position score (lorcana/fundamentals.py), in lore-equivalents
+        from .fundamentals import position as fund_position
+        s += W["fund"] * fund_position(g, p, mover)
     if W.get("combo14"):
         s += W["combo14"] * (toulouse_lock_value(g, p) - toulouse_lock_value(g, o)
                              - stone_by_day_penalty(g, p) + opp_mult * stone_by_day_penalty(g, o))
@@ -1727,12 +1731,17 @@ class HumanPolicy(GreedyPolicy):
     trade: logit for reading a challenge's outcome the way players count damage: + trade for a challenge that banishes
         the target and keeps the attacker, - 2 * trade for one that loses the attacker and leaves the target alive
         (the real players' data rarely shows those; the model alone under-rates free banishes).
+    fund: weight on the six fundamentals from the 2026-12-09 study (lorcana/fundamentals.py); fund_parts: which of
+        them (1-6, default all).
     floor: with temp > 0, moves the human model gives under this share of its top move's odds are never sampled:
         the bot still makes the small slips people make, not the rare blunders.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
     def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None,
-                 gain=0.0, guard=False, floor=0.0, trade=0.0, **kw):
+                 gain=0.0, guard=False, floor=0.0, trade=0.0, fund=0.0, fund_parts=None, **kw):
         super().__init__(seed, w, feat)
+        # fund: weight on the six fundamentals (lorcana/fundamentals.py: initiative, clocks, threat value, challenge
+        # exchanges, earning the quest, the defender's flip), added to log P_human in lore-equivalents
+        self.fund, self.fund_parts = fund, fund_parts
         self.net_file = _net_path(net_file)
         self.temp = temp
         self.bias = dict(bias or {})
@@ -1772,6 +1781,9 @@ class HumanPolicy(GreedyPolicy):
             lp = lp + self.gain * np.asarray(gains)
         if self.trade:
             lp = lp + np.array([self._trade_logit(g, a) for a in actions])
+        if self.fund:
+            from .fundamentals import logits as fund_logits
+            lp = lp + np.array(fund_logits(g, p, actions, self.fund, self.fund_parts))
         if self.temp > 0:
             z = lp / self.temp
             if self.floor > 0:
@@ -1953,8 +1965,12 @@ class LookaheadPolicy(GreedyPolicy):
                  clock_int=True, initiative=True, combat=None, endgame_winprob=25.0, match_risk=True,
                  styles=None, reply_k=0, hide_info=0.0, card_values=None, planner=False, tcg=None, reply_opts=None, hard=True,
                  futile_pen=3.0, er_plan=True, human_prior=2.0, human_policy="data/human_policy3.json", human_k=0, human_floor=None, human_cap=1.0, human_roll=0.0, human_roll_both=False,
-                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast"):
+                 roll_mix=0.0, roll_turns=3, roll_n=1, roll_hand=0.7, roll_pol="fast", fund=0.0):
         super().__init__(seed, w, feat)
+        # fund: weight of the six fundamentals' position score (lorcana/fundamentals.position) in the evaluation,
+        # per lore-equivalent (one lore of score is W["lore_lin"] = 3)
+        if fund:
+            self.w["fund"] = float(fund)
         # AlphaGo-style leaf mixing (2026-12-09): AlphaGo judged a leaf as (1 - lam) * value net + lam * the result of a
         # fast rollout from that leaf to the end. Here the "value" is our evaluation after the opponent's reply
         # (as a chance to win, win_prob) and the fast rollout is roll_n of Megatron's rules-only playouts for
