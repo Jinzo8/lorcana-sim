@@ -13,6 +13,8 @@
 //!   race       quest, play lore, skip challenges that don't clear a real quester
 //!   stabilize  clear their questers, keep our characters out of reach (don't quest into a banish), build a wall
 //!   develop    spend the ink on board (characters, items, songs), don't throw characters away
+//!   assemble   put the combo together: keep the pieces and payoffs in hand (ink the rest), ink every turn, use
+//!              item/character abilities (draw, dig), play setup pieces, keep characters alive, don't trade them off
 
 use serde::{Deserialize, Serialize};
 
@@ -29,10 +31,11 @@ pub enum Goal {
     Race,
     Stabilize,
     Develop,
+    Assemble,
 }
 
 impl Goal {
-    pub const ALL: [Goal; 4] = [Goal::None, Goal::Race, Goal::Stabilize, Goal::Develop];
+    pub const ALL: [Goal; 5] = [Goal::None, Goal::Race, Goal::Stabilize, Goal::Develop, Goal::Assemble];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -40,12 +43,27 @@ impl Goal {
             Goal::Race => "race",
             Goal::Stabilize => "stabilize",
             Goal::Develop => "develop",
+            Goal::Assemble => "assemble",
         }
     }
 
     pub fn parse(s: &str) -> Option<Goal> {
         Goal::ALL.into_iter().find(|g| g.name() == s.trim().to_ascii_lowercase())
     }
+}
+
+/// Combo setup pieces (played on the way to the payoff) and payoffs (the turn the combo goes off): the
+/// Emerald/Ruby Leviathan line (bot/leviathan.rs). Any 7+ cost card also counts as a payoff to hold.
+const SETUP: [&str; 2] = [super::leviathan::OLAF, super::leviathan::RETRO];
+const PAYOFF: [&str; 3] = [super::leviathan::LEVIATHAN, super::leviathan::PHILLIP, super::leviathan::MMS];
+
+fn is_setup(g: &Game, u: crate::state::Uid) -> bool {
+    SETUP.contains(&g.c(u).d.id)
+}
+
+fn is_payoff(g: &Game, u: crate::state::Uid) -> bool {
+    let d = &g.c(u).d;
+    PAYOFF.contains(&d.id) || d.cost >= 7
 }
 
 /// (attacker survives, target banished)
@@ -127,6 +145,45 @@ pub fn logits(g: &Game, p: u8, actions: &[Action], goal: Goal, w: f64) -> Vec<f6
                         }
                     }
                     Action::End if can_spend && ink > 0 => -0.5,
+                    _ => 0.0,
+                },
+                Goal::Assemble => match a {
+                    Action::Ink(u) => {
+                        if is_setup(g, *u) || is_payoff(g, *u) {
+                            -1.5
+                        } else {
+                            0.5
+                        }
+                    }
+                    Action::Play(u) | Action::Shift(u, ..) => {
+                        if is_setup(g, *u) {
+                            1.0
+                        } else if is_payoff(g, *u) {
+                            1.5
+                        } else {
+                            match g.c(*u).d.ctype {
+                                CardType::Item => 0.5,
+                                _ => 0.0,
+                            }
+                        }
+                    }
+                    Action::Ability(..) | Action::GenAbility(..) => 0.5,
+                    Action::Quest(u) => {
+                        if threatened(g, *u, 0) {
+                            -1.0
+                        } else {
+                            0.0
+                        }
+                    }
+                    Action::Challenge(att, tgt) => {
+                        let (lives, k) = trade(g, *att, *tgt);
+                        if lives && k {
+                            0.0
+                        } else {
+                            -1.0
+                        }
+                    }
+                    Action::End if !g.pl(p).inked && actions.iter().any(|x| matches!(x, Action::Ink(_))) => -1.0,
                     _ => 0.0,
                 },
             };

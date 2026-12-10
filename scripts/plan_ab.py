@@ -22,8 +22,10 @@ CONFIGS = {
     "base": "",
     "w15": "plan=race/stabilize/develop",
     "w3m": "plan=race/stabilize/develop,plan_w=3,plan_margin=0.01",
+    "w15a": "plan=race/stabilize/develop/assemble",
+    "asm": "plan=assemble",
 }
-BIN = "rust/target/release/bo3_league"
+BIN = os.path.abspath(os.environ.get("PLAN_AB_BIN", "rust/target/release/bo3_league.exe"))
 os.makedirs(a.out, exist_ok=True)
 entries = json.load(open("results/bo3-league/entries-quick3-allsearch.json"))
 
