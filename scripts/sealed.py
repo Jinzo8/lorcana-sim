@@ -460,6 +460,7 @@ def cmd_analyze(args):
             "rares+": sum(c["rarity"] in ("Rare", "Super Rare", "Legendary") for c in dk),
             "legendaries": sum(c["rarity"] == "Legendary" for c in dk),
             "builder rating": sum(rating(c) for c in dk),
+            **{f"{ink} cards": sum(ink in c["colors"] for c in dk) for ink in INKS},
         }
     dw = collections.defaultdict(lambda: [0, 0])
     for x in seat:
@@ -490,6 +491,11 @@ def cmd_analyze(args):
         pr(f"\nPlaytest win rate of the picked deck vs its league game win rate: corr {statistics.correlation(xs, ys):+.2f}.")
     except statistics.StatisticsError:
         pass
+    sty = collections.defaultdict(list)
+    for x in seat:
+        sty[x[3].get("style", "?")].append(x)
+    pr("\nDeck style the bots kept (after playtesting): " + ", ".join(
+        f"{k} {len({(x[0], x[1]) for x in v})} decks, {100*wr(v)[0]:.0f}% games" for k, v in sorted(sty.items())))
     # cards
     pr("\n## Cards\n")
     cw = collections.defaultdict(lambda: [0, 0, set()])
