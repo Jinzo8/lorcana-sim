@@ -9,11 +9,11 @@ Bradley-Terry ratings on the Elo scale, `mooo` fixed at 1500. 100 points is abou
 | # | entry | rating | 95% range | games | score | on control | on midrange | on aggro | bot | commit | added |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **mooo+turnplan+search** | 1590 | 1525 to 1648 | 192 | 59.9% | 1623 ±94 | 1590 ±75 | 1512 ±143 | `mooo+turnplan+search` | 7b43da2 | 2026-12-10 |
-| 2 | **mooo+search** | 1563 | 1526 to 1611 | 396 | 56.8% | 1547 ±66 | 1618 ±59 | 1499 ±71 | `mooo+search` | 7b43da2 | 2026-12-10 |
-| 3 | **matt** | 1523 | 1478 to 1564 | 988 | 53.0% | 1529 ±42 | 1526 ±35 | 1511 ±46 | `matt` | 7b43da2 | 2026-12-10 |
+| 2 | **mooo+search** | 1563 | 1526 to 1611 | 396 | 56.8% | 1547 ±66 | 1618 ±59 | 1499 ±71 | `mooo+search-nodeep` | 7b43da2 | 2026-12-10 |
+| 3 | **matt** | 1523 | 1478 to 1564 | 988 | 53.0% | 1529 ±42 | 1526 ±35 | 1511 ±46 | `matt-nodeep` | 7b43da2 | 2026-12-10 |
 | 4 | **kriston** | 1508 | 1491 to 1530 | 792 | 53.2% | 1521 ±47 | 1486 ±40 | 1530 ±51 | `kriston` | 7b43da2 | 2026-12-10 |
-| 5 | **cody** | 1504 | 1441 to 1551 | 988 | 50.4% | 1494 ±42 | 1511 ±35 | 1505 ±46 | `cody` | 7b43da2 | 2026-12-10 |
-| 6 | **mooo** | 1500 | anchor | 988 | 49.8% | 1518 ±42 | 1478 ±35 | 1515 ±46 | `mooo` | 7b43da2 | 2026-12-10 |
+| 5 | **cody** | 1504 | 1441 to 1551 | 988 | 50.4% | 1494 ±42 | 1511 ±35 | 1505 ±46 | `cody-nodeep` | 7b43da2 | 2026-12-10 |
+| 6 | **mooo** | 1500 | anchor | 988 | 49.8% | 1518 ±42 | 1478 ±35 | 1515 ±46 | `mooo-nodeep` | 7b43da2 | 2026-12-10 |
 | 7 | **mimic** | 1480 | 1416 to 1537 | 792 | 49.0% | 1492 ±47 | 1460 ±40 | 1497 ±50 | `mimic` | 7b43da2 | 2026-12-10 |
 | 8 | **mooo-v5** | 1477 | 1445 to 1504 | 792 | 48.6% | 1523 ±47 | 1472 ±40 | 1433 ±50 | `mooo-v5` | 7b43da2 | 2026-12-10 |
 | 9 | **mooo-turnplan** | 1413 | 1380 to 1442 | 792 | 39.4% | 1310 ±54 | 1450 ±40 | 1455 ±50 | `mooo-turnplan` | 7b43da2 | 2026-12-10 |
@@ -75,7 +75,11 @@ Going first is worth +138 points.
 ## Notes
 
 - **mooo+turnplan+search**: quick run: 16 blocks against cody, matt and mooo
+- **mooo+search**: gauntlet; rated before the deep principles became the default, pinned with -nodeep since
+- **matt**: gauntlet; rated before the deep principles became the default, pinned with -nodeep since
 - **kriston**: no search; cody, matt and mooo only
+- **cody**: gauntlet; rated before the deep principles became the default, pinned with -nodeep since
+- **mooo**: gauntlet; rated before the deep principles became the default, pinned with -nodeep since
 - **mimic**: no search; cody, matt and mooo only
 - **mooo-v5**: no search; cody, matt and mooo only
 - **mooo-turnplan**: no search; cody, matt and mooo only

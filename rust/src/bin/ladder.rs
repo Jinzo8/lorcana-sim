@@ -2,6 +2,7 @@
 //!
 //!   ladder init                                   the gauntlet bots (ladder.json) play each other
 //!   ladder add --name L --bot SPEC [--name L2 --bot SPEC2 ...] [--vs a,b] [--among] [--blocks N] [--note ".."]
+//!              [--opp-suffix -nodeep]
 //!                                                 rate new bot versions against the gauntlet
 //!   ladder rate                                   refit the ratings and rewrite LADDER.md
 //!   ladder compare A B                            the two entries on the games they share, block by block
@@ -68,10 +69,11 @@ fn default_config() -> Value {
         // 66 pairings in all (55 pairs + 11 mirrors); the first 33 are the default run, 33-65 the top-up
         "blocks": 33,
         "gauntlet": [
-            {"label": "cody", "bot": "cody"},
-            {"label": "matt", "bot": "matt"},
-            {"label": "mooo", "bot": "mooo"},
-            {"label": "mooo+search", "bot": "mooo+search"}
+            // "-nodeep": the gauntlet stays as it was rated, before the deep principles became the default
+            {"label": "cody", "bot": "cody-nodeep"},
+            {"label": "matt", "bot": "matt-nodeep"},
+            {"label": "mooo", "bot": "mooo-nodeep"},
+            {"label": "mooo+search", "bot": "mooo+search-nodeep"}
         ],
         "decks": decks
     })
@@ -727,6 +729,10 @@ fn main() {
                     })
                     .collect(),
             };
+            // --opp-suffix: added to each opponent's bot name for this run, for a build where a feature is on by
+            // default and the opponents must play as they did when they were rated ("-nodeep")
+            let sfx = arg("--opp-suffix").unwrap_or("");
+            let opps: Vec<(String, String)> = opps.into_iter().map(|(l, b)| (l, format!("{b}{sfx}"))).collect();
             let new: Vec<(String, String)> = names.iter().cloned().zip(bots.iter().cloned()).collect();
             let mut jobs = Vec::new();
             for (i, n) in new.iter().enumerate() {

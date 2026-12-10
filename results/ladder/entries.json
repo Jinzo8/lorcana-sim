@@ -1,9 +1,9 @@
 {
   "cody": {
-    "bot": "cody",
+    "bot": "cody-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": ""
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
   },
   "kriston": {
     "bot": "kriston",
@@ -12,10 +12,10 @@
     "note": "no search; cody, matt and mooo only"
   },
   "matt": {
-    "bot": "matt",
+    "bot": "matt-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": ""
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
   },
   "mimic": {
     "bot": "mimic",
@@ -24,16 +24,16 @@
     "note": "no search; cody, matt and mooo only"
   },
   "mooo": {
-    "bot": "mooo",
+    "bot": "mooo-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": ""
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
   },
   "mooo+search": {
-    "bot": "mooo+search",
+    "bot": "mooo+search-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": ""
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
   },
   "mooo+turnplan+search": {
     "bot": "mooo+turnplan+search",

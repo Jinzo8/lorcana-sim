@@ -94,6 +94,16 @@ pub fn spec(name: &str) -> Option<BotSpec> {
             return Some(s);
         }
     }
+    // "<bot>-deep": the deep principles (bot/deep.rs), every piece at weight 1; "<bot>-deep@hand;par" only those
+    // pieces; "<bot>-deep@hand=2;par=0.5" those weights (pieces: hand, safe, par, role, engine)
+    if let Some((base, w)) = lower.rsplit_once("-deep") {
+        if w.is_empty() || w.starts_with('@') {
+            let mut s = spec(base)?;
+            s.cfg.deep = super::deep::DeepCfg::parse(w.strip_prefix('@').unwrap_or(""))?;
+            s.name = crate::state::intern(&lower);
+            return Some(s);
+        }
+    }
     if let Some(base) = lower.strip_suffix("-lethal") {
         let mut s = spec(base)?;
         s.cfg.lethal = true;
@@ -118,6 +128,11 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     let mut cfg = bot_config(bot)?;
     // deck notes on, except for the -v4 bots, which stay the Python bots move for move
     cfg.notes = cfg.net != super::human::Net::V4;
+    // deep principles (bot/deep.rs) on at weight 1 for the same bots (Hayden, 2026-12-10); "-nodeep" turns them
+    // off, "-deep@..." sets the pieces and weights
+    if cfg.net != super::human::Net::V4 {
+        cfg.deep = super::deep::DeepCfg::all();
+    }
     let name: &'static str = match lower.as_str() {
         "zach" => "zach",
         "starscreen" => "starscreen",
@@ -169,6 +184,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
         None => (name.to_string(), None),
     };
     let name = &name;
+    // "-nodeep": play without the deep principles (bot/deep.rs), which every roster bot applies by default
+    let no_deep = name.contains("-nodeep");
+    let name = &name.replace("-nodeep", "");
     // "-turnplan": play without the turn planner, which the plain roster bots use by default
     let no_plan = name.contains("-turnplan");
     let name = &name.replace("-turnplan", "");
@@ -221,6 +239,18 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
         if let Some(c) = s.search.as_mut() {
             if !name.contains("race=") && !name.contains("\"race\"") {
                 c.race = true;
+            }
+        }
+    }
+    if no_deep {
+        s.cfg.deep = super::deep::DeepCfg::default();
+    }
+    // with the deep principles on, the search adds their position score to its leaves (unless the name set it)
+    if s.cfg.deep.any() {
+        if let Some(c) = s.search.as_mut() {
+            c.deep = s.cfg.deep;
+            if c.leaf_deep == 0.0 && !name.contains("leaf_deep") {
+                c.leaf_deep = 0.05;
             }
         }
     }
