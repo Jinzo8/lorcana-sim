@@ -68,6 +68,9 @@ pub struct SearchConfig {
     /// leaf score: "eval" (win_prob of ai.evaluate), "learned" (the learned win model, learned.win_logit) or "value"
     /// (the value model, src/value: judged only from what the searching player can see)
     pub leaf: String,
+    /// add this x the fundamentals position score (bot/fundamentals.rs, in lore) to the leaf's win logit; 0 = off
+    /// (STARSCREEN)
+    pub leaf_fund: f64,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
 }
@@ -88,6 +91,7 @@ impl Default for SearchConfig {
             roll_gain: None,
             margin: 0.0,
             leaf: "eval".into(),
+            leaf_fund: 0.0,
             hide: true,
         }
     }
@@ -174,11 +178,17 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
             _ => 0.0,
         };
     }
-    match cfg.leaf.as_str() {
+    let v = match cfg.leaf.as_str() {
         "learned" => 1.0 / (1.0 + (-win_logit(h, p).clamp(-50.0, 50.0)).exp()),
         "value" => crate::value::win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
+    };
+    if cfg.leaf_fund == 0.0 {
+        return v;
     }
+    let v = v.clamp(1e-6, 1.0 - 1e-6);
+    let z = (v / (1.0 - v)).ln() + cfg.leaf_fund * super::fundamentals::position(h, p, Some(h.active));
+    1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
 }
 
 fn mix(mut x: u64) -> u64 {

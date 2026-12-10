@@ -46,6 +46,14 @@ pub struct BotConfig {
     /// Circle of Life combo plan (Malicious, Mean, and Scary then To Wither a Flower the same turn): logit weight,
     /// 0 = off. Also keeps both cards out of the inkwell and the discard. Rust only (bot "mooo-mmsw").
     pub combo: f64,
+    /// KRISTON's start-of-turn principles assessment (bot/principles.rs): logit per lore of its bonus; 0 = off
+    pub principles: f64,
+    /// value-model nudge: weight on the change in the value model's win logit (src/value) after the move, judged
+    /// on a copy with the hidden cards redealt; 0 = off
+    pub value: f64,
+    /// false: ignore the human move model and every nudge on top of it; the move is picked from the value nudge
+    /// alone (`value` x the value model's change in win logit), at the bot's temperature
+    pub policy: bool,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -97,11 +105,15 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         fund,
         net: Net::V4,
         combo: 0.0,
+        principles: 0.0,
+        value: 0.0,
+        policy: true,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
         "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0)),
         "mooo-mmsw" => Some(BotConfig { name: "mooo-mmsw", combo: 4.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        "kriston" => Some(BotConfig { name: "kriston", principles: 1.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         _ => None,
     }
@@ -115,12 +127,14 @@ pub struct HumanPolicy {
     pub agree: [u64; 2],
     /// what this player has done so far this turn (the v5 model reads it)
     pub ctx: RefCell<CtxTracker>,
+    /// the principles assessment of this turn (computed at our first decision of the turn)
+    pub assess: RefCell<Option<super::principles::Assessment>>,
 }
 
 impl HumanPolicy {
     /// Python: HumanPolicy(seed) with random.Random(seed) for an int seed
     pub fn new(cfg: BotConfig, seed: u64) -> Self {
-        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()) }
+        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()), assess: RefCell::new(None) }
     }
 
     /// Records a move this player made (for the v5 model's turn context). `choose_action` does this itself;
@@ -232,6 +246,12 @@ impl HumanPolicy {
 
     /// The bot's move logits (log P_human + lean + gain + trade + fundamentals) and the human model's own top move.
     pub fn instinct(&self, g: &Game, p: u8, actions: &[Action]) -> (Vec<f64>, usize) {
+        if !self.cfg.policy {
+            let w = if self.cfg.value != 0.0 { self.cfg.value } else { 1.0 };
+            let lp: Vec<f64> = value_nudge(g, p, actions).into_iter().map(|x| w * x).collect();
+            let top = argmax(&lp);
+            return (lp, top);
+        }
         let mut gains: Option<Vec<f64>> = None;
         if self.cfg.gain != 0.0 {
             let base = evaluate(g, p);
@@ -268,6 +288,22 @@ impl HumanPolicy {
         if self.cfg.combo != 0.0 {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += combo_logit(g, p, a, self.cfg.combo);
+            }
+        }
+        if self.cfg.principles != 0.0 && !self.gr.simulating {
+            let mut cur = self.assess.borrow_mut();
+            if !matches!(&*cur, Some(a) if a.p == p && a.turn == g.turn) {
+                *cur = Some(super::principles::Assessment::new(g, p));
+            }
+            let ass = cur.as_ref().unwrap();
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += self.cfg.principles * super::principles::bonus(g, p, a, ass, actions);
+            }
+        }
+        if self.cfg.value != 0.0 && !self.gr.simulating {
+            let v = value_nudge(g, p, actions);
+            for i in 0..lp.len() {
+                lp[i] += self.cfg.value * v[i];
             }
         }
         (lp, top)
@@ -459,4 +495,32 @@ fn combo_logit(g: &Game, p: u8, a: &Action, w: f64) -> f64 {
         return if dmg >= 2 { w } else if dmg == 0 { -0.5 * w } else { 0.0 };
     }
     0.0
+}
+
+/// The value model's view of each move: logit(win chance after the move) - logit(win chance now), for p, on one
+/// copy of the game with everything p can't see redealt (so the move's draws don't read the real deck). End and
+/// moves that fail score 0.
+pub fn value_nudge(g: &Game, p: u8, actions: &[Action]) -> Vec<f64> {
+    let logit = |x: f64| {
+        let x = x.clamp(1e-4, 1.0 - 1e-4);
+        (x / (1.0 - x)).ln()
+    };
+    let seed = (g.turn as u64) * 1_000_003 + (p as u64) * 7919 + actions.len() as u64 + g.pl(p).lore as u64 * 31;
+    let mut rng = PyRandom::new(seed);
+    let mut seen = g.clone_with([super::greedy::quick(), super::greedy::quick()]);
+    super::search::determinize(&mut seen, p, &mut rng);
+    let z0 = logit(crate::value::win_prob(&seen, p));
+    actions
+        .iter()
+        .map(|a| {
+            if matches!(a, Action::End) {
+                return 0.0;
+            }
+            let mut h = seen.clone_with([super::greedy::quick(), super::greedy::quick()]);
+            match h.do_action(a) {
+                Ok(_) => logit(crate::value::win_prob(&h, p)) - z0,
+                Err(_) => 0.0,
+            }
+        })
+        .collect()
 }

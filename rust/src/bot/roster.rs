@@ -49,6 +49,12 @@ pub fn default_search() -> SearchConfig {
     }
 }
 
+/// STARSCREEN's search: the roster default with the value model as the leaf, plus the six fundamentals' position
+/// score (bot/fundamentals.rs) added to the leaf's win logit at 0.05 per lore. MOOO's instincts.
+pub fn starscreen_search() -> SearchConfig {
+    SearchConfig { leaf: "value".into(), leaf_fund: 0.05, ..default_search() }
+}
+
 /// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
 /// may be given it; ZACH is MOOO with the search on.
 pub fn spec(name: &str) -> Option<BotSpec> {
@@ -58,11 +64,13 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         // any other bot that bot_config knows (e.g. new model versions) may search too
         other if bot_config(other).is_some() => (other, true, None),
         "zach" => ("mooo", true, Some(zach_search())),
+        "starscreen" => ("mooo", true, Some(starscreen_search())),
         _ => return None,
     };
     let cfg = bot_config(bot)?;
     let name: &'static str = match lower.as_str() {
         "zach" => "zach",
+        "starscreen" => "starscreen",
         _ => cfg.name,
     };
     Some(BotSpec { name, cfg, allow_search, search })
