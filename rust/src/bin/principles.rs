@@ -61,6 +61,9 @@ struct ComboStats {
     wipe_kills: i32,
     lev_lines: i32,
     ink_saved: i32,
+    dev_lev: i32,
+    dev_wasted: i32,
+    olaf_held: i32,
 }
 
 const PINGER: &str = "Malicious, Mean, and Scary";
@@ -126,16 +129,17 @@ impl Wrap {
     /// The payoff-seeking layer: Some(action index) when a combo step should override the bot.
     fn combo(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<usize> {
         let ink = g.ink_available(p);
-        // The Leviathan through Retro Evolution Device: banish a cost-8+ character, play The Leviathan free.
-        if in_hand(g, p, LEV) && g.chars(p).iter().any(|&u| g.c(u).d.cost >= 8) {
+        // The Leviathan through Retro Evolution Device: banish a cost-8+ character (not another Leviathan) and play
+        // The Leviathan free. Its banish needs 2 cards put in your discard this turn and the banished character is
+        // one, so first make a play that puts a card there; if none is possible and they have characters, wait.
+        if in_hand(g, p, LEV) && g.chars(p).iter().any(|&u| g.c(u).d.cost >= 8 && name_of(g, u) != LEV) {
             if let Some(r) = act_named(g, actions, REVD, false).filter(|&i| !matches!(actions[i], Action::Play(_))) {
-                // its banish needs 2 cards put in the discard this turn; the banished character is one
                 if g.pl(p).discarded_turn < 1 {
-                    let cheap = actions.iter().position(|a| {
-                        matches!(a, Action::Play(u) if g.c(*u).d.ctype == CardType::Action && g.c(*u).d.cost <= ink - 1)
-                    });
-                    if cheap.is_some() {
-                        return cheap;
+                    if let Some(j) = self.discard_play(g, p, actions, ink - 1) {
+                        return Some(j);
+                    }
+                    if !g.chars(1 - p).is_empty() {
+                        return None;
                     }
                 }
                 self.want_lev = true;
@@ -190,6 +194,39 @@ impl Wrap {
             || (in_hand(g, p, LEV) && (in_hand(g, p, REVD) || g.pl(p).play.iter().any(|&u| name_of(g, u) == REVD)))
     }
 
+    /// A play costing at most `budget` that puts a card into our discard: an action (it goes there once
+    /// resolved) or a character whose play effect discards.
+    fn discard_play(&self, g: &Game, _p: u8, actions: &[Action], budget: i32) -> Option<usize> {
+        let fits = |u: Uid| {
+            let d = g.c(u).d;
+            (d.ctype == CardType::Action && d.cost <= budget)
+                || (d.ctype == CardType::Character && d.cost <= budget && d.text.contains("choose and discard"))
+        };
+        actions
+            .iter()
+            .enumerate()
+            .filter(|(_, a)| matches!(a, Action::Play(u) if fits(*u)))
+            .min_by_key(|(_, a)| if let Action::Play(u) = a { g.c(*u).d.cost } else { 0 })
+            .map(|(j, _)| j)
+    }
+
+    /// The Device would bring in The Leviathan with its banish turned off while they have characters.
+    fn wasted_device(&self, g: &Game, p: u8, a: &Action) -> bool {
+        wasted_device(g, p, a)
+    }
+}
+
+fn wasted_device(g: &Game, p: u8, a: &Action) -> bool {
+    {
+        matches!(a, Action::Ability(u, ..) | Action::GenAbility(u, _) if name_of(g, *u) == REVD)
+            && in_hand(g, p, LEV)
+            && g.pl(p).discarded_turn < 1
+            && !g.chars(1 - p).is_empty()
+    }
+}
+
+impl Wrap {
+
     /// Combo pieces not to ink while their partner is in hand.
     fn keep(&self, g: &Game, p: u8, u: Uid) -> bool {
         let n = name_of(g, u);
@@ -197,6 +234,8 @@ impl Wrap {
         (n == PINGER && fin)
             || ((n == WITHER || n == PHILLIP) && in_hand(g, p, PINGER))
             || ((n == REVD || n == "Olaf") && in_hand(g, p, LEV))
+            // a payoff stays out of the inkwell unless it's a spare copy
+            || (std::env::var("ABL_INK").is_err() && n == "Olaf" && g.pl(p).hand.iter().filter(|&&h| name_of(g, h) == "Olaf").count() < 2)
     }
 
     fn close_turn(&mut self) {
@@ -265,6 +304,23 @@ impl Policy for Wrap {
                             .filter(|(_, a)| matches!(a, Action::Quest(_)))
                             .max_by_key(|(_, a)| if let Action::Quest(u) = a { ab::lore_value(g, *u) } else { 0 })
                             .map_or(i0, |(j, _)| j),
+                        // its lore loss is wasted on an opponent with 0-1 lore, unless it's the Device's body now
+                        Action::Play(u)
+                            if name_of(g, u) == "Olaf"
+                                && std::env::var("ABL_LOW").is_err()
+                                && g.pl(1 - p).lore < 2
+                                && !(in_hand(g, p, LEV) && g.pl(p).play.iter().any(|&x| name_of(g, x) == REVD)) =>
+                        {
+                            let alt = self.re_ask(g, p, actions, |a| !matches!(a, Action::Play(v) if name_of(g, *v) == "Olaf"));
+                            if alt.is_some() {
+                                self.cst.borrow_mut().olaf_held += 1;
+                            }
+                            alt.unwrap_or(i0)
+                        }
+                        ref a if self.wasted_device(g, p, a) => {
+                            let alt = self.re_ask(g, p, actions, |b| !wasted_device(g, p, b));
+                            alt.unwrap_or(i0)
+                        }
                         _ => i0,
                     }
                 }
@@ -294,6 +350,16 @@ impl Policy for Wrap {
             }
             _ => {}
         }
+        if matches!(self.mode, Mode::Combo | Mode::ComboPush | Mode::Base) {
+            if let Action::Ability(u, ..) | Action::GenAbility(u, _) = actions[i] {
+                if name_of(g, u) == REVD && in_hand(g, p, LEV) {
+                    let w = self.wasted_device(g, p, &actions[i]);
+                    let mut c = self.cst.borrow_mut();
+                    c.dev_lev += 1;
+                    c.dev_wasted += w as i32;
+                }
+            }
+        }
         match actions[i] {
             Action::Quest(_) => {
                 let mut st = self.st.borrow_mut();
@@ -313,6 +379,19 @@ impl Policy for Wrap {
     }
 
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        if kind == "dino_banish" && matches!(self.mode, Mode::Combo | Mode::ComboPush) && !self.want_lev {
+            let pairs = info.pairs.unwrap_or(&[]);
+            let same = |u: Uid| pairs.iter().filter(|x| x.0 == u).all(|x| name_of(g, x.1) == name_of(g, u));
+            let ok: Vec<usize> =
+                (0..options.len()).filter(|&i| matches!(options[i], Choice::Card(u) if !same(u))).collect();
+            if !ok.is_empty() && ok.len() < options.len() {
+                let i = self.inner.choose(g, p, kind, options, info);
+                if i.is_some_and(|i| !ok.contains(&i)) {
+                    return Some(ok[0]);
+                }
+                return i;
+            }
+        }
         if self.want_lev {
             let card = |c: &Choice| if let Choice::Card(u) = c { Some(*u) } else { None };
             if kind == "dino_banish" {
@@ -320,7 +399,7 @@ impl Policy for Wrap {
                     .iter()
                     .enumerate()
                     .filter_map(|(i, c)| card(c).map(|u| (i, u)))
-                    .filter(|&(_, u)| g.c(u).d.cost >= 8)
+                    .filter(|&(_, u)| g.c(u).d.cost >= 8 && name_of(g, u) != LEV)
                     .min_by_key(|&(_, u)| g.c(u).d.lore);
                 if let Some((i, _)) = pick {
                     return Some(i);
@@ -407,7 +486,8 @@ fn main() {
                         let c = c.borrow();
                         json!({"q": s.quests, "c": s.challenges, "re": s.reorders, "mixed": s.mixed_turns,
                                "qbc": s.quest_before_ch, "turns": s.turns,
-                               "wipes": c.wipes, "wipe_kills": c.wipe_kills, "lev": c.lev_lines, "ink_saved": c.ink_saved})
+                               "wipes": c.wipes, "wipe_kills": c.wipe_kills, "lev": c.lev_lines, "ink_saved": c.ink_saved,
+                               "dev_lev": c.dev_lev, "dev_wasted": c.dev_wasted, "olaf_held": c.olaf_held})
                     })
                     .collect();
                 let line = json!({"g": k, "first": k % 2, "winner": w, "seats": s});
