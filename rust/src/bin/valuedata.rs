@@ -1,6 +1,11 @@
 //! Training data for the value model (src/value): positions as each player sees them, labelled with who won.
 //!
 //!     valuedata selfplay --games 20000 --seed 1 --threads 4 --out data/value/self [--bots cody,matt,mooo] [--every 3]
+//!     valuedata selfplay --games 3000 --entries results/value-model/entries-search.json --out data/value/search
+//!
+//! --minutes M: start no new game after M minutes.
+//! --entries: a JSON list of {"bot": roster name with search switch, "deck": ..}; each game is two different entries
+//!   (search bots' full games, so the model sees how strong play converts setups into wins).
 //!     valuedata replays data/replays --out data/value/human
 //!
 //! selfplay: bot-vs-bot games (each seat a random bot from --bots with a random named deck); every --every-th
@@ -31,6 +36,7 @@ use flate2::Compression;
 use lorcana::bot::eval::{evaluate, win_logit};
 use lorcana::bot::human::{bot_config, HumanPolicy};
 use lorcana::bot::nets::ink_vnet;
+use lorcana::bot::roster;
 use lorcana::bot::search::win_prob;
 use lorcana::cards::{db, deck};
 use lorcana::game::{Action, Game};
@@ -152,7 +158,7 @@ impl Sink {
 
 // ------------------------------------------------------------------ self-play
 struct Recorder {
-    inner: HumanPolicy,
+    inner: Box<dyn Policy>,
     buf: Rc<RefCell<Vec<Row>>>,
     rng: PyRandom,
     every: usize,
@@ -176,6 +182,23 @@ impl Policy for Recorder {
     fn decide(&mut self, g: &Game, p: u8, kind: &'static str, default: bool, uid: Option<Uid>) -> bool {
         self.inner.decide(g, p, kind, default, uid)
     }
+    fn last_ask(&self) -> Option<usize> {
+        self.inner.last_ask()
+    }
+    fn options_shrunk(&mut self, asks: &[usize], len: usize) {
+        self.inner.options_shrunk(asks, len)
+    }
+}
+
+/// A bot by name: a roster name with its search switch ("zach+search:leaf=value,sims=36") through the roster, any
+/// other name through bot_config as before (so the old dumps' bots play exactly as they did).
+fn make_bot(name: &str, seed: u64) -> Box<dyn Policy> {
+    if name.contains("+search") || name.contains("-search") || bot_config(name).is_none() {
+        let s = roster::resolve(name).unwrap_or_else(|e| panic!("{name}: {e}"));
+        roster::build_spec(&s, seed)
+    } else {
+        Box::new(HumanPolicy::new(bot_config(name).unwrap(), seed))
+    }
 }
 
 fn selfplay(args: &[String]) {
@@ -185,31 +208,50 @@ fn selfplay(args: &[String]) {
     let threads: usize = get("--threads").map(|x| x.parse().unwrap()).unwrap_or(4);
     let every: usize = get("--every").map(|x| x.parse().unwrap()).unwrap_or(3);
     let out = get("--out").expect("--out DIR");
-    let bots: Vec<String> = get("--bots").unwrap_or("cody,matt,mooo".into()).split(',').map(String::from).collect();
+    // --minutes M: start no new game after M minutes (the dump is written when the games in hand finish)
+    let minutes: f64 = get("--minutes").map(|x| x.parse().unwrap()).unwrap_or(0.0);
+    let bots: Vec<String> = get("--bots").unwrap_or("cody,matt,mooo".into()).split(';').flat_map(|b| {
+        // "a,b,c" lists bots, but a search bot's settings hold commas too: split on ',' only outside "+search..."
+        if b.contains("+search") { vec![b.to_string()] } else { b.split(',').map(String::from).collect() }
+    }).collect();
     let decks: Vec<String> = match get("--decks") {
         Some(d) => d.split(',').map(String::from).collect(),
         None => db().deck_order.clone(),
+    };
+    // --entries file.json: [{"bot": .., "deck": ..}, ..]; each game draws two different entries (a bot keeps its
+    // deck, as in the league) instead of a random bot and a random deck per seat
+    let entries: Vec<(String, String)> = match get("--entries") {
+        Some(f) => {
+            let v: Value = serde_json::from_str(&std::fs::read_to_string(&f).expect("--entries")).expect("--entries json");
+            v.as_array().expect("--entries: a list").iter().map(|e| (e["bot"].as_str().unwrap().to_string(), e["deck"].as_str().unwrap().to_string())).collect()
+        }
+        None => vec![],
     };
     let sink = Arc::new(Mutex::new(Sink::new(&out)));
     let next = Arc::new(AtomicUsize::new(0));
     let t0 = Instant::now();
     let hs: Vec<_> = (0..threads)
         .map(|_| {
-            let (sink, next, bots, decks) = (sink.clone(), next.clone(), bots.clone(), decks.clone());
+            let (sink, next, bots, decks, entries) = (sink.clone(), next.clone(), bots.clone(), decks.clone(), entries.clone());
             std::thread::spawn(move || loop {
                 let k = next.fetch_add(1, Ordering::SeqCst);
-                if k >= games {
+                if k >= games || (minutes > 0.0 && t0.elapsed().as_secs_f64() > minutes * 60.0) {
                     break;
                 }
                 let s = seed * 1_000_003 + k as u64;
                 let mut rng = PyRandom::new(s);
-                let names = [rng.choice(&bots).clone(), rng.choice(&bots).clone()];
-                let dn = [rng.choice(&decks).clone(), rng.choice(&decks).clone()];
+                let (names, dn) = if entries.len() >= 2 {
+                    let a = rng.randbelow(entries.len());
+                    let b = (a + 1 + rng.randbelow(entries.len() - 1)) % entries.len();
+                    ([entries[a].0.clone(), entries[b].0.clone()], [entries[a].1.clone(), entries[b].1.clone()])
+                } else {
+                    ([rng.choice(&bots).clone(), rng.choice(&bots).clone()], [rng.choice(&decks).clone(), rng.choice(&decks).clone()])
+                };
                 let first = rng.randbelow(2) as u8;
                 let buf = Rc::new(RefCell::new(Vec::new()));
                 let mk = |q: usize| -> Box<dyn Policy> {
                     Box::new(Recorder {
-                        inner: HumanPolicy::new(bot_config(&names[q]).expect("unknown bot"), s * 13 + q as u64 + 1),
+                        inner: make_bot(&names[q], s * 13 + q as u64 + 1),
                         buf: buf.clone(),
                         rng: PyRandom::new(s * 31 + q as u64 + 7),
                         every,
@@ -223,7 +265,7 @@ fn selfplay(args: &[String]) {
                                   "first": first, "winner": w, "turns": g.turn});
                 let mut sk = sink.lock().unwrap();
                 sk.game(info, &rows, w);
-                if sk.n_games % 1000 == 0 {
+                if sk.n_games % (if entries.is_empty() { 1000 } else { 50 }) == 0 {
                     eprintln!("{} games, {} rows, {:.0}s", sk.n_games, sk.n_rows, t0.elapsed().as_secs_f64());
                 }
             })
@@ -233,7 +275,7 @@ fn selfplay(args: &[String]) {
         h.join().unwrap();
     }
     let sink = Arc::try_unwrap(sink).ok().unwrap().into_inner().unwrap();
-    sink.finish(&out, json!({"bots": bots, "decks": decks, "every": every, "seed": seed}));
+    sink.finish(&out, json!({"bots": bots, "decks": decks, "entries": entries, "every": every, "seed": seed}));
     eprintln!("{games} games in {:.1}s", t0.elapsed().as_secs_f64());
 }
 

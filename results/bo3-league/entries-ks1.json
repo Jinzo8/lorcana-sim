@@ -1,0 +1,13 @@
+[
+ {
+  "name": "STARSCREEN",
+  "bot": "starscreen+search:sims=96,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop/assemble/combo",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "KRISTON",
+  "bot": "kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15",
+  "deck": "emerald-steel-mexico",
+  "principles": 2.0
+ }
+]

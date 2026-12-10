@@ -166,10 +166,12 @@ DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMB
 # Proven decks: unmodified tournament lists with a recorded finish (event and source in the comments above and in
 # decks/*.md). The default pool for the random-deck league (tools/random_league.py, rust league), the Rust
 # search_league and sim100.py since 2026-12-10. Not in it: porfiry / porfiry-v1 (Hayden's own lists) and
-# emerald-ruby-worlds (a Worlds list with a 3-card swap; emerald-ruby-sky and -portugal cover Emerald/Ruby).
+# emerald-ruby-worlds (a Worlds list with a 3-card swap). Out since 2026-12-10 (Hayden): emerald-ruby-portugal and
+# emerald-ruby-sky, until the bots pilot Emerald/Ruby well enough (they win about 20% with it); both stay in
+# EXTRA_DECKS, so `--decks proven,emerald-ruby-portugal,emerald-ruby-sky` style lists still work by name.
 # Keep rust/src/cards.rs PROVEN_DECKS in the same order. A tuple, so rust/tools/gen_cards.py does not export it as a deck.
 PROVEN_DECKS = ("amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds", "princess-aggro-worlds",
-                "emerald-amethyst-red", "emerald-ruby-portugal", "emerald-ruby-sky", "amethyst-steel-ccq",
+                "emerald-amethyst-red", "amethyst-steel-ccq",
                 "amethyst-ruby-glasgow", "emerald-steel-mexico", "amber-amethyst-glasgow")
 
 
