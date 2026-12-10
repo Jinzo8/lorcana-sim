@@ -195,6 +195,10 @@ pub struct SearchPolicy {
     pub rec: Option<Vec<crate::learn::distill::Rec>>,
     /// the turn context of this player's moves (for `rec`)
     ctx: crate::learn::policy::CtxTracker,
+    /// the last decision, for the overlay's advise binary: how it was made ("ink", "only", "hard_rule", "sure",
+    /// "search") and each searched candidate's mean rollout win chance and rollout count
+    pub last_how: &'static str,
+    pub last_scores: Vec<(Action, f64, usize)>,
 }
 
 /// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
@@ -341,7 +345,7 @@ impl SearchPolicy {
 
     /// The search on top of any bot.
     pub fn wrap(base: Box<dyn Searchable>, cfg: SearchConfig, seed: u64) -> Self {
-        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default(), rec: None, ctx: Default::default() }
+        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default(), rec: None, ctx: Default::default(), last_how: "", last_scores: Vec::new() }
     }
 
     /// A redealt copy of g as p could know it (for the bot's own ranking and choices under `hide`).
@@ -416,6 +420,7 @@ impl SearchPolicy {
         if self.cfg.sims == 0
             || (plan.is_none() && self.cfg.sure > 0.0 && order.len() > 1 && lp[top] - lp[order[1]] > self.cfg.sure)
         {
+            self.last_how = "sure";
             return top;
         }
         order.truncate(self.cfg.cands.max(1));
@@ -425,8 +430,10 @@ impl SearchPolicy {
             }
         }
         if order.len() == 1 {
+            self.last_how = "only";
             return top;
         }
+        self.last_how = "search";
         self.stats.searched += 1;
         self.n += 1;
         let dseed = mix(self.seed ^ mix(self.n ^ ((g.turn as u64) << 32)));
@@ -465,6 +472,8 @@ impl SearchPolicy {
         if best != top {
             self.stats.changed += 1;
         }
+        self.last_scores =
+            order.iter().filter(|&&i| cnt[i] > 0).map(|&i| (acts[i].clone(), sum[i] / cnt[i] as f64, cnt[i])).collect();
         if self.rec.is_some() {
             if let Some(lm) = self.base.model_logp(seen, p, acts) {
                 let ctx = self.ctx.get(g);
@@ -477,13 +486,18 @@ impl SearchPolicy {
     }
 
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        self.last_scores.clear();
+        self.last_how = "";
         let copy = if self.cfg.hide { Some(self.hidden_copy(g, p)) } else { None };
         let seen: &Game = copy.as_ref().unwrap_or(g);
         let mut acts: Vec<Action> = actions.to_vec();
         let inks: Vec<Action> = acts.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         if !inks.is_empty() {
             match self.base.ink_move(seen, p, inks, &acts) {
-                Ok(a) => return a,
+                Ok(a) => {
+                    self.last_how = "ink";
+                    return a;
+                }
                 Err(rest) => acts = rest,
             }
         }
@@ -491,9 +505,11 @@ impl SearchPolicy {
             acts = sanity::prune(seen, p, &acts, true);
         }
         if acts.len() == 1 {
+            self.last_how = "only";
             return acts[0].clone();
         }
         if let Some(a) = hardrules::hard_rule(seen, p, &acts) {
+            self.last_how = "hard_rule";
             return a;
         }
         // the bot's own plan (e.g. the Leviathan combo turn) is one more candidate for the search, not an override
