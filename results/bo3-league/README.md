@@ -90,3 +90,25 @@ Decks as quick3 (Detectives, Amethyst/Emerald RED, Amethyst/Ruby, Amethyst/Steel
 10 matches, 4 min. Champion ZACH (undefeated: 3v6 MOOO 2-1, semi MATT 2-1, final CODY 2-1, grand final MATT 2-0).
 Placings: 1 ZACH, 2 MATT, 3 CODY, 4 STARSCREEN, 5-6 MOOO and KRISTON. Full log `de-1.txt`, games `de-1.jsonl`.
 One run only: single Bo3 matches are noisy, so this is a snapshot, not a ranking.
+
+## de-2 (2026-12-10, cloud): the same tournament with every deck rotated
+
+`entries-de2.json`: same bots, tiers, weights, seeding and seed (700000) as de-1, but each bot takes the next seed's
+de-1 deck, so no bot keeps its deck: STARSCREEN Amber/Steel, MATT Amethyst/Steel, ZACH Princess, CODY
+Amethyst/Emerald RED, KRISTON Amethyst/Ruby, MOOO Detectives. 11 matches (grand final reset), 11 min.
+
+Champion STARSCREEN: lost the grand final to ZACH 1-2, won the reset 2-1. Placings 1 STARSCREEN, 2 ZACH, 3 MATT,
+4 CODY, 5-6 MOOO and KRISTON. Log `de-2.txt`, games `de-2.jsonl`.
+
+| Deck | de-1 place (bot) | de-2 place (bot) |
+|---|---|---|
+| Amber/Steel | 2 (MATT) | 1 (STARSCREEN) |
+| Amethyst/Steel | 1 (ZACH) | 3 (MATT) |
+| Princess | 3 (CODY) | 2 (ZACH) |
+| Detectives | 4 (STARSCREEN) | 5-6 (MOOO) |
+| Amethyst/Emerald RED | 5-6 (KRISTON) | 4 (CODY) |
+| Amethyst/Ruby | 5-6 (MOOO) | 5-6 (KRISTON) |
+
+The same three decks (Amber/Steel, Amethyst/Steel, Princess) took 1st-3rd in both runs, whichever bot played them.
+ZACH is the only bot in the top 2 both times. MOOO and KRISTON were out first both times, but both drew two of the
+three weaker decks, so that doesn't separate bot from deck. Two single runs: a hint, not a measurement.
