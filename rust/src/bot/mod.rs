@@ -19,4 +19,6 @@ pub mod mcts;
 pub mod principles;
 pub mod leviathan;
 pub mod notes;
+pub mod control;
+pub mod lines;
 pub mod race;

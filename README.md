@@ -520,3 +520,12 @@ and details: [results/rl-policy/README.md](results/rl-policy/README.md).
 Short runs looking for errors: one fixed (the advantage baseline was per snapshot, which shrank or zeroed the signal from pool
 games), new options `--epochs` (PPO) and `--margin` (lore-difference reward), neither better; every setting plateaus
 around 57% vs MOOO after 5 iterations, so the next lever is a value net as a per-decision baseline (step 3).
+
+## Control-deck audit and turn lines (2026-12-10, opt-in)
+
+An audit of how the bots pilot each deck (`rust/src/bin/control_audit.rs`): the three control decks win 3.5 to 24.5%
+without search and 20.6% with it, payoff cards are inked instead of cast (Prince Phillip: inked 62%, cast 8%) and
+sweepers fire without their set-up (Malicious: 0.77 characters per cast). `mooo+search:lines=true` adds a planner
+for set-up-then-payoff lines (`rust/src/bot/lines.rs`, any deck, no card names) that the search plays out whole and
+whose cards it keeps out of the inkwell: control decks 26.8% vs 20.6%, +6.2 ± 4.4 over 384 paired games.
+The gap list, numbers and next steps: [results/control-audit/README.md](results/control-audit/README.md).
