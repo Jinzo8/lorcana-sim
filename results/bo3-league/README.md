@@ -131,3 +131,13 @@ and KRISTON. 10 matches, 6 min. Log `de-3.txt`, games `de-3.jsonl`.
   tree search: beat CODY 2-0, ZACH 2-1, MATT 2-0, lost to STARSCREEN 1-2 (ZACH 2-0 over him in round 1).
 - KRISTON (tree search, Ruby/Sapphire) lost all four games; CODY (tree search, Ruby/Steel) beat KRISTON 2-0, lost
   to STARSCREEN and MOOO 0-2.
+
+## de-4 (2026-12-10, cloud): de-3 on a new seed
+
+Same entries as de-3 (`entries-de3.json`), seed 710000 so every game is new. 11 matches (grand final reset), 11 min.
+Champion ZACH: lost round 1 to MOOO 1-2, won the losers' bracket (CODY 2-0, MATT 2-1, MOOO 2-0), then beat STARSCREEN 2-0 twice (grand final and reset).
+Placings 1 ZACH, 2 STARSCREEN, 3 MOOO, 4 MATT, 5-6 CODY and KRISTON. Log `de-4.txt`, games `de-4.jsonl`.
+
+- MOOO (tree search, Detectives) again made the top 3: beat ZACH 2-1 and MATT 2-0, lost to STARSCREEN 1-2 and ZACH 0-2.
+- KRISTON (tree search, Ruby/Sapphire) went out first again (1-4 in games); CODY (tree search, Ruby/Steel) beat
+  KRISTON 2-0 and lost to STARSCREEN and ZACH 0-2.
