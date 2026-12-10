@@ -233,8 +233,8 @@ pub struct Score {
     pub log_loss: f64,
     /// share of the real hidden hand found in the scorer's top k copies
     pub topk: f64,
-    /// mean log chance of the real hidden hand under the redeal's successive sampling (sampled estimate: the
-    /// product of draw probabilities in the best order is not tractable, so: sum over hand cards of log q)
+    /// mean over positions of the sum of log q over the real hidden hand's cards (a rough hand score, not a
+    /// likelihood: it ignores the cards not in hand)
     pub hand_ll: f64,
 }
 
