@@ -34,7 +34,7 @@ def _arr(path, dtype):
         return np.frombuffer(f.read(), dtype=dtype)
 
 
-def load(folder):
+def load(folder, zones=None):
     meta = json.load(open(os.path.join(folder, "meta.json")))
     D = len(meta["dense_names"])
     rows = _arr(os.path.join(folder, "rows.i32.gz"), "<i4").reshape(-1, 6)
@@ -46,6 +46,14 @@ def load(folder):
     off = np.zeros(len(rows) + 1, np.int64)
     np.cumsum(rows[:, 5], out=off[1:])
     assert off[-1] == len(tok), (folder, off[-1], len(tok))
+    if zones and meta["zones"] != zones:
+        # a dump from a build with more card zones: keep only the zones this model reads
+        assert meta["zones"][:len(zones)] == zones, (folder, meta["zones"])
+        keep = (tok >> 16) < len(zones)
+        cs = np.concatenate([[0], np.cumsum(keep)])
+        off, tok = cs[off], tok[keep]
+        meta = dict(meta, zones=zones)
+        print(f"{folder}: dropped the cards of zones past {zones[-1]} ({int((~keep).sum())} tokens)", file=sys.stderr)
     return dict(meta=meta, rows=rows, dense=dense, base=base, tok=tok, off=off, vocab=vocab, games=games, folder=folder)
 
 
@@ -81,15 +89,15 @@ def split_games(ds, test_frac, val_frac):
 class Data:
     """All folders stacked, tokens remapped to one global card vocabulary."""
 
-    def __init__(self, folders, test_frac_h=0.15, val_frac_h=0.10, test_frac_s=0.05, val_frac_s=0.05):
-        sets = [load(f) for f in folders]
+    def __init__(self, folders, test_frac_h=0.15, val_frac_h=0.10, test_frac_s=0.05, val_frac_s=0.05, drop_decks=(), zones=None):
+        sets = [load(f, zones) for f in folders]
         names = sets[0]["meta"]["dense_names"]
         for s in sets:
             assert s["meta"]["dense_names"] == names, "dumps made with different feature lists"
         self.dense_names = names
         self.zones = sets[0]["meta"]["zones"]
         gv = {}
-        dense, base, rows, toks, offs, split, src, human_flag, acct2 = [], [], [], [], [], [], [], [], []
+        dense, base, rows, toks, offs, split, src, human_flag, acct2, vdeck = [], [], [], [], [], [], [], [], [], []
         start = 0
         for k, s in enumerate(sets):
             remap = np.array([gv.setdefault(c, len(gv)) for c in s["vocab"]] or [0], np.uint32)
@@ -101,12 +109,23 @@ class Data:
             start += len(t)
             sp, human = split_games(s, *(test_frac_h, val_frac_h) if any(
                 str(g.get("source", "")).startswith("replay") for g in s["games"]) else (test_frac_s, val_frac_s))
+            if drop_decks and not human:
+                # bot games with any seat on one of these decks leave training and validation; test keeps them so
+                # the report compares models on the same held-out games
+                dropg = np.array([any(d in drop_decks for d in (g.get("decks") or [])) for g in s["games"]], bool)
+                sp = np.where(dropg & (sp != 2), 3, sp).astype(np.int8)
+                print(f"{s['folder']}: dropped {int((dropg & (sp == 3)).sum())} bot games with a seat on "
+                      f"{', '.join(sorted(drop_decks))} from training / validation", file=sys.stderr)
             gi = s["rows"][:, 0]
             split.append(sp[gi])
             src.append(np.full(len(gi), k, np.int16))
             human_flag.append(np.full(len(gi), human, bool))
             a2 = np.array([str(g.get("source", "")) == "replay:account2" for g in s["games"]], bool)
             acct2.append(a2[gi])
+            # the viewer's deck label (replays: None unless the deck was recognised; "?" marks a guess)
+            dk = [[str(d).rstrip("?") if d else "" for d in (g.get("decks") or [None, None])] for g in s["games"]]
+            seat = s["rows"][:, 2]
+            vdeck.append(np.array([dk[a][b] if b < len(dk[a]) else "" for a, b in zip(gi, seat)], object))
             dense.append(s["dense"])
             base.append(s["base"])
             rows.append(s["rows"])
@@ -125,6 +144,7 @@ class Data:
         self.src = np.concatenate(src)
         self.human = np.concatenate(human_flag)
         self.acct2 = np.concatenate(acct2)
+        self.vdeck = np.concatenate(vdeck)
         self.y = (self.rows[:, 3].astype(np.float32) / 2.0)
         self.turn = self.rows[:, 1]
         self.folders = folders
@@ -278,13 +298,20 @@ def main():
     ap.add_argument("--min-count", type=int, default=30)
     ap.add_argument("--human-weight", type=float, default=1.0, help="weight of a replay position vs a self-play one")
     ap.add_argument("--self-max", type=int, default=0, help="use at most this many self-play training positions")
+    ap.add_argument("--drop-self-decks", default="", help="comma list: drop bot games where either seat plays one of "
+                    "these decks from training and validation (replays are kept)")
+    ap.add_argument("--zones-like", default="", help="a model JSON: read only the card zones that model reads (for a "
+                    "dump made by a build with extra zones)")
+    ap.add_argument("--report-decks", default="circle-of-life-worlds,emerald-amethyst-red,emerald-ruby-worlds",
+                    help="extra held-out subsets: positions seen by a player on this deck")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--checks", type=int, default=6, help="validation checks per epoch")
     ap.add_argument("--patience", type=int, default=6, help="stop after this many checks without a better val loss")
     ap.add_argument("--no-calib", action="store_true", help="don't fit the output temperature on the validation games")
     a = ap.parse_args()
     t0 = time.time()
-    data = Data(a.folders)
+    zones = json.load(open(a.zones_like))["zones"] if a.zones_like else None
+    data = Data(a.folders, zones=zones, drop_decks=tuple(d for d in a.drop_self_decks.split(",") if d))
     tr = np.where(data.split == 0)[0]
     if a.self_max and (~data.human[tr]).sum() > a.self_max:
         r = np.random.default_rng(a.seed)
@@ -372,6 +399,14 @@ def main():
             subsets["replays_main_account"] = te[data.human[te] & ~data.acct2[te]]
     if (~data.human[te]).any():
         subsets["selfplay"] = te[~data.human[te]]
+    for d in a.report_decks.split(","):
+        if not d:
+            continue
+        m = data.vdeck[te] == d
+        if (m & data.human[te]).sum() >= 200:
+            subsets[f"replays_viewer_{d}"] = te[m & data.human[te]]
+        if (m & ~data.human[te]).sum() >= 200:
+            subsets[f"selfplay_viewer_{d}"] = te[m & ~data.human[te]]
     pos = {k: np.searchsorted(te, v) for k, v in subsets.items()}
     report = {"model": {"dense": D, "cards": len(vocab), "h1": a.h1, "h2": a.h2, "k": a.k},
               "training_positions": int(len(tr)), "folders": a.folders, "best_val_log_loss": best, "calibration": calib,
