@@ -39,6 +39,7 @@ rust/target/release/bench porfiry amber-steel-worlds 20000 1
 rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bot-vs-bot games, one trace line per decision
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
 rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
+rust/target/release/circle --out data/circle --secs 300 --threads 4   # circle of life: MOOO vs CODY/MATT -> human-model training rows
 ```
 
 `replays` reads every `*.replay.gz` under the folder (and any `match-history.json` there) and writes
