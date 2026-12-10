@@ -54,7 +54,7 @@ for arm in a.arms.split(","):
             i, j, s = deal(k)
             jobs.append(json.dumps({"id": k, "bots": [ARMS[arm](DECKS[i][1]), DECKS[j][1]], "pol_seeds": [s * 7 + 1, s * 7 + 2],
                                     "decks": [DECKS[i][0], DECKS[j][0]], "seed": s, "first": k // len(pairs) % 2}))
-        r = subprocess.run(["rust/target/release/games", "--threads", str(a.threads)], input="\n".join(jobs) + "\n",
+        r = subprocess.run([os.path.abspath("rust/target/release/games" + (".exe" if os.name == "nt" else "")), "--threads", str(a.threads)], input="\n".join(jobs) + "\n",
                            capture_output=True, text=True, check=True)
         open(path + ".tmp", "w").write(r.stdout)
         os.replace(path + ".tmp", path)
