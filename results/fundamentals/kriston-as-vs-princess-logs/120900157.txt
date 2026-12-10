@@ -1,0 +1,134 @@
+T0 P1: P1 mulligans 4
+T0 P0: P0 mulligans 0
+T1 P1: inks Nani - Stage Manager
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6
+T2 P0: inks Mrs. Incredible - Super Stretchy
+T2 P0: plays Luisa Madrigal - Pushing Through for 1
+T3 P1: inks Aurora - Holding Court
+T3 P1: plays Thomas - Wide-Eyed Recruit for 1
+T3 P1: plays Thomas - Wide-Eyed Recruit for 1
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.58), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 8.6, Thomas - Wide-Eyed Recruit 4.6
+T4 P0: inks Strength of a Raging Fire
+T4 P0: plays Demona - Imperious Spellcaster for 3
+T4 P0:     P0 picks Pepita - Watchful Alebrije [discard_own]
+T4 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T4 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T4 P0: Mickey Mouse - Best in Town is banished
+T5 P1: inks Pocahontas - Peacekeeper
+T5 P1: plays Dale - Ready for His Shot for 4
+T6 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.38), posture defend, safe questers 0/2, top threats: Dale - Ready for His Shot 9.5, Thomas - Wide-Eyed Recruit 5.2
+T6 P0: inks Strength of a Raging Fire
+T6 P0: plays Toulouse - Rough and Tumble for 2
+T7 P1: inks Lionheart - Incumbent Mayor
+T7 P1: plays Mickey Mouse - Expedition Leader for 4
+T7 P1: Thomas - Wide-Eyed Recruit challenges Demona - Imperious Spellcaster: deals 4, takes 4
+T7 P1: Demona - Imperious Spellcaster is banished
+T7 P1: Thomas - Wide-Eyed Recruit is banished
+T7 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 3)
+T8 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 5), initiative them (-0.49), posture defend, safe questers 0/2, top threats: Dale - Ready for His Shot 9.5, Mickey Mouse - Expedition Leader 9.3
+T8 P0: inks Pepita - Watchful Alebrije
+T8 P0: plays Shere Khan - Khan Industries CEO for 4
+T8 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T9 P1: plays Mickey Mouse - Expedition Leader for 4
+T9 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 4)
+T9 P1: quests with Mickey Mouse - Expedition Leader (+2, now 6)
+T9 P1: quests with Dale - Ready for His Shot (+2, now 8)
+T9 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff_strength]
+T9 P1:   Shere Khan - Khan Industries CEO gets -2 strength
+T10 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 7), initiative them (-0.42), posture defend, safe questers 0/3, top threats: Dale - Ready for His Shot 5.5, Mickey Mouse - Expedition Leader 5.4
+T10 P0: inks Rafiki - Mystical Fighter
+T10 P0: plays Sven - Leaping Reindeer for 4
+T10 P0: Sven - Leaping Reindeer challenges Dale - Ready for His Shot: deals 5, takes 4
+T10 P0: Sven - Leaping Reindeer is banished
+T10 P0: Dale - Ready for His Shot is banished
+T10 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P0: Shere Khan - Khan Industries CEO challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T10 P0: Luisa Madrigal - Pushing Through challenges Thomas - Wide-Eyed Recruit: deals 2, takes 0
+T10 P0: Thomas - Wide-Eyed Recruit is banished
+T11 P1: plays Pluto - Friendly Pooch for 1
+T11 P1: plays Finnick - Tiny Terror for 1
+T11 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T11 P1:     P1 picks Toulouse - Rough and Tumble (P0's) [bounce]
+T11 P1:   returns Toulouse - Rough and Tumble to hand
+T11 P1: quests with Mickey Mouse - Expedition Leader (+2, now 10)
+T11 P1: quests with Mickey Mouse - Expedition Leader (+2, now 12)
+T11 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff_strength]
+T11 P1:   Shere Khan - Khan Industries CEO gets -2 strength
+T12 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 6), initiative them (-0.36), posture defend, safe questers 1/2, top threats: Mickey Mouse - Expedition Leader 5.2, Mickey Mouse - Expedition Leader 5.2
+T12 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T12 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T12 P0:     P0 picks Finnick - Tiny Terror (P1's) [debuff]
+T12 P0: Luisa Madrigal - Pushing Through challenges Finnick - Tiny Terror: deals 2, takes 1
+T12 P0: Finnick - Tiny Terror is banished
+T12 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P0: plays Toulouse - Rough and Tumble for 2
+T12 P0: sings Strength of a Raging Fire with Shere Khan - Khan Industries CEO
+T12 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [damage]
+T12 P0: Mickey Mouse - Expedition Leader is banished
+T13 P1: plays Pocahontas - Guiding the Tribe for 2
+T13 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T13 P1: quests with Mickey Mouse - Expedition Leader (+2, now 14)
+T13 P1: quests with Pluto - Friendly Pooch (+1, now 15)
+T13 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [debuff_strength]
+T13 P1:   Peter Pan's Shadow - Elusive Prankster gets -2 strength
+T14 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 4), initiative even (+0.03), posture defend, safe questers 1/4, top threats: Mickey Mouse - Expedition Leader 5.2, Pocahontas - Guiding the Tribe 3.0
+T14 P0: plays Benja - Guardian of the Dragon Gem for 3
+T14 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T14 P0: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Expedition Leader: deals 4, takes 2
+T14 P0: Shere Khan - Khan Industries CEO is banished
+T14 P0: Mickey Mouse - Expedition Leader is banished
+T14 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T14 P0: Pluto - Friendly Pooch is banished
+T14 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T15 P1: plays Ursula - Deceiver for 2
+T15 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T15 P1: Pocahontas - Guiding the Tribe challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T15 P1: Luisa Madrigal - Pushing Through is banished
+T16 P0:   [principles] clocks me 5 / them 2 (rate 4 vs 2), initiative me (+0.20), posture defend, safe questers 2/3, top threats: Pocahontas - Guiding the Tribe 3.0, Ursula - Deceiver 2.9
+T16 P0: plays Angel - Experiment 624 for 4
+T16 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T16 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T17 P1: plays Mike Wazowski - Heroic Climber for 2
+T17 P1:   P1 takes revealed Aurora - Holding Court
+T17 P1:   P0 takes revealed Dumbo - Ninth Wonder of the Universe
+T17 P1: plays Aurora - Holding Court for 1
+T17 P1: quests with Ursula - Deceiver (+1, now 16)
+T17 P1: quests with Pocahontas - Guiding the Tribe (+1, now 17)
+T18 P0:   [principles] clocks me 3 / them 1 (rate 5 vs 4), initiative even (+0.08), posture defend, safe questers 3/4, top threats: Pocahontas - Guiding the Tribe 2.0, Ursula - Deceiver 1.8
+T18 P0: Peter Pan's Shadow - Elusive Prankster challenges Pocahontas - Guiding the Tribe: deals 2, takes 2
+T18 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P0: Toulouse - Rough and Tumble challenges Pocahontas - Guiding the Tribe: deals 1, takes 2
+T18 P0: Toulouse - Rough and Tumble is banished
+T18 P0: Pocahontas - Guiding the Tribe is banished
+T18 P0: Angel - Experiment 624 challenges Ursula - Deceiver: deals 3, takes 1
+T18 P0: Ursula - Deceiver is banished
+T18 P0: plays Luisa Madrigal - Pushing Through for 1
+T18 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T18 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 6)
+T19 P1: plays Mickey Mouse - Best in Town for 1
+T19 P1: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T19 P1:   P1 takes revealed Finnick - Tiny Terror
+T19 P1:   P0 takes revealed Dumbo - Ninth Wonder of the Universe
+T19 P1: plays Finnick - Tiny Terror for 1
+T19 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T19 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [bounce]
+T19 P1:   returns Benja - Guardian of the Dragon Gem to hand
+T19 P1: quests with Aurora - Holding Court (+1, now 19)
+T19 P1:   Aurora - Holding Court: ROYAL WELCOME
+T20 P0:   [principles] clocks me 4 / them 1 (rate 3 vs 5), initiative even (-0.07), posture flip, safe questers 3/3, top threats: Mickey Mouse - Best in Town 2.6, Finnick - Tiny Terror 1.8
+T20 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T20 P0: inks Benja - Guardian of the Dragon Gem
+T20 P0: quests with Angel - Experiment 624 (+1, now 7)
+T20 P0: plays Strength of a Raging Fire for 3
+T20 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [damage]
+T20 P0: Mickey Mouse - Best in Town is banished
+T20 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T20 P0: Aurora - Holding Court is banished
+T20 P0: Dumbo - Ninth Wonder of the Universe challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T21 P1: quests with Mike Wazowski - Heroic Climber (+1, now 20)
+T21 P1: GAME OVER: P1 wins

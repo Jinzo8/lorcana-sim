@@ -1,0 +1,128 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0: inks Strength of a Raging Fire
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Mickey Mouse - Best in Town
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Demona - Scourge of the Wyvern Clan
+T4 P1: inks Pocahontas - Peacekeeper
+T4 P1: plays Mickey Mouse - Best in Town for 1
+T4 P1: plays Aurora - Holding Court for 1
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Strength of a Raging Fire
+T5 P0: plays Shere Khan - Khan Industries CEO for 4
+T5 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T5 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T5 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T6 P1: inks Nani - Stage Manager
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Pluto - Friendly Pooch for 0
+T6 P1: plays Ursula - Deceiver for 2
+T6 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T6 P1:     P1 picks Can't Hold It Back Anymore (P0's) [discard_from_opponent]
+T6 P1: Aurora - Holding Court challenges Luisa Madrigal - Pushing Through: deals 1, takes 0
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 6)
+T7 P0: inks Dumbo - Ninth Wonder of the Universe
+T7 P0: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: plays Luisa Madrigal - Pushing Through for 1
+T7 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0: plays Sven - Leaping Reindeer for 4
+T7 P0: Sven - Leaping Reindeer challenges Aurora - Holding Court: deals 5, takes 1
+T7 P0: Aurora - Holding Court is banished
+T8 P1: inks Finnick - Tiny Terror
+T8 P1: quests with Pluto - Friendly Pooch (+1, now 7)
+T8 P1: plays Elinor - Renowned Diplomat for 3
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: Sven - Leaping Reindeer challenges Pluto - Friendly Pooch: deals 5, takes 0
+T9 P0: Pluto - Friendly Pooch is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Angel - Experiment 624 for 4
+T9 P0: plays Benja - Guardian of the Dragon Gem for 3
+T9 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T10 P1: plays Mike Wazowski - Heroic Climber for 1
+T10 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T10 P1: plays Mike Wazowski - Heroic Climber for 2
+T10 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T10 P1: plays Mike Wazowski - Heroic Climber for 2
+T10 P1:   P1 takes revealed Aladdin - Doing His Part
+T10 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: plays Pepita - Watchful Alebrije for 2
+T11 P0:     P0 picks Jafar - Royal Vizier [discard_own]
+T11 P0: Angel - Experiment 624: GOOD AIM, discards Jafar - Royal Vizier
+T11 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [damage]
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Aurora - Holding Court
+T12 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T12 P1: plays Aurora - Holding Court for 1
+T12 P1: plays Aladdin - Doing His Part for 2
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T12 P1:   P1 takes revealed Ursula - Deceiver
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T12 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T12 P1:   P0 takes revealed Hades - Looking for a Deal
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 10)
+T12 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T12 P1: quests with Ursula - Deceiver (+1, now 11)
+T12 P1: quests with Elinor - Renowned Diplomat (+1, now 12)
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T13 P0: Luisa Madrigal - Pushing Through challenges Ursula - Deceiver: deals 2, takes 1
+T13 P0: Shere Khan - Khan Industries CEO challenges Ursula - Deceiver: deals 4, takes 1
+T13 P0: Ursula - Deceiver is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: Sven - Leaping Reindeer challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T13 P0: Sven - Leaping Reindeer is banished
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: plays Hades - Looking for a Deal for 5
+T13 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T13 P0:     P0 picks Aladdin - Doing His Part (P1's) [debuff]
+T13 P0:   P1 puts Aladdin - Doing His Part on the bottom of their deck
+T13 P0: inks Luisa Madrigal - Confident Climber
+T13 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T13 P0: quests with Angel - Experiment 624 (+1, now 3)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T13 P0:     P0 picks Shere Khan - Khan Industries CEO [discard_own]
+T13 P0: Angel - Experiment 624: GOOD AIM, discards Shere Khan - Khan Industries CEO
+T13 P0:     P0 picks Aurora - Holding Court (P1's) [damage]
+T13 P0: Aurora - Holding Court is banished
+T14 P1: inks Mickey Mouse - Expedition Leader
+T14 P1: plays Mickey Mouse - Expedition Leader for 4
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 14)
+T14 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T14 P1:   P0 takes revealed Mrs. Incredible - Super Stretchy
+T14 P1: plays Thomas - Wide-Eyed Recruit for 1
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 15)
+T14 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T14 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T14 P1: quests with Mike Wazowski - Heroic Climber (+1, now 16)
+T14 P1:   P1 takes revealed Dale - Ready for His Shot
+T15 P0: Luisa Madrigal - Pushing Through challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T15 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: Luisa Madrigal - Pushing Through challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0: inks Luisa Madrigal - Pushing Through
+T15 P0: plays Mrs. Incredible - Super Stretchy for 5
+T15 P0: quests with Hades - Looking for a Deal (+1, now 5)
+T15 P0: quests with Angel - Experiment 624 (+1, now 6)
+T15 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 8)
+T15 P0: plays Pepita - Watchful Alebrije for 2
+T16 P1: inks Dale - Ready for His Shot
+T16 P1: plays Lionheart - Incumbent Mayor for 6
+T16 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T16 P1:     P1 picks Mickey Mouse - Expedition Leader [buff]
+T16 P1:     P1 picks Thomas - Wide-Eyed Recruit [buff]
+T16 P1: quests with Mickey Mouse - Expedition Leader (+3, now 19)
+T16 P1: quests with Thomas - Wide-Eyed Recruit (+2, now 21)
+T16 P1: GAME OVER: P1 wins

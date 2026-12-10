@@ -1,0 +1,117 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 3
+T1 P0: inks Pepita - Watchful Alebrije
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mickey Mouse - Expedition Leader
+T2 P1: plays Finnick - Tiny Terror for 1
+T3 P0: inks Hades - Looking for a Deal
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Dale - Ready for His Shot
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P0: inks Strength of a Raging Fire
+T5 P0: plays Cheshire Cat - Inexplicable for 3
+T6 P1: inks Ursula - Deceiver
+T6 P1: shifts Pocahontas - Peacekeeper onto Pocahontas - Guiding the Tribe for 3
+T6 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T7 P0: inks Toulouse - Rough and Tumble
+T7 P0: plays Benja - Guardian of the Dragon Gem for 3
+T7 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P0: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T7 P0:     P0 picks Finnick - Tiny Terror (P1's) [damage]
+T7 P0: Finnick - Tiny Terror is banished
+T8 P1: plays Nani - Stage Manager for 3
+T8 P1:     P1 picks Thomas - Wide-Eyed Recruit [look_take]
+T8 P1: inks Pocahontas - Guiding the Tribe
+T8 P1: plays Thomas - Wide-Eyed Recruit for 1
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Dale - Ready for His Shot for 4
+T10 P1: plays Aurora - Holding Court for 1
+T11 P0: inks Demona - Scourge of the Wyvern Clan
+T11 P0: plays Shere Khan - Khan Industries CEO for 4
+T11 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T11 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T12 P1: plays Mike Wazowski - Heroic Climber for 2
+T12 P1:   P1 takes revealed Nani - Stage Manager
+T12 P1:   P0 takes revealed Luisa Madrigal - Confident Climber
+T12 P1: plays Nani - Stage Manager for 3
+T12 P1:     P1 picks Aurora - Holding Court [look_take]
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T14 P1: inks Aurora - Holding Court
+T14 P1: plays Grandmother Willow - Ancient Advisor for 2
+T14 P1: plays Pocahontas - Guiding the Tribe for 1
+T14 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T15 P0: inks Junior Woodchuck Guidebook
+T15 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T15 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T15 P0: Shere Khan - Khan Industries CEO challenges Dale - Ready for His Shot: deals 4, takes 4
+T15 P0: Shere Khan - Khan Industries CEO is banished
+T15 P0: Dale - Ready for His Shot is banished
+T15 P0: Luisa Madrigal - Confident Climber challenges Pocahontas - Peacekeeper: deals 6, takes 3
+T15 P0: Pocahontas - Peacekeeper is banished
+T15 P0: Cheshire Cat - Inexplicable challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T15 P0: Pocahontas - Guiding the Tribe is banished
+T15 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T15 P0: Mike Wazowski - Heroic Climber is banished
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Aurora - Holding Court: deals 3, takes 1
+T15 P0: Aurora - Holding Court is banished
+T16 P1: inks Ursula - Deceiver
+T16 P1: plays Pocahontas - Peacekeeper for 5
+T16 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T16 P1: plays Mike Wazowski - Heroic Climber for 2
+T16 P1:   P1 takes revealed Aladdin - Doing His Part
+T16 P1:   P0 takes revealed Jafar - Royal Vizier
+T17 P0: inks Jafar - Royal Vizier
+T17 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T17 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T17 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:     P0 picks Pocahontas - Peacekeeper (P1's) [debuff]
+T17 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T17 P0: Rafiki - Mystical Fighter challenges Pocahontas - Peacekeeper: deals 3, takes 3
+T17 P0: Rafiki - Mystical Fighter is banished
+T17 P0: Pocahontas - Peacekeeper is banished
+T17 P0: plays Demona - Imperious Spellcaster for 3
+T18 P1: inks Mickey Mouse - Expedition Leader
+T18 P1: plays Ursula - Deceiver for 2
+T18 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T18 P1: plays Aladdin - Doing His Part for 2
+T19 P0: plays Luisa Madrigal - Pushing Through for 1
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 2)
+T19 P0: plays Jafar - Royal Vizier for 2
+T19 P0: sings Can't Hold It Back Anymore with Luisa Madrigal - Confident Climber
+T19 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T19 P0:     P0 picks Nani - Stage Manager (P1's) [debuff]
+T20 P1: plays Pluto - Friendly Pooch for 1
+T21 P0: plays Cheshire Cat - Inexplicable for 3
+T21 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T21 P0: quests with Luisa Madrigal - Confident Climber (+1, now 6)
+T22 P1: plays Pocahontas - Guiding the Tribe for 2
+T22 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T23 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 8)
+T23 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 10)
+T23 P0: plays Pepita - Watchful Alebrije for 2
+T24 P1: plays Aurora - Holding Court for 1
+T24 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T24 P1:   P1 takes revealed Finnick - Tiny Terror
+T24 P1: plays Finnick - Tiny Terror for 1
+T24 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T24 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [bounce]
+T24 P1:   returns Benja - Guardian of the Dragon Gem to hand
+T25 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T25 P0: quests with Rafiki - Mystical Fighter (+1, now 13)
+T25 P0: quests with Pepita - Watchful Alebrije (+1, now 14)
+T25 P0: quests with Cheshire Cat - Inexplicable (+1, now 15)
+T25 P0: quests with Luisa Madrigal - Confident Climber (+1, now 16)
+T25 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T25 P0: quests with Demona - Imperious Spellcaster (+1, now 18)
+T25 P0: quests with Luisa Madrigal - Pushing Through (+1, now 19)
+T25 P0: quests with Jafar - Royal Vizier (+1, now 20)
+T25 P0: GAME OVER: P0 wins

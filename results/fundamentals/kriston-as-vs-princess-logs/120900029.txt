@@ -1,0 +1,139 @@
+T0 P1: P1 mulligans 4
+T0 P0: P0 mulligans 1
+T1 P1: inks Aurora - Holding Court
+T1 P1: plays Pluto - Friendly Pooch for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Pluto - Friendly Pooch 5.6
+T2 P0: inks Mrs. Incredible - Super Stretchy
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Lionheart - Incumbent Mayor
+T3 P1: plays Mike Wazowski - Heroic Climber for 2
+T3 P1:   P1 takes revealed Ursula - Deceiver
+T3 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T3 P1: Pluto - Friendly Pooch: GOOD DOG
+T3 P1: plays Mickey Mouse - Best in Town for 0
+T4 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 4), initiative them (-0.62), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6, Mike Wazowski - Heroic Climber 5.7
+T4 P0: inks Toulouse - Rough and Tumble
+T4 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T4 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T4 P0: Pluto - Friendly Pooch is banished
+T4 P0: plays Pepita - Watchful Alebrije for 2
+T5 P1: inks Nani - Stage Manager
+T5 P1: plays Grandmother Willow - Ancient Advisor for 2
+T5 P1: plays Ursula - Deceiver for 1
+T5 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T5 P1:     P1 picks Can't Hold It Back Anymore (P0's) [discard_from_opponent]
+T5 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T5 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T5 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T5 P1: quests with Mickey Mouse - Best in Town (+2, now 3)
+T6 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 5), initiative them (-0.38), posture flip, safe questers 2/2, top threats: Mickey Mouse - Best in Town 8.6, Ursula - Deceiver 4.9
+T6 P0: inks Pepita - Watchful Alebrije
+T6 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T6 P0: Mickey Mouse - Best in Town is banished
+T6 P0: plays Demona - Imperious Spellcaster for 3
+T6 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P0: Rafiki - Mystical Fighter challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T6 P0:     P0 picks Jafar - Royal Vizier [discard_own]
+T6 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T6 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T6 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T6 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T6 P0: Mike Wazowski - Heroic Climber is banished
+T7 P1: inks Mickey Mouse - Expedition Leader
+T7 P1: plays Pluto - Friendly Pooch for 0
+T7 P1: plays Mickey Mouse - Best in Town for 1
+T7 P1: plays Elinor - Renowned Diplomat for 4
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T8 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 6), initiative them (-0.23), posture defend, safe questers 0/3, top threats: Mickey Mouse - Best in Town 6.6, Elinor - Renowned Diplomat 4.3
+T8 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P0: inks Toulouse - Rough and Tumble
+T8 P0: plays Luisa Madrigal - Pushing Through for 1
+T9 P1: plays Mickey Mouse - Best in Town for 0
+T9 P1: quests with Mickey Mouse - Best in Town (+2, now 5)
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T10 P0:   [principles] clocks me 4 / them 2 (rate 5 vs 8), initiative even (-0.09), posture defend, safe questers 1/5, top threats: Mickey Mouse - Best in Town 4.6, Mickey Mouse - Best in Town 4.6
+T10 P0: inks Luisa Madrigal - Confident Climber
+T10 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T10 P0: Mickey Mouse - Best in Town is banished
+T10 P0: plays Rafiki - Mystical Fighter for 1
+T10 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T10 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T10 P0: plays Toulouse - Rough and Tumble for 2
+T11 P1: plays Finnick - Tiny Terror for 0
+T11 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T11 P1:     P1 picks Pepita - Watchful Alebrije (P0's) [bounce]
+T11 P1:   returns Pepita - Watchful Alebrije to hand
+T11 P1: quests with Mickey Mouse - Best in Town (+2, now 7)
+T11 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P0:   [principles] clocks me 3 / them 2 (rate 6 vs 7), initiative even (-0.02), posture defend, safe questers 1/6, top threats: Mickey Mouse - Best in Town 4.6, Elinor - Renowned Diplomat 3.3
+T12 P0: inks Pepita - Watchful Alebrije
+T12 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T12 P0: Mickey Mouse - Best in Town is banished
+T12 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T12 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T12 P0: Grandmother Willow - Ancient Advisor is banished
+T12 P0: Dumbo - Ninth Wonder of the Universe challenges Ursula - Deceiver: deals 3, takes 1
+T12 P0: Ursula - Deceiver is banished
+T12 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T12 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T12 P0: Pluto - Friendly Pooch is banished
+T12 P0: Luisa Madrigal - Pushing Through challenges Finnick - Tiny Terror: deals 2, takes 1
+T12 P0: Finnick - Tiny Terror is banished
+T12 P0: quests with Toulouse - Rough and Tumble (+1, now 2)
+T13 P1: inks Thomas - Wide-Eyed Recruit
+T13 P1: plays Grandmother Willow - Ancient Advisor for 2
+T13 P1: plays Mickey Mouse - Amber Champion for 3
+T13 P1: plays Pocahontas - Guiding the Tribe for 2
+T13 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T13 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P0:   [principles] clocks me 3 / them 3 (rate 8 vs 4), initiative me (+0.16), posture race, safe questers 2/7, top threats: Elinor - Renowned Diplomat 4.3, Mickey Mouse - Amber Champion 4.2
+T14 P0: plays Hades - Looking for a Deal for 5
+T14 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T14 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T14 P0: inks Benja - Guardian of the Dragon Gem
+T14 P0: plays Shere Khan - Khan Industries CEO for 4
+T14 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T14 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T14 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T14 P0: Mickey Mouse - Amber Champion is banished
+T14 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P0: sings Can't Hold It Back Anymore with Dumbo - Ninth Wonder of the Universe
+T14 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T14 P0:     P0 picks Pocahontas - Guiding the Tribe (P1's) [debuff]
+T14 P0: Pocahontas - Guiding the Tribe is banished
+T14 P0: quests with Rafiki - Mystical Fighter (+1, now 3)
+T14 P0: quests with Luisa Madrigal - Pushing Through (+1, now 4)
+T14 P0: quests with Rafiki - Mystical Fighter (+1, now 5)
+T14 P0: quests with Toulouse - Rough and Tumble (+1, now 6)
+T15 P1: plays Pocahontas - Guiding the Tribe for 1
+T15 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T16 P0:   [principles] clocks me 2 / them 5 (rate 10 vs 2), initiative me (+0.66), posture race, safe questers 5/9, top threats: Pocahontas - Guiding the Tribe 3.0, Grandmother Willow - Ancient Advisor 2.9
+T16 P0: plays Shere Khan - Khan Industries CEO for 4
+T16 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T16 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T16 P0: Demona - Scourge of the Wyvern Clan challenges Pocahontas - Guiding the Tribe: deals 5, takes 2
+T16 P0: Pocahontas - Guiding the Tribe is banished
+T16 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P0: quests with Demona - Imperious Spellcaster (+1, now 7)
+T16 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P0: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T16 P0: quests with Hades - Looking for a Deal (+1, now 10)
+T16 P0: quests with Rafiki - Mystical Fighter (+1, now 11)
+T16 P0: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T16 P0: quests with Rafiki - Mystical Fighter (+1, now 13)
+T16 P0: quests with Toulouse - Rough and Tumble (+1, now 14)
+T17 P1: plays Ursula - Deceiver for 1
+T17 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T17 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 8)
+T18 P0:   [principles] clocks me 1 / them 5 (rate 11 vs 2), initiative me (+0.70), posture race, safe questers 10/10, top threats: Ursula - Deceiver 1.8, Grandmother Willow - Ancient Advisor 1.8
+T18 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 16)
+T18 P0: quests with Rafiki - Mystical Fighter (+1, now 17)
+T18 P0: quests with Demona - Imperious Spellcaster (+1, now 18)
+T18 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 19)
+T18 P0: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T18 P0: GAME OVER: P0 wins

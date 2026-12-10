@@ -1,0 +1,103 @@
+T0 P0: P0 mulligans 2
+T0 P1: P1 mulligans 5
+T1 P0: inks Luisa Madrigal - Confident Climber
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Ursula - Deceiver
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T4 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T5 P0: inks Toulouse - Rough and Tumble
+T5 P0: plays Cheshire Cat - Inexplicable for 3
+T6 P1: inks Aurora - Holding Court
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Ursula - Deceiver for 1
+T6 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T7 P0: inks Benja - Guardian of the Dragon Gem
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Cheshire Cat - Inexplicable [buff]
+T7 P0: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T7 P0: Grandmother Willow - Ancient Advisor is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: plays Rafiki - Mystical Fighter for 1
+T8 P1: inks Dale - Ready for His Shot
+T8 P1: plays Mickey Mouse - Expedition Leader for 4
+T9 P0: plays Shere Khan - Khan Industries CEO for 4
+T9 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T9 P0: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T9 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [damage]
+T9 P0: Mickey Mouse - Expedition Leader is banished
+T9 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: inks Mickey Mouse - Expedition Leader
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Shere Khan - Khan Industries CEO challenges Aurora - Holding Court: deals 4, takes 1
+T11 P0: Aurora - Holding Court is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T11 P0: Shere Khan - Khan Industries CEO is banished
+T11 P0: Elinor - Renowned Diplomat is banished
+T11 P0: Pepita - Watchful Alebrije challenges Ursula - Deceiver: deals 4, takes 1
+T11 P0: Ursula - Deceiver is banished
+T11 P0: quests with Cheshire Cat - Inexplicable (+1, now 1)
+T11 P0: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T11 P0: quests with Rafiki - Mystical Fighter (+1, now 3)
+T12 P1: plays Nani - Stage Manager for 3
+T12 P1:     P1 picks Aladdin - Doing His Part [look_take]
+T12 P1: inks Aladdin - Doing His Part
+T12 P1: plays Aurora - Holding Court for 1
+T12 P1: plays Aladdin - Doing His Part for 2
+T13 P0: inks Demona - Imperious Spellcaster
+T13 P0: plays Can't Hold It Back Anymore for 4
+T13 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T13 P0:     P0 picks Nani - Stage Manager (P1's) [debuff]
+T13 P0: Nani - Stage Manager is banished
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 4)
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 5)
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Aladdin - Doing His Part (P1's) [debuff]
+T13 P0: Demona - Scourge of the Wyvern Clan challenges Aladdin - Doing His Part: deals 5, takes 3
+T13 P0: Aladdin - Doing His Part is banished
+T13 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P0: quests with Cheshire Cat - Inexplicable (+1, now 6)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 8)
+T14 P1: inks Lionheart - Incumbent Mayor
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: plays Shere Khan - Khan Industries CEO for 4
+T15 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Aurora - Holding Court: deals 5, takes 1
+T15 P0: Aurora - Holding Court is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 10)
+T15 P0: quests with Rafiki - Mystical Fighter (+1, now 11)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T15 P0: quests with Pepita - Watchful Alebrije (+1, now 13)
+T15 P0: quests with Cheshire Cat - Inexplicable (+1, now 14)
+T16 P1: plays Pluto - Friendly Pooch for 1
+T16 P1: Elinor - Renowned Diplomat challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T16 P1: Pepita - Watchful Alebrije is banished
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 16)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 17)
+T17 P0: quests with Cheshire Cat - Inexplicable (+1, now 18)
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 19)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 20)
+T17 P0: GAME OVER: P0 wins

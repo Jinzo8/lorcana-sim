@@ -1,0 +1,50 @@
+T0 P1: P1 mulligans 2
+T0 P0: P0 mulligans 1
+T1 P1: inks Dale - Ready for His Shot
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0: inks Junior Woodchuck Guidebook
+T3 P1: inks Nani - Stage Manager
+T3 P1: plays Grandmother Willow - Ancient Advisor for 2
+T3 P1: plays Aurora - Holding Court for 0
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0: inks Mrs. Incredible - Super Stretchy
+T4 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T4 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T4 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [debuff]
+T5 P1: inks Nani - Stage Manager
+T5 P1: quests with Aurora - Holding Court (+1, now 3)
+T5 P1:   Aurora - Holding Court: ROYAL WELCOME
+T5 P1: plays Dale - Ready for His Shot for 3
+T5 P1: quests with Mickey Mouse - Best in Town (+2, now 5)
+T5 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T6 P0: inks Junior Woodchuck Guidebook
+T6 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T6 P0: Peter Pan's Shadow - Elusive Prankster challenges Grandmother Willow - Ancient Advisor: deals 2, takes 2
+T6 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T6 P0: Grandmother Willow - Ancient Advisor is banished
+T7 P1: plays Elinor - Renowned Diplomat for 4
+T7 P1: inks Aurora - Holding Court
+T7 P1: quests with Mickey Mouse - Best in Town (+2, now 8)
+T7 P1: quests with Aurora - Holding Court (+1, now 9)
+T7 P1:   Aurora - Holding Court: ROYAL WELCOME
+T7 P1: quests with Dale - Ready for His Shot (+2, now 11)
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T8 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P0: inks Jafar - Royal Vizier
+T8 P0: plays Luisa Madrigal - Pushing Through for 1
+T8 P0: sings Can't Hold It Back Anymore with Dumbo - Ninth Wonder of the Universe
+T8 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T8 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T9 P1: plays Elinor - Renowned Diplomat for 4
+T9 P1: inks Ursula - Deceiver
+T9 P1: quests with Mickey Mouse - Best in Town (+2, now 14)
+T9 P1: quests with Elinor - Renowned Diplomat (+1, now 15)
+T9 P1: quests with Aurora - Holding Court (+1, now 16)
+T9 P1:   Aurora - Holding Court: ROYAL WELCOME
+T9 P1: quests with Dale - Ready for His Shot (+2, now 18)
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T9 P1: GAME OVER: P1 wins

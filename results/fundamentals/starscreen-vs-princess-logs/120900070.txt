@@ -1,0 +1,161 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 0
+T1 P0: inks Mrs. Incredible - Super Stretchy
+T2 P1: inks Thomas - Wide-Eyed Recruit
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0: inks Luisa Madrigal - Confident Climber
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Thomas - Wide-Eyed Recruit
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Ursula - Deceiver
+T4 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T6 P1: inks Ursula - Deceiver
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Ursula - Deceiver for 1
+T6 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T6 P1:     P1 picks Strength of a Raging Fire (P0's) [discard_from_opponent]
+T7 P0: inks Toulouse - Rough and Tumble
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T7 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T7 P0: Mike Wazowski - Heroic Climber is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: inks Mickey Mouse - Expedition Leader
+T8 P1: plays Elinor - Renowned Diplomat for 3
+T8 P1: plays Thomas - Wide-Eyed Recruit for 1
+T8 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P0: inks Dumbo - Ninth Wonder of the Universe
+T9 P0: plays Shere Khan - Khan Industries CEO for 4
+T9 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T9 P0: Shere Khan - Khan Industries CEO challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T9 P0: Thomas - Wide-Eyed Recruit is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T10 P1: plays Nani - Stage Manager for 2
+T10 P1:     P1 picks Pocahontas - Guiding the Tribe [look_take]
+T10 P1: inks Pocahontas - Guiding the Tribe
+T10 P1: plays Pluto - Friendly Pooch for 1
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T11 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T11 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T11 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T11 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T11 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T11 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T12 P1: plays Pluto - Friendly Pooch for 0
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0: inks Benja - Guardian of the Dragon Gem
+T13 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T13 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T13 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T13 P0: plays Toulouse - Rough and Tumble for 2
+T13 P0: plays Rafiki - Mystical Fighter for 1
+T14 P1: plays Finnick - Tiny Terror for 0
+T14 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T14 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T14 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T14 P1: Elinor - Renowned Diplomat challenges Jafar - Royal Vizier: deals 3, takes 3
+T14 P1: Jafar - Royal Vizier is banished
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: inks Luisa Madrigal - Confident Climber
+T15 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T15 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T15 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T15 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P0: plays Jafar - Royal Vizier for 2
+T15 P0: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T15 P0: Shere Khan - Khan Industries CEO is banished
+T15 P0: Elinor - Renowned Diplomat is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T15 P0: Rafiki - Mystical Fighter challenges Elinor - Renowned Diplomat: deals 3, takes 3
+T15 P0: Rafiki - Mystical Fighter is banished
+T15 P0: Elinor - Renowned Diplomat is banished
+T17 P0: inks Dumbo - Ninth Wonder of the Universe
+T17 P0: plays Shere Khan - Khan Industries CEO for 4
+T17 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T17 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T17 P0: Demona - Imperious Spellcaster challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T17 P0: Grandmother Willow - Ancient Advisor is banished
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T17 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T17 P0: Shere Khan - Khan Industries CEO challenges Pluto - Friendly Pooch: deals 4, takes 0
+T17 P0: Pluto - Friendly Pooch is banished
+T17 P0:     P0 picks Can't Hold It Back Anymore [discard_own]
+T17 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T17 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T17 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T17 P0: Demona - Scourge of the Wyvern Clan challenges Nani - Stage Manager: deals 5, takes 3
+T17 P0: Nani - Stage Manager is banished
+T17 P0: Peter Pan's Shadow - Elusive Prankster challenges Aurora - Holding Court: deals 2, takes 1
+T17 P0: Aurora - Holding Court is banished
+T17 P0: Jafar - Royal Vizier challenges Ursula - Deceiver: deals 3, takes 1
+T17 P0: Ursula - Deceiver is banished
+T17 P0: Dumbo - Ninth Wonder of the Universe challenges Pluto - Friendly Pooch: deals 3, takes 0
+T17 P0: Pluto - Friendly Pooch is banished
+T17 P0: quests with Toulouse - Rough and Tumble (+1, now 7)
+T18 P1: inks Pocahontas - Guiding the Tribe
+T18 P1: plays Finnick - Tiny Terror for 1
+T18 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T18 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T18 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T18 P1: plays Grandmother Willow - Ancient Advisor for 2
+T18 P1: plays Mickey Mouse - Best in Town for 0
+T19 P0: plays Can't Hold It Back Anymore for 4
+T19 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T19 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T19 P0: Mickey Mouse - Best in Town is banished
+T19 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T19 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T19 P0:     P0 picks Grandmother Willow - Ancient Advisor (P1's) [debuff]
+T19 P0: quests with Shere Khan - Khan Industries CEO (+1, now 8)
+T19 P0: plays Pepita - Watchful Alebrije for 2
+T19 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T19 P0: Grandmother Willow - Ancient Advisor is banished
+T19 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T19 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T19 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T19 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T19 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T20 P1: plays Elinor - Renowned Diplomat for 4
+T20 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T21 P0: inks Strength of a Raging Fire
+T21 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T21 P0: quests with Demona - Imperious Spellcaster (+1, now 12)
+T21 P0: quests with Shere Khan - Khan Industries CEO (+1, now 13)
+T21 P0: plays Rafiki - Mystical Fighter for 1
+T21 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T21 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T21 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T21 P0: quests with Shere Khan - Khan Industries CEO (+1, now 15)
+T21 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 16)
+T21 P0: quests with Jafar - Royal Vizier (+1, now 17)
+T22 P1: plays Dale - Ready for His Shot for 4
+T22 P1: quests with Finnick - Tiny Terror (+1, now 1)
+T22 P1: quests with Finnick - Tiny Terror (+1, now 2)
+T22 P1: Elinor - Renowned Diplomat challenges Jafar - Royal Vizier: deals 4, takes 3
+T22 P1: Jafar - Royal Vizier is banished
+T22 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T22 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T23 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 19)
+T23 P0: quests with Demona - Imperious Spellcaster (+1, now 20)
+T23 P0: GAME OVER: P0 wins

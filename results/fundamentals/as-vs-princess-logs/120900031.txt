@@ -1,0 +1,97 @@
+T0 P1: P1 mulligans 3
+T0 P0: P0 mulligans 0
+T1 P1: inks Lionheart - Incumbent Mayor
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0: inks Jafar - Royal Vizier
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Ursula - Deceiver
+T3 P1: plays Pocahontas - Guiding the Tribe for 2
+T3 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P1:     P1 picks Aurora - Holding Court [play_free]
+T3 P1:   P1 plays Aurora - Holding Court for free
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0: inks Cheshire Cat - Inexplicable
+T4 P0: plays Demona - Imperious Spellcaster for 3
+T4 P0:     P0 picks Jafar - Royal Vizier [discard_own]
+T4 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T4 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T4 P0: Mickey Mouse - Best in Town is banished
+T5 P1: inks Nani - Stage Manager
+T5 P1: plays Pocahontas - Guiding the Tribe for 2
+T5 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P1:     P1 picks Pluto - Friendly Pooch [play_free]
+T5 P1:   P1 plays Pluto - Friendly Pooch for free
+T5 P1: plays Aladdin - Doing His Part for 2
+T6 P0: inks Junior Woodchuck Guidebook
+T6 P0: plays Benja - Guardian of the Dragon Gem for 3
+T6 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T7 P1: plays Pluto - Friendly Pooch for 1
+T8 P0: inks Cheshire Cat - Inexplicable
+T8 P0: plays Angel - Experiment 624 for 4
+T8 P0:     P0 picks Jafar - Royal Vizier [discard_own]
+T8 P0: Angel - Experiment 624: GOOD AIM, discards Jafar - Royal Vizier
+T8 P0:     P0 picks Aladdin - Doing His Part (P1's) [damage]
+T8 P0: Aladdin - Doing His Part is banished
+T9 P1: inks Nani - Stage Manager
+T10 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T10 P0:     P0 picks Hades - Looking for a Deal [discard_own]
+T10 P0: Angel - Experiment 624: GOOD AIM, discards Hades - Looking for a Deal
+T10 P0:     P0 picks Aurora - Holding Court (P1's) [damage]
+T10 P0: Aurora - Holding Court is banished
+T11 P1: plays Elinor - Renowned Diplomat for 4
+T11 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T12 P0:     P0 picks Demona - Scourge of the Wyvern Clan [discard_own]
+T12 P0: Angel - Experiment 624: GOOD AIM, discards Demona - Scourge of the Wyvern Clan
+T12 P0:     P0 picks Pluto - Friendly Pooch (P1's) [damage]
+T12 P0: Pluto - Friendly Pooch is banished
+T12 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T12 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T12 P0: plays Strength of a Raging Fire for 3
+T12 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T12 P0: Elinor - Renowned Diplomat is banished
+T12 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 3)
+T12 P0: quests with Demona - Imperious Spellcaster (+1, now 4)
+T13 P1: plays Mickey Mouse - Best in Town for 1
+T14 P0: plays Pepita - Watchful Alebrije for 2
+T14 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 6)
+T14 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T14 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [discard_own]
+T14 P0: Angel - Experiment 624: GOOD AIM, discards Peter Pan's Shadow - Elusive Prankster
+T14 P0:     P0 picks Pluto - Friendly Pooch (P1's) [damage]
+T14 P0: Pluto - Friendly Pooch is banished
+T14 P0: quests with Demona - Imperious Spellcaster (+1, now 8)
+T15 P1: plays Mickey Mouse - Amber Champion for 4
+T15 P1: quests with Mickey Mouse - Best in Town (+2, now 4)
+T16 P0: inks Luisa Madrigal - Confident Climber
+T16 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T16 P0: Pepita - Watchful Alebrije challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T16 P0: Mickey Mouse - Best in Town is banished
+T16 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T16 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 11)
+T16 P0: quests with Angel - Experiment 624 (+1, now 12)
+T16 P0: quests with Rafiki - Mystical Fighter (+1, now 13)
+T17 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T17 P1: Rafiki - Mystical Fighter is banished
+T17 P1: plays Aurora - Holding Court for 1
+T18 P0: plays Shere Khan - Khan Industries CEO for 4
+T18 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T18 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T18 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 15)
+T18 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P0: sings Strength of a Raging Fire with Demona - Imperious Spellcaster
+T18 P0:     P0 picks Mickey Mouse - Amber Champion (P1's) [damage]
+T18 P0: Mickey Mouse - Amber Champion is banished
+T18 P0: quests with Angel - Experiment 624 (+1, now 17)
+T18 P0: quests with Pepita - Watchful Alebrije (+1, now 18)
+T19 P1: plays Mickey Mouse - Amber Champion for 4
+T19 P1: quests with Pocahontas - Guiding the Tribe (+1, now 5)
+T19 P1: quests with Aurora - Holding Court (+1, now 6)
+T19 P1:   Aurora - Holding Court: ROYAL WELCOME
+T19 P1: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T20 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 20)
+T20 P0: GAME OVER: P0 wins

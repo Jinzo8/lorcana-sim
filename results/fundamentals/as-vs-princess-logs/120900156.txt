@@ -1,0 +1,98 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 1
+T1 P0: inks Junior Woodchuck Guidebook
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Rafiki - Mystical Fighter
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Pocahontas - Guiding the Tribe
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Finnick - Tiny Terror
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T5 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T5 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T6 P1: inks Mickey Mouse - Expedition Leader
+T6 P1: plays Mickey Mouse - Best in Town for 1
+T6 P1: plays Thomas - Wide-Eyed Recruit for 1
+T6 P1: plays Thomas - Wide-Eyed Recruit for 1
+T6 P1: plays Finnick - Tiny Terror for 1
+T7 P0: inks Junior Woodchuck Guidebook
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T7 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: plays Luisa Madrigal - Pushing Through for 1
+T8 P1: inks Aurora - Holding Court
+T8 P1: plays Pluto - Friendly Pooch for 1
+T8 P1: plays Pluto - Friendly Pooch for 1
+T9 P0: plays Shere Khan - Khan Industries CEO for 4
+T9 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T9 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Benja - Guardian of the Dragon Gem for 3
+T9 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T10 P1: plays Mickey Mouse - Expedition Leader for 4
+T11 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: plays Strength of a Raging Fire for 3
+T11 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [damage]
+T11 P0: Mickey Mouse - Expedition Leader is banished
+T11 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T12 P1: plays Grandmother Willow - Ancient Advisor for 2
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 3)
+T13 P0: quests with Demona - Imperious Spellcaster (+1, now 4)
+T13 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 6)
+T13 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T13 P0:     P0 picks Jafar - Royal Vizier [exert_own]
+T13 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 9)
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 10)
+T14 P1: Pluto - Friendly Pooch: GOOD DOG
+T14 P1: plays Lionheart - Incumbent Mayor for 4
+T14 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T14 P1:     P1 picks Grandmother Willow - Ancient Advisor [buff]
+T14 P1:     P1 picks Thomas - Wide-Eyed Recruit [buff]
+T14 P1: quests with Grandmother Willow - Ancient Advisor (+2, now 5)
+T14 P1: quests with Finnick - Tiny Terror (+1, now 6)
+T14 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 7)
+T14 P1: quests with Thomas - Wide-Eyed Recruit (+2, now 9)
+T15 P0: inks Demona - Scourge of the Wyvern Clan
+T15 P0: quests with Demona - Imperious Spellcaster (+1, now 11)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 12)
+T15 P0: Shere Khan - Khan Industries CEO challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T15 P0: Shere Khan - Khan Industries CEO is banished
+T15 P0: Jafar - Royal Vizier challenges Lionheart - Incumbent Mayor: deals 3, takes 4
+T15 P0: Jafar - Royal Vizier is banished
+T15 P0: Lionheart - Incumbent Mayor is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: Dumbo - Ninth Wonder of the Universe challenges Pluto - Friendly Pooch: deals 3, takes 0
+T15 P0: Pluto - Friendly Pooch is banished
+T15 P0: Luisa Madrigal - Pushing Through challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0: Luisa Madrigal - Pushing Through challenges Finnick - Tiny Terror: deals 2, takes 1
+T15 P0: Finnick - Tiny Terror is banished
+T15 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 14)
+T16 P1: plays Pocahontas - Guiding the Tribe for 2
+T16 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T16 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 10)
+T16 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 11)
+T17 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 16)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 17)
+T17 P0: quests with Demona - Imperious Spellcaster (+1, now 18)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 19)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T17 P0: GAME OVER: P0 wins

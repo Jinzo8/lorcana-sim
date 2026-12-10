@@ -1,0 +1,95 @@
+T0 P1: P1 mulligans 1
+T0 P0: P0 mulligans 1
+T1 P1: inks Dale - Ready for His Shot
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0: inks Angel - Experiment 624
+T2 P0: plays Rafiki - Mystical Fighter for 1
+T3 P1: inks Finnick - Tiny Terror
+T3 P1: plays Mike Wazowski - Heroic Climber for 2
+T3 P1:   P1 takes revealed Nani - Stage Manager
+T3 P1:   P0 takes revealed Hades - Looking for a Deal
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0: inks Pepita - Watchful Alebrije
+T4 P0: plays Demona - Imperious Spellcaster for 3
+T4 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T4 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Best in Town: deals 3, takes 0
+T4 P0:     P0 picks Hades - Looking for a Deal [discard_own]
+T4 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T4 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T4 P0: Mickey Mouse - Best in Town is banished
+T5 P1: inks Nani - Stage Manager
+T5 P1: plays Pluto - Friendly Pooch for 1
+T5 P1: plays Aurora - Holding Court for 1
+T5 P1: plays Mike Wazowski - Heroic Climber for 2
+T5 P1:   P1 takes revealed Thomas - Wide-Eyed Recruit
+T5 P1:   P0 takes revealed Benja - Guardian of the Dragon Gem
+T5 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T5 P1:   P1 takes revealed Aladdin - Doing His Part
+T6 P0: inks Pepita - Watchful Alebrije
+T6 P0: plays Benja - Guardian of the Dragon Gem for 3
+T6 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T6 P0: Rafiki - Mystical Fighter challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T7 P1: inks Thomas - Wide-Eyed Recruit
+T7 P1: plays Mickey Mouse - Best in Town for 1
+T7 P1: quests with Aurora - Holding Court (+1, now 4)
+T7 P1:   Aurora - Holding Court: ROYAL WELCOME
+T7 P1: plays Aladdin - Doing His Part for 2
+T7 P1: plays Thomas - Wide-Eyed Recruit for 1
+T7 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T7 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T7 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T7 P1: quests with Mike Wazowski - Heroic Climber (+1, now 6)
+T7 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T7 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T7 P1: quests with Pluto - Friendly Pooch (+1, now 7)
+T8 P0: inks Strength of a Raging Fire
+T8 P0: plays Benja - Guardian of the Dragon Gem for 3
+T8 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T8 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [discard_own]
+T8 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T9 P1: inks Lionheart - Incumbent Mayor
+T9 P1: plays Grandmother Willow - Ancient Advisor for 2
+T9 P1: quests with Aurora - Holding Court (+1, now 8)
+T9 P1:   Aurora - Holding Court: ROYAL WELCOME
+T9 P1: plays Pocahontas - Guiding the Tribe for 0
+T9 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T9 P1: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T9 P1:   P1 takes revealed Grandmother Willow - Ancient Advisor
+T9 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T9 P1: quests with Mickey Mouse - Best in Town (+2, now 11)
+T9 P1: plays Grandmother Willow - Ancient Advisor for 2
+T9 P1: quests with Mike Wazowski - Heroic Climber (+1, now 12)
+T9 P1:   P1 takes revealed Pocahontas - Peacekeeper
+T9 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T9 P1: quests with Pluto - Friendly Pooch (+1, now 13)
+T9 P1: quests with Aladdin - Doing His Part (+1, now 14)
+T9 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 15)
+T10 P0: plays Hades - Looking for a Deal for 5
+T10 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T10 P0:   P1 puts Mickey Mouse - Best in Town on the bottom of their deck
+T10 P0: inks Pepita - Watchful Alebrije
+T10 P0: plays Rafiki - Mystical Fighter for 1
+T10 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T10 P0: Rafiki - Mystical Fighter challenges Aladdin - Doing His Part: deals 3, takes 3
+T10 P0: Rafiki - Mystical Fighter is banished
+T10 P0: Aladdin - Doing His Part is banished
+T10 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T10 P0: Benja - Guardian of the Dragon Gem challenges Pluto - Friendly Pooch: deals 2, takes 0
+T10 P0: Pluto - Friendly Pooch is banished
+T11 P1: quests with Mike Wazowski - Heroic Climber (+1, now 16)
+T11 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T11 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T11 P1: quests with Aurora - Holding Court (+1, now 17)
+T11 P1:   Aurora - Holding Court: ROYAL WELCOME
+T11 P1: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T11 P1:   P1 takes revealed Mickey Mouse - Amber Champion
+T11 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T11 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 19)
+T11 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 20)
+T11 P1: GAME OVER: P1 wins

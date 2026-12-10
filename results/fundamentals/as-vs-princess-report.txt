@@ -1,0 +1,32 @@
+200 games, player 0 won 96 (48.0%)
+
+Lore after each player's own turn N (average), split by whether player 0 won
+| Own turn | P0 lore (P0 won) | P1 lore (P0 won) | P0 lore (P0 lost) | P1 lore (P0 lost) |
+| --- | --- | --- | --- | --- |
+| 1 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 2 | 0.0 | 1.2 | 0.0 | 1.0 |
+| 3 | 0.1 | 2.2 | 0.0 | 2.8 |
+| 4 | 0.3 | 3.4 | 0.1 | 5.3 |
+| 5 | 0.9 | 4.6 | 0.4 | 8.2 |
+| 6 | 2.0 | 5.8 | 0.8 | 11.8 |
+| 7 | 4.0 | 6.6 | 2.2 | 13.8 |
+| 8 | 7.2 | 7.6 | 3.2 | 15.4 |
+| 9 | 11.6 | 8.7 | 3.3 | 15.0 |
+| 10 | 14.9 | 9.6 | 5.3 | 16.1 |
+
+P0: first quest on own turn 6.3 on average (never quested in 33 games); lore after own turn 3: 0.1
+    quests 1858, challenges 1853, quest share 0.50; plays 2184
+    challenge outcomes: clean kill 1378 (74%), trade 296 (16%), no kill 122 (7%), lost attacker 57 (3%)
+    most lore from: Demona/Scourge of the Wyvern Clan 308, Benja/Guardian of the Dragon Gem 240, Peter Pan's Shadow/Elusive Prankster 221, Hades/Looking for a Deal 180, Luisa Madrigal/Pushing Through 168, Toulouse/Rough and Tumble 146
+    most banished (opponent's cards): Mickey Mouse/Best in Town 243, Mike Wazowski/Heroic Climber 219, Grandmother Willow/Ancient Advisor 210, Pluto/Friendly Pooch 207, Aurora/Holding Court 124, Pocahontas/Guiding the Tribe 106
+
+P1: first quest on own turn 3.0 on average (never quested in 1 games); lore after own turn 3: 2.5
+    quests 2250, challenges 381, quest share 0.86; plays 2788
+    challenge outcomes: clean kill 289 (76%), trade 81 (21%), lost attacker 7 (2%), no kill 4 (1%)
+    most lore from: Mickey Mouse/Best in Town 649, Mike Wazowski/Heroic Climber 352, Grandmother Willow/Ancient Advisor 270, Pluto/Friendly Pooch 229, Aurora/Holding Court 220, Thomas/Wide-Eyed Recruit 193
+    most banished (opponent's cards): Rafiki/Mystical Fighter 75, Luisa Madrigal/Pushing Through 53, Benja/Guardian of the Dragon Gem 44, Pepita/Watchful Alebrije 38, Jafar/Royal Vizier 29, Shere Khan/Khan Industries CEO 28
+
+Player 0 win rate by when player 0 first quested
+  turn 1-2: 2/4 (50%)
+  turn 3-4: 19/24 (79%)
+  turn 5+: 75/172 (44%)

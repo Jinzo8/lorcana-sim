@@ -1,0 +1,158 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0: inks Junior Woodchuck Guidebook
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Ursula - Deceiver
+T2 P1: plays Pluto - Friendly Pooch for 1
+T3 P0: inks Strength of a Raging Fire
+T3 P0: plays Toulouse - Rough and Tumble for 2
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Mickey Mouse - Best in Town [play_free]
+T4 P1:   P1 plays Mickey Mouse - Best in Town for free
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T6 P1: inks Ursula - Deceiver
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Pocahontas - Guiding the Tribe for 1
+T6 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T6 P1: quests with Pluto - Friendly Pooch (+1, now 1)
+T6 P1: quests with Mickey Mouse - Best in Town (+2, now 3)
+T6 P1: quests with Pocahontas - Guiding the Tribe (+1, now 4)
+T7 P0: inks Demona - Scourge of the Wyvern Clan
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T7 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T7 P0: Mickey Mouse - Best in Town is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: plays Jafar - Royal Vizier for 2
+T7 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T7 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T7 P0: Pluto - Friendly Pooch is banished
+T8 P1: inks Ursula - Deceiver
+T8 P1: plays Dale - Ready for His Shot for 3
+T8 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T8 P1: Rafiki - Mystical Fighter is banished
+T8 P1: plays Mike Wazowski - Heroic Climber for 2
+T8 P1:   P1 takes revealed Finnick - Tiny Terror
+T8 P1:   P0 takes revealed Demona - Imperious Spellcaster
+T8 P1: Pocahontas - Guiding the Tribe challenges Demona - Imperious Spellcaster: deals 3, takes 4
+T8 P1: Demona - Imperious Spellcaster is banished
+T8 P1: Pocahontas - Guiding the Tribe is banished
+T8 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T9 P0: sings Strength of a Raging Fire with Shere Khan - Khan Industries CEO
+T9 P0:     P0 picks Dale - Ready for His Shot (P1's) [damage]
+T9 P0: Dale - Ready for His Shot is banished
+T9 P0: Jafar - Royal Vizier challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T9 P0: Jafar - Royal Vizier is banished
+T9 P0: Pocahontas - Guiding the Tribe is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Demona - Imperious Spellcaster for 3
+T10 P1: inks Mickey Mouse - Amber Champion
+T10 P1: plays Finnick - Tiny Terror for 0
+T10 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T10 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [bounce]
+T10 P1:   returns Peter Pan's Shadow - Elusive Prankster to hand
+T11 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T11 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T11 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [debuff]
+T11 P0: Demona - Imperious Spellcaster challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: plays Ursula - Deceiver for 1
+T12 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T13 P0: plays Hades - Looking for a Deal for 5
+T13 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T13 P0:     P0 picks Ursula - Deceiver (P1's) [debuff]
+T13 P0:   P1 puts Ursula - Deceiver on the bottom of their deck
+T14 P1: plays Lionheart - Incumbent Mayor for 5
+T14 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T14 P1:     P1 picks Grandmother Willow - Ancient Advisor [buff]
+T14 P1:     P1 picks Finnick - Tiny Terror [buff]
+T14 P1: quests with Finnick - Tiny Terror (+2, now 6)
+T14 P1: quests with Grandmother Willow - Ancient Advisor (+2, now 8)
+T15 P0: Shere Khan - Khan Industries CEO challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T15 P0: Shere Khan - Khan Industries CEO is banished
+T15 P0: Demona - Imperious Spellcaster challenges Lionheart - Incumbent Mayor: deals 4, takes 4
+T15 P0: Demona - Imperious Spellcaster is banished
+T15 P0: Lionheart - Incumbent Mayor is banished
+T15 P0: Hades - Looking for a Deal challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T15 P0: Grandmother Willow - Ancient Advisor is banished
+T15 P0: Peter Pan's Shadow - Elusive Prankster challenges Finnick - Tiny Terror: deals 2, takes 1
+T15 P0: Finnick - Tiny Terror is banished
+T15 P0: plays Jafar - Royal Vizier for 2
+T15 P0: plays Luisa Madrigal - Pushing Through for 1
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 1)
+T16 P1: plays Nani - Stage Manager for 3
+T16 P1:     P1 picks Mickey Mouse - Best in Town [look_take]
+T16 P1: plays Mickey Mouse - Best in Town for 1
+T17 P0: plays Strength of a Raging Fire for 3
+T17 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [damage]
+T17 P0: Mickey Mouse - Best in Town is banished
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T17 P0: quests with Jafar - Royal Vizier (+1, now 3)
+T18 P1: plays Mike Wazowski - Heroic Climber for 2
+T18 P1:   P1 takes revealed Aurora - Holding Court
+T18 P1:   P0 takes revealed Sven - Leaping Reindeer
+T18 P1: plays Aurora - Holding Court for 1
+T19 P0: plays Sven - Leaping Reindeer for 4
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T20 P1: plays Mickey Mouse - Best in Town for 1
+T20 P1: quests with Mike Wazowski - Heroic Climber (+1, now 9)
+T20 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T20 P1:   P0 takes revealed Benja - Guardian of the Dragon Gem
+T20 P1: plays Pocahontas - Guiding the Tribe for 2
+T20 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T21 P0: inks Pepita - Watchful Alebrije
+T21 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T21 P0: Mike Wazowski - Heroic Climber is banished
+T21 P0: plays Benja - Guardian of the Dragon Gem for 3
+T21 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 5)
+T21 P0: sings Can't Hold It Back Anymore with Hades - Looking for a Deal
+T21 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T21 P0:     P0 picks Mickey Mouse - Best in Town (P1's) [debuff]
+T21 P0: Luisa Madrigal - Pushing Through challenges Mickey Mouse - Best in Town: deals 2, takes 0
+T21 P0: Mickey Mouse - Best in Town is banished
+T22 P1: plays Aladdin - Doing His Part for 2
+T23 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T23 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T23 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T23 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T23 P0: quests with Sven - Leaping Reindeer (+1, now 7)
+T23 P0: quests with Hades - Looking for a Deal (+1, now 8)
+T23 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 10)
+T24 P1: plays Mickey Mouse - Expedition Leader for 4
+T24 P1: Nani - Stage Manager challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T24 P1: Benja - Guardian of the Dragon Gem is banished
+T25 P0: plays Hades - Looking for a Deal for 5
+T25 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T25 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T25 P0:   P1 puts Mickey Mouse - Expedition Leader on the bottom of their deck
+T25 P0: Hades - Looking for a Deal challenges Nani - Stage Manager: deals 3, takes 3
+T25 P0: Nani - Stage Manager is banished
+T25 P0: quests with Sven - Leaping Reindeer (+1, now 11)
+T25 P0: quests with Jafar - Royal Vizier (+1, now 12)
+T25 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 13)
+T25 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 14)
+T25 P0: quests with Toulouse - Rough and Tumble (+1, now 15)
+T25 P0: quests with Luisa Madrigal - Pushing Through (+1, now 16)
+T26 P1: plays Pocahontas - Peacekeeper for 5
+T26 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T26 P1: Aladdin - Doing His Part challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T26 P1: Luisa Madrigal - Pushing Through is banished
+T26 P1: Pocahontas - Guiding the Tribe challenges Toulouse - Rough and Tumble: deals 2, takes 1
+T26 P1: Toulouse - Rough and Tumble is banished
+T26 P1: Aurora - Holding Court challenges Hades - Looking for a Deal: deals 1, takes 3
+T26 P1: Hades - Looking for a Deal is banished
+T26 P1: Aurora - Holding Court is banished
+T27 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T27 P0: quests with Jafar - Royal Vizier (+1, now 18)
+T27 P0: quests with Sven - Leaping Reindeer (+1, now 19)
+T27 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T27 P0: GAME OVER: P0 wins

@@ -1,0 +1,84 @@
+T0 P1: P1 mulligans 1
+T0 P0: P0 mulligans 1
+T1 P1: inks Nani - Stage Manager
+T1 P1: plays Mickey Mouse - Best in Town for 1
+T2 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Mickey Mouse - Best in Town 10.6
+T2 P0: inks Luisa Madrigal - Pushing Through
+T2 P0: plays Luisa Madrigal - Pushing Through for 1
+T3 P1: inks Pocahontas - Peacekeeper
+T3 P1: plays Grandmother Willow - Ancient Advisor for 2
+T3 P1: plays Aurora - Holding Court for 0
+T3 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T4 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.55), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 8.6, Grandmother Willow - Ancient Advisor 4.9
+T4 P0: inks Luisa Madrigal - Pushing Through
+T4 P0: plays Demona - Imperious Spellcaster for 3
+T4 P0:     P0 picks Dumbo - Ninth Wonder of the Universe [discard_own]
+T4 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T4 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T4 P0: Demona - Imperious Spellcaster challenges Mickey Mouse - Best in Town: deals 4, takes 0
+T4 P0: Mickey Mouse - Best in Town is banished
+T5 P1: inks Dale - Ready for His Shot
+T5 P1: plays Elinor - Renowned Diplomat for 3
+T5 P1: quests with Aurora - Holding Court (+1, now 3)
+T5 P1:   Aurora - Holding Court: ROYAL WELCOME
+T5 P1: plays Pocahontas - Guiding the Tribe for 1
+T5 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T5 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T6 P0:   [principles] clocks me 8 / them 4 (rate 2 vs 4), initiative them (-0.29), posture defend, safe questers 0/2, top threats: Elinor - Renowned Diplomat 5.4, Pocahontas - Guiding the Tribe 5.0
+T6 P0: inks Luisa Madrigal - Confident Climber
+T6 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T6 P0: Aurora - Holding Court is banished
+T7 P1: plays Nani - Stage Manager for 2
+T7 P1:     P1 picks Pocahontas - Guiding the Tribe [look_take]
+T7 P1: inks Pocahontas - Guiding the Tribe
+T7 P1: plays Mike Wazowski - Heroic Climber for 2
+T7 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T7 P1: Pocahontas - Guiding the Tribe challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T7 P1: Luisa Madrigal - Pushing Through is banished
+T7 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 4)
+T7 P1: quests with Elinor - Renowned Diplomat (+1, now 5)
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T8 P0:   [principles] clocks me 13 / them 3 (rate 1 vs 5), initiative them (-0.59), posture defend, safe questers 0/1, top threats: Elinor - Renowned Diplomat 4.3, Nani - Stage Manager 4.2
+T8 P0: plays Junior Woodchuck Guidebook for 2
+T8 P0: inks Dumbo - Ninth Wonder of the Universe
+T8 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T8 P0: Junior Woodchuck Guidebook is banished
+T8 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T8 P0:     P0 picks Pepita - Watchful Alebrije [discard_own]
+T8 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T8 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T9 P1: plays Grandmother Willow - Ancient Advisor for 1
+T9 P1: plays Pluto - Friendly Pooch for 0
+T9 P1: plays Mike Wazowski - Heroic Climber for 2
+T9 P1:   P1 takes revealed Mickey Mouse - Amber Champion
+T9 P1:   P0 takes revealed Sven - Leaping Reindeer
+T9 P1: inks Mickey Mouse - Amber Champion
+T9 P1: quests with Pocahontas - Guiding the Tribe (+1, now 7)
+T9 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T9 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T9 P1:   P0 takes revealed Benja - Guardian of the Dragon Gem
+T9 P1: plays Mickey Mouse - Best in Town for 1
+T9 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 9)
+T9 P1: quests with Nani - Stage Manager (+1, now 10)
+T9 P1: quests with Elinor - Renowned Diplomat (+1, now 11)
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T10 P0:   [principles] clocks me 13 / them 1 (rate 1 vs 10), initiative them (-0.74), posture defend, safe questers 0/1, top threats: Mickey Mouse - Best in Town 2.6, Elinor - Renowned Diplomat 2.3
+T10 P0: inks Pepita - Watchful Alebrije
+T10 P0: plays Hades - Looking for a Deal for 5
+T10 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T10 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T11 P1: quests with Mickey Mouse - Best in Town (+2, now 14)
+T11 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 15)
+T11 P1: quests with Pocahontas - Guiding the Tribe (+1, now 16)
+T11 P1: quests with Nani - Stage Manager (+1, now 17)
+T11 P1: quests with Mike Wazowski - Heroic Climber (+1, now 18)
+T11 P1:   P1 takes revealed Finnick - Tiny Terror
+T11 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T11 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 19)
+T11 P1: quests with Pluto - Friendly Pooch (+1, now 20)
+T11 P1: GAME OVER: P1 wins

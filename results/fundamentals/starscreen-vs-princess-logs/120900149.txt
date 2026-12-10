@@ -1,0 +1,91 @@
+T0 P1: P1 mulligans 5
+T0 P0: P0 mulligans 1
+T1 P1: inks Dale - Ready for His Shot
+T1 P1: plays Pluto - Friendly Pooch for 1
+T2 P0: inks Luisa Madrigal - Confident Climber
+T2 P0: plays Luisa Madrigal - Pushing Through for 1
+T3 P1: inks Mickey Mouse - Expedition Leader
+T3 P1: plays Pocahontas - Guiding the Tribe for 2
+T3 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T3 P1:     P1 picks Aurora - Holding Court [play_free]
+T3 P1:   P1 plays Aurora - Holding Court for free
+T4 P0: inks Junior Woodchuck Guidebook
+T4 P0: plays Toulouse - Rough and Tumble for 2
+T5 P1: inks Aladdin - Doing His Part
+T5 P1: quests with Aurora - Holding Court (+1, now 1)
+T5 P1:   Aurora - Holding Court: ROYAL WELCOME
+T5 P1: plays Pluto - Friendly Pooch for 1
+T5 P1: Pluto - Friendly Pooch: GOOD DOG
+T5 P1: plays Elinor - Renowned Diplomat for 2
+T5 P1: quests with Pocahontas - Guiding the Tribe (+1, now 2)
+T5 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T5 P1:     P1 picks Toulouse - Rough and Tumble (P0's) [debuff]
+T6 P0: inks Cheshire Cat - Inexplicable
+T6 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T7 P1: inks Ursula - Deceiver
+T7 P1: plays Grandmother Willow - Ancient Advisor for 2
+T7 P1: quests with Pluto - Friendly Pooch (+1, now 4)
+T7 P1: quests with Aurora - Holding Court (+1, now 5)
+T7 P1:   Aurora - Holding Court: ROYAL WELCOME
+T7 P1: plays Ursula - Deceiver for 1
+T7 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T7 P1: quests with Pocahontas - Guiding the Tribe (+1, now 6)
+T7 P1: quests with Pluto - Friendly Pooch (+1, now 7)
+T7 P1: quests with Elinor - Renowned Diplomat (+1, now 8)
+T7 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [debuff]
+T8 P0: inks Benja - Guardian of the Dragon Gem
+T8 P0: plays Shere Khan - Khan Industries CEO for 4
+T8 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T8 P0: Peter Pan's Shadow - Elusive Prankster challenges Pluto - Friendly Pooch: deals 2, takes 0
+T8 P0: Pluto - Friendly Pooch is banished
+T8 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T8 P0: Pluto - Friendly Pooch is banished
+T9 P1: quests with Aurora - Holding Court (+1, now 10)
+T9 P1:   Aurora - Holding Court: ROYAL WELCOME
+T9 P1: plays Mickey Mouse - Amber Champion for 3
+T9 P1: quests with Pocahontas - Guiding the Tribe (+1, now 11)
+T9 P1: quests with Ursula - Deceiver (+1, now 12)
+T9 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 13)
+T9 P1: quests with Elinor - Renowned Diplomat (+1, now 14)
+T9 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T9 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T10 P0: Luisa Madrigal - Pushing Through challenges Aurora - Holding Court: deals 2, takes 1
+T10 P0: Peter Pan's Shadow - Elusive Prankster challenges Aurora - Holding Court: deals 2, takes 1
+T10 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T10 P0: Aurora - Holding Court is banished
+T10 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P0: Shere Khan - Khan Industries CEO challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T10 P0: Shere Khan - Khan Industries CEO is banished
+T10 P0: Elinor - Renowned Diplomat is banished
+T10 P0: inks Dumbo - Ninth Wonder of the Universe
+T10 P0: plays Shere Khan - Khan Industries CEO for 4
+T10 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T10 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T10 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T10 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T10 P0:     P0 picks Mickey Mouse - Amber Champion (P1's) [debuff]
+T11 P1: inks Thomas - Wide-Eyed Recruit
+T11 P1: plays Mickey Mouse - Best in Town for 0
+T11 P1: plays Nani - Stage Manager for 3
+T11 P1:     P1 picks Mickey Mouse - Best in Town [look_take]
+T11 P1: plays Mickey Mouse - Best in Town for 1
+T11 P1: quests with Pocahontas - Guiding the Tribe (+1, now 16)
+T11 P1: quests with Ursula - Deceiver (+1, now 17)
+T11 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 18)
+T11 P1: quests with Mickey Mouse - Amber Champion (+1, now 19)
+T12 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T12 P0: Grandmother Willow - Ancient Advisor is banished
+T12 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P0: Peter Pan's Shadow - Elusive Prankster challenges Ursula - Deceiver: deals 2, takes 1
+T12 P0: Luisa Madrigal - Pushing Through challenges Ursula - Deceiver: deals 2, takes 1
+T12 P0: Ursula - Deceiver is banished
+T12 P0: plays Angel - Experiment 624 for 4
+T12 P0: plays Pepita - Watchful Alebrije for 2
+T12 P0: quests with Toulouse - Rough and Tumble (+1, now 1)
+T13 P1: quests with Mickey Mouse - Best in Town (+2, now 21)
+T13 P1: GAME OVER: P1 wins

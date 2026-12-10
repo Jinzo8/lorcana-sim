@@ -1,0 +1,121 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 5
+T1 P0: inks Luisa Madrigal - Confident Climber
+T2 P1: inks Aurora - Holding Court
+T2 P1: plays Pluto - Friendly Pooch for 1
+T3 P0: inks Jafar - Royal Vizier
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Ursula - Deceiver
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Thomas - Wide-Eyed Recruit [play_free]
+T4 P1:   P1 plays Thomas - Wide-Eyed Recruit for free
+T5 P0: inks Luisa Madrigal - Pushing Through
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: inks Thomas - Wide-Eyed Recruit
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Mike Wazowski - Heroic Climber for 1
+T6 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T6 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T7 P0: inks Demona - Imperious Spellcaster
+T7 P0: plays Cheshire Cat - Inexplicable for 3
+T7 P0: plays Luisa Madrigal - Pushing Through for 1
+T8 P1: inks Pocahontas - Guiding the Tribe
+T8 P1: plays Grandmother Willow - Ancient Advisor for 1
+T8 P1: plays Finnick - Tiny Terror for 0
+T8 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T8 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [bounce]
+T8 P1:   returns Benja - Guardian of the Dragon Gem to hand
+T9 P0: inks Benja - Guardian of the Dragon Gem
+T9 P0: plays Shere Khan - Khan Industries CEO for 4
+T9 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T9 P0:     P0 picks Cheshire Cat - Inexplicable [buff]
+T9 P0: Cheshire Cat - Inexplicable challenges Pocahontas - Guiding the Tribe: deals 3, takes 2
+T9 P0: Pocahontas - Guiding the Tribe is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T10 P1: quests with Pluto - Friendly Pooch (+1, now 1)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 2)
+T10 P1: plays Mickey Mouse - Amber Champion for 2
+T10 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T10 P1:   P1 takes revealed Nani - Stage Manager
+T10 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T10 P1: quests with Finnick - Tiny Terror (+1, now 4)
+T10 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 5)
+T10 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 6)
+T11 P0: inks Dumbo - Ninth Wonder of the Universe
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Shere Khan - Khan Industries CEO challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: plays Rafiki - Mystical Fighter for 1
+T11 P0: Pepita - Watchful Alebrije challenges Grandmother Willow - Ancient Advisor: deals 4, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0: Luisa Madrigal - Pushing Through challenges Finnick - Tiny Terror: deals 2, takes 1
+T11 P0: Finnick - Tiny Terror is banished
+T12 P1: inks Nani - Stage Manager
+T12 P1: plays Mickey Mouse - Amber Champion for 4
+T13 P0: inks Dumbo - Ninth Wonder of the Universe
+T13 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T13 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0: Demona - Scourge of the Wyvern Clan challenges Mickey Mouse - Amber Champion: deals 5, takes 2
+T13 P0: Shere Khan - Khan Industries CEO challenges Mickey Mouse - Amber Champion: deals 4, takes 2
+T13 P0: Shere Khan - Khan Industries CEO is banished
+T13 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T13 P0: Rafiki - Mystical Fighter challenges Mickey Mouse - Amber Champion: deals 3, takes 2
+T13 P0: Rafiki - Mystical Fighter is banished
+T13 P0: Mickey Mouse - Amber Champion is banished
+T13 P0: Mickey Mouse - Amber Champion is banished
+T13 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T13 P0: Mike Wazowski - Heroic Climber is banished
+T13 P0: Luisa Madrigal - Pushing Through challenges Pluto - Friendly Pooch: deals 2, takes 0
+T13 P0: Pluto - Friendly Pooch is banished
+T13 P0: plays Luisa Madrigal - Pushing Through for 1
+T13 P0: Cheshire Cat - Inexplicable challenges Thomas - Wide-Eyed Recruit: deals 3, takes 0
+T14 P1: plays Nani - Stage Manager for 3
+T14 P1:     P1 picks Aurora - Holding Court [look_take]
+T14 P1: inks Aurora - Holding Court
+T14 P1: plays Nani - Stage Manager for 3
+T14 P1:     P1 picks Aurora - Holding Court [look_take]
+T15 P0: plays Sven - Leaping Reindeer for 4
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 2)
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T15 P0: plays Toulouse - Rough and Tumble for 2
+T15 P0: plays Jafar - Royal Vizier for 2
+T15 P0: quests with Cheshire Cat - Inexplicable (+1, now 5)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 6)
+T15 P0: quests with Pepita - Watchful Alebrije (+1, now 7)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T16 P1: inks Aurora - Holding Court
+T16 P1: plays Elinor - Renowned Diplomat for 4
+T16 P1: plays Ursula - Deceiver for 2
+T16 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T16 P1: plays Pluto - Friendly Pooch for 1
+T16 P1: quests with Thomas - Wide-Eyed Recruit (+1, now 7)
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 10)
+T17 P0: Demona - Scourge of the Wyvern Clan challenges Thomas - Wide-Eyed Recruit: deals 5, takes 0
+T17 P0: Thomas - Wide-Eyed Recruit is banished
+T17 P0: plays Strength of a Raging Fire for 3
+T17 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [damage]
+T17 P0: Elinor - Renowned Diplomat is banished
+T17 P0: quests with Jafar - Royal Vizier (+1, now 11)
+T17 P0: quests with Sven - Leaping Reindeer (+1, now 12)
+T17 P0: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 14)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 15)
+T17 P0: quests with Toulouse - Rough and Tumble (+1, now 16)
+T17 P0: quests with Pepita - Watchful Alebrije (+1, now 17)
+T18 P1: plays Finnick - Tiny Terror for 1
+T18 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T18 P1:     P1 picks Sven - Leaping Reindeer (P0's) [bounce]
+T18 P1:   returns Sven - Leaping Reindeer to hand
+T18 P1: Nani - Stage Manager challenges Luisa Madrigal - Pushing Through: deals 3, takes 0
+T18 P1: Luisa Madrigal - Pushing Through is banished
+T18 P1: quests with Ursula - Deceiver (+1, now 8)
+T18 P1: quests with Nani - Stage Manager (+1, now 9)
+T18 P1: quests with Pluto - Friendly Pooch (+1, now 10)
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 19)
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 21)
+T19 P0: GAME OVER: P0 wins

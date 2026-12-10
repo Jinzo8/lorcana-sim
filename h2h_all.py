@@ -18,7 +18,7 @@ import argparse, itertools, json, math, multiprocessing as mp, os
 from collections import defaultdict
 from lorcana.ai import BASE_W, GreedyPolicy, HumanPolicy, LookaheadPolicy, load_weights
 from lorcana.bots import bot_config
-from lorcana.decks import DECKS
+from lorcana.decks import DECKS, EXTRA_DECKS
 from lorcana.engine import Game
 from lorcana.mcts import MCTSPolicy
 from lorcana.ismcts import ISMCTSPolicy
@@ -96,7 +96,7 @@ def one(i):
     pols = [make(new, (A.seed + block) * 13 + 1 + new_seat), make(old, (A.seed + block) * 13 + 2 - new_seat)]
     if new_seat == 1:
         pols = pols[::-1]
-    g = Game([DECKS[da], DECKS[db]], pols, seed=A.seed + block, first=first)
+    g = Game([{**DECKS, **EXTRA_DECKS}[da], {**DECKS, **EXTRA_DECKS}[db]], pols, seed=A.seed + block, first=first)
     w = g.play_game()
     sc = 1.0 if w == new_seat else 0.0 if w is not None else 0.5
     new_deck = da if new_seat == 0 else db

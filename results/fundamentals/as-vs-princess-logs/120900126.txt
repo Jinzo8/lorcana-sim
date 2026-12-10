@@ -1,0 +1,147 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 3
+T1 P0: inks Rafiki - Mystical Fighter
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Nani - Stage Manager
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0: inks Luisa Madrigal - Confident Climber
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Nani - Stage Manager
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T4 P1:   P0 takes revealed Benja - Guardian of the Dragon Gem
+T5 P0: inks Junior Woodchuck Guidebook
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: inks Dale - Ready for His Shot
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Mike Wazowski - Heroic Climber for 1
+T6 P1:   P1 takes revealed Aurora - Holding Court
+T6 P1:   P0 takes revealed Jafar - Royal Vizier
+T6 P1: quests with Mike Wazowski - Heroic Climber (+1, now 1)
+T6 P1:   P1 takes revealed Ursula - Deceiver
+T6 P1:   P0 takes revealed Benja - Guardian of the Dragon Gem
+T6 P1: quests with Aurora - Holding Court (+1, now 2)
+T6 P1:   Aurora - Holding Court: ROYAL WELCOME
+T7 P0: inks Jafar - Royal Vizier
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T7 P0: Jafar - Royal Vizier challenges Aurora - Holding Court: deals 3, takes 1
+T7 P0: Aurora - Holding Court is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T7 P0: Benja - Guardian of the Dragon Gem challenges Grandmother Willow - Ancient Advisor: deals 2, takes 1
+T7 P0: Grandmother Willow - Ancient Advisor is banished
+T7 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T7 P0: Rafiki - Mystical Fighter challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T8 P1: inks Mickey Mouse - Expedition Leader
+T8 P1: plays Grandmother Willow - Ancient Advisor for 2
+T8 P1: plays Aurora - Holding Court for 0
+T8 P1: plays Ursula - Deceiver for 2
+T8 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T8 P1:   P1 takes revealed Dale - Ready for His Shot
+T8 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T8 P1:   P1 takes revealed Mickey Mouse - Amber Champion
+T9 P0: inks Benja - Guardian of the Dragon Gem
+T9 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T9 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T9 P0: Shere Khan - Khan Industries CEO challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T9 P0: Grandmother Willow - Ancient Advisor is banished
+T9 P0: Jafar - Royal Vizier challenges Ursula - Deceiver: deals 3, takes 1
+T9 P0: Jafar - Royal Vizier is banished
+T9 P0: Ursula - Deceiver is banished
+T9 P0: Benja - Guardian of the Dragon Gem challenges Aurora - Holding Court: deals 2, takes 1
+T9 P0: Aurora - Holding Court is banished
+T10 P1: inks Mickey Mouse - Best in Town
+T10 P1: plays Pocahontas - Peacekeeper for 5
+T10 P1:   Pocahontas - Peacekeeper: CALMING WORDS
+T11 P0: inks Pepita - Watchful Alebrije
+T11 P0: plays Cheshire Cat - Inexplicable for 3
+T11 P0: plays Benja - Guardian of the Dragon Gem for 3
+T11 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T12 P1: inks Thomas - Wide-Eyed Recruit
+T12 P1: plays Dale - Ready for His Shot for 4
+T12 P1: plays Mickey Mouse - Best in Town for 1
+T12 P1: plays Pluto - Friendly Pooch for 1
+T12 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T12 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T12 P1:   P0 takes revealed Jafar - Royal Vizier
+T12 P1: quests with Pocahontas - Peacekeeper (+2, now 7)
+T13 P0: inks Mrs. Incredible - Super Stretchy
+T13 P0: plays Jafar - Royal Vizier for 2
+T13 P0: plays Toulouse - Rough and Tumble for 2
+T13 P0: plays Jafar - Royal Vizier for 2
+T13 P0: Shere Khan - Khan Industries CEO challenges Pocahontas - Peacekeeper: deals 4, takes 6
+T13 P0: Shere Khan - Khan Industries CEO is banished
+T13 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 2)
+T13 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T13 P0: Rafiki - Mystical Fighter challenges Pocahontas - Peacekeeper: deals 3, takes 6
+T13 P0: Rafiki - Mystical Fighter is banished
+T13 P0: Pocahontas - Peacekeeper is banished
+T13 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T13 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 6)
+T13 P0: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T13 P0: plays Junior Woodchuck Guidebook for 2
+T14 P1: plays Grandmother Willow - Ancient Advisor for 2
+T14 P1: plays Mickey Mouse - Amber Champion for 3
+T14 P1: Mike Wazowski - Heroic Climber challenges Demona - Scourge of the Wyvern Clan: deals 6, takes 5
+T14 P1: Demona - Scourge of the Wyvern Clan is banished
+T14 P1: Pluto - Friendly Pooch challenges Benja - Guardian of the Dragon Gem: deals 4, takes 2
+T14 P1: Benja - Guardian of the Dragon Gem is banished
+T14 P1: quests with Mickey Mouse - Best in Town (+2, now 9)
+T14 P1: Dale - Ready for His Shot challenges Benja - Guardian of the Dragon Gem: deals 6, takes 2
+T14 P1: Benja - Guardian of the Dragon Gem is banished
+T15 P0: plays Pepita - Watchful Alebrije for 2
+T16 P1: plays Pocahontas - Guiding the Tribe for 1
+T16 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T16 P1:     P1 picks Thomas - Wide-Eyed Recruit [play_free]
+T16 P1:   P1 plays Thomas - Wide-Eyed Recruit for free
+T16 P1: quests with Mickey Mouse - Best in Town (+2, now 11)
+T17 P0: Cheshire Cat - Inexplicable challenges Mickey Mouse - Best in Town: deals 3, takes 6
+T17 P0: Cheshire Cat - Inexplicable is banished
+T17 P0: Jafar - Royal Vizier challenges Mickey Mouse - Best in Town: deals 3, takes 6
+T17 P0: Jafar - Royal Vizier is banished
+T17 P0: Mickey Mouse - Best in Town is banished
+T17 P0: plays Angel - Experiment 624 for 4
+T17 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T17 P0: Junior Woodchuck Guidebook is banished
+T17 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T17 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T17 P0: plays Luisa Madrigal - Pushing Through for 1
+T17 P0: quests with Jafar - Royal Vizier (+1, now 8)
+T18 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 12)
+T18 P1: Thomas - Wide-Eyed Recruit challenges Jafar - Royal Vizier: deals 6, takes 3
+T18 P1: Jafar - Royal Vizier is banished
+T18 P1: plays Pocahontas - Guiding the Tribe for 1
+T18 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T18 P1: quests with Pocahontas - Guiding the Tribe (+1, now 13)
+T18 P1: quests with Dale - Ready for His Shot (+2, now 15)
+T18 P1: quests with Pluto - Friendly Pooch (+1, now 16)
+T18 P1: quests with Mike Wazowski - Heroic Climber (+1, now 17)
+T18 P1:   P1 takes revealed Pluto - Friendly Pooch
+T18 P1:   P0 takes revealed Hades - Looking for a Deal
+T18 P1: quests with Mickey Mouse - Amber Champion (+1, now 18)
+T19 P0: plays Hades - Looking for a Deal for 5
+T19 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T19 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T19 P0:   P1 puts Dale - Ready for His Shot on the bottom of their deck
+T19 P0: Pepita - Watchful Alebrije challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T19 P0: Thomas - Wide-Eyed Recruit is banished
+T19 P0: plays Toulouse - Rough and Tumble for 2
+T19 P0: Peter Pan's Shadow - Elusive Prankster challenges Pluto - Friendly Pooch: deals 2, takes 0
+T19 P0: Pluto - Friendly Pooch is banished
+T19 P0: quests with Angel - Experiment 624 (+1, now 9)
+T19 P0: Luisa Madrigal - Pushing Through challenges Mike Wazowski - Heroic Climber: deals 2, takes 0
+T19 P0: Mike Wazowski - Heroic Climber is banished
+T19 P0: quests with Toulouse - Rough and Tumble (+1, now 10)
+T20 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 19)
+T20 P1: quests with Mickey Mouse - Amber Champion (+1, now 20)
+T20 P1: GAME OVER: P1 wins

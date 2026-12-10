@@ -1,0 +1,100 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 4
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Dale - Ready for His Shot
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Junior Woodchuck Guidebook for 2
+T4 P1: inks Pocahontas - Peacekeeper
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Aladdin - Doing His Part
+T4 P1:   P0 takes revealed Dumbo - Ninth Wonder of the Universe
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0: inks Demona - Imperious Spellcaster
+T5 P0: plays Sven - Leaping Reindeer for 4
+T5 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T6 P1: inks Pocahontas - Guiding the Tribe
+T6 P1: plays Mickey Mouse - Expedition Leader for 4
+T7 P0: inks Cheshire Cat - Inexplicable
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: inks Aladdin - Doing His Part
+T8 P1: plays Dale - Ready for His Shot for 4
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 3)
+T8 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T8 P1:   P0 takes revealed Rafiki - Mystical Fighter
+T8 P1: quests with Mickey Mouse - Expedition Leader (+2, now 5)
+T9 P0: inks Pepita - Watchful Alebrije
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Dale - Ready for His Shot (P1's) [debuff]
+T9 P0: plays Luisa Madrigal - Pushing Through for 1
+T9 P0: Sven - Leaping Reindeer challenges Dale - Ready for His Shot: deals 5, takes 4
+T9 P0: Sven - Leaping Reindeer is banished
+T9 P0: Dale - Ready for His Shot is banished
+T9 P0: Dumbo - Ninth Wonder of the Universe challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T9 P0: Mickey Mouse - Expedition Leader is banished
+T9 P0: plays Rafiki - Mystical Fighter for 1
+T10 P1: plays Elinor - Renowned Diplomat for 4
+T10 P1: inks Aladdin - Doing His Part
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: plays Hades - Looking for a Deal for 5
+T11 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T11 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T11 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T11 P0: sings Can't Hold It Back Anymore with Dumbo - Ninth Wonder of the Universe
+T11 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T11 P0:     P0 picks Mike Wazowski - Heroic Climber (P1's) [debuff]
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Mike Wazowski - Heroic Climber: deals 3, takes 0
+T11 P0: Mike Wazowski - Heroic Climber is banished
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T11 P0: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T12 P1: inks Pocahontas - Guiding the Tribe
+T12 P1: plays Lionheart - Incumbent Mayor for 6
+T12 P1:   Lionheart - Incumbent Mayor: APPROVAL RATING
+T12 P1:     P1 picks Lionheart - Incumbent Mayor [buff]
+T13 P0: inks Luisa Madrigal - Pushing Through
+T13 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T13 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 4)
+T13 P0: quests with Luisa Madrigal - Pushing Through (+1, now 5)
+T13 P0: quests with Hades - Looking for a Deal (+1, now 6)
+T13 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 7)
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: inks Finnick - Tiny Terror
+T14 P1: plays Pluto - Friendly Pooch for 1
+T14 P1: plays Mike Wazowski - Heroic Climber for 2
+T14 P1:   P1 takes revealed Pluto - Friendly Pooch
+T14 P1:   P0 takes revealed Hades - Looking for a Deal
+T14 P1: quests with Lionheart - Incumbent Mayor (+2, now 7)
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0: plays Hades - Looking for a Deal for 5
+T15 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P0:     P0 picks Lionheart - Incumbent Mayor (P1's) [debuff]
+T15 P0:   P1 puts Lionheart - Incumbent Mayor on the bottom of their deck
+T15 P0: inks Demona - Scourge of the Wyvern Clan
+T15 P0: plays Rafiki - Mystical Fighter for 1
+T15 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster [exert_own]
+T15 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T15 P0: quests with Hades - Looking for a Deal (+1, now 9)
+T15 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 10)
+T15 P0: quests with Rafiki - Mystical Fighter (+1, now 11)
+T15 P0: quests with Luisa Madrigal - Pushing Through (+1, now 12)
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 14)
+T16 P1: plays Pluto - Friendly Pooch for 1
+T16 P1: plays Grandmother Willow - Ancient Advisor for 2
+T16 P1: quests with Mike Wazowski - Heroic Climber (+1, now 8)
+T16 P1:   P1 takes revealed Lionheart - Incumbent Mayor
+T16 P1:   P0 takes revealed Shere Khan - Khan Industries CEO
+T16 P1: quests with Pluto - Friendly Pooch (+1, now 9)
+T16 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T17 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 15)
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 16)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 17)
+T17 P0: quests with Rafiki - Mystical Fighter (+1, now 18)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 19)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 20)
+T17 P0: GAME OVER: P0 wins

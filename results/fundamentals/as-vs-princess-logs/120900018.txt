@@ -1,0 +1,133 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0: inks Junior Woodchuck Guidebook
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Lionheart - Incumbent Mayor
+T2 P1: plays Aurora - Holding Court for 1
+T3 P0: inks Rafiki - Mystical Fighter
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Mickey Mouse - Amber Champion
+T4 P1: plays Pocahontas - Guiding the Tribe for 2
+T4 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T4 P1:     P1 picks Aurora - Holding Court [play_free]
+T4 P1:   P1 plays Aurora - Holding Court for free
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1: inks Nani - Stage Manager
+T6 P1: quests with Aurora - Holding Court (+1, now 1)
+T6 P1:   Aurora - Holding Court: ROYAL WELCOME
+T6 P1: plays Elinor - Renowned Diplomat for 3
+T6 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T7 P0: inks Demona - Imperious Spellcaster
+T7 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T7 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T7 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T7 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T7 P0: Rafiki - Mystical Fighter challenges Aurora - Holding Court: deals 3, takes 1
+T7 P0: Aurora - Holding Court is banished
+T7 P0: Pepita - Watchful Alebrije challenges Elinor - Renowned Diplomat: deals 4, takes 3
+T7 P0: Pepita - Watchful Alebrije is banished
+T7 P0: Elinor - Renowned Diplomat is banished
+T7 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 2)
+T8 P1: plays Grandmother Willow - Ancient Advisor for 2
+T8 P1: plays Mike Wazowski - Heroic Climber for 1
+T8 P1:   P1 takes revealed Mickey Mouse - Best in Town
+T8 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T8 P1: inks Mickey Mouse - Best in Town
+T8 P1: Pocahontas - Guiding the Tribe challenges Rafiki - Mystical Fighter: deals 2, takes 0
+T8 P1: Rafiki - Mystical Fighter is banished
+T9 P0: inks Junior Woodchuck Guidebook
+T9 P0: plays Pepita - Watchful Alebrije for 2
+T9 P0: plays Jafar - Royal Vizier for 2
+T9 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T10 P1: plays Grandmother Willow - Ancient Advisor for 1
+T10 P1: plays Elinor - Renowned Diplomat for 3
+T10 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T11 P0: plays Cheshire Cat - Inexplicable for 3
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T12 P1: inks Lionheart - Incumbent Mayor
+T12 P1: plays Mike Wazowski - Heroic Climber for 0
+T12 P1:   P1 takes revealed Ursula - Deceiver
+T12 P1:   P0 takes revealed Luisa Madrigal - Pushing Through
+T12 P1: quests with Aurora - Holding Court (+1, now 2)
+T12 P1:   Aurora - Holding Court: ROYAL WELCOME
+T12 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 3)
+T12 P1: plays Ursula - Deceiver for 2
+T12 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T12 P1:     P1 picks Can't Hold It Back Anymore (P0's) [discard_from_opponent]
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0: plays Hades - Looking for a Deal for 5
+T13 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T13 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T13 P0:   P1 puts Elinor - Renowned Diplomat on the bottom of their deck
+T13 P0: Cheshire Cat - Inexplicable challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T13 P0: Grandmother Willow - Ancient Advisor is banished
+T13 P0: Peter Pan's Shadow - Elusive Prankster challenges Aurora - Holding Court: deals 2, takes 1
+T13 P0: Aurora - Holding Court is banished
+T14 P1: plays Grandmother Willow - Ancient Advisor for 1
+T15 P0: plays Benja - Guardian of the Dragon Gem for 3
+T15 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T15 P0: plays Luisa Madrigal - Pushing Through for 1
+T16 P1: plays Pluto - Friendly Pooch for 0
+T17 P0: inks Pepita - Watchful Alebrije
+T17 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 6)
+T17 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 8)
+T17 P0: quests with Luisa Madrigal - Pushing Through (+1, now 9)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 10)
+T18 P1: Pocahontas - Guiding the Tribe challenges Benja - Guardian of the Dragon Gem: deals 2, takes 2
+T18 P1: Grandmother Willow - Ancient Advisor challenges Benja - Guardian of the Dragon Gem: deals 1, takes 2
+T18 P1: Benja - Guardian of the Dragon Gem is banished
+T18 P1: Grandmother Willow - Ancient Advisor is banished
+T18 P1: inks Thomas - Wide-Eyed Recruit
+T18 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T18 P1:   P1 takes revealed Mike Wazowski - Heroic Climber
+T18 P1: quests with Grandmother Willow - Ancient Advisor (+1, now 5)
+T18 P1: plays Mike Wazowski - Heroic Climber for 0
+T18 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T18 P1:   P0 takes revealed Peter Pan's Shadow - Elusive Prankster
+T18 P1: plays Mickey Mouse - Expedition Leader for 4
+T18 P1: quests with Ursula - Deceiver (+1, now 6)
+T18 P1: quests with Mike Wazowski - Heroic Climber (+1, now 7)
+T18 P1:   P1 takes revealed Pocahontas - Guiding the Tribe
+T18 P1:   P0 takes revealed Toulouse - Rough and Tumble
+T18 P1: plays Pocahontas - Guiding the Tribe for 2
+T18 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T18 P1: quests with Pluto - Friendly Pooch (+1, now 8)
+T19 P0: inks Strength of a Raging Fire
+T19 P0: quests with Benja - Guardian of the Dragon Gem (+2, now 12)
+T19 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T19 P0: Mike Wazowski - Heroic Climber is banished
+T19 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T19 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T19 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T19 P0: Cheshire Cat - Inexplicable challenges Mickey Mouse - Expedition Leader: deals 3, takes 2
+T19 P0: Mickey Mouse - Expedition Leader is banished
+T19 P0: Hades - Looking for a Deal challenges Ursula - Deceiver: deals 3, takes 1
+T19 P0: Ursula - Deceiver is banished
+T19 P0: Jafar - Royal Vizier challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T19 P0: Grandmother Willow - Ancient Advisor is banished
+T19 P0: plays Toulouse - Rough and Tumble for 2
+T19 P0: quests with Luisa Madrigal - Pushing Through (+1, now 13)
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 14)
+T20 P1: plays Finnick - Tiny Terror for 1
+T20 P1:   Finnick - Tiny Terror: YOU BETTER RUN
+T20 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [bounce]
+T20 P1:   returns Benja - Guardian of the Dragon Gem to hand
+T20 P1: quests with Pocahontas - Guiding the Tribe (+1, now 9)
+T20 P1: quests with Pocahontas - Guiding the Tribe (+1, now 10)
+T20 P1: quests with Mike Wazowski - Heroic Climber (+1, now 11)
+T20 P1:   P1 takes revealed Aladdin - Doing His Part
+T20 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T20 P1: plays Aladdin - Doing His Part for 2
+T20 P1: quests with Mike Wazowski - Heroic Climber (+1, now 12)
+T20 P1:   P1 takes revealed Pocahontas - Peacekeeper
+T20 P1:   P0 takes revealed Hades - Looking for a Deal
+T20 P1: quests with Pluto - Friendly Pooch (+1, now 13)
+T21 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 15)
+T21 P0: quests with Pepita - Watchful Alebrije (+1, now 16)
+T21 P0: quests with Jafar - Royal Vizier (+1, now 17)
+T21 P0: quests with Cheshire Cat - Inexplicable (+1, now 18)
+T21 P0: quests with Hades - Looking for a Deal (+1, now 19)
+T21 P0: quests with Luisa Madrigal - Pushing Through (+1, now 20)
+T21 P0: GAME OVER: P0 wins

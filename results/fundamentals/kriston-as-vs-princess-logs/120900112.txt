@@ -1,0 +1,130 @@
+T0 P0: P0 mulligans 1
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Luisa Madrigal - Confident Climber
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Mickey Mouse - Expedition Leader
+T2 P1: plays Mickey Mouse - Best in Town for 1
+T3 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.31), posture flip, safe questers 1/1, top threats: Mickey Mouse - Best in Town 10.6
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Toulouse - Rough and Tumble for 2
+T4 P1: inks Aurora - Holding Court
+T4 P1: plays Mike Wazowski - Heroic Climber for 2
+T4 P1:   P1 takes revealed Mickey Mouse - Expedition Leader
+T4 P1:   P0 takes revealed Sven - Leaping Reindeer
+T4 P1: quests with Mickey Mouse - Best in Town (+2, now 2)
+T5 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.20), posture flip, safe questers 2/2, top threats: Mickey Mouse - Best in Town 10.6, Mike Wazowski - Heroic Climber 5.7
+T5 P0: inks Luisa Madrigal - Pushing Through
+T5 P0: plays Sven - Leaping Reindeer for 4
+T5 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T5 P0: Mickey Mouse - Best in Town is banished
+T5 P0: quests with Rafiki - Mystical Fighter (+1, now 1)
+T5 P0: quests with Toulouse - Rough and Tumble (+1, now 2)
+T6 P1: inks Aurora - Holding Court
+T6 P1: plays Grandmother Willow - Ancient Advisor for 2
+T6 P1: plays Pluto - Friendly Pooch for 0
+T6 P1: plays Mike Wazowski - Heroic Climber for 2
+T6 P1:   P1 takes revealed Aurora - Holding Court
+T6 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T7 P0:   [principles] clocks me 5 / them 4 (rate 3 vs 4), initiative even (-0.12), posture flip, safe questers 3/3, top threats: Grandmother Willow - Ancient Advisor 4.9, Mike Wazowski - Heroic Climber 4.7
+T7 P0: inks Toulouse - Rough and Tumble
+T7 P0: plays Pepita - Watchful Alebrije for 2
+T7 P0: plays Jafar - Royal Vizier for 2
+T8 P1: inks Aurora - Holding Court
+T8 P1: quests with Pluto - Friendly Pooch (+1, now 3)
+T8 P1: plays Mickey Mouse - Expedition Leader for 3
+T8 P1: plays Mickey Mouse - Best in Town for 1
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 4)
+T8 P1:   P1 takes revealed Elinor - Renowned Diplomat
+T8 P1:   P0 takes revealed Pepita - Watchful Alebrije
+T8 P1: quests with Mike Wazowski - Heroic Climber (+1, now 5)
+T8 P1:   P1 takes revealed Pluto - Friendly Pooch
+T8 P1:   P0 takes revealed Demona - Scourge of the Wyvern Clan
+T9 P0:   [principles] clocks me 4 / them 2 (rate 5 vs 8), initiative even (-0.11), posture defend, safe questers 3/5, top threats: Mickey Mouse - Expedition Leader 5.2, Mickey Mouse - Best in Town 4.6
+T9 P0: inks Luisa Madrigal - Pushing Through
+T9 P0: plays Hades - Looking for a Deal for 5
+T9 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T9 P0:     P0 picks Mickey Mouse - Expedition Leader (P1's) [debuff]
+T9 P0:   P1 puts Mickey Mouse - Expedition Leader on the bottom of their deck
+T9 P0: Sven - Leaping Reindeer challenges Mike Wazowski - Heroic Climber: deals 5, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0: Pepita - Watchful Alebrije challenges Mike Wazowski - Heroic Climber: deals 4, takes 0
+T9 P0: Mike Wazowski - Heroic Climber is banished
+T9 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T9 P0: Rafiki - Mystical Fighter challenges Pluto - Friendly Pooch: deals 3, takes 0
+T9 P0: Pluto - Friendly Pooch is banished
+T9 P0: quests with Toulouse - Rough and Tumble (+1, now 3)
+T10 P1: inks Dale - Ready for His Shot
+T10 P1: plays Pluto - Friendly Pooch for 0
+T10 P1: plays Nani - Stage Manager for 3
+T10 P1:     P1 picks Ursula - Deceiver [look_take]
+T10 P1: plays Thomas - Wide-Eyed Recruit for 1
+T10 P1: quests with Mickey Mouse - Best in Town (+2, now 7)
+T11 P0:   [principles] clocks me 3 / them 2 (rate 6 vs 6), initiative even (+0.11), posture defend, safe questers 3/6, top threats: Mickey Mouse - Best in Town 4.6, Nani - Stage Manager 3.2
+T11 P0: inks Pepita - Watchful Alebrije
+T11 P0: Sven - Leaping Reindeer challenges Mickey Mouse - Best in Town: deals 5, takes 0
+T11 P0: Mickey Mouse - Best in Town is banished
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T11 P0: Rafiki - Mystical Fighter challenges Nani - Stage Manager: deals 3, takes 3
+T11 P0: Rafiki - Mystical Fighter is banished
+T11 P0: Nani - Stage Manager is banished
+T11 P0: Pepita - Watchful Alebrije challenges Thomas - Wide-Eyed Recruit: deals 4, takes 0
+T11 P0: Thomas - Wide-Eyed Recruit is banished
+T11 P0: Hades - Looking for a Deal challenges Pluto - Friendly Pooch: deals 3, takes 0
+T11 P0: Pluto - Friendly Pooch is banished
+T11 P0: Jafar - Royal Vizier challenges Grandmother Willow - Ancient Advisor: deals 3, takes 1
+T11 P0: Grandmother Willow - Ancient Advisor is banished
+T11 P0: quests with Toulouse - Rough and Tumble (+1, now 4)
+T12 P1: plays Elinor - Renowned Diplomat for 4
+T12 P1: inks Dale - Ready for His Shot
+T12 P1: plays Ursula - Deceiver for 2
+T12 P1:   Ursula - Deceiver: YOU'LL NEVER EVEN MISS IT
+T12 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T13 P0:   [principles] clocks me 3 / them 5 (rate 7 vs 2), initiative me (+0.49), posture race, safe questers 4/6, top threats: Elinor - Renowned Diplomat 4.3, Ursula - Deceiver 3.9
+T13 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T13 P0: inks Junior Woodchuck Guidebook
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Elinor - Renowned Diplomat (P1's) [debuff]
+T13 P0: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T13 P0: Elinor - Renowned Diplomat is banished
+T13 P0: plays Rafiki - Mystical Fighter for 1
+T13 P0: quests with Toulouse - Rough and Tumble (+1, now 5)
+T13 P0: quests with Sven - Leaping Reindeer (+1, now 6)
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 7)
+T13 P0: quests with Jafar - Royal Vizier (+1, now 8)
+T13 P0: quests with Hades - Looking for a Deal (+1, now 9)
+T14 P1: plays Elinor - Renowned Diplomat for 4
+T14 P1: inks Mickey Mouse - Best in Town
+T14 P1:   Elinor - Renowned Diplomat: COORDINATED EFFORTS
+T15 P0:   [principles] clocks me 2 / them 5 (rate 10 vs 2), initiative me (+0.57), posture race, safe questers 5/9, top threats: Elinor - Renowned Diplomat 3.3, Ursula - Deceiver 2.9
+T15 P0: plays Shere Khan - Khan Industries CEO for 4
+T15 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Elinor - Renowned Diplomat: deals 5, takes 3
+T15 P0: Demona - Scourge of the Wyvern Clan is banished
+T15 P0: Elinor - Renowned Diplomat is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: quests with Toulouse - Rough and Tumble (+1, now 10)
+T15 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T15 P0: plays Cheshire Cat - Inexplicable for 3
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 12)
+T15 P0: quests with Rafiki - Mystical Fighter (+1, now 13)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 14)
+T15 P0: quests with Pepita - Watchful Alebrije (+1, now 15)
+T15 P0: quests with Sven - Leaping Reindeer (+1, now 16)
+T15 P0: quests with Jafar - Royal Vizier (+1, now 17)
+T16 P1: plays Pocahontas - Guiding the Tribe for 2
+T16 P1:   Pocahontas - Guiding the Tribe: STAY CLOSE
+T16 P1: Ursula - Deceiver challenges Jafar - Royal Vizier: deals 1, takes 3
+T16 P1: Jafar - Royal Vizier is banished
+T16 P1: Ursula - Deceiver is banished
+T16 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0:   [principles] clocks me 1 / them 9 (rate 9 vs 1), initiative me (+0.73), posture race, safe questers 6/9, top threats: Pocahontas - Guiding the Tribe 2.0
+T17 P0: quests with Toulouse - Rough and Tumble (+1, now 18)
+T17 P0: quests with Sven - Leaping Reindeer (+1, now 19)
+T17 P0: quests with Pepita - Watchful Alebrije (+1, now 20)
+T17 P0: GAME OVER: P0 wins
