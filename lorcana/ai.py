@@ -1720,11 +1720,16 @@ class HumanPolicy(GreedyPolicy):
         (the real players' data rarely shows those; the model alone under-rates free banishes).
     floor: with temp > 0, moves the human model gives under this share of its top move's odds are never sampled:
         the bot still makes the small slips people make, not the rare blunders.
+    principles: logit per lore of the start-of-turn principles assessment (lorcana/principles.py): the six
+        fundamentals are weighed at the turn's first decision and every move is nudged by principles x its bonus.
+        KRISTON-LITE (lorcana/bots.py) is MOOO plus this, with no search.
     h2h_all.py: '{"ai": "human"}' or '{"ai": "human", "kw": {"temp": 1.0}}'."""
     def __init__(self, seed=None, w=None, feat=(), net_file="data/human_policy3.json", temp=0.0, bias=None,
-                 gain=0.0, guard=False, floor=0.0, trade=0.0, **kw):
+                 gain=0.0, guard=False, floor=0.0, trade=0.0, principles=0.0, **kw):
         super().__init__(seed, w, feat)
         self.net_file = _net_path(net_file)
+        self.principles = principles
+        self._assess, self._assess_key = None, None
         self.temp = temp
         self.bias = dict(bias or {})
         self.gain, self.guard, self.floor, self.trade = gain, guard, floor, trade
@@ -1734,8 +1739,20 @@ class HumanPolicy(GreedyPolicy):
         from .hardrules import hard_rule
         return hard_rule(g, p, actions)
 
+    def _turn_assessment(self, g, p):
+        """All six principles, weighed at our first decision of the turn and kept for the rest of it."""
+        key = (id(g), p, g.turn)
+        if self._assess is None or self._assess_key != key:
+            from .principles import Assessment
+            self._assess, self._assess_key = Assessment(g, p), key
+            if getattr(g, "logging", False):
+                g.log(self._assess.summary(g), p)
+        return self._assess
+
     def _choose_action(self, g, p, actions):
         import numpy as np
+        if self.principles and not self.simulating:
+            self._turn_assessment(g, p)
         inks = [a for a in actions if a[0] == "ink"]
         if inks:
             return self.choose_ink(g, p, inks, actions)
@@ -1763,6 +1780,10 @@ class HumanPolicy(GreedyPolicy):
             lp = lp + self.gain * np.asarray(gains)
         if self.trade:
             lp = lp + np.array([self._trade_logit(g, a) for a in actions])
+        if self.principles:
+            from .principles import bonus
+            A = self._turn_assessment(g, p)
+            lp = lp + np.array([self.principles * bonus(g, p, a, A, actions) for a in actions])
         if self.temp > 0:
             z = lp / self.temp
             if self.floor > 0:

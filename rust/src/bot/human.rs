@@ -4,6 +4,7 @@
 
 use super::eval::evaluate;
 use super::greedy::Greedy;
+use super::principles::{self, Assessment};
 use super::{hardrules, mulligan, nets, sanity};
 use crate::abilities as ab;
 use crate::game::{Action, Game};
@@ -23,6 +24,8 @@ pub struct BotConfig {
     pub bias: Vec<(&'static str, f64)>,
     /// bots.MULL_HUMAN: mulligan like duels.ink players at this temperature (None: GreedyPolicy's checklist)
     pub mull_human: Option<f64>,
+    /// logit per lore of the principles bonus (principles.rs); 0 = off
+    pub principles: f64,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search)
@@ -36,11 +39,13 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         floor: 0.0,
         bias,
         mull_human: Some(mull),
+        principles: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0)),
         "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0)),
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5)),
+        "kriston-lite" => Some(BotConfig { principles: 1.0, ..base("kriston-lite", 0.0, vec![("challenge", 1.0)], 0.0) }),
         _ => None,
     }
 }
@@ -51,12 +56,14 @@ pub struct HumanPolicy {
     pub gr: Greedy,
     /// [moves that were the human model's top pick, moves chosen among 2+ options]
     pub agree: [u64; 2],
+    /// this turn's principles assessment
+    pub assess: Option<Assessment>,
 }
 
 impl HumanPolicy {
     /// Python: HumanPolicy(seed) with random.Random(seed) for an int seed
     pub fn new(cfg: BotConfig, seed: u64) -> Self {
-        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0] }
+        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], assess: None }
     }
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
@@ -76,6 +83,9 @@ impl HumanPolicy {
 
     /// HumanPolicy._choose_action
     fn choose_action_inner(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        if self.cfg.principles != 0.0 && !self.gr.simulating {
+            self.turn_assessment(g, p);
+        }
         let inks: Vec<Action> = actions.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         if !inks.is_empty() {
             return self.choose_ink(g, p, inks, actions);
@@ -112,6 +122,13 @@ impl HumanPolicy {
         }
         let i = self.gr.ink_pick(g, p, &inks);
         inks[i].clone()
+    }
+
+    /// HumanPolicy._turn_assessment: computed at our first decision of the turn and kept for the rest of it
+    fn turn_assessment(&mut self, g: &Game, p: u8) {
+        if !matches!(&self.assess, Some(a) if a.p == p && a.turn == g.turn) {
+            self.assess = Some(Assessment::new(g, p));
+        }
     }
 
     /// HumanPolicy._trade_logit
@@ -172,6 +189,13 @@ impl HumanPolicy {
         if self.cfg.trade != 0.0 {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += self.trade_logit(g, a);
+            }
+        }
+        if self.cfg.principles != 0.0 {
+            self.turn_assessment(g, p);
+            let ass = self.assess.as_ref().unwrap();
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += self.cfg.principles * principles::bonus(g, p, a, ass, actions);
             }
         }
         if self.cfg.temp > 0.0 {

@@ -35,7 +35,11 @@ fn play(job: &Value) -> Result<Value, String> {
     let mut pols: Vec<Box<dyn Policy>> = Vec::new();
     for seat in 0..2 {
         let name = job["bots"][seat].as_str().ok_or("bots: two names")?;
-        let cfg = bot_config(name).ok_or_else(|| format!("{name} has no Rust port (cody, matt, mooo)"))?;
+        let mut cfg =
+            bot_config(name).ok_or_else(|| format!("{name} has no Rust port (cody, matt, mooo, kriston-lite)"))?;
+        if let Some(w) = job["principles"][seat].as_f64() {
+            cfg.principles = w; // optional per-seat override of the principles weight (logit per lore)
+        }
         let seed = job["pol_seeds"][seat].as_u64().ok_or("pol_seeds: two non-negative integers")?;
         pols.push(Box::new(HumanPolicy::new(cfg, seed)));
     }

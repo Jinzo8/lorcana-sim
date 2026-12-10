@@ -1,4 +1,4 @@
-"""Python side of the bot parity check (rust/src/bin/bottrace.rs): bot-vs-bot games (CODY, MATT, MOOO from
+"""Python side of the bot parity check (rust/src/bin/bottrace.rs): bot-vs-bot games (CODY, MATT, MOOO, KRISTON-LITE from
 lorcana/bots.py) that write every decision as a trace line.
 
 numpy's BLAS and SIMD kernels (matrix products, np.exp, pairwise sums) can round the last bit differently from a
@@ -148,6 +148,10 @@ def pick(self, g, p, actions):
         lp = [x + self.gain * gv for x, gv in zip(lp, gains)]
     if self.trade:
         lp = [x + self._trade_logit(g, a) for x, a in zip(lp, actions)]
+    if getattr(self, "principles", 0.0):
+        from lorcana.principles import bonus
+        A = self._turn_assessment(g, p)
+        lp = [x + self.principles * bonus(g, p, a, A, actions) for x, a in zip(lp, actions)]
     if self.temp > 0:
         lmax = max(lp)
         z = [x / self.temp if not (self.floor > 0 and not (x >= lmax + math.log(self.floor))) else -math.inf
