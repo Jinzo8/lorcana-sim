@@ -24,10 +24,10 @@
     "note": "main at 996791c, before the Emerald/Ruby fixes"
   },
   "cody": {
-    "bot": "cody-nodeep",
+    "bot": "cody-classic-noerl-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
   },
   "erl-cody": {
     "bot": "cody-erl",
@@ -78,15 +78,15 @@
     "note": "local build of main + PR 187 + PR 188"
   },
   "matt": {
-    "bot": "matt-nodeep",
+    "bot": "matt-classic-noerl-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
   },
   "mooo": {
-    "bot": "mooo-nodeep",
+    "bot": "mooo-noerl-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
   }
 }

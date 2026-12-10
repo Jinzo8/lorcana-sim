@@ -12,16 +12,16 @@ Bradley-Terry ratings on the Elo scale, `mooo` fixed at 1500. 100 points is abou
 | 2 | **mooo+turnplan+search** | 1599 | 1531 to 1675 | 144 | 60.4% | 1661 ±145 | 1602 ±77 | 1524 ±144 | `mooo+turnplan+search` | 7b43da2 | 2026-12-10 |
 | 3 | **search-deep** | 1598 | 1574 to 1646 | 540 | 60.2% | 1553 ±66 | 1630 ±49 | 1587 ±54 | `mooo+search` | local merge | 2026-12-10 |
 | 4 | **search-evalbase** | 1576 | 1536 to 1625 | 540 | 57.4% | 1519 ±67 | 1630 ±49 | 1544 ±53 | `mooo+search-nodeep` | local merge | 2026-12-10 |
-| 5 | **mooo+search** | 1572 | 1523 to 1646 | 300 | 57.0% | 1503 ±100 | 1630 ±61 | 1524 ±73 | `mooo+search-nodeep` | 7b43da2 | 2026-12-10 |
+| 5 | **mooo+search** | 1572 | 1523 to 1646 | 300 | 57.0% | 1503 ±100 | 1630 ±61 | 1524 ±73 | `mooo-noerl+search-nodeep` | 7b43da2 | 2026-12-10 |
 | 6 | **search-lines-turnplan** | 1571 | 1520 to 1642 | 144 | 56.9% | 1548 ±132 | 1584 ±77 | 1555 ±144 | `mooo+turnplan+search:lines=true-nodeep` | local merge | 2026-12-10 |
 | 7 | **search-all** | 1555 | 1506 to 1615 | 144 | 54.9% | 1602 ±137 | 1532 ±76 | 1586 ±144 | `mooo+search:lines=true,leaf=value_noctl` | local merge | 2026-12-10 |
-| 8 | **matt** | 1542 | 1491 to 1602 | 1700 | 51.5% | 1558 ±41 | 1547 ±25 | 1523 ±32 | `matt-nodeep` | 7b43da2 | 2026-12-10 |
+| 8 | **matt** | 1542 | 1491 to 1602 | 1700 | 51.5% | 1558 ±41 | 1547 ±25 | 1523 ±32 | `matt-classic-noerl-nodeep` | 7b43da2 | 2026-12-10 |
 | 9 | **matt-deep** | 1538 | 1478 to 1610 | 300 | 52.7% | 1547 ±100 | 1561 ±59 | 1500 ±73 | `matt` | local merge | 2026-12-10 |
 | 10 | **cody-deep** | 1536 | 1467 to 1612 | 300 | 52.3% | 1532 ±100 | 1530 ±59 | 1547 ±73 | `cody` | local merge | 2026-12-10 |
 | 11 | **search-lines** | 1523 | 1443 to 1612 | 144 | 50.7% | 1497 ±130 | 1523 ±76 | 1555 ±144 | `mooo+search:lines=true-nodeep` | local merge | 2026-12-10 |
 | 12 | **kriston** | 1521 | 1498 to 1547 | 600 | 54.0% | 1581 ±73 | 1494 ±42 | 1532 ±52 | `kriston` | 7b43da2 | 2026-12-10 |
-| 13 | **cody** | 1512 | 1454 to 1568 | 1700 | 47.5% | 1480 ±41 | 1509 ±25 | 1535 ±32 | `cody-nodeep` | 7b43da2 | 2026-12-10 |
-| 14 | **mooo** | 1500 | anchor | 1700 | 45.9% | 1550 ±41 | 1479 ±25 | 1504 ±32 | `mooo-nodeep` | 7b43da2 | 2026-12-10 |
+| 13 | **cody** | 1512 | 1454 to 1568 | 1700 | 47.5% | 1480 ±41 | 1509 ±25 | 1535 ±32 | `cody-classic-noerl-nodeep` | 7b43da2 | 2026-12-10 |
+| 14 | **mooo** | 1500 | anchor | 1700 | 45.9% | 1550 ±41 | 1479 ±25 | 1504 ±32 | `mooo-noerl-nodeep` | 7b43da2 | 2026-12-10 |
 | 15 | **mooo-evalbase** | 1487 | 1468 to 1505 | 300 | 46.0% | 1503 ±100 | 1457 ±59 | 1524 ±73 | `mooo-nodeep` | local merge | 2026-12-10 |
 | 16 | **mooo-v5** | 1483 | 1445 to 1519 | 600 | 48.3% | 1580 ±73 | 1485 ±42 | 1430 ±52 | `mooo-v5` | 7b43da2 | 2026-12-10 |
 | 17 | **mooo-deep** | 1474 | 1448 to 1495 | 300 | 44.3% | 1473 ±100 | 1446 ±60 | 1516 ±73 | `mooo` | local merge | 2026-12-10 |
@@ -106,16 +106,16 @@ Going first is worth +163 points.
 - **mooo+turnplan+search**: quick run: 16 blocks against cody, matt and mooo
 - **search-deep**: rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks
 - **search-evalbase**: rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks
-- **mooo+search**: gauntlet; rated before the deep principles became the default, pinned with -nodeep since
+- **mooo+search**: gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults
 - **search-lines-turnplan**: rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks
 - **search-all**: rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks
-- **matt**: gauntlet; rated before the deep principles became the default, pinned with -nodeep since
+- **matt**: gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults
 - **matt-deep**: rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep
 - **cody-deep**: rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep
 - **search-lines**: rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks
 - **kriston**: no search; cody, matt and mooo only
-- **cody**: gauntlet; rated before the deep principles became the default, pinned with -nodeep since
-- **mooo**: gauntlet; rated before the deep principles became the default, pinned with -nodeep since
+- **cody**: gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults
+- **mooo**: gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults
 - **mooo-evalbase**: rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep
 - **mooo-v5**: no search; cody, matt and mooo only
 - **mooo-deep**: rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep
