@@ -1,0 +1,64 @@
+# Bot rating ladder
+
+One scale for every bot version, kept here so versions add up over time. The current table is
+[LADDER.md](LADDER.md). The tool is `rust/src/bin/ladder.rs`.
+
+## Use
+
+```
+cd rust
+CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 cargo build --release --target-dir /tmp/tgt --bin ladder
+L=/tmp/tgt/release/ladder
+
+# rate a new version (plays it against the gauntlet, then prints and rewrites LADDER.md)
+$L add --name planner-v1 --bot "mooo+search:plan=race/stabilize/develop"
+
+# several variants side by side, also against each other
+$L add --name p1-on --bot "mooo+search+cfg:principles=1" --name p1-off --bot "mooo+search" --among
+
+# cheaper: only some opponents, or fewer blocks (4 games each)
+$L add --name quick --bot "kriston+search" --vs cody,matt,mooo --blocks 18
+
+# two entries on the games they share (the sharp test for "did this change help?")
+$L compare planner-v1 mooo+search
+
+$L rate        # refit and rewrite LADDER.md from the games on file
+```
+
+`--bot` is any roster name (`rust/src/bot/roster.rs`): `+search:key=value` sets any SearchConfig field,
+`+cfg:key=value` any numeric or on/off BotConfig field (`BotConfig::set` in `bot/human.rs`; a new feature flag
+needs one line there). Behaviour that is not behind a flag is covered by the label: build the branch, add it
+under a new label, commit the games file.
+
+## What is fixed
+
+- **Gauntlet** (`ladder.json`): cody, matt, mooo and mooo+search, as they play at the commit in `entries.json`.
+- **Decks**: three control (Circle of Life, Emerald/Ruby, Emerald/Amethyst), two aggro (Amber/Steel, Princess),
+  three midrange (Detectives, Porfiry, Porfiry v1). Each block of four games is one deck pairing on one seed:
+  both bots pilot both decks, each seat once going first. 36 blocks cover every pairing and every mirror once.
+- **Seeds**: block b always uses seed `seed + b`, so every entry sees the same shuffles against the same bots.
+
+## Reading it
+
+- Ratings are Bradley-Terry on the Elo scale with `mooo` pinned at 1500. Deck strength and the edge for going
+  first are fitted alongside, so they do not leak into the bot ratings.
+- The 95% range resamples whole seed blocks. It is the range of the gap to the anchor; two entries that both
+  played the gauntlet are compared much more tightly by `ladder compare`, which pairs their games one for one.
+- "on control" is the entry's rating from the games where it piloted a control deck. That column is where
+  control play shows up.
+
+## Cost
+
+About 2 core-seconds for each searching side of a game. The default run for one searching entry is 576 games
+(144 against each gauntlet bot), about 11 minutes on 4 cores; `--vs cody,matt,mooo` is about 7.
+
+## Rules of the road
+
+- A label is one version. `add` refuses to add games to a label from another commit, or with another bot name;
+  use a new label (`--same-version` overrides, for when only unrelated code changed).
+- Each label's games are in `games/<label>.jsonl`, written only by the run that added it, so branches adding
+  different labels do not conflict. `entries.json` and `LADDER.md` can conflict; take both sides of
+  `entries.json` and run `ladder rate`.
+- If the gauntlet bots themselves change (a new default model, say), old games no longer describe the current
+  bots. Either add the new behaviour under new labels and leave the gauntlet alone, or start a new season:
+  move this folder aside and run `ladder init`.

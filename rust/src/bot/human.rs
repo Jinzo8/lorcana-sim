@@ -85,6 +85,42 @@ pub struct BotConfig {
     pub lethal: bool,
 }
 
+impl BotConfig {
+    /// Sets one numeric or on/off field by name (the roster's "+cfg:key=value" switch, bot/roster.rs), so a
+    /// variant of a bot can be named on a command line or in a ladder entry (bin/ladder.rs) without a new roster
+    /// name. A new feature flag on BotConfig needs one line here to be reachable that way.
+    pub fn set(&mut self, key: &str, val: &str) -> Result<(), String> {
+        let num = || val.parse::<f64>().map_err(|_| format!("bot setting {key}={val}: expected a number"));
+        let flag = || match val {
+            "true" | "1" | "on" => Ok(true),
+            "false" | "0" | "off" => Ok(false),
+            _ => Err(format!("bot setting {key}={val}: expected true or false")),
+        };
+        match key {
+            "temp" => self.temp = num()?,
+            "gain" => self.gain = num()?,
+            "trade" => self.trade = num()?,
+            "floor" => self.floor = num()?,
+            "fund" => self.fund = num()?,
+            "combo" => self.combo = num()?,
+            "principles" => self.principles = num()?,
+            "value" => self.value = num()?,
+            "er_plan" => self.er_plan = num()?,
+            "er_dig" => self.er_dig = num()?,
+            "er_block" => self.er_block = num()?,
+            "goal_w" => self.goal_w = num()?,
+            "race" => self.race = num()?,
+            "guard" => self.guard = flag()?,
+            "policy" => self.policy = flag()?,
+            "combo_gate" => self.combo_gate = flag()?,
+            "notes" => self.notes = flag()?,
+            "lethal" => self.lethal = flag()?,
+            _ => return Err(format!("unknown bot setting {key} (see BotConfig::set in bot/human.rs)")),
+        }
+        Ok(())
+    }
+}
+
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
 ///
 /// - `cody`, `matt`, `mooo`: the bots on the d1 model (v5 distilled from MOOO+search, Hayden's default since
