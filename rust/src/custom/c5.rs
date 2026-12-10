@@ -7,7 +7,7 @@ use crate::cards::{CardDef, CardType};
 use crate::game::Game;
 use crate::generic::{self as gn, Ctx};
 use crate::policy::AskInfo;
-use crate::state::{remove_val, Mod, Res, Uid, Zone};
+use crate::state::{Mod, Res, Uid, Zone};
 
 fn is_char(g: &Game, u: Uid) -> bool {
     g.c(u).d.ctype == CardType::Character
@@ -134,12 +134,10 @@ fn hand_char_names(g: &Game, p: u8) -> Vec<&'static str> {
 }
 
 // 13-88 Kevin
-fn back_to_nest(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn back_to_nest(g: &mut Game, s: Uid, _p: u8, _c: &mut Ctx) -> Res {
     gn::leave_play(g, s, Zone::Deck, true)?;
     g.move_to(s, Zone::Deck)?;
-    let deck = &mut g.plm(p).deck;
-    remove_val(deck, s);
-    deck.insert(0, s);
+    g.on_top(s);
     Ok(())
 }
 
@@ -242,6 +240,8 @@ fn prophetic_vision(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     {
         let Game { rng, players, .. } = &mut *g;
         rng.shuffle(&mut players[p as usize].deck);
+            players[p as usize].known_bottom.clear();
+            players[p as usize].known_top.clear();
     }
     let Some(top) = reveal_top(g, p) else { return Ok(()) };
     if g.c(top).d.ctype == CardType::Action {

@@ -176,3 +176,72 @@ fn damage_goes_where_resist_does_not_soak_it() {
     g.do_action(&Action::Play(fire)).unwrap();
     assert_eq!((g.c(flash).damage, g.c(thomas).damage), (0, 1), "1 damage into Resist +1 would do nothing");
 }
+
+#[test]
+fn damage_skips_lilos_extra_layers() {
+    use lorcana::bot::roster;
+    const LILO: &str = "11-195"; // Lilo - Bundled Up 1/2, 2 lore: takes no damage the first time each opposing turn
+    const FIRE: &str = "9-P3-8";
+    let mut g = table(&[LILO, FIRE]);
+    g.policies = [Some(roster::build("mooo", 1).unwrap()), Some(roster::build("mooo", 2).unwrap())];
+    put(&mut g, 0, THOMAS, Zone::Play);
+    let lilo = put(&mut g, 1, LILO, Zone::Play);
+    let thomas = put(&mut g, 1, THOMAS, Zone::Play);
+    assert!(ab::shielded(&g, lilo) && !ab::shielded(&g, thomas));
+    let fire = put(&mut g, 0, FIRE, Zone::Hand);
+    ink(&mut g, 0, 3);
+    g.do_action(&Action::Play(fire)).unwrap();
+    assert_eq!((g.c(lilo).damage, g.c(thomas).damage), (0, 1), "the damage would have been prevented on Lilo");
+    assert!(ab::shielded(&g, lilo), "her shield was not used up");
+}
+
+/// A card both players watched go to the bottom (or top) of a deck is still there in every world the search
+/// imagines, and a shuffle of that deck forgets it.
+#[test]
+fn search_remembers_cards_put_on_the_bottom_or_top() {
+    use lorcana::bot::search::determinize;
+    use lorcana::rng::PyRandom;
+    let mut g = table(&[MILO]);
+    let tucked = put(&mut g, 1, MILO, Zone::Play);
+    let second = put(&mut g, 1, THOMAS, Zone::Play);
+    // Hades / Above the Crowd: from play to the bottom of its owner's deck
+    for u in [tucked, second] {
+        g.move_to(u, Zone::Deck).unwrap();
+        g.put_bottom(1, &[u]);
+    }
+    assert_eq!(g.pl(1).known_bottom, vec![tucked, second]);
+    let topped = put(&mut g, 1, MILO, Zone::Play);
+    g.move_to(topped, Zone::Deck).unwrap();
+    g.on_top(topped);
+    assert_eq!(g.pl(1).known_top, vec![topped]);
+    assert_eq!(g.pl(1).known_bottom, vec![tucked, second]);
+    g.draw(1, 7).unwrap();
+    assert!(g.pl(1).known_top.is_empty(), "the top card was drawn");
+    let mut in_hand = 0;
+    for seed in 0..200 {
+        let mut h = g.clone_with([Box::new(First), Box::new(First)]);
+        determinize(&mut h, 0, &mut PyRandom::new(seed));
+        let pl = h.pl(1);
+        assert_eq!(pl.hand.len(), 7);
+        assert_eq!(pl.deck.len(), g.pl(1).deck.len());
+        assert_eq!(&pl.deck[pl.deck.len() - 2..], &[tucked, second], "seed {seed}");
+        assert!(pl.deck.iter().all(|&u| h.c(u).zone == Zone::Deck) && pl.hand.iter().all(|&u| h.c(u).zone == Zone::Hand));
+        in_hand += pl.hand.contains(&topped) as usize;
+    }
+    assert!(in_hand > 0 && in_hand < 200, "a drawn card is hidden again: {in_hand}");
+    // a facedown card put under them (the rest of a look at the top) moves them up one place
+    let facedown = g.pl(1).deck[0];
+    g.put_bottom(1, &[facedown]);
+    assert_eq!(g.pl(1).known_bottom, vec![tucked, second, lorcana::state::HIDDEN]);
+    for seed in 0..50 {
+        let mut h = g.clone_with([Box::new(First), Box::new(First)]);
+        determinize(&mut h, 0, &mut PyRandom::new(seed));
+        let d = &h.pl(1).deck;
+        assert_eq!(&d[d.len() - 3..d.len() - 1], &[tucked, second], "seed {seed}");
+    }
+    // drawing a tucked card (or shuffling) ends the knowledge
+    g.move_to(second, Zone::Hand).unwrap();
+    assert_eq!(g.pl(1).known_bottom, vec![tucked, lorcana::state::HIDDEN]);
+    g.move_to(tucked, Zone::Hand).unwrap();
+    assert!(g.pl(1).known_bottom.is_empty());
+}

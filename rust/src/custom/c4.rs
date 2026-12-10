@@ -507,6 +507,8 @@ fn magical_summons(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         g.move_to(x, Zone::Hand)?;
         let Game { rng, players, .. } = &mut *g;
         rng.shuffle(&mut players[p as usize].deck);
+            players[p as usize].known_bottom.clear();
+            players[p as usize].known_top.clear();
     }
     Ok(())
 }

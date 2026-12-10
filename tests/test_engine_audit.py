@@ -77,3 +77,13 @@ def test_damage_goes_where_resist_does_not_soak_it():
     g = make_game(p0_play=[THOMAS], p0_hand=[fire], p1_play=[flash, THOMAS])
     g.do(("play", find(g, 0, fire, "hand")))
     assert (g.c(find(g, 1, flash)).damage, g.c(find(g, 1, THOMAS)).damage) == (0, 1)
+
+
+def test_damage_skips_lilos_extra_layers():
+    from lorcana.abilities import shielded
+    lilo, fire = "11-195", "9-P3-8"      # Lilo - Bundled Up: takes no damage the first time each opposing turn
+    g = make_game(p0_play=[THOMAS], p0_hand=[fire], p1_play=[lilo, THOMAS])
+    assert shielded(g, find(g, 1, lilo)) and not shielded(g, find(g, 1, THOMAS))
+    g.do(("play", find(g, 0, fire, "hand")))
+    assert (g.c(find(g, 1, lilo)).damage, g.c(find(g, 1, THOMAS)).damage) == (0, 1)
+    assert shielded(g, find(g, 1, lilo))

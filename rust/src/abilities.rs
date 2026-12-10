@@ -349,6 +349,15 @@ pub fn prevent_take(g: &mut Game, uid: Uid) -> bool {
     false
 }
 
+/// The next damage dealt to this character is prevented (what `prevent_damage` would answer, without using it up).
+pub fn shielded(g: &Game, uid: Uid) -> bool {
+    let c = g.c(uid);
+    (c.d.idx == C11_195 && g.active != c.owner && !c.used.has("extra_layers"))
+        || c.tmp.get("shield") != 0
+        || c.has_mod("shield")
+        || (g.has_auras() && gn::aura_flag(g, uid, "no_damage", None))
+}
+
 pub fn prevent_damage(g: &mut Game, uid: Uid) -> bool {
     if prevent_take(g, uid) {
         return true;
@@ -714,6 +723,8 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
                     let mut deck = std::mem::take(&mut g.plm(o).deck);
                     g.rng.shuffle(&mut deck);
                     g.plm(o).deck = deck;
+                    g.plm(o).known_bottom.clear();
+                    g.plm(o).known_top.clear();
                     play_from_discard(g, o)?;
                 }
             }
@@ -828,6 +839,12 @@ fn find_a_friend(g: &mut Game, p: u8) -> Res {
             g.move_to(top, Zone::Hand)?;
         } else {
             g.put_bottom(q, &[top]);
+            // revealed to both players
+            let kb = &mut g.plm(q).known_bottom;
+            match kb.last_mut() {
+                Some(x) => *x = top,
+                None => kb.push(top),
+            }
         }
     }
     Ok(())

@@ -23,6 +23,7 @@ fn sleight_of_hand(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         remove_val(&mut g.plm(p).hand, u);
         g.cm(u).zone = Zone::Deck;
         g.plm(p).deck.push(u);
+        g.plm(p).bottomed(u, false);
     }
     g.draw(p, bottom.len() + 1)
 }

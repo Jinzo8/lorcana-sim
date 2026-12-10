@@ -390,6 +390,14 @@ impl Game {
             if old == Zone::Inkwell && zone != Zone::Inkwell {
                 pl.revealed_ink.remove(u);
             }
+            if old == Zone::Deck {
+                pl.forget_place(u);
+            }
+            // a card moved to the deck lands on the bottom; callers that shuffle empty the list, and
+            // `on_top` moves it
+            if zone == Zone::Deck && old != Zone::Deck {
+                pl.bottomed(u, matches!(old, Zone::Play | Zone::Discard));
+            }
             for z in [
                 Zone::Deck,
                 Zone::Hand,
@@ -512,11 +520,24 @@ impl Game {
         Ok(())
     }
 
+    /// Card u, just moved to its owner's deck from a public zone, was put on top (not on the bottom).
+    pub fn on_top(&mut self, u: Uid) {
+        let owner = self.c(u).owner;
+        let pl = self.plm(owner);
+        pl.forget_place(u);
+        remove_val(&mut pl.deck, u);
+        pl.deck.insert(0, u);
+        pl.known_top.insert(0, u);
+    }
+
     pub fn put_bottom(&mut self, p: u8, uids: &[Uid]) {
         for &u in uids {
             let pl = self.plm(p);
+            let seen = pl.known_bottom.contains(&u);
+            pl.forget_place(u);
             remove_val(&mut pl.deck, u);
             pl.deck.push(u);
+            pl.bottomed(u, seen);
             self.cm(u).zone = Zone::Deck;
         }
     }
@@ -527,7 +548,9 @@ impl Game {
         if self.pl(owner).deck.is_empty() {
             return Ok(());
         }
-        let top = self.plm(owner).deck.remove(0);
+        let top = self.pl(owner).deck[0];
+        self.plm(owner).forget_place(top);
+        self.plm(owner).deck.remove(0);
         self.cm(top).zone = Zone::Under;
         self.cm(u).under.push(top);
         gn::on_boost(self, u)
@@ -1830,6 +1853,7 @@ impl Game {
         let p = self.c(u).owner;
         {
             let pl = self.plm(p);
+            pl.forget_place(u);
             if !remove_val(&mut pl.hand, u) && !remove_val(&mut pl.discard, u) {
                 remove_val(&mut pl.deck, u);
             }

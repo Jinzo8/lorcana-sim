@@ -252,6 +252,14 @@ def prevent_take(g, uid):
     return False
 
 
+def shielded(g, uid):
+    """The next damage dealt to this character is prevented (what prevent_damage would answer, without using it up)."""
+    c = g.c(uid)
+    return bool((c.def_id == "11-195" and g.active != c.owner and "extra_layers" not in c.used)
+                or c.tmp.get("shield") or (c.mods and any(m[0] == "shield" for m in c.mods))
+                or (g.aura_ids and G.aura_flag(g, uid, "no_damage")))
+
+
 def prevent_damage(g, uid):
     c = g.c(uid)
     if prevent_take(g, uid):
