@@ -77,6 +77,12 @@ pub struct BotConfig {
     /// apply the deck notes (bot/notes.rs) when the bot's own deck matches one. Off here so bot_config stays the
     /// Python bots move for move; the roster (bot/roster.rs) turns it on for every bot ("-notes" turns it off).
     pub notes: bool,
+    /// lore race nudge (bot/race.rs `race_bonus`): logit per lore; quest harder when the race clock says we get to
+    /// 20 first, hit their questers when it says they do; 0 = off. Rust only (bot names ending "-race").
+    pub race: f64,
+    /// look for a winning line this turn with any moves (race::find_lethal), not only quests, before anything
+    /// else. Rust only (bot names ending "-race" / "-lethal").
+    pub lethal: bool,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -142,6 +148,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         goal_w: 0.0,
         combo_gate: false,
         notes: false,
+        race: 0.0,
+        lethal: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -388,6 +396,13 @@ impl HumanPolicy {
                 lp[i] += self.cfg.value * v[i];
             }
         }
+        if self.cfg.race != 0.0 && !self.gr.simulating {
+            let r = super::race::clock(g, p);
+            let v = super::race::race_bonus(g, p, actions, &r);
+            for i in 0..lp.len() {
+                lp[i] += self.cfg.race * v[i];
+            }
+        }
         (lp, top)
     }
 
@@ -402,6 +417,11 @@ impl HumanPolicy {
 
     /// HumanPolicy._pick
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        if self.cfg.lethal && !self.gr.simulating {
+            if let Some(a) = super::race::lethal_move(g, p, actions, &super::race::LethalCfg::default()) {
+                return a;
+            }
+        }
         if self.cfg.guard {
             if let Some(a) = hardrules::hard_rule(g, p, actions) {
                 self.agree[1] += 1;

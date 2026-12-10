@@ -1,0 +1,29 @@
+STARSCREEN  starscreen+search:sims=96,cands=6,depth=3,leaf_fund=0.15 amber-steel-worlds       value 0 policy true
+MATT        matt+search:sims=12,cands=3,depth=1 amethyst-steel-ccq       value 0 policy true
+ZACH        zach+search:leaf=value,sims=36,cands=6,depth=3 princess-aggro-worlds    value 0 policy true
+CODY        cody+search:algo=mcts,iters=30,cands=3,depth=1 ruby-steel               value 0 policy true
+KRISTON     kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15 ruby-sapphire            value 0 policy true
+MOOO        mooo+search:algo=mcts,iters=100,cands=6,depth=3 detectives-worlds        value 0 policy true
+seeds: 1 STARSCREEN, 2 MATT, 3 ZACH, 4 CODY, 5 KRISTON, 6 MOOO
+[23s] W1 4v5: (4) CODY 2-0 KRISTON (5) -> CODY   games: CODY (KRISTON first, 16 turns); CODY (KRISTON first, 20 turns)
+[60s] W1 3v6: (3) ZACH 2-0 MOOO (6) -> ZACH   games: ZACH (ZACH first, 11 turns); ZACH (MOOO first, 16 turns)
+[75s] W semi 2: (2) MATT 2-1 ZACH (3) -> MATT   games: MATT (MATT first, 19 turns); ZACH (ZACH first, 11 turns); MATT (MATT first, 19 turns)
+[114s] W semi 1: (1) STARSCREEN 2-0 CODY (4) -> STARSCREEN   games: STARSCREEN (CODY first, 14 turns); STARSCREEN (CODY first, 12 turns)
+[137s] L1 a: (4) CODY 0-2 MOOO (6) -> MOOO   games: MOOO (CODY first, 18 turns); MOOO (CODY first, 18 turns)
+[142s] L1 b: (3) ZACH 2-0 KRISTON (5) -> ZACH   games: ZACH (KRISTON first, 12 turns); ZACH (KRISTON first, 18 turns)
+[189s] W final: (1) STARSCREEN 2-0 MATT (2) -> STARSCREEN   games: STARSCREEN (MATT first, 16 turns); STARSCREEN (MATT first, 16 turns)
+[233s] L2: (3) ZACH 1-2 MOOO (6) -> MOOO   games: ZACH (MOOO first, 18 turns); MOOO (MOOO first, 19 turns); MOOO (ZACH first, 22 turns)
+[266s] L final: (2) MATT 0-2 MOOO (6) -> MOOO   games: MOOO (MOOO first, 17 turns); MOOO (MATT first, 22 turns)
+[347s] Grand final: (1) STARSCREEN 2-1 MOOO (6) -> STARSCREEN   games: STARSCREEN (STARSCREEN first, 11 turns); MOOO (MOOO first, 19 turns); STARSCREEN (STARSCREEN first, 13 turns)
+
+10 matches in 347.1s
+
+1   STARSCREEN
+2   MOOO
+3   MATT
+4   ZACH
+5-6 CODY, KRISTON
+
+real	5m47.155s
+user	7m13.085s
+sys	0m0.015s
