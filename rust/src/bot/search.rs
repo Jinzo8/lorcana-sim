@@ -384,15 +384,22 @@ impl SearchPolicy {
 
     /// The search over the instinct's top candidates.
     /// `seen` is what the bot ranks on (a redealt copy under `hide`); the rollouts redeal from `g` themselves.
-    fn search(&mut self, g: &Game, seen: &Game, p: u8, acts: &[Action]) -> usize {
+    fn search(&mut self, g: &Game, seen: &Game, p: u8, acts: &[Action], plan: Option<usize>) -> usize {
         let lp = self.base.move_scores(seen, p, acts);
         let mut order: Vec<usize> = (0..acts.len()).collect();
         order.sort_by(|&i, &j| lp[j].partial_cmp(&lp[i]).unwrap().then(i.cmp(&j)));
         let top = order[0];
-        if self.cfg.sims == 0 || (self.cfg.sure > 0.0 && order.len() > 1 && lp[top] - lp[order[1]] > self.cfg.sure) {
+        if self.cfg.sims == 0
+            || (plan.is_none() && self.cfg.sure > 0.0 && order.len() > 1 && lp[top] - lp[order[1]] > self.cfg.sure)
+        {
             return top;
         }
         order.truncate(self.cfg.cands.max(1));
+        if let Some(k) = plan {
+            if !order.contains(&k) {
+                order.push(k);
+            }
+        }
         if order.len() == 1 {
             return top;
         }
@@ -457,10 +464,9 @@ impl SearchPolicy {
         if let Some(a) = hardrules::hard_rule(seen, p, &acts) {
             return a;
         }
-        if let Some(a) = self.base.plan_move(seen, p, &acts) {
-            return a;
-        }
-        let i = self.search(g, seen, p, &acts);
+        // the bot's own plan (e.g. the Leviathan combo turn) is one more candidate for the search, not an override
+        let plan = self.base.plan_move(seen, p, &acts).and_then(|a| acts.iter().position(|b| *b == a));
+        let i = self.search(g, seen, p, &acts, plan);
         let a = acts[i].clone();
         self.base.finish_move(seen, p, a, &acts)
     }
