@@ -60,7 +60,7 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
-    fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+    pub fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
         let actions = if actions.len() > 1 { sanity::prune(g, p, actions, !self.gr.simulating) } else { actions.to_vec() };
         let mut a = self.choose_action_inner(g, p, &actions);
         if !self.gr.simulating && actions.len() > 1 {
@@ -134,18 +134,8 @@ impl HumanPolicy {
         0.0
     }
 
-    /// HumanPolicy._pick
-    fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
-        if self.cfg.guard {
-            if let Some(a) = hardrules::hard_rule(g, p, actions) {
-                self.agree[1] += 1;
-                let lp = human_logp(&self.gr, g, p, actions, None);
-                if actions[argmax(&lp)] == a {
-                    self.agree[0] += 1;
-                }
-                return a;
-            }
-        }
+    /// The logits _pick samples from (log P_human + lean + gain + trade), and the human model's own top move.
+    pub fn scores(&self, g: &Game, p: u8, actions: &[Action]) -> (Vec<f64>, usize) {
         let mut gains: Option<Vec<f64>> = None;
         if self.cfg.gain != 0.0 {
             let base = evaluate(g, p);
@@ -158,7 +148,6 @@ impl HumanPolicy {
         }
         let mut lp = human_logp(&self.gr, g, p, actions, gains.as_deref());
         let top = argmax(&lp);
-        self.agree[1] += 1;
         if !self.cfg.bias.is_empty() {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += self.cfg.bias.iter().find(|b| b.0 == a.kind()).map(|b| b.1).unwrap_or(0.0);
@@ -174,6 +163,23 @@ impl HumanPolicy {
                 lp[i] += self.trade_logit(g, a);
             }
         }
+        (lp, top)
+    }
+
+    /// HumanPolicy._pick
+    fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        if self.cfg.guard {
+            if let Some(a) = hardrules::hard_rule(g, p, actions) {
+                self.agree[1] += 1;
+                let lp = human_logp(&self.gr, g, p, actions, None);
+                if actions[argmax(&lp)] == a {
+                    self.agree[0] += 1;
+                }
+                return a;
+            }
+        }
+        let (lp, top) = self.scores(g, p, actions);
+        self.agree[1] += 1;
         if self.cfg.temp > 0.0 {
             let lmax = lp.iter().copied().fold(f64::NEG_INFINITY, f64::max);
             let z: Vec<f64> = lp
