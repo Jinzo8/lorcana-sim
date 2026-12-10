@@ -187,3 +187,12 @@ Games won over the two seeds, no plan -> plan: STARSCREEN 7-5 -> 7-6, ZACH 15-6 
 KRISTON 10-8 -> 15-10, MATT 6-9 -> 4-8, CODY 2-9 -> 2-9. KRISTON (tree search, Amethyst/Ruby) is the only bot that
 moved: runner-up both times, beating STARSCREEN 2-0 in a winners' semi on seed 730000. Champions unchanged. Every bot
 plans, so this is plan-for-all vs plan-for-none; it can't credit the plan to one bot.
+
+## de-7half (2026-12-10, cloud): plans for half the bots
+
+`entries-de7half.json`: de5x entries, plan-level search (all five goals) on for one bot per tier (STARSCREEN, MOOO,
+MATT) and off for the others (KRISTON, ZACH, CODY). Seed 780000, 10 matches, 12 min. Log `de-7half.txt`, games
+`de-7half.jsonl`.
+
+Champion ZACH (no plan; undefeated, 8-2 in games: MOOO 2-0, MATT 2-1, STARSCREEN 2-0 and 2-1). Placings 1 ZACH,
+2 STARSCREEN (plan), 3 KRISTON, 4 MOOO (plan), 5-6 CODY and MATT (plan). Games: planners 10-13, non-planners 15-12.
