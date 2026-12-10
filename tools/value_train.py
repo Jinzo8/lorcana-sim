@@ -13,7 +13,7 @@ Model (what rust/src/value/mod.rs runs): x = standardised dense features; each c
 C[card] (K numbers, shared by every zone) through its zone's projection P[zone] (K x H1):
     h1 = tanh(x W1 + sum_zone (sum of C over the zone's cards) P[zone] + b1)
     h2 = tanh(h1 W2 + b2)
-    logit = h2 w3 + b3 + x wlin
+    logit = calib_a * (h2 w3 + b3 + x wlin) + calib_b      (calib: temperature fitted on the validation games)
 Cards seen in fewer than --min-count training positions share the "unknown card" vector (row 0).
 """
 import argparse
@@ -279,6 +279,9 @@ def main():
     ap.add_argument("--human-weight", type=float, default=1.0, help="weight of a replay position vs a self-play one")
     ap.add_argument("--self-max", type=int, default=0, help="use at most this many self-play training positions")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--checks", type=int, default=6, help="validation checks per epoch")
+    ap.add_argument("--patience", type=int, default=6, help="stop after this many checks without a better val loss")
+    ap.add_argument("--no-calib", action="store_true", help="don't fit the output temperature on the validation games")
     a = ap.parse_args()
     t0 = time.time()
     data = Data(a.folders)
@@ -309,9 +312,12 @@ def main():
     rng = np.random.default_rng(a.seed)
     best, best_p, bad = 1e9, None, 0
     lr = a.lr
+    steps_per = max(1, -(-len(tr) // a.bs))
+    check_every = max(1, steps_per // a.checks)
+    step, stop = 0, False
     for ep in range(a.epochs):
         perm = rng.permutation(tr)
-        tl = 0.0
+        tl, tn = 0.0, 0
         for s in range(0, len(perm), a.bs):
             b = perm[s:s + a.bs]
             x = (data.dense[b] - mean) / std
@@ -321,20 +327,35 @@ def main():
             w = w_all[b]
             dz = ((p - data.y[b]) * w / w.sum()).astype(np.float32)
             tl += float((-(data.y[b] * np.log(p + 1e-7) + (1 - data.y[b]) * np.log(1 - p + 1e-7)) * w).sum() / w.sum())
+            tn += 1
             model.step(model.backward(dz, cache), lr, a.l2, a.l2_card)
-        zv = predict(model, data, va_main, mean, std, vmap)
-        m = metrics(sigmoid(zv), data.y[va_main])
-        print(f"epoch {ep + 1}: train loss {tl / max(1, len(perm) // a.bs):.4f}, val log loss {m['log_loss']:.4f}, "
-              f"acc {m['accuracy']:.4f}, lr {lr:.1e}, {time.time() - t0:.0f}s", file=sys.stderr)
-        if m["log_loss"] < best - 1e-4:
-            best, bad = m["log_loss"], 0
-            best_p = {k: v.copy() for k, v in model.p.items()}
-        else:
-            bad += 1
-            lr *= 0.5
-            if bad >= 3:
-                break
+            step += 1
+            if step % check_every and s + a.bs < len(perm):
+                continue
+            zv = predict(model, data, va_main, mean, std, vmap)
+            m = metrics(sigmoid(zv), data.y[va_main])
+            print(f"epoch {ep + step % steps_per / steps_per if step % steps_per else ep + 1:.2f}: train loss {tl / tn:.4f}, "
+                  f"val log loss {m['log_loss']:.4f}, acc {m['accuracy']:.4f}, lr {lr:.1e}, {time.time() - t0:.0f}s",
+                  file=sys.stderr)
+            tl, tn = 0.0, 0
+            if m["log_loss"] < best - 1e-4:
+                best, bad = m["log_loss"], 0
+                best_p = {k: v.copy() for k, v in model.p.items()}
+            else:
+                bad += 1
+                if bad % 2 == 0:
+                    lr *= 0.5
+                if bad >= a.patience:
+                    stop = True
+                    break
+        if stop:
+            break
     model.p = best_p
+    # temperature: a * logit + b fitted on the validation games (human ones when there are any), so the chances are
+    # honest where it matters; the search only compares them, so this changes little there
+    zv = predict(model, data, va_main, mean, std, vmap).astype(np.float64)
+    calib = [1.0, 0.0] if a.no_calib else list(fit_platt(zv, data.y[va_main].astype(np.float64)))
+    print(f"calibration on validation: logit x {calib[0]:.3f} {calib[1]:+.3f}", file=sys.stderr)
 
     # ------------------------------------------------ held-out report
     te = np.where(data.split == 2)[0]
@@ -353,14 +374,15 @@ def main():
         subsets["selfplay"] = te[~data.human[te]]
     pos = {k: np.searchsorted(te, v) for k, v in subsets.items()}
     report = {"model": {"dense": D, "cards": len(vocab), "h1": a.h1, "h2": a.h2, "k": a.k},
-              "training_positions": int(len(tr)), "folders": a.folders, "best_val_log_loss": best,
+              "training_positions": int(len(tr)), "folders": a.folders, "best_val_log_loss": best, "calibration": calib,
               "args": vars(a), "eval_calibration": [ca, cb], "test": {}}
     buckets = [(1, 4), (5, 8), (9, 12), (13, 99)]
     for name, idx in subsets.items():
         y = data.y[idx]
         zm = zt[pos[name]]
         preds = {
-            "value_model": sigmoid(zm),
+            "value_model": sigmoid(calib[0] * zm + calib[1]),
+            "value_model_uncalibrated": sigmoid(zm),
             "evaluate_T25 (search leaf now)": data.base[idx, 0],
             "evaluate_calibrated": sigmoid(ca * data.dense[idx, ev] + cb),
             "learned_logit (ai.learned)": sigmoid(data.base[idx, 1]),
@@ -401,7 +423,7 @@ def main():
             "mean": r6(mean), "std": r6(std),
             "W1": r6(P["W1"]), "C": r6(P["C"]), "P": r6(P["P"].reshape(-1, P["P"].shape[2])),
             "b1": r6(P["b1"]), "W2": r6(P["W2"]), "b2": r6(P["b2"]), "w3": r6(P["w3"]),
-            "b3": float(P["b3"][0]), "wlin": r6(P["wlin"]),
+            "b3": float(P["b3"][0]), "wlin": r6(P["wlin"]), "calib": calib,
         }
         with open(a.out, "w") as f:
             json.dump(out, f, separators=(",", ":"))
