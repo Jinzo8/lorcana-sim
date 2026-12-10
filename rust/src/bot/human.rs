@@ -64,7 +64,8 @@ pub struct BotConfig {
     /// Emerald/Ruby: dig for the missing combo piece (draw/loot cards while The Leviathan isn't in hand or no
     /// Olaf is in play or hand): logit weight, 0 = off. Bot names ending "-erx" / "-erd".
     pub er_dig: f64,
-    /// the Emerald/Ruby combo line as a plan over turns (bot/erline.rs, "<bot>-erl"); 0 = off
+    /// the Emerald/Ruby combo line as a plan over turns (bot/erline.rs). On for every bot since 2026-12-10 (Hayden):
+    /// it only acts on Olaf, Retro Evolution Device and The Leviathan in our own hand and play. 0 = off ("<bot>-noerl")
     pub er_line: f64,
     /// Emerald/Ruby: early board (cheap characters on our first 5 turns, challenges on exerted questers then):
     /// logit weight, 0 = off. Bot names ending "-erx" / "-erb".
@@ -147,7 +148,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         policy: true,
         er_plan: 0.0,
         er_dig: 0.0,
-        er_line: 0.0,
+        er_line: 3.0,
         er_block: 0.0,
         goal: super::plan::Goal::None,
         goal_w: 0.0,

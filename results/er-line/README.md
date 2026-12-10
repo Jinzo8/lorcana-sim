@@ -4,8 +4,8 @@
 
 **Answer.** Piloting. A small plan that deploys Retro Evolution Device early and plays the combo out step by step
 when it is payable takes MOOO from **26.9% to 33.9%** (+6.9 +- 2.5, 1,440 paired games) and `mooo+search` from
-32.6% to 37.2% (+4.5 +- 6.1, 288 paired games). It is opt-in: `mooo-erl`, `mooo-erl+search`. The two Emerald/Ruby
-lists are out of the proven pool until the deck is piloted well (Hayden, 2026-12-10).
+32.6% to 37.2% (+4.5 +- 6.1, 288 paired games). **On by default for every bot since 2026-12-10 (Hayden's call);** `<bot>-noerl` switches it off. The two
+Emerald/Ruby lists are out of the proven pool until the deck is piloted well (Hayden, 2026-12-10).
 
 The combo: Olaf - Snowman of Action (9, 1 less per action in our discard) is banished by Retro Evolution Device
 (3; exert, 1 ink) to play The Leviathan free, which banishes up to 10 strength of opposing characters if 2+ cards
@@ -56,6 +56,21 @@ start of turn 5 in 61%, 3.2 characters banished per landing (2.8), 53% won when 
 
 The seed 7000 deals were also used while building the plan; seed 50000 was run after. The search result is the
 right direction but not separable from zero at this size.
+
+## On by default (every bot)
+`er_line` is on in every bot's settings; the plan names its three cards, so a deck without them plays move for
+move as before (checked: 90 Circle of Life games, `mooo` and `mooo-noerl`, identical). `<bot>-noerl` is the bot
+without it, and `<bot>-erl` still parses. Each bot with the plan on against the same bot with it off, seed 60000,
+720 paired games each (`default_seed60000_*.jsonl`):
+
+| Bot on the two Emerald/Ruby lists | Off | On | Difference (95%) |
+|---|---|---|---|
+| MOOO | 24.7% | 33.5% | +8.8 +- 3.6 |
+| CODY | 26.7% | 35.8% | +9.2 +- 3.8 |
+| MATT | 22.5% | 30.0% | +7.5 +- 3.4 |
+| KRISTON | 25.0% | 33.9% | +8.9 +- 3.5 |
+
+The tables above were run while the plan was opt-in (`mooo-erl` against `mooo`).
 
 ## What is left
 - 39% of games still never land it, and they are lost (4%). About half of those never see one of the three pieces.
