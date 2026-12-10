@@ -38,21 +38,29 @@ BOTS = {
     "zach": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
                                      "all_challenges": False, "human_prior": 8.0, "human_cap": None,
                                      "human_policy": NET}},
-    # STARSCREEN (2026-12-09): ZACH plus the six principles from docs/fundamentals.md, weighed in every position
-    # the search judges. General terms, no card or matchup rules:
-    #   1 initiative     p_bodies: more characters in play = you choose the exchanges (the search's existing
-    #                    "initiative" term, on for ZACH too, already rewards questers they can't banish)
-    #   2 clocks         p_clock: lore per turn on board, ours minus theirs, on top of the turns-to-20 race term
-    #   3 threat = life  p_threat: each opposing quester costs lore/turn x expected turns it keeps questing
-    #   4 clean kills    p_bodies again: banish-and-survive swings the body count by one, a trade by zero
-    #   5 earn quests    threat_ahead/behind lowered: an exerted character they can banish profitably is worth
-    #                    less, so the search quests only when it is safe or the lore is worth the character
-    #   6 flip to score  p_flip: the race counts more once their lore rate is no faster than ours, less before
-    "starscreen": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
-                                           "all_challenges": False, "human_prior": 8.0, "human_cap": None,
+    # STARSCREEN: ZACH's search made wider, plus the project's approved fundamentals (docs/fundamentals.md,
+    # principles 1-9, and the human-research consensus) weighed in every position the search judges. General
+    # terms only, no card or matchup rules:
+    #   1 initiative       p_bodies: more characters in play = you choose the exchanges (the existing
+    #                      "initiative" term, on for ZACH too, already rewards questers they can't banish)
+    #   2 clocks           p_clock: lore per turn on board, ours minus theirs ("the board decides the race")
+    #   3 threat = life    p_threat: each opposing quester costs lore/turn x the turns it is expected to keep questing
+    #   4 clean exchanges  p_bodies again: banish-and-survive swings the body count by one, a trade by zero
+    #   5 quests are bets  threat_ahead/behind lowered: an exerted character they can banish profitably is worth
+    #                      less, so the search quests when it is safe or the lore is worth the character
+    #   6, 8 role          p_role: whoever has the slower clock values cutting the other board more; the faster
+    #                      clock values keeping its own scoring board more (asked fresh in every position)
+    #   7 on time          stage weights: cards in hand count for less early and more late; c_cost up, because
+    #                      board cost was the best early predictor in human games
+    #   9 reserve          p_reserve: a character no single challenger can banish, and a card in hand
+    #   research: "ink, cards and lore trade against each other" is the evaluation's sum of all of them
+    # Search: 4 candidate moves (ZACH 2) and a human prior of 2 (ZACH 8), so the evaluation decides more moves.
+    "starscreen": {"ai": "optimus", "kw": {"top_k": 4, "samples": 1, "adaptive": 0, "endgame_turns": 0,
+                                           "all_challenges": False, "human_prior": 2.0, "human_cap": None,
                                            "human_policy": NET},
-                   "w": {"p_bodies": 1.0, "p_clock": 1.5, "p_threat": 0.6, "p_flip": 0.3,
-                         "threat_ahead": 0.5, "threat_behind": 0.35}},
+                   "w": {"p_bodies": 1.0, "p_clock": 1.5, "p_role": 0.5, "p_threat": 0.6, "p_reserve": 1.0,
+                         "threat_ahead": 0.5, "threat_behind": 0.35,
+                         "hand_early": 0.4, "hand_late": 1.4, "c_cost": 0.4}},
 }
 
 # How each bot uses the opponent's ink colours at the mulligan when a runner shows them (Game.reveal_colors,
@@ -70,7 +78,7 @@ ABOUT = {
     "mooo": "steady: always the most common human move",
     "matt": "racer: human model, slight lean to quests",
     "zach": "thinker: small look-ahead + human instincts",
-    "starscreen": "ZACH + six fundamentals: tempo, clocks, threat life, clean kills, safe quests, flip turn",
+    "starscreen": "wider ZACH + the project fundamentals: clocks, role, threat life, exchanges, safe quests, reserve",
 }
 
 

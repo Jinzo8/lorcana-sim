@@ -21,9 +21,9 @@ def test_bots_resolve_by_name_in_any_case():
 
 def test_starscreen_is_zach_plus_principles():
     z, s = bot_config("zach"), bot_config("starscreen")
-    assert s["kw"] == z["kw"] and "w" not in z
+    assert s["kw"]["human_policy"] == z["kw"]["human_policy"] and "w" not in z
     pol = H.make(s, 1)
-    assert isinstance(pol, LookaheadPolicy) and pol.w["p_threat"] > 0 and pol.w["p_flip"] > 0
+    assert isinstance(pol, LookaheadPolicy) and pol.w["p_threat"] > 0 and pol.w["p_role"] > 0
     assert not H.make(z, 1).w.get("p_threat")
 
 

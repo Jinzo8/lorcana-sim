@@ -401,14 +401,16 @@ def evaluate(g, p, mover=None):
         t_op = -(-t_op // 1)
     cap = W["race_cap"]
     rate_me, rate_op = sum(lv_me), sum(lv_op)
-    if W.get("p_flip"):
-        # STARSCREEN principle 6, switch to scoring: once their lore rate is no faster than ours (we've
-        # stabilised), the race counts for more; while theirs is faster, slowing it comes first
-        w_race *= 1.0 + W["p_flip"] if rate_op <= rate_me else 1.0 - 0.5 * W["p_flip"]
     s += w_race * max(-cap, min(cap, t_op - t_me))
     if W.get("p_clock"):
-        # STARSCREEN principle 2, clocks not totals: lore per turn on board, ours minus theirs
-        s += W["p_clock"] * (rate_me - opp_mult * rate_op)
+        # STARSCREEN principle 2 (clocks, not totals; the board decides the race): lore per turn on board,
+        # ours minus theirs. Principle 8 (who wins if nothing changes?), with 6 as one case: p_role weighs the
+        # side that decides the race more. Faster clock: keeping our scoring board counts more. Slower clock:
+        # cutting their board lore counts more, because a "fair" turn while behind is a losing turn.
+        role = W.get("p_role", 0.0)
+        k_me = 1.0 + role if t_me < t_op - 0.5 else 1.0
+        k_op = 1.0 + role if t_me > t_op + 0.5 else 1.0
+        s += W["p_clock"] * (k_me * rate_me - opp_mult * k_op * rate_op)
     ahead = t_me < t_op - 1
     h = max(0.0, min(4.0, min(t_me, t_op) - 1.0))
     we_move = mover == p
@@ -469,6 +471,13 @@ def evaluate(g, p, mover=None):
         # lore per turn x the turns it is expected to keep questing (the game's horizon, at least 1)
         life = 1.0 + h
         s -= opp_mult * W["p_threat"] * life * sum(lv_op)
+    if W.get("p_reserve"):
+        # STARSCREEN principle 9, leave something their best turn can't reach: a character no single opposing
+        # challenger can banish, and a card in hand, are what survive their best turn and win the rebuild
+        atk_r = atks.get(o) or _attackers(g, o)
+        best = max((x[2] for x in atk_r), default=0)
+        sturdy = any(g.willpower(u) - cards[u].damage + cards[u].d.resist > best for u in mine)
+        s += W["p_reserve"] * ((1.0 if sturdy else 0.0) + (0.5 if me.hand else 0.0))
     if W.get("p_bodies"):
         # STARSCREEN principles 1 and 4, initiative and clean exchanges: having more characters in play than
         # the opponent means choosing which exchanges happen; a clean kill swings this by one, a trade by zero
