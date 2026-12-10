@@ -14,4 +14,4 @@ In the losses KRISTON finished on 0-5 lore, quested 0-5 times a game and left 10
 types played the same way, so the gap is KRISTON's play on Emerald/Ruby, not the tree search. The Emerald/Ruby
 plan bots (`kriston-er`) can't run the tree search: `algo=mcts` panics with "unknown rollout bot" for an `-er` name.
 
-Files: `jobs*.jsonl` (inputs), `results*.jsonl` (per game: winner, lore, turn_stats [quests, ?, challenges, ink left]).
+Files: `jobs*.jsonl` (inputs), `results*.jsonl` (per game: winner, lore, turn_stats per turn [quests, challenges, characters played, ink left unspent]).
