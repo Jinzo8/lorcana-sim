@@ -123,6 +123,10 @@ pub trait Searchable: Policy {
         let _ = (g, p, actions);
         a
     }
+    /// Told the move that is played (for bots that track the turn so far). Default: nothing.
+    fn note_move(&mut self, g: &Game, p: u8, a: &Action) {
+        let _ = (g, p, a);
+    }
 }
 
 impl Searchable for HumanPolicy {
@@ -440,9 +444,11 @@ impl Policy for SearchPolicy {
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
         self.stats.decisions += 1;
         if actions.len() == 1 {
+            self.base.note_move(g, p, &actions[0]);
             return 0;
         }
         let a = self.pick(g, p, actions);
+        self.base.note_move(g, p, &a);
         actions.iter().position(|b| *b == a).expect("search picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {

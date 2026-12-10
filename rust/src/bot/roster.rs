@@ -2,7 +2,7 @@
 //!
 //! A bot name may carry a search switch:
 //!   "mooo"                                 the bot as listed below (search only if it has it by default)
-//!   "mooo+search"                          search on, with the bot's own search settings or the defaults
+//!   "mooo+search"                          search on, with the bot's own search settings or `default_search`
 //!   "mooo+search:depth=3,sims=48"          search on, with these settings changed (any SearchConfig field)
 //!   "mooo+search:{\"depth\":3}"            the same, as JSON
 //!   "zach-search"                          search off (ZACH without search is MOOO)
@@ -33,12 +33,30 @@ pub fn zach_search() -> SearchConfig {
     SearchConfig { depth: 3, ..SearchConfig::default() }
 }
 
+/// What "+search" turns on when the bot has no search settings of its own (results/rust/search-layer.md): 36
+/// playouts a move, 3 turns deep, MOOO plays the rollouts at temperature 0, the learned win model scores the
+/// leaf, and the bot's own move stands unless another beats it by 3 points of win chance. As strong as ZACH's
+/// 96-playout settings in the test (70.1% vs 69.3% over CODY, MATT and MOOO) at 2.5x the speed.
+pub fn default_search() -> SearchConfig {
+    SearchConfig {
+        sims: 36,
+        depth: 3,
+        roll_temp: None,
+        prior: 0.004,
+        margin: 0.03,
+        leaf: "learned".into(),
+        ..SearchConfig::default()
+    }
+}
+
 /// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
 /// may be given it; ZACH is MOOO with the search on.
 pub fn spec(name: &str) -> Option<BotSpec> {
     let lower = name.to_ascii_lowercase();
     let (bot, allow_search, search) = match lower.as_str() {
         "cody" | "matt" | "mooo" => (lower.as_str(), true, None),
+        // any other bot that bot_config knows (e.g. new model versions) may search too
+        other if bot_config(other).is_some() => (other, true, None),
         "zach" => ("mooo", true, Some(zach_search())),
         _ => return None,
     };
@@ -76,7 +94,8 @@ pub fn parse_search(base: SearchConfig, opts: &str) -> Result<SearchConfig, Stri
 
 /// The bot spec with the name's search switch applied.
 pub fn resolve(name: &str) -> Result<BotSpec, String> {
-    let cut = name.find(['+', '-']).unwrap_or(name.len());
+    // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
+    let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
     let mut s = spec(bot).ok_or_else(|| format!("unknown bot {bot} (cody, matt, mooo, zach)"))?;
     if !s.allow_search {
@@ -90,7 +109,7 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
                 return Err(format!("{bot} is not allowed to use the search"));
             }
             let opts = sw["+search".len()..].trim_start_matches(':');
-            s.search = Some(parse_search(s.search.clone().unwrap_or_default(), opts)?);
+            s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
     }
