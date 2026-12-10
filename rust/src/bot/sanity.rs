@@ -138,6 +138,29 @@ fn wasted_challenge(g: &Game, p: u8, a: &Action) -> bool {
     ab::strength(g, att, true) <= 0
 }
 
+/// sanity.cares_about_plays: card text (lower case) with a condition on what was played this turn ("if you've
+/// played a song this turn", "if you've played 2 or more cards this turn", "if you played an action this turn"):
+/// the one thing that makes an action worth casting that the trial in empty_action cannot see. "Whenever you play
+/// a song" abilities need no exemption (the trial resolves them and the board shows what they did), and text that
+/// only mentions a song or an action ("when you play this character, ... discards an action card") does not
+/// count. Text about songs counts only when the card played is a song (`song`).
+pub fn cares_about_plays(t: &str, song: bool) -> bool {
+    let mut from = 0;
+    while let Some(k) = t[from..].find("played") {
+        let i = from + k;
+        let mut end = (i + 40).min(t.len());
+        while !t.is_char_boundary(end) {
+            end -= 1;
+        }
+        let seg = t[i..end].split(',').next().unwrap().split('.').next().unwrap();
+        if (song && seg.contains("song")) || seg.contains("action") || seg.contains("card") {
+            return true;
+        }
+        from = i + 1;
+    }
+    false
+}
+
 fn empty_action(g: &Game, p: u8, a: &Action) -> bool {
     let u = match a {
         Action::Play(u) | Action::Sing(u, _) => *u,
@@ -146,10 +169,8 @@ fn empty_action(g: &Game, p: u8, a: &Action) -> bool {
     if g.c(u).d.ctype != CardType::Action {
         return false;
     }
-    if g.pl(p).play.iter().any(|&x| {
-        let t = g.c(x).d.text.to_lowercase();
-        t.contains("play") && (t.contains("played") || t.contains("action") || t.contains("song"))
-    }) {
+    let song = g.c(u).d.song;
+    if g.pl(p).play.iter().any(|&x| cares_about_plays(&g.c(x).d.text.to_lowercase(), song)) {
         return false;
     }
     let skip: Vec<Uid> = if let Action::Sing(_, s) = a { s.clone() } else { vec![] };
