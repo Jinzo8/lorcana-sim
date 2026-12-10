@@ -1,0 +1,12 @@
+mooo+search   vs cody : 67-29-0  win 69.8% +- 9.2
+(4.83 s/game
+mooo+search   vs matt : 63-33-0  win 65.6% +- 9.5
+(4.55 s/game
+mooo+search   vs mooo : 62-34-0  win 64.6% +- 9.6
+(4.09 s/game
+mooo-d1+search   vs cody : 73-23-0  win 76.0% +- 8.5
+(4.28 s/game
+mooo-d1+search   vs matt : 67-29-0  win 69.8% +- 9.2
+(4.64 s/game
+mooo-d1+search   vs mooo : 66-30-0  win 68.8% +- 9.3
+(4.48 s/game

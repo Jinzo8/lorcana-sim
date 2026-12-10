@@ -128,6 +128,12 @@ pub trait Searchable: Policy {
     fn note_move(&mut self, g: &Game, p: u8, a: &Action) {
         let _ = (g, p, a);
     }
+    /// The human move model's part of `move_scores` (log P over `actions`), for recording what the search
+    /// teaches (learn::distill): move_scores minus this is what the bot adds to the model. Default: none.
+    fn model_logp(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Vec<f64>> {
+        let _ = (g, p, actions);
+        None
+    }
 }
 
 impl Searchable for HumanPolicy {
@@ -152,6 +158,9 @@ impl Searchable for HumanPolicy {
     fn note_move(&mut self, g: &Game, _p: u8, a: &Action) {
         HumanPolicy::note_move(self, g, a)
     }
+    fn model_logp(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Vec<f64>> {
+        Some(self.logp(g, p, actions, None))
+    }
 }
 
 pub struct SearchPolicy {
@@ -163,6 +172,11 @@ pub struct SearchPolicy {
     /// redealt copies made (its own counter, so `hide: false` replays the rollout seeds of before)
     hn: u64,
     pub stats: SearchStats,
+    /// when set, every searched decision is recorded here as a training position for the no-search bots
+    /// (learn::distill): what the bot saw, its own scores and the move the search chose
+    pub rec: Option<Vec<crate::learn::distill::Rec>>,
+    /// the turn context of this player's moves (for `rec`)
+    ctx: crate::learn::policy::CtxTracker,
 }
 
 /// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
@@ -297,7 +311,7 @@ impl SearchPolicy {
 
     /// The search on top of any bot.
     pub fn wrap(base: Box<dyn Searchable>, cfg: SearchConfig, seed: u64) -> Self {
-        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default() }
+        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default(), rec: None, ctx: Default::default() }
     }
 
     /// A redealt copy of g as p could know it (for the bot's own ranking and choices under `hide`).
@@ -414,6 +428,14 @@ impl SearchPolicy {
         if best != top {
             self.stats.changed += 1;
         }
+        if self.rec.is_some() {
+            if let Some(lm) = self.base.model_logp(seen, p, acts) {
+                let ctx = self.ctx.get(g);
+                let q: Vec<Option<f32>> = (0..acts.len()).map(|i| (cnt[i] > 0).then(|| (sum[i] / cnt[i] as f64) as f32)).collect();
+                let r = crate::learn::distill::Rec::new(seen, p, acts, &ctx, &lp, &lm, best, top, q);
+                self.rec.as_mut().unwrap().push(r);
+            }
+        }
         best
     }
 
@@ -451,10 +473,12 @@ impl Policy for SearchPolicy {
         self.stats.decisions += 1;
         if actions.len() == 1 {
             self.base.note_move(g, p, &actions[0]);
+            self.ctx.record(g, &actions[0]);
             return 0;
         }
         let a = self.pick(g, p, actions);
         self.base.note_move(g, p, &a);
+        self.ctx.record(g, &a);
         actions.iter().position(|b| *b == a).expect("search picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
