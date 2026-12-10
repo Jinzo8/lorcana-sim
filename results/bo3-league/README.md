@@ -141,3 +141,15 @@ Placings 1 ZACH, 2 STARSCREEN, 3 MOOO, 4 MATT, 5-6 CODY and KRISTON. Log `de-4.t
 - MOOO (tree search, Detectives) again made the top 3: beat ZACH 2-1 and MATT 2-0, lost to STARSCREEN 1-2 and ZACH 0-2.
 - KRISTON (tree search, Ruby/Sapphire) went out first again (1-4 in games); CODY (tree search, Ruby/Steel) beat
   KRISTON 2-0 and lost to STARSCREEN and ZACH 0-2.
+
+## de-5 (2026-12-10, cloud): tournament-proven decks only
+
+`ruby-steel`, `ruby-sapphire` (de-3, de-4) and `amethyst-ruby` (de-1, de-2) are rules-review decks from
+lorcana/decks.py REVIEW_DECKS (15 cards x4, "not tuned to win"), not tournament lists, so those finishes say little
+about the bots. de-5 uses only decks with a recorded finish: STARSCREEN Amber/Steel (Worlds #6), MATT Amethyst/Steel
+(CCQ Yakima winner), ZACH Princess Aggro (Worlds #3), CODY Emerald/Amethyst RED (DLC London #4), KRISTON
+`amethyst-ruby-glasgow` (CCQ Glasgow #2), MOOO Detectives (Worlds #4). Same bots and tiers as de-3 (KRISTON, MOOO,
+CODY on tree search). Seed 720000, 10 matches, 6 min. Log `de-5.txt`, games `de-5.jsonl`.
+
+Champion STARSCREEN (undefeated, grand final MATT 2-1). Placings 1 STARSCREEN, 2 MATT, 3 ZACH, 4 KRISTON, 5-6 MOOO
+and CODY. KRISTON on a real Amethyst/Ruby list beat CODY 2-0 and MOOO 2-0 and took ZACH to 3 games.
