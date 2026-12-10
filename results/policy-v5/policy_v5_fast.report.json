@@ -1,0 +1,130 @@
+{
+  "config": {
+    "hidden": [
+      256,
+      128
+    ],
+    "dim": 32,
+    "lr": 0.0020000000949949026,
+    "batch": 256,
+    "wd": 0.05000000074505806,
+    "min_count": 3,
+    "partial_weight": 1.0,
+    "gain": false,
+    "ctx": true,
+    "epochs": 4,
+    "seed": 1
+  },
+  "best_epoch": 3,
+  "log": [
+    {
+      "epoch": 0,
+      "val_top1": 0.624,
+      "val_nll": 0.935,
+      "v4_val_top1": 0.595,
+      "secs": 20.0
+    },
+    {
+      "epoch": 1,
+      "val_top1": 0.638,
+      "val_nll": 0.904,
+      "v4_val_top1": 0.595,
+      "secs": 36.0
+    },
+    {
+      "epoch": 2,
+      "val_top1": 0.647,
+      "val_nll": 0.89,
+      "v4_val_top1": 0.595,
+      "secs": 53.0
+    },
+    {
+      "epoch": 3,
+      "val_top1": 0.649,
+      "val_nll": 0.888,
+      "v4_val_top1": 0.595,
+      "secs": 69.0
+    }
+  ],
+  "results": {
+    "held_out_set14_full_hand": {
+      "positions": 4019,
+      "top1": 0.648,
+      "top3": 0.917,
+      "nll": 0.912,
+      "v4_top1": 0.575,
+      "v4_top3": 0.898,
+      "v4_nll": 1.059,
+      "greedy_top1": 0.471
+    },
+    "held_out_full_hand": {
+      "positions": 22812,
+      "top1": 0.649,
+      "top3": 0.923,
+      "nll": 0.893,
+      "v4_top1": 0.592,
+      "v4_top3": 0.906,
+      "v4_nll": 1.026,
+      "greedy_top1": 0.458
+    },
+    "held_out_rebuilt_hand": {
+      "positions": 20177,
+      "top1": 0.737,
+      "top3": 0.952,
+      "nll": 0.67,
+      "v4_top1": 0.705,
+      "v4_top3": 0.94,
+      "v4_nll": 0.759,
+      "greedy_top1": 0.56
+    },
+    "held_out_full_hand_by_kind": {
+      "end": {
+        "n": 2835,
+        "top1": 0.7,
+        "v4_top1": 0.62
+      },
+      "play": {
+        "n": 9935,
+        "top1": 0.701,
+        "v4_top1": 0.661
+      },
+      "quest": {
+        "n": 5565,
+        "top1": 0.602,
+        "v4_top1": 0.529
+      },
+      "challenge": {
+        "n": 2499,
+        "top1": 0.505,
+        "v4_top1": 0.452
+      },
+      "sing": {
+        "n": 1204,
+        "top1": 0.565,
+        "v4_top1": 0.625
+      },
+      "shift": {
+        "n": 300,
+        "top1": 0.64,
+        "v4_top1": 0.533
+      },
+      "ability": {
+        "n": 199,
+        "top1": 0.518,
+        "v4_top1": 0.392
+      },
+      "gen_ability": {
+        "n": 888,
+        "top1": 0.662,
+        "v4_top1": 0.583
+      },
+      "move": {
+        "n": 95,
+        "top1": 0.463,
+        "v4_top1": 0.326
+      }
+    }
+  },
+  "train_positions": 339077,
+  "dense_ctx": 14
+}
