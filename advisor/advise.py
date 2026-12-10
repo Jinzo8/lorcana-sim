@@ -133,7 +133,7 @@ def _race(g, me):
                     f"they do in {fmt(t_op)}: {lead}."}
 
 
-def advise(state, ai=None, plan_steps=12, seed=1):
+def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True):
     t0 = time.time()
     state = dict(state)
     me = state.get("me", 0)
@@ -223,6 +223,26 @@ def advise(state, ai=None, plan_steps=12, seed=1):
     known_only = lambda h, acts: [a for a in acts if not blind(h, a)] or acts
     all_actions = g.legal_actions()
     actions = known_only(g, all_actions)
+    rs = _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs) if use_rust else None
+    if rs is not None:
+        out.update(rs["out"])
+        best, h = rs["best"], rs["after"]
+        out["engine"] = "rust"
+        out["thinking"] = thinking(g, me, my_deck, state.get("opp_deck"), weights, after=h, ranking=rs["why"], win=True)
+    else:
+        best, h = _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only)
+        out["engine"] = "python"
+        out["thinking"] = thinking(g, me, my_deck, state.get("opp_deck"), weights, after=h, ranking=out.pop("_why"))
+    plan_acts = out["plan_actions"]
+    out["warnings"] = _standin_warnings(g, me, plan_acts, all_actions, blind)
+    out["confidence"] = "low" if out["warnings"] else "normal"
+    out["ms"] = int((time.time() - t0) * 1000)
+    return out
+
+
+def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
+    """The Python AI's move (LookaheadPolicy, "Optimus"), its rest-of-turn plan and its scored options; fills out
+    and returns (best move, game after the plan)."""
     best = pol.choose_action(g, me, actions)        # the real AI decision, with all its upgrades
     best_j = _act_json(g, best, refs)
     out["best"] = {**best_j, "score": None}
@@ -270,11 +290,76 @@ def advise(state, ai=None, plan_steps=12, seed=1):
     why += [(sc, describe(rg, a)) for sc, a in ranked if describe(rg, a) != rbest_t][:2 - len(why)]
     if best[0] == "ink":
         why = [("ink", describe(g, best))] + why
-    out["thinking"] = thinking(g, me, my_deck, state.get("opp_deck"), weights, after=h, ranking=why)
-    out["warnings"] = _standin_warnings(g, me, plan_acts, all_actions, blind)
-    out["confidence"] = "low" if out["warnings"] else "normal"
-    out["ms"] = int((time.time() - t0) * 1000)
-    return out
+    out["_why"] = why
+    return best, h
+
+
+def _fmt(a):
+    """A move as text, the same as Rust's Action::fmt (rust/parity/py_trace.py fmt_action)."""
+    if a[0] == "sing":
+        return f"sing {a[1]} {','.join(str(x) for x in a[2])}"
+    return " ".join(str(x) for x in a)
+
+
+def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs):
+    """The move, plan and scored options from the Rust search (rust/src/bin/advise.rs, MOOO + search by default:
+    LORCANA_ADVISE_BOT), mapped onto this game's own moves. None when Rust isn't usable or its answer doesn't
+    match this position, so the caller falls back to the Python AI."""
+    from lorcana import rust
+    exclude = [_fmt(a) for a in all_actions if a not in actions]   # cards the sim doesn't know at all
+    ans = rust.advise({"state": state, "bot": os.environ.get("LORCANA_ADVISE_BOT", "mooo+search"), "seed": seed,
+                       "plan_steps": plan_steps, "exclude": exclude})
+    if not ans or not ans.get("plan"):
+        return None
+    by = {_fmt(a): a for a in actions}
+    if ans["plan"][0] not in by:
+        rust._warn(f"advise: Rust's move {ans['plan'][0]} isn't legal in the Python game; using the Python AI")
+        return None
+    best = by[ans["plan"][0]]
+    plan, plan_acts, games = [], [], []
+    h = g.clone()
+    h.policies = pols
+    h.logging = True
+    try:
+        for t in ans["plan"]:
+            legal = {_fmt(a): a for a in h.legal_actions()}
+            if t not in legal:
+                break   # the copies drifted apart (a random effect): stop the plan here
+            a = legal[t]
+            games.append(h.clone())
+            plan.append(describe(h, a))
+            plan_acts.append(_act_json(h, a, refs))
+            if a[0] == "end":
+                break
+            n0 = len(h.log_lines)
+            h.do(a)
+            extra = [l.split(": ", 1)[-1] for l in h.log_lines[n0 + 1:]]
+            if extra:
+                plan[-1] += "  [" + "; ".join(extra) + "]"
+        else:
+            if ans.get("plan_end") == "won":
+                plan.append("(wins the game)")
+    except GameOver:
+        plan.append("(wins the game)")
+    out = {"plan": plan, "plan_actions": plan_acts, "lore_after_plan": [h.players[me].lore, h.players[1 - me].lore]}
+    best_j = _act_json(g, best, refs)
+    out["best"] = {**best_j, "score": None}
+    # other options: the search's mean rollout win chance for each candidate it played out
+    k = ans.get("scored_step", 0)
+    rg = games[k] if k < len(games) else None
+    ranking = []
+    if rg is not None:
+        legal = {_fmt(a): a for a in rg.legal_actions()}
+        for t, mean, n in sorted(ans.get("scores") or [], key=lambda x: -x[1]):
+            if t in legal:
+                ranking.append({"score": round(mean * 100, 1), "rollouts": n, **_act_json(rg, legal[t], refs)})
+    out["ranking"] = [out["best"]] + [r for r in ranking if r["text"] != best_j["text"]]
+    why = [(r["score"], r["text"]) for r in ranking][:2]
+    if best[0] == "ink":
+        why = [("ink", describe(g, best))] + why
+    out["score_kind"] = "win chance %"
+    out["rust_ms"] = ans.get("ms")
+    return {"out": out, "best": best, "after": h, "why": why}
 
 
 def _standin_warnings(g, me, plan_acts, all_actions, blind):

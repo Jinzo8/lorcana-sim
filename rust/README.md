@@ -42,7 +42,13 @@ redealt, our deck reshuffled, a fresh RNG; same copies and seeds for every move)
 more turns with human-style bots, scores the leaf as a chance to win (`leaf_value`, the one place a leaf is
 judged) and picks the best, with a pull toward the bot's own move. With `hide` (default) the bot's own ranking,
 inking, effect choices and the hard rules also see a redealt copy, so nothing reads hidden cards. The
-opponent's decklist is taken as known unless `infer` is set.
+opponent's decklist is taken as known unless `infer` is set. Every redeal goes through `SearchPolicy::guess`
+(trait `HandGuess`), the hook for a model of the opponent's likely hand.
+
+`algo=mcts` (`src/bot/mcts.rs`) swaps the playouts for a tree over both players' moves: the same root (sequential
+halving over the bot's top moves), then PUCT below it with the bot's instincts as priors, a short playout and the
+value model at each new leaf. It ties the flat search head to head so far, so it is opt-in
+(results/rust/mcts.md).
 
 Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
 
@@ -51,6 +57,7 @@ Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
 | `mooo`, `cody`, `matt` | the bot as before (no search; still identical to Python) |
 | `mooo+search` | MOOO with the search, `roster::default_search` settings |
 | `mooo+search:depth=3,sims=36,leaf=learned` or `mooo+search:{"depth":3}` | with these `SearchConfig` fields changed |
+| `mooo+search:algo=mcts` | MOOO with the tree search (`iters=100,leaf_turns=2` by default) |
 | `zach` | MOOO + search (`roster::zach_search`) |
 | `zach-search` | ZACH without search (= MOOO) |
 
@@ -73,6 +80,7 @@ rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bo
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
 rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 rust/target/release/circle --out data/circle --secs 300 --threads 4   # circle of life: MOOO vs CODY/MATT -> human-model training rows
+rust/target/release/advise < requests.jsonl       # the overlay's move choice (advisor/advise.py calls it; results/advisor-rust)
 ```
 
 Bot names: `cody`, `matt`, `mooo` play on the v5 human move model (the default since 2026-12-10, results/policy-v5;

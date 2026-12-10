@@ -274,3 +274,22 @@ def test_duels_turn_counters_for_either_player():
     st = to_state(snap)
     opp = st["players"][0]
     assert opp["chars_played"] == 1 and opp["discarded_turn"] == 2 and "discarded_turn" not in st["players"][1]
+
+
+def test_day_camp_judy_after_another_character():
+    """Hayden 2026-12-10: the overlay suggested Judy Hopps - Day Camp Instructor, then Higgins. LEND A PAW only inks
+    the top card if another character was played first, so Higgins goes first (Python AI and the Rust search)."""
+    from lorcana import rust
+    st = {"me": 0, "active": 0, "turn": 5, "phase": "main", "my_deck": "porfiry", "opp_deck": "porfiry",
+          "players": [
+              {"lore": 2, "inked": False, "hand": ["13-15", "14-PD1-13", "10-5", "14-206", "11-10"], "deck_count": 40,
+               "inkwell": [{"id": "10-5", "exerted": False}, {"id": "14-9", "exerted": False}], "play": [], "discard": []},
+              {"lore": 2, "inked": True, "hand_count": 6, "deck_count": 40,
+               "inkwell": [{"id": "10-5", "exerted": True}] * 3, "play": [{"id": "14-9", "exerted": True, "dry": True}],
+               "discard": []}]}
+    engines = [False] + ([True] if rust.binary("advise") else [])
+    for use_rust in engines:
+        plan = [s.split("  [")[0] for s in advise(copy.deepcopy(st), use_rust=use_rust)["plan"]]
+        plays = [s for s in plan if s.startswith("Play")]
+        assert plays.index("Play Higgins - Undercover Officer (1 ink)") < \
+            plays.index("Play Judy Hopps - Day Camp Instructor (2 ink)"), (use_rust, plan)

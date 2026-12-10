@@ -65,8 +65,30 @@ The model reads only `learn::policy::observe` (visible zones: own hand, both boa
 opponent's revealed ink and known hand cards) and the turn context. In data generation everything was read from
 the search's redealt copy, so no record holds the opponent's real hand or deck order.
 
-## Next (not done; Hayden asked for one round until there is more search game data)
-- Round 2: `distill_data --teacher mooo-d1+search` (the search with the better instincts), retrain from d1.
+## Round 2: d2 (2026-12-10, `league-d2-fresh-seed2001.txt`)
+Hayden asked for a second round. Teacher: the new default `mooo+search` (d1 instincts, d1 MOOO rollouts),
+3,149 games, 105,017 positions (10.3% overruled), opponents the d1 CODY / MATT / MOOO; it won 64.1% against them.
+d2 = d1 fine-tuned on the new data alone (6 epochs, lr 1e-3, top-6 moves; adding round 1's data or a lower rate was
+no better on seed 7). `rust/data/policy_d2.json`, bots `-d2`. **Not the default.**
+
+Fresh seed 2001, 4,000 games per opponent, opponents are the d1 defaults:
+
+| Bot | vs CODY | vs MATT | vs MOOO | Mean |
+|---|---|---|---|---|
+| mooo (d1) | 58.0% | 52.2% | 50.0% | 53.4% |
+| mooo-d2 | 58.6% | 54.0% | 51.8% | 54.8% (+1.4) |
+| matt (d1) | 56.4% | 50.0% | 47.8% | 51.4% |
+| matt-d2 | 52.9% | 47.2% | 44.7% | 48.3% (-3.1) |
+| cody (d1) | 50.0% | 43.6% | 42.0% | 45.2% |
+| cody-d2 | 44.4% | 39.8% | 39.2% | 41.1% (-4.1) |
+
+Round 2 gains a third of round 1 for MOOO and hurts the other two. The corrections are learned on top of MOOO's own
+added terms (fundamentals, its lean, temperature 0); after two rounds they fit MOOO and no longer suit MATT's and
+CODY's styles, which sample at temperature 0.5 and 1. A MATT or CODY version would need its own teacher
+(`distill_data --teacher matt+search`).
+
+## Next (not done)
+- Per-bot teachers (`matt+search`, `cody+search`) so each bot learns corrections that fit its own style.
 - Store the search's playout values per move to train on soft targets, which should cut the label noise.
 - More teacher data: positions grow ~60k an hour on 4 cores.
 
