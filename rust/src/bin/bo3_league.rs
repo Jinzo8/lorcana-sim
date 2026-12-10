@@ -31,7 +31,10 @@ use std::time::Instant;
 
 use lorcana::bot::roster;
 use lorcana::cards::deck;
-use lorcana::policy::Policy;
+use lorcana::policy::{AskInfo, Choice, Policy};
+use lorcana::Action;
+use std::cell::RefCell;
+use std::rc::Rc;
 use lorcana::rng::PyRandom;
 use lorcana::Game;
 use serde::{Deserialize, Serialize};
@@ -72,13 +75,100 @@ fn build(e: &Entry, seed: u64) -> Box<dyn Policy> {
     roster::build_spec(&s, seed)
 }
 
-/// One game: (winner seat or None, turns, lore, mulligans)
-fn game(es: [&Entry; 2], first: u8, s: u64) -> (Option<u8>, i32, [i32; 2], [usize; 2]) {
-    let pols = [build(es[0], s * 13 + 1), build(es[1], s * 13 + 2)];
+/// Per-seat counts of chosen moves (for the play-pattern report): quests, Leviathan plays, Malicious plays,
+/// Wither plays, Wither played on a turn after Malicious was played that turn, Retro Evolution Device uses.
+#[derive(Default, Clone, Serialize)]
+struct Tally {
+    quest: u32,
+    leviathan: u32,
+    malicious: u32,
+    wither: u32,
+    wither_after_malicious: u32,
+    red: u32,
+    /// The Leviathans seen in our play area (however they got there, e.g. via Retro Evolution Device)
+    leviathan_in_play: u32,
+    #[serde(skip)]
+    mal_turn: i32,
+    #[serde(skip)]
+    levi_seen: Vec<lorcana::Uid>,
+}
+
+struct Counting {
+    inner: Box<dyn Policy>,
+    t: Rc<RefCell<Tally>>,
+}
+
+impl Policy for Counting {
+    fn mulligan(&mut self, g: &Game, p: u8, hand: &[lorcana::Uid]) -> Vec<lorcana::Uid> {
+        self.inner.mulligan(g, p, hand)
+    }
+    fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
+        let i = self.inner.choose_action(g, p, actions);
+        let name = |u: lorcana::Uid| g.c(u).d.name;
+        let mut t = self.t.borrow_mut();
+        for &u in &g.players[p as usize].play {
+            if name(u).starts_with("The Leviathan") && !t.levi_seen.contains(&u) {
+                t.levi_seen.push(u);
+                t.leviathan_in_play += 1;
+            }
+        }
+        let card = match &actions[i] {
+            Action::Quest(_) => {
+                t.quest += 1;
+                None
+            }
+            Action::Play(u) | Action::Shift(u, _, _) | Action::Sing(u, _) => Some(name(*u)),
+            Action::Ability(u, _, _) | Action::GenAbility(u, _) => {
+                if name(*u).starts_with("Retro Evolution Device") {
+                    t.red += 1;
+                }
+                None
+            }
+            _ => None,
+        };
+        if let Some(n) = card {
+            if n.starts_with("The Leviathan") {
+                t.leviathan += 1;
+            } else if n.starts_with("Malicious, Mean, and Scary") {
+                t.malicious += 1;
+                t.mal_turn = g.turn;
+            } else if n.starts_with("To Wither a Flower") {
+                t.wither += 1;
+                if t.mal_turn == g.turn {
+                    t.wither_after_malicious += 1;
+                }
+            }
+        }
+        i
+    }
+    fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        self.inner.choose(g, p, kind, options, info)
+    }
+    fn decide(&mut self, g: &Game, p: u8, kind: &'static str, default: bool, uid: Option<lorcana::Uid>) -> bool {
+        self.inner.decide(g, p, kind, default, uid)
+    }
+    fn last_ask(&self) -> Option<usize> {
+        self.inner.last_ask()
+    }
+    fn options_shrunk(&mut self, asks: &[usize], len: usize) {
+        self.inner.options_shrunk(asks, len)
+    }
+}
+
+/// One game: (winner seat or None, turns, lore, mulligans, move counts)
+fn game(es: [&Entry; 2], first: u8, s: u64) -> (Option<u8>, i32, [i32; 2], [usize; 2], [Tally; 2]) {
+    let ts = [Rc::new(RefCell::new(Tally::default())), Rc::new(RefCell::new(Tally::default()))];
+    let pols: [Box<dyn Policy>; 2] = [
+        Box::new(Counting { inner: build(es[0], s * 13 + 1), t: ts[0].clone() }),
+        Box::new(Counting { inner: build(es[1], s * 13 + 2), t: ts[1].clone() }),
+    ];
     let (da, db) = (deck(&es[0].deck).unwrap(), deck(&es[1].deck).unwrap());
     let mut g = Game::new([&da, &db], pols, s, Some(first));
     let w = g.play_game();
-    (w, g.turn, [g.players[0].lore, g.players[1].lore], [g.players[0].mulligan_n as usize, g.players[1].mulligan_n as usize])
+    let turns_lore = (g.turn, [g.players[0].lore, g.players[1].lore], [g.players[0].mulligan_n as usize, g.players[1].mulligan_n as usize]);
+    drop(g);
+    let tally = [ts[0].borrow().clone(), ts[1].borrow().clone()];
+    (w, turns_lore.0, turns_lore.1, turns_lore.2, tally)
 }
 
 /// A Bo3 match between entrants a and b (seat 0 = a in every game). Returns the game lines and the match winner
@@ -95,7 +185,7 @@ fn play_match(m: usize, a: &Entry, b: &Entry, seed: u64) -> (Vec<serde_json::Val
         let s = seed * 10 + k;
         let t0 = Instant::now();
         let gfirst = first;
-        let (w, turns, lore, mull) = game([a, b], first, s);
+        let (w, turns, lore, mull, tally) = game([a, b], first, s);
         if let Some(x) = w {
             wins[x as usize] += 1;
             first = 1 - x; // the loser goes first
@@ -104,6 +194,7 @@ fn play_match(m: usize, a: &Entry, b: &Entry, seed: u64) -> (Vec<serde_json::Val
             "match": m, "game": k + 1, "players": [a.name, b.name], "decks": [a.deck, b.deck], "first": if gfirst == 0 { a.name.clone() } else { b.name.clone() },
             "winner": w.map(|x| if x == 0 { a.name.clone() } else { b.name.clone() }),
             "turns": turns, "lore": lore, "mull": mull, "seed": s, "secs": (t0.elapsed().as_secs_f64() * 10.0).round() / 10.0,
+            "moves": tally,
         }));
     }
     let mw = if wins[0] > wins[1] { Some(0) } else if wins[1] > wins[0] { Some(1) } else { None };
