@@ -22,3 +22,4 @@ pub mod notes;
 pub mod control;
 pub mod lines;
 pub mod race;
+pub mod deep;

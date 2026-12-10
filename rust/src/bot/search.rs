@@ -85,6 +85,10 @@ pub struct SearchConfig {
     /// add this x the Emerald/Ruby setup score (bot/leviathan.rs `setup`: combo potential + discard fuel, faded on a
     /// short clock) to the leaf's win logit; 0 = off
     pub leaf_combo: f64,
+    /// add this x the deep principles' position score (bot/deep.rs `position`, in lore, pieces and weights from
+    /// `deep`) to the leaf's win logit; 0 = off
+    pub leaf_deep: f64,
+    pub deep: super::deep::DeepCfg,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
     /// how a redeal fills the opponent's hidden hand (src/guess): "uniform" (every unseen card alike), "model"
@@ -151,6 +155,8 @@ impl Default for SearchConfig {
             leaf: "value".into(),
             leaf_fund: 0.0,
             leaf_combo: 0.0,
+            leaf_deep: 0.0,
+            deep: super::deep::DeepCfg::default(),
             hide: true,
             guess: "uniform".into(),
             plan: String::new(),
@@ -322,7 +328,7 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
         "value" => crate::value::win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
     };
-    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 {
+    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 && cfg.leaf_deep == 0.0 {
         return v;
     }
     let v = v.clamp(1e-6, 1.0 - 1e-6);
@@ -332,6 +338,9 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     }
     if cfg.leaf_combo != 0.0 {
         z += cfg.leaf_combo * super::leviathan::setup(h, p);
+    }
+    if cfg.leaf_deep != 0.0 {
+        z += cfg.leaf_deep * super::deep::position(h, p, &cfg.deep);
     }
     1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
 }
@@ -490,6 +499,10 @@ impl SearchPolicy {
     fn roll_pols_goal(&self, s: u64, goal: Option<(u8, Goal)>) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
             let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown rollout bot");
+            // rollouts stay light: the deep principles only when the rollout bot's name asks for them
+            if !self.cfg.roll.contains("-deep") {
+                c.deep = super::deep::DeepCfg::default();
+            }
             if let Some(t) = self.cfg.roll_temp {
                 c.temp = t;
             }

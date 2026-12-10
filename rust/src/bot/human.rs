@@ -80,6 +80,8 @@ pub struct BotConfig {
     /// lore race nudge (bot/race.rs `race_bonus`): logit per lore; quest harder when the race clock says we get to
     /// 20 first, hit their questers when it says they do; 0 = off. Rust only (bot names ending "-race").
     pub race: f64,
+    /// deep principles (bot/deep.rs): a weight per piece, all 0 = off. Rust only (bot names with "-deep").
+    pub deep: super::deep::DeepCfg,
     /// look for a winning line this turn with any moves (race::find_lethal), not only quests, before anything
     /// else. Rust only (bot names ending "-race" / "-lethal").
     pub lethal: bool,
@@ -149,6 +151,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         combo_gate: false,
         notes: false,
         race: 0.0,
+        deep: super::deep::DeepCfg::default(),
         lethal: false,
     };
     match name.to_ascii_lowercase().as_str() {
@@ -215,6 +218,7 @@ impl HumanPolicy {
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
     pub fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        super::deep::set_engine_w(self.cfg.deep.engine);
         let actions = if actions.len() > 1 { sanity::prune(g, p, actions, !self.gr.simulating) } else { actions.to_vec() };
         let mut a = self.choose_action_inner(g, p, &actions);
         if !self.gr.simulating && actions.len() > 1 {
@@ -250,6 +254,7 @@ impl HumanPolicy {
 
     /// GreedyPolicy.choose_ink's decision: Ok(the ink move), or Err(the other moves) when it would not ink now.
     pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        super::deep::set_engine_w(self.cfg.deep.engine);
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
         // a deck note with its own inking (notes.rs ink_plan) decides in place of everything below
         if !rest.is_empty() {
@@ -296,6 +301,9 @@ impl HumanPolicy {
         if let Some(n) = self.deck_note(g, p) {
             inks = super::notes::filter_inks(n, g, p, inks);
         }
+        if self.cfg.deep.par != 0.0 {
+            inks = super::deep::filter_inks(g, p, inks, &self.cfg.deep);
+        }
         let i = self.gr.ink_pick(g, p, &inks);
         Ok(inks[i].clone())
     }
@@ -322,6 +330,7 @@ impl HumanPolicy {
 
     /// The bot's move logits (log P_human + lean + gain + trade + fundamentals) and the human model's own top move.
     pub fn instinct(&self, g: &Game, p: u8, actions: &[Action]) -> (Vec<f64>, usize) {
+        super::deep::set_engine_w(self.cfg.deep.engine);
         if !self.cfg.policy {
             let w = if self.cfg.value != 0.0 { self.cfg.value } else { 1.0 };
             let lp: Vec<f64> = value_nudge(g, p, actions).into_iter().map(|x| w * x).collect();
@@ -411,6 +420,14 @@ impl HumanPolicy {
             for i in 0..lp.len() {
                 lp[i] += self.cfg.race * v[i];
             }
+        }
+        if self.cfg.deep.any() && !self.gr.simulating {
+            let v = super::deep::logits(g, p, actions, &self.cfg.deep);
+            let before = argmax(&lp);
+            for i in 0..lp.len() {
+                lp[i] += v[i];
+            }
+            super::deep::count(argmax(&lp) != before);
         }
         (lp, top)
     }
@@ -560,6 +577,7 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        super::deep::set_engine_w(self.cfg.deep.engine);
         if let Some(n) = self.deck_note(g, p) {
             if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
                 return Some(j);
