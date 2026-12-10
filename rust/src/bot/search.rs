@@ -79,6 +79,10 @@ pub struct SearchConfig {
     /// when the bot's instinct skips inking (it has "enough" ink), still search its ink card against the other
     /// moves, so the rollouts decide whether to ink (LookaheadPolicy.search_ink). The overlay turns it on.
     pub ink_search: bool,
+    /// information first (bot/infofirst.rs, for search bots): every legal move that draws or looks at cards is a
+    /// candidate, and one whose score is within this much (chance to win) of the best move is made first; 0 = off
+    /// (0.01 lost 46.5% to 53.5% against plain MOOO + search over 1,000 games, results/info-first/README.md)
+    pub info_tie: f64,
 }
 
 impl Default for SearchConfig {
@@ -101,6 +105,7 @@ impl Default for SearchConfig {
             leaf_combo: 0.0,
             hide: true,
             ink_search: false,
+            info_tie: 0.0,
         }
     }
 }
@@ -446,6 +451,13 @@ impl SearchPolicy {
             return top;
         }
         order.truncate(self.cfg.cands.max(1));
+        if self.cfg.info_tie > 0.0 {
+            for k in 0..acts.len() {
+                if !order.contains(&k) && sanity::info_move(seen, &acts[k]) {
+                    order.push(k);
+                }
+            }
+        }
         if let Some(k) = plan {
             if !order.contains(&k) {
                 order.push(k);
@@ -493,6 +505,17 @@ impl SearchPolicy {
             && score(sum[best], cnt[best], best) - score(sum[top], cnt[top], top) < self.cfg.margin
         {
             best = top;
+        }
+        if self.cfg.info_tie > 0.0 && !ink_pick && !sanity::info_move(seen, &acts[best]) {
+            // information first: the best-scored information move that is close enough
+            let b = score(sum[best], cnt[best], best);
+            if let Some(&k) = order
+                .iter()
+                .filter(|&&k| cnt[k] > 0 && sanity::info_move(seen, &acts[k]) && score(sum[k], cnt[k], k) >= b - self.cfg.info_tie)
+                .max_by(|&&a, &&c| score(sum[a], cnt[a], a).partial_cmp(&score(sum[c], cnt[c], c)).unwrap())
+            {
+                best = k;
+            }
         }
         if best != top {
             self.stats.changed += 1;

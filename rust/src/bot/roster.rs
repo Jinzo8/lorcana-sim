@@ -8,6 +8,8 @@
 //!   "zach-search"                          search off (ZACH without search is MOOO)
 //!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
 //!                                          default when its own deck matches one (bot_config alone keeps them off)
+//!   "mooo+info", "cody+info"               with information first (bot/infofirst.rs); off by default: no gain
+//!                                          for CODY/MATT/MOOO, a loss for the search bots (results/info-first)
 //! A bot whose `allow_search` is false refuses "+search" (and plays without search even if it had a default).
 //!
 //! To give a new bot the search: implement `search::Searchable` for its policy (every method has a default),
@@ -28,6 +30,8 @@ pub struct BotSpec {
     pub allow_search: bool,
     /// its search settings (None: plays without search unless the name says "+search")
     pub search: Option<SearchConfig>,
+    /// information first (bot/infofirst.rs): "+info" turns it on (off by default, results/info-first)
+    pub info_first: bool,
 }
 
 /// ZACH's search (results/rust/zach-search.md): MOOO's instincts, 96 rollouts over the top 6 moves, 3 turns deep.
@@ -96,7 +100,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "starscreen" => "starscreen",
         _ => cfg.name,
     };
-    Some(BotSpec { name, cfg, allow_search, search })
+    Some(BotSpec { name, cfg, allow_search, search, info_first: false })
 }
 
 /// `opts` ("key=value,key=value" or a JSON object) applied on top of `base`.
@@ -127,7 +131,9 @@ pub fn parse_search(base: SearchConfig, opts: &str) -> Result<SearchConfig, Stri
 pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-notes": play without the deck notes (bot/notes.rs), which every roster bot applies by default
     let no_notes = name.contains("-notes");
-    let name = &name.replace("-notes", "");
+    // "+info": information first (bot/infofirst.rs)
+    let info = name.contains("+info");
+    let name = &name.replace("-notes", "").replace("+info", "");
     // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
     let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
@@ -163,6 +169,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     if no_notes {
         s.cfg.notes = false;
     }
+    if info {
+        s.info_first = true;
+    }
     Ok(s)
 }
 
@@ -173,10 +182,16 @@ fn make_bot(s: &BotSpec, seed: u64) -> Box<dyn Searchable> {
 
 /// A policy for the spec. The bot gets `seed` as it always has, so a bot without search plays exactly as before.
 pub fn build_spec(s: &BotSpec, seed: u64) -> Box<dyn Policy> {
-    match &s.search {
+    let bot: Box<dyn Policy> = match &s.search {
         None => Box::new(HumanPolicy::new(s.cfg.clone(), seed)),
         Some(c) => Box::new(SearchPolicy::wrap(make_bot(s, seed), c.clone(), seed)),
+    };
+    if !s.info_first {
+        return bot;
     }
+    // the copy's turn in the check is played by the bot itself, without search and without this layer
+    let plain = BotSpec { search: None, info_first: false, ..s.clone() };
+    Box::new(super::infofirst::InfoFirst::new(bot, plain, seed))
 }
 
 /// A policy for the bot name (with its search switch).
