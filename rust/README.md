@@ -70,6 +70,8 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
 - **Full replay check (2026-12-10, Hayden's PC):** all of his duels.ink replays, 8,450 games and 668,020 moves.
   The first run found 22 games (28 moves) that differed, all Mulan cards; both engines were fixed (old
   printings that alias an alias now resolve fully in Python, and Triple Shot no longer damages a location).
+  The re-check after the fix: 8,450 of 8,450 games and 668,020 of 668,020 moves identical (Python 1,702 s,
+  Rust 196 s). The alias fix also lifted Python's sim-check "ok" moves from 471,134 to 476,631.
 - **Tools switched (2026-12-10):** `bot_league`, `deck_league`, `random_league --no-reveal`, `bot_tournament` and
   `human_games` give byte-identical output with `LORCANA_ENGINE=python` and with Rust.
 
