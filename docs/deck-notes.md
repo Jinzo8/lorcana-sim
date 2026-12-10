@@ -22,6 +22,7 @@ bot they wrap (move ranking, inking, effect choices); the rollouts inside the se
 | `bias` | `kind`, `logit` | add `logit` to every move of that kind (`challenge`, `quest`, `play`, `sing`, ...) |
 | `combo` | `first`, `then`, `from_turn`, `min_kill`, `logit` | from own turn `from_turn`, push `first` when `then` is in hand, still castable this turn, and the 1 + 2 damage would banish `min_kill`+ characters; push `then` onto 2+ damaged characters |
 | `prefer` | `choice`, `cards` | for this effect choice (e.g. `play_from_discard`), take the first of these cards on offer |
+| `want` | `cards`, `logit` | +logit to play one of these cards while no copy is in play, half of it to use its ability |
 | `ink_plan` | `plan` | the deck's own inking and "choose and discard" answers, in place of the general ones (`leviathan`: `notes.rs` `leviathan_keep`) |
 
 Each rule carries a `why` with its evidence, and each deck a `left_out` list of what was tried and didn't help.

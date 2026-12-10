@@ -11,6 +11,8 @@
 //!                                          settings, "mooo+turnplan+search" keeps it on under the search
 //!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
 //!                                          default when its own deck matches one (bot_config alone keeps them off)
+//!   "mooo+cfg:principles=1,race=0.5"       any numeric or on/off BotConfig field set by name (BotConfig::set);
+//!                                          goes last, after any search switch: "mooo+search:sims=24+cfg:fund=3"
 //! A bot whose `allow_search` is false refuses "+search" (and plays without search even if it had a default).
 //!
 //! To give a new bot the search: implement `search::Searchable` for its policy (every method has a default),
@@ -35,6 +37,8 @@ pub struct BotSpec {
     /// the turn planner's settings (bot/turnplan.rs). On by default for the plain bots; "-turnplan" turns it off, "+turnplan"
     /// turns it on (also under the search, where it is off by default)
     pub turnplan: Option<TurnPlanConfig>,
+    /// keep the turn planner on under the search (CODY and MATT; the others need "+turnplan" for that)
+    pub plan_under_search: bool,
 }
 
 /// ZACH's search (results/rust/zach-search.md): MOOO's instincts, 96 rollouts over the top 6 moves, 3 turns deep.
@@ -59,14 +63,23 @@ pub fn default_search() -> SearchConfig {
     }
 }
 
+/// CODY's and MATT's search since 2026-12-10 (Hayden: "search ahead but only one turn"): 16 playouts a move, through
+/// the opponent's reply only (depth 1), with the turn planner kept on underneath and the bot's own instincts ranking
+/// the moves. About 2 core-seconds a game; "cody-search" / "matt-search" play without it, as cheap as MOOO.
+/// Measured (results/bots/cody-matt-upgrade.md): CODY 55.0% vs MOOO over 800 games (49.9% without the search).
+pub fn one_turn_search() -> SearchConfig {
+    SearchConfig { depth: 1, sims: 16, ..default_search() }
+}
+
 /// STARSCREEN's search: the roster default with the value model as the leaf, plus the six fundamentals' position
 /// score (bot/fundamentals.rs) added to the leaf's win logit at 0.05 per lore. MOOO's instincts.
 pub fn starscreen_search() -> SearchConfig {
     SearchConfig { leaf: "value".into(), leaf_fund: 0.05, ..default_search() }
 }
 
-/// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
-/// may be given it; ZACH is MOOO with the search on.
+/// The roster. MOOO plays without search by default and may be given it; ZACH is MOOO with the search on. CODY and
+/// MATT search one turn ahead by default since 2026-12-10 (`one_turn_search`; "cody-search" turns it off, and
+/// "cody-classic" / "matt-classic" are the bots from before that day, without search).
 pub fn spec(name: &str) -> Option<BotSpec> {
     let lower = name.to_ascii_lowercase();
     // "<bot>-er": the bot with the Emerald/Ruby Leviathan plan and the Malicious + To Wither a Flower combo on
@@ -130,7 +143,8 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         return Some(s);
     }
     let (bot, allow_search, search) = match lower.as_str() {
-        "cody" | "matt" | "mooo" => (lower.as_str(), true, None),
+        "cody" | "matt" => (lower.as_str(), true, Some(one_turn_search())),
+        "mooo" => (lower.as_str(), true, None),
         // any other bot that bot_config knows (e.g. new model versions) may search too
         other if bot_config(other).is_some() => (other, true, None),
         "zach" => ("mooo", true, Some(zach_search())),
@@ -153,7 +167,9 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     // the turn planner on by default (Hayden, 2026-12-10; results/turnplan), except for the -v4 bots (Python-identical)
     // and the bots that search by default (the planner adds nothing under the search)
     let turnplan = (cfg.net != super::human::Net::V4 && search.is_none()).then(TurnPlanConfig::default);
-    Some(BotSpec { name, cfg, allow_search, search, turnplan })
+    let plan_under_search = matches!(lower.as_str(), "cody" | "matt");
+    let turnplan = if plan_under_search { Some(TurnPlanConfig::default()) } else { turnplan };
+    Some(BotSpec { name, cfg, allow_search, search, turnplan, plan_under_search })
 }
 
 /// `opts` ("key=value,key=value" or a JSON object) applied on top of `base`.
@@ -190,6 +206,12 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-notes": play without the deck notes (bot/notes.rs), which every roster bot applies by default
     let no_notes = name.contains("-notes");
     let name = &name.replace("-notes", "");
+    // "+cfg:key=value,..." (always last): BotConfig fields set by name, e.g. "mooo+search+cfg:principles=1"
+    let (name, cfg_opts) = match name.split_once("+cfg:") {
+        Some((n, o)) => (n.to_string(), Some(o.to_string())),
+        None => (name.to_string(), None),
+    };
+    let name = &name;
     // "-nodeep": play without the deep principles (bot/deep.rs), which every roster bot applies by default
     let no_deep = name.contains("-nodeep");
     let name = &name.replace("-nodeep", "");
@@ -211,7 +233,7 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
     let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
-    let mut s = spec(bot).ok_or_else(|| format!("unknown bot {bot} (cody, matt, mooo, zach)"))?;
+    let mut s = spec(bot).ok_or_else(|| format!("unknown bot {bot} (cody, matt, mooo, zach, cody-classic, matt-classic)"))?;
     if !s.allow_search {
         s.search = None;
     }
@@ -282,11 +304,15 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     if no_notes {
         s.cfg.notes = false;
     }
+    for kv in cfg_opts.iter().flat_map(|o| o.split(',')).filter(|kv| !kv.is_empty()) {
+        let (k, v) = kv.split_once('=').ok_or_else(|| format!("bot setting {kv}: expected key=value"))?;
+        s.cfg.set(k.trim(), v.trim())?;
+    }
     // with the search on, the planner only when the name asks for it ("+turnplan+search"); without it, on for every
     // bot but the -v4 ones ("zach-search" plays as "mooo")
     // nor for the "-race" / "-lethal" bots, whose lethal finder runs inside the bot's own move choice, which the
     // planner replaces ("+turnplan" still turns it on)
-    s.turnplan = (s.search.is_none() && s.cfg.net != super::human::Net::V4 && !s.cfg.lethal && s.cfg.race == 0.0)
+    s.turnplan = ((s.search.is_none() || s.plan_under_search) && s.cfg.net != super::human::Net::V4 && !s.cfg.lethal && s.cfg.race == 0.0)
         .then(TurnPlanConfig::default);
     if plan.is_some() {
         s.turnplan = plan;

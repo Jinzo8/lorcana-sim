@@ -1,0 +1,58 @@
+{
+  "anchor": "mooo",
+  "anchor_rating": 1500.0,
+  "seed": 1,
+  "blocks": 36,
+  "gauntlet": [
+    {
+      "label": "cody",
+      "bot": "cody"
+    },
+    {
+      "label": "matt",
+      "bot": "matt"
+    },
+    {
+      "label": "mooo",
+      "bot": "mooo"
+    },
+    {
+      "label": "mooo+search",
+      "bot": "mooo+search"
+    }
+  ],
+  "decks": [
+    {
+      "name": "circle-of-life-worlds",
+      "archetype": "control"
+    },
+    {
+      "name": "emerald-ruby-worlds",
+      "archetype": "control"
+    },
+    {
+      "name": "emerald-amethyst-red",
+      "archetype": "control"
+    },
+    {
+      "name": "amber-steel-worlds",
+      "archetype": "aggro"
+    },
+    {
+      "name": "princess-aggro-worlds",
+      "archetype": "aggro"
+    },
+    {
+      "name": "detectives-worlds",
+      "archetype": "midrange"
+    },
+    {
+      "name": "porfiry",
+      "archetype": "midrange"
+    },
+    {
+      "name": "porfiry-v1",
+      "archetype": "midrange"
+    }
+  ]
+}
