@@ -4,11 +4,13 @@
 //! move, the index of the move played, plus who won. Train on it, put the new net back in the bots, play again.
 //!
 //! Usage: circle --out DIR [--secs 300] [--games N] [--seed 500000] [--threads 4]
-//!               [--hero mooo] [--opps cody,matt] [--hero-deck <deck>] [--record all|hero]
+//!               [--hero mooo] [--opps cody,matt] [--hero-deck <deck>] [--record all|hero] [--events]
 //!
 //! Games: hero vs each opponent in turn, seats alternating, both decks drawn at random from the league pool (or the
 //! hero always on --hero-deck). Stops at --games or when --secs have passed (games already started finish).
-//! Writes DIR/games.jsonl (one line per game) and DIR/decisions.jsonl.gz (one line per decision):
+//! Writes DIR/games.jsonl (one line per game; with --events also every mulligan [seat, 0, "mull", hand, back],
+//! move [seat, turn, kind, card, target, my lore, their lore, ink available] and card choice
+//! [seat, turn, "choice", kind, card]) and DIR/decisions.jsonl.gz (one line per decision):
 //!   {"s": game seed, "p": seat, "bot": mover, "opp": other bot, "deck", "opp_deck", "t": turn,
 //!    "d": dense (encode.dense), "rows": [[kind index, card id|null, challenge target id|null, phi[37]], ...],
 //!    "y": index of the move played, "r": 1 the mover won / 0 lost / 0.5 draw}
@@ -52,6 +54,8 @@ struct Recorder {
     gr: Greedy,
     on: bool,
     buf: Rc<RefCell<Vec<Rec>>>,
+    /// with --events: every move, mulligan and card choice, for deck analysis
+    ev: Option<Rc<RefCell<Vec<Value>>>>,
 }
 
 impl Recorder {
@@ -91,17 +95,39 @@ impl Recorder {
 
 impl Policy for Recorder {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
-        self.inner.mulligan(g, p, hand)
+        let back = self.inner.mulligan(g, p, hand);
+        if let Some(ev) = &self.ev {
+            let ids = |v: &[Uid]| v.iter().map(|&u| g.c(u).d.id).collect::<Vec<_>>();
+            ev.borrow_mut().push(json!([p, 0, "mull", ids(hand), ids(&back)]));
+        }
+        back
     }
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
         let i = self.inner.choose_action(g, p, actions);
+        if let Some(ev) = &self.ev {
+            // [seat, turn, kind, card, challenge target, my lore, their lore, ink available] before the move
+            let a = &actions[i];
+            let id = |u: Uid| Value::from(g.c(u).d.id);
+            let t = match a {
+                Action::Challenge(_, t) => id(*t),
+                _ => Value::Null,
+            };
+            ev.borrow_mut().push(json!([p, g.turn, a.kind(), act_card(a).map(id).unwrap_or(Value::Null), t,
+                g.pl(p).lore, g.pl(1 - p).lore, g.ink_available(p)]));
+        }
         if self.on {
             self.record(g, p, &actions[i]);
         }
         i
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
-        self.inner.choose(g, p, kind, options, info)
+        let r = self.inner.choose(g, p, kind, options, info);
+        if let (Some(ev), Some(j)) = (&self.ev, r) {
+            if let Some(Choice::Card(u)) = options.get(j) {
+                ev.borrow_mut().push(json!([p, g.turn, "choice", kind, g.c(*u).d.id]));
+            }
+        }
+        r
     }
 }
 
@@ -111,7 +137,7 @@ struct Job {
     seed: u64,
 }
 
-fn play(job: &Job, hero_deck: Option<&str>, record_all: bool) -> (String, Vec<String>) {
+fn play(job: &Job, hero_deck: Option<&str>, record_all: bool, events: bool) -> (String, Vec<String>) {
     let s = job.seed;
     let mut rng = PyRandom::new(s * 7919 + 17);
     let mut decks = [*rng.choice(&POOL), *rng.choice(&POOL)];
@@ -120,12 +146,14 @@ fn play(job: &Job, hero_deck: Option<&str>, record_all: bool) -> (String, Vec<St
         decks[job.hero as usize] = hd;
     }
     let buf: Rc<RefCell<Vec<Rec>>> = Rc::new(RefCell::new(vec![]));
+    let ev: Option<Rc<RefCell<Vec<Value>>>> = if events { Some(Rc::new(RefCell::new(vec![]))) } else { None };
     let mk = |q: u8| -> Box<dyn Policy> {
         Box::new(Recorder {
             inner: HumanPolicy::new(bot_config(&job.bots[q as usize]).expect("unknown bot"), s * 13 + 1 + q as u64),
             gr: Greedy::default(),
             on: record_all || q == job.hero,
             buf: buf.clone(),
+            ev: ev.clone(),
         })
     };
     let (da, db) = (deck(decks[0]).expect("unknown deck"), deck(decks[1]).expect("unknown deck"));
@@ -151,10 +179,14 @@ fn play(job: &Job, hero_deck: Option<&str>, record_all: bool) -> (String, Vec<St
             .to_string()
         })
         .collect();
-    let game = json!({
+    let mut game = json!({
         "bots": job.bots, "hero": job.hero, "decks": decks, "first": first, "winner": wv, "seed": s,
         "turns": g.turn, "lore": [g.players[0].lore, g.players[1].lore], "decisions": n,
+        "mull": [g.players[0].mulligan_n, g.players[1].mulligan_n],
     });
+    if let Some(ev) = &ev {
+        game["events"] = Value::from(ev.borrow().clone());
+    }
     (game.to_string(), lines)
 }
 
@@ -174,6 +206,7 @@ fn main() {
         s
     });
     let record_all = get("--record").map_or(true, |r| r != "hero");
+    let events = args.iter().any(|a| a == "--events");
     for b in std::iter::once(&hero).chain(opps.iter()) {
         bot_config(b).unwrap_or_else(|| panic!("unknown bot {b} (search bots are left out)"));
     }
@@ -205,7 +238,7 @@ fn main() {
                 let hs = ((k / opps.len()) % 2) as u8;
                 let bots = if hs == 0 { [hero.clone(), opp.clone()] } else { [opp.clone(), hero.clone()] };
                 let job = Job { bots, hero: hs, seed: seed + k as u64 };
-                let (game, lines) = play(&job, hero_deck, record_all);
+                let (game, lines) = play(&job, hero_deck, record_all, events);
                 {
                     let mut f = dec_f.lock().unwrap();
                     for l in &lines {
