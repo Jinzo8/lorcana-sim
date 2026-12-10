@@ -59,6 +59,14 @@ pub fn starscreen_search() -> SearchConfig {
 /// may be given it; ZACH is MOOO with the search on.
 pub fn spec(name: &str) -> Option<BotSpec> {
     let lower = name.to_ascii_lowercase();
+    // "<bot>-er": the bot with the Emerald/Ruby Leviathan plan and the Malicious + To Wither a Flower combo on
+    if let Some(base) = lower.strip_suffix("-er") {
+        let mut s = spec(base)?;
+        s.cfg.er_plan = 4.0;
+        s.cfg.combo = 4.0;
+        s.name = crate::state::intern(&lower);
+        return Some(s);
+    }
     let (bot, allow_search, search) = match lower.as_str() {
         "cody" | "matt" | "mooo" => (lower.as_str(), true, None),
         // any other bot that bot_config knows (e.g. new model versions) may search too

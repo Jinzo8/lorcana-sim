@@ -54,6 +54,9 @@ pub struct BotConfig {
     /// false: ignore the human move model and every nudge on top of it; the move is picked from the value nudge
     /// alone (`value` x the value model's change in win logit), at the bot's temperature
     pub policy: bool,
+    /// Emerald/Ruby Leviathan plan (Retro Evolution Device on Olaf -> The Leviathan wipe): logit weight, 0 = off.
+    /// Also keeps Retro Evolution Device and Olaf out of the inkwell. Rust only (bot names ending "-er").
+    pub er_plan: f64,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -108,6 +111,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         principles: 0.0,
         value: 0.0,
         policy: true,
+        er_plan: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -214,6 +218,12 @@ impl HumanPolicy {
         } else if keep.len() < inks.len() {
             inks = keep;
         }
+        if self.cfg.er_plan != 0.0 {
+            let other: Vec<Action> = inks.iter().filter(|a| !is_er_piece(g, nets::act_card(a).unwrap())).cloned().collect();
+            if !other.is_empty() {
+                inks = other;
+            }
+        }
         if self.cfg.combo != 0.0 {
             let other: Vec<Action> = inks.iter().filter(|a| !is_piece(g, nets::act_card(a).unwrap())).cloned().collect();
             if !other.is_empty() {
@@ -288,6 +298,12 @@ impl HumanPolicy {
         if self.cfg.combo != 0.0 {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += combo_logit(g, p, a, self.cfg.combo);
+            }
+        }
+        if self.cfg.er_plan != 0.0 {
+            let ctx = ErCtx::new(g, p);
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += er_logit(g, p, a, &ctx, self.cfg.er_plan);
             }
         }
         if self.cfg.principles != 0.0 && !self.gr.simulating {
@@ -523,4 +539,82 @@ pub fn value_nudge(g: &Game, p: u8, actions: &[Action]) -> Vec<f64> {
             }
         })
         .collect()
+}
+
+pub const RETRO: &str = "11-100";
+pub const OLAF: &str = "11-122";
+pub const LEVIATHAN: &str = "12-125";
+pub const PHILLIP: &str = "9-73";
+
+fn is_er_piece(g: &Game, u: Uid) -> bool {
+    let id = g.c(u).d.id;
+    id == RETRO || id == OLAF
+}
+
+/// What the Leviathan plan needs to know about the position, once per decision.
+struct ErCtx {
+    lev_in_hand: bool,
+    /// a ready Retro Evolution Device of ours, and ink for its 1-ink cost
+    dev_ready: bool,
+    /// one of our characters in play costs 8+ (Olaf's printed cost is 9): Retro on it can play The Leviathan
+    body_in_play: bool,
+    /// what the wipe would banish now (eval::wipe_payoff, in char_value units)
+    payoff: f64,
+    discarded: i32,
+}
+
+impl ErCtx {
+    fn new(g: &Game, p: u8) -> Self {
+        let pl = g.pl(p);
+        let lev_in_hand = pl.hand.iter().any(|&u| g.c(u).d.id == LEVIATHAN);
+        let dev_ready = g.ink_available(p) >= 1
+            && pl.play.iter().any(|&u| g.c(u).d.id == RETRO && !g.c(u).exerted);
+        let body_in_play = g.chars(p).iter().any(|&u| g.c(u).d.cost >= 8 && g.c(u).d.id != LEVIATHAN);
+        let payoff = if lev_in_hand { super::eval::wipe_payoff(g, p) } else { 0.0 };
+        ErCtx { lev_in_hand, dev_ready, body_in_play, payoff, discarded: pl.discarded_turn }
+    }
+}
+
+/// The Leviathan plan's nudge for one move:
+/// - Retro Evolution Device's ability with an 8+ cost body in play and The Leviathan in hand: +2w when the wipe is
+///   live (a card already went to our discard this turn, the banished body makes 2) and hits something; -w while
+///   nothing has gone to the discard yet and an action could still be played first (play it, then fire);
+/// - an action while that line is set up and nothing went to the discard yet: +w (it turns the wipe on);
+/// - Olaf while The Leviathan is in hand and a Device is ready or in hand: +w (the body for the Device);
+/// - Prince Phillip when the opponent has damaged characters: +w/2 (his wipe).
+fn er_logit(g: &Game, p: u8, a: &Action, c: &ErCtx, w: f64) -> f64 {
+    let line = c.lev_in_hand && c.dev_ready && c.body_in_play;
+    match a {
+        Action::GenAbility(u, _) if g.c(*u).d.id == RETRO => {
+            if !(c.lev_in_hand && c.body_in_play) {
+                return 0.0;
+            }
+            if c.discarded >= 1 {
+                if c.payoff > 0.0 { 2.0 * w } else { 0.5 * w }
+            } else {
+                -w
+            }
+        }
+        Action::Play(u) => {
+            let d = g.c(*u).d;
+            if d.ctype == crate::cards::CardType::Action && line && c.discarded == 0 && c.payoff > 0.0 {
+                return w;
+            }
+            if d.id == OLAF && c.lev_in_hand {
+                let dev = g.pl(p).play.iter().chain(g.pl(p).hand.iter()).any(|&x| g.c(x).d.id == RETRO);
+                return if dev { w } else { 0.0 };
+            }
+            if d.id == PHILLIP && g.chars(1 - p).iter().any(|&x| g.c(x).damage > 0) {
+                return 0.5 * w;
+            }
+            0.0
+        }
+        Action::Shift(u, ..) if g.c(*u).d.id == PHILLIP => {
+            if g.chars(1 - p).iter().any(|&x| g.c(x).damage > 0) { 0.5 * w } else { 0.0 }
+        }
+        Action::Sing(u, _) => {
+            if line && c.discarded == 0 && c.payoff > 0.0 { w } else { 0.0 }
+        }
+        _ => 0.0,
+    }
 }
