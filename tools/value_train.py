@@ -353,7 +353,8 @@ def main():
         subsets["selfplay"] = te[~data.human[te]]
     pos = {k: np.searchsorted(te, v) for k, v in subsets.items()}
     report = {"model": {"dense": D, "cards": len(vocab), "h1": a.h1, "h2": a.h2, "k": a.k},
-              "training_positions": int(len(tr)), "folders": a.folders, "eval_calibration": [ca, cb], "test": {}}
+              "training_positions": int(len(tr)), "folders": a.folders, "best_val_log_loss": best,
+              "args": vars(a), "eval_calibration": [ca, cb], "test": {}}
     buckets = [(1, 4), (5, 8), (9, 12), (13, 99)]
     for name, idx in subsets.items():
         y = data.y[idx]

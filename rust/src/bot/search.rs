@@ -49,6 +49,9 @@ pub struct SearchConfig {
     pub infer: bool,
     /// skip the search when the instinct's top move leads the runner-up by more than this many nats (0 = never)
     pub sure: f64,
+    /// how a rollout's last position is judged: "eval" (win_prob of the hand-written evaluate, temperature wp_t) or
+    /// "value" (the learned value model, src/value: only what the searching player can see)
+    pub leaf: String,
 }
 
 impl Default for SearchConfig {
@@ -64,6 +67,7 @@ impl Default for SearchConfig {
             wp_t: 25.0,
             sure: 0.0,
             infer: false,
+            leaf: "eval".into(),
         }
     }
 }
@@ -101,6 +105,14 @@ pub fn win_prob(e: f64, t: f64, b: f64) -> f64 {
         return 0.0;
     }
     1.0 / (1.0 + (-(e / t + b).clamp(-50.0, 50.0)).exp())
+}
+
+/// The search's judgement of a position for p, as a chance to win (SearchConfig::leaf).
+pub fn leaf_value(g: &Game, p: u8, cfg: &SearchConfig) -> f64 {
+    match cfg.leaf.as_str() {
+        "value" => crate::value::win_prob(g, p),
+        _ => win_prob(evaluate(g, p), cfg.wp_t, 0.0),
+    }
 }
 
 /// Hide what p can't know in a copy of the game: the opponent's hand (except cards p has seen go there) is
@@ -249,7 +261,7 @@ impl SearchPolicy {
                 _ => 0.0,
             };
         }
-        win_prob(evaluate(&h, p), self.cfg.wp_t, 0.0)
+        leaf_value(&h, p, &self.cfg)
     }
 
     /// The search over the instinct's top candidates.
