@@ -13,6 +13,7 @@ pub mod fundamentals;
 pub mod matchup;
 pub mod roster;
 pub mod search;
+pub mod plan;
 pub mod principles;
 pub mod leviathan;
 pub mod notes;
