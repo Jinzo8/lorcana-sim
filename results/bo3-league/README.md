@@ -112,3 +112,22 @@ Champion STARSCREEN: lost the grand final to ZACH 1-2, won the reset 2-1. Placin
 The same three decks (Amber/Steel, Amethyst/Steel, Princess) took 1st-3rd in both runs, whichever bot played them.
 ZACH is the only bot in the top 2 both times. MOOO and KRISTON were out first both times, but both drew two of the
 three weaker decks, so that doesn't separate bot from deck. Two single runs: a hint, not a measurement.
+
+## de-3 (2026-12-10, cloud): new decks for the two weakest, tree search for one bot per tier
+
+`entries-de3.json`: de-2 with the two weakest decks over de-1 + de-2 swapped out (Amethyst/Ruby won 2 of 10 games,
+Amethyst/Emerald RED 5 of 15) for the two remaining non-Emerald/Ruby ink pairs: CODY Ruby/Steel (`ruby-steel`),
+KRISTON Ruby/Sapphire (`ruby-sapphire`). One bot per tier switched to the Monte Carlo tree search (`algo=mcts`,
+results/rust/mcts.md, halving root, 2-turn leaf playouts): KRISTON 300 walks, 3 turns, fundamentals leaf 0.15,
+principles 2.0; MOOO 100 walks, 3 turns; CODY 30 walks, 3 candidates, 1 turn. Same seed (700000) and seeding.
+
+Champion STARSCREEN (undefeated; grand final MOOO 2-1). Placings 1 STARSCREEN, 2 MOOO, 3 MATT, 4 ZACH, 5-6 CODY
+and KRISTON. 10 matches, 6 min. Log `de-3.txt`, games `de-3.jsonl`.
+
+- Same seed, decks and bots replay the same games: the matches
+  between unchanged flat-search bots repeat de-2 exactly (MATT v ZACH, STARSCREEN v MATT), so only matches with a changed bot
+  or deck carry new information.
+- MOOO, on the same Detectives deck that went out first in de-2 with flat search, reached the grand final with the
+  tree search: beat CODY 2-0, ZACH 2-1, MATT 2-0, lost to STARSCREEN 1-2 (ZACH 2-0 over him in round 1).
+- KRISTON (tree search, Ruby/Sapphire) lost all four games; CODY (tree search, Ruby/Steel) beat KRISTON 2-0, lost
+  to STARSCREEN and MOOO 0-2.
