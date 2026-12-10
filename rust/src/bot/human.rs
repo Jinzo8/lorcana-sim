@@ -67,12 +67,22 @@ pub struct BotConfig {
     /// Emerald/Ruby: early board (cheap characters on our first 5 turns, challenges on exerted questers then):
     /// logit weight, 0 = off. Bot names ending "-erx" / "-erb".
     pub er_block: f64,
+    /// plan-level search (bot/plan.rs): the goal this bot follows, nudging its moves by `goal_w` x the goal's
+    /// logits; Goal::None = off. Set by the search on its own side of the rollouts.
+    pub goal: super::plan::Goal,
+    pub goal_w: f64,
     /// gate the combo plan: only from own turn 5, and only against fast colours (matchup profile fast >= 0.5) or
     /// when the sweep would banish 3+ characters; pieces are protected from ink and discard only against fast colours
     pub combo_gate: bool,
     /// apply the deck notes (bot/notes.rs) when the bot's own deck matches one. Off here so bot_config stays the
     /// Python bots move for move; the roster (bot/roster.rs) turns it on for every bot ("-notes" turns it off).
     pub notes: bool,
+    /// lore race nudge (bot/race.rs `race_bonus`): logit per lore; quest harder when the race clock says we get to
+    /// 20 first, hit their questers when it says they do; 0 = off. Rust only (bot names ending "-race").
+    pub race: f64,
+    /// look for a winning line this turn with any moves (race::find_lethal), not only quests, before anything
+    /// else. Rust only (bot names ending "-race" / "-lethal").
+    pub lethal: bool,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -134,8 +144,12 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         er_plan: 0.0,
         er_dig: 0.0,
         er_block: 0.0,
+        goal: super::plan::Goal::None,
+        goal_w: 0.0,
         combo_gate: false,
         notes: false,
+        race: 0.0,
+        lethal: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -367,6 +381,12 @@ impl HumanPolicy {
                 lp[i] += er_extra_logit(g, p, a, self.cfg.er_dig, self.cfg.er_block);
             }
         }
+        if self.cfg.goal != super::plan::Goal::None && self.cfg.goal_w != 0.0 {
+            let v = super::plan::logits(g, p, actions, self.cfg.goal, self.cfg.goal_w);
+            for i in 0..lp.len() {
+                lp[i] += v[i];
+            }
+        }
         if self.cfg.principles != 0.0 && !self.gr.simulating {
             let mut cur = self.assess.borrow_mut();
             if !matches!(&*cur, Some(a) if a.p == p && a.turn == g.turn) {
@@ -383,6 +403,13 @@ impl HumanPolicy {
                 lp[i] += self.cfg.value * v[i];
             }
         }
+        if self.cfg.race != 0.0 && !self.gr.simulating {
+            let r = super::race::clock(g, p);
+            let v = super::race::race_bonus(g, p, actions, &r);
+            for i in 0..lp.len() {
+                lp[i] += self.cfg.race * v[i];
+            }
+        }
         (lp, top)
     }
 
@@ -397,6 +424,11 @@ impl HumanPolicy {
 
     /// HumanPolicy._pick
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        if self.cfg.lethal && !self.gr.simulating {
+            if let Some(a) = super::race::lethal_move(g, p, actions, &super::race::LethalCfg::default()) {
+                return a;
+            }
+        }
         if self.cfg.guard {
             if let Some(a) = hardrules::hard_rule(g, p, actions) {
                 self.agree[1] += 1;

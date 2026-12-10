@@ -1,0 +1,4 @@
+player=mooo+search:algo=mcts,iters=100,margin=0,cpuct=3 search={"base":"mooo","roll":"mooo","roll_temp":null,"roll_gain":null,"cands":6,"sims":36,"depth":3,"prior":0.004,"wp_t":25.0,"infer":false,"sure":0.0,"margin":0.0,"leaf":"value","hide":true,"algo":"mcts","iters":100,"root":"puct","cpuct":3.0,"ptemp":1.0,"tree_cands":4,"tree_gain":null,"leaf_finish":true,"leaf_turns":0,"fpu":0.05} games/opp=96 seed=2001 (396s)
+  vs cody : 56-40-0  win 58.3% +- 9.9  (6.44 s/game, 26 searched moves/game, 251 ms/search, overruled 2%)
+  vs matt : 57-39-0  win 59.4% +- 9.8  (5.52 s/game, 25 searched moves/game, 222 ms/search, overruled 2%)
+  vs mooo : 53-43-0  win 55.2% +- 9.9  (4.53 s/game, 24 searched moves/game, 186 ms/search, overruled 2%)

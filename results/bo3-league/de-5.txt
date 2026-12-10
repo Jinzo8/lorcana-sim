@@ -1,0 +1,29 @@
+STARSCREEN  starscreen+search:sims=96,cands=6,depth=3,leaf_fund=0.15 amber-steel-worlds       value 0 policy true
+MATT        matt+search:sims=12,cands=3,depth=1 amethyst-steel-ccq       value 0 policy true
+ZACH        zach+search:leaf=value,sims=36,cands=6,depth=3 princess-aggro-worlds    value 0 policy true
+CODY        cody+search:algo=mcts,iters=30,cands=3,depth=1 emerald-amethyst-red     value 0 policy true
+KRISTON     kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15 amethyst-ruby-glasgow    value 0 policy true
+MOOO        mooo+search:algo=mcts,iters=100,cands=6,depth=3 detectives-worlds        value 0 policy true
+seeds: 1 STARSCREEN, 2 MATT, 3 ZACH, 4 CODY, 5 KRISTON, 6 MOOO
+[22s] W1 3v6: (3) ZACH 2-0 MOOO (6) -> ZACH   games: ZACH (ZACH first, 11 turns); ZACH (MOOO first, 18 turns)
+[46s] W1 4v5: (4) CODY 0-2 KRISTON (5) -> KRISTON   games: KRISTON (CODY first, 16 turns); KRISTON (CODY first, 26 turns)
+[83s] W semi 1: (1) STARSCREEN 2-0 KRISTON (5) -> STARSCREEN   games: STARSCREEN (KRISTON first, 12 turns); STARSCREEN (KRISTON first, 12 turns)
+[89s] W semi 2: (2) MATT 2-0 ZACH (3) -> MATT   games: MATT (ZACH first, 24 turns); MATT (ZACH first, 24 turns)
+[95s] L1 b: (3) ZACH 2-0 CODY (4) -> ZACH   games: ZACH (ZACH first, 13 turns); ZACH (CODY first, 10 turns)
+[149s] W final: (1) STARSCREEN 2-0 MATT (2) -> STARSCREEN   games: STARSCREEN (STARSCREEN first, 19 turns); STARSCREEN (MATT first, 12 turns)
+[182s] L1 a: (5) KRISTON 2-0 MOOO (6) -> KRISTON   games: KRISTON (KRISTON first, 23 turns); KRISTON (MOOO first, 20 turns)
+[315s] L2: (3) ZACH 2-1 KRISTON (5) -> ZACH   games: ZACH (KRISTON first, 14 turns); KRISTON (KRISTON first, 19 turns); ZACH (ZACH first, 13 turns)
+[331s] L final: (2) MATT 2-1 ZACH (3) -> MATT   games: MATT (MATT first, 15 turns); ZACH (ZACH first, 11 turns); MATT (MATT first, 21 turns)
+[372s] Grand final: (1) STARSCREEN 2-1 MATT (2) -> STARSCREEN   games: MATT (STARSCREEN first, 28 turns); STARSCREEN (STARSCREEN first, 13 turns); STARSCREEN (MATT first, 20 turns)
+
+10 matches in 372.2s
+
+1   STARSCREEN
+2   MATT
+3   ZACH
+4   KRISTON
+5-6 MOOO, CODY
+
+real	6m12.218s
+user	8m14.992s
+sys	0m0.028s
