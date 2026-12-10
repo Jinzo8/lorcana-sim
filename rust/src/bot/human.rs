@@ -43,6 +43,9 @@ pub struct BotConfig {
     pub fund: f64,
     /// the human move model
     pub net: Net,
+    /// Circle of Life combo plan (Malicious, Mean, and Scary then To Wither a Flower the same turn): logit weight,
+    /// 0 = off. Also keeps both cards out of the inkwell and the discard. Rust only (bot "mooo-mmsw").
+    pub combo: f64,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -93,10 +96,12 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         mull_style: Some(style),
         fund,
         net: Net::V4,
+        combo: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
         "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0)),
+        "mooo-mmsw" => Some(BotConfig { name: "mooo-mmsw", combo: 4.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         _ => None,
     }
@@ -195,6 +200,12 @@ impl HumanPolicy {
         } else if keep.len() < inks.len() {
             inks = keep;
         }
+        if self.cfg.combo != 0.0 {
+            let other: Vec<Action> = inks.iter().filter(|a| !is_piece(g, nets::act_card(a).unwrap())).cloned().collect();
+            if !other.is_empty() {
+                inks = other;
+            }
+        }
         let i = self.gr.ink_pick(g, p, &inks);
         Ok(inks[i].clone())
     }
@@ -252,6 +263,11 @@ impl HumanPolicy {
             let f = super::fundamentals::logits(g, p, actions, self.cfg.fund);
             for i in 0..lp.len() {
                 lp[i] += f[i];
+            }
+        }
+        if self.cfg.combo != 0.0 {
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += combo_logit(g, p, a, self.cfg.combo);
             }
         }
         (lp, top)
@@ -385,6 +401,62 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        if self.cfg.combo != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
+            // keep the combo pieces: pick among the other cards when there are any
+            let keep: Vec<usize> = (0..options.len())
+                .filter(|&j| !matches!(options[j], Choice::Card(u) if g.c(u).owner == p && is_piece(g, u)))
+                .collect();
+            if !keep.is_empty() && keep.len() < options.len() {
+                let sub: Vec<Choice> = keep.iter().map(|&j| options[j].clone()).collect();
+                return self.gr.choose(g, p, kind, &sub, info).map(|k| keep[k]);
+            }
+        }
         self.gr.choose(g, p, kind, options, info)
     }
+}
+
+pub const MMS: &str = "10-97";
+pub const WITHER: &str = "13-101";
+
+fn is_piece(g: &Game, u: Uid) -> bool {
+    let id = g.c(u).d.id;
+    id == MMS || id == WITHER
+}
+
+/// Opposing characters that 1 + 2 damage would banish, and opposing characters already damaged.
+fn combo_targets(g: &Game, p: u8) -> (usize, usize) {
+    let op = g.chars(1 - p);
+    let kill = op.iter().filter(|&&u| ab::willpower(g, u) - g.c(u).damage <= 3).count();
+    let dmg = op.iter().filter(|&&u| g.c(u).damage > 0).count();
+    (kill, dmg)
+}
+
+/// The combo plan's nudge for one move. Malicious when To Wither a Flower is in hand and can still be cast this turn
+/// (ink left, or a ready singer of cost 4+ not used for Malicious) and it would banish 2+ characters: +w; Malicious
+/// without that: -w/2 (hold it). To Wither a Flower on 2+ damaged characters: +w; on none: -w/2.
+fn combo_logit(g: &Game, p: u8, a: &Action, w: f64) -> f64 {
+    let (song, singers): (Uid, &[Uid]) = match a {
+        Action::Play(u) => (*u, &[]),
+        Action::Sing(u, s) => (*u, s.as_slice()),
+        _ => return 0.0,
+    };
+    let id = g.c(song).d.id;
+    if id == MMS {
+        let wither = g.pl(p).hand.iter().any(|&u| g.c(u).d.id == WITHER);
+        let ink_left = g.ink_available(p) - if matches!(a, Action::Play(_)) { g.c(song).d.cost } else { 0 };
+        let singer_left = g
+            .chars(p)
+            .into_iter()
+            .any(|u| !singers.contains(&u) && !g.c(u).exerted && g.is_dry(u) && ab::singer_value(g, u) >= 4);
+        let (kill, _) = combo_targets(g, p);
+        if wither && (ink_left >= 4 || singer_left) && kill >= 2 {
+            return w;
+        }
+        return -0.5 * w;
+    }
+    if id == WITHER {
+        let (_, dmg) = combo_targets(g, p);
+        return if dmg >= 2 { w } else if dmg == 0 { -0.5 * w } else { 0.0 };
+    }
+    0.0
 }
