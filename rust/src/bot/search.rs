@@ -134,6 +134,10 @@ pub struct SearchConfig {
     /// turn lines (bot/lines.rs): add the planner's multi-move lines (a set-up move, then its payoff) as extra
     /// candidates, played out whole in their rollouts. Flat search only.
     pub lines: bool,
+    /// focus fire (bot/focus.rs, opt-in): offer two challenges on one target that neither banishes alone as a
+    /// two-move line
+    #[serde(default)]
+    pub focus: bool,
     /// with `lines`: keep the cards of the best line available now or with this many more ink out of the inkwell
     /// while another card can be inked (0 = only this turn's line)
     pub hold: i32,
@@ -177,6 +181,7 @@ impl Default for SearchConfig {
             leaf_turns: 2,
             fpu: 0.05,
             lines: false,
+            focus: false,
             hold: 2,
         }
     }
@@ -656,7 +661,7 @@ impl SearchPolicy {
         }
         // turn lines: (first move, the moves after it)
         let mut lines: Vec<(usize, Vec<Action>)> = vec![];
-        if self.cfg.lines && self.cfg.algo != "mcts" {
+        if (self.cfg.lines || self.cfg.focus) && self.cfg.algo != "mcts" {
             // the line the last move started comes first, then what the planner finds from here
             if let Some((t, rest)) = self.line.take() {
                 if t == g.turn {
@@ -665,7 +670,17 @@ impl SearchPolicy {
                     }
                 }
             }
-            for l in super::lines::plan(seen, p, &super::lines::Plan::default()) {
+            if self.cfg.focus {
+                for (a, b) in super::focus::gangs(seen, p, acts, 2) {
+                    if let Some(k) = acts.iter().position(|x| *x == a) {
+                        if !lines.iter().any(|x| x.0 == k && x.1 == [b.clone()]) {
+                            lines.push((k, vec![b]));
+                        }
+                    }
+                }
+            }
+            let planned = if self.cfg.lines { super::lines::plan(seen, p, &super::lines::Plan::default()) } else { vec![] };
+            for l in planned {
                 if let Some(k) = acts.iter().position(|a| *a == l.steps[0]) {
                     let rest = l.steps[1..].to_vec();
                     if !lines.iter().any(|x| x.0 == k && x.1 == rest) {
