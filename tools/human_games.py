@@ -286,7 +286,9 @@ _POLICY = None
 
 def _policies(seed):
     from lorcana.ai import GreedyPolicy
-    return [GreedyPolicy(seed), GreedyPolicy(seed + 1)]
+    # LORCANA_REPLAY_FEAT=search_targets,may_rollout checks a policy feature against the human moves
+    feat = tuple(x for x in os.environ.get("LORCANA_REPLAY_FEAT", "").split(",") if x)
+    return [GreedyPolicy(seed, feat=feat), GreedyPolicy(seed + 1, feat=feat)]
 
 
 HIDDEN = "?"
