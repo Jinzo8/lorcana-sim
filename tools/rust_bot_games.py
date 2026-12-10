@@ -1,7 +1,8 @@
 """Bot games on the Rust engine with batch.py's seeds (seed*100000+i, first alternates, policy seeds seed*31+1/2).
 usage: python tools/rust_bot_games.py botA botB deckA deckB n out.jsonl [principles-weight-A|- principles-weight-B|-]"""
 import sys, json, time
-sys.path.insert(0, "/home/user/lorcana-sim")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lorcana import rust
 a, b, da, db, n, out = sys.argv[1:7]; n = int(n)
 w = [float(x) if x != "-" else None for x in sys.argv[7:9]] if len(sys.argv) > 7 else None
