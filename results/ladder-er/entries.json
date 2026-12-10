@@ -1,0 +1,92 @@
+{
+  "base-cody": {
+    "bot": "cody",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "main at 996791c, before the Emerald/Ruby fixes"
+  },
+  "base-matt": {
+    "bot": "matt",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "main at 996791c, before the Emerald/Ruby fixes"
+  },
+  "base-mooo": {
+    "bot": "mooo",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "main at 996791c, before the Emerald/Ruby fixes"
+  },
+  "base-search": {
+    "bot": "mooo+search",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "main at 996791c, before the Emerald/Ruby fixes"
+  },
+  "cody": {
+    "bot": "cody-nodeep",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+  },
+  "erl-cody": {
+    "bot": "cody-erl",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "local build of main + PR 187 + PR 188"
+  },
+  "erl-matt": {
+    "bot": "matt-erl",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "local build of main + PR 187 + PR 188"
+  },
+  "erl-mooo": {
+    "bot": "mooo-erl",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "local build of main + PR 187 + PR 188"
+  },
+  "erl-search": {
+    "bot": "mooo-erl+search",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "local build of main + PR 187 + PR 188"
+  },
+  "flow-cody": {
+    "bot": "cody",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "local build of main + PR 187 + PR 188"
+  },
+  "flow-matt": {
+    "bot": "matt",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "local build of main + PR 187 + PR 188"
+  },
+  "flow-mooo": {
+    "bot": "mooo",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "local build of main + PR 187 + PR 188"
+  },
+  "flow-search": {
+    "bot": "mooo+search",
+    "commit": "fa4d1c5",
+    "added": "2026-12-10",
+    "note": "local build of main + PR 187 + PR 188"
+  },
+  "matt": {
+    "bot": "matt-nodeep",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+  },
+  "mooo": {
+    "bot": "mooo-nodeep",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+  }
+}
