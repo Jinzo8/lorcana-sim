@@ -84,7 +84,10 @@ paired-lines.jsonl`):
 | Emerald/Ruby | 128 | 7.0% | 16.4% | +9.4 ± 6.3 |
 | All three | 384 | 20.6% | 26.8% | **+6.2 ± 4.4** |
 
-Other decks: see "Other decks" below.
+Other decks, same method (`paired-mid-base.jsonl`, `paired-mid-lines.jsonl`): hero on Detectives or Porfiry against
+the other of the two, Amber/Steel and Princess Aggro, 64 paired games: 40.6% without, 39.1% with, -1.6 ± 9.3. No
+sign of harm and no sign of gain at this size. Amber/Steel and Princess Aggro as the hero are not measured: their
+searched games take 40 to 160 s each on the cloud machine.
 
 The first version (no synergy test, lines sharing the rollout budget, no forced ink) scored +3.1 ± 6.9 over the
 first 192 of these deals. The version above was changed from reading its traces, then run on all 384.
