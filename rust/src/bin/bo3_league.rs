@@ -134,6 +134,46 @@ struct Tally {
 struct Counting {
     inner: Box<dyn Policy>,
     t: Rc<RefCell<Tally>>,
+    /// --replay: a readable move log (both seats share it)
+    log: Option<Rc<RefCell<Vec<String>>>>,
+    last_turn: i32,
+}
+
+fn nm(g: &Game, u: lorcana::Uid) -> String {
+    let d = g.c(u).d;
+    if d.version.is_empty() { d.name.to_string() } else { format!("{} ({})", d.name, d.version.split(' ').next().unwrap_or("")) }
+}
+
+fn chr(g: &Game, u: lorcana::Uid) -> String {
+    use lorcana::abilities as ab;
+    let c = g.c(u);
+    if !c.d.is_char() {
+        return format!("[{}]", nm(g, u));
+    }
+    format!(
+        "{} {}/{}{} L{}{}{}",
+        nm(g, u),
+        ab::strength(g, u, false),
+        ab::willpower(g, u) - c.damage,
+        if c.damage > 0 { format!("(-{})", c.damage) } else { String::new() },
+        ab::lore_value(g, u),
+        if c.exerted { " x" } else { "" },
+        if g.is_dry(u) { "" } else { " wet" }
+    )
+}
+
+fn act_str(g: &Game, a: &Action) -> String {
+    use lorcana::abilities as ab;
+    match a {
+        Action::Ink(u) => format!("ink {}", nm(g, *u)),
+        Action::Play(u) => format!("PLAY {} ({})", nm(g, *u), g.c(*u).d.cost),
+        Action::Shift(u, t, _) => format!("SHIFT {} onto {}", nm(g, *u), nm(g, *t)),
+        Action::Sing(u, s) => format!("SING {} with {}", nm(g, *u), s.iter().map(|&x| nm(g, x)).collect::<Vec<_>>().join("+")),
+        Action::Quest(u) => format!("quest {} (+{})", nm(g, *u), ab::lore_value(g, *u)),
+        Action::Challenge(a, t) => format!("CHALLENGE {} -> {}", chr(g, *a), chr(g, *t)),
+        Action::End => "end".into(),
+        o => format!("{} {}", o.kind(), o.fmt()),
+    }
 }
 
 impl Policy for Counting {
@@ -141,7 +181,26 @@ impl Policy for Counting {
         self.inner.mulligan(g, p, hand)
     }
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
+        if let Some(log) = &self.log {
+            if g.turn != self.last_turn {
+                self.last_turn = g.turn;
+                let o = 1 - p;
+                let mut t = log.borrow_mut();
+                t.push(format!(
+                    "\n== T{} P{p} | lore {}-{} | ink {} vs {} | hand {} vs {} | deck {}",
+                    g.turn, g.pl(p).lore, g.pl(o).lore, g.pl(p).inkwell.len(), g.pl(o).inkwell.len(),
+                    g.pl(p).hand.len(), g.pl(o).hand.len(), g.pl(p).deck.len()
+                ));
+                t.push(format!("   hand: {}", g.pl(p).hand.iter().map(|&u| format!("{}({})", nm(g, u), g.c(u).d.cost)).collect::<Vec<_>>().join(", ")));
+                t.push(format!("   mine: {}", g.pl(p).play.iter().map(|&u| chr(g, u)).collect::<Vec<_>>().join(" | ")));
+                t.push(format!("   opp : {}", g.pl(o).play.iter().map(|&u| chr(g, u)).collect::<Vec<_>>().join(" | ")));
+            }
+        }
         let i = self.inner.choose_action(g, p, actions);
+        if let Some(log) = &self.log {
+            let quests = actions.iter().filter(|a| matches!(a, Action::Quest(_))).count();
+            log.borrow_mut().push(format!("   P{p} {}   [{} options, {} quests, ink left {}]", act_str(g, &actions[i]), actions.len(), quests, g.ink_available(p)));
+        }
         let name = |u: lorcana::Uid| g.c(u).d.name;
         let mut t = self.t.borrow_mut();
         let pl = &g.players[p as usize];
@@ -217,7 +276,18 @@ impl Policy for Counting {
         i
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
-        self.inner.choose(g, p, kind, options, info)
+        let x = self.inner.choose(g, p, kind, options, info);
+        if let Some(log) = &self.log {
+            let show = |c: &Choice| match c {
+                Choice::Card(u) => nm(g, *u),
+                o => o.py(),
+            };
+            if options.len() > 1 || x.is_none() {
+                let pick = x.map(|i| show(&options[i])).unwrap_or("none".into());
+                log.borrow_mut().push(format!("      P{p} {kind}: {pick}  (of {})", options.iter().map(show).collect::<Vec<_>>().join(", ")));
+            }
+        }
+        x
     }
     fn decide(&mut self, g: &Game, p: u8, kind: &'static str, default: bool, uid: Option<lorcana::Uid>) -> bool {
         self.inner.decide(g, p, kind, default, uid)
@@ -232,10 +302,14 @@ impl Policy for Counting {
 
 /// One game: (winner seat or None, turns, lore, mulligans, move counts)
 fn game(es: [&Entry; 2], first: u8, s: u64) -> (Option<u8>, i32, [i32; 2], [usize; 2], [Tally; 2]) {
+    game_log(es, first, s, None)
+}
+
+fn game_log(es: [&Entry; 2], first: u8, s: u64, log: Option<Rc<RefCell<Vec<String>>>>) -> (Option<u8>, i32, [i32; 2], [usize; 2], [Tally; 2]) {
     let ts = [Rc::new(RefCell::new(Tally::default())), Rc::new(RefCell::new(Tally::default()))];
     let pols: [Box<dyn Policy>; 2] = [
-        Box::new(Counting { inner: build(es[0], s * 13 + 1), t: ts[0].clone() }),
-        Box::new(Counting { inner: build(es[1], s * 13 + 2), t: ts[1].clone() }),
+        Box::new(Counting { inner: build(es[0], s * 13 + 1), t: ts[0].clone(), log: log.clone(), last_turn: -1 }),
+        Box::new(Counting { inner: build(es[1], s * 13 + 2), t: ts[1].clone(), log: log.clone(), last_turn: -1 }),
     ];
     let (da, db) = (deck(&es[0].deck).unwrap(), deck(&es[1].deck).unwrap());
     let mut g = Game::new([&da, &db], pols, s, Some(first));
@@ -291,6 +365,19 @@ fn main() {
         roster::resolve(&e.bot).unwrap_or_else(|x| panic!("{}: {x}", e.name));
         deck(&e.deck).unwrap_or_else(|| panic!("{}: unknown deck {}", e.name, e.deck));
         eprintln!("{:<11} {:<28} {:<24} value {} policy {}", e.name, e.bot, e.deck, e.value, e.policy);
+    }
+    // --replay A,B,SEED,FIRST: replay one game of a run (names from --entries, seat 0 = A, the game's "seed" and the
+    // seat that went first, from the jsonl) with a readable move log on stdout
+    if let Some(r) = get("--replay") {
+        let v: Vec<&str> = r.split(',').collect();
+        let f = |n: &str| entries.iter().find(|e| e.name == n).unwrap_or_else(|| panic!("no entry {n}"));
+        let log = Rc::new(RefCell::new(vec![]));
+        let (w, turns, lore, _, _) = game_log([f(v[0]), f(v[1])], v[3].parse().unwrap(), v[2].parse().unwrap(), Some(log.clone()));
+        for l in log.borrow().iter() {
+            println!("{l}");
+        }
+        println!("RESULT winner {w:?} turn {turns} lore {}-{}", lore[0], lore[1]);
+        return;
     }
     if args.iter().any(|a| a == "--double-elim") {
         double_elim(&entries, seed, get("--out"));
