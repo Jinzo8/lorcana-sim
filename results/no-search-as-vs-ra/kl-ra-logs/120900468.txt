@@ -1,0 +1,122 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Mulan - Elite Archer
+T2 P1: inks Hades - Looking for a Deal
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Luisa Madrigal - Pushing Through
+T3 P0: plays Liquidator - Iced Over for 2
+T4 P1: inks Mrs. Incredible - Super Stretchy
+T4 P1: plays Toulouse - Rough and Tumble for 2
+T5 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative even (+0.08), posture defend, safe questers 0/0, top threats: Toulouse - Rough and Tumble 5.9
+T5 P0: inks Jebidiah Farnsworth - Cookie
+T5 P0: plays Medallion Weights for 2
+T6 P1: inks Hades - Looking for a Deal
+T6 P1: plays Benja - Guardian of the Dragon Gem for 3
+T6 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1:     P1 picks Medallion Weights (P0's) [banish]
+T6 P1: Medallion Weights is banished
+T7 P0:   [principles] clocks me 34 / them 6 (rate 0 vs 3), initiative them (-0.35), posture defend, safe questers 0/0, top threats: Benja - Guardian of the Dragon Gem 11.1, Toulouse - Rough and Tumble 5.9
+T7 P0: inks Mulan - Martial Arts Master
+T7 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T7 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T7 P0:     P0 picks Benja - Guardian of the Dragon Gem (P1's) [debuff]
+T7 P0: Liquidator - Iced Over challenges Benja - Guardian of the Dragon Gem: deals 4, takes 2
+T7 P0: Liquidator - Iced Over is banished
+T7 P0: Benja - Guardian of the Dragon Gem is banished
+T8 P1: inks Luisa Madrigal - Pushing Through
+T8 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T8 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T8 P1:     P1 picks Isis Vanderchill - Ice Queen of St. Canard (P0's) [debuff]
+T9 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative even (-0.04), posture flip, safe questers 1/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Toulouse - Rough and Tumble 5.9
+T9 P0: inks Merlin's Shop and Smithy - Magical Market
+T9 P0: plays Be King Undisputed for 4
+T9 P0:   Be King Undisputed: effect
+T9 P0:     P1 picks Toulouse - Rough and Tumble [banish_own]
+T9 P0: Toulouse - Rough and Tumble is banished
+T9 P0: sings Be King Undisputed with Isis Vanderchill - Ice Queen of St. Canard
+T9 P0:   Be King Undisputed: effect
+T9 P0:     P1 picks Peter Pan's Shadow - Elusive Prankster [banish_own]
+T9 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T10 P1: inks Junior Woodchuck Guidebook
+T10 P1: plays Sven - Leaping Reindeer for 4
+T10 P1: Sven - Leaping Reindeer challenges Isis Vanderchill - Ice Queen of St. Canard: deals 5, takes 4
+T10 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T10 P1: Sven - Leaping Reindeer is banished
+T11 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T11 P0: inks Hades - Looking for a Deal
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: inks Benja - Guardian of the Dragon Gem
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.00), posture race, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 11.8
+T13 P0: inks Liquidator - Iced Over
+T13 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T13 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T13 P0: plays Cheshire Cat - Inexplicable for 3
+T14 P1: inks Cheshire Cat - Inexplicable
+T14 P1: plays Shere Khan - Khan Industries CEO for 4
+T14 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T14 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T14 P1: plays Strength of a Raging Fire for 3
+T14 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [damage]
+T15 P0:   [principles] clocks me 5 / them 6 (rate 4 vs 3), initiative even (+0.15), posture race, safe questers 0/3, top threats: Demona - Scourge of the Wyvern Clan 11.8, Shere Khan - Khan Industries CEO 6.5
+T15 P0: plays Hades - Looking for a Deal for 5
+T15 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T15 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T15 P0:   P1 puts Demona - Scourge of the Wyvern Clan on the bottom of their deck
+T15 P0: plays Jebidiah Farnsworth - Cookie for 2
+T15 P0: quests with Cheshire Cat - Inexplicable (+1, now 1)
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 3)
+T16 P1: plays Strength of a Raging Fire for 3
+T16 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [damage]
+T16 P1: Shere Khan - Khan Industries CEO challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T16 P1: Demona - Scourge of the Wyvern Clan is banished
+T16 P1: Shere Khan - Khan Industries CEO is banished
+T16 P1: plays Can't Hold It Back Anymore for 4
+T16 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T16 P1:     P1 picks Isis Vanderchill - Ice Queen of St. Canard (P0's) [debuff]
+T17 P0:   [principles] clocks me 5 / them 34 (rate 3 vs 0), initiative me (+0.83), posture race, safe questers 3/3, top threats: none
+T17 P0: plays Cheshire Cat - Inexplicable for 3
+T17 P0: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 4)
+T17 P0: quests with Hades - Looking for a Deal (+1, now 5)
+T17 P0: quests with Cheshire Cat - Inexplicable (+1, now 6)
+T18 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T18 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T19 P0:   [principles] clocks me 4 / them 8 (rate 4 vs 2), initiative me (+0.43), posture race, safe questers 0/4, top threats: Demona - Scourge of the Wyvern Clan 9.8
+T19 P0: plays Hades - Looking for a Deal for 5
+T19 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T19 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T19 P0:   P1 puts Demona - Scourge of the Wyvern Clan on the bottom of their deck
+T19 P0: plays Jebidiah Farnsworth - Cookie for 2
+T19 P0: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 7)
+T19 P0: quests with Cheshire Cat - Inexplicable (+1, now 8)
+T19 P0: quests with Hades - Looking for a Deal (+1, now 9)
+T19 P0: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T20 P1: plays Rafiki - Mystical Fighter for 1
+T20 P1: plays Toulouse - Rough and Tumble for 2
+T20 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T20 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T20 P1:     P1 picks Hades - Looking for a Deal (P0's) [debuff]
+T21 P0:   [principles] clocks me 2 / them 6 (rate 5 vs 3), initiative me (+0.54), posture race, safe questers 5/5, top threats: Peter Pan's Shadow - Elusive Prankster 3.1, Toulouse - Rough and Tumble 2.9
+T21 P0: plays Mulan - Martial Arts Master for 4
+T21 P0:   Mulan - Martial Arts Master: Way of the Hero
+T21 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T21 P0: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 11)
+T21 P0: quests with Hades - Looking for a Deal (+1, now 12)
+T21 P0: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T21 P0: quests with Cheshire Cat - Inexplicable (+1, now 14)
+T21 P0: quests with Hades - Looking for a Deal (+1, now 15)
+T22 P1: plays Luisa Madrigal - Confident Climber for 5
+T22 P1: plays Jafar - Royal Vizier for 2
+T22 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T23 P0:   [principles] clocks me 1 / them 4 (rate 7 vs 5), initiative me (+0.31), posture race, safe questers 0/6, top threats: Luisa Madrigal - Confident Climber 2.9, Jafar - Royal Vizier 2.1
+T23 P0: quests with Mulan - Martial Arts Master (+2, now 17)
+T23 P0:   Mulan - Martial Arts Master: Warrior Spirit
+T23 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard [buff]
+T23 P0: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 18)
+T23 P0: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T23 P0: quests with Hades - Looking for a Deal (+1, now 20)
+T23 P0: GAME OVER: P0 wins

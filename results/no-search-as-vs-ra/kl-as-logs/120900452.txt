@@ -1,0 +1,92 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Toulouse - Rough and Tumble
+T1 P0: plays Luisa Madrigal - Pushing Through for 1
+T2 P1: inks Mulan - Martial Arts Master
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 13 / them 13 (rate 1 vs 1), initiative even (+0.00), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Luisa Madrigal - Pushing Through
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T3 P0: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P1: inks Demona - Scourge of the Wyvern Clan
+T4 P1: plays Luisa Madrigal - Pushing Through for 1
+T5 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative even (+0.08), posture race, safe questers 2/2, top threats: Luisa Madrigal - Pushing Through 5.6, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Rafiki - Mystical Fighter
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T5 P0: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T5 P0: quests with Pepita - Watchful Alebrije (+1, now 3)
+T6 P1: inks Mulan - Elite Archer
+T6 P1: Luisa Madrigal - Pushing Through challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T6 P1: Luisa Madrigal - Pushing Through challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T6 P1: Luisa Madrigal - Pushing Through is banished
+T7 P0:   [principles] clocks me 7 / them 8 (rate 2 vs 2), initiative me (+0.21), posture race, safe questers 2/2, top threats: Luisa Madrigal - Pushing Through 5.6, Luisa Madrigal - Pushing Through 5.6
+T7 P0: inks Rafiki - Mystical Fighter
+T7 P0: Demona - Imperious Spellcaster challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T7 P0: Pepita - Watchful Alebrije challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T7 P0: Luisa Madrigal - Pushing Through is banished
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T8 P1: inks Luisa Madrigal - Confident Climber
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 5 / them 8 (rate 3 vs 2), initiative me (+0.41), posture race, safe questers 2/3, top threats: Mulan - Martial Arts Master 11.2
+T9 P0: inks Junior Woodchuck Guidebook
+T9 P0: plays Toulouse - Rough and Tumble for 2
+T9 P0: quests with Demona - Imperious Spellcaster (+1, now 4)
+T9 P0: quests with Shere Khan - Khan Industries CEO (+1, now 5)
+T9 P0: quests with Pepita - Watchful Alebrije (+1, now 6)
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Wasabi - Called into Battle for 5
+T11 P0:   [principles] clocks me 4 / them 5 (rate 4 vs 4), initiative even (+0.12), posture race, safe questers 0/4, top threats: Wasabi - Called into Battle 9.6, Mulan - Martial Arts Master 9.2
+T11 P0: inks Cheshire Cat - Inexplicable
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0: Pepita - Watchful Alebrije challenges Mulan - Martial Arts Master: deals 4, takes 2
+T11 P0: Mulan - Martial Arts Master is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: plays Rafiki - Mystical Fighter for 1
+T11 P0:     P0 picks Pepita - Watchful Alebrije [discard_own]
+T11 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T11 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0:   Wasabi - Called into Battle: TWIN BLADES
+T11 P0: Demona - Scourge of the Wyvern Clan challenges Wasabi - Called into Battle: deals 5, takes 4
+T11 P0: Wasabi - Called into Battle is banished
+T11 P0: quests with Demona - Imperious Spellcaster (+1, now 7)
+T11 P0: quests with Shere Khan - Khan Industries CEO (+1, now 8)
+T11 P0: quests with Toulouse - Rough and Tumble (+1, now 9)
+T12 P1: inks Medallion Weights
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0:   [principles] clocks me 2 / them 8 (rate 7 vs 2), initiative me (+0.43), posture race, safe questers 0/6, top threats: Demona - Scourge of the Wyvern Clan 5.8
+T13 P0: inks Junior Woodchuck Guidebook
+T13 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T13 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 10)
+T13 P0: quests with Pepita - Watchful Alebrije (+1, now 11)
+T13 P0: quests with Toulouse - Rough and Tumble (+1, now 12)
+T13 P0: quests with Rafiki - Mystical Fighter (+1, now 13)
+T13 P0:     P0 picks Shere Khan - Khan Industries CEO [discard_own]
+T13 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T13 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T13 P0: Demona - Scourge of the Wyvern Clan challenges Demona - Scourge of the Wyvern Clan: deals 5, takes 5
+T14 P1: inks Luisa Madrigal - Pushing Through
+T14 P1: plays Mulan - Martial Arts Master for 4
+T14 P1:   Mulan - Martial Arts Master: Way of the Hero
+T14 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T14 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T15 P0:   [principles] clocks me 1 / them 5 (rate 9 vs 4), initiative me (+0.42), posture race, safe questers 0/7, top threats: Demona - Scourge of the Wyvern Clan 3.9, Mulan - Martial Arts Master 3.2
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 15)
+T15 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 17)
+T15 P0: quests with Pepita - Watchful Alebrije (+1, now 18)
+T15 P0: quests with Demona - Imperious Spellcaster (+1, now 19)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 20)
+T15 P0: GAME OVER: P0 wins

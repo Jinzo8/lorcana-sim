@@ -1,0 +1,135 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 3
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Pepita - Watchful Alebrije
+T2 P1: inks Luisa Madrigal - Pushing Through
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Mulan - Martial Arts Master
+T3 P0: plays Medallion Weights for 2
+T4 P1: inks Rafiki - Mystical Fighter
+T4 P1: plays Jafar - Royal Vizier for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Jafar - Royal Vizier 6.2, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Merlin's Shop and Smithy - Magical Market
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Jafar - Royal Vizier (P1's) [debuff]
+T6 P1: inks Mrs. Incredible - Super Stretchy
+T6 P1: shifts Luisa Madrigal - Confident Climber onto Luisa Madrigal - Pushing Through for 3
+T6 P1: sings Strength of a Raging Fire with Luisa Madrigal - Confident Climber
+T6 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [damage]
+T6 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T6 P1: quests with Jafar - Royal Vizier (+1, now 2)
+T7 P0:   [principles] clocks me 34 / them 7 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Confident Climber 6.9, Jafar - Royal Vizier 6.2
+T7 P0: inks Jebidiah Farnsworth - Cookie
+T7 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T7 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T7 P0:     P0 picks Luisa Madrigal - Confident Climber (P1's) [debuff]
+T8 P1: inks Junior Woodchuck Guidebook
+T8 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: quests with Jafar - Royal Vizier (+1, now 3)
+T9 P0:   [principles] clocks me 13 / them 5 (rate 1 vs 3), initiative them (-0.41), posture defend, safe questers 0/1, top threats: Luisa Madrigal - Confident Climber 6.9, Dumbo - Ninth Wonder of the Universe 6.4
+T9 P0: inks Dumbo - Ninth Wonder of the Universe
+T9 P0: plays Wasabi - Called into Battle for 5
+T9 P0:   Wasabi - Called into Battle: TWIN BLADES
+T9 P0:   Wasabi - Called into Battle: TWIN BLADES
+T9 P0: Isis Vanderchill - Ice Queen of St. Canard challenges Jafar - Royal Vizier: deals 4, takes 3
+T9 P0: Jafar - Royal Vizier is banished
+T10 P1: inks Pepita - Watchful Alebrije
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Wasabi - Called into Battle (P0's) [debuff]
+T10 P1:   P0 puts Wasabi - Called into Battle on the bottom of their deck
+T10 P1: Dumbo - Ninth Wonder of the Universe challenges Isis Vanderchill - Ice Queen of St. Canard: deals 3, takes 4
+T10 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T10 P1: Dumbo - Ninth Wonder of the Universe is banished
+T10 P1: quests with Luisa Madrigal - Confident Climber (+1, now 4)
+T11 P0:   [principles] clocks me 34 / them 7 (rate 0 vs 2), initiative them (-0.81), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Confident Climber 6.9, Hades - Looking for a Deal 6.5
+T11 P0: inks Cheshire Cat - Inexplicable
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: inks Angel - Experiment 624
+T12 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T12 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T12 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T12 P1: plays Demona - Imperious Spellcaster for 3
+T12 P1: Luisa Madrigal - Confident Climber challenges Demona - Scourge of the Wyvern Clan: deals 6, takes 5
+T12 P1: Demona - Scourge of the Wyvern Clan is banished
+T12 P1: Luisa Madrigal - Confident Climber is banished
+T13 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Hades - Looking for a Deal 6.5, Demona - Imperious Spellcaster 6.4
+T13 P0: inks Mulan - Martial Arts Master
+T13 P0: plays Vincenzo Santorini - On the Run for 4
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Hades - Looking for a Deal (P1's) [debuff]
+T14 P1: plays Mrs. Incredible - Super Stretchy for 5
+T14 P1: quests with Demona - Imperious Spellcaster (+1, now 5)
+T14 P1: quests with Hades - Looking for a Deal (+1, now 6)
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T15 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 4), initiative them (-0.34), posture defend, safe questers 0/2, top threats: Mrs. Incredible - Super Stretchy 4.8, Hades - Looking for a Deal 4.5
+T15 P0: plays Be King Undisputed for 4
+T15 P0:   Be King Undisputed: effect
+T15 P0:     P1 picks Peter Pan's Shadow - Elusive Prankster [banish_own]
+T15 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T15 P0: quests with Vincenzo Santorini - On the Run (+2, now 2)
+T15 P0: plays Liquidator - Iced Over for 2
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 3)
+T16 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T16 P1:     P1 chooses mode 2
+T16 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T16 P1:     P1 picks Junior Woodchuck Guidebook [discard_own]
+T16 P1: Demona - Imperious Spellcaster: Impetus Improvisus
+T16 P1:   Demona - Imperious Spellcaster: Impetus Improvisus
+T16 P1:     P1 picks Demona - Imperious Spellcaster [buff]
+T16 P1: Demona - Imperious Spellcaster challenges Vincenzo Santorini - On the Run: deals 4, takes 4
+T16 P1: Vincenzo Santorini - On the Run is banished
+T16 P1: Demona - Imperious Spellcaster is banished
+T16 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 9)
+T16 P1: quests with Hades - Looking for a Deal (+1, now 10)
+T17 P0:   [principles] clocks me 11 / them 3 (rate 1 vs 3), initiative them (-0.36), posture defend, safe questers 0/1, top threats: Mrs. Incredible - Super Stretchy 4.8, Hades - Looking for a Deal 4.5
+T17 P0: Liquidator - Iced Over challenges Hades - Looking for a Deal: deals 4, takes 3
+T17 P0: Liquidator - Iced Over is banished
+T17 P0: Hades - Looking for a Deal is banished
+T17 P0: plays Be King Undisputed for 4
+T17 P0:   Be King Undisputed: effect
+T17 P0:     P1 picks Dumbo - Ninth Wonder of the Universe [banish_own]
+T17 P0: Dumbo - Ninth Wonder of the Universe is banished
+T17 P0: Medallion Weights: DISCIPLINE AND STRENGTH on Peter Pan's Shadow - Elusive Prankster (+2 strength)
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T18 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T18 P1:     P1 chooses mode 2
+T18 P1: plays Sven - Leaping Reindeer for 4
+T18 P1: Sven - Leaping Reindeer challenges Peter Pan's Shadow - Elusive Prankster: deals 5, takes 2
+T18 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 12)
+T19 P0:   [principles] clocks me 27 / them 4 (rate 0 vs 2), initiative them (-0.71), posture defend, safe questers 0/0, top threats: Mrs. Incredible - Super Stretchy 5.8, Sven - Leaping Reindeer 5.2
+T19 P0: plays Jebidiah Farnsworth - Cookie for 2
+T20 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T20 P1:     P1 chooses mode 2
+T20 P1: plays Shere Khan - Khan Industries CEO for 4
+T20 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T20 P1:     P1 picks Mrs. Incredible - Super Stretchy [buff]
+T20 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 14)
+T20 P1: quests with Sven - Leaping Reindeer (+1, now 15)
+T21 P0:   [principles] clocks me 27 / them 2 (rate 0 vs 3), initiative them (-0.51), posture defend, safe questers 0/0, top threats: Mrs. Incredible - Super Stretchy 3.8, Shere Khan - Khan Industries CEO 3.5
+T21 P0: Jebidiah Farnsworth - Cookie challenges Sven - Leaping Reindeer: deals 3, takes 2
+T21 P0: Sven - Leaping Reindeer is banished
+T21 P0: plays Jebidiah Farnsworth - Cookie for 2
+T22 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T22 P1:     P1 chooses mode 2
+T22 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 17)
+T22 P1: plays Jafar - Royal Vizier for 2
+T22 P1: quests with Shere Khan - Khan Industries CEO (+1, now 18)
+T23 P0:   [principles] clocks me 27 / them 1 (rate 0 vs 3), initiative them (-0.39), posture defend, safe questers 0/0, top threats: Mrs. Incredible - Super Stretchy 2.8, Shere Khan - Khan Industries CEO 2.5
+T23 P0: Jebidiah Farnsworth - Cookie challenges Shere Khan - Khan Industries CEO: deals 3, takes 4
+T23 P0: Jebidiah Farnsworth - Cookie is banished
+T23 P0: Shere Khan - Khan Industries CEO is banished
+T23 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T23 P0:     P0 picks Jebidiah Farnsworth - Cookie [exert_own]
+T23 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T23 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T24 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T24 P1:     P1 chooses mode 2
+T24 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 20)
+T24 P1: GAME OVER: P1 wins

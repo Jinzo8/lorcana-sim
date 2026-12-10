@@ -1,0 +1,122 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 2
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Dumbo - Ninth Wonder of the Universe
+T2 P1: inks Pepita - Watchful Alebrije
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Mulan - Elite Archer
+T4 P1: inks Dumbo - Ninth Wonder of the Universe
+T4 P1: plays Jafar - Royal Vizier for 2
+T5 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.78), posture defend, safe questers 0/0, top threats: Jafar - Royal Vizier 6.2
+T5 P0: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P1: quests with Jafar - Royal Vizier (+1, now 1)
+T7 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Cheshire Cat - Inexplicable 6.2, Jafar - Royal Vizier 6.2
+T7 P0: inks Hades - Looking for a Deal
+T7 P0: plays Mulan - Martial Arts Master for 4
+T7 P0:   Mulan - Martial Arts Master: Way of the Hero
+T7 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T8 P1: inks Rafiki - Mystical Fighter
+T8 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T8 P1:     P1 picks Mulan - Martial Arts Master (P0's) [damage]
+T8 P1: Mulan - Martial Arts Master is banished
+T8 P1: quests with Jafar - Royal Vizier (+1, now 2)
+T9 P0:   [principles] clocks me 34 / them 5 (rate 0 vs 3), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Dumbo - Ninth Wonder of the Universe 6.4, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Vincenzo Santorini - On the Run
+T9 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T9 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T9 P0:     P0 picks Dumbo - Ninth Wonder of the Universe (P1's) [debuff]
+T10 P1: inks Junior Woodchuck Guidebook
+T10 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T10 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T10 P1:     P1 picks Isis Vanderchill - Ice Queen of St. Canard (P0's) [debuff]
+T10 P1: plays Toulouse - Rough and Tumble for 2
+T10 P1: sings Strength of a Raging Fire with Cheshire Cat - Inexplicable
+T10 P1:     P1 picks Isis Vanderchill - Ice Queen of St. Canard (P0's) [damage]
+T10 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T10 P1: quests with Jafar - Royal Vizier (+1, now 3)
+T10 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 4)
+T11 P0:   [principles] clocks me 34 / them 3 (rate 0 vs 5), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Dumbo - Ninth Wonder of the Universe 4.3, Cheshire Cat - Inexplicable 4.2
+T11 P0: inks Luisa Madrigal - Confident Climber
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: inks Mrs. Incredible - Super Stretchy
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 5)
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T12 P1: quests with Toulouse - Rough and Tumble (+1, now 7)
+T13 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 7), initiative them (-0.49), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Dumbo - Ninth Wonder of the Universe 3.3
+T13 P0: inks Jebidiah Farnsworth - Cookie
+T13 P0: plays Mulan - Martial Arts Master for 4
+T13 P0:   Mulan - Martial Arts Master: Way of the Hero
+T13 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T14 P1: inks Benja - Guardian of the Dragon Gem
+T14 P1: plays Shere Khan - Khan Industries CEO for 4
+T14 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T14 P1:     P1 picks Cheshire Cat - Inexplicable [buff]
+T14 P1: Cheshire Cat - Inexplicable challenges Mulan - Martial Arts Master: deals 3, takes 2
+T14 P1: Mulan - Martial Arts Master is banished
+T14 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P1: plays Can't Hold It Back Anymore for 4
+T14 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T14 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 8)
+T14 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 9)
+T15 P0:   [principles] clocks me 6 / them 2 (rate 3 vs 8), initiative them (-0.46), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Shere Khan - Khan Industries CEO 3.5
+T15 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T15 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T15 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff]
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T15 P0: Cheshire Cat - Inexplicable is banished
+T15 P0: plays Merlin's Shop and Smithy - Magical Market for 2
+T16 P1: plays Shere Khan - Khan Industries CEO for 4
+T16 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T16 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T16 P1: Peter Pan's Shadow - Elusive Prankster challenges Demona - Scourge of the Wyvern Clan: deals 2, takes 5
+T16 P1: Demona - Scourge of the Wyvern Clan is banished
+T16 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T16 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Isis Vanderchill - Ice Queen of St. Canard: deals 5, takes 4
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T16 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 10)
+T16 P1: Shere Khan - Khan Industries CEO challenges Merlin's Shop and Smithy - Magical Market: deals 4, takes 0
+T16 P1: Jafar - Royal Vizier challenges Merlin's Shop and Smithy - Magical Market: deals 3, takes 0
+T16 P1: Merlin's Shop and Smithy - Magical Market is banished
+T16 P1: quests with Toulouse - Rough and Tumble (+1, now 11)
+T16 P1: plays Luisa Madrigal - Confident Climber for 5
+T17 P0:   [principles] clocks me 13 / them 2 (rate 1 vs 8), initiative them (-0.74), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Luisa Madrigal - Confident Climber 3.9
+T17 P0: Peter Pan's Shadow - Elusive Prankster challenges Toulouse - Rough and Tumble: deals 2, takes 1
+T17 P0: Toulouse - Rough and Tumble is banished
+T17 P0: plays Cheshire Cat - Inexplicable for 3
+T18 P1: plays Shere Khan - Khan Industries CEO for 4
+T18 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T18 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T18 P1: Dumbo - Ninth Wonder of the Universe challenges Peter Pan's Shadow - Elusive Prankster: deals 3, takes 2
+T18 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 13)
+T18 P1: quests with Shere Khan - Khan Industries CEO (+1, now 14)
+T18 P1: quests with Shere Khan - Khan Industries CEO (+1, now 15)
+T18 P1:     P1 picks Jafar - Royal Vizier [exert_own]
+T18 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T18 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T18 P1: quests with Luisa Madrigal - Confident Climber (+1, now 17)
+T18 P1: plays Sven - Leaping Reindeer for 4
+T19 P0:   [principles] clocks me 13 / them 1 (rate 1 vs 9), initiative them (-0.70), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 3.9, Luisa Madrigal - Confident Climber 2.9
+T19 P0: plays Luisa Madrigal - Confident Climber for 5
+T19 P0: Cheshire Cat - Inexplicable challenges Jafar - Royal Vizier: deals 3, takes 3
+T19 P0: Jafar - Royal Vizier is banished
+T19 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T19 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T20 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 19)
+T20 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T20 P1: GAME OVER: P1 wins

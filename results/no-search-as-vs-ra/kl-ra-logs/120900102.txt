@@ -1,0 +1,122 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 0
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Luisa Madrigal - Confident Climber
+T2 P1: plays Luisa Madrigal - Pushing Through for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T3 P0: inks Jebidiah Farnsworth - Cookie
+T3 P0: plays Medallion Weights for 2
+T4 P1: inks Pepita - Watchful Alebrije
+T4 P1: plays Jafar - Royal Vizier for 2
+T4 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Jafar - Royal Vizier 6.2, Luisa Madrigal - Pushing Through 5.6
+T5 P0: inks Luisa Madrigal - Confident Climber
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Jafar - Royal Vizier (P1's) [debuff]
+T6 P1: inks Junior Woodchuck Guidebook
+T6 P1: plays Benja - Guardian of the Dragon Gem for 3
+T6 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P1:     P1 picks Medallion Weights (P0's) [banish]
+T6 P1: Medallion Weights is banished
+T6 P1: quests with Luisa Madrigal - Pushing Through (+1, now 2)
+T7 P0:   [principles] clocks me 13 / them 4 (rate 1 vs 4), initiative them (-0.50), posture flip, safe questers 1/1, top threats: Benja - Guardian of the Dragon Gem 9.1, Jafar - Royal Vizier 5.2
+T7 P0: inks Liquidator - Iced Over
+T7 P0: plays Mulan - Martial Arts Master for 4
+T7 P0:   Mulan - Martial Arts Master: Way of the Hero
+T7 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T7 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T8 P1: inks Cheshire Cat - Inexplicable
+T8 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 4)
+T8 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T8 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T8 P1:     P1 picks Mulan - Martial Arts Master (P0's) [debuff]
+T8 P1: Jafar - Royal Vizier challenges Mulan - Martial Arts Master: deals 3, takes 2
+T8 P1: Mulan - Martial Arts Master is banished
+T8 P1: Jafar - Royal Vizier is banished
+T8 P1: quests with Luisa Madrigal - Pushing Through (+1, now 5)
+T9 P0:   [principles] clocks me 12 / them 4 (rate 1 vs 4), initiative them (-0.47), posture defend, safe questers 0/1, top threats: Benja - Guardian of the Dragon Gem 9.1, Peter Pan's Shadow - Elusive Prankster 5.1
+T9 P0: inks Vincenzo Santorini - On the Run
+T9 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T9 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T9 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [debuff]
+T9 P0: Peter Pan's Shadow - Elusive Prankster challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T10 P1: inks Toulouse - Rough and Tumble
+T10 P1: plays Luisa Madrigal - Confident Climber for 5
+T10 P1: Peter Pan's Shadow - Elusive Prankster challenges Peter Pan's Shadow - Elusive Prankster: deals 2, takes 2
+T10 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T10 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T10 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 7)
+T10 P1: quests with Luisa Madrigal - Pushing Through (+1, now 8)
+T11 P0:   [principles] clocks me 12 / them 3 (rate 1 vs 4), initiative them (-0.36), posture defend, safe questers 0/1, top threats: Benja - Guardian of the Dragon Gem 7.1, Luisa Madrigal - Confident Climber 4.9
+T11 P0: inks Hades - Looking for a Deal
+T11 P0: Isis Vanderchill - Ice Queen of St. Canard challenges Benja - Guardian of the Dragon Gem: deals 4, takes 2
+T11 P0: Benja - Guardian of the Dragon Gem is banished
+T11 P0: plays Mulan - Elite Archer for 6
+T11 P0:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T12 P1: plays Sven - Leaping Reindeer for 4
+T12 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T12 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T12 P1: Luisa Madrigal - Pushing Through challenges Isis Vanderchill - Ice Queen of St. Canard: deals 2, takes 4
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T12 P1: Luisa Madrigal - Pushing Through is banished
+T12 P1: quests with Luisa Madrigal - Confident Climber (+1, now 9)
+T13 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 2), initiative them (-0.18), posture defend, safe questers 0/1, top threats: Luisa Madrigal - Confident Climber 6.9, Sven - Leaping Reindeer 6.2
+T13 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T13 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T13 P0:     P0 picks Sven - Leaping Reindeer (P1's) [debuff]
+T14 P1: plays Jafar - Royal Vizier for 2
+T14 P1: quests with Sven - Leaping Reindeer (+1, now 10)
+T14 P1: quests with Luisa Madrigal - Confident Climber (+1, now 11)
+T15 P0:   [principles] clocks me 6 / them 3 (rate 3 vs 3), initiative even (-0.07), posture defend, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 4.9, Sven - Leaping Reindeer 4.2
+T15 P0: plays Luisa Madrigal - Confident Climber for 5
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0: Isis Vanderchill - Ice Queen of St. Canard challenges Luisa Madrigal - Confident Climber: deals 4, takes 6
+T15 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T15 P0: Luisa Madrigal - Confident Climber is banished
+T15 P0: quests with Mulan - Elite Archer (+2, now 3)
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Sven - Leaping Reindeer challenges Mulan - Elite Archer: deals 5, takes 2
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T16 P1: Jafar - Royal Vizier challenges Mulan - Elite Archer: deals 3, takes 2
+T16 P1: Mulan - Elite Archer is banished
+T16 P1: Jafar - Royal Vizier is banished
+T17 P0:   [principles] clocks me 11 / them 6 (rate 1 vs 1), initiative me (+0.33), posture defend, safe questers 0/1, top threats: Sven - Leaping Reindeer 6.2
+T17 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:     P0 picks Sven - Leaping Reindeer (P1's) [debuff]
+T17 P0: plays Luisa Madrigal - Pushing Through for 1
+T18 P1: inks Junior Woodchuck Guidebook
+T18 P1: plays Cheshire Cat - Inexplicable for 3
+T18 P1: quests with Sven - Leaping Reindeer (+1, now 12)
+T18 P1:   Cheshire Cat - Inexplicable: IT'S LOADS OF FUN
+T18 P1:     P1 picks Sven - Leaping Reindeer [heal]
+T18 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [damage]
+T18 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T18 P1: boosts Cheshire Cat - Inexplicable
+T19 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 2), initiative even (+0.03), posture defend, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 5.2, Sven - Leaping Reindeer 5.2
+T19 P0: plays Liquidator - Iced Over for 2
+T20 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T20 P1: quests with Sven - Leaping Reindeer (+1, now 13)
+T21 P0:   [principles] clocks me 7 / them 2 (rate 2 vs 3), initiative even (-0.02), posture defend, safe questers 0/2, top threats: Dumbo - Ninth Wonder of the Universe 3.3, Cheshire Cat - Inexplicable 3.2
+T21 P0: plays Cheshire Cat - Inexplicable for 3
+T22 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T22 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T22 P1: inks Demona - Imperious Spellcaster
+T22 P1:     P1 picks Sven - Leaping Reindeer [exert_own]
+T22 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T22 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T22 P1: plays Benja - Guardian of the Dragon Gem for 3
+T22 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T22 P1: plays Pepita - Watchful Alebrije for 2
+T23 P0:   [principles] clocks me 5 / them 1 (rate 3 vs 6), initiative even (-0.11), posture defend, safe questers 0/3, top threats: Benja - Guardian of the Dragon Gem 3.1, Dumbo - Ninth Wonder of the Universe 2.3
+T23 P0: plays Medallion Weights for 2
+T24 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 17)
+T24 P1: quests with Sven - Leaping Reindeer (+1, now 18)
+T24 P1: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T24 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T24 P1: GAME OVER: P1 wins

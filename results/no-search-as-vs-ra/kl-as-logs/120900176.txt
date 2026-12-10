@@ -1,0 +1,118 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 5
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T1 P0: plays Rafiki - Mystical Fighter for 1
+T2 P1: inks Hades - Looking for a Deal
+T2 P1: plays Liquidator - Iced Over for 1
+T3 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative them (-0.18), posture race, safe questers 0/1, top threats: Liquidator - Iced Over 1.3
+T3 P0: inks Junior Woodchuck Guidebook
+T3 P0: plays Jafar - Royal Vizier for 2
+T4 P1: inks Demona - Scourge of the Wyvern Clan
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative even (-0.08), posture race, safe questers 1/2, top threats: Pepita - Watchful Alebrije 6.0, Liquidator - Iced Over 1.3
+T5 P0: inks Rafiki - Mystical Fighter
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T5 P0: quests with Jafar - Royal Vizier (+1, now 1)
+T6 P1: inks Dumbo - Ninth Wonder of the Universe
+T6 P1: Liquidator - Iced Over challenges Jafar - Royal Vizier: deals 4, takes 3
+T6 P1: Jafar - Royal Vizier is banished
+T6 P1: Liquidator - Iced Over is banished
+T7 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.26), posture race, safe questers 0/2, top threats: Pepita - Watchful Alebrije 6.0
+T7 P0: inks Benja - Guardian of the Dragon Gem
+T7 P0: plays Sven - Leaping Reindeer for 4
+T8 P1: inks Dumbo - Ninth Wonder of the Universe
+T8 P1: plays Mulan - Martial Arts Master for 4
+T8 P1:   Mulan - Martial Arts Master: Way of the Hero
+T8 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T9 P0:   [principles] clocks me 6 / them 6 (rate 3 vs 3), initiative even (+0.10), posture race, safe questers 1/3, top threats: Mulan - Martial Arts Master 11.2, Pepita - Watchful Alebrije 6.0
+T9 P0: inks Cheshire Cat - Inexplicable
+T9 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T9 P0:     P0 picks Sven - Leaping Reindeer [exert_own]
+T9 P0: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T9 P0:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T10 P1: inks Vincenzo Santorini - On the Run
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T10 P1:   P0 puts Demona - Imperious Spellcaster on the bottom of their deck
+T11 P0:   [principles] clocks me 5 / them 5 (rate 3 vs 4), initiative even (-0.12), posture race, safe questers 2/3, top threats: Mulan - Martial Arts Master 11.2, Hades - Looking for a Deal 6.5
+T11 P0: inks Toulouse - Rough and Tumble
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Sven - Leaping Reindeer challenges Mulan - Martial Arts Master: deals 5, takes 2
+T11 P0: Mulan - Martial Arts Master is banished
+T11 P0: Dumbo - Ninth Wonder of the Universe challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T11 P0: Pepita - Watchful Alebrije is banished
+T12 P1: inks Jebidiah Farnsworth - Cookie
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Hades - Looking for a Deal challenges Rafiki - Mystical Fighter: deals 3, takes 0
+T12 P1: Rafiki - Mystical Fighter is banished
+T13 P0:   [principles] clocks me 4 / them 6 (rate 4 vs 3), initiative even (+0.04), posture race, safe questers 3/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Hades - Looking for a Deal 5.5
+T13 P0: inks Pepita - Watchful Alebrije
+T13 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T13 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0: Sven - Leaping Reindeer challenges Hades - Looking for a Deal: deals 5, takes 3
+T13 P0: Sven - Leaping Reindeer is banished
+T13 P0: Hades - Looking for a Deal is banished
+T13 P0: sings Can't Hold It Back Anymore with Dumbo - Ninth Wonder of the Universe
+T13 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T14 P1: inks Pepita - Watchful Alebrije
+T14 P1: plays Mulan - Elite Archer for 6
+T14 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T15 P0:   [principles] clocks me 4 / them 5 (rate 5 vs 4), initiative me (+0.19), posture race, safe questers 3/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Mulan - Elite Archer 9.4
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Demona - Scourge of the Wyvern Clan: deals 5, takes 5
+T15 P0: Demona - Scourge of the Wyvern Clan is banished
+T15 P0: plays Luisa Madrigal - Confident Climber for 5
+T15 P0: sings Can't Hold It Back Anymore with Dumbo - Ninth Wonder of the Universe
+T15 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T15 P0:     P0 picks Mulan - Elite Archer (P1's) [debuff]
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T15 P0: Demona - Scourge of the Wyvern Clan challenges Mulan - Elite Archer: deals 5, takes 2
+T15 P0: Mulan - Elite Archer is banished
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T15 P0:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P1: plays Pepita - Watchful Alebrije for 2
+T16 P1: plays Cheshire Cat - Inexplicable for 3
+T16 P1: plays Jebidiah Farnsworth - Cookie for 2
+T17 P0:   [principles] clocks me 3 / them 8 (rate 6 vs 2), initiative me (+0.34), posture race, safe questers 2/4, top threats: Cheshire Cat - Inexplicable 4.2, Pepita - Watchful Alebrije 4.0
+T17 P0: plays Cheshire Cat - Inexplicable for 3
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 4)
+T17 P0: plays Jafar - Royal Vizier for 2
+T17 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 6)
+T17 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1: plays Jebidiah Farnsworth - Cookie for 2
+T18 P1: Jebidiah Farnsworth - Cookie challenges Dumbo - Ninth Wonder of the Universe: deals 3, takes 3
+T18 P1: Dumbo - Ninth Wonder of the Universe is banished
+T18 P1: Jebidiah Farnsworth - Cookie is banished
+T19 P0:   [principles] clocks me 2 / them 8 (rate 7 vs 2), initiative me (+0.40), posture race, safe questers 2/5, top threats: Cheshire Cat - Inexplicable 3.2, Pepita - Watchful Alebrije 3.0
+T19 P0: plays Jafar - Royal Vizier for 2
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T19 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T19 P0: plays Strength of a Raging Fire for 3
+T19 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [damage]
+T19 P0: Cheshire Cat - Inexplicable is banished
+T19 P0: quests with Luisa Madrigal - Confident Climber (+1, now 12)
+T19 P0: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T19 P0: quests with Jafar - Royal Vizier (+1, now 14)
+T20 P1: Jebidiah Farnsworth - Cookie challenges Luisa Madrigal - Confident Climber: deals 3, takes 6
+T20 P1: Luisa Madrigal - Confident Climber is banished
+T20 P1: Jebidiah Farnsworth - Cookie is banished
+T20 P1: Pepita - Watchful Alebrije challenges Jafar - Royal Vizier: deals 4, takes 3
+T20 P1: Jafar - Royal Vizier is banished
+T20 P1: Pepita - Watchful Alebrije is banished
+T20 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T21 P0:   [principles] clocks me 1 / them 34 (rate 6 vs 0), initiative me (+0.87), posture race, safe questers 4/4, top threats: none
+T21 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 16)
+T21 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 18)
+T21 P0: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T21 P0: quests with Jafar - Royal Vizier (+1, now 20)
+T21 P0: GAME OVER: P0 wins

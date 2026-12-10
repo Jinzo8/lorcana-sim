@@ -1,0 +1,119 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 1
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Demona - Scourge of the Wyvern Clan
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Jebidiah Farnsworth - Cookie
+T4 P1: inks Rafiki - Mystical Fighter
+T4 P1: plays Jafar - Royal Vizier for 2
+T4 P1: quests with Rafiki - Mystical Fighter (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Jafar - Royal Vizier 6.2, Rafiki - Mystical Fighter 5.6
+T5 P0: inks Pepita - Watchful Alebrije
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Jafar - Royal Vizier (P1's) [debuff]
+T6 P1: inks Mrs. Incredible - Super Stretchy
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 13 / them 6 (rate 1 vs 3), initiative them (-0.48), posture flip, safe questers 1/1, top threats: Cheshire Cat - Inexplicable 6.2, Jafar - Royal Vizier 6.2
+T7 P0: inks Merlin's Shop and Smithy - Magical Market
+T7 P0: plays Mulan - Martial Arts Master for 4
+T7 P0:   Mulan - Martial Arts Master: Way of the Hero
+T7 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T7 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T8 P1: inks Hades - Looking for a Deal
+T8 P1: plays Shere Khan - Khan Industries CEO for 4
+T8 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P1:     P1 picks Cheshire Cat - Inexplicable [buff]
+T8 P1: Cheshire Cat - Inexplicable challenges Mulan - Martial Arts Master: deals 3, takes 2
+T8 P1: Mulan - Martial Arts Master is banished
+T8 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: Jafar - Royal Vizier challenges Peter Pan's Shadow - Elusive Prankster: deals 3, takes 2
+T8 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T8 P1: Jafar - Royal Vizier is banished
+T8 P1: quests with Rafiki - Mystical Fighter (+1, now 2)
+T9 P0:   [principles] clocks me 32 / them 5 (rate 0 vs 3), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Shere Khan - Khan Industries CEO 6.5, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Dumbo - Ninth Wonder of the Universe
+T9 P0: plays Vincenzo Santorini - On the Run for 4
+T10 P1: inks Pepita - Watchful Alebrije
+T10 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P1: sings Can't Hold It Back Anymore with Shere Khan - Khan Industries CEO
+T10 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T10 P1:     P1 picks Vincenzo Santorini - On the Run (P0's) [debuff]
+T10 P1: Vincenzo Santorini - On the Run is banished
+T10 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T10 P1: quests with Rafiki - Mystical Fighter (+1, now 4)
+T11 P0:   [principles] clocks me 32 / them 3 (rate 0 vs 5), initiative them (-0.88), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Shere Khan - Khan Industries CEO 4.5
+T11 P0: inks Cheshire Cat - Inexplicable
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: inks Luisa Madrigal - Confident Climber
+T12 P1: plays Luisa Madrigal - Confident Climber for 5
+T12 P1: quests with Rafiki - Mystical Fighter (+1, now 5)
+T13 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 6), initiative them (-0.48), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 7.8, Luisa Madrigal - Confident Climber 4.9
+T13 P0: inks Liquidator - Iced Over
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0: Demona - Scourge of the Wyvern Clan challenges Rafiki - Mystical Fighter: deals 5, takes 0
+T13 P0: Rafiki - Mystical Fighter is banished
+T14 P1: plays Shere Khan - Khan Industries CEO for 4
+T14 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T14 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T14 P1: Demona - Scourge of the Wyvern Clan challenges Luisa Madrigal - Confident Climber: deals 5, takes 6
+T14 P1: Luisa Madrigal - Confident Climber is banished
+T14 P1: Demona - Scourge of the Wyvern Clan is banished
+T14 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P1: Luisa Madrigal - Confident Climber challenges Demona - Scourge of the Wyvern Clan: deals 6, takes 5
+T14 P1: Demona - Scourge of the Wyvern Clan is banished
+T14 P1: Luisa Madrigal - Confident Climber is banished
+T14 P1: plays Cheshire Cat - Inexplicable for 3
+T14 P1: quests with Shere Khan - Khan Industries CEO (+1, now 6)
+T14 P1: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T15 P0:   [principles] clocks me 32 / them 3 (rate 0 vs 4), initiative them (-0.83), posture defend, safe questers 0/0, top threats: Shere Khan - Khan Industries CEO 4.5, Shere Khan - Khan Industries CEO 4.5
+T15 P0: plays Wasabi - Called into Battle for 5
+T16 P1: plays Pepita - Watchful Alebrije for 2
+T16 P1: plays Mrs. Incredible - Super Stretchy for 5
+T16 P1: quests with Cheshire Cat - Inexplicable (+1, now 8)
+T16 P1: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T16 P1: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T16 P1: quests with Shere Khan - Khan Industries CEO (+1, now 11)
+T17 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 6), initiative them (-0.55), posture defend, safe questers 0/1, top threats: Mrs. Incredible - Super Stretchy 3.8, Shere Khan - Khan Industries CEO 3.5
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:     P0 picks Mrs. Incredible - Super Stretchy (P1's) [debuff]
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0:   Wasabi - Called into Battle: TWIN BLADES
+T17 P0: Wasabi - Called into Battle challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T17 P0: Cheshire Cat - Inexplicable is banished
+T17 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T17 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T17 P0:     P0 picks Mrs. Incredible - Super Stretchy (P1's) [debuff]
+T18 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T18 P1:     P1 chooses mode 2
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1:   Wasabi - Called into Battle: TWIN BLADES
+T18 P1: Pepita - Watchful Alebrije challenges Wasabi - Called into Battle: deals 4, takes 4
+T18 P1: Wasabi - Called into Battle is banished
+T18 P1: Pepita - Watchful Alebrije is banished
+T18 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P1: plays Benja - Guardian of the Dragon Gem for 3
+T18 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T18 P1: quests with Shere Khan - Khan Industries CEO (+1, now 12)
+T18 P1: quests with Shere Khan - Khan Industries CEO (+1, now 13)
+T18 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 15)
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 16)
+T19 P0:   [principles] clocks me 12 / them 1 (rate 1 vs 6), initiative them (-0.55), posture defend, safe questers 0/1, top threats: Benja - Guardian of the Dragon Gem 3.1, Mrs. Incredible - Super Stretchy 2.8
+T19 P0: Isis Vanderchill - Ice Queen of St. Canard challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T19 P0: Cheshire Cat - Inexplicable is banished
+T19 P0: plays Cheshire Cat - Inexplicable for 3
+T19 P0: plays Be King Undisputed for 4
+T19 P0:   Be King Undisputed: effect
+T19 P0:     P1 picks Shere Khan - Khan Industries CEO [banish_own]
+T19 P0: Shere Khan - Khan Industries CEO is banished
+T20 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T20 P1:     P1 chooses mode 2
+T20 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 18)
+T20 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 20)
+T20 P1: GAME OVER: P1 wins

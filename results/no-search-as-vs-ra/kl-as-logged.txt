@@ -1,0 +1,7 @@
+  250 games, amethyst-steel-ccq wins 130
+  500 games, amethyst-steel-ccq wins 248
+amethyst-steel-ccq (kriston-lite) vs amethyst-ruby-glasgow (cody): 600 games in 166s
+  amethyst-steel-ccq win rate 49.3% +/- 4.0 (95%)  [296-304, draws 0]
+  amethyst-steel-ccq going first 51.0%, going second 47.7%
+  avg turns 28.0; avg final lore 13.0 vs 12.5
+  missed ink drops (first 6 turns) per game: 0.34 vs 0.24

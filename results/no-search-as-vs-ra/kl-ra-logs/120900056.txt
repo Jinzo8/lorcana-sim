@@ -1,0 +1,212 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Liquidator - Iced Over
+T2 P1: inks Luisa Madrigal - Confident Climber
+T2 P1: plays Rafiki - Mystical Fighter for 1
+T3 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.80), posture defend, safe questers 0/0, top threats: Rafiki - Mystical Fighter 5.6
+T3 P0: inks Luisa Madrigal - Confident Climber
+T4 P1: inks Junior Woodchuck Guidebook
+T4 P1: plays Toulouse - Rough and Tumble for 2
+T4 P1: quests with Rafiki - Mystical Fighter (+1, now 1)
+T5 P0:   [principles] clocks me 34 / them 8 (rate 0 vs 2), initiative them (-0.82), posture defend, safe questers 0/0, top threats: Toulouse - Rough and Tumble 5.9, Rafiki - Mystical Fighter 5.6
+T5 P0: inks Demona - Scourge of the Wyvern Clan
+T5 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T5 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T5 P0:     P0 picks Toulouse - Rough and Tumble (P1's) [debuff]
+T6 P1: inks Pepita - Watchful Alebrije
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [debuff]
+T7 P0:   [principles] clocks me 13 / them 6 (rate 1 vs 3), initiative them (-0.38), posture defend, safe questers 0/1, top threats: Peter Pan's Shadow - Elusive Prankster 6.1, Toulouse - Rough and Tumble 5.9
+T7 P0: inks Mulan - Martial Arts Master
+T7 P0: plays Vincenzo Santorini - On the Run for 4
+T7 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T8 P1: inks Cheshire Cat - Inexplicable
+T8 P1: plays Shere Khan - Khan Industries CEO for 4
+T8 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T8 P1: Peter Pan's Shadow - Elusive Prankster challenges Peter Pan's Shadow - Elusive Prankster: deals 2, takes 2
+T8 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T8 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T8 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: quests with Toulouse - Rough and Tumble (+1, now 2)
+T9 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.23), posture flip, safe questers 1/1, top threats: Shere Khan - Khan Industries CEO 6.5, Toulouse - Rough and Tumble 5.9
+T9 P0: inks Hades - Looking for a Deal
+T9 P0: Vincenzo Santorini - On the Run challenges Toulouse - Rough and Tumble: deals 4, takes 1
+T9 P0: Toulouse - Rough and Tumble is banished
+T9 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T9 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T9 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff]
+T10 P1: inks Cheshire Cat - Inexplicable
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Vincenzo Santorini - On the Run (P0's) [debuff]
+T10 P1:   P0 puts Vincenzo Santorini - On the Run on the bottom of their deck
+T11 P0:   [principles] clocks me 12 / them 5 (rate 1 vs 3), initiative them (-0.31), posture defend, safe questers 0/1, top threats: Shere Khan - Khan Industries CEO 6.5, Hades - Looking for a Deal 6.5
+T11 P0: inks Merlin's Shop and Smithy - Magical Market
+T11 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T11 P0: Isis Vanderchill - Ice Queen of St. Canard challenges Rafiki - Mystical Fighter: deals 4, takes 0
+T11 P0: Rafiki - Mystical Fighter is banished
+T12 P1: inks Pepita - Watchful Alebrije
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P1: Shere Khan - Khan Industries CEO challenges Isis Vanderchill - Ice Queen of St. Canard: deals 4, takes 4
+T12 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T12 P1: Shere Khan - Khan Industries CEO is banished
+T12 P1: quests with Hades - Looking for a Deal (+1, now 3)
+T13 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.20), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 11.8, Hades - Looking for a Deal 6.5
+T13 P0: inks Dumbo - Ninth Wonder of the Universe
+T13 P0: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T13 P0:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T14 P1: inks Strength of a Raging Fire
+T14 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T14 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T14 P1: sings Strength of a Raging Fire with Hades - Looking for a Deal
+T14 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [damage]
+T14 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T15 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 5), initiative them (-0.20), posture defend, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 9.8, Demona - Scourge of the Wyvern Clan 9.8
+T15 P0: Isis Vanderchill - Ice Queen of St. Canard challenges Hades - Looking for a Deal: deals 4, takes 3
+T15 P0: Hades - Looking for a Deal is banished
+T15 P0: plays Be King Undisputed for 4
+T15 P0:   Be King Undisputed: effect
+T15 P0:     P1 picks Demona - Scourge of the Wyvern Clan [banish_own]
+T15 P0: Demona - Scourge of the Wyvern Clan is banished
+T15 P0: plays Luisa Madrigal - Pushing Through for 1
+T15 P0: plays Pepita - Watchful Alebrije for 2
+T16 P1: plays Sven - Leaping Reindeer for 4
+T16 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T16 P1: Demona - Scourge of the Wyvern Clan challenges Isis Vanderchill - Ice Queen of St. Canard: deals 5, takes 4
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard is banished
+T17 P0:   [principles] clocks me 5 / them 4 (rate 4 vs 4), initiative even (+0.02), posture defend, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 9.8, Dumbo - Ninth Wonder of the Universe 5.4
+T17 P0: Demona - Scourge of the Wyvern Clan challenges Demona - Scourge of the Wyvern Clan: deals 5, takes 5
+T17 P0: Demona - Scourge of the Wyvern Clan is banished
+T17 P0: plays Mulan - Martial Arts Master for 4
+T17 P0:   Mulan - Martial Arts Master: Way of the Hero
+T17 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T17 P0: plays Pepita - Watchful Alebrije for 2
+T18 P1: plays Sven - Leaping Reindeer for 4
+T18 P1: plays Rafiki - Mystical Fighter for 1
+T18 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1:     P1 picks Sven - Leaping Reindeer [exert_own]
+T18 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T18 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T18 P1: Sven - Leaping Reindeer challenges Demona - Scourge of the Wyvern Clan: deals 5, takes 5
+T18 P1: Demona - Scourge of the Wyvern Clan is banished
+T18 P1: Sven - Leaping Reindeer is banished
+T19 P0:   [principles] clocks me 4 / them 5 (rate 5 vs 3), initiative me (+0.17), posture race, safe questers 0/4, top threats: Dumbo - Ninth Wonder of the Universe 5.4, Sven - Leaping Reindeer 5.2
+T19 P0: plays Merlin's Shop and Smithy - Magical Market for 2
+T19 P0: moves Luisa Madrigal - Pushing Through to Merlin's Shop and Smithy - Magical Market
+T19 P0:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T19 P0: quests with Mulan - Martial Arts Master (+2, now 4)
+T19 P0:   Mulan - Martial Arts Master: Warrior Spirit
+T19 P0:     P0 picks Pepita - Watchful Alebrije [buff]
+T19 P0: quests with Pepita - Watchful Alebrije (+1, now 5)
+T19 P0: quests with Pepita - Watchful Alebrije (+1, now 6)
+T19 P0: quests with Luisa Madrigal - Pushing Through (+1, now 7)
+T20 P1: Dumbo - Ninth Wonder of the Universe challenges Mulan - Martial Arts Master: deals 3, takes 2
+T20 P1: Mulan - Martial Arts Master is banished
+T20 P1: Sven - Leaping Reindeer challenges Luisa Madrigal - Pushing Through: deals 5, takes 0
+T20 P1: Luisa Madrigal - Pushing Through is banished
+T20 P1:   Rafiki - Mystical Fighter: ANCIENT SKILLS
+T20 P1: Rafiki - Mystical Fighter challenges Pepita - Watchful Alebrije: deals 3, takes 2
+T20 P1: Pepita - Watchful Alebrije is banished
+T20 P1: Rafiki - Mystical Fighter is banished
+T20 P1: plays Jafar - Royal Vizier for 2
+T20 P1: plays Cheshire Cat - Inexplicable for 3
+T20 P1: plays Toulouse - Rough and Tumble for 2
+T21 P0:   [principles] clocks me 9 / them 3 (rate 1 vs 5), initiative them (-0.56), posture defend, safe questers 0/1, top threats: Dumbo - Ninth Wonder of the Universe 4.3, Cheshire Cat - Inexplicable 4.2
+T21 P0: plays Mulan - Martial Arts Master for 4
+T21 P0:   Mulan - Martial Arts Master: Way of the Hero
+T21 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T21 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T21 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T21 P0:     P0 picks Cheshire Cat - Inexplicable (P1's) [debuff]
+T21 P0: Pepita - Watchful Alebrije challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T21 P0: Pepita - Watchful Alebrije is banished
+T21 P0: Cheshire Cat - Inexplicable is banished
+T22 P1: plays Shere Khan - Khan Industries CEO for 4
+T22 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T22 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T22 P1: Sven - Leaping Reindeer challenges Merlin's Shop and Smithy - Magical Market: deals 5, takes 0
+T22 P1: Toulouse - Rough and Tumble challenges Merlin's Shop and Smithy - Magical Market: deals 1, takes 0
+T22 P1: Merlin's Shop and Smithy - Magical Market is banished
+T22 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T22 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T22 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T22 P1:     P1 picks Jafar - Royal Vizier [exert_own]
+T22 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T22 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T22 P1: plays Luisa Madrigal - Pushing Through for 1
+T23 P0:   [principles] clocks me 4 / them 2 (rate 3 vs 6), initiative them (-0.38), posture defend, safe questers 0/2, top threats: Shere Khan - Khan Industries CEO 3.5, Dumbo - Ninth Wonder of the Universe 3.3
+T23 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T23 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T23 P0: Peter Pan's Shadow - Elusive Prankster challenges Toulouse - Rough and Tumble: deals 2, takes 1
+T23 P0: Toulouse - Rough and Tumble is banished
+T24 P1: plays Shere Khan - Khan Industries CEO for 4
+T24 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T24 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T24 P1: Shere Khan - Khan Industries CEO challenges Mulan - Martial Arts Master: deals 4, takes 2
+T24 P1: Mulan - Martial Arts Master is banished
+T24 P1: Shere Khan - Khan Industries CEO is banished
+T24 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T24 P1: Sven - Leaping Reindeer challenges Peter Pan's Shadow - Elusive Prankster: deals 5, takes 2
+T24 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T24 P1: plays Demona - Imperious Spellcaster for 3
+T24 P1: plays Rafiki - Mystical Fighter for 1
+T24 P1: sings Can't Hold It Back Anymore with Dumbo - Ninth Wonder of the Universe
+T24 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T24 P1:     P1 picks Demona - Scourge of the Wyvern Clan (P0's) [debuff]
+T24 P1: Luisa Madrigal - Pushing Through challenges Demona - Scourge of the Wyvern Clan: deals 2, takes 5
+T24 P1: Demona - Scourge of the Wyvern Clan is banished
+T24 P1: Luisa Madrigal - Pushing Through is banished
+T24 P1: quests with Jafar - Royal Vizier (+1, now 8)
+T25 P0:   [principles] clocks me 22 / them 2 (rate 0 vs 6), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Shere Khan - Khan Industries CEO 3.5, Demona - Imperious Spellcaster 3.4
+T25 P0: plays Wasabi - Called into Battle for 5
+T26 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T26 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T26 P1:     P1 picks Jafar - Royal Vizier [exert_own]
+T26 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T26 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T26 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T26 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1:   Wasabi - Called into Battle: TWIN BLADES
+T26 P1: Sven - Leaping Reindeer challenges Wasabi - Called into Battle: deals 5, takes 4
+T26 P1: Wasabi - Called into Battle is banished
+T26 P1: Sven - Leaping Reindeer is banished
+T26 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T26 P1: quests with Demona - Imperious Spellcaster (+1, now 11)
+T26 P1: quests with Shere Khan - Khan Industries CEO (+1, now 12)
+T26 P1: quests with Rafiki - Mystical Fighter (+1, now 13)
+T26 P1: plays Rafiki - Mystical Fighter for 1
+T27 P0:   [principles] clocks me 22 / them 1 (rate 0 vs 8), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 3.9, Shere Khan - Khan Industries CEO 2.5
+T27 P0: plays Hades - Looking for a Deal for 5
+T27 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T27 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T27 P0:   P1 puts Demona - Scourge of the Wyvern Clan on the bottom of their deck
+T28 P1: plays Pepita - Watchful Alebrije for 2
+T28 P1:     P1 picks Jafar - Royal Vizier [exert_own]
+T28 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T28 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T28 P1: plays Benja - Guardian of the Dragon Gem for 3
+T28 P1:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T28 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T28 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T28 P1: quests with Shere Khan - Khan Industries CEO (+1, now 16)
+T28 P1: quests with Demona - Imperious Spellcaster (+1, now 17)
+T28 P1: quests with Rafiki - Mystical Fighter (+1, now 18)
+T28 P1: quests with Rafiki - Mystical Fighter (+1, now 19)
+T29 P0:   [principles] clocks me 9 / them 1 (rate 1 vs 9), initiative them (-0.65), posture defend, safe questers 0/1, top threats: Benja - Guardian of the Dragon Gem 3.1, Shere Khan - Khan Industries CEO 2.5
+T29 P0: Hades - Looking for a Deal challenges Jafar - Royal Vizier: deals 3, takes 3
+T29 P0: Jafar - Royal Vizier is banished
+T29 P0: plays Vincenzo Santorini - On the Run for 4
+T29 P0: plays Cheshire Cat - Inexplicable for 3
+T30 P1: quests with Benja - Guardian of the Dragon Gem (+2, now 21)
+T30 P1: GAME OVER: P1 wins

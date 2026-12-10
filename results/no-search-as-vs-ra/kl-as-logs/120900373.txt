@@ -1,0 +1,153 @@
+T0 P1: P1 mulligans 4
+T0 P0: P0 mulligans 0
+T1 P1: inks Dumbo - Ninth Wonder of the Universe
+T1 P1: plays Luisa Madrigal - Pushing Through for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T2 P0: inks Luisa Madrigal - Pushing Through
+T2 P0: plays Luisa Madrigal - Pushing Through for 1
+T3 P1: inks Dumbo - Ninth Wonder of the Universe
+T3 P1: plays Pepita - Watchful Alebrije for 2
+T3 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.41), posture defend, safe questers 0/1, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T4 P0: inks Pepita - Watchful Alebrije
+T4 P0: plays Pepita - Watchful Alebrije for 2
+T5 P1: inks Luisa Madrigal - Confident Climber
+T5 P1: plays Luisa Madrigal - Pushing Through for 1
+T5 P1: quests with Pepita - Watchful Alebrije (+1, now 2)
+T6 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.17), posture defend, safe questers 0/2, top threats: Pepita - Watchful Alebrije 6.0, Luisa Madrigal - Pushing Through 5.6
+T6 P0: inks Jafar - Royal Vizier
+T6 P0: Pepita - Watchful Alebrije challenges Pepita - Watchful Alebrije: deals 4, takes 2
+T6 P0: Pepita - Watchful Alebrije is banished
+T6 P0: plays Benja - Guardian of the Dragon Gem for 3
+T6 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P0: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T7 P1: inks Jebidiah Farnsworth - Cookie
+T7 P1: plays Vincenzo Santorini - On the Run for 4
+T7 P1: Luisa Madrigal - Pushing Through challenges Pepita - Watchful Alebrije: deals 2, takes 2
+T7 P1: Pepita - Watchful Alebrije is banished
+T7 P1: Luisa Madrigal - Pushing Through challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T8 P0:   [principles] clocks me 6 / them 4 (rate 3 vs 4), initiative them (-0.19), posture defend, safe questers 0/2, top threats: Vincenzo Santorini - On the Run 9.5, Luisa Madrigal - Pushing Through 4.6
+T8 P0: inks Toulouse - Rough and Tumble
+T8 P0: plays Shere Khan - Khan Industries CEO for 4
+T8 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T8 P0: Luisa Madrigal - Pushing Through challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T8 P0: Luisa Madrigal - Pushing Through is banished
+T8 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P0: sings Strength of a Raging Fire with Benja - Guardian of the Dragon Gem
+T8 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [damage]
+T8 P0: Vincenzo Santorini - On the Run is banished
+T9 P1: inks Vincenzo Santorini - On the Run
+T9 P1: Luisa Madrigal - Pushing Through challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T9 P1: Luisa Madrigal - Pushing Through is banished
+T9 P1: plays Be King Undisputed for 4
+T9 P1:   Be King Undisputed: effect
+T9 P1:     P0 picks Shere Khan - Khan Industries CEO [banish_own]
+T9 P1: Shere Khan - Khan Industries CEO is banished
+T10 P0:   [principles] clocks me 8 / them 12 (rate 2 vs 1), initiative me (+0.19), posture race, safe questers 1/1, top threats: Luisa Madrigal - Pushing Through 5.6
+T10 P0: inks Junior Woodchuck Guidebook
+T10 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T10 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T10 P0: Benja - Guardian of the Dragon Gem challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T11 P1: inks Luisa Madrigal - Pushing Through
+T11 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T11 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T12 P0:   [principles] clocks me 5 / them 5 (rate 4 vs 3), initiative even (+0.12), posture race, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 11.8, Luisa Madrigal - Pushing Through 5.6
+T12 P0: inks Toulouse - Rough and Tumble
+T12 P0: plays Shere Khan - Khan Industries CEO for 4
+T12 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T12 P0:     P0 picks Benja - Guardian of the Dragon Gem [buff]
+T12 P0: Benja - Guardian of the Dragon Gem challenges Luisa Madrigal - Pushing Through: deals 2, takes 0
+T12 P0: Luisa Madrigal - Pushing Through is banished
+T12 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T13 P1: inks Liquidator - Iced Over
+T13 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T13 P1: Demona - Scourge of the Wyvern Clan challenges Benja - Guardian of the Dragon Gem: deals 5, takes 2
+T13 P1: Benja - Guardian of the Dragon Gem is banished
+T13 P1: plays Liquidator - Iced Over for 2
+T14 P0:   [principles] clocks me 6 / them 5 (rate 3 vs 3), initiative even (-0.05), posture defend, safe questers 1/2, top threats: Demona - Scourge of the Wyvern Clan 11.8, Peter Pan's Shadow - Elusive Prankster 6.1
+T14 P0: Demona - Scourge of the Wyvern Clan challenges Demona - Scourge of the Wyvern Clan: deals 5, takes 5
+T14 P0: Demona - Scourge of the Wyvern Clan is banished
+T14 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T14 P0: plays Can't Hold It Back Anymore for 4
+T14 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T14 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [debuff]
+T14 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T14 P0: plays Sven - Leaping Reindeer for 4
+T15 P1: plays Luisa Madrigal - Confident Climber for 5
+T15 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T15 P1: Liquidator - Iced Over challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T15 P1: Liquidator - Iced Over is banished
+T15 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P0:   [principles] clocks me 5 / them 12 (rate 4 vs 1), initiative me (+0.30), posture race, safe questers 1/3, top threats: Luisa Madrigal - Confident Climber 6.9
+T16 P0: plays Hades - Looking for a Deal for 5
+T16 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T16 P0:     P0 picks Luisa Madrigal - Confident Climber (P1's) [debuff]
+T16 P0:   P1 puts Luisa Madrigal - Confident Climber on the bottom of their deck
+T16 P0: Shere Khan - Khan Industries CEO challenges Merlin's Shop and Smithy - Magical Market: deals 4, takes 0
+T16 P0: Demona - Scourge of the Wyvern Clan challenges Merlin's Shop and Smithy - Magical Market: deals 5, takes 0
+T16 P0: Merlin's Shop and Smithy - Magical Market is banished
+T16 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P0: plays Demona - Imperious Spellcaster for 3
+T16 P0: quests with Sven - Leaping Reindeer (+1, now 2)
+T17 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T17 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T17 P1:     P1 picks Hades - Looking for a Deal (P0's) [debuff]
+T18 P0:   [principles] clocks me 3 / them 12 (rate 6 vs 1), initiative me (+0.55), posture race, safe questers 1/5, top threats: Isis Vanderchill - Ice Queen of St. Canard 4.5
+T18 P0: plays Benja - Guardian of the Dragon Gem for 3
+T18 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T18 P0: quests with Shere Khan - Khan Industries CEO (+1, now 3)
+T18 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 5)
+T18 P0: quests with Demona - Imperious Spellcaster (+1, now 6)
+T18 P0: quests with Sven - Leaping Reindeer (+1, now 7)
+T18 P0: quests with Hades - Looking for a Deal (+1, now 8)
+T19 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T19 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T19 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Benja - Guardian of the Dragon Gem: deals 4, takes 2
+T19 P1: Benja - Guardian of the Dragon Gem is banished
+T20 P0:   [principles] clocks me 2 / them 5 (rate 6 vs 3), initiative me (+0.28), posture race, safe questers 1/5, top threats: Demona - Scourge of the Wyvern Clan 5.8, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T20 P0: inks Jafar - Royal Vizier
+T20 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T20 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T20 P0: Sven - Leaping Reindeer challenges Isis Vanderchill - Ice Queen of St. Canard: deals 5, takes 4
+T20 P0: Sven - Leaping Reindeer is banished
+T20 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T20 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T20 P0: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T20 P0: quests with Hades - Looking for a Deal (+1, now 10)
+T20 P0:     P0 picks Cheshire Cat - Inexplicable [discard_own]
+T20 P0: Demona - Imperious Spellcaster: Impetus Improvisus
+T20 P0:   Demona - Imperious Spellcaster: Impetus Improvisus
+T20 P0:     P0 picks Demona - Scourge of the Wyvern Clan [buff]
+T20 P0: Demona - Scourge of the Wyvern Clan challenges Demona - Scourge of the Wyvern Clan: deals 5, takes 5
+T21 P1: plays Pepita - Watchful Alebrije for 2
+T21 P1: plays Cheshire Cat - Inexplicable for 3
+T21 P1: plays Medallion Weights for 2
+T22 P0:   [principles] clocks me 2 / them 4 (rate 7 vs 4), initiative me (+0.26), posture race, safe questers 0/5, top threats: Demona - Scourge of the Wyvern Clan 5.8, Cheshire Cat - Inexplicable 3.2
+T22 P0: Demona - Imperious Spellcaster challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T22 P0: Demona - Imperious Spellcaster is banished
+T22 P0: Demona - Scourge of the Wyvern Clan is banished
+T22 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T22 P0: plays Mrs. Incredible - Super Stretchy for 5
+T22 P0: plays Cheshire Cat - Inexplicable for 3
+T22 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 12)
+T22 P0: quests with Demona - Scourge of the Wyvern Clan (+2, now 14)
+T22 P0: quests with Shere Khan - Khan Industries CEO (+1, now 15)
+T22 P0: quests with Hades - Looking for a Deal (+1, now 16)
+T23 P1: Pepita - Watchful Alebrije challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T23 P1: Demona - Scourge of the Wyvern Clan is banished
+T23 P1: Pepita - Watchful Alebrije is banished
+T23 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T23 P1: Cheshire Cat - Inexplicable challenges Demona - Scourge of the Wyvern Clan: deals 3, takes 5
+T23 P1: Demona - Scourge of the Wyvern Clan is banished
+T23 P1: Cheshire Cat - Inexplicable is banished
+T23 P1: plays Liquidator - Iced Over for 2
+T24 P0:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T24 P0:     P0 chooses mode 2
+T24 P0:   [principles] clocks me 1 / them 31 (rate 5 vs 0), initiative me (+0.65), posture race, safe questers 1/4, top threats: Liquidator - Iced Over 1.3
+T24 P0: quests with Mrs. Incredible - Super Stretchy (+2, now 18)
+T24 P0: quests with Shere Khan - Khan Industries CEO (+1, now 19)
+T24 P0: quests with Hades - Looking for a Deal (+1, now 20)
+T24 P0: GAME OVER: P0 wins

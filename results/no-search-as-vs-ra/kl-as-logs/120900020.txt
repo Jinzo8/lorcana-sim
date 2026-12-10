@@ -1,0 +1,113 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Hades - Looking for a Deal
+T2 P1: inks Jebidiah Farnsworth - Cookie
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Toulouse - Rough and Tumble
+T3 P0: plays Pepita - Watchful Alebrije for 2
+T4 P1: inks Pepita - Watchful Alebrije
+T4 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T5 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.78), posture race, safe questers 1/1, top threats: none
+T5 P0: inks Toulouse - Rough and Tumble
+T5 P0: plays Demona - Imperious Spellcaster for 3
+T5 P0: Pepita - Watchful Alebrije challenges Merlin's Shop and Smithy - Magical Market: deals 4, takes 0
+T6 P1: inks Cheshire Cat - Inexplicable
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Demona - Imperious Spellcaster (P0's) [debuff]
+T7 P0:   [principles] clocks me 8 / them 13 (rate 2 vs 1), initiative me (+0.40), posture race, safe questers 2/2, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T7 P0: inks Junior Woodchuck Guidebook
+T7 P0: plays Shere Khan - Khan Industries CEO for 4
+T7 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T7 P0:     P0 picks Shere Khan - Khan Industries CEO [buff]
+T7 P0: Pepita - Watchful Alebrije challenges Merlin's Shop and Smithy - Magical Market: deals 4, takes 0
+T7 P0: Merlin's Shop and Smithy - Magical Market is banished
+T7 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T8 P1: inks Mulan - Martial Arts Master
+T8 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T8 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T8 P1:     P1 picks Shere Khan - Khan Industries CEO (P0's) [debuff]
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative me (+0.18), posture race, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Luisa Madrigal - Pushing Through
+T9 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [debuff]
+T9 P0: Pepita - Watchful Alebrije challenges Isis Vanderchill - Ice Queen of St. Canard: deals 4, takes 4
+T9 P0: Pepita - Watchful Alebrije is banished
+T9 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T9 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T9 P0: plays Strength of a Raging Fire for 3
+T9 P0:     P0 picks Peter Pan's Shadow - Elusive Prankster (P1's) [damage]
+T9 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T9 P0: quests with Shere Khan - Khan Industries CEO (+1, now 1)
+T10 P1: inks Cheshire Cat - Inexplicable
+T10 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T10 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T10 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [debuff]
+T11 P0:   [principles] clocks me 6 / them 12 (rate 3 vs 1), initiative me (+0.34), posture race, safe questers 1/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5
+T11 P0: plays Shere Khan - Khan Industries CEO for 4
+T11 P0:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T11 P0:     P0 picks Demona - Imperious Spellcaster [buff]
+T11 P0: Demona - Imperious Spellcaster challenges Isis Vanderchill - Ice Queen of St. Canard: deals 4, takes 4
+T11 P0: Demona - Imperious Spellcaster is banished
+T11 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T11 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T11 P0: quests with Shere Khan - Khan Industries CEO (+1, now 3)
+T12 P1: inks Mulan - Martial Arts Master
+T12 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T12 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T13 P0:   [principles] clocks me 5 / them 8 (rate 3 vs 2), initiative me (+0.15), posture race, safe questers 1/3, top threats: Demona - Scourge of the Wyvern Clan 11.8
+T13 P0: inks Cheshire Cat - Inexplicable
+T13 P0: plays Hades - Looking for a Deal for 5
+T13 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T13 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [debuff]
+T13 P0:   P1 puts Demona - Scourge of the Wyvern Clan on the bottom of their deck
+T13 P0: plays Sven - Leaping Reindeer for 4
+T13 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 5)
+T13 P0: quests with Shere Khan - Khan Industries CEO (+1, now 6)
+T14 P1: inks Hades - Looking for a Deal
+T14 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T14 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T14 P1:     P1 picks Hades - Looking for a Deal (P0's) [debuff]
+T15 P0:   [principles] clocks me 3 / them 12 (rate 5 vs 1), initiative me (+0.50), posture race, safe questers 2/5, top threats: Isis Vanderchill - Ice Queen of St. Canard 4.5
+T15 P0: plays Luisa Madrigal - Confident Climber for 5
+T15 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 7)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 8)
+T15 P0: quests with Shere Khan - Khan Industries CEO (+1, now 9)
+T15 P0: quests with Sven - Leaping Reindeer (+1, now 10)
+T15 P0: quests with Hades - Looking for a Deal (+1, now 11)
+T16 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Hades - Looking for a Deal: deals 4, takes 3
+T16 P1: Hades - Looking for a Deal is banished
+T16 P1: plays Mulan - Elite Archer for 6
+T16 P1:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T17 P0:   [principles] clocks me 2 / them 6 (rate 5 vs 3), initiative me (+0.32), posture race, safe questers 2/5, top threats: Mulan - Elite Archer 5.4, Isis Vanderchill - Ice Queen of St. Canard 3.5
+T17 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T17 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T17 P0:     P0 picks Mulan - Elite Archer (P1's) [debuff]
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T17 P0: Luisa Madrigal - Confident Climber challenges Mulan - Elite Archer: deals 6, takes 2
+T17 P0: Mulan - Elite Archer is banished
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T17 P0: plays Can't Hold It Back Anymore for 4
+T17 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T17 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [debuff]
+T17 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 12)
+T17 P0: quests with Shere Khan - Khan Industries CEO (+1, now 13)
+T17 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 14)
+T17 P0: quests with Sven - Leaping Reindeer (+1, now 15)
+T18 P1: plays Wasabi - Called into Battle for 5
+T19 P0:   [principles] clocks me 1 / them 8 (rate 6 vs 2), initiative me (+0.50), posture race, safe questers 3/6, top threats: Wasabi - Called into Battle 3.6
+T19 P0: quests with Shere Khan - Khan Industries CEO (+1, now 16)
+T19 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 17)
+T19 P0: quests with Shere Khan - Khan Industries CEO (+1, now 18)
+T19 P0: quests with Sven - Leaping Reindeer (+1, now 19)
+T19 P0: quests with Luisa Madrigal - Confident Climber (+1, now 20)
+T19 P0: GAME OVER: P0 wins

@@ -1,0 +1,162 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Strength of a Raging Fire
+T2 P1: inks Dumbo - Ninth Wonder of the Universe
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Mrs. Incredible - Super Stretchy
+T3 P0: plays Toulouse - Rough and Tumble for 2
+T4 P1: inks Jebidiah Farnsworth - Cookie
+T5 P0:   [principles] clocks me 13 / them 34 (rate 1 vs 0), initiative me (+0.71), posture race, safe questers 1/1, top threats: none
+T5 P0: inks Rafiki - Mystical Fighter
+T5 P0: plays Benja - Guardian of the Dragon Gem for 3
+T5 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T5 P0: quests with Toulouse - Rough and Tumble (+1, now 1)
+T6 P1: inks Luisa Madrigal - Pushing Through
+T6 P1: plays Cheshire Cat - Inexplicable for 3
+T7 P0:   [principles] clocks me 6 / them 13 (rate 3 vs 1), initiative me (+0.19), posture race, safe questers 0/2, top threats: Cheshire Cat - Inexplicable 6.2
+T7 P0: inks Luisa Madrigal - Pushing Through
+T7 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T8 P1: inks Pepita - Watchful Alebrije
+T8 P1: plays Vincenzo Santorini - On the Run for 4
+T9 P0:   [principles] clocks me 5 / them 6 (rate 4 vs 3), initiative even (+0.07), posture race, safe questers 0/3, top threats: Vincenzo Santorini - On the Run 11.5, Cheshire Cat - Inexplicable 6.2
+T9 P0: inks Demona - Imperious Spellcaster
+T9 P0: plays Cheshire Cat - Inexplicable for 3
+T9 P0: sings Strength of a Raging Fire with Dumbo - Ninth Wonder of the Universe
+T9 P0:     P0 picks Vincenzo Santorini - On the Run (P1's) [damage]
+T9 P0: Vincenzo Santorini - On the Run is banished
+T10 P1: inks Medallion Weights
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T10 P1:   P0 puts Benja - Guardian of the Dragon Gem on the bottom of their deck
+T11 P0:   [principles] clocks me 6 / them 8 (rate 3 vs 2), initiative even (+0.09), posture race, safe questers 2/3, top threats: Hades - Looking for a Deal 6.5, Cheshire Cat - Inexplicable 6.2
+T11 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T11 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T11 P0:     P0 picks Hades - Looking for a Deal (P1's) [debuff]
+T11 P0: plays Junior Woodchuck Guidebook for 2
+T11 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 2)
+T11 P0: Cheshire Cat - Inexplicable challenges Hades - Looking for a Deal: deals 3, takes 3
+T11 P0: Toulouse - Rough and Tumble challenges Hades - Looking for a Deal: deals 1, takes 3
+T11 P0: Toulouse - Rough and Tumble is banished
+T11 P0: Hades - Looking for a Deal is banished
+T12 P1: inks Dumbo - Ninth Wonder of the Universe
+T12 P1: plays Mulan - Martial Arts Master for 4
+T12 P1:   Mulan - Martial Arts Master: Way of the Hero
+T12 P1:     P1 picks Mulan - Martial Arts Master [buff]
+T12 P1: Cheshire Cat - Inexplicable challenges Cheshire Cat - Inexplicable: deals 3, takes 3
+T12 P1: Cheshire Cat - Inexplicable is banished
+T12 P1:   Cheshire Cat - Inexplicable: IT'S LOADS OF FUN
+T12 P1:     P1 picks Cheshire Cat - Inexplicable [heal]
+T12 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [damage]
+T12 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T12 P1: boosts Cheshire Cat - Inexplicable
+T13 P0:   [principles] clocks me 12 / them 6 (rate 1 vs 3), initiative them (-0.31), posture flip, safe questers 1/1, top threats: Mulan - Martial Arts Master 11.2, Cheshire Cat - Inexplicable 6.2
+T13 P0: plays Luisa Madrigal - Confident Climber for 5
+T13 P0: quests with Dumbo - Ninth Wonder of the Universe (+1, now 3)
+T14 P1: inks Luisa Madrigal - Pushing Through
+T14 P1: plays Luisa Madrigal - Confident Climber for 5
+T14 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T14 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T14 P1: quests with Mulan - Martial Arts Master (+2, now 2)
+T14 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T14 P1:     P1 picks Luisa Madrigal - Confident Climber [buff]
+T15 P0:   [principles] clocks me 7 / them 4 (rate 2 vs 4), initiative them (-0.18), posture defend, safe questers 1/2, top threats: Mulan - Martial Arts Master 9.2, Luisa Madrigal - Confident Climber 5.9
+T15 P0: Dumbo - Ninth Wonder of the Universe challenges Mulan - Martial Arts Master: deals 3, takes 2
+T15 P0: Mulan - Martial Arts Master is banished
+T15 P0: plays Jafar - Royal Vizier for 2
+T15 P0: Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T15 P0: Junior Woodchuck Guidebook is banished
+T15 P0:   Junior Woodchuck Guidebook: THE BOOK KNOWS EVERYTHING
+T15 P0: plays Pepita - Watchful Alebrije for 2
+T16 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T16 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T16 P1: Luisa Madrigal - Confident Climber challenges Pepita - Watchful Alebrije: deals 6, takes 2
+T16 P1: Pepita - Watchful Alebrije is banished
+T16 P1: Cheshire Cat - Inexplicable challenges Jafar - Royal Vizier: deals 3, takes 3
+T16 P1: Jafar - Royal Vizier is banished
+T16 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T16 P1:     P1 picks Luisa Madrigal - Confident Climber (P0's) [debuff]
+T16 P1: Luisa Madrigal - Confident Climber is banished
+T17 P0:   [principles] clocks me 11 / them 4 (rate 1 vs 4), initiative them (-0.63), posture flip, safe questers 1/1, top threats: Demona - Scourge of the Wyvern Clan 9.8, Luisa Madrigal - Confident Climber 5.9
+T17 P0: inks Rafiki - Mystical Fighter
+T17 P0: plays Benja - Guardian of the Dragon Gem for 3
+T17 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T17 P0: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T17 P0:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T18 P1: plays Demona - Scourge of the Wyvern Clan for 6
+T18 P1:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T18 P1: Luisa Madrigal - Confident Climber challenges Benja - Guardian of the Dragon Gem: deals 6, takes 2
+T18 P1: Benja - Guardian of the Dragon Gem is banished
+T18 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T18 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T18 P1: Dumbo - Ninth Wonder of the Universe is banished
+T18 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T18 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 5)
+T19 P0:   [principles] clocks me 27 / them 3 (rate 0 vs 6), initiative them (-0.89), posture defend, safe questers 0/0, top threats: Demona - Scourge of the Wyvern Clan 7.8, Demona - Scourge of the Wyvern Clan 7.8
+T19 P0: inks Mrs. Incredible - Super Stretchy
+T19 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T19 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T19 P0: plays Luisa Madrigal - Pushing Through for 1
+T20 P1: plays Wasabi - Called into Battle for 5
+T20 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T20 P1: quests with Cheshire Cat - Inexplicable (+1, now 6)
+T20 P1: quests with Luisa Madrigal - Confident Climber (+1, now 7)
+T21 P0:   [principles] clocks me 5 / them 2 (rate 3 vs 8), initiative them (-0.48), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 5.8, Demona - Scourge of the Wyvern Clan 5.8
+T21 P0: plays Benja - Guardian of the Dragon Gem for 3
+T21 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T21 P0: plays Sven - Leaping Reindeer for 4
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0: Demona - Scourge of the Wyvern Clan challenges Cheshire Cat - Inexplicable: deals 5, takes 3
+T21 P0: Cheshire Cat - Inexplicable is banished
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0:   Wasabi - Called into Battle: TWIN BLADES
+T21 P0: Sven - Leaping Reindeer challenges Luisa Madrigal - Confident Climber: deals 5, takes 6
+T21 P0: Sven - Leaping Reindeer is banished
+T21 P0: Luisa Madrigal - Confident Climber is banished
+T22 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 9)
+T22 P1:   Wasabi - Called into Battle: TWIN BLADES
+T22 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T22 P1:   Wasabi - Called into Battle: TWIN BLADES
+T22 P1:   Wasabi - Called into Battle: TWIN BLADES
+T22 P1: Wasabi - Called into Battle challenges Demona - Scourge of the Wyvern Clan: deals 4, takes 5
+T22 P1: Demona - Scourge of the Wyvern Clan is banished
+T22 P1: Benja - Guardian of the Dragon Gem is banished
+T22 P1: Wasabi - Called into Battle is banished
+T22 P1: plays Mulan - Martial Arts Master for 4
+T22 P1:   Mulan - Martial Arts Master: Way of the Hero
+T22 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T22 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 11)
+T22 P1: plays Merlin's Shop and Smithy - Magical Market for 2
+T23 P0:   [principles] clocks me 10 / them 2 (rate 1 vs 6), initiative them (-0.67), posture defend, safe questers 0/1, top threats: Demona - Scourge of the Wyvern Clan 5.8, Demona - Scourge of the Wyvern Clan 5.8
+T23 P0: plays Toulouse - Rough and Tumble for 2
+T23 P0: plays Strength of a Raging Fire for 3
+T23 P0:     P0 picks Demona - Scourge of the Wyvern Clan (P1's) [damage]
+T24 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 13)
+T24 P1: quests with Demona - Scourge of the Wyvern Clan (+2, now 15)
+T24 P1: quests with Mulan - Martial Arts Master (+2, now 17)
+T24 P1:   Mulan - Martial Arts Master: Warrior Spirit
+T24 P1:     P1 picks Demona - Scourge of the Wyvern Clan [buff]
+T24 P1: plays Pepita - Watchful Alebrije for 2
+T24 P1: moves Demona - Scourge of the Wyvern Clan to Merlin's Shop and Smithy - Magical Market
+T24 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T24 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T25 P0:   [principles] clocks me 7 / them 1 (rate 2 vs 7), initiative them (-0.56), posture defend, safe questers 0/2, top threats: Demona - Scourge of the Wyvern Clan 3.9, Demona - Scourge of the Wyvern Clan 3.9
+T25 P0: plays Demona - Scourge of the Wyvern Clan for 6
+T25 P0:   Demona - Scourge of the Wyvern Clan: AD SAXUM COMMUTATE
+T25 P0: Luisa Madrigal - Pushing Through challenges Mulan - Martial Arts Master: deals 2, takes 2
+T25 P0: Toulouse - Rough and Tumble challenges Mulan - Martial Arts Master: deals 1, takes 2
+T25 P0: Toulouse - Rough and Tumble is banished
+T25 P0: Mulan - Martial Arts Master is banished
+T26 P1: Pepita - Watchful Alebrije challenges Luisa Madrigal - Pushing Through: deals 4, takes 0
+T26 P1: Luisa Madrigal - Pushing Through is banished
+T26 P1: moves Pepita - Watchful Alebrije to Merlin's Shop and Smithy - Magical Market
+T26 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T26 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T26 P1: moves Demona - Scourge of the Wyvern Clan to Merlin's Shop and Smithy - Magical Market
+T26 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T26 P1:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T26 P1: GAME OVER: P1 wins

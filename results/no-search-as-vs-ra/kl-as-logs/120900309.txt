@@ -1,0 +1,119 @@
+T0 P1: P1 mulligans 3
+T0 P0: P0 mulligans 0
+T1 P1: inks Hades - Looking for a Deal
+T1 P1: plays Luisa Madrigal - Pushing Through for 1
+T2 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-1.00), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T2 P0: inks Pepita - Watchful Alebrije
+T3 P1: inks Pepita - Watchful Alebrije
+T3 P1: quests with Luisa Madrigal - Pushing Through (+1, now 1)
+T4 P0:   [principles] clocks me 34 / them 12 (rate 0 vs 1), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Luisa Madrigal - Pushing Through 5.6
+T4 P0: inks Luisa Madrigal - Confident Climber
+T4 P0: plays Jafar - Royal Vizier for 2
+T5 P1: inks Merlin's Shop and Smithy - Magical Market
+T5 P1: plays Cheshire Cat - Inexplicable for 3
+T6 P0:   [principles] clocks me 13 / them 8 (rate 1 vs 2), initiative them (-0.32), posture flip, safe questers 1/1, top threats: Cheshire Cat - Inexplicable 6.2, Luisa Madrigal - Pushing Through 5.6
+T6 P0: inks Toulouse - Rough and Tumble
+T6 P0: plays Benja - Guardian of the Dragon Gem for 3
+T6 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T6 P0: quests with Jafar - Royal Vizier (+1, now 1)
+T7 P1: inks Mulan - Martial Arts Master
+T7 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T7 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T7 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T7 P1: Cheshire Cat - Inexplicable challenges Benja - Guardian of the Dragon Gem: deals 3, takes 2
+T7 P1: Benja - Guardian of the Dragon Gem is banished
+T7 P1: Luisa Madrigal - Pushing Through challenges Jafar - Royal Vizier: deals 2, takes 3
+T7 P1: Jafar - Royal Vizier is banished
+T7 P1: Luisa Madrigal - Pushing Through is banished
+T8 P0:   [principles] clocks me 32 / them 8 (rate 0 vs 2), initiative them (-0.85), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T8 P0: inks Rafiki - Mystical Fighter
+T8 P0: plays Cheshire Cat - Inexplicable for 3
+T9 P1: inks Demona - Scourge of the Wyvern Clan
+T9 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T9 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T9 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T9 P1: Isis Vanderchill - Ice Queen of St. Canard challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T9 P1: Cheshire Cat - Inexplicable is banished
+T9 P1: quests with Cheshire Cat - Inexplicable (+1, now 2)
+T10 P0:   [principles] clocks me 32 / them 5 (rate 0 vs 3), initiative them (-0.84), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T10 P0: inks Demona - Imperious Spellcaster
+T10 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T11 P1: plays Isis Vanderchill - Ice Queen of St. Canard for 4
+T11 P1:   Isis Vanderchill - Ice Queen of St. Canard: CHILL OUT
+T11 P1:     P1 picks Dumbo - Ninth Wonder of the Universe (P0's) [debuff]
+T11 P1: sings Be King Undisputed with Isis Vanderchill - Ice Queen of St. Canard
+T11 P1:   Be King Undisputed: effect
+T11 P1:     P0 picks Dumbo - Ninth Wonder of the Universe [banish_own]
+T11 P1: Dumbo - Ninth Wonder of the Universe is banished
+T11 P1: quests with Cheshire Cat - Inexplicable (+1, now 3)
+T11 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T12 P0:   [principles] clocks me 32 / them 4 (rate 0 vs 4), initiative them (-0.86), posture defend, safe questers 0/0, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T12 P0: inks Rafiki - Mystical Fighter
+T12 P0: plays Sven - Leaping Reindeer for 4
+T12 P0: Sven - Leaping Reindeer challenges Peter Pan's Shadow - Elusive Prankster: deals 5, takes 2
+T12 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T13 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P1:     P1 picks Sven - Leaping Reindeer (P0's) [debuff]
+T13 P1: plays Medallion Weights for 2
+T14 P0:   [principles] clocks me 12 / them 4 (rate 1 vs 4), initiative them (-0.60), posture defend, safe questers 0/1, top threats: Isis Vanderchill - Ice Queen of St. Canard 5.5, Isis Vanderchill - Ice Queen of St. Canard 5.5
+T14 P0: plays Toulouse - Rough and Tumble for 2
+T14 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T14 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T14 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [debuff]
+T14 P0: sings Can't Hold It Back Anymore with Sven - Leaping Reindeer
+T14 P0:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T14 P0:     P0 picks Isis Vanderchill - Ice Queen of St. Canard (P1's) [debuff]
+T14 P0: Isis Vanderchill - Ice Queen of St. Canard is banished
+T15 P1: plays Liquidator - Iced Over for 2
+T15 P1: Medallion Weights: DISCIPLINE AND STRENGTH on Peter Pan's Shadow - Elusive Prankster (+2 strength)
+T15 P1: Peter Pan's Shadow - Elusive Prankster challenges Sven - Leaping Reindeer: deals 4, takes 2
+T15 P1: Peter Pan's Shadow - Elusive Prankster: Medallion Weights, draws a card
+T15 P1: Sven - Leaping Reindeer is banished
+T15 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T15 P1: quests with Cheshire Cat - Inexplicable (+1, now 5)
+T15 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 6)
+T16 P0:   [principles] clocks me 8 / them 6 (rate 2 vs 2), initiative them (-0.33), posture defend, safe questers 1/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T16 P0: plays Strength of a Raging Fire for 3
+T16 P0:     P0 picks Liquidator - Iced Over (P1's) [damage]
+T16 P0: Liquidator - Iced Over is banished
+T16 P0: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T17 P1: plays Jebidiah Farnsworth - Cookie for 2
+T17 P1: plays Jebidiah Farnsworth - Cookie for 2
+T17 P1: quests with Cheshire Cat - Inexplicable (+1, now 7)
+T17 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 8)
+T18 P0:   [principles] clocks me 7 / them 5 (rate 2 vs 2), initiative them (-0.41), posture defend, safe questers 0/2, top threats: Isis Vanderchill - Ice Queen of St. Canard 6.5, Cheshire Cat - Inexplicable 6.2
+T18 P0: plays Luisa Madrigal - Pushing Through for 1
+T19 P1: plays Cheshire Cat - Inexplicable for 3
+T19 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 9)
+T19 P1: quests with Cheshire Cat - Inexplicable (+1, now 10)
+T20 P0:   [principles] clocks me 5 / them 3 (rate 3 vs 3), initiative them (-0.38), posture defend, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 4.5, Cheshire Cat - Inexplicable 4.2
+T20 P0: plays Benja - Guardian of the Dragon Gem for 3
+T20 P0:   Benja - Guardian of the Dragon Gem: WE HAVE A CHOICE
+T20 P0:     P0 picks Medallion Weights (P1's) [banish]
+T20 P0: Medallion Weights is banished
+T21 P1: plays Hades - Looking for a Deal for 5
+T21 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T21 P1:     P1 picks Benja - Guardian of the Dragon Gem (P0's) [debuff]
+T21 P1:   P0 puts Benja - Guardian of the Dragon Gem on the bottom of their deck
+T21 P1: quests with Cheshire Cat - Inexplicable (+1, now 11)
+T21 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 12)
+T21 P1: quests with Cheshire Cat - Inexplicable (+1, now 13)
+T22 P0:   [principles] clocks me 5 / them 2 (rate 3 vs 4), initiative them (-0.46), posture defend, safe questers 0/3, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5, Hades - Looking for a Deal 3.5
+T22 P0: plays Cheshire Cat - Inexplicable for 3
+T23 P1: plays Jebidiah Farnsworth - Cookie for 2
+T24 P0:   [principles] clocks me 4 / them 2 (rate 4 vs 4), initiative them (-0.35), posture defend, safe questers 0/4, top threats: Isis Vanderchill - Ice Queen of St. Canard 3.5, Hades - Looking for a Deal 3.5
+T24 P0: plays Luisa Madrigal - Pushing Through for 1
+T25 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T25 P1: quests with Hades - Looking for a Deal (+1, now 14)
+T25 P1:     P1 picks Jebidiah Farnsworth - Cookie [exert_own]
+T25 P1: Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T25 P1:   Dumbo - Ninth Wonder of the Universe: MAKING HISTORY
+T25 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 16)
+T25 P1: quests with Cheshire Cat - Inexplicable (+1, now 17)
+T25 P1: quests with Cheshire Cat - Inexplicable (+1, now 18)
+T26 P0:   [principles] clocks me 4 / them 1 (rate 5 vs 5), initiative them (-0.33), posture defend, safe questers 0/5, top threats: Isis Vanderchill - Ice Queen of St. Canard 2.5, Hades - Looking for a Deal 2.5
+T26 P0: plays Mrs. Incredible - Super Stretchy for 5
+T27 P1: quests with Cheshire Cat - Inexplicable (+1, now 19)
+T27 P1: quests with Isis Vanderchill - Ice Queen of St. Canard (+1, now 20)
+T27 P1: GAME OVER: P1 wins

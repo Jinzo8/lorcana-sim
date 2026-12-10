@@ -1,0 +1,187 @@
+T0 P0: P0 mulligans 0
+T0 P1: P1 mulligans 4
+T1 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T1 P0: inks Mulan - Martial Arts Master
+T2 P1: inks Pepita - Watchful Alebrije
+T3 P0:   [principles] clocks me 34 / them 34 (rate 0 vs 0), initiative even (+0.00), posture race, safe questers 0/0, top threats: none
+T3 P0: inks Hades - Looking for a Deal
+T4 P1: inks Luisa Madrigal - Confident Climber
+T4 P1: plays Pepita - Watchful Alebrije for 2
+T5 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.78), posture defend, safe questers 0/0, top threats: Pepita - Watchful Alebrije 6.0
+T5 P0: inks Dumbo - Ninth Wonder of the Universe
+T5 P0: plays Cheshire Cat - Inexplicable for 3
+T6 P1: inks Jafar - Royal Vizier
+T6 P1: plays Peter Pan's Shadow - Elusive Prankster for 3
+T6 P1:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T6 P1:     P1 picks Cheshire Cat - Inexplicable (P0's) [debuff]
+T6 P1: Pepita - Watchful Alebrije challenges Cheshire Cat - Inexplicable: deals 4, takes 3
+T6 P1: Cheshire Cat - Inexplicable is banished
+T6 P1: Pepita - Watchful Alebrije is banished
+T7 P0:   [principles] clocks me 34 / them 13 (rate 0 vs 1), initiative them (-0.67), posture defend, safe questers 0/0, top threats: Peter Pan's Shadow - Elusive Prankster 6.1
+T7 P0: inks Liquidator - Iced Over
+T7 P0: plays Mulan - Martial Arts Master for 4
+T7 P0:   Mulan - Martial Arts Master: Way of the Hero
+T7 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T8 P1: inks Luisa Madrigal - Pushing Through
+T8 P1: plays Shere Khan - Khan Industries CEO for 4
+T8 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T8 P1:     P1 picks Shere Khan - Khan Industries CEO [buff]
+T8 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 1)
+T9 P0:   [principles] clocks me 8 / them 8 (rate 2 vs 2), initiative them (-0.19), posture race, safe questers 0/1, top threats: Shere Khan - Khan Industries CEO 6.5, Peter Pan's Shadow - Elusive Prankster 6.1
+T9 P0: inks Cheshire Cat - Inexplicable
+T9 P0: plays Wasabi - Called into Battle for 5
+T10 P1: inks Luisa Madrigal - Pushing Through
+T10 P1: plays Hades - Looking for a Deal for 5
+T10 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T10 P1:     P1 picks Wasabi - Called into Battle (P0's) [debuff]
+T10 P1:   P0 puts Wasabi - Called into Battle on the bottom of their deck
+T10 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 2)
+T10 P1: quests with Shere Khan - Khan Industries CEO (+1, now 3)
+T11 P0:   [principles] clocks me 8 / them 5 (rate 2 vs 3), initiative them (-0.38), posture defend, safe questers 0/1, top threats: Shere Khan - Khan Industries CEO 6.5, Hades - Looking for a Deal 6.5
+T11 P0: inks Liquidator - Iced Over
+T11 P0: plays Wasabi - Called into Battle for 5
+T12 P1: inks Junior Woodchuck Guidebook
+T12 P1: plays Shere Khan - Khan Industries CEO for 4
+T12 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T12 P1:     P1 picks Hades - Looking for a Deal [buff]
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1:   Wasabi - Called into Battle: TWIN BLADES
+T12 P1: Hades - Looking for a Deal challenges Mulan - Martial Arts Master: deals 3, takes 2
+T12 P1: Mulan - Martial Arts Master is banished
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T12 P1: plays Demona - Imperious Spellcaster for 3
+T12 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 4)
+T12 P1: quests with Shere Khan - Khan Industries CEO (+1, now 5)
+T13 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 5), initiative them (-0.44), posture flip, safe questers 1/1, top threats: Shere Khan - Khan Industries CEO 4.5, Shere Khan - Khan Industries CEO 4.5
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:     P0 picks Demona - Imperious Spellcaster (P1's) [debuff]
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0:   Wasabi - Called into Battle: TWIN BLADES
+T13 P0: Wasabi - Called into Battle challenges Hades - Looking for a Deal: deals 4, takes 3
+T13 P0: Hades - Looking for a Deal is banished
+T13 P0: Demona - Imperious Spellcaster is banished
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff]
+T13 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T13 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T13 P0:     P0 picks Shere Khan - Khan Industries CEO (P1's) [debuff]
+T14 P1: plays Hades - Looking for a Deal for 5
+T14 P1:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T14 P1:     P1 picks Wasabi - Called into Battle (P0's) [debuff]
+T14 P1:   P0 puts Wasabi - Called into Battle on the bottom of their deck
+T14 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 6)
+T14 P1: quests with Shere Khan - Khan Industries CEO (+1, now 7)
+T15 P0:   [principles] clocks me 8 / them 3 (rate 2 vs 4), initiative them (-0.39), posture defend, safe questers 0/2, top threats: Shere Khan - Khan Industries CEO 4.5, Shere Khan - Khan Industries CEO 4.5
+T15 P0: Peter Pan's Shadow - Elusive Prankster challenges Shere Khan - Khan Industries CEO: deals 2, takes 4
+T15 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T15 P0: Shere Khan - Khan Industries CEO is banished
+T15 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T15 P0: plays Merlin's Shop and Smithy - Magical Market for 2
+T15 P0: moves Peter Pan's Shadow - Elusive Prankster to Merlin's Shop and Smithy - Magical Market
+T15 P0:   Merlin's Shop and Smithy - Magical Market: Open for Business
+T15 P0: plays Merlin's Shop and Smithy - Magical Market for 2
+T16 P1: plays Shere Khan - Khan Industries CEO for 4
+T16 P1:   Shere Khan - Khan Industries CEO: NEW INCENTIVE
+T16 P1:     P1 picks Hades - Looking for a Deal [buff]
+T16 P1: Peter Pan's Shadow - Elusive Prankster challenges Merlin's Shop and Smithy - Magical Market: deals 2, takes 0
+T16 P1: Shere Khan - Khan Industries CEO challenges Merlin's Shop and Smithy - Magical Market: deals 4, takes 0
+T16 P1: Merlin's Shop and Smithy - Magical Market is banished
+T16 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T16 P1: plays Sven - Leaping Reindeer for 4
+T16 P1: Sven - Leaping Reindeer challenges Merlin's Shop and Smithy - Magical Market: deals 5, takes 0
+T16 P1: Hades - Looking for a Deal challenges Merlin's Shop and Smithy - Magical Market: deals 3, takes 0
+T16 P1: Merlin's Shop and Smithy - Magical Market is banished
+T17 P0:   [principles] clocks me 12 / them 3 (rate 1 vs 5), initiative them (-0.64), posture defend, safe questers 0/1, top threats: Shere Khan - Khan Industries CEO 4.5, Shere Khan - Khan Industries CEO 4.5
+T17 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T17 P0: Peter Pan's Shadow - Elusive Prankster challenges Shere Khan - Khan Industries CEO: deals 2, takes 4
+T17 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T17 P0: Shere Khan - Khan Industries CEO is banished
+T17 P0:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T18 P1: plays Mrs. Incredible - Super Stretchy for 5
+T18 P1: quests with Hades - Looking for a Deal (+1, now 8)
+T18 P1: quests with Peter Pan's Shadow - Elusive Prankster (+1, now 9)
+T19 P0:   [principles] clocks me 12 / them 2 (rate 1 vs 5), initiative them (-0.61), posture defend, safe questers 0/1, top threats: Mrs. Incredible - Super Stretchy 3.8, Shere Khan - Khan Industries CEO 3.5
+T19 P0: Dumbo - Ninth Wonder of the Universe challenges Peter Pan's Shadow - Elusive Prankster: deals 3, takes 2
+T19 P0: Peter Pan's Shadow - Elusive Prankster is banished
+T19 P0: plays Mulan - Martial Arts Master for 4
+T19 P0:   Mulan - Martial Arts Master: Way of the Hero
+T19 P0:     P0 picks Mulan - Martial Arts Master [buff]
+T20 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T20 P1:     P1 chooses mode 2
+T20 P1: Sven - Leaping Reindeer challenges Dumbo - Ninth Wonder of the Universe: deals 5, takes 3
+T20 P1: Dumbo - Ninth Wonder of the Universe is banished
+T20 P1: Sven - Leaping Reindeer is banished
+T20 P1:   Shere Khan - Khan Industries CEO: CORNER THE MARKET
+T20 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 11)
+T20 P1: quests with Hades - Looking for a Deal (+1, now 12)
+T20 P1: quests with Shere Khan - Khan Industries CEO (+1, now 13)
+T20 P1: plays Can't Hold It Back Anymore for 4
+T20 P1:   Can't Hold It Back Anymore: Can't Hold It Back Anymore
+T20 P1:     P1 picks Mulan - Martial Arts Master (P0's) [debuff]
+T21 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 3), initiative them (-0.47), posture defend, safe questers 0/1, top threats: Mrs. Incredible - Super Stretchy 3.8, Shere Khan - Khan Industries CEO 3.5
+T21 P0: plays Peter Pan's Shadow - Elusive Prankster for 3
+T21 P0:   Peter Pan's Shadow - Elusive Prankster: Favorite Trick
+T21 P0:     P0 picks Mrs. Incredible - Super Stretchy (P1's) [debuff]
+T21 P0: sings Be King Undisputed with Mulan - Martial Arts Master
+T21 P0:   Be King Undisputed: effect
+T21 P0:     P1 picks Shere Khan - Khan Industries CEO [banish_own]
+T21 P0: Shere Khan - Khan Industries CEO is banished
+T22 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T22 P1:     P1 chooses mode 2
+T22 P1: Hades - Looking for a Deal challenges Mulan - Martial Arts Master: deals 3, takes 2
+T22 P1: Mulan - Martial Arts Master is banished
+T22 P1: plays Strength of a Raging Fire for 3
+T22 P1:     P1 picks Peter Pan's Shadow - Elusive Prankster (P0's) [damage]
+T22 P1: Peter Pan's Shadow - Elusive Prankster is banished
+T22 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 15)
+T23 P0:   [principles] clocks me 32 / them 2 (rate 0 vs 2), initiative them (-0.77), posture defend, safe questers 0/0, top threats: Mrs. Incredible - Super Stretchy 3.8, Hades - Looking for a Deal 3.5
+T23 P0: plays Hades - Looking for a Deal for 5
+T23 P0:   Hades - Looking for a Deal: WHAT D'YA SAY?
+T23 P0:     P0 picks Mrs. Incredible - Super Stretchy (P1's) [debuff]
+T23 P0:   P1 puts Mrs. Incredible - Super Stretchy on the bottom of their deck
+T24 P1: plays Mrs. Incredible - Super Stretchy for 5
+T24 P1: quests with Hades - Looking for a Deal (+1, now 16)
+T25 P0:   [principles] clocks me 12 / them 2 (rate 1 vs 2), initiative them (-0.31), posture defend, safe questers 0/1, top threats: Mrs. Incredible - Super Stretchy 3.8, Hades - Looking for a Deal 3.5
+T25 P0: Hades - Looking for a Deal challenges Hades - Looking for a Deal: deals 3, takes 3
+T25 P0: Hades - Looking for a Deal is banished
+T25 P0: plays Mulan - Elite Archer for 6
+T25 P0:   Mulan - Elite Archer: STRAIGHT SHOOTER
+T26 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T26 P1:     P1 chooses mode 2
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1:   Mulan - Elite Archer: TRIPLE SHOT
+T26 P1: Mrs. Incredible - Super Stretchy challenges Hades - Looking for a Deal: deals 5, takes 3
+T26 P1: Hades - Looking for a Deal is banished
+T26 P1: plays Dumbo - Ninth Wonder of the Universe for 4
+T27 P0:   [principles] clocks me 8 / them 2 (rate 2 vs 2), initiative them (-0.17), posture flip, safe questers 1/1, top threats: Mrs. Incredible - Super Stretchy 3.8, Dumbo - Ninth Wonder of the Universe 3.3
+T27 P0: plays Luisa Madrigal - Pushing Through for 1
+T27 P0: quests with Mulan - Elite Archer (+2, now 3)
+T28 P1:   Mrs. Incredible - Super Stretchy: FLEXIBLE THINKING
+T28 P1:     P1 chooses mode 2
+T28 P1: quests with Mrs. Incredible - Super Stretchy (+2, now 18)
+T28 P1: plays Toulouse - Rough and Tumble for 2
+T28 P1: Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T28 P1:   Dumbo - Ninth Wonder of the Universe: BREAKING RECORDS
+T28 P1: plays Luisa Madrigal - Confident Climber for 5
+T28 P1: Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T28 P1:   Luisa Madrigal - Confident Climber: I CAN TAKE IT
+T29 P0:   [principles] clocks me 5 / them 1 (rate 3 vs 4), initiative them (-0.31), posture defend, safe questers 0/2, top threats: Luisa Madrigal - Confident Climber 2.9, Mrs. Incredible - Super Stretchy 2.8
+T29 P0: plays Dumbo - Ninth Wonder of the Universe for 4
+T29 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P0:     P0 picks Toulouse - Rough and Tumble (P1's) [damage]
+T29 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P0:     P0 picks Luisa Madrigal - Confident Climber (P1's) [damage]
+T29 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P0: Mulan - Elite Archer challenges Mrs. Incredible - Super Stretchy: deals 2, takes 5
+T29 P0: Toulouse - Rough and Tumble is banished
+T29 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P0:   Mulan - Elite Archer: TRIPLE SHOT
+T29 P0: Luisa Madrigal - Pushing Through challenges Mrs. Incredible - Super Stretchy: deals 2, takes 5
+T29 P0: Luisa Madrigal - Pushing Through is banished
+T29 P0: Mrs. Incredible - Super Stretchy is banished
+T30 P1: quests with Dumbo - Ninth Wonder of the Universe (+1, now 20)
+T30 P1: GAME OVER: P1 wins
