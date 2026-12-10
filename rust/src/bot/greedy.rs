@@ -424,6 +424,12 @@ impl Greedy {
     /// The card to ink, by keep value (GreedyPolicy.choose_ink after its "stop inking" checks), as an index
     /// into `inks`.
     pub fn ink_pick(&self, g: &Game, p: u8, inks: &[Action]) -> usize {
+        self.ink_pick_bias(g, p, inks, None)
+    }
+
+    /// ink_pick with an extra keep value per ink move (deck notes): the card with the lowest keep value + bias is inked.
+    pub fn ink_pick_bias(&self, g: &Game, p: u8, inks: &[Action], bias: Option<&[f64]>) -> usize {
+        let b = |i: usize| bias.map_or(0.0, |v| v[i]);
         let hand = g.pl(p).hand.clone();
         let ink_now = g.pl(p).inkwell.len() as i32;
         let kv = keep_values(g, p, &hand, ink_now, true);
@@ -441,9 +447,9 @@ impl Greedy {
         }
         let idx: Vec<usize> = (0..inks.len()).collect();
         if use_extra {
-            kit::min_by(&idx, |i| kv.get(ink_uid(&inks[i])) + extra[i]).unwrap()
+            kit::min_by(&idx, |i| kv.get(ink_uid(&inks[i])) + extra[i] + b(i)).unwrap()
         } else {
-            kit::min_by(&idx, |i| kv.get(ink_uid(&inks[i]))).unwrap()
+            kit::min_by(&idx, |i| kv.get(ink_uid(&inks[i])) + b(i)).unwrap()
         }
     }
 
@@ -1019,4 +1025,30 @@ fn best_replayed_song(g: &Game, p: u8, options: &[Uid]) -> Option<Uid> {
 
 pub fn card_type(g: &Game, u: Uid) -> CardType {
     d(g, u).ctype
+}
+
+/// "play_from_discard" as GreedyPolicy answers it (the option whose position evaluates best after it enters play),
+/// with `bonus(card)` added to each option's evaluation (deck notes).
+pub fn play_from_discard_pick(g: &Game, p: u8, options: &[Uid], bonus: &dyn Fn(Uid) -> f64) -> Option<Uid> {
+    let mut best = options.first().copied();
+    let mut best_v = -1e18f64;
+    let mut seen: Vec<&str> = vec![];
+    for &u in options {
+        let id = d(g, u).id;
+        if seen.contains(&id) {
+            continue;
+        }
+        seen.push(id);
+        let mut h = g.clone_with([quick_sim(), quick_sim()]);
+        let _ = (|| -> crate::Res {
+            h.enter_play(u, None)?;
+            h.state_check()
+        })();
+        let v = evaluate(&h, p) + bonus(u);
+        if v > best_v {
+            best = Some(u);
+            best_v = v;
+        }
+    }
+    best
 }

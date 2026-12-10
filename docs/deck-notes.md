@@ -13,15 +13,18 @@ bot they wrap (move ranking, inking, effect choices); the rollouts inside the se
 
 ## Rule types
 
+Every rule is a weight, never a hard rule: heavy enough to set the bot's default, but a strong enough reason in the
+position (or the search's look-ahead) still goes against it.
+
 `vs` picks the matchups a rule applies to, from the opponent's colours as shown before the mulligan
 (`lorcana/matchup.py` profile): `any`, `fast` (aggro share >= 0.5), `slow` (slow share >= 0.5) or `not_slow`.
 
 | type | fields | effect |
 | --- | --- | --- |
-| `no_ink` | `cards` | keep these cards out of the inkwell while another card can be inked |
+| `no_ink` | `cards`, `weight` | add `weight` to these cards' keep value when picking the ink (a card the curve needs gets +4) |
 | `bias` | `kind`, `logit` | add `logit` to every move of that kind (`challenge`, `quest`, `play`, `sing`, ...) |
 | `combo` | `first`, `then`, `from_turn`, `min_kill`, `logit` | from own turn `from_turn`, push `first` when `then` is in hand, still castable this turn, and the 1 + 2 damage would banish `min_kill`+ characters; push `then` onto 2+ damaged characters |
-| `prefer` | `choice`, `cards` | for this effect choice (e.g. `play_from_discard`), take the first of these cards on offer |
+| `prefer` | `choice`, `cards`, `weight` | `play_from_discard`: add `weight` evaluation points to these cards' option |
 
 Each rule carries a `why` with its evidence, and each deck a `left_out` list of what was tried and didn't help.
 
