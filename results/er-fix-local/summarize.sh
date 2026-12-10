@@ -1,0 +1,2 @@
+# usage: summarize.sh file...  -> wins per pilot x opponent, avg lore
+cat "$@" | sed -E 's/.*"id":"([^|]*)\|([^|]*)\|[0-9]+","winner":([^,]*),.*"lore":\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4 \5/' | awk '{k=$1" vs "$2; n[k]++; if($3=="0")w[k]++; l[k]+=$4; P[$1]++; if($3=="0")PW[$1]++} END{for(k in n) printf "%-34s %3d/%-3d (%4.1f%%) avg lore %.1f\n", k, w[k], n[k], 100*w[k]/n[k], l[k]/n[k]; for(p in P) printf "TOTAL %-28s %3d/%-3d (%4.1f%%)\n", p, PW[p], P[p], 100*PW[p]/P[p]}' | sort
