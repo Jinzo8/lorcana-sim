@@ -15,3 +15,9 @@ types played the same way, so the gap is KRISTON's play on Emerald/Ruby, not the
 plan bots (`kriston-er`) can't run the tree search: `algo=mcts` panics with "unknown rollout bot" for an `-er` name.
 
 Files: `jobs*.jsonl` (inputs), `results*.jsonl` (per game: winner, lore, turn_stats per turn [quests, challenges, characters played, ink left unspent]).
+
+## Reversed decks (same deals, KRISTON still on the play)
+
+`jobs-swap.jsonl` / `results-swap.jsonl`: KRISTON `kriston+search:leaf=value,algo=mcts` on `circle-of-life-worlds`,
+STARSCREEN on `emerald-ruby-worlds`. KRISTON 7-3. Emerald/Ruby went 2-18 over the 20 games whichever bot played it,
+and quested 0-6 times a game in its losses; Circle of Life quested 4-17.
