@@ -1,7 +1,7 @@
 //! The look-ahead search (bot/search.rs) against the human-style bots, over the bot league's deck pairings.
 //!
 //!   search_league [--player mooo+search] [--opp cody,matt,mooo] [--games 72] [--seed 1] [--threads N]
-//!                 [--decks a,b,..] [--out games.jsonl]
+//!                 [--decks a,b,..] [--out games.jsonl [--resume]]
 //!
 //! `--player` is any bot name with its search switch (bot/roster.rs), e.g. "mooo+search:turns=3,samples=8"
 //! or plain "mooo" for the baseline.
@@ -9,7 +9,8 @@
 //! Games come in blocks of four like tools/bot_league.py: one deck pairing per block (every pair of the deck
 //! pool and every mirror, in turn), the player in both seats, each seat once going first. Prints one summary
 //! line per opponent. `--out` also writes one JSON line per game (opponent, game index, decks, the player's seat and
-//! deck, winner), so two runs on the same seed can be compared game by game (tools/value_paired.py).
+//! deck, winner), so two runs on the same seed can be compared game by game (tools/value_paired.py). `--resume`
+//! keeps the games already in that file and plays only the missing ones (the summary then covers the new ones only).
 
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
@@ -71,8 +72,19 @@ fn main() {
     let spec = roster::resolve(&player).unwrap_or_else(|e| panic!("{e}"));
     let deck_names: Vec<String> =
         arg(&args, "--decks").map_or(DECKS.iter().map(|s| s.to_string()).collect(), |x| x.split(',').map(String::from).collect());
-    let out: Option<Arc<Mutex<std::fs::File>>> =
-        arg(&args, "--out").map(|p| Arc::new(Mutex::new(std::fs::File::create(p).expect("--out"))));
+    let resume = args.iter().any(|a| a == "--resume");
+    let mut done: std::collections::HashSet<(String, u64)> = Default::default();
+    if let (true, Some(p)) = (resume, arg(&args, "--out")) {
+        for l in std::fs::read_to_string(p).unwrap_or_default().lines() {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(l) {
+                done.insert((v["opp"].as_str().unwrap_or("").to_string(), v["game"].as_u64().unwrap_or(u64::MAX)));
+            }
+        }
+    }
+    let out: Option<Arc<Mutex<std::fs::File>>> = arg(&args, "--out").map(|p| {
+        let f = std::fs::OpenOptions::new().create(true).write(true).append(resume).truncate(!resume).open(p);
+        Arc::new(Mutex::new(f.expect("--out")))
+    });
     let mut pairs: Vec<(String, String)> = Vec::new();
     for i in 0..deck_names.len() {
         for j in i + 1..deck_names.len() {
@@ -83,7 +95,8 @@ fn main() {
         pairs.push((n.clone(), n.clone()));
     }
     // (opponent, game index)
-    let jobs: Vec<(String, u64)> = opps.iter().flat_map(|o| (0..games).map(move |i| (o.clone(), i))).collect();
+    let jobs: Vec<(String, u64)> =
+        opps.iter().flat_map(|o| (0..games).map(move |i| (o.clone(), i))).filter(|j| !done.contains(j)).collect();
     let jobs = Arc::new(jobs);
     let next = Arc::new(Mutex::new(0usize));
     // per opponent: wins, losses, draws, searcher decisions, seconds in the searcher, rollouts, overruled
