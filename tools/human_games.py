@@ -1054,6 +1054,10 @@ def main():
                        glob.glob(os.path.join(args.replays, "*.json"))))
     skipped = Counter()
     seen = {g["game_id"] for g in games}
+    from lorcana import rust
+    fast = rust.replays(args.replays, sim=not args.no_sim) if rust.usable([], name="replays") else {}
+    if fast:
+        print(f"[rust] {len(fast)} replays read and checked on the Rust engine", file=sys.stderr, flush=True)
     for path in paths:
         name = os.path.basename(path)
         if name == "match-history.json":
@@ -1065,13 +1069,20 @@ def main():
         if args.queue and not queue_ok(h and history_queue(h), args.queue):
             skipped["other or unknown format"] += 1
             continue
-        try:
-            rec, ds = build_replay_game(path, sim=not args.no_sim)
-            if h:
-                apply_history(rec, h)
-        except Exception as e:
-            print(f"skipped {path}: {type(e).__name__}: {e}", file=sys.stderr)
+        r = rust.from_replays(fast, path)
+        if r is not None and "error" in r:
+            print(f"skipped {path}: {r['error']}", file=sys.stderr)
             continue
+        if r is not None:   # the Rust engine's result, identical to build_replay_game + apply_history below
+            rec, ds = r["rec"], r["decisions"]
+        else:
+            try:
+                rec, ds = build_replay_game(path, sim=not args.no_sim)
+                if h:
+                    apply_history(rec, h)
+            except Exception as e:
+                print(f"skipped {path}: {type(e).__name__}: {e}", file=sys.stderr)
+                continue
         # a replay beats a live log of the same game
         if rec["game_id"] in seen:   # only scan the lists when this game is already there (was quadratic)
             games = [g for g in games if g["game_id"] != rec["game_id"]]

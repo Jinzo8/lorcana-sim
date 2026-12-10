@@ -16,7 +16,6 @@ possible over the pairings. Output rows use tools/bot_league.py's format, so its
 import argparse
 import itertools
 import json
-import multiprocessing as mp
 import os
 import sys
 from collections import defaultdict
@@ -30,6 +29,7 @@ from lorcana.decks import DECKS as _MAIN_DECKS, EXTRA_DECKS  # noqa: E402
 
 DECKS = {**_MAIN_DECKS, **EXTRA_DECKS}  # --assign may name any main or extra deck
 from lorcana.engine import Game  # noqa: E402
+from lorcana import rust  # noqa: E402
 from tools import bot_league as BL  # noqa: E402
 
 ASSIGN = {"cody": "amber-steel-worlds", "mooo": "porfiry", "matt": "princess-aggro-worlds",
@@ -57,6 +57,17 @@ def play(job):
     return {"bots": [a, b], "decks": [da, db], "first": first, "winner": w, "block": block, "seed": s,
             "turns": sum(len(p.turn_stats) for p in g.players), "lore": [p.lore for p in g.players],
             "turn_stats": [[list(t) for t in p.turn_stats] for p in g.players]}
+
+
+def rust_job(job):
+    a, b, da, db, block, first, s = job
+    return rust.job([a, b], [s * 13 + 1, s * 13 + 2], [DECKS[da], DECKS[db]], s, first)
+
+
+def rust_row(job, r):
+    a, b, da, db, block, first, s = job
+    return {"bots": [a, b], "decks": [da, db], "first": first, "winner": r["winner"], "block": block, "seed": s,
+            "turns": rust.turns(r), "lore": r["lore"], "turn_stats": r["turn_stats"]}
 
 
 def extra(games, bots):
@@ -112,14 +123,13 @@ def main():
         js.sort(key=lambda j: -(("zach" in j[:2]) + 0))
         games = []
         f = open(a.out, "w") if a.out else None
-        with mp.Pool(a.procs) as pool:
-            for i, r in enumerate(pool.imap_unordered(play, js, chunksize=1)):
-                games.append(r)
-                if f:
-                    f.write(json.dumps(r) + "\n")
-                    f.flush()
-                if (i + 1) % 25 == 0:
-                    print(f"{i + 1}/{len(js)} games", file=sys.stderr, flush=True)
+        for i, r in enumerate(rust.imap(play, rust_job, rust_row, js, a.procs, lambda j: rust.usable(j[:2]))):
+            games.append(r)
+            if f:
+                f.write(json.dumps(r) + "\n")
+                f.flush()
+            if (i + 1) % 25 == 0:
+                print(f"{i + 1}/{len(js)} games", file=sys.stderr, flush=True)
         if f:
             f.close()
     print("Decks: " + ", ".join(f"{b.upper()} = {d}" for b, d in assign.items()) + "\n")
