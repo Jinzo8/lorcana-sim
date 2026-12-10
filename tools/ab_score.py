@@ -42,5 +42,9 @@ for _ in range(4000):
 lo, hi = np.percentile(bs, [2.5, 97.5])
 print(f"{len(by_match)} matches, {int(P[:, 1].sum())} games on {len(P)} seeds")
 print(f"new leaf: {share:.1%} of games (95% {lo:.1%} to {hi:.1%}), {P[:, 2].sum() / P[:, 3].sum():.1%} of matches")
-print("as the new side:  " + ", ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(deck.items())))
-print("against (old):    " + ", ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(opp.items())))
+# per bot: its win rate with the new leaf vs with the old one, against the same field on the same seeds
+print("per bot, win rate with the new leaf vs the old (same seeds, same opponents):")
+for k in sorted(opp):
+    n = deck.get(k + "*", [0, 0])
+    o = opp[k]
+    print(f"  {k:<11} new {n[0]}/{n[1]} = {n[0] / max(1, n[1]):.0%}   old {o[1] - o[0]}/{o[1]} = {(o[1] - o[0]) / max(1, o[1]):.0%}")
