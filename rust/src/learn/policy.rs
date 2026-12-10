@@ -364,6 +364,32 @@ pub fn policy_net_fast() -> &'static PolicyNet {
     })
 }
 
+/// rust/data/policy_d1.json, or the file named by LORCANA_POLICY_D1: v5 retrained so that MOOO's own move scores
+/// pick the move its search (MOOO+search) picks (learn::distill, results/distill/README.md). The `-d1` bots.
+pub fn policy_net_d1() -> &'static PolicyNet {
+    static N: OnceLock<PolicyNet> = OnceLock::new();
+    N.get_or_init(|| {
+        let d: Value = match std::env::var("LORCANA_POLICY_D1") {
+            Ok(path) => serde_json::from_str(&std::fs::read_to_string(&path).expect("read LORCANA_POLICY_D1")).unwrap(),
+            Err(_) => serde_json::from_str(include_str!("../../data/policy_d1.json")).unwrap(),
+        };
+        PolicyNet::from_json(&d)
+    })
+}
+
+/// rust/data/policy_d2.json, or the file named by LORCANA_POLICY_D2: round two of the distillation, d1 retrained on
+/// the choices of MOOO+search playing on d1 (results/distill/README.md). The `-d2` bots.
+pub fn policy_net_d2() -> &'static PolicyNet {
+    static N: OnceLock<PolicyNet> = OnceLock::new();
+    N.get_or_init(|| {
+        let d: Value = match std::env::var("LORCANA_POLICY_D2") {
+            Ok(path) => serde_json::from_str(&std::fs::read_to_string(&path).expect("read LORCANA_POLICY_D2")).unwrap(),
+            Err(_) => serde_json::from_str(include_str!("../../data/policy_d2.json")).unwrap(),
+        };
+        PolicyNet::from_json(&d)
+    })
+}
+
 /// Move ordering for a search: v5's log P_human of every move in `acts` (any subset of the legal moves, inks
 /// included: an ink move gets the lowest score, as the model doesn't rank inks). Uses the fast model, so no
 /// move is simulated.

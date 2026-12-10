@@ -23,6 +23,13 @@
 //! --entries: a JSON list of {"name": .., "bot": <roster name, with search switch>, "deck": .., "value": w} to
 //! replace the defaults. --value sets MATT's value weight (default 4).
 //! Writes one JSON line per game (to --out or stdout) and the standings to stderr.
+//!
+//! --double-elim: instead of the round robin, a 6-entrant double-elimination bracket of Bo3 matches, seeded in
+//! --entries order (seed 1 first). Winners: R1 3v6, 4v5; semis 1 v (4/5), 2 v (3/6); final. Losers: R1 the semi
+//! losers v the R1 losers (crossed to avoid rematches), R2, then the losers' final v the winners' final loser.
+//! Grand final: winners' champion v losers' champion, with a reset match if the losers' champion wins it (a bot is
+//! out after two match losses). The matches of a round run in parallel (one thread each). A drawn match (level
+//! after 5 games) goes to the higher seed.
 use std::collections::BTreeMap;
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -50,6 +57,9 @@ struct Entry {
     /// false: no human move model, moves picked by the value model alone
     #[serde(default = "yes")]
     policy: bool,
+    /// KRISTON's start-of-turn principles weight (BotConfig `principles`); None = the bot's own
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    principles: Option<f64>,
 }
 
 fn yes() -> bool {
@@ -57,7 +67,7 @@ fn yes() -> bool {
 }
 
 fn defaults(vw: f64) -> Vec<Entry> {
-    let e = |name: &str, bot: &str, deck: &str, value: f64| Entry { name: name.into(), bot: bot.into(), deck: deck.into(), value, policy: true };
+    let e = |name: &str, bot: &str, deck: &str, value: f64| Entry { name: name.into(), bot: bot.into(), deck: deck.into(), value, policy: true, principles: None };
     vec![
         e("STARSCREEN", "starscreen", "emerald-ruby-worlds", 0.0),
         e("KRISTON", "kriston+search:leaf=value", "circle-of-life-worlds", 0.0),
@@ -72,6 +82,9 @@ fn build(e: &Entry, seed: u64) -> Box<dyn Policy> {
     let mut s = roster::resolve(&e.bot).unwrap_or_else(|x| panic!("{}: {x}", e.name));
     s.cfg.value = e.value;
     s.cfg.policy = e.policy;
+    if let Some(w) = e.principles {
+        s.cfg.principles = w;
+    }
     roster::build_spec(&s, seed)
 }
 
@@ -275,6 +288,10 @@ fn main() {
         deck(&e.deck).unwrap_or_else(|| panic!("{}: unknown deck {}", e.name, e.deck));
         eprintln!("{:<11} {:<28} {:<24} value {} policy {}", e.name, e.bot, e.deck, e.value, e.policy);
     }
+    if args.iter().any(|a| a == "--double-elim") {
+        double_elim(&entries, seed, get("--out"));
+        return;
+    }
     // --focus NAME: only the pairs with that entrant in them
     let focus = get("--focus");
     let mut jobs: Vec<(usize, usize, usize, u64)> = vec![];
@@ -412,4 +429,90 @@ fn main() {
         }
         eprintln!();
     }
+}
+
+/// The double-elimination bracket (see the module doc). Seeds are indexes into `es` (0 = seed 1).
+fn double_elim(es: &[Entry], seed: u64, out: Option<String>) {
+    assert_eq!(es.len(), 6, "--double-elim needs 6 entrants");
+    let out: Arc<Mutex<Box<dyn Write + Send>>> = Arc::new(Mutex::new(match out {
+        Some(f) => Box::new(std::fs::File::create(f).unwrap()),
+        None => Box::new(std::io::stdout()),
+    }));
+    let t0 = Instant::now();
+    let mut m = 0usize;
+    // one round: (label, a, b) matches in parallel; returns (winner, loser) per match; a = the higher seed
+    let mut round = |ms: Vec<(&str, usize, usize)>| -> Vec<(usize, usize)> {
+        let hs: Vec<_> = ms
+            .iter()
+            .map(|&(label, a, b)| {
+                let (a, b) = (a.min(b), a.max(b));
+                let (ea, eb) = (es[a].clone(), es[b].clone());
+                let s = seed + m as u64;
+                let mi = m;
+                m += 1;
+                let out = out.clone();
+                let label = label.to_string();
+                std::thread::spawn(move || {
+                    let (mut lines, mw, wins) = play_match(mi, &ea, &eb, s);
+                    {
+                        let mut o = out.lock().unwrap();
+                        for l in lines.iter_mut() {
+                            l["round"] = serde_json::json!(label);
+                            writeln!(o, "{l}").unwrap();
+                        }
+                        o.flush().unwrap();
+                    }
+                    let (w, l) = if mw == Some(1) { (b, a) } else { (a, b) };
+                    let games: Vec<String> = lines
+                        .iter()
+                        .map(|l| format!("{} ({} first, {} turns)", l["winner"].as_str().unwrap_or("draw"), l["first"].as_str().unwrap_or(""), l["turns"]))
+                        .collect();
+                    eprintln!(
+                        "[{:.0}s] {label}: ({}) {} {}-{} {} ({}) -> {}   games: {}",
+                        t0.elapsed().as_secs_f64(),
+                        a + 1,
+                        ea.name,
+                        wins[0],
+                        wins[1],
+                        eb.name,
+                        b + 1,
+                        if w == a { &ea.name } else { &eb.name },
+                        games.join("; ")
+                    );
+                    (w, l)
+                })
+            })
+            .collect();
+        hs.into_iter().map(|h| h.join().unwrap()).collect()
+    };
+    let n = |i: usize| es[i].name.clone();
+    eprintln!("seeds: {}", (0..6).map(|i| format!("{} {}", i + 1, n(i))).collect::<Vec<_>>().join(", "));
+    let r1 = round(vec![("W1 3v6", 2, 5), ("W1 4v5", 3, 4)]);
+    let sf = round(vec![("W semi 1", 0, r1[1].0), ("W semi 2", 1, r1[0].0)]);
+    // losers' R1 crossed: semi-1 loser meets the loser of the R1 match that didn't feed semi 1
+    let (lr1, wf) = {
+        let r = round(vec![
+            ("L1 a", sf[0].1, r1[0].1),
+            ("L1 b", sf[1].1, r1[1].1),
+            ("W final", sf[0].0, sf[1].0),
+        ]);
+        (vec![r[0], r[1]], r[2])
+    };
+    let lr2 = round(vec![("L2", lr1[0].0, lr1[1].0)]);
+    let lf = round(vec![("L final", lr2[0].0, wf.1)]);
+    let (wchamp, lchamp) = (wf.0, lf[0].0);
+    let gf = round(vec![("Grand final", wchamp, lchamp)]);
+    let champ = if gf[0].0 == wchamp {
+        wchamp
+    } else {
+        round(vec![("Grand final reset", wchamp, lchamp)])[0].0
+    };
+    // final placings: 1 champ, 2 the other finalist, 3 losers' final loser, 4 L2 loser, 5-6 losers' R1 losers
+    let second = if champ == wchamp { lchamp } else { wchamp };
+    eprintln!("\n{} matches in {:.1}s\n", m, t0.elapsed().as_secs_f64());
+    eprintln!("1   {}", n(champ));
+    eprintln!("2   {}", n(second));
+    eprintln!("3   {}", n(lf[0].1));
+    eprintln!("4   {}", n(lr2[0].1));
+    eprintln!("5-6 {}, {}", n(lr1[0].1), n(lr1[1].1));
 }

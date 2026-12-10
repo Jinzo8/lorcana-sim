@@ -48,14 +48,17 @@ def lethal_checks(g, me):
     return tips
 
 
-def move_choice(ranking):
-    """ranking: [(score, text)] best first, as rank_actions scored them (rollout value, same seeds).
+def move_choice(ranking, win=False):
+    """ranking: [(score, text)] best first, as rank_actions scored them (rollout value, same seeds), or with
+    win=True as the Rust search scored them (mean rollout win chance, in percent).
     A first entry with score "ink" means the move is an ink drop, which rollouts don't score."""
     if not ranking:
         return None
     pre = ""
     if ranking[0][0] == "ink":
-        pre = f"{ranking[0][1]}: the AI always inks first, choosing the card by its ink heuristic (not rollouts). Next decision: "
+        pre = (f"{ranking[0][1]}: the AI inks first, choosing the card by its ink rule (not rollouts). Next decision: "
+               if win else
+               f"{ranking[0][1]}: the AI always inks first, choosing the card by its ink heuristic (not rollouts). Next decision: ")
         ranking = ranking[1:]
         if not ranking:
             return {"topic": "Why this move", "text": pre.strip()}
@@ -63,6 +66,10 @@ def move_choice(ranking):
         return {"topic": "Why this move", "text": pre + f"Only scored option: {ranking[0][1]}."}
     (s1, a1), (s2, a2) = ranking[0], ranking[1]
     gap = s1 - s2
+    if win:
+        close = " Close call: the rollouts can't really separate these." if abs(gap) < 2.0 else ""
+        return {"topic": "Why this move", "text": pre + f"Win chance in the search's rollouts: {a1} {s1:.0f}% vs {a2} "
+                                                        f"{s2:.0f}% ({gap:+.1f} points).{close}"}
     close = (" Close call: the sampled rollouts can't really separate these."
              if abs(gap) < max(1.0, abs(s1) * 0.03) else "")
     return {"topic": "Why this move", "text": pre + f"Rollout scores: {a1} {s1:.1f} vs {a2} {s2:.1f} "
@@ -125,10 +132,10 @@ def opp_next(g, me, opp_deck):
     return {"topic": "Their next turn", "text": base + ". Deck not identified yet, so it's modelled loosely."}
 
 
-def thinking(g, me, my_deck=None, opp_deck=None, weights=None, my_turn=True, after=None, ranking=None):
+def thinking(g, me, my_deck=None, opp_deck=None, weights=None, my_turn=True, after=None, ranking=None, win=False):
     tips = lethal_checks(g, me)
     if my_turn:
-        tips.append(move_choice(ranking))
+        tips.append(move_choice(ranking, win))
     tips.append(exposure(g, me, after if my_turn else None))
     tips.append(threats(g, me))
     tips.append(opp_next(g, me, opp_deck))

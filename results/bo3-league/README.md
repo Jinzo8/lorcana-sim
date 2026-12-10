@@ -73,3 +73,20 @@ exerted character then). Bot names: `<bot>-erd` (dig), `-erb` (board), `-erx` (b
 Neither helps. Under search the nudges only reorder the candidates, and the search (value-model leaves) picks the
 same moves; without search they make it slightly worse. The early board barely grows (+0.3 characters a game): the
 list has few cheap characters to play. Left in as opt-in switches, off for `-er`.
+
+## de-1 (2026-12-10, cloud): double-elimination tournament, tiered search
+
+`bo3_league --double-elim --entries entries-de1.json --seed 700000`: 6 bots, Bo3 matches, seeded by quick3-allsearch
+standings (1 STARSCREEN, 2 MATT, 3 ZACH, 4 CODY, 5 KRISTON, 6 MOOO). All search with the value model at the leaf and
+the v5 policy model as instincts, in three tiers:
+
+| Tier | Bots | Search |
+|---|---|---|
+| 1 | STARSCREEN, KRISTON | 96 rollouts, 6 candidates, 3 turns deep; fundamentals leaf weight 0.15/lore (was 0.05), KRISTON's principles 2.0 (was 1.0) |
+| 2 | MOOO, ZACH | 36 rollouts, 6 candidates, 3 turns deep |
+| 3 | CODY, MATT | 12 rollouts, 3 candidates, 1 turn deep |
+
+Decks as quick3 (Detectives, Amethyst/Emerald RED, Amethyst/Ruby, Amethyst/Steel, Princess, Amber/Steel).
+10 matches, 4 min. Champion ZACH (undefeated: 3v6 MOOO 2-1, semi MATT 2-1, final CODY 2-1, grand final MATT 2-0).
+Placings: 1 ZACH, 2 MATT, 3 CODY, 4 STARSCREEN, 5-6 MOOO and KRISTON. Full log `de-1.txt`, games `de-1.jsonl`.
+One run only: single Bo3 matches are noisy, so this is a snapshot, not a ranking.
