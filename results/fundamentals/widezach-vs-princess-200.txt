@@ -1,0 +1,5 @@
+amethyst-steel-ccq ({"ai":"optimus","kw":{"top_k":4,"samples":1,"adaptive":0,"endgame_turns":0,"all_challenges":false,"human_prior":2.0,"human_cap":null,"human_policy":"data/human_policy4.json"},"mull_style":"thinker"}) vs princess-aggro-worlds (zach): 200 games in 1649s
+  amethyst-steel-ccq win rate 57.0% +/- 6.9 (95%)  [114-86, draws 0]
+  amethyst-steel-ccq going first 77.0%, going second 37.0%
+  avg turns 18.2; avg final lore 13.4 vs 14.4
+  missed ink drops (first 6 turns) per game: 0.53 vs 1.05

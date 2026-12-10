@@ -1,0 +1,5 @@
+amethyst-steel-ccq (starscreen) vs princess-aggro-worlds (zach): 200 games in 1942s
+  amethyst-steel-ccq win rate 59.0% +/- 6.8 (95%)  [118-82, draws 0]
+  amethyst-steel-ccq going first 73.0%, going second 45.0%
+  avg turns 18.6; avg final lore 13.9 vs 14.2
+  missed ink drops (first 6 turns) per game: 0.57 vs 1.02

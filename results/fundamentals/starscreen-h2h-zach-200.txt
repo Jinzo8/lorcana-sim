@@ -1,0 +1,6 @@
+STARSCREEN vs ZACH: STARSCREEN scores 63.5% +/- 5.8 (paired, 50 blocks of 4) [naive +/- 6.9] over 200 games, avg 20.6 turns
+  by STARSCREEN's deck: amethyst-steel-ccq 66% (102), princess-aggro-worlds 61% (98)
+  by pairing (STARSCREEN's edge, both sides played by both AIs):
+    amethyst-steel-ccq     vs amethyst-steel-ccq      66.2% +/- 11.8 (68 games)
+    amethyst-steel-ccq     vs princess-aggro-worlds   64.7% +/- 10.3 (68 games)
+    princess-aggro-worlds  vs princess-aggro-worlds   59.4% +/-  7.6 (64 games)
