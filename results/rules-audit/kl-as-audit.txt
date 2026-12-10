@@ -1,0 +1,3 @@
+600 games from results/no-search-as-vs-ra/kl-as-logged.jsonl
+
+turns 1-6 without inking, by bot: {('kriston-lite', 'no_ink_with_inkable_hand'): 136, ('cody', 'no_ink_with_inkable_hand'): 156, ('kriston-lite', 'no_ink_no_inkable'): 276, ('cody', 'no_ink_no_inkable'): 132}
