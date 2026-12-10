@@ -83,7 +83,7 @@ Switches: bot names ending `-race` (or `-lethal`) use the lethal finder before t
 they also set `SearchConfig::race` (root lethal + leaf override), which `mooo+search:race=true` sets alone.
 `-race@W` adds the race nudge (`race::race_bonus`, quest harder when ahead, hit questers when behind) at weight W.
 `race_probe` prints how often the finder beats the quest-only rule and how well the clock predicts the winner.
-Results: results/race/README.md.
+Results (results/race/README.md): no measurable win-rate change. Plain bots: finder +0.0, nudge -0.3 to -2.9 points; search with `race=true` 66.5% vs 66.5% over 576 paired games. Off by default.
 
 ## Use
 
