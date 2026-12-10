@@ -62,7 +62,28 @@ against people).
 CODY, MATT and MOOO, the same games for each setting. "oracle" lets the search redeal with the opponent's *real*
 hand, which is cheating but shows the most any guesser could add.
 
-RESULTS_TABLE
+| search | seeds | games each | uniform (current) | guesser | real hand (oracle) |
+| --- | --- | --- | --- | --- | --- |
+| default (36 rollouts, margin 0.03) | 4001 | 864 | 68.5% | 71.2% | 72.6% |
+| default | 6001 | 864 | 68.3% | 67.9% | |
+| default | 3001 (logistic guesser) | 288 | 69.8% | 69.1% | 69.8% |
+| 96 rollouts, margin 0 | 5001 | 576 | 72.2% | 70.0% | 72.9% |
+| **all, same games** | | 2,592 / 2,592 | **69.3%** | **69.6%** | |
+| **ceiling, same games** | 3001, 4001, 5001 | 1,728 | **70.0%** | | **72.2%** |
+
+95% intervals on a difference of two such rates are about +-2.5 points over 2,600 games and +-3 over 1,700.
+
+**Verdict: no measurable gain.** The guesser vs the uniform redeal is +0.3 points over 2,592 games each (CI about
++-2.5). The first seed looked promising (+2.7) and the second erased it. More telling is the ceiling: even a
+search that knows the opponent's real hand wins only about 2 points more (72.2% vs 70.0%), and with 96
+rollouts and no margin less than 1 point. The guesser names twice as many hand cards as chance but still misses
+84% of the hand, so it can capture only a small part of an already small ceiling. Why the ceiling is small:
+the search overrules the bot's move only about 10-17% of the time, its 36-96 noisy rollouts per decision can't
+resolve edges of a point or two, and the rollout bots don't play around specific cards anyway.
+
+So `guess` stays `"uniform"` by default. The guesser is in place for a deeper search: the MCTS thread uses the
+same redeal call and can check its own oracle ceiling first; if a tree shows a real gap between oracle and
+uniform, the guesser is the tool to close it.
 
 ## Use
 
