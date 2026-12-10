@@ -45,6 +45,8 @@ pub struct ValueModel {
     wlin: Vec<f32>,
     h1: usize,
     h2: usize,
+    /// output temperature fitted on validation games: logit = a * raw + b
+    calib: [f32; 2],
 }
 
 fn fv(v: &Value) -> Vec<f32> {
@@ -93,6 +95,10 @@ impl ValueModel {
             wlin: fv(&d["wlin"]),
             h1,
             h2,
+            calib: match d.get("calib").map(fv) {
+                Some(c) if c.len() == 2 => [c[0], c[1]],
+                _ => [1.0, 0.0],
+            },
         };
         if m.w1.len() != N_DENSE * h1 || m.cvec.len() != nv * m.k || m.proj.len() != N_ZONES * m.k * h1 || m.w2.len() != h1 * h2 || m.w3.len() != h2 {
             return Err("value model: weight shapes don't match".into());
@@ -166,7 +172,7 @@ impl ValueModel {
         for i in 0..N_DENSE {
             z += x[i] * self.wlin[i];
         }
-        z as f64
+        (self.calib[0] * z + self.calib[1]) as f64
     }
 
     /// p's chance to win (a finished game scores 1 / 0.5 / 0).
