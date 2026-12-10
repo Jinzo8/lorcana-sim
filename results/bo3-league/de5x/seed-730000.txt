@@ -1,0 +1,29 @@
+STARSCREEN  starscreen+search:sims=96,cands=6,depth=3,leaf_fund=0.15 amber-steel-worlds       value 0 policy true
+MATT        matt+search:sims=12,cands=3,depth=1 amethyst-steel-ccq       value 0 policy true
+ZACH        zach+search:leaf=value,sims=36,cands=6,depth=3 princess-aggro-worlds    value 0 policy true
+CODY        cody+search:algo=mcts,iters=30,cands=3,depth=1 emerald-amethyst-red     value 0 policy true
+KRISTON     kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15 amethyst-ruby-glasgow    value 0 policy true
+MOOO        mooo+search:algo=mcts,iters=100,cands=6,depth=3 detectives-worlds        value 0 policy true
+seeds: 1 STARSCREEN, 2 MATT, 3 ZACH, 4 CODY, 5 KRISTON, 6 MOOO
+[34s] W1 3v6: (3) ZACH 2-1 MOOO (6) -> ZACH   games: MOOO (MOOO first, 19 turns); ZACH (ZACH first, 13 turns); ZACH (MOOO first, 22 turns)
+[42s] W1 4v5: (4) CODY 0-2 KRISTON (5) -> KRISTON   games: KRISTON (CODY first, 24 turns); KRISTON (CODY first, 26 turns)
+[51s] W semi 2: (2) MATT 0-2 ZACH (3) -> ZACH   games: ZACH (ZACH first, 11 turns); ZACH (MATT first, 16 turns)
+[523s] W semi 1: (1) STARSCREEN 0-2 KRISTON (5) -> KRISTON   games: KRISTON (KRISTON first, 19 turns); KRISTON (STARSCREEN first, 18 turns)
+[530s] L1 b: (2) MATT 1-2 CODY (4) -> CODY   games: MATT (MATT first, 27 turns); CODY (CODY first, 19 turns); CODY (MATT first, 26 turns)
+[597s] W final: (3) ZACH 2-0 KRISTON (5) -> ZACH   games: ZACH (ZACH first, 15 turns); ZACH (KRISTON first, 14 turns)
+[669s] L1 a: (1) STARSCREEN 1-2 MOOO (6) -> MOOO   games: MOOO (MOOO first, 19 turns); STARSCREEN (STARSCREEN first, 11 turns); MOOO (MOOO first, 17 turns)
+[681s] L2: (4) CODY 0-2 MOOO (6) -> MOOO   games: MOOO (CODY first, 14 turns); MOOO (CODY first, 16 turns)
+[817s] L final: (5) KRISTON 1-2 MOOO (6) -> MOOO   games: MOOO (KRISTON first, 24 turns); KRISTON (KRISTON first, 25 turns); MOOO (MOOO first, 29 turns)
+[875s] Grand final: (3) ZACH 2-0 MOOO (6) -> ZACH   games: ZACH (MOOO first, 16 turns); ZACH (MOOO first, 16 turns)
+
+10 matches in 875.3s
+
+1   ZACH
+2   MOOO
+3   KRISTON
+4   CODY
+5-6 STARSCREEN, MATT
+
+real	14m35.339s
+user	16m33.816s
+sys	0m0.031s
