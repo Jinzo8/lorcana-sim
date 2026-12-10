@@ -465,6 +465,27 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        if self.cfg.er_plan != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
+            // the Leviathan plan's discards (leviathan.keep_bonus / discard_bonus): keep the engine and combo
+            // pieces, and among the rest throw an action first (it makes Olaf cheaper)
+            let own = |j: usize| match options[j] {
+                Choice::Card(u) if g.c(u).owner == p => Some(u),
+                _ => None,
+            };
+            let rest: Vec<usize> = (0..options.len()).filter(|&j| own(j).map_or(true, |u| !is_er_keep(g, u))).collect();
+            if !rest.is_empty() {
+                let acts: Vec<usize> = rest
+                    .iter()
+                    .copied()
+                    .filter(|&j| own(j).map_or(false, |u| g.c(u).d.ctype == crate::cards::CardType::Action))
+                    .collect();
+                let pool = if acts.is_empty() { rest } else { acts };
+                if pool.len() < options.len() {
+                    let sub: Vec<Choice> = pool.iter().map(|&j| options[j].clone()).collect();
+                    return self.gr.choose(g, p, kind, &sub, info).map(|k| pool[k]);
+                }
+            }
+        }
         if self.cfg.combo != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
             // keep the combo pieces: pick among the other cards when there are any
             let keep: Vec<usize> = (0..options.len())
@@ -558,6 +579,14 @@ pub const OLAF: &str = "11-122";
 pub const LEVIATHAN: &str = "12-125";
 pub const PHILLIP: &str = "9-73";
 
+/// The cards the Leviathan plan never discards while there is anything else (leviathan.keep_bonus).
+fn is_er_keep(g: &Game, u: Uid) -> bool {
+    matches!(g.c(u).d.id, RETRO | OLAF | LEVIATHAN | PHILLIP | RIVERA | TORN | "10-97")
+}
+
+pub const RIVERA: &str = "14-132";
+pub const TORN: &str = "14-133";
+
 fn is_er_piece(g: &Game, u: Uid) -> bool {
     let id = g.c(u).d.id;
     id == RETRO || id == OLAF
@@ -616,6 +645,10 @@ fn er_logit(g: &Game, p: u8, a: &Action, c: &ErCtx, w: f64) -> f64 {
                 let dev = g.pl(p).play.iter().chain(g.pl(p).hand.iter()).any(|&x| g.c(x).d.id == RETRO);
                 return if dev { w } else { 0.0 };
             }
+            // the engine goes down early: Rivera Family Photo, then The Torn Corner (one of each)
+            if (d.id == RIVERA || d.id == TORN) && !g.pl(p).play.iter().any(|&x| g.c(x).d.id == d.id) {
+                return 0.5 * w;
+            }
             if d.id == PHILLIP && g.chars(1 - p).iter().any(|&x| g.c(x).damage > 0) {
                 return 0.5 * w;
             }
@@ -624,8 +657,15 @@ fn er_logit(g: &Game, p: u8, a: &Action, c: &ErCtx, w: f64) -> f64 {
         Action::Shift(u, ..) if g.c(*u).d.id == PHILLIP => {
             if g.chars(1 - p).iter().any(|&x| g.c(x).damage > 0) { 0.5 * w } else { 0.0 }
         }
-        Action::Sing(u, _) => {
+        Action::Sing(..) => {
             if line && c.discarded == 0 && c.payoff > 0.0 { w } else { 0.0 }
+        }
+        // "resolve the wipe, then pivot to the win": a character whose play effect is spent quests when the
+        // opponent's board can't banish it this turn, or when their board is (nearly) empty
+        Action::Quest(u) => {
+            let lv = crate::abilities::lore_value(g, *u) as f64;
+            let theirs = g.chars(1 - p).len();
+            if theirs <= 1 || !super::fundamentals::threatened(g, *u, 0) { 0.5 * w * lv.min(3.0) / 3.0 + 0.25 * w } else { 0.0 }
         }
         _ => 0.0,
     }
