@@ -1,0 +1,26 @@
+{
+  "cody": {
+    "bot": "cody",
+    "commit": "3f9d8a7",
+    "added": "2026-12-10",
+    "note": ""
+  },
+  "matt": {
+    "bot": "matt",
+    "commit": "3f9d8a7",
+    "added": "2026-12-10",
+    "note": ""
+  },
+  "mooo": {
+    "bot": "mooo",
+    "commit": "3f9d8a7",
+    "added": "2026-12-10",
+    "note": ""
+  },
+  "mooo+search": {
+    "bot": "mooo+search",
+    "commit": "3f9d8a7",
+    "added": "2026-12-10",
+    "note": ""
+  }
+}

@@ -601,13 +601,14 @@ fn rate(l: &Ladder, boot: usize) {
 /// A against B on the games they share: same opponent, same block, same seat and turn order.
 fn compare(l: &Ladder, a: &str, b: &str) {
     // (opponent, block, k as seen by the entry) -> (score, own deck)
-    let view = |who: &str| -> HashMap<(String, u64, u8), (f64, String)> {
+    let view = |who: &str| -> HashMap<(String, u64, u8, u64, String), (f64, String)> {
         let mut out = HashMap::new();
         for r in &l.games {
+            // the seed and decks are part of the key, so games from before a change of the deck pool never pair
             if r.a == who {
-                out.insert((r.b.clone(), r.block, r.k), (r.w, r.da.clone()));
+                out.insert((r.b.clone(), r.block, r.k, r.seed, format!("{} v {}", r.da, r.db)), (r.w, r.da.clone()));
             } else if r.b == who {
-                out.insert((r.a.clone(), r.block, r.k ^ 1), (1.0 - r.w, r.db.clone()));
+                out.insert((r.a.clone(), r.block, r.k ^ 1, r.seed, format!("{} v {}", r.db, r.da)), (1.0 - r.w, r.db.clone()));
             }
         }
         out

@@ -49,8 +49,19 @@ under a new label, commit the games file.
 
 ## Cost
 
-About 2 core-seconds for each searching side of a game. The default run for one searching entry is 576 games
-(144 against each gauntlet bot), about 11 minutes on 4 cores; `--vs cody,matt,mooo` is about 7.
+Measured on the first run (4 cores): a game with one searching side took about 10 core-seconds on this deck
+pool, a game without search a few milliseconds. The default run for one searching entry is 576 games (144
+against each gauntlet bot), about 30 minutes on 4 cores. `--vs cody,matt,mooo --blocks 18` is about 9 minutes
+and still pairs with every other entry on those blocks; top it up later with the same command and more blocks
+(games already on file are not replayed).
+
+## Changing the deck pool
+
+The decks are the `decks` list in `ladder.json` (name and archetype). After changing it, also change `seed`
+there (say by 1000): blocks are numbered from the seed, so the new pairings get new game ids and never pair
+with or overwrite the old ones. Old games still count toward the ratings (each game records its own decks),
+but entries are only compared one for one on games from the same pool, so replay the gauntlet (`ladder init`)
+and the entries that matter.
 
 ## Rules of the road
 
