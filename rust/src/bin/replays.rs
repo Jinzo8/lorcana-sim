@@ -1,6 +1,6 @@
 //! Read every duels.ink replay under a folder and check each move in the sim (tools/human_games.py's replay
-//! half). By default writes one JSON line per replay: {"file", "rec", "decisions"} (same as
-//! parity/py_replays.py). With --out DIR it writes DIR/games.jsonl and DIR/decisions.jsonl instead, like
+//! half). By default writes one JSON line per replay: {"file", "path", "rec", "decisions"} (as
+//! parity/py_replays.py, plus the path; tools/human_games.py reads these through lorcana/rust.py). With --out DIR it writes DIR/games.jsonl and DIR/decisions.jsonl instead, like
 //! tools/human_games.py (replays only: no live logs, no report.md).
 //!
 //!     cargo run --release --bin replays -- data/replays [--no-sim] > rust.jsonl
@@ -17,6 +17,7 @@ use serde_json::{json, Value};
 #[derive(Serialize)]
 struct Line<'a> {
     file: &'a str,
+    path: &'a str,
     rec: &'a Value,
     decisions: &'a [Value],
 }
@@ -88,10 +89,10 @@ fn main() {
                     all_decisions.extend(ds);
                     continue;
                 }
-                serde_json::to_writer(&mut out, &Line { file: &name, rec: &rec, decisions: &ds }).unwrap();
+                serde_json::to_writer(&mut out, &Line { file: &name, path, rec: &rec, decisions: &ds }).unwrap();
                 out.write_all(b"\n").unwrap();
             }
-            Err(e) => writeln!(out, "{}", json!({"file": name, "error": e})).unwrap(),
+            Err(e) => writeln!(out, "{}", json!({"file": name, "path": path, "error": e})).unwrap(),
         }
     }
     if skipped_queue > 0 {

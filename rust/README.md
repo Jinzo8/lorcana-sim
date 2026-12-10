@@ -3,7 +3,11 @@
 A Rust port of the lorcana-sim rules engine, every card and deck, the duels.ink game-data tools and the
 human-style bots CODY, MATT and MOOO. Every part is checked against the Python code with a parity harness:
 same seeds give the same shuffles, the same legal actions in the same order, the same choices and the same
-results, decision by decision. The Python package is unchanged and stays the reference until Hayden switches.
+results, decision by decision.
+
+**Status (2026-12-10): Rust is the default engine** for the bot tools and the replay check (`lorcana/rust.py`,
+see the top-level README). The Python package is frozen as the reference: rule or card changes go into both,
+with the parity checks below passing.
 
 Not ported on purpose: the Optimus (LookaheadPolicy) and Megatron (MCTS) AIs and the ZACH bot, which is built
 on the look-ahead. A look-ahead engine is to be written natively on this engine later.
@@ -34,6 +38,7 @@ python tools/gen_cards.py                         # after card/deck changes in l
 rust/target/release/bench porfiry amber-steel-worlds 20000 1
 rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bot-vs-bot games, one trace line per decision
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
+rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 ```
 
 `replays` reads every `*.replay.gz` under the folder (and any `match-history.json` there) and writes
@@ -62,12 +67,18 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
   ~18x (10 CODY vs MATT games: 6.7 s vs 0.37 s); replays ~6x (50 replays with the sim check: 12.4 s vs
   2.0 s; about half of what's left is unzipping and parsing the JSON).
 
+- **Full replay check (2026-12-10, Hayden's PC):** all of his duels.ink replays, 8,450 games and 668,020 moves.
+  The first run found 22 games (28 moves) that differed, all Mulan cards; both engines were fixed (old
+  printings that alias an alias now resolve fully in Python, and Triple Shot no longer damages a location).
+  The re-check after the fix: 8,450 of 8,450 games and 668,020 of 668,020 moves identical (Python 1,702 s,
+  Rust 196 s). The alias fix also lifted Python's sim-check "ok" moves from 471,134 to 476,631.
+- **Tools switched (2026-12-10):** `bot_league`, `deck_league`, `random_league --no-reveal`, `bot_tournament` and
+  `human_games` give byte-identical output with `LORCANA_ENGINE=python` and with Rust.
+
 ## Python quirks copied for parity
 
 - `g.ask(...) or opts[0]` treats a pick of uid 0 as "no pick" (Elisa Maza, Mickey Expedition Leader, Goliath,
   Good Aim, ...).
-- A few old printings alias another alias (1-147 -> 9-237, whose card is 9-151), and `canon()` follows one
-  step only, so the replay check compares 9-237 against the sim's 9-151 and reports a mapping problem.
 - The replay check's retry of other choices logs each question's option list, and `generic.pick` later removes
   the pick from that same list, so the retries see one option fewer (`Policy::options_shrunk`).
 - In `sim_check`, a card placed into a hidden hand rebinds `hidden`, so cards milled from an unknown deck stop

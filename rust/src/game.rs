@@ -146,7 +146,7 @@ impl Game {
                 players[p].deck.push(uid);
             }
         }
-        assert!(cards.len() <= 128, "UidSet holds at most 128 cards");
+        assert!(cards.len() <= 256, "a game holds at most 256 cards (Uid is a u8)");
         for pl in players.iter_mut() {
             rng.shuffle(&mut pl.deck);
         }
