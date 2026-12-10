@@ -66,5 +66,9 @@
       "name": "amber-amethyst-glasgow",
       "archetype": "midrange"
     }
+  ],
+  "exclude_decks": [
+    "emerald-ruby-portugal",
+    "emerald-ruby-sky"
   ]
 }

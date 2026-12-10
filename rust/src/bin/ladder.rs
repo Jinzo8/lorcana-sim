@@ -24,7 +24,7 @@
 //! decks it happened to hold. The per-archetype columns refit one entry's rating on the games where it piloted
 //! (or faced) decks of that archetype, everything else held at the overall fit.
 //!
-//! Files (results/ladder): ladder.json (decks with archetypes, gauntlet, anchor, seed, blocks), entries.json,
+//! Files (results/ladder): ladder.json (decks with archetypes, exclude_decks, gauntlet, anchor, seed, blocks), entries.json,
 //! games/<label>.jsonl (one line per game, written by the run that added the label), LADDER.md (generated).
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -140,7 +140,8 @@ fn write_json(p: &Path, v: &Value) {
 }
 
 impl Ladder {
-    fn load(dir: &Path) -> Ladder {
+    /// `count_all`: keep the games of excluded decks too (to know what is already on file before playing)
+    fn load(dir: &Path, count_all: bool) -> Ladder {
         std::fs::create_dir_all(dir.join("games")).unwrap_or_else(|e| panic!("{}: {e}", dir.display()));
         let cfg_path = dir.join("ladder.json");
         let cfg = read_json(&cfg_path).unwrap_or_else(|| {
@@ -158,7 +159,9 @@ impl Ladder {
             for line in std::fs::read_to_string(&f).unwrap_or_default().lines().filter(|l| !l.trim().is_empty()) {
                 let r = serde_json::from_str::<Value>(line).ok().and_then(|v| Rec::from_json(&v));
                 let r = r.unwrap_or_else(|| panic!("{}: bad line {line}", f.display()));
-                if seen.insert(r.key()) {
+                // ladder.json "exclude_decks": games with these decks stay on file but count for nothing
+                let out = |d: &str| cfg["exclude_decks"].as_array().map_or(false, |a| a.iter().any(|x| x.as_str() == Some(d)));
+                if seen.insert(r.key()) && (count_all || !(out(&r.da) || out(&r.db))) {
                     games.push(r);
                 }
             }
@@ -271,7 +274,10 @@ fn play(l: &mut Ladder, jobs: Vec<(Job, String)>, threads: usize) {
     for (j, file) in jobs {
         let seed = seed0 + j.block;
         let probe = Rec { a: j.a.clone(), b: j.b.clone(), da: String::new(), db: String::new(), block: j.block, k: j.k, seed, a_first: false, w: 0.0, turns: 0 };
-        if !have.contains(&probe.key()) {
+        // pairings with an excluded deck are skipped, not renumbered: every other block keeps its decks and seed
+        let (d0, d1) = &pairs[j.block as usize % pairs.len()];
+        let out = |d: &str| l.cfg["exclude_decks"].as_array().map_or(false, |a| a.iter().any(|x| x.as_str() == Some(d)));
+        if !have.contains(&probe.key()) && !out(d0) && !out(d1) {
             todo.push((j, file));
         }
     }
@@ -684,7 +690,7 @@ fn main() {
     let threads: usize =
         arg("--threads").map(|x| x.parse().unwrap()).unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()));
     let boot: usize = arg("--boot").map_or(200, |x| x.parse().unwrap());
-    let mut l = Ladder::load(&dir);
+    let mut l = Ladder::load(&dir, matches!(cmd, "init" | "add"));
     let blocks: u64 = arg("--blocks").map(|x| x.parse().unwrap()).unwrap_or_else(|| l.cfg["blocks"].as_u64().unwrap_or(36));
     let force = args.iter().any(|a| a == "--same-version");
     let block_jobs = |a: &(String, String), b: &(String, String), file: &str| -> Vec<(Job, String)> {
@@ -708,7 +714,7 @@ fn main() {
                 }
             }
             play(&mut l, jobs, threads);
-            rate(&l, boot);
+            rate(&Ladder::load(&dir, false), boot);
         }
         "add" => {
             let (names, bots) = (all("--name"), all("--bot"));
@@ -746,7 +752,7 @@ fn main() {
                 }
             }
             play(&mut l, jobs, threads);
-            rate(&l, boot);
+            rate(&Ladder::load(&dir, false), boot);
         }
         "rate" => rate(&l, boot),
         "compare" => match (args.get(2), args.get(3)) {

@@ -80,6 +80,13 @@ and the entries that matter.
   bots. Either add the new behaviour under new labels and leave the gauntlet alone, or start a new season:
   move this folder aside and run `ladder init`.
 
+## Taking a deck out
+
+List it under `exclude_decks` in `ladder.json`. Its games stay on file but count for nothing in `rate` and
+`compare`, and new runs skip its pairings. Every other block keeps its decks and seed, so nothing needs a
+replay. The two Emerald/Ruby lists are out since 2026-12-10, until the bots pilot them better; delete them from
+the list to bring them back.
+
 ## Seasons
 
 - **Season 2 (this folder, from 2026-12-10)**: proven decks, seed 1001, after the turn planner became the
