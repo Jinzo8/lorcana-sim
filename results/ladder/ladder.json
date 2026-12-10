@@ -6,19 +6,19 @@
   "gauntlet": [
     {
       "label": "cody",
-      "bot": "cody-nodeep"
+      "bot": "cody-nodeep+cfg:mull_model=0"
     },
     {
       "label": "matt",
-      "bot": "matt-nodeep"
+      "bot": "matt-nodeep+cfg:mull_model=0"
     },
     {
       "label": "mooo",
-      "bot": "mooo-nodeep"
+      "bot": "mooo-nodeep+cfg:mull_model=0"
     },
     {
       "label": "mooo+search",
-      "bot": "mooo+search-nodeep"
+      "bot": "mooo+search-nodeep+cfg:mull_model=0"
     }
   ],
   "decks": [

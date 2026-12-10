@@ -34,7 +34,8 @@ under a new label, commit the games file.
 
 - **Gauntlet** (`ladder.json`): cody, matt, mooo and mooo+search, as they played when they were rated. When a
   new feature becomes a default for every bot, pin the gauntlet to the old behaviour in `ladder.json` (as done
-  with `-nodeep` when the deep principles became the default), so the games on file stay true. On a branch
+  with `-nodeep` when the deep principles became the default), so the games on file stay true. Since the learned mulligan became the default (2026-12-10,
+  results/mulligan-model) the gauntlet is also pinned with `+cfg:mull_model=0`. On a branch
   where the feature is on but the pin is not in `ladder.json` yet, `--opp-suffix -nodeep` does it for one run.
 - **Decks**: the 11 proven decks (`cards::PROVEN_DECKS`, the default pool of every sim): four control (Circle of
   Life, Emerald/Amethyst, Emerald/Ruby Portugal and Sky), three aggro (Amber/Steel, Princess, Emerald/Steel),

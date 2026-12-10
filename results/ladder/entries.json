@@ -1,9 +1,9 @@
 {
   "cody": {
-    "bot": "cody-nodeep",
+    "bot": "cody-nodeep+cfg:mull_model=0",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
   },
   "cody-deep": {
     "bot": "cody",
@@ -18,10 +18,10 @@
     "note": "no search; cody, matt and mooo only"
   },
   "matt": {
-    "bot": "matt-nodeep",
+    "bot": "matt-nodeep+cfg:mull_model=0",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
   },
   "matt-deep": {
     "bot": "matt",
@@ -36,16 +36,16 @@
     "note": "no search; cody, matt and mooo only"
   },
   "mooo": {
-    "bot": "mooo-nodeep",
+    "bot": "mooo-nodeep+cfg:mull_model=0",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
   },
   "mooo+search": {
-    "bot": "mooo+search-nodeep",
+    "bot": "mooo+search-nodeep+cfg:mull_model=0",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
   },
   "mooo+turnplan+search": {
     "bot": "mooo+turnplan+search",
@@ -76,6 +76,18 @@
     "commit": "7b43da2",
     "added": "2026-12-10",
     "note": "no search; cody, matt and mooo only"
+  },
+  "mull-base": {
+    "bot": "mooo+search-nodeep+cfg:mull_model=0",
+    "commit": "cb32df5+dirty",
+    "added": "2026-12-10",
+    "note": "mooo+search on the old (human keep-rate) mulligan, same build as mull-model; quick run of 16 blocks against cody, matt and mooo"
+  },
+  "mull-model": {
+    "bot": "mooo+search-nodeep+cfg:mull_model=1",
+    "commit": "cb32df5+dirty",
+    "added": "2026-12-10",
+    "note": "learned mulligan (bot/mullmodel.rs, results/mulligan-model); quick run of 16 blocks against cody, matt and mooo"
   },
   "search-all": {
     "bot": "mooo+search:lines=true,leaf=value_noctl",
