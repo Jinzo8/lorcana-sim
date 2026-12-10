@@ -43,7 +43,7 @@ pub struct BotConfig {
     pub mull_human: Option<f64>,
     /// bots.MULL_STYLE: how the bot reacts to the opponent's colours when a runner shows them (lorcana/matchup.py)
     pub mull_style: Option<&'static str>,
-    /// weight of the six fundamentals (lorcana/fundamentals.py), MOOO only
+    /// weight of the six fundamentals (lorcana/fundamentals.py): MOOO, and CODY and MATT since 2026-12-10
     pub fund: f64,
     /// the human move model
     pub net: Net,
@@ -159,8 +159,25 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         c.net = if lower == "mimic" { Net::V5 } else { Net::V5Fast };
         return Some(c);
     }
+    // "cody-classic" / "matt-classic": CODY and MATT as they were before the 2026-12-10 upgrade below
+    if let Some(base) = lower.strip_suffix("-classic") {
+        if base == "cody" || base == "matt" {
+            let mut c = bot_config_v4(base)?;
+            c.name = crate::state::intern(&lower);
+            c.net = Net::D1;
+            return Some(c);
+        }
+    }
     let mut c = bot_config_v4(&lower)?;
     c.net = Net::D1;
+    // CODY and MATT upgrade (Hayden, 2026-12-10: "make them better overall"; results/bots/cody-matt-upgrade.md):
+    // the six fundamentals at MOOO's weight, and mulligans that keep what people mostly keep (temperature 0)
+    // instead of sampling. Their styles stay: CODY's challenge lean and casual colour read, MATT's quest/develop
+    // lean and racer mulligan. Under the turn planner (on by default) the move temperature does not apply.
+    if c.name == "cody" || c.name == "matt" {
+        c.fund = 2.0;
+        c.mull_human = Some(0.0);
+    }
     Some(c)
 }
 

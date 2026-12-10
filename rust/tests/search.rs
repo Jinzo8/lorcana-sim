@@ -8,7 +8,16 @@ use lorcana::Game;
 
 #[test]
 fn search_switches() {
-    assert!(resolve("cody").unwrap().search.is_none());
+    assert!(resolve("mooo").unwrap().search.is_none());
+    // CODY and MATT search one turn ahead by default, with the turn planner kept on underneath
+    let c = resolve("cody").unwrap();
+    assert_eq!((c.search.as_ref().unwrap().depth, c.search.as_ref().unwrap().sims), (1, 16));
+    assert!(c.turnplan.is_some());
+    assert!(resolve("matt-search").unwrap().search.is_none());
+    assert!(resolve("matt-search").unwrap().turnplan.is_some());
+    assert!(resolve("cody-classic").unwrap().search.is_none());
+    assert_eq!(resolve("cody-classic").unwrap().cfg.fund, 0.0);
+    assert_eq!(resolve("cody").unwrap().cfg.fund, 2.0);
     assert_eq!(resolve("mooo+search").unwrap().search.unwrap().sims, 36);
     assert_eq!(resolve("mooo+search:depth=5,leaf=eval").unwrap().search.unwrap().depth, 5);
     assert_eq!(resolve(r#"matt+search:{"sims":12}"#).unwrap().search.unwrap().sims, 12);

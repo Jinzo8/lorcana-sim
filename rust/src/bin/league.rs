@@ -2,7 +2,7 @@
 //! every game and the opponent's colours are shown before the mulligan. Same jobs, seeds, decks, play order and
 //! output lines as the Python runner, so a run on the same --seed plays the same deals.
 //!
-//! Usage: league --games 504 --seed 110000 [--bots cody,mooo,matt,zach] [--threads 4] [--out file.jsonl]
+//! Usage: league --games 504 --seed 110000 [--bots cody,mooo,matt,zach (or "a|b" when a name holds a comma)] [--threads 4] [--out file.jsonl]
 //!               [--skip zach] [--only zach] [--zach '<search config json>'] [--decks proven|classic|a,b,..]
 //! --decks: the deck pool (cards::deck_pool). Default "proven" (decks.PROVEN_DECKS, since 2026-12-10); "classic" is
 //! the old 8-deck pool (decks.DECKS), so runs from before then replay with --decks classic.
@@ -60,7 +60,10 @@ fn main() {
     let get = |k: &str| args.iter().position(|a| a == k).map(|i| args[i + 1].clone());
     let games: usize = get("--games").map(|x| x.parse().unwrap()).unwrap_or(504);
     let seed: u64 = get("--seed").map(|x| x.parse().unwrap()).unwrap_or(12000);
-    let bots: Vec<String> = get("--bots").unwrap_or("cody,mooo,matt,zach".into()).split(',').map(|x| x.to_string()).collect();
+    // bots are separated by "," or, when a name holds a "," itself ("cody+search:depth=1,sims=24"), by "|"
+    let bots_arg = get("--bots").unwrap_or("cody,mooo,matt,zach".into());
+    let sep = if bots_arg.contains('|') { '|' } else { ',' };
+    let bots: Vec<String> = bots_arg.split(sep).map(|x| x.to_string()).collect();
     let threads: usize = get("--threads").map(|x| x.parse().unwrap()).unwrap_or(4);
     let skip = get("--skip");
     let only = get("--only");
