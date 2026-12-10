@@ -1,0 +1,15 @@
+# Search on KRISTON: Circle of Life vs MOOO (Ruby/Amethyst), Rust, 2026-12-10
+
+After merging main (Rust search layer, MOOO = human model + fundamentals, fund 2.0). Opponent: MOOO without search.
+Seeds 1209*100000+i, first player alternates. "+search" = roster default_search (36 playouts a move, 3 turns, learned
+leaf, 3-point margin). KRISTON-LITE = old MOOO (no fund term) + principles.
+
+| Circle of Life bot | Games | Win | First / second |
+|---|---|---|---|
+| KRISTON-LITE+search | 4,000 | 72.3% ±1.4 | 76% / 68% |
+| MOOO+search (control) | 2,000 | 72.9% ±1.9 | 78% / 68% |
+| KRISTON-LITE | 10,000 | 50.5% ±1.0 | 56% / 45% |
+| MOOO (mirror) | 10,000 | 49.7% ±1.0 | 55% / 45% |
+
+On the 2,000 shared seeds: KRISTON+search 73.4 vs MOOO+search 72.9 (paired +0.5 ±1.6); search alone adds ~21-23
+points to either bot. With search, Circle of Life holds Ruby/Amethyst to 10.8 final lore (14.4-14.8 without).
