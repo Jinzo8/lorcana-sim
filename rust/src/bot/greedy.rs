@@ -489,7 +489,15 @@ impl Greedy {
                         .copied()
                         .filter(|&u| amt - ab::resist(g, u) >= ab::willpower(g, u) - g.c(u).damage)
                         .collect();
-                    let pool = if kills.is_empty() { theirs } else { kills };
+                    // no kill: at least hit something the damage lands on (Resist can soak all of it)
+                    let hurt: Vec<Uid> = theirs.iter().copied().filter(|&u| amt > ab::resist(g, u)).collect();
+                    let pool = if !kills.is_empty() {
+                        kills
+                    } else if !hurt.is_empty() {
+                        hurt
+                    } else {
+                        theirs
+                    };
                     return card_pick(kit::max_by(&pool, cv));
                 }
                 return card_pick(kit::max_by(&opts, |u| ab::willpower(g, u) - g.c(u).damage));

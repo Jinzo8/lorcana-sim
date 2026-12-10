@@ -2,10 +2,10 @@
 //!
 //!   ladder init                                   the gauntlet bots (ladder.json) play each other
 //!   ladder add --name L --bot SPEC [--name L2 --bot SPEC2 ...] [--vs a,b] [--among] [--blocks N] [--note ".."]
-//!              [--opp-suffix -nodeep]
+//!              [--opp-suffix -nodeep] [--only-decks a,b]
 //!                                                 rate new bot versions against the gauntlet
 //!   ladder rate                                   refit the ratings and rewrite LADDER.md
-//!   ladder compare A B                            the two entries on the games they share, block by block
+//!   ladder compare A B [--by-deck]                the two entries on the games they share, block by block
 //!   common: [--dir results/ladder] [--threads N] [--boot 200]
 //!
 //! An entry is a label plus a roster bot name (bot/roster.rs), so anything the roster can name can be rated:
@@ -69,11 +69,12 @@ fn default_config() -> Value {
         // 66 pairings in all (55 pairs + 11 mirrors); the first 33 are the default run, 33-65 the top-up
         "blocks": 33,
         "gauntlet": [
-            // "-nodeep": the gauntlet stays as it was rated, before the deep principles became the default
-            {"label": "cody", "bot": "cody-nodeep"},
-            {"label": "matt", "bot": "matt-nodeep"},
-            {"label": "mooo", "bot": "mooo-nodeep"},
-            {"label": "mooo+search", "bot": "mooo+search-nodeep"}
+            // the gauntlet stays as it was rated: before the deep principles ("-nodeep"), the Emerald/Ruby combo
+            // line ("-noerl") and the stronger cody and matt ("-classic") became defaults
+            {"label": "cody", "bot": "cody-classic-noerl-nodeep"},
+            {"label": "matt", "bot": "matt-classic-noerl-nodeep"},
+            {"label": "mooo", "bot": "mooo-noerl-nodeep"},
+            {"label": "mooo+search", "bot": "mooo-noerl+search-nodeep"}
         ],
         "decks": decks
     })
@@ -266,7 +267,7 @@ struct Job {
 }
 
 /// Plays the jobs not already on file, appending each game to games/<file>.jsonl as it finishes.
-fn play(l: &mut Ladder, jobs: Vec<(Job, String)>, threads: usize) {
+fn play(l: &mut Ladder, jobs: Vec<(Job, String)>, threads: usize, only_decks: &[String]) {
     let have: HashSet<_> = l.games.iter().map(|r| r.key()).collect();
     let seed0 = l.cfg["seed"].as_u64().unwrap_or(1);
     let pairs = l.pairs();
@@ -277,7 +278,9 @@ fn play(l: &mut Ladder, jobs: Vec<(Job, String)>, threads: usize) {
         // pairings with an excluded deck are skipped, not renumbered: every other block keeps its decks and seed
         let (d0, d1) = &pairs[j.block as usize % pairs.len()];
         let out = |d: &str| l.cfg["exclude_decks"].as_array().map_or(false, |a| a.iter().any(|x| x.as_str() == Some(d)));
-        if !have.contains(&probe.key()) && !out(d0) && !out(d1) {
+        // --only-decks: just the pairings with one of these decks (a run about one deck)
+        let only = |d: &str| only_decks.is_empty() || only_decks.iter().any(|x| x == d);
+        if !have.contains(&probe.key()) && !out(d0) && !out(d1) && (only(d0) || only(d1)) {
             todo.push((j, file));
         }
     }
@@ -620,7 +623,7 @@ fn rate(l: &Ladder, boot: usize) {
 }
 
 /// A against B on the games they share: same opponent, same block, same seat and turn order.
-fn compare(l: &Ladder, a: &str, b: &str) {
+fn compare(l: &Ladder, a: &str, b: &str, by_deck: bool) {
     // (opponent, block, k as seen by the entry) -> (score, own deck)
     let view = |who: &str| -> HashMap<(String, u64, u8, u64, String), (f64, String)> {
         let mut out = HashMap::new();
@@ -640,7 +643,11 @@ fn compare(l: &Ladder, a: &str, b: &str) {
     let mut tot: BTreeMap<String, (f64, f64, f64)> = BTreeMap::new();
     for (k, (wa, deck)) in &va {
         let Some((wb, _)) = vb.get(k) else { continue };
-        for group in ["all".to_string(), format!("on {}", l.archetype(deck)), format!("vs {}", k.0)] {
+        let mut groups = vec!["all".to_string(), format!("on {}", l.archetype(deck)), format!("vs {}", k.0)];
+        if by_deck {
+            groups.push(format!("piloting {deck}"));
+        }
+        for group in groups {
             let e = per.entry(group.clone()).or_default().entry(k.1).or_default();
             e.0 += wa - wb;
             e.1 += 1.0;
@@ -655,9 +662,9 @@ fn compare(l: &Ladder, a: &str, b: &str) {
         return;
     }
     println!("{a} minus {b}, on the games they share (same opponent, deck, seat, turn order and seed)");
-    println!("{:22} {:>6} {:>8} {:>8} {:>16}", "", "games", a, b, "difference");
+    println!("{:34} {:>6} {:>8} {:>8} {:>16}", "", "games", a, b, "difference");
     let mut keys: Vec<&String> = per.keys().collect();
-    keys.sort_by_key(|k| (if *k == "all" { 0 } else if k.starts_with("on ") { 1 } else { 2 }, (*k).clone()));
+    keys.sort_by_key(|k| (if *k == "all" { 0 } else if k.starts_with("on ") { 1 } else if k.starts_with("vs ") { 2 } else { 3 }, (*k).clone()));
     for g in keys {
         let blocks = &per[g];
         let t = tot[g];
@@ -668,7 +675,7 @@ fn compare(l: &Ladder, a: &str, b: &str) {
         let var = blocks.values().map(|v| (v.0 - mean * v.1).powi(2)).sum::<f64>() / (nb - 1.0).max(1.0);
         let se = (nb * var).sqrt() / n;
         println!(
-            "{:22} {:6.0} {:7.1}% {:7.1}% {:+7.1} ± {:.1} pts{}",
+            "{:34} {:6.0} {:7.1}% {:7.1}% {:+7.1} ± {:.1} pts{}",
             g,
             n,
             100.0 * t.0 / t.2,
@@ -693,6 +700,7 @@ fn main() {
     let mut l = Ladder::load(&dir, matches!(cmd, "init" | "add"));
     let blocks: u64 = arg("--blocks").map(|x| x.parse().unwrap()).unwrap_or_else(|| l.cfg["blocks"].as_u64().unwrap_or(36));
     let force = args.iter().any(|a| a == "--same-version");
+    let only_decks: Vec<String> = arg("--only-decks").map_or(Vec::new(), |x| x.split(',').map(String::from).collect());
     let block_jobs = |a: &(String, String), b: &(String, String), file: &str| -> Vec<(Job, String)> {
         (0..blocks)
             .flat_map(|block| (0..4u8).map(move |k| (block, k)))
@@ -713,7 +721,7 @@ fn main() {
                     jobs.extend(block_jobs(&g[i], &g[j], &g[i].0));
                 }
             }
-            play(&mut l, jobs, threads);
+            play(&mut l, jobs, threads, &only_decks);
             rate(&Ladder::load(&dir, false), boot);
         }
         "add" => {
@@ -751,12 +759,12 @@ fn main() {
                     }
                 }
             }
-            play(&mut l, jobs, threads);
+            play(&mut l, jobs, threads, &only_decks);
             rate(&Ladder::load(&dir, false), boot);
         }
         "rate" => rate(&l, boot),
         "compare" => match (args.get(2), args.get(3)) {
-            (Some(a), Some(b)) => compare(&l, a, b),
+            (Some(a), Some(b)) => compare(&l, a, b, args.iter().any(|x| x == "--by-deck")),
             _ => eprintln!("ladder compare A B"),
         },
         _ => eprintln!("ladder init | add --name L --bot SPEC [--vs a,b] [--among] [--blocks N] [--note ..] | rate | compare A B   (see rust/src/bin/ladder.rs)"),

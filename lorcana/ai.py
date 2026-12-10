@@ -1071,7 +1071,8 @@ class GreedyPolicy:
             theirs = [u for u in options if g.c(u).owner == o]
             if theirs:
                 kills = [u for u in theirs if amt - g.resist(u) >= g.willpower(u) - g.c(u).damage]
-                pool = kills or theirs
+                # no kill: at least hit something the damage lands on (Resist can soak all of it)
+                pool = kills or [u for u in theirs if amt > g.resist(u)] or theirs
                 return max(pool, key=lambda u: char_value(g, u))
             return max(options, key=lambda u: g.willpower(u) - g.c(u).damage)
         if kind == "heal":

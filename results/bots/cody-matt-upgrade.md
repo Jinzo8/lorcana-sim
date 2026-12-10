@@ -62,3 +62,20 @@ sharper test. The ladder's games are not committed here (its folder is not on ma
   defaults) now run the search; pass `cody-search` / `cody-classic` for the old speed.
 - The ladder gauntlet should pin `cody-classic-nodeep` / `matt-classic-nodeep` so its games on file still
   describe the gauntlet.
+
+## Follow-up: larger head-to-head (2026-12-10, after PR 194's ladder run)
+
+PR 194 rated the new bots on the ladder against the classic gauntlet and saw no gain (cody -1.5 ± 11.2, matt
+-4.0 ± 9.4 points, 200 paired games each). To reconcile, new vs classic was replayed on current main (deep
+principles and the Emerald/Ruby combo line on, the ladder's 9-deck proven pool) on two fresh seed sets:
+
+| | seed 920000 (above) | 930000 | 940000 | all 2400 games |
+|---|---|---|---|---|
+| cody vs cody-classic | 56.2 | 50.2 | 55.1 | **53.8 ± 2.0** |
+| matt vs matt-classic | 53.0 | 50.2 | 53.1 | **52.1 ± 2.0** |
+
+Seed 920000 replays to the same 56.2% on current main, so neither the code since nor the deck pool explains the
+gap: the first 800-game run was on the lucky side. The upgrade is a real but small gain, about +4 points for CODY
+and +2 for MATT head to head, half what was first reported. The ladder's ±10-point paired range cannot see a
+gain that size; both results agree within their error. The 800-game numbers against MOOO above likely overstate
+the same way.
