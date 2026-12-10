@@ -171,3 +171,19 @@ totals in `de5x/summary.txt`.
 The two flat-search bots in tiers 1-2 won every title; the tier-3 bots finished last. Within a tier the flat bot
 beat the tree bot head to head in tiers 1 and 2 (STARSCREEN 4-1 in matches over KRISTON, ZACH 7-1 over MOOO); in
 tier 3 CODY led MATT 2-1. Each bot still has its own deck, so search and deck are not separated.
+
+## de6plan (2026-12-10, cloud): plan-level search on for every bot
+
+`entries-de6plan.json`: de5x entries with `plan=race/stabilize/develop/assemble/combo` added to every bot (bot/plan.rs
+defaults: 16 rollouts per goal, weight 1.5). Two tournaments on the de5x seeds 720000 and 730000 (Hayden cut the
+planned six to two), 12 and 17 min. Logs and games in `de6plan/`.
+
+| Seed | No plan (de5x) | Plan on |
+|---|---|---|
+| 720000 | STARSCREEN, MATT, ZACH, KRISTON, MOOO/CODY | STARSCREEN, KRISTON, ZACH, MATT, MOOO/CODY |
+| 730000 | ZACH, MOOO, KRISTON, CODY, STARSCREEN/MATT | ZACH, KRISTON, MOOO, CODY, STARSCREEN/MATT |
+
+Games won over the two seeds, no plan -> plan: STARSCREEN 7-5 -> 7-6, ZACH 15-6 -> 17-8, MOOO 7-10 -> 5-9,
+KRISTON 10-8 -> 15-10, MATT 6-9 -> 4-8, CODY 2-9 -> 2-9. KRISTON (tree search, Amethyst/Ruby) is the only bot that
+moved: runner-up both times, beating STARSCREEN 2-0 in a winners' semi on seed 730000. Champions unchanged. Every bot
+plans, so this is plan-for-all vs plan-for-none; it can't credit the plan to one bot.
