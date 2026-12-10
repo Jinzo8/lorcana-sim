@@ -76,6 +76,9 @@ pub struct SearchConfig {
     pub leaf_combo: f64,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
+    /// when the bot's instinct skips inking (it has "enough" ink), still search its ink card against the other
+    /// moves, so the rollouts decide whether to ink (LookaheadPolicy.search_ink). The overlay turns it on.
+    pub ink_search: bool,
 }
 
 impl Default for SearchConfig {
@@ -97,6 +100,7 @@ impl Default for SearchConfig {
             leaf_fund: 0.0,
             leaf_combo: 0.0,
             hide: true,
+            ink_search: false,
         }
     }
 }
@@ -126,6 +130,12 @@ pub trait Searchable: Policy {
             a @ Action::Ink(_) => Ok(a.clone()),
             _ => Err(actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect()),
         }
+    }
+    /// The card the bot would ink if it had to (its ink choice without the "stop inking" checks), for
+    /// `ink_search`. Default: none.
+    fn ink_forced(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Option<Action> {
+        let _ = (g, p, inks, actions);
+        None
     }
     /// A last look at the searched move (e.g. a committed plan). Default: keep it.
     fn finish_move(&mut self, g: &Game, p: u8, a: Action, actions: &[Action]) -> Action {
@@ -157,6 +167,9 @@ impl Searchable for HumanPolicy {
     }
     fn ink_move(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
         self.ink_step(g, p, inks, actions)
+    }
+    fn ink_forced(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Option<Action> {
+        self.ink_step_forced(g, p, inks, actions).ok()
     }
     /// GreedyPolicy's Support plan and challenge-first, as the bot itself plays them
     fn finish_move(&mut self, g: &Game, p: u8, mut a: Action, actions: &[Action]) -> Action {
@@ -412,8 +425,17 @@ impl SearchPolicy {
 
     /// The search over the instinct's top candidates.
     /// `seen` is what the bot ranks on (a redealt copy under `hide`); the rollouts redeal from `g` themselves.
-    fn search(&mut self, g: &Game, seen: &Game, p: u8, acts: &[Action], plan: Option<usize>) -> usize {
-        let lp = self.base.move_scores(seen, p, acts);
+    /// `neutral_last`: the last move (a searched ink, see `ink_search`) gets the top instinct score, not its own.
+    fn search(&mut self, g: &Game, seen: &Game, p: u8, acts: &[Action], plan: Option<usize>, neutral_last: bool) -> usize {
+        let lp = if neutral_last {
+            let mut v = self.base.move_scores(seen, p, &acts[..acts.len() - 1]);
+            let m = v.iter().cloned().fold(f64::MIN, f64::max);
+            v.push(m);
+            v
+        } else {
+            self.base.move_scores(seen, p, acts)
+        };
+        let plan = if neutral_last { Some(acts.len() - 1) } else { plan };
         let mut order: Vec<usize> = (0..acts.len()).collect();
         order.sort_by(|&i, &j| lp[j].partial_cmp(&lp[i]).unwrap().then(i.cmp(&j)));
         let top = order[0];
@@ -463,7 +485,10 @@ impl SearchPolicy {
             .iter()
             .max_by(|&&a, &&b| score(sum[a], cnt[a], a).partial_cmp(&score(sum[b], cnt[b], b)).unwrap().then(b.cmp(&a)))
             .unwrap();
+        // a searched ink (`ink_search`) is its own decision, as in LookaheadPolicy.search_ink: no margin
+        let ink_pick = neutral_last && best == acts.len() - 1;
         if self.cfg.margin > 0.0
+            && !ink_pick
             && best != top
             && score(sum[best], cnt[best], best) - score(sum[top], cnt[top], top) < self.cfg.margin
         {
@@ -492,17 +517,27 @@ impl SearchPolicy {
         let seen: &Game = copy.as_ref().unwrap_or(g);
         let mut acts: Vec<Action> = actions.to_vec();
         let inks: Vec<Action> = acts.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
+        let mut ink_cand = None;
         if !inks.is_empty() {
-            match self.base.ink_move(seen, p, inks, &acts) {
+            match self.base.ink_move(seen, p, inks.clone(), &acts) {
                 Ok(a) => {
                     self.last_how = "ink";
                     return a;
                 }
-                Err(rest) => acts = rest,
+                Err(rest) => {
+                    if self.cfg.ink_search {
+                        ink_cand = self.base.ink_forced(seen, p, inks, &acts);
+                    }
+                    acts = rest
+                }
             }
         }
         if acts.len() > 1 {
             acts = sanity::prune(seen, p, &acts, true);
+        }
+        let neutral_last = ink_cand.is_some();
+        if let Some(a) = ink_cand {
+            acts.push(a);
         }
         if acts.len() == 1 {
             self.last_how = "only";
@@ -514,7 +549,7 @@ impl SearchPolicy {
         }
         // the bot's own plan (e.g. the Leviathan combo turn) is one more candidate for the search, not an override
         let plan = self.base.plan_move(seen, p, &acts).and_then(|a| acts.iter().position(|b| *b == a));
-        let i = self.search(g, seen, p, &acts, plan);
+        let i = self.search(g, seen, p, &acts, plan, neutral_last);
         let a = acts[i].clone();
         self.base.finish_move(seen, p, a, &acts)
     }

@@ -371,3 +371,39 @@ def char_before_after_char(g, p, a, actions, close_enough):
     except Exception:
         return None
     return None
+
+
+# ---------------------------------------------------------------- information first (Hayden 2026-12-10)
+# A move that draws or looks at cards (a quest trigger like Judy Hopps - Uncovering Clues' THOROUGH INVESTIGATION,
+# an on-play draw, a draw action or song) should come first in the turn: what it finds can change the rest of the
+# turn. The overlay's plan builders (advisor/advise.py, rust/src/bin/advise.rs) move such a move to the front when
+# the plan makes it later anyway; the Rust port is bot/sanity.rs info_move. Conditional triggers ("if you played
+# another character this turn", "if you have ...") are left where the search put them: moving them can break the
+# condition (Day Camp Judy, Stitch - Carefree Snowboarder).
+_INFO_WORDS = ("DRAW", "LOOK AT THE TOP", "REVEAL THE TOP")
+_QUEST_WORDS = ("THIS CHARACTER QUESTS", "SHE QUESTS", "HE QUESTS")
+
+
+def info_text(text, kind):
+    """True if card text has an unconditional draw / look / reveal for `kind`: "quest" (a trigger when this
+    character quests), "char" (when you play this character) or "action" (an action or song's effect)."""
+    for seg in (text or "").upper().split(" / "):
+        if " IF " in seg or not any(w in seg for w in _INFO_WORDS):
+            continue
+        if kind == "action" or (kind == "quest" and any(w in seg for w in _QUEST_WORDS)) or \
+                (kind == "char" and "WHEN YOU PLAY THIS CHARACTER" in seg):
+            return True
+    return False
+
+
+def info_move(g, p, a):
+    """A move whose effect draws or looks at cards (see info_text)."""
+    try:
+        if a[0] == "quest":
+            return info_text(g.c(a[1]).d.text, "quest")
+        if a[0] in ("play", "shift", "sing"):
+            d = g.c(a[1]).d
+            return info_text(d.text, "char" if d.type == "character" else "action")
+    except Exception:
+        return False
+    return False

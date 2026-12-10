@@ -37,9 +37,9 @@ def describe(g, a):
     if k == "sing":
         return f"Sing {n(a[1])} with {', '.join(n(s) for s in a[2])}"
     if k == "quest":
-        return f"Quest with {n(a[1])} (+{g.lore_value(a[1])} lore)"
+        return f"Quest with {_which(g, a[1])} (+{g.lore_value(a[1])} lore)"
     if k == "challenge":
-        return f"Challenge {n(a[2])} with {n(a[1])}"
+        return f"Challenge {n(a[2])} with {_which(g, a[1])}"
     if k == "boost":
         return f"Boost {n(a[1])}"
     if k == "ability":
@@ -48,6 +48,15 @@ def describe(g, a):
     if k == "end":
         return "End turn"
     return str(a)
+
+
+def _which(g, u):
+    """The card's name, as "the other <name>" when another copy of it in play is already exerted (two Day Camp
+    Judys: one quested, the other challenges)."""
+    c = g.c(u)
+    other = any(v != u and g.name(v) == g.name(u) and g.c(v).exerted for v in g.players[c.owner].play) \
+        if not c.exerted else False
+    return ("the other " if other else "") + g.name(u)
 
 
 def _act_json(g, a, refs):
@@ -247,20 +256,22 @@ def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
     best_j = _act_json(g, best, refs)
     out["best"] = {**best_j, "score": None}
 
-    # suggested rest of turn: keep asking the look-ahead AI on a copy of the game
-    plan, plan_acts, raw = [], [], []
+    # suggested rest of turn: keep asking the look-ahead AI on a copy of the game, information first
+    line = _line(pol, pols, g, me, [best], plan_steps, known_only)
+    line = _info_first(g, me, line, lambda pre, must: _line(pol, pols, g, me, pre, plan_steps, known_only, must))
+    raw = line[0]
+    if raw[0] != best:
+        best = raw[0]
+        best_j = _act_json(g, best, refs)
+        out["best"] = {**best_j, "score": None}
+    plan, plan_acts = [], []
     h = g.clone()
     h.policies = pols
     h.logging = True
-    first = True
     try:
-        for _ in range(plan_steps):
-            acts = h.legal_actions()
-            a = best if first else pol.choose_action(h, me, known_only(h, acts))
-            first = False
+        for a in raw:
             plan.append(describe(h, a))
             plan_acts.append(_act_json(h, a, refs))
-            raw.append(a)
             if a[0] == "end":
                 break
             n0 = len(h.log_lines)
@@ -292,6 +303,71 @@ def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
         why = [("ink", describe(g, best))] + why
     out["_why"] = why
     return best, h
+
+
+def _line(pol, pols, g, me, prefix, plan_steps, known_only, must=1):
+    """Play `prefix`, then keep asking the AI until our turn ends, on a copy: (moves, won, game after). None if one of
+    the first `must` prefix moves isn't legal; the prefix moves after those are followed while they stay legal."""
+    h = g.clone()
+    h.policies = pols
+    raw = []
+    follow = len(prefix)
+    try:
+        for k in range(plan_steps):
+            if k < follow and prefix[k] not in h.legal_actions():
+                if k < must:
+                    return None
+                follow = k
+            if k < follow:
+                a = prefix[k]
+            else:
+                a = pol.choose_action(h, me, known_only(h, h.legal_actions()))
+            raw.append(a)
+            if a[0] == "end":
+                break
+            h.do(a)
+            if h.active != me:
+                break
+    except GameOver:
+        return raw, True, h
+    return raw, False, h
+
+
+def _outcome(h, me):
+    """What a plan leaves for us (lore, ink, our characters, minus theirs), to compare two orders of a turn."""
+    return h.players[me].lore, len(h.players[me].inkwell), len(h.chars(me)), -len(h.chars(1 - me))
+
+
+def _info_first(g, me, line, replan):
+    """Information first (Hayden 2026-12-10): a move that draws or looks at cards (lorcana.sanity.info_move: Judy
+    Hopps - Uncovering Clues' quest, a draw song, ...) goes to the front of the turn when the plan makes it anyway,
+    then the turn's ink (so the ink choice sees what was found), then the rest in the plan's order (the overlay plans
+    again after every real move, so from what the card finds). Each change is kept only if the turn ends no worse
+    (_outcome); up to two information moves. rust/src/bin/advise.rs info_first does the same for the Rust search."""
+    from lorcana.sanity import info_move
+    fixed, infos = 0, 0
+    while not line[1]:
+        raw = line[0]
+        want = (lambda a: info_move(g, me, a)) if infos < 2 else (lambda a: a[0] == "ink")
+        i = next((i for i in range(fixed, len(raw)) if want(raw[i])), None)
+        if i is None:
+            if infos < 2:
+                infos = 2   # no (more) information moves: on to the ink
+                continue
+            break
+        if i > fixed:
+            alt = replan(raw[:fixed] + [raw[i]] + [a for j, a in enumerate(raw) if j >= fixed and j != i], fixed + 1)
+            if alt is None or not (alt[1] or _outcome(alt[2], me) >= _outcome(line[2], me)):
+                if infos >= 2:
+                    break
+                infos = 2
+                continue
+            line = alt
+        fixed += 1
+        if infos >= 2:
+            break   # the ink is placed
+        infos += 1
+    return line
 
 
 def _fmt(a):

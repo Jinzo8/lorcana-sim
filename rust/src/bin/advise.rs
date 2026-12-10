@@ -29,7 +29,132 @@ use serde_json::{json, Value};
 fn searcher(bot: &str, seed: u64) -> Result<SearchPolicy, String> {
     let s = roster::resolve(bot)?;
     let cfg = s.search.clone().ok_or_else(|| format!("{bot} has no search (try zach or mooo+search)"))?;
-    Ok(SearchPolicy::wrap(Box::new(HumanPolicy::new(s.cfg.clone(), seed)), cfg, seed))
+    let mut pol = SearchPolicy::wrap(Box::new(HumanPolicy::new(s.cfg.clone(), seed)), cfg, seed);
+    // the overlay asks the rollouts whether to ink, not the bot's "enough ink" rule (2026-12-10: 6 ink, 3 cards
+    // in hand, the plan never inked)
+    pol.cfg.ink_search = true;
+    Ok(pol)
+}
+
+/// What a plan leaves for us, for comparing two orders of the same turn: our lore, our ink, our characters in
+/// play, minus their characters in play.
+fn outcome(h: &Game, me: u8) -> (i32, usize, usize, i64) {
+    let o = Game::opp(me);
+    (h.pl(me).lore, h.pl(me).inkwell.len(), h.chars(me).len(), -(h.chars(o).len() as i64))
+}
+
+type Line = (Vec<Action>, String, Game, Option<(usize, Vec<Value>)>);
+
+fn fmt_scores(p: &SearchPolicy) -> Vec<Value> {
+    p.last_scores.iter().map(|(a, m, n)| json!([a.fmt(), m, n])).collect()
+}
+
+/// Play `prefix`, then keep asking the search until the turn ends: (moves, how it ended, the game after).
+/// None if one of the first `must` prefix moves isn't legal; the prefix moves after those are followed while they
+/// stay legal, and the search takes over from the first that isn't. Also the search's scored options at its first searched decision.
+fn play_line(
+    g: &Game,
+    bot: &str,
+    seed: u64,
+    pol: &mut SearchPolicy,
+    prefix: &[Action],
+    must: usize,
+    steps: usize,
+    exclude: &[String],
+) -> Result<Option<Line>, String> {
+    let me = g.active;
+    let mine = roster::build(bot, seed)?;
+    let theirs = roster::build("mooo", seed + 1)?;
+    let pols: [Box<dyn Policy>; 2] = if me == 0 { [mine, theirs] } else { [theirs, mine] };
+    let mut h = g.clone_with(pols);
+    let mut plan: Vec<Action> = vec![];
+    let mut end = "steps".to_string();
+    let mut scored = None;
+    let mut follow = prefix.len();
+    for k in 0..steps {
+        if k < follow && !h.legal_actions().contains(&prefix[k]) {
+            if k < must {
+                return Ok(None);
+            }
+            follow = k;
+        }
+        let a = if k < follow {
+            prefix[k].clone()
+        } else {
+            let acts = allowed(h.legal_actions(), exclude);
+            let j = pol.choose_action(&h, me, &acts);
+            if scored.is_none() && pol.last_how == "search" {
+                scored = Some((k, fmt_scores(pol)));
+            }
+            acts[j].clone()
+        };
+        plan.push(a.clone());
+        if a == Action::End {
+            end = "end".into();
+            break;
+        }
+        if h.do_action(&a).is_err() || h.ended {
+            end = "won".into();
+            break;
+        }
+        if h.active != me {
+            break;
+        }
+    }
+    Ok(Some((plan, end, h, scored)))
+}
+
+/// Information first (Hayden 2026-12-10): a move that draws or looks at cards (bot::sanity::info_move: Judy Hopps -
+/// Uncovering Clues' quest, a draw song, ...) goes to the front of the turn when the plan makes it anyway, then the
+/// turn's ink (so the ink choice sees what was found), then the rest in the plan's order (the overlay plans again
+/// after every real move, so from what the card finds). Each change is kept only if the turn ends no worse (outcome:
+/// lore, ink, board). Up to two information moves; advisor/advise.py does the same for the Python AI.
+fn info_first(
+    g: &Game,
+    bot: &str,
+    seed: u64,
+    pol: &mut SearchPolicy,
+    mut line: Line,
+    steps: usize,
+    exclude: &[String],
+) -> Result<Line, String> {
+    let me = g.active;
+    let mut fixed = 0usize;
+    let mut infos = 0;
+    loop {
+        if line.1 == "won" {
+            break;
+        }
+        let want = |a: &Action| if infos < 2 { lorcana::bot::sanity::info_move(g, a) } else { matches!(a, Action::Ink(_)) };
+        let Some(i) = (fixed..line.0.len()).find(|&i| want(&line.0[i])) else {
+            if infos < 2 {
+                infos = 2; // no (more) information moves: on to the ink
+                continue;
+            }
+            break;
+        };
+        if i > fixed {
+            let mut prefix: Vec<Action> = line.0[..fixed].to_vec();
+            prefix.push(line.0[i].clone());
+            prefix.extend(line.0[fixed..].iter().enumerate().filter(|(j, _)| fixed + j != i).map(|(_, a)| a.clone()));
+            match play_line(g, bot, seed, pol, &prefix, fixed + 1, steps, exclude)? {
+                Some(alt) if alt.1 == "won" || outcome(&alt.2, me) >= outcome(&line.2, me) => line = alt,
+                _ => {
+                    if infos >= 2 {
+                        break;
+                    }
+                    infos = 2;
+                    continue;
+                }
+            }
+        }
+        fixed += 1;
+        if infos >= 2 {
+            break; // the ink is placed
+        }
+        infos += 1;
+    }
+    Ok(line)
 }
 
 fn allowed(acts: Vec<Action>, exclude: &[String]) -> Vec<Action> {
@@ -69,41 +194,22 @@ fn answer(req: &Value) -> Result<Value, String> {
     let i = pol.choose_action(&g, me, &acts);
     let best = acts[i].clone();
     let how = if pol.last_how.is_empty() { "only" } else { pol.last_how };
-    let fmt_scores = |p: &SearchPolicy| -> Vec<Value> { p.last_scores.iter().map(|(a, m, n)| json!([a.fmt(), m, n])).collect() };
     // the move's own scores, or (after an ink drop or a forced move, which aren't searched) the first searched
     // decision of the plan, so the overlay can still show the options
     let mut scores = fmt_scores(&pol);
     let mut scored_step = 0usize;
 
     // the rest of the turn: keep asking the same search on a copy of the game
-    let mine = roster::build(bot, seed)?;
-    let theirs = roster::build("mooo", seed + 1)?;
-    let pols: [Box<dyn Policy>; 2] = if me == 0 { [mine, theirs] } else { [theirs, mine] };
-    let mut h = g.clone_with(pols);
-    let mut plan = vec![best.fmt()];
-    let mut end = "steps".to_string();
-    let mut a = best;
-    for k in 0..steps {
-        if a == Action::End {
-            end = "end".into();
-            break;
-        }
-        if h.do_action(&a).is_err() || h.ended {
-            end = "won".into();
-            break;
-        }
-        if h.active != me || k + 1 == steps {
-            break;
-        }
-        let acts = allowed(h.legal_actions(), &exclude);
-        let j = pol.choose_action(&h, me, &acts);
-        a = acts[j].clone();
-        plan.push(a.fmt());
-        if scores.is_empty() && pol.last_how == "search" {
-            scores = fmt_scores(&pol);
-            scored_step = plan.len() - 1;
+    let first = play_line(&g, bot, seed, &mut pol, &[best], 1, steps, &exclude)?.ok_or("the move isn't legal")?;
+    if scores.is_empty() {
+        // after an ink drop (not searched): the options of the plan's first searched decision
+        if let Some((k, sc)) = first.3.clone() {
+            scores = sc;
+            scored_step = k;
         }
     }
+    let line = info_first(&g, bot, seed, &mut pol, first, steps, &exclude)?;
+    let (plan, end) = (line.0.iter().map(|a| a.fmt()).collect::<Vec<_>>(), line.1);
     let best = plan[0].clone();
     Ok(json!({"best": best, "how": how, "scores": scores, "scored_step": scored_step, "plan": plan, "plan_end": end,
               "ms": t0.elapsed().as_millis() as u64}))

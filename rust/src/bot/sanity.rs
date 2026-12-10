@@ -305,3 +305,33 @@ pub fn challenge_first(g: &Game, p: u8, a: &Action, actions: &[Action]) -> Optio
     }
     best
 }
+
+// ---------------------------------------------------------------- information first (sanity.info_move)
+const INFO_WORDS: &[&str] = &["DRAW", "LOOK AT THE TOP", "REVEAL THE TOP"];
+const QUEST_WORDS: &[&str] = &["THIS CHARACTER QUESTS", "SHE QUESTS", "HE QUESTS"];
+
+/// sanity.info_text: card text with an unconditional draw / look / reveal for `kind` ("quest": when this
+/// character quests, "char": when you play this character, "action": an action or song's effect).
+pub fn info_text(text: &str, kind: &str) -> bool {
+    let up = text.to_uppercase();
+    up.split(" / ").any(|seg| {
+        if seg.contains(" IF ") || !INFO_WORDS.iter().any(|w| seg.contains(w)) {
+            return false;
+        }
+        kind == "action"
+            || (kind == "quest" && QUEST_WORDS.iter().any(|w| seg.contains(w)))
+            || (kind == "char" && seg.contains("WHEN YOU PLAY THIS CHARACTER"))
+    })
+}
+
+/// sanity.info_move: a move whose effect draws or looks at cards. The overlay's plan builder puts these first.
+pub fn info_move(g: &Game, a: &Action) -> bool {
+    match a {
+        Action::Quest(u) => info_text(g.c(*u).d.text, "quest"),
+        Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) => {
+            let d = &g.c(*u).d;
+            info_text(d.text, if d.is_char() { "char" } else { "action" })
+        }
+        _ => false,
+    }
+}
