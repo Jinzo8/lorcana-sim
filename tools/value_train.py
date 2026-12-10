@@ -262,6 +262,36 @@ def predict(model, data, idx, mean, std, vmap, bs=8192):
     return out
 
 
+def saved_logits(path, data, idx, bs=8192):
+    """Logits of a saved model file (e.g. the shipped one) on rows idx; zones it doesn't know are ignored."""
+    d = json.load(open(path))
+    assert d["dense_names"] == data.dense_names, "the saved model reads other dense features"
+    mz = d["zones"] if isinstance(d["zones"], list) else data.zones[:d["zones"]]
+    zmap = np.array([mz.index(z) if z in mz else -1 for z in data.zones], np.int64)
+    vid = {c: i + 1 for i, c in enumerate(d["vocab"])}
+    vmap = np.array([vid.get(c, 0) for c in data.vocab], np.int64)
+    C, W1 = np.array(d["C"], np.float32), np.array(d["W1"], np.float32)
+    H1, K, Z = W1.shape[1], C.shape[1], len(mz)
+    P = np.array(d["P"], np.float32).reshape(Z * K, H1)
+    W2, w3, wlin = np.array(d["W2"], np.float32), np.array(d["w3"], np.float32), np.array(d["wlin"], np.float32)
+    b1, b2 = np.array(d["b1"], np.float32), np.array(d["b2"], np.float32)
+    mean, std = np.array(d["mean"], np.float32), np.array(d["std"], np.float32)
+    std[std < 1e-6] = 1.0
+    out = np.empty(len(idx), np.float64)
+    for s0 in range(0, len(idx), bs):
+        b = idx[s0:s0 + bs]
+        x = (data.dense[b] - mean) / std
+        seg, zone, card = data.bag(b)
+        zone = zmap[zone]
+        k = zone >= 0
+        bag = np.zeros((len(b) * Z, K), np.float32)
+        np.add.at(bag, seg[k] * Z + zone[k], C[vmap[card[k]]])
+        h1 = np.tanh(x @ W1 + bag.reshape(len(b), Z * K) @ P + b1)
+        z = np.tanh(h1 @ W2 + b2) @ w3 + d["b3"] + x @ wlin
+        out[s0:s0 + bs] = d["calib"][0] * z + d["calib"][1]
+    return out
+
+
 def fit_platt(z, y):
     """Logistic calibration a*z + b (for the hand-written evaluation's baseline)."""
     a, b = 1.0, 0.0
@@ -295,6 +325,9 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--drop-zones", default="", help="card zones to leave out, comma-separated (e.g. my_deck)")
     ap.add_argument("--folder-weights", default="", help="weight of each folder's positions, comma-separated")
+    ap.add_argument("--val-folders", default="", help="stop early and fit the temperature on these folders' validation "
+                    "games only (0-based, comma-separated; default: the replays if any, else all)")
+    ap.add_argument("--compare", default="", help="also report this saved model on the test sets (e.g. the shipped one)")
     ap.add_argument("--max-rows", default="", help="training positions to use at most per folder, comma-separated (0 = all)")
     ap.add_argument("--checks", type=int, default=6, help="validation checks per epoch")
     ap.add_argument("--patience", type=int, default=6, help="stop after this many checks without a better val loss")
@@ -318,6 +351,8 @@ def main():
     va = np.where(data.split == 1)[0]
     has_h = data.human.any()
     va_main = va[data.human[va]] if has_h else va
+    if a.val_folders:
+        va_main = va[np.isin(data.src[va], [int(x) for x in a.val_folders.split(",")])]
     # vocabulary: cards in enough training positions
     _, _, card = data.bag(tr)
     cnt = np.bincount(card, minlength=len(data.vocab))
@@ -420,6 +455,8 @@ def main():
             "learned_logit (ai.learned)": sigmoid(data.base[idx, 1]),
             "human_value_net (results/baseline)": sigmoid(data.base[idx, 2]),
         }
+        if a.compare:
+            preds["compare: " + os.path.basename(a.compare)] = sigmoid(saved_logits(a.compare, data, idx))
         r = {}
         for pn, pp in preds.items():
             mm = metrics(pp, y)
