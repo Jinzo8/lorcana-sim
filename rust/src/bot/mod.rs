@@ -9,3 +9,6 @@ pub mod hardrules;
 pub mod human;
 pub mod mulligan;
 pub mod sanity;
+pub mod fundamentals;
+pub mod matchup;
+pub mod search;

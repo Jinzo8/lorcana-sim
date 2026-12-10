@@ -114,6 +114,8 @@ pub struct Game {
     pub aura_ids: Vec<u16>,
     pub ev_ids: Vec<u16>,
     pub reveal_colors: bool,
+    /// colours of each player's deck once revealed (lorcana/matchup.py)
+    pub public_colors: Option<[u8; 2]>,
 }
 
 impl Game {
@@ -175,6 +177,7 @@ impl Game {
             aura_ids: Vec::new(),
             ev_ids: Vec::new(),
             reveal_colors: false,
+            public_colors: None,
         };
         g.refresh_auras();
         g.first = match first {
@@ -212,6 +215,7 @@ impl Game {
             aura_ids: self.aura_ids.clone(),
             ev_ids: self.ev_ids.clone(),
             reveal_colors: self.reveal_colors,
+            public_colors: self.public_colors,
         }
     }
 
@@ -862,7 +866,9 @@ impl Game {
         for p in [self.first, Self::opp(self.first)] {
             self.draw(p, 7)?;
         }
-        // NOT PORTED: reveal_colors (lorcana/matchup.py)
+        if self.reveal_colors {
+            self.public_colors = Some(crate::bot::matchup::reveal(self));
+        }
         for p in [self.first, Self::opp(self.first)] {
             let hand = self.pl(p).hand.clone();
             let mut pol = self.policies[p as usize].take().unwrap();

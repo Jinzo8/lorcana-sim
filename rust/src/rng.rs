@@ -31,6 +31,31 @@ impl PyRandom {
         r
     }
 
+    /// `random.Random(s)` for a str seed (version 2: the int of s's UTF-8 bytes followed by their SHA-512).
+    pub fn from_str(s: &str) -> Self {
+        use sha2::{Digest, Sha512};
+        let mut b = s.as_bytes().to_vec();
+        b.extend_from_slice(&Sha512::digest(s.as_bytes()));
+        // big-endian int -> little-endian 32-bit words
+        let mut key: Vec<u32> = Vec::new();
+        let mut end = b.len();
+        while end > 0 {
+            let start = end.saturating_sub(4);
+            let mut w = 0u32;
+            for &x in &b[start..end] {
+                w = (w << 8) | x as u32;
+            }
+            key.push(w);
+            end = start;
+        }
+        while key.len() > 1 && *key.last().unwrap() == 0 {
+            key.pop();
+        }
+        let mut r = PyRandom { mt: [0; N], idx: N + 1 };
+        r.init_by_array(&key);
+        r
+    }
+
     fn init_genrand(&mut self, s: u32) {
         self.mt[0] = s;
         for i in 1..N {
