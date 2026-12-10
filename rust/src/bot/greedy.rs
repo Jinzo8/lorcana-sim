@@ -361,7 +361,7 @@ impl Greedy {
         }
     }
 
-    fn sim_copy(&self, g: &Game, p: u8) -> Game {
+    pub fn sim_copy(&self, g: &Game, p: u8) -> Game {
         g.clone_with(self.sim_pols(p, self.simulating_support))
     }
 

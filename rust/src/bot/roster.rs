@@ -58,6 +58,9 @@ pub fn starscreen_search() -> SearchConfig {
     SearchConfig { leaf: "starscreen".into(), margin: 0.0, ..default_search() }
 }
 
+/// Weight of the payoff-condition preference (bot/conditions.rs), in nats.
+pub const COND_W: f64 = 6.0;
+
 /// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
 /// may be given it; ZACH is MOOO with the search on.
 pub fn spec(name: &str) -> Option<BotSpec> {
@@ -73,6 +76,8 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     let mut cfg = bot_config(bot)?;
     // deck notes on, except for the -v4 bots, which stay the Python bots move for move
     cfg.notes = cfg.net != super::human::Net::V4;
+    // payoff conditions (bot/conditions.rs) on for the same bots
+    cfg.cond = if cfg.net != super::human::Net::V4 { COND_W } else { 0.0 };
     let name: &'static str = match lower.as_str() {
         "zach" => "zach",
         "starscreen" => "starscreen",
@@ -110,6 +115,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-notes": play without the deck notes (bot/notes.rs), which every roster bot applies by default
     let no_notes = name.contains("-notes");
     let name = &name.replace("-notes", "");
+    // "-cond": play without the payoff-condition preference (bot/conditions.rs)
+    let no_cond = name.contains("-cond");
+    let name = &name.replace("-cond", "");
     // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
     let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
@@ -128,6 +136,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
+    }
+    if no_cond {
+        s.cfg.cond = 0.0;
     }
     if no_notes {
         s.cfg.notes = false;

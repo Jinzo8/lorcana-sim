@@ -52,6 +52,9 @@ pub struct BotConfig {
     /// apply the deck notes (bot/notes.rs) when the bot's own deck matches one. Off here so bot_config stays the
     /// Python bots move for move; the roster (bot/roster.rs) turns it on for every bot ("-notes" turns it off).
     pub notes: bool,
+    /// meet a payoff's condition before spending it (bot/conditions.rs): nudge weight in nats, 0 = off. Off here so
+    /// bot_config stays the Python bots; the roster turns it on for every bot except -v4 ("-cond" turns it off).
+    pub cond: f64,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -105,6 +108,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         combo: 0.0,
         combo_gate: false,
         notes: false,
+        cond: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -290,6 +294,12 @@ impl HumanPolicy {
         if self.cfg.combo != 0.0 {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += combo_logit(g, p, a, self.cfg.combo, self.cfg.combo_gate);
+            }
+        }
+        if self.cfg.cond != 0.0 {
+            let f = super::conditions::logits(g, p, actions, self.cfg.cond);
+            for i in 0..lp.len() {
+                lp[i] += f[i];
             }
         }
         if let Some(n) = self.deck_note(g, p) {

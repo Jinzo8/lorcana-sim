@@ -10,6 +10,7 @@ pub mod human;
 pub mod mulligan;
 pub mod sanity;
 pub mod fundamentals;
+pub mod conditions;
 pub mod matchup;
 pub mod roster;
 pub mod search;
