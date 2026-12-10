@@ -1,6 +1,6 @@
-//! The turn planner (bot/plan.rs): the roster names, the fingerprint ignores what the player can't see, and planner
+//! The turn planner (bot/turnplan.rs): the roster names, the fingerprint ignores what the player can't see, and planner
 //! bots play whole games, alone and under the search.
-use lorcana::bot::plan::{fingerprint, PlanConfig};
+use lorcana::bot::turnplan::{fingerprint, TurnPlanConfig};
 use lorcana::bot::roster;
 use lorcana::bot::search::determinize;
 use lorcana::cards::deck;
@@ -10,26 +10,26 @@ use lorcana::rng::PyRandom;
 
 #[test]
 fn roster_names() {
-    let s = roster::resolve("mooo+plan").unwrap();
-    assert_eq!(s.plan, Some(PlanConfig::default()));
+    let s = roster::resolve("mooo+turnplan").unwrap();
+    assert_eq!(s.turnplan, Some(TurnPlanConfig::default()));
     assert!(s.search.is_none());
-    let s = roster::resolve("mooo+plan:beam=16,margin=0.05").unwrap();
-    let pc = s.plan.unwrap();
+    let s = roster::resolve("mooo+turnplan:beam=16,margin=0.05").unwrap();
+    let pc = s.turnplan.unwrap();
     assert_eq!((pc.beam, pc.margin), (16, 0.05));
-    let s = roster::resolve("cody+plan:beam=4+search:depth=2").unwrap();
-    assert_eq!(s.plan.unwrap().beam, 4);
+    let s = roster::resolve("cody+turnplan:beam=4+search:depth=2").unwrap();
+    assert_eq!(s.turnplan.unwrap().beam, 4);
     assert_eq!(s.search.unwrap().depth, 2);
-    let s = roster::resolve("mooo+search+plan").unwrap();
-    assert!(s.plan.is_some() && s.search.is_some());
-    assert!(roster::resolve("mooo+plan:nonsense=1").is_err());
+    let s = roster::resolve("mooo+search+turnplan").unwrap();
+    assert!(s.turnplan.is_some() && s.search.is_some());
+    assert!(roster::resolve("mooo+turnplan:nonsense=1").is_err());
     // default: on for plain bots, off for -v4, under the search, and with -plan
-    assert_eq!(roster::resolve("mooo").unwrap().plan, Some(PlanConfig::default()));
-    assert!(roster::resolve("zach-search").unwrap().plan.is_some());
-    assert!(roster::resolve("mooo-v4").unwrap().plan.is_none());
-    assert!(roster::resolve("mooo+search").unwrap().plan.is_none());
-    assert!(roster::resolve("zach").unwrap().plan.is_none());
-    assert!(roster::resolve("mooo-plan").unwrap().plan.is_none());
-    assert!(roster::resolve("cody-plan+search").unwrap().plan.is_none());
+    assert_eq!(roster::resolve("mooo").unwrap().turnplan, Some(TurnPlanConfig::default()));
+    assert!(roster::resolve("zach-search").unwrap().turnplan.is_some());
+    assert!(roster::resolve("mooo-v4").unwrap().turnplan.is_none());
+    assert!(roster::resolve("mooo+search").unwrap().turnplan.is_none());
+    assert!(roster::resolve("zach").unwrap().turnplan.is_none());
+    assert!(roster::resolve("mooo-turnplan").unwrap().turnplan.is_none());
+    assert!(roster::resolve("cody-turnplan+search").unwrap().turnplan.is_none());
 }
 
 #[test]
@@ -62,8 +62,8 @@ fn play(a: &str, b: &str, seed: u64) -> Option<u8> {
 #[test]
 fn planner_bots_finish_games() {
     for s in 0..4 {
-        play("mooo+plan", "cody", s);
-        play("matt", "cody+plan", s);
+        play("mooo+turnplan", "cody", s);
+        play("matt", "cody+turnplan", s);
     }
-    play("mooo+plan+search:sims=8,depth=1", "mooo", 9);
+    play("mooo+turnplan+search:sims=8,depth=1", "mooo", 9);
 }

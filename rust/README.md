@@ -72,7 +72,9 @@ rust/target/release/league --games 504 --seed 110000 --zach '{"depth":3}'       
 
 ## Turn planner (any bot)
 
-`src/bot/plan.rs` finds a good order for the rest of the turn. Like the search it is a layer: `PlanPolicy` wraps any
+(Not the plan-level search, `src/bot/plan.rs` / `+search:plan=...`, which picks goals for the next turns.)
+
+`src/bot/turnplan.rs` finds a good order for the rest of the turn. Like the search it is a layer: `TurnPlanPolicy` wraps any
 `Searchable` bot. At each move with a real choice (after the bot's own ink decision, the move filters and the hard
 rules) it beam-searches sequences of our own moves this turn on a redealt copy, scores every prefix by the position
 right after ending the turn there (`search::leaf_value`, the value model by default), and plays the first move of the
@@ -81,17 +83,39 @@ earlier than the bot would (`no_end`). About 5 ms a decision. Under the search, 
 instinct, which the rollouts then check.
 
 **On by default (2026-12-10)** for every bot that doesn't search, except the `-v4` bots; off under the search, where
-it added nothing. `mooo-plan` is MOOO without it.
+it added nothing. `mooo-turnplan` is MOOO without it.
 
 | Name | Plays |
 |---|---|
-| `mooo` | MOOO with the planner (`PlanConfig` defaults) |
-| `mooo-plan` | MOOO without the planner |
-| `mooo+plan:beam=16,margin=0.05` | with these `PlanConfig` fields changed (or JSON) |
-| `mooo+plan+search` | the planner, then the search on top |
+| `mooo` | MOOO with the planner (`TurnPlanConfig` defaults) |
+| `mooo-turnplan` | MOOO without the planner |
+| `mooo+turnplan:beam=16,margin=0.05` | with these `TurnPlanConfig` fields changed (or JSON) |
+| `mooo+turnplan+search` | the planner, then the search on top |
 
 Held-out results (seed 9001, 1,200 games against each of CODY, MATT, MOOO): MOOO 53.4% -> 61.4%, MATT 50.4% -> 60.3%,
-CODY 46.1% -> 59.8%, for 0.14 s a game instead of 0.03. See results/plan.
+CODY 46.1% -> 59.8%, for 0.14 s a game instead of 0.03. See results/turnplan.
+
+## Lore race and lethal calculator (any bot, opt-in)
+
+`src/bot/race.rs` answers three questions fast enough to ask on every move:
+
+- `race::clock(g, p)`: each side's lore after its next questing turn with what is in play (played out on a copy),
+  its lore per turn after that, the turns it needs to reach 20, and who gets there first counting the turn order
+  (`Race::margin`, in half-turns). A feature for any model; at the start of a turn a margin of +1 won 63% of
+  bot games and -1 won 43%.
+- `race::find_lethal(g, p, cfg)`: a bounded search (400 positions, 4 moves before questing out, 0.5 ms a move on
+  average) for a line that wins this turn with any moves: songs, actions, "when played" lore, shifting onto a dry
+  character, abilities, moves, one ink, then questing with everything. A line is trusted only if it also wins on
+  two copies with our deck reshuffled and the opponent's hand redealt. It finds every win the quest-only hard
+  rule finds (tests/race.rs).
+- `race::leaf_override(h, p)`: a search leaf where the player about to move quests to 20 with the board alone is
+  scored 1 / 0 instead of the value model's guess.
+
+Switches: bot names ending `-race` (or `-lethal`) use the lethal finder before the hard rules; with `+search`
+they also set `SearchConfig::race` (root lethal + leaf override), which `mooo+search:race=true` sets alone.
+`-race@W` adds the race nudge (`race::race_bonus`, quest harder when ahead, hit questers when behind) at weight W.
+`race_probe` prints how often the finder beats the quest-only rule and how well the clock predicts the winner.
+Results (results/race/README.md): no measurable win-rate change. Plain bots: finder +0.0, nudge -0.3 to -2.9 points; search with `race=true` 66.5% vs 66.5% over 576 paired games. Off by default.
 
 ## Use
 

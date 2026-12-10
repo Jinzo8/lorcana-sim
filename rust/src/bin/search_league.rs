@@ -15,7 +15,7 @@ use std::time::Instant;
 
 use lorcana::bot::human::HumanPolicy;
 use lorcana::bot::roster;
-use lorcana::bot::plan::PlanPolicy;
+use lorcana::bot::turnplan::TurnPlanPolicy;
 use lorcana::bot::search::{SearchPolicy, SearchStats};
 use lorcana::cards::deck;
 use lorcana::policy::Policy;
@@ -60,7 +60,7 @@ impl Policy for Shared {
 }
 
 /// The planner alone: its plans count as searched decisions, its changed moves as overruled.
-struct SharedPlan(Arc<Mutex<SearchStats>>, PlanPolicy);
+struct SharedPlan(Arc<Mutex<SearchStats>>, TurnPlanPolicy);
 impl Policy for SharedPlan {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[lorcana::Uid]) -> Vec<lorcana::Uid> {
         self.1.mulligan(g, p, hand)
@@ -68,7 +68,7 @@ impl Policy for SharedPlan {
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[lorcana::Action]) -> usize {
         let i = self.1.choose_action(g, p, actions);
         let st = &self.1.stats;
-        *self.0.lock().unwrap() = SearchStats { decisions: st.decisions, searched: st.plans, changed: st.changed, rollouts: st.nodes };
+        *self.0.lock().unwrap() = SearchStats { decisions: st.decisions, searched: st.plans, changed: st.changed, rollouts: st.nodes, ..Default::default() };
         i
     }
     fn choose(
@@ -129,14 +129,14 @@ fn main() {
                 let (da, db) = &pairs[block as usize % pairs.len()];
                 let stats = Arc::new(Mutex::new(SearchStats::default()));
                 let my_seed = s * 13 + 1 + me_seat as u64;
-                let me: Box<dyn Policy> = match (&spec.search, &spec.plan) {
+                let me: Box<dyn Policy> = match (&spec.search, &spec.turnplan) {
                     (Some(c), _) => {
                         let bot = roster::make_bot(&spec, my_seed);
                         Box::new(Shared(stats.clone(), SearchPolicy::wrap(bot, c.clone(), my_seed)))
                     }
                     (None, Some(pc)) => {
                         let bot = Box::new(HumanPolicy::new(spec.cfg.clone(), my_seed));
-                        Box::new(SharedPlan(stats.clone(), PlanPolicy::wrap(bot, pc.clone(), my_seed)))
+                        Box::new(SharedPlan(stats.clone(), TurnPlanPolicy::wrap(bot, pc.clone(), my_seed)))
                     }
                     (None, None) => roster::build_spec(&spec, my_seed),
                 };
@@ -173,9 +173,9 @@ fn main() {
         w.join().unwrap();
     }
     println!(
-        "player={player} search={} plan={} games/opp={games} seed={seed0} ({:.0}s)",
+        "player={player} search={} turnplan={} games/opp={games} seed={seed0} ({:.0}s)",
         spec.search.as_ref().map_or("off".to_string(), |c| serde_json::to_string(c).unwrap()),
-        spec.plan.as_ref().map_or("off".to_string(), |c| serde_json::to_string(c).unwrap()),
+        spec.turnplan.as_ref().map_or("off".to_string(), |c| serde_json::to_string(c).unwrap()),
         t0.elapsed().as_secs_f64()
     );
     for (opp, e) in results.lock().unwrap().iter() {
