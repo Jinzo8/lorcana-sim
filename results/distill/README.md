@@ -3,8 +3,9 @@
 AlphaZero-style policy distillation, one round: MOOO+search played 3,146 games, every move its search chose
 became a training target, and the v5 human move model was retrained so that MOOO's own move scores, **without
 searching**, pick the move the search would pick. The new model is `rust/data/policy_d1.json`; bots on it are named
-`-d1` (`mooo-d1`, `matt-d1`, `cody-d1`). The existing names (`cody`, `matt`, `mooo`, `zach`, the `-v4` and `-v5`
-bots) are unchanged.
+`-d1` (`mooo-d1`, `matt-d1`, `cody-d1`). **Since 2026-12-10 (Hayden's call) the plain names `cody`, `matt`, `mooo` play on d1**, and so do ZACH and every
+`+search` bot (their instincts and the MOOO rollouts). The v5 bots stay as `cody-v5`, `matt-v5`, `mooo-v5`; the
+Python-identical bots stay `-v4`.
 
 ## Result: fresh seeds, no search, 4,000 games per opponent (`league-fresh-seed2001.txt`)
 
@@ -26,7 +27,7 @@ ranking changes fewer of its moves. For scale, v5 over v4 was about +1 point, an
 ## With the search on (a small check, `search-check-seed2001.txt`)
 96 games per opponent, same seeds: mooo+search 69.8 / 65.6 / 64.6% (mean 66.7%), **mooo-d1+search 76.0 / 69.8 /
 68.8% (mean 71.5%)** against CODY / MATT / MOOO. +4.8 points but only 288 games each (about ±5.4), so a hint, not
-proof, that the better instincts also make a better search. The default search bots (`+search`, ZACH) are unchanged.
+proof, that the better instincts also make a better search. Since d1 became the default, `mooo+search` and ZACH use it.
 
 ## How it works
 - **Recording** (`bot/search.rs`, `SearchPolicy.rec`): at every decision the search actually searched, it records

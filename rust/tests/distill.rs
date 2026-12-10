@@ -1,5 +1,5 @@
 //! The distillation records (learn::distill) hold exactly what the policy model sees: rescoring a record's stored
-//! inputs with v5 gives back the bot's model part (its scores minus the stored offsets), up to the softmax's
+//! inputs with v5 (the bot here is mooo-v5) gives back the bot's model part (its scores minus the stored offsets), up to the softmax's
 //! constant, so training on the records with the offsets trains the very scores the bot plays on.
 use std::sync::{Arc, Mutex};
 
@@ -32,7 +32,7 @@ impl Policy for Rc {
 fn records_rescore_to_the_bots_model_part() {
     let cfg = SearchConfig { sims: 6, depth: 1, cands: 3, ..SearchConfig::default() };
     let recs: Arc<Mutex<Vec<Rec>>> = Default::default();
-    let mut sp = SearchPolicy::wrap(Box::new(HumanPolicy::new(bot_config("mooo").unwrap(), 5)), cfg, 5);
+    let mut sp = SearchPolicy::wrap(Box::new(HumanPolicy::new(bot_config("mooo-v5").unwrap(), 5)), cfg, 5);
     sp.rec = Some(vec![]);
     let me: Box<dyn Policy> = Box::new(Rc(recs.clone(), sp));
     let them: Box<dyn Policy> = Box::new(HumanPolicy::new(bot_config("cody").unwrap(), 6));

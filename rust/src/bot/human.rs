@@ -58,7 +58,9 @@ pub struct BotConfig {
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
 ///
-/// - `cody`, `matt`, `mooo`: the bots on the v5 human move model (the default since 2026-12-10; `-v5` names the same);
+/// - `cody`, `matt`, `mooo`: the bots on the d1 model (v5 distilled from MOOO+search, Hayden's default since
+///   2026-12-10, results/distill; `-d1` names the same);
+/// - `cody-v5`, `matt-v5`, `mooo-v5`: the bots on the v5 human move model (the default before d1);
 /// - `cody-v4`, `matt-v4`, `mooo-v4`: the bots as in Python, on the v4 model, move for move the same as the Python
 ///   bots (lorcana/bots.py); the parity check (rust/parity/py_bots.py vs bottrace) uses these;
 /// - `-v5fast`: v5 without the gain inputs;
@@ -89,7 +91,7 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         return Some(c);
     }
     let mut c = bot_config_v4(&lower)?;
-    c.net = Net::V5;
+    c.net = Net::D1;
     Some(c)
 }
 
