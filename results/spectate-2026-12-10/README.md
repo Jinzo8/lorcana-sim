@@ -124,3 +124,26 @@ value (cards drawn, lore) beats keeping the character back. This is the same kin
 - `turns.jsonl`: one line per spectated turn: `human` moves, `bot` plan (mooo+search), `hand` given, `complete`.
 - `tools/spectate_vs_bot.py`: rebuilds this from `data/human/` (run `tools/human_games.py` on the logs first).
 - `rust/src/bin/advise.rs`: answers now include `ids` (card id per uid), so a plan can be read without rebuilding the game.
+
+## Second batch (later on 10 Dec) and the ink-search test
+
+**12 more spectated games** (30 in total). There were 115 more turns, 99 of them complete. The new decks include
+Emerald/Steel (4 seats, 2-2) and more Amber/Sapphire (3-1). No Merlin's Shop appeared in this batch, so gap 2 got no new data.
+`turns.jsonl` now holds all 281 turns.
+
+| All 252 complete turns | human | bot |
+| --- | --- | --- |
+| quests | 211 | 259 |
+| challenges | 175 | 145 |
+| activated abilities | 41 | 25 |
+| turns with 2+ challenges on one target | 16 | 4 of those 16 (plus 3 elsewhere) |
+
+- **Focus fire is the clearest gap.** The new batch added 10 human turns of it, and the bot's line matched 3.
+  Examples: 01a261bb turn 4 (two attackers kill a 4-25 the bot left alone and quested past), 01a261cc turn 8 (Tod twice
+  into a Detective), 01a261c7 turn 15.
+- **Inking (whole day):** with 5+ ink and 3 or fewer cards, humans inked in 48 of 129 turns. At 7 to 10 ink they still
+  inked in 42 of 100.
+- **Ink search, measured:** PR 173's `ink_search` was ported onto main in a scratch build and run as
+  `mooo+search:ink_search=true` against `mooo+search` (same build, 12 ladder blocks against cody, matt and mooo, 120
+  paired games). The result was 66.7% vs 68.3%, **-1.7 ± 4.1 points**. It changed play in 45 games but flipped only 4
+  results. Inking more does not decide bot-vs-bot games. The port was not committed.
