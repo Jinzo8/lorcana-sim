@@ -65,8 +65,8 @@ pub struct SearchConfig {
     pub sure: f64,
     /// keep the bot's own move unless another candidate's score beats it by at least this much (chance to win)
     pub margin: f64,
-    /// leaf score: "eval" (win_prob of ai.evaluate), "learned" (the learned win model, learned.win_logit) or "value"
-    /// (the value model, src/value: judged only from what the searching player can see)
+    /// leaf score: "value" (default: the value model, src/value, judged only from what the searching player can
+    /// see), "eval" (win_prob of ai.evaluate) or "learned" (the learned win model, learned.win_logit)
     pub leaf: String,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
@@ -87,7 +87,7 @@ impl Default for SearchConfig {
             infer: false,
             roll_gain: None,
             margin: 0.0,
-            leaf: "eval".into(),
+            leaf: "value".into(),
             hide: true,
         }
     }
