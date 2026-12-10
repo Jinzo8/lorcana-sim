@@ -1,0 +1,29 @@
+STARSCREEN  starscreen+search:sims=96,cands=6,depth=3,leaf_fund=0.15 amber-steel-worlds       value 0 policy true
+MATT        matt+search:sims=12,cands=3,depth=1 amethyst-steel-ccq       value 0 policy true
+ZACH        zach+search:leaf=value,sims=36,cands=6,depth=3 princess-aggro-worlds    value 0 policy true
+CODY        cody+search:algo=mcts,iters=30,cands=3,depth=1 emerald-amethyst-red     value 0 policy true
+KRISTON     kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15 amethyst-ruby-glasgow    value 0 policy true
+MOOO        mooo+search:algo=mcts,iters=100,cands=6,depth=3 detectives-worlds        value 0 policy true
+seeds: 1 STARSCREEN, 2 MATT, 3 ZACH, 4 CODY, 5 KRISTON, 6 MOOO
+[16s] W1 3v6: (3) ZACH 2-0 MOOO (6) -> ZACH   games: ZACH (ZACH first, 13 turns); ZACH (MOOO first, 16 turns)
+[56s] W1 4v5: (4) CODY 2-0 KRISTON (5) -> CODY   games: CODY (CODY first, 23 turns); CODY (KRISTON first, 24 turns)
+[68s] W semi 2: (2) MATT 2-1 ZACH (3) -> MATT   games: MATT (MATT first, 21 turns); ZACH (ZACH first, 17 turns); MATT (MATT first, 19 turns)
+[79s] W semi 1: (1) STARSCREEN 2-1 CODY (4) -> STARSCREEN   games: CODY (CODY first, 21 turns); STARSCREEN (STARSCREEN first, 11 turns); STARSCREEN (CODY first, 14 turns)
+[93s] L1 a: (4) CODY 2-0 MOOO (6) -> CODY   games: CODY (MOOO first, 26 turns); CODY (MOOO first, 22 turns)
+[103s] W final: (1) STARSCREEN 2-0 MATT (2) -> STARSCREEN   games: STARSCREEN (MATT first, 14 turns); STARSCREEN (MATT first, 14 turns)
+[104s] L1 b: (3) ZACH 2-0 KRISTON (5) -> ZACH   games: ZACH (ZACH first, 11 turns); ZACH (KRISTON first, 12 turns)
+[107s] L2: (3) ZACH 2-0 CODY (4) -> ZACH   games: ZACH (CODY first, 12 turns); ZACH (CODY first, 14 turns)
+[126s] L final: (2) MATT 0-2 ZACH (3) -> ZACH   games: ZACH (ZACH first, 13 turns); ZACH (MATT first, 20 turns)
+[295s] Grand final: (1) STARSCREEN 2-1 ZACH (3) -> STARSCREEN   games: STARSCREEN (STARSCREEN first, 9 turns); ZACH (ZACH first, 11 turns); STARSCREEN (STARSCREEN first, 9 turns)
+
+10 matches in 295.3s
+
+1   STARSCREEN
+2   ZACH
+3   MATT
+4   CODY
+5-6 MOOO, KRISTON
+
+real	4m55.284s
+user	5m58.289s
+sys	0m0.020s

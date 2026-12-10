@@ -1,0 +1,8 @@
+player=mooo+search plan=off games/opp=240 seed=9001 (1588s)
+  vs cody : 169-71-0  win 70.4% +- 5.8  (7.81 s/game, 26 searched moves/game, 298 ms/search, overruled 9%)
+  vs matt : 172-68-0  win 71.7% +- 5.7  (8.67 s/game, 27 searched moves/game, 326 ms/search, overruled 10%)
+  vs mooo : 155-85-0  win 64.6% +- 6.1  (8.81 s/game, 27 searched moves/game, 325 ms/search, overruled 10%)
+player=mooo+plan+search  games/opp=240 seed=9001 (1610s)
+  vs cody : 166-74-0  win 69.2% +- 5.8  (8.31 s/game, 27 searched moves/game, 310 ms/search, overruled 8%)
+  vs matt : 166-74-0  win 69.2% +- 5.8  (9.30 s/game, 26 searched moves/game, 355 ms/search, overruled 9%)
+  vs mooo : 149-91-0  win 62.1% +- 6.1  (7.98 s/game, 26 searched moves/game, 306 ms/search, overruled 9%)
