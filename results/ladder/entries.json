@@ -5,6 +5,12 @@
     "added": "2026-12-10",
     "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
   },
+  "cody-2": {
+    "bot": "cody",
+    "commit": "4765677",
+    "added": "2026-12-10",
+    "note": "the default cody and matt since PR 189: one-turn search, fundamentals, mulligan fixes"
+  },
   "cody-deep": {
     "bot": "cody",
     "commit": "local merge",
@@ -22,6 +28,12 @@
     "commit": "7b43da2",
     "added": "2026-12-10",
     "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
+  },
+  "matt-2": {
+    "bot": "matt",
+    "commit": "4765677",
+    "added": "2026-12-10",
+    "note": "the default cody and matt since PR 189: one-turn search, fundamentals, mulligan fixes"
   },
   "matt-deep": {
     "bot": "matt",
