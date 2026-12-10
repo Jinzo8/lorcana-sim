@@ -2,7 +2,7 @@
 //! deck matches a note's signature cards, whatever the deck is called. The search bots get them through the bot
 //! they wrap (move ranking, inking, effect choices); the rollout bots don't use them.
 //!
-//! Rule types ("vs": "any", "fast" or "slow", from the opponent's shown colours, lorcana/matchup.py profile share >= 0.5):
+//! Rule types ("vs": "any", "fast", "slow" or "not_slow", from the opponent's shown colours, lorcana/matchup.py profile share >= 0.5):
 //!   no_ink  {cards}                          keep these cards out of the inkwell while there is another card to ink
 //!   bias    {kind, logit}                    add logit to every move of this kind ("challenge", "quest", "play", ...)
 //!   combo   {first, then, from_turn, min_kill, logit}
@@ -85,15 +85,13 @@ pub fn for_player(g: &Game, p: u8) -> Option<&'static DeckNote> {
 fn applies(g: &Game, p: u8, vs: &str) -> bool {
     match vs {
         "any" => true,
-        "fast" | "slow" => match opp_colors(g, p).and_then(profile) {
-            Some(pr) => {
-                if vs == "fast" {
-                    pr.fast >= 0.5
-                } else {
-                    pr.slow >= 0.5
-                }
-            }
-            None => false,
+        "fast" | "slow" | "not_slow" => match opp_colors(g, p).and_then(profile) {
+            Some(pr) => match vs {
+                "fast" => pr.fast >= 0.5,
+                "slow" => pr.slow >= 0.5,
+                _ => pr.slow < 0.5,
+            },
+            None => vs == "not_slow",
         },
         _ => false,
     }
