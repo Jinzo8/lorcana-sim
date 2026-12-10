@@ -63,7 +63,8 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         _ => return None,
     };
     let mut cfg = bot_config(bot)?;
-    cfg.notes = true;
+    // deck notes on, except for the -v4 bots, which stay the Python bots move for move
+    cfg.notes = cfg.net != super::human::Net::V4;
     let name: &'static str = match lower.as_str() {
         "zach" => "zach",
         _ => cfg.name,

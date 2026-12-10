@@ -27,4 +27,5 @@ fn notes_switch() {
     let z = resolve("zach-notes").unwrap();
     assert!(!z.cfg.notes && z.search.is_some());
     assert!(lorcana::bot::human::bot_config("mooo").map_or(false, |c| !c.notes));
+    assert!(!resolve("mooo-v4").unwrap().cfg.notes);
 }

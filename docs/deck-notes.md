@@ -7,8 +7,8 @@ cards, not deck names, so a list with a few swaps still gets the notes. The sear
 bot they wrap (move ranking, inking, effect choices); the rollouts inside the search don't use them.
 
 - Turn off for one bot with `-notes` in its name: `mooo-notes`, `zach-notes`, `mooo-notes+search`.
-- `bot_config` on its own (the Python parity tools such as `bottrace`) keeps notes off, so the bots stay move for
-  move with Python there.
+- The `-v4` bots (`mooo-v4`, ...) and `bot_config` on its own (the parity tools such as `bottrace`) keep notes off,
+  so they stay move for move with the Python bots.
 - Code: `rust/src/bot/notes.rs`. Tests: `rust/tests/notes.rs`.
 
 ## Rule types
