@@ -5,14 +5,15 @@ one game with a readable move log; `LORCANA_SEARCH_LOG=1` also prints each searc
 scores). Every replay matched the original game's final lore exactly.
 
 ## Rules engine: nothing found
-Checked every move in the 77 logs for plays costing more than the ink left (91: all discounts, i.e. Shift, Grandmother
-Willow, Akood et Emuti, Underdog, Olaf, Pudge, Lilo), challenges on ready characters (22: locations, or Shere Khan
-Khan Industries CEO's "can challenge ready characters"), challenges by just-played characters (19: Rush from Sven or
-Demona Imperious Spellcaster), and characters left on the board with no willpower (0).
+Checked every move in the 77 logs for plays costing more than the printed ink left (136; every one checked traced to
+a discount: Shift, Grandmother Willow, Akood et Emuti, Underdog, Olaf, Pudge, an item), challenges on ready
+characters (26: locations, or Shere Khan Khan Industries CEO's "can challenge ready characters"), challenges by
+just-played characters (22: Rush from Sven, Demona Imperious Spellcaster or Mulan Martial Arts Master), and
+characters left on the board with no willpower (0).
 
 ## Losing challenges: rare
 Challenges where the attacker dies and the target lives (counting Challenger, Resist, Reckless, Dale's Spike Suit):
-16 of 534. 4 of them are ZACH-M1 ganging up three characters on a Bodyguard Lionheart (4/7) at 1-16 lore down, which
+22 of 694. 4 of them are ZACH-M1 ganging up three characters on a Bodyguard Lionheart (4/7) at 1-16 lore down, which
 is a real plan. The rest are scattered across bots, one or two each.
 
 ## STARSCREEN-F1's missing quests
