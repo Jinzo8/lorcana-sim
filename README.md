@@ -250,6 +250,17 @@ many options may be taken. The old string kind is still passed, so existing bots
 choice or an answer outside the options into an error; `python tools/decision_fuzz.py --games 10000` plays
 random two-colour decks from the whole card pool in that mode.
 
+## Card scenario tests and drafting help
+
+`lorcana/scenario.py` sets up a board in a few lines and answers each choice by its typed kind:
+`Scenario(p0_hand=["9-0"], p1_play=["9-13"]).answer("name_card", "Mickey Mouse").activate("9-0")`, then check
+`.zone`, `.lore`, `.hand`, `.damage`. Cards whose text is only simple effects (draw, lore, damage, banish, exert,
+bounce) get a generated test each (`tests/test_scenarios_generated.py`). For the long tail,
+`python tools/draft_ir.py --dry-run` shows the prompt for each line the parser can't read (nearest parsed lines and
+their effects); without `--dry-run` it asks Claude (`claude-opus-5-5`, needs `pip install anthropic` and
+`ant auth login` or `ANTHROPIC_API_KEY`) for a rewrite in the parser's dialect, checks that it parses and writes it
+to a review file. Nothing is applied automatically: an accepted line needs an override and a scenario test.
+
 ## Known gaps
 
 Triggered abilities wait in a bag (`generic.bag_scope`, CR 6.2.3 / 1.8): the triggers one event raises are
@@ -257,8 +268,9 @@ resolved after it, the active player's first, in the order the player chooses (D
 is the order the engine raised them in), and triggers raised meanwhile join the bag. Two gaps remain: hand-written
 cards in `abilities.py` fire their triggers outside the bag, and the Rust port still resolves triggers at once.
 Every Core card has each ability line parsed or hand-coded, but that is not
-the same as understood: of 997 Core cards with ability text, the parser alone reads 539, 554 run only structured
-effects a bot can inspect (the rest use opaque Python handlers), and 123 are named in a test. See
+the same as understood: of 997 Core cards with ability text, the parser alone reads 557, 570 run only structured
+effects a bot can inspect (the rest use opaque Python handlers), and 139 are named in a test or pass a generated
+scenario test. See
 `docs/card-coverage.md` (`python tools/card_coverage.py`; `tests/test_coverage.py` fails if a card loses a level).
 
 ## Learned mulligan (default for the look-ahead AI)

@@ -76,6 +76,12 @@ def ability_flags(a):
 
 
 @functools.lru_cache(maxsize=1)
+def generated_ids():
+    """Cards covered by a passing generated scenario test (tests/test_scenarios_generated.py)."""
+    from .scenario import template_cases, run_template
+    return {d for d, ev, ts in template_cases() if run_template(d, ev, ts)}
+
+
 def tested_ids():
     """Card ids named in a string literal anywhere in tests/."""
     ids = set()
@@ -86,6 +92,7 @@ def tested_ids():
                 with open(os.path.join(root, f), encoding="utf-8") as fh:
                     ids.update(pat.findall(fh.read()))
     from .cards import canon
+    ids.update(generated_ids())
     out = set()
     for x in ids:
         try:
