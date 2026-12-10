@@ -16,5 +16,6 @@ pub mod search;
 pub mod mcts;
 pub mod principles;
 pub mod leviathan;
+pub mod plan;
 pub mod notes;
 pub mod race;

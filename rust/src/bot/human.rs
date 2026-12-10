@@ -67,6 +67,10 @@ pub struct BotConfig {
     /// Emerald/Ruby: early board (cheap characters on our first 5 turns, challenges on exerted questers then):
     /// logit weight, 0 = off. Bot names ending "-erx" / "-erb".
     pub er_block: f64,
+    /// plan-level search (bot/plan.rs): the goal this bot follows, nudging its moves by `goal_w` x the goal's
+    /// logits; Goal::None = off. Set by the search on its own side of the rollouts.
+    pub goal: super::plan::Goal,
+    pub goal_w: f64,
     /// gate the combo plan: only from own turn 5, and only against fast colours (matchup profile fast >= 0.5) or
     /// when the sweep would banish 3+ characters; pieces are protected from ink and discard only against fast colours
     pub combo_gate: bool,
@@ -140,6 +144,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         er_plan: 0.0,
         er_dig: 0.0,
         er_block: 0.0,
+        goal: super::plan::Goal::None,
+        goal_w: 0.0,
         combo_gate: false,
         notes: false,
         race: 0.0,
@@ -366,6 +372,12 @@ impl HumanPolicy {
         if self.cfg.er_dig != 0.0 || self.cfg.er_block != 0.0 {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += er_extra_logit(g, p, a, self.cfg.er_dig, self.cfg.er_block);
+            }
+        }
+        if self.cfg.goal != super::plan::Goal::None && self.cfg.goal_w != 0.0 {
+            let v = super::plan::logits(g, p, actions, self.cfg.goal, self.cfg.goal_w);
+            for i in 0..lp.len() {
+                lp[i] += v[i];
             }
         }
         if self.cfg.principles != 0.0 && !self.gr.simulating {
