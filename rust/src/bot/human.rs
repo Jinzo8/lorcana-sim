@@ -30,6 +30,9 @@ pub struct BotConfig {
     /// Circle of Life combo plan (Malicious, Mean, and Scary then To Wither a Flower the same turn): logit weight,
     /// 0 = off. Also keeps both cards out of the inkwell and the discard. Rust only (bot "mooo-mmsw").
     pub combo: f64,
+    /// gate the combo plan: only from own turn 5, and only against fast colours (matchup profile fast >= 0.5) or
+    /// when the sweep would banish 3+ characters; pieces are protected from ink and discard only against fast colours
+    pub combo_gate: bool,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search)
@@ -46,11 +49,13 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         mull_style: Some(style),
         fund,
         combo: 0.0,
+        combo_gate: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
         "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0)),
         "mooo-mmsw" => Some(BotConfig { name: "mooo-mmsw", combo: 4.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        "mooo-mmsw2" => Some(BotConfig { name: "mooo-mmsw2", combo: 4.0, combo_gate: true, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         _ => None,
     }
@@ -129,7 +134,7 @@ impl HumanPolicy {
         } else if keep.len() < inks.len() {
             inks = keep;
         }
-        if self.cfg.combo != 0.0 {
+        if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) {
             let other: Vec<Action> = inks.iter().filter(|a| !is_piece(g, nets::act_card(a).unwrap())).cloned().collect();
             if !other.is_empty() {
                 inks = other;
@@ -196,7 +201,7 @@ impl HumanPolicy {
         }
         if self.cfg.combo != 0.0 {
             for (i, a) in actions.iter().enumerate() {
-                lp[i] += combo_logit(g, p, a, self.cfg.combo);
+                lp[i] += combo_logit(g, p, a, self.cfg.combo, self.cfg.combo_gate);
             }
         }
         (lp, top)
@@ -329,7 +334,7 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
-        if self.cfg.combo != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
+        if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) && kind.starts_with("discard") && kind != "discard_from_opponent" {
             // keep the combo pieces: pick among the other cards when there are any
             let keep: Vec<usize> = (0..options.len())
                 .filter(|&j| !matches!(options[j], Choice::Card(u) if g.c(u).owner == p && is_piece(g, u)))
@@ -362,7 +367,22 @@ fn combo_targets(g: &Game, p: u8) -> (usize, usize) {
 /// The combo plan's nudge for one move. Malicious when To Wither a Flower is in hand and can still be cast this turn
 /// (ink left, or a ready singer of cost 4+ not used for Malicious) and it would banish 2+ characters: +w; Malicious
 /// without that: -w/2 (hold it). To Wither a Flower on 2+ damaged characters: +w; on none: -w/2.
-fn combo_logit(g: &Game, p: u8, a: &Action, w: f64) -> f64 {
+/// The opponent's shown colours look like an aggro deck (lorcana/matchup.py profile: fast share >= 0.5).
+fn vs_fast(g: &Game, p: u8) -> bool {
+    super::matchup::opp_colors(g, p).and_then(super::matchup::profile).map_or(false, |pr| pr.fast >= 0.5)
+}
+
+fn combo_logit(g: &Game, p: u8, a: &Action, w: f64, gate: bool) -> f64 {
+    if gate {
+        if g.pl(p).turns_taken < 5 {
+            return 0.0;
+        }
+        let fast = vs_fast(g, p);
+        let (kill, _) = combo_targets(g, p);
+        if !fast && kill < 3 && !matches!(a, Action::Play(u) | Action::Sing(u, _) if g.c(*u).d.id == WITHER) {
+            return 0.0;
+        }
+    }
     let (song, singers): (Uid, &[Uid]) = match a {
         Action::Play(u) => (*u, &[]),
         Action::Sing(u, s) => (*u, s.as_slice()),
