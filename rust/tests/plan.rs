@@ -22,7 +22,14 @@ fn roster_names() {
     let s = roster::resolve("mooo+search+plan").unwrap();
     assert!(s.plan.is_some() && s.search.is_some());
     assert!(roster::resolve("mooo+plan:nonsense=1").is_err());
-    assert!(roster::resolve("mooo").unwrap().plan.is_none());
+    // default: on for plain bots, off for -v4, under the search, and with -plan
+    assert_eq!(roster::resolve("mooo").unwrap().plan, Some(PlanConfig::default()));
+    assert!(roster::resolve("zach-search").unwrap().plan.is_some());
+    assert!(roster::resolve("mooo-v4").unwrap().plan.is_none());
+    assert!(roster::resolve("mooo+search").unwrap().plan.is_none());
+    assert!(roster::resolve("zach").unwrap().plan.is_none());
+    assert!(roster::resolve("mooo-plan").unwrap().plan.is_none());
+    assert!(roster::resolve("cody-plan+search").unwrap().plan.is_none());
 }
 
 #[test]

@@ -80,9 +80,13 @@ best line, unless it beats the bot's own first move by less than `margin` (0.03 
 earlier than the bot would (`no_end`). About 5 ms a decision. Under the search, the planned move becomes the bot's top
 instinct, which the rollouts then check.
 
+**On by default (2026-12-10)** for every bot that doesn't search, except the `-v4` bots; off under the search, where
+it added nothing. `mooo-plan` is MOOO without it.
+
 | Name | Plays |
 |---|---|
-| `mooo+plan` | MOOO with the planner (`PlanConfig` defaults) |
+| `mooo` | MOOO with the planner (`PlanConfig` defaults) |
+| `mooo-plan` | MOOO without the planner |
 | `mooo+plan:beam=16,margin=0.05` | with these `PlanConfig` fields changed (or JSON) |
 | `mooo+plan+search` | the planner, then the search on top |
 

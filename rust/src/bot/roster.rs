@@ -6,6 +6,9 @@
 //!   "mooo+search:depth=3,sims=48"          search on, with these settings changed (any SearchConfig field)
 //!   "mooo+search:{\"depth\":3}"            the same, as JSON
 //!   "zach-search"                          search off (ZACH without search is MOOO)
+//!   "mooo-plan"                            without the turn planner (bot/plan.rs), which every bot without search
+//!                                          uses by default (not the -v4 bots); "mooo+plan:beam=16" changes its
+//!                                          settings, "mooo+plan+search" keeps it on under the search
 //!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
 //!                                          default when its own deck matches one (bot_config alone keeps them off)
 //! A bot whose `allow_search` is false refuses "+search" (and plays without search even if it had a default).
@@ -29,7 +32,8 @@ pub struct BotSpec {
     pub allow_search: bool,
     /// its search settings (None: plays without search unless the name says "+search")
     pub search: Option<SearchConfig>,
-    /// the turn planner's settings (bot/plan.rs; None: off unless the name says "+plan")
+    /// the turn planner's settings (bot/plan.rs). On by default for the plain bots; "-plan" turns it off, "+plan"
+    /// turns it on (also under the search, where it is off by default)
     pub plan: Option<PlanConfig>,
 }
 
@@ -99,7 +103,10 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "starscreen" => "starscreen",
         _ => cfg.name,
     };
-    Some(BotSpec { name, cfg, allow_search, search, plan: None })
+    // the turn planner on by default (Hayden, 2026-12-10; results/plan), except for the -v4 bots (Python-identical)
+    // and the bots that search by default (the planner adds nothing under the search)
+    let plan = (cfg.net != super::human::Net::V4 && search.is_none()).then(PlanConfig::default);
+    Some(BotSpec { name, cfg, allow_search, search, plan })
 }
 
 /// `opts` ("key=value,key=value" or a JSON object) applied on top of `base`.
@@ -136,6 +143,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-notes": play without the deck notes (bot/notes.rs), which every roster bot applies by default
     let no_notes = name.contains("-notes");
     let name = &name.replace("-notes", "");
+    // "-plan": play without the turn planner, which the plain roster bots use by default
+    let no_plan = name.contains("-plan");
+    let name = &name.replace("-plan", "");
     // "+plan" / "+plan:beam=16": the turn planner (bot/plan.rs); it may sit before or after "+search"
     let (name, plan) = match name.find("+plan") {
         None => (name.to_string(), None),
@@ -183,8 +193,14 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     if no_notes {
         s.cfg.notes = false;
     }
+    // with the search on, the planner only when the name asks for it ("+plan+search"); without it, on for every
+    // bot but the -v4 ones ("zach-search" plays as "mooo")
+    s.plan = (s.search.is_none() && s.cfg.net != super::human::Net::V4).then(PlanConfig::default);
     if plan.is_some() {
         s.plan = plan;
+    }
+    if no_plan {
+        s.plan = None;
     }
     Ok(s)
 }

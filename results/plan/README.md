@@ -1,6 +1,8 @@
 # Turn planner (rust/src/bot/plan.rs)
 
-A layer any bot can opt into (`<bot>+plan`, `<bot>+plan+search`). At each of our moves it beam-searches the rest of
+A layer any bot can use. Since 2026-12-10 it is on by default for every bot without search (not the `-v4` bots);
+`<bot>-plan` turns it off, `<bot>+plan+search` keeps it on under the search. Check after the switch: `mooo` vs
+`mooo-plan` 58.2% (400 games, seed 9001). At each of our moves it beam-searches the rest of
 this turn's plays on a redealt copy (no inking: the bot decides that), scores every prefix by the position right after
 ending the turn there (the value model), and plays the first move of the best line when it beats the bot's own first
 move's best line by at least 3 points of win chance. Defaults: beam 8, up to 12 moves, 1,500 positions, margin 0.03,
