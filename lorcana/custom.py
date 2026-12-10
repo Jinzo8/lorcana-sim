@@ -211,3 +211,20 @@ from .custom_cards4 import CARDS4  # noqa: E402
 _merge(CARDS4)
 from .custom_cards5 import CARDS5  # noqa: E402
 _merge(CARDS5)
+
+# Overrides retired once the text parser read their line (roadmap step 5): the parsed, structured ability runs
+# instead of the Python handler, so bots can inspect it. Each was checked against the replay check
+# (tools/human_games.py) and the card tests before it was retired.
+RETIRED = {
+    "9-126": "STRAIGHT SHOOTER", "9-150": "ANCIENT INSIGHT", "10-67": "DOCTRINA ADDUCERE",
+    "10-168": "ONLY TILL MIDNIGHT", "10-203": "NEW INFORMATION", "11-51": "STROKE OF LUCK", "11-85": "FOUND YA",
+    "11-160": "BAH, HUMBUG", "11-187": "SHADOW POWER", "12-56": "SILVER LINING", "12-58": "THAT'S ENOUGH",
+    "12-68": "PART THE VEIL", "13-25": "MIRACULOUS PROTECTION", "13-30": "FAMILY BLESSINGS",
+    "13-63": "RAVEN'S CALL", "13-125": "KARAOKE QUEEN", "14-10": "Crowd Pleaser", "14-59": "BAUBLE GAME",
+    "14-68": "Open for Business", "14-71": "TURBO THRUSTERS", "14-90": "Hyperia City Tips",
+    "14-100": "Insider Info", "14-172": "Arcane Deliveries", "14-203": "Free Souvenir",
+}
+for _id, _key in RETIRED.items():
+    CUSTOM.get(_id, {}).pop(_key, None)
+    if _id in CUSTOM and not CUSTOM[_id]:
+        del CUSTOM[_id]

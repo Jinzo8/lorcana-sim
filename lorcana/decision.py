@@ -120,6 +120,7 @@ class Decision:
     source_ability_text: str = ""
     default: object = None     # the fixed rule's answer, for choices hoisted out of hand-written cards
     has_default: bool = False
+    raw_effect: object = None  # the engine effect tuple resolving when the choice was asked, if any
     info: dict = field(default_factory=dict, repr=False)
 
     @property
@@ -133,6 +134,14 @@ class Decision:
     @property
     def optional(self):
         return self.min == 0
+
+    @property
+    def ir(self):
+        """The resolving effect as a typed IR node (lorcana/ir.py), or None."""
+        if self.raw_effect is None:
+            return None
+        from . import ir
+        return ir.effect(self.raw_effect, self.source_ability_text)
 
 
 def make(g, p, kind, options, info, strict=False):
@@ -158,7 +167,8 @@ def make(g, p, kind, options, info, strict=False):
                 src = src2
     return Decision(kind=tkind, legacy_kind=kind, options=options, chooser=p, polarity=pol, effect=eff,
                     min=info.get("min", 0 if may else 1), max=info.get("max", 1), source=src,
-                    source_ability_text=text, default=info.get("default"), has_default="default" in info, info=info)
+                    source_ability_text=text, default=info.get("default"), has_default="default" in info,
+                    raw_effect=getattr(g, "cur_effect", None), info=info)
 
 
 def changes_polarity(changes):

@@ -27,7 +27,7 @@
  },
  "10-104": {
   "abilities": [
-   "Ability(name='CALL TO BATTLE', trigger=('you_boost',), effects=[('may', [('ready', {'scope': 'chosen', 'types': ('character',)})])], cond=None, once=True, may=False, cost=None, text=\"CALL TO BATTLE Once during your turn, whenever you put a card under one of your characters or locations, you may ready chosen character. If you do, that character can't quest for the rest of this turn.\", partial=True)"
+   "Ability(name='CALL TO BATTLE', trigger=('you_boost',), effects=[('may', [('ready', {'scope': 'chosen', 'types': ('character',)})]), ('unsupported', \"If you do, that character can't quest for the rest of this turn.\", 'rider')], cond=None, once=True, may=False, cost=None, text=\"CALL TO BATTLE Once during your turn, whenever you put a card under one of your characters or locations, you may ready chosen character. If you do, that character can't quest for the rest of this turn.\", partial=True)"
   ],
   "unparsed": []
  },
@@ -161,13 +161,13 @@
  },
  "10-130": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('play_free', 'discard', {'any': [{'cls': None, 'type': 'location', 'name': None}], 'cost_max': 3})], cond=None, once=False, may=False, cost=None, text='Play a location with cost 3 or less from your discard for free. Then, if you have a location named Sleepy Hollow in play, draw a card.', partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('play_free', 'discard', {'any': [{'cls': None, 'type': 'location', 'name': None}], 'cost_max': 3}), ('unsupported', 'Then, if you have a location named Sleepy Hollow in play, draw a card.', 'rider')], cond=None, once=False, may=False, cost=None, text='Play a location with cost 3 or less from your discard for free. Then, if you have a location named Sleepy Hollow in play, draw a card.', partial=True)"
   ],
   "unparsed": []
  },
  "10-131": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('banish', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}), ('ifdo', [('draw', 'you', 2)])], cond=None, once=False, may=False, cost=None, text='Banish chosen character of yours to draw 2 cards. If that character had a card under them, draw 3 cards instead.', partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('banish', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}), ('ifdo', [('draw', 'you', 2)]), ('unsupported', 'If that character had a card under them, draw 3 cards instead.', 'rider')], cond=None, once=False, may=False, cost=None, text='Banish chosen character of yours to draw 2 cards. If that character had a card under them, draw 3 cards instead.', partial=True)"
   ],
   "unparsed": []
  },
@@ -273,7 +273,7 @@
  },
  "10-157": {
   "abilities": [
-   "Ability(name='ON THE TRAIL', trigger=('activated',), effects=[('if', ('cls', 'Detective', 1, False), [('from_discard', {'any': [{'cls': None, 'type': 'item', 'name': None}]}, 1)])], cond=None, once=False, may=False, cost={'exert': True, 'ink': 0, 'banish_self': False, 'discard': 0}, text='ON THE TRAIL {E} \u2014 If you have a Detective character in play, return an item card from your discard to your hand. Otherwise, put it on the top of your deck.', partial=True)"
+   "Ability(name='ON THE TRAIL', trigger=('activated',), effects=[('if', ('cls', 'Detective', 1, False), [('from_discard', {'any': [{'cls': None, 'type': 'item', 'name': None}]}, 1)]), ('unsupported', 'Otherwise, put it on the top of your deck.', 'rider')], cond=None, once=False, may=False, cost={'exert': True, 'ink': 0, 'banish_self': False, 'discard': 0}, text='ON THE TRAIL {E} \u2014 If you have a Detective character in play, return an item card from your discard to your hand. Otherwise, put it on the top of your deck.', partial=True)"
   ],
   "unparsed": []
  },
@@ -317,7 +317,7 @@
  },
  "10-164": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('ink_target', {'scope': 'chosen', 'side': 'opp', 'types': ('character',)}, False)], cond=None, once=False, may=False, cost=None, text=\"Put chosen opposing character into their player's inkwell facedown. That player puts the top card of their deck into their inkwell facedown.\", partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('ink_target', {'scope': 'chosen', 'side': 'opp', 'types': ('character',)}, False), ('unsupported', 'That player puts the top card of their deck into their inkwell facedown.', 'rider')], cond=None, once=False, may=False, cost=None, text=\"Put chosen opposing character into their player's inkwell facedown. That player puts the top card of their deck into their inkwell facedown.\", partial=True)"
   ],
   "unparsed": []
  },
@@ -340,10 +340,10 @@
   ]
  },
  "10-168": {
-  "abilities": [],
-  "unparsed": [
-   "ONLY TILL MIDNIGHT During your turn, whenever you put a card into your inkwell, chosen Princess character of yours gains Ward until the start of your next turn."
-  ]
+  "abilities": [
+   "Ability(name='ONLY TILL MIDNIGHT', trigger=('ev:ink', 'own'), effects=[('mods', {'scope': 'chosen', 'side': 'own', 'cls': ('Princess',), 'types': ('character',)}, [('grant', 'ward', 1)], 'next')], cond=('my_turn',), once=False, may=False, cost=None, text='ONLY TILL MIDNIGHT During your turn, whenever you put a card into your inkwell, chosen Princess character of yours gains Ward until the start of your next turn.', partial=False)"
+  ],
+  "unparsed": []
  },
  "10-169": {
   "abilities": [
@@ -453,7 +453,7 @@
  },
  "10-192": {
   "abilities": [
-   "Ability(name='STUNNING TRANSFORMATION', trigger=('boosted',), effects=[('may', [('banish', {'scope': 'chosen', 'side': 'opp', 'types': ('character',)})])], cond=None, once=False, may=False, cost=None, text='STUNNING TRANSFORMATION Whenever you put a card under this character, you may banish chosen opposing character. If you do, their player may reveal the top card of their deck. If that card is a character or item card, they may play it for free. Otherwise, they put it on the bottom of their deck.', partial=True)"
+   "Ability(name='STUNNING TRANSFORMATION', trigger=('boosted',), effects=[('may', [('banish', {'scope': 'chosen', 'side': 'opp', 'types': ('character',)})]), ('unsupported', 'If you do, their player may reveal the top card of their deck.', 'rider'), ('unsupported', 'If that card is a character or item card, they may play it for free.', 'rider'), ('unsupported', 'Otherwise, they put it on the bottom of their deck.', 'rider')], cond=None, once=False, may=False, cost=None, text='STUNNING TRANSFORMATION Whenever you put a card under this character, you may banish chosen opposing character. If you do, their player may reveal the top card of their deck. If that card is a character or item card, they may play it for free. Otherwise, they put it on the bottom of their deck.', partial=True)"
   ],
   "unparsed": []
  },
@@ -521,10 +521,10 @@
   ]
  },
  "10-203": {
-  "abilities": [],
-  "unparsed": [
-   "NEW INFORMATION Once during your turn, whenever you move a character here, you may draw a card, then choose and discard a card."
-  ]
+  "abilities": [
+   "Ability(name='NEW INFORMATION', trigger=('ev:moved', 'here'), effects=[('may', [('draw', 'you', 1), ('discard', 'you', 1)])], cond=None, once=True, may=False, cost=None, text='NEW INFORMATION Once during your turn, whenever you move a character here, you may draw a card, then choose and discard a card.', partial=False)"
+  ],
+  "unparsed": []
  },
  "10-204": {
   "abilities": [
@@ -774,11 +774,10 @@
  },
  "10-67": {
   "abilities": [
+   "Ability(name='DOCTRINA ADDUCERE', trigger=('ev:exert', 'opp'), effects=[('lore', 'you', 1)], cond=('my_turn',), once=False, may=False, cost=None, text='DOCTRINA ADDUCERE During your turn, whenever an opposing character becomes exerted, gain 1 lore.', partial=False)",
    "Ability(name='CELERITAS', trigger=('static',), effects=[('aura', {'scope': 'each', 'side': 'own', 'types': ('character',), 'name': 'Demona'}, [('grant', 'rush', 1)], None)], cond=None, once=False, may=False, cost=None, text='CELERITAS Your characters named Demona gain Rush.', partial=False)"
   ],
-  "unparsed": [
-   "DOCTRINA ADDUCERE During your turn, whenever an opposing character becomes exerted, gain 1 lore."
-  ]
+  "unparsed": []
  },
  "10-68": {
   "abilities": [],
@@ -1263,10 +1262,10 @@
   ]
  },
  "11-160": {
-  "abilities": [],
-  "unparsed": [
-   "BAH, HUMBUG During your turn, whenever a card is put into your inkwell, chosen character gets -1 {S} this turn."
-  ]
+  "abilities": [
+   "Ability(name='BAH, HUMBUG', trigger=('ev:ink', 'own'), effects=[('mods', {'scope': 'chosen', 'types': ('character',)}, [('mod', 'str', -1)], 'turn')], cond=('my_turn',), once=False, may=False, cost=None, text='BAH, HUMBUG During your turn, whenever a card is put into your inkwell, chosen character gets -1 {S} this turn.', partial=False)"
+  ],
+  "unparsed": []
  },
  "11-161": {
   "abilities": [],
@@ -1314,7 +1313,7 @@
  "11-168": {
   "abilities": [
    "Ability(name='SECRET ENTRANCE', trigger=('play',), effects=[('may', [('ink_top', True)])], cond=None, once=False, may=False, cost=None, text='SECRET ENTRANCE When you play this item, you may put the top card of your deck into your inkwell facedown and exerted.', partial=False)",
-   "Ability(name='SUDDEN SPIN', trigger=('activated',), effects=[('heal', {'scope': 'chosen', 'types': ('character',)}, 2)], cond=None, once=False, may=False, cost={'exert': True, 'ink': 0, 'banish_self': True, 'discard': 0}, text='SUDDEN SPIN {E}, Banish this item \u2014 Remove up to 2 damage from chosen character. If a character named Darkwing Duck is chosen, remove up to 4 damage instead.', partial=True)"
+   "Ability(name='SUDDEN SPIN', trigger=('activated',), effects=[('heal', {'scope': 'chosen', 'types': ('character',)}, 2), ('unsupported', 'If a character named Darkwing Duck is chosen, remove up to 4 damage instead.', 'rider')], cond=None, once=False, may=False, cost={'exert': True, 'ink': 0, 'banish_self': True, 'discard': 0}, text='SUDDEN SPIN {E}, Banish this item \u2014 Remove up to 2 damage from chosen character. If a character named Darkwing Duck is chosen, remove up to 4 damage instead.', partial=True)"
   ],
   "unparsed": []
  },
@@ -1399,9 +1398,10 @@
   "unparsed": []
  },
  "11-187": {
-  "abilities": [],
+  "abilities": [
+   "Ability(name='SHADOW POWER', trigger=('play',), effects=[('may', [('mods', {'scope': 'chosen', 'types': ('character',)}, [('grant', 'challenger', 2), ('grant', 'resist', 2)], 'next')])], cond=None, once=False, may=False, cost=None, text='SHADOW POWER When you play this character, you may give chosen character Challenger +2 and Resist +2 until the start of your next turn.', partial=False)"
+  ],
   "unparsed": [
-   "SHADOW POWER When you play this character, you may give chosen character Challenger +2 and Resist +2 until the start of your next turn.",
    "ETERNAL NIGHT Your Gargoyle characters lose the Stone by Day ability."
   ]
  },
@@ -1451,7 +1451,7 @@
  },
  "11-197": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('damage', {'scope': 'chosen', 'side': 'opp', 'types': ('character',)}, 2, False)], cond=None, once=False, may=False, cost=None, text='Deal 2 damage to chosen opposing character. If you have a character named Darkwing Duck in play, deal 3 damage instead.', partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('damage', {'scope': 'chosen', 'side': 'opp', 'types': ('character',)}, 2, False), ('unsupported', 'If you have a character named Darkwing Duck in play, deal 3 damage instead.', 'rider')], cond=None, once=False, may=False, cost=None, text='Deal 2 damage to chosen opposing character. If you have a character named Darkwing Duck in play, deal 3 damage instead.', partial=True)"
   ],
   "unparsed": []
  },
@@ -1502,7 +1502,7 @@
  },
  "11-21": {
   "abilities": [
-   "Ability(name='LUNCH SPECIAL', trigger=('activated',), effects=[('heal', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}, 2)], cond=None, once=False, may=False, cost={'exert': True, 'ink': 0, 'banish_self': False, 'discard': 0}, text='LUNCH SPECIAL {E} \u2014 Remove up to 2 damage from chosen character of yours. For each 1 damage removed this way, you pay 1 {I} less for the next character you play this turn.', partial=True)"
+   "Ability(name='LUNCH SPECIAL', trigger=('activated',), effects=[('heal', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}, 2), ('unsupported', 'For each 1 damage removed this way, you pay 1 {I} less for the next character you play this turn.', 'rider')], cond=None, once=False, may=False, cost={'exert': True, 'ink': 0, 'banish_self': False, 'discard': 0}, text='LUNCH SPECIAL {E} \u2014 Remove up to 2 damage from chosen character of yours. For each 1 damage removed this way, you pay 1 {I} less for the next character you play this turn.', partial=True)"
   ],
   "unparsed": []
  },
@@ -1526,7 +1526,7 @@
  },
  "11-26": {
   "abilities": [
-   "Ability(name=\"I'VE GOT YOU\", trigger=('play',), effects=[('from_discard', {'any': [{'cls': None, 'type': 'character', 'name': None}]}, 1)], cond=None, once=False, may=False, cost=None, text=\"I'VE GOT YOU When you play this character, return a character card from your discard to your hand. If that character is named Tod, you may play him for free.\", partial=True)"
+   "Ability(name=\"I'VE GOT YOU\", trigger=('play',), effects=[('from_discard', {'any': [{'cls': None, 'type': 'character', 'name': None}]}, 1), ('unsupported', 'If that character is named Tod, you may play him for free.', 'rider')], cond=None, once=False, may=False, cost=None, text=\"I'VE GOT YOU When you play this character, return a character card from your discard to your hand. If that character is named Tod, you may play him for free.\", partial=True)"
   ],
   "unparsed": []
  },
@@ -1656,10 +1656,11 @@
   ]
  },
  "11-51": {
-  "abilities": [],
+  "abilities": [
+   "Ability(name='STROKE OF LUCK', trigger=('ev:leave_discard', 'own'), effects=[('draw', 'you', 1)], cond=None, once=True, may=False, cost=None, text='STROKE OF LUCK Once during your turn, whenever a card leaves your discard, draw a card.', partial=False)"
+  ],
   "unparsed": [
-   "HIDDEN DEPTHS When you play this character, if you have a character named Anna in play, you may put a card from chosen player's discard on the bottom of their deck.",
-   "STROKE OF LUCK Once during your turn, whenever a card leaves your discard, draw a card."
+   "HIDDEN DEPTHS When you play this character, if you have a character named Anna in play, you may put a card from chosen player's discard on the bottom of their deck."
   ]
  },
  "11-52": {
@@ -1817,10 +1818,10 @@
   "unparsed": []
  },
  "11-85": {
-  "abilities": [],
-  "unparsed": [
-   "FOUND YA When you play this character, chosen player reveals their hand."
-  ]
+  "abilities": [
+   "Ability(name='FOUND YA', trigger=('play',), effects=[('reveal_hand',)], cond=None, once=False, may=False, cost=None, text='FOUND YA When you play this character, chosen player reveals their hand.', partial=False)"
+  ],
+  "unparsed": []
  },
  "11-86": {
   "abilities": [
@@ -2008,7 +2009,7 @@
  },
  "12-121": {
   "abilities": [
-   "Ability(name='WEIRD THINGS ARE HAPPENING', trigger=('start',), effects=[('may', [('mill', 1)])], cond=None, once=False, may=False, cost=None, text='WEIRD THINGS ARE HAPPENING At the start of your turn, you may put the top card of your deck into your discard. If its card type is: \u2022 character, this character gets +2 {S} this turn.', partial=True)"
+   "Ability(name='WEIRD THINGS ARE HAPPENING', trigger=('start',), effects=[('may', [('mill', 1)]), ('unsupported', 'If its card type is: \u2022 character, this character gets +2 {S} this turn.', 'rider')], cond=None, once=False, may=False, cost=None, text='WEIRD THINGS ARE HAPPENING At the start of your turn, you may put the top card of your deck into your discard. If its card type is: \u2022 character, this character gets +2 {S} this turn.', partial=True)"
   ],
   "unparsed": [
    "\u2022 action or item, this character gets +2 {L} this turn.",
@@ -2023,7 +2024,7 @@
  },
  "12-123": {
   "abilities": [
-   "Ability(name='HEROIC SACRIFICE', trigger=('play',), effects=[('may', [('discard_hand',)])], cond=None, once=False, may=False, cost=None, text='HEROIC SACRIFICE When you play this character, you may discard your hand. If you do, return a card from your discard to your hand.', partial=True)"
+   "Ability(name='HEROIC SACRIFICE', trigger=('play',), effects=[('may', [('discard_hand',)]), ('unsupported', 'If you do, return a card from your discard to your hand.', 'rider')], cond=None, once=False, may=False, cost=None, text='HEROIC SACRIFICE When you play this character, you may discard your hand. If you do, return a card from your discard to your hand.', partial=True)"
   ],
   "unparsed": []
  },
@@ -2678,7 +2679,7 @@
  },
  "12-54": {
   "abilities": [
-   "Ability(name='NO CAPES!', trigger=('play',), effects=[('may', [('bounce', {'scope': 'chosen', 'types': ('item',), 'cost_max': 2})])], cond=None, once=False, may=False, cost=None, text=\"NO CAPES! When you play this character, you may return chosen item with cost 2 or less to its player's hand. If you do, its player draws a card.\", partial=True)",
+   "Ability(name='NO CAPES!', trigger=('play',), effects=[('may', [('bounce', {'scope': 'chosen', 'types': ('item',), 'cost_max': 2})]), ('unsupported', 'If you do, its player draws a card.', 'rider')], cond=None, once=False, may=False, cost=None, text=\"NO CAPES! When you play this character, you may return chosen item with cost 2 or less to its player's hand. If you do, its player draws a card.\", partial=True)",
    "Ability(name='MAKING SUPERS FABULOUS', trigger=('quest',), effects=[('mods', {'scope': 'each', 'side': 'own', 'cls': ('Super',), 'types': ('character',)}, [('mod', 'lore', 1)], 'turn')], cond=None, once=False, may=False, cost=None, text='MAKING SUPERS FABULOUS Whenever this character quests, your Super characters get +1 {L} this turn.', partial=False)"
   ],
   "unparsed": []
@@ -2691,11 +2692,10 @@
  },
  "12-56": {
   "abilities": [
-   "Ability(name='STORMY WEATHER', trigger=('play',), effects=[('damage', {'scope': 'each', 'side': 'own', 'other': True, 'types': ('character',)}, 1, False)], cond=None, once=False, may=False, cost=None, text='STORMY WEATHER When you play this character, deal 1 damage to each of your other characters.', partial=False)"
+   "Ability(name='STORMY WEATHER', trigger=('play',), effects=[('damage', {'scope': 'each', 'side': 'own', 'other': True, 'types': ('character',)}, 1, False)], cond=None, once=False, may=False, cost=None, text='STORMY WEATHER When you play this character, deal 1 damage to each of your other characters.', partial=False)",
+   "Ability(name='SILVER LINING', trigger=('ev:heal', 'own'), effects=[('draw', 'you', 1)], cond=None, once=True, may=False, cost=None, text='SILVER LINING Once during your turn, whenever you remove 1 or more damage from one of your characters, draw a card.', partial=False)"
   ],
-  "unparsed": [
-   "SILVER LINING Once during your turn, whenever you remove 1 or more damage from one of your characters, draw a card."
-  ]
+  "unparsed": []
  },
  "12-57": {
   "abilities": [],
@@ -2705,10 +2705,10 @@
   ]
  },
  "12-58": {
-  "abilities": [],
-  "unparsed": [
-   "THAT'S ENOUGH Whenever you remove 1 or more damage from one of your characters, you may exert chosen opposing character."
-  ]
+  "abilities": [
+   "Ability(name=\"THAT'S ENOUGH\", trigger=('ev:heal', 'own'), effects=[('may', [('exert', {'scope': 'chosen', 'side': 'opp', 'types': ('character',)})])], cond=None, once=False, may=False, cost=None, text=\"THAT'S ENOUGH Whenever you remove 1 or more damage from one of your characters, you may exert chosen opposing character.\", partial=False)"
+  ],
+  "unparsed": []
  },
  "12-59": {
   "abilities": [
@@ -2718,7 +2718,7 @@
  },
  "12-60": {
   "abilities": [
-   "Ability(name='I CAN TAKE IT', trigger=('activated',), effects=[('move_damage', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}, {'scope': 'self'}, 1)], cond=None, once=False, may=False, cost={'exert': False, 'ink': 1, 'banish_self': False, 'discard': 0}, text='I CAN TAKE IT 1 {I} \u2014 Move up to 1 damage from chosen character of yours to this character. Then, if this character has 3 or more damage, move all damage from this character to chosen opposing character.', partial=True)"
+   "Ability(name='I CAN TAKE IT', trigger=('activated',), effects=[('move_damage', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}, {'scope': 'self'}, 1), ('unsupported', 'Then, if this character has 3 or more damage, move all damage from this character to chosen opposing character.', 'rider')], cond=None, once=False, may=False, cost={'exert': False, 'ink': 1, 'banish_self': False, 'discard': 0}, text='I CAN TAKE IT 1 {I} \u2014 Move up to 1 damage from chosen character of yours to this character. Then, if this character has 3 or more damage, move all damage from this character to chosen opposing character.', partial=True)"
   ],
   "unparsed": []
  },
@@ -2730,7 +2730,7 @@
  },
  "12-63": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('bounce', {'scope': 'chosen', 'side': 'own', 'types': ('character',)})], cond=None, once=False, may=False, cost=None, text='Return chosen character of yours to your hand. If you returned a Hero character this way, draw 2 cards.', partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('bounce', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}), ('unsupported', 'If you returned a Hero character this way, draw 2 cards.', 'rider')], cond=None, once=False, may=False, cost=None, text='Return chosen character of yours to your hand. If you returned a Hero character this way, draw 2 cards.', partial=True)"
   ],
   "unparsed": []
  },
@@ -2762,10 +2762,11 @@
   ]
  },
  "12-68": {
-  "abilities": [],
+  "abilities": [
+   "Ability(name='PART THE VEIL', trigger=('ev:moved', 'here'), effects=[('lore', 'you', 1)], cond=None, once=True, may=False, cost=None, text='PART THE VEIL Once during your turn, whenever a character moves here, gain 1 lore.', partial=False)"
+  ],
   "unparsed": [
-   "FOLLOW YOUR FATE Your exerted characters can move here for free.",
-   "PART THE VEIL Once during your turn, whenever a character moves here, gain 1 lore."
+   "FOLLOW YOUR FATE Your exerted characters can move here for free."
   ]
  },
  "12-73": {
@@ -2857,7 +2858,7 @@
  },
  "12-90": {
   "abilities": [
-   "Ability(name='EVIL SCHEME', trigger=('play',), effects=[('may', [('draw', 'you', 1)])], cond=None, once=False, may=False, cost=None, text='EVIL SCHEME When you play this character, you may draw a card. If you do, each opponent gains 2 lore.', partial=True)",
+   "Ability(name='EVIL SCHEME', trigger=('play',), effects=[('may', [('draw', 'you', 1)]), ('unsupported', 'If you do, each opponent gains 2 lore.', 'rider')], cond=None, once=False, may=False, cost=None, text='EVIL SCHEME When you play this character, you may draw a card. If you do, each opponent gains 2 lore.', partial=True)",
    "Ability(name='JEALOUS HEART', trigger=('static',), effects=[('aura', {'scope': 'self'}, [('mod', 'lore', 2)], ('opp_more_lore',))], cond=None, once=False, may=False, cost=None, text='JEALOUS HEART While an opponent has more lore than you, this character gets +2 {L}.', partial=False)"
   ],
   "unparsed": []
@@ -2877,7 +2878,7 @@
  },
  "12-93": {
   "abilities": [
-   "Ability(name='COMBAT TRAINING', trigger=('quest',), effects=[('damage', {'scope': 'chosen', 'side': 'opp', 'types': ('character',)}, 1, False)], cond=None, once=False, may=False, cost=None, text='COMBAT TRAINING Whenever this character quests, deal 1 damage to chosen opposing character. If 2 or more cards were put into your discard this turn, deal 2 damage instead.', partial=True)"
+   "Ability(name='COMBAT TRAINING', trigger=('quest',), effects=[('damage', {'scope': 'chosen', 'side': 'opp', 'types': ('character',)}, 1, False), ('unsupported', 'If 2 or more cards were put into your discard this turn, deal 2 damage instead.', 'rider')], cond=None, once=False, may=False, cost=None, text='COMBAT TRAINING Whenever this character quests, deal 1 damage to chosen opposing character. If 2 or more cards were put into your discard this turn, deal 2 damage instead.', partial=True)"
   ],
   "unparsed": []
  },
@@ -2928,7 +2929,7 @@
  },
  "13-102": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('damage', {'scope': 'chosen', 'types': ('character',)}, 2, False)], cond=None, once=False, may=False, cost=None, text=\"Deal 2 damage to chosen character. This damage can't be reduced by Resist.\", partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('damage', {'scope': 'chosen', 'types': ('character',)}, 2, False), ('unsupported', \"This damage can't be reduced by Resist.\", 'rider')], cond=None, once=False, may=False, cost=None, text=\"Deal 2 damage to chosen character. This damage can't be reduced by Resist.\", partial=True)"
   ],
   "unparsed": []
  },
@@ -3038,14 +3039,14 @@
   "unparsed": []
  },
  "13-125": {
-  "abilities": [],
-  "unparsed": [
-   "KARAOKE QUEEN Once during your turn, whenever this character sings a song, gain 3 lore."
-  ]
+  "abilities": [
+   "Ability(name='KARAOKE QUEEN', trigger=('ev:sing', 'self'), effects=[('lore', 'you', 3)], cond=None, once=True, may=False, cost=None, text='KARAOKE QUEEN Once during your turn, whenever this character sings a song, gain 3 lore.', partial=False)"
+  ],
+  "unparsed": []
  },
  "13-126": {
   "abilities": [
-   "Ability(name='PROTECTIVE CHARGE', trigger=('challenges',), effects=[('may', [('ready', {'scope': 'chosen', 'cls': ('Hunny',), 'types': ('character',)})])], cond=None, once=True, may=False, cost=None, text=\"PROTECTIVE CHARGE Once during your turn, whenever this character challenges another character, you may ready chosen Hunny character. If you do, that character can't quest for the rest of this turn.\", partial=True)"
+   "Ability(name='PROTECTIVE CHARGE', trigger=('challenges',), effects=[('may', [('ready', {'scope': 'chosen', 'cls': ('Hunny',), 'types': ('character',)})]), ('unsupported', \"If you do, that character can't quest for the rest of this turn.\", 'rider')], cond=None, once=True, may=False, cost=None, text=\"PROTECTIVE CHARGE Once during your turn, whenever this character challenges another character, you may ready chosen Hunny character. If you do, that character can't quest for the rest of this turn.\", partial=True)"
   ],
   "unparsed": []
  },
@@ -3133,7 +3134,7 @@
  },
  "13-14": {
   "abilities": [
-   "Ability(name='ROCK THE MIC', trigger=('you_play', 'song', None, False), effects=[('may', [('ready', {'scope': 'self'})])], cond=None, once=True, may=False, cost=None, text=\"ROCK THE MIC Once during your turn, whenever you play a song, you may ready this character. If you do, she can't quest or challenge for the rest of this turn.\", partial=True)"
+   "Ability(name='ROCK THE MIC', trigger=('you_play', 'song', None, False), effects=[('may', [('ready', {'scope': 'self'})]), ('ifdo', [('cant', {'scope': 'self'}, ('quest', 'challenge'), 'turn')])], cond=None, once=True, may=False, cost=None, text=\"ROCK THE MIC Once during your turn, whenever you play a song, you may ready this character. If you do, she can't quest or challenge for the rest of this turn.\", partial=False)"
   ],
   "unparsed": []
  },
@@ -3215,7 +3216,7 @@
  },
  "13-157": {
   "abilities": [
-   "Ability(name='HEALING HANDS', trigger=('play',), effects=[('may', [('heal', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}, 3)])], cond=None, once=False, may=False, cost=None, text='HEALING HANDS When you play this character, you may remove up to 3 damage from chosen character of yours. If you removed damage this way, put the top card of your deck into your inkwell facedown and exerted.', partial=True)"
+   "Ability(name='HEALING HANDS', trigger=('play',), effects=[('may', [('heal', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}, 3)]), ('unsupported', 'If you removed damage this way, put the top card of your deck into your inkwell facedown and exerted.', 'rider')], cond=None, once=False, may=False, cost=None, text='HEALING HANDS When you play this character, you may remove up to 3 damage from chosen character of yours. If you removed damage this way, put the top card of your deck into your inkwell facedown and exerted.', partial=True)"
   ],
   "unparsed": []
  },
@@ -3303,7 +3304,7 @@
  },
  "13-171": {
   "abilities": [
-   "Ability(name='REJUVENATING FLOURISH', trigger=('activated',), effects=[('heal', {'scope': 'chosen', 'types': ('character',)}, 2)], cond=None, once=False, may=False, cost={'exert': True, 'ink': 0, 'banish_self': False, 'discard': 0}, text=\"REJUVENATING FLOURISH {E} \u2014 Remove up to 2 damage from chosen character. If there's a card under that character, they gain Resist +1 until the start of your next turn.\", partial=True)"
+   "Ability(name='REJUVENATING FLOURISH', trigger=('activated',), effects=[('heal', {'scope': 'chosen', 'types': ('character',)}, 2), ('unsupported', \"If there's a card under that character, they gain Resist +1 until the start of your next turn.\", 'rider')], cond=None, once=False, may=False, cost={'exert': True, 'ink': 0, 'banish_self': False, 'discard': 0}, text=\"REJUVENATING FLOURISH {E} \u2014 Remove up to 2 damage from chosen character. If there's a card under that character, they gain Resist +1 until the start of your next turn.\", partial=True)"
   ],
   "unparsed": []
  },
@@ -3531,10 +3532,10 @@
   "unparsed": []
  },
  "13-25": {
-  "abilities": [],
-  "unparsed": [
-   "MIRACULOUS PROTECTION Whenever you remove damage from one of your characters, you may ready them. If you do, they can't quest or challenge for the rest of this turn."
-  ]
+  "abilities": [
+   "Ability(name='MIRACULOUS PROTECTION', trigger=('ev:heal', 'own'), effects=[('may', [('ready', {'scope': 'prev'})]), ('ifdo', [('cant', {'scope': 'prev'}, ('quest', 'challenge'), 'turn')])], cond=None, once=False, may=False, cost=None, text=\"MIRACULOUS PROTECTION Whenever you remove damage from one of your characters, you may ready them. If you do, they can't quest or challenge for the rest of this turn.\", partial=False)"
+  ],
+  "unparsed": []
  },
  "13-26": {
   "abilities": [
@@ -3563,10 +3564,10 @@
   ]
  },
  "13-30": {
-  "abilities": [],
-  "unparsed": [
-   "FAMILY BLESSINGS Once during your turn, whenever you remove 1 or more damage from one of your characters, put the top card of your deck into your inkwell facedown and exerted."
-  ]
+  "abilities": [
+   "Ability(name='FAMILY BLESSINGS', trigger=('ev:heal', 'own'), effects=[('ink_top', True)], cond=None, once=True, may=False, cost=None, text='FAMILY BLESSINGS Once during your turn, whenever you remove 1 or more damage from one of your characters, put the top card of your deck into your inkwell facedown and exerted.', partial=False)"
+  ],
+  "unparsed": []
  },
  "13-32": {
   "abilities": [],
@@ -3733,10 +3734,11 @@
   ]
  },
  "13-63": {
-  "abilities": [],
+  "abilities": [
+   "Ability(name=\"RAVEN'S CALL\", trigger=('ev:exert', 'self'), effects=[('draw', 'you', 1)], cond=('my_turn',), once=False, may=False, cost=None, text=\"RAVEN'S CALL During your turn, whenever this character exerts, draw a card.\", partial=False)"
+  ],
   "unparsed": [
-   "FOOLS! You may put 5 character cards from your discard on the bottom of your deck in any order to shift this character for free.",
-   "RAVEN'S CALL During your turn, whenever this character exerts, draw a card."
+   "FOOLS! You may put 5 character cards from your discard on the bottom of your deck in any order to shift this character for free."
   ]
  },
  "13-64": {
@@ -3933,16 +3935,16 @@
   ]
  },
  "14-10": {
-  "abilities": [],
-  "unparsed": [
-   "Crowd Pleaser Whenever this character sings a song, gain 1 lore."
-  ]
+  "abilities": [
+   "Ability(name='Crowd Pleaser', trigger=('ev:sing', 'self'), effects=[('lore', 'you', 1)], cond=None, once=False, may=False, cost=None, text='Crowd Pleaser Whenever this character sings a song, gain 1 lore.', partial=False)"
+  ],
+  "unparsed": []
  },
  "14-100": {
-  "abilities": [],
-  "unparsed": [
-   "Insider Info {E} \u2014 If you played an action this turn, gain 1 lore."
-  ]
+  "abilities": [
+   "Ability(name='Insider Info', trigger=('activated',), effects=[('if', ('played_this_turn', 'action'), [('lore', 'you', 1)])], cond=None, once=False, may=False, cost={'exert': True, 'ink': 0, 'banish_self': False, 'discard': 0}, text='Insider Info {E} \u2014 If you played an action this turn, gain 1 lore.', partial=False)"
+  ],
+  "unparsed": []
  },
  "14-101": {
   "abilities": [
@@ -4261,7 +4263,7 @@
  },
  "14-160": {
   "abilities": [
-   "Ability(name='Improve the View', trigger=('play',), effects=[('may', [('banish', {'scope': 'chosen', 'types': ('item',)})])], cond=None, once=False, may=False, cost=None, text='Improve the View When you play this character, you may banish chosen item. If you do, its player puts the top card of their deck into their inkwell facedown and exerted.', partial=True)"
+   "Ability(name='Improve the View', trigger=('play',), effects=[('may', [('banish', {'scope': 'chosen', 'types': ('item',)})]), ('unsupported', 'If you do, its player puts the top card of their deck into their inkwell facedown and exerted.', 'rider')], cond=None, once=False, may=False, cost=None, text='Improve the View When you play this character, you may banish chosen item. If you do, its player puts the top card of their deck into their inkwell facedown and exerted.', partial=True)"
   ],
   "unparsed": []
  },
@@ -4335,10 +4337,11 @@
   ]
  },
  "14-172": {
-  "abilities": [],
+  "abilities": [
+   "Ability(name='Arcane Deliveries', trigger=('ev:moved', 'self'), effects=[('ink_drop', 'you', 1)], cond=None, once=True, may=False, cost=None, text='Arcane Deliveries Once during your turn, whenever this character moves to a location, get 1 ink drop.', partial=False)"
+  ],
   "unparsed": [
-   "Magical Travel When you play this character, you may move him to a location for free.",
-   "Arcane Deliveries Once during your turn, whenever this character moves to a location, get 1 ink drop."
+   "Magical Travel When you play this character, you may move him to a location for free."
   ]
  },
  "14-173": {
@@ -4457,13 +4460,13 @@
  },
  "14-196": {
   "abilities": [
-   "Ability(name='IDEAL VENUE', trigger=('play',), effects=[('may', [('draw', 'you', 2), ('discard', 'you', 1)])], cond=None, once=False, may=False, cost=None, text='IDEAL VENUE When you play this character, you may draw 2 cards, then choose and discard a card. If you discarded a location card this way, you may play it from your discard for free.', partial=True)"
+   "Ability(name='IDEAL VENUE', trigger=('play',), effects=[('may', [('draw', 'you', 2), ('discard', 'you', 1)]), ('unsupported', 'If you discarded a location card this way, you may play it from your discard for free.', 'rider')], cond=None, once=False, may=False, cost=None, text='IDEAL VENUE When you play this character, you may draw 2 cards, then choose and discard a card. If you discarded a location card this way, you may play it from your discard for free.', partial=True)"
   ],
   "unparsed": []
  },
  "14-197": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('damage', {'scope': 'chosen', 'types': ('character',)}, 2, False)], cond=None, once=False, may=False, cost=None, text='Deal 2 damage to chosen character. If you removed an ink drop to play this action, deal 5 damage instead.', partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('damage', {'scope': 'chosen', 'types': ('character',)}, 2, False), ('unsupported', 'If you removed an ink drop to play this action, deal 5 damage instead.', 'rider')], cond=None, once=False, may=False, cost=None, text='Deal 2 damage to chosen character. If you removed an ink drop to play this action, deal 5 damage instead.', partial=True)"
   ],
   "unparsed": []
  },
@@ -4506,10 +4509,10 @@
   "unparsed": []
  },
  "14-203": {
-  "abilities": [],
-  "unparsed": [
-   "Free Souvenir Once during your turn, whenever a character moves here, get 1 ink drop."
-  ]
+  "abilities": [
+   "Ability(name='Free Souvenir', trigger=('ev:moved', 'here'), effects=[('ink_drop', 'you', 1)], cond=None, once=True, may=False, cost=None, text='Free Souvenir Once during your turn, whenever a character moves here, get 1 ink drop.', partial=False)"
+  ],
+  "unparsed": []
  },
  "14-204": {
   "abilities": [],
@@ -4705,10 +4708,11 @@
   "unparsed": []
  },
  "14-59": {
-  "abilities": [],
+  "abilities": [
+   "Ability(name='BAUBLE GAME', trigger=('ev:drop_removed', 'own'), effects=[('draw', 'you', 1)], cond=None, once=True, may=False, cost=None, text='BAUBLE GAME Once during your turn, whenever you remove an ink drop, draw a card.', partial=False)"
+  ],
   "unparsed": [
-   "UPPER HAND When you play this character, if you removed an ink drop to play her, draw 2 cards.",
-   "BAUBLE GAME Once during your turn, whenever you remove an ink drop, draw a card."
+   "UPPER HAND When you play this character, if you removed an ink drop to play her, draw 2 cards."
   ]
  },
  "14-60": {
@@ -4760,10 +4764,10 @@
   ]
  },
  "14-68": {
-  "abilities": [],
-  "unparsed": [
-   "Open for Business Once during your turn, whenever a character moves here, draw a card and gain 1 lore."
-  ]
+  "abilities": [
+   "Ability(name='Open for Business', trigger=('ev:moved', 'here'), effects=[('draw', 'you', 1), ('lore', 'you', 1)], cond=None, once=True, may=False, cost=None, text='Open for Business Once during your turn, whenever a character moves here, draw a card and gain 1 lore.', partial=False)"
+  ],
+  "unparsed": []
  },
  "14-7": {
   "abilities": [
@@ -4772,10 +4776,10 @@
   "unparsed": []
  },
  "14-71": {
-  "abilities": [],
-  "unparsed": [
-   "TURBO THRUSTERS When you play this character, you may pay 1 {I} to give chosen character of yours Evasive until the start of your next turn."
-  ]
+  "abilities": [
+   "Ability(name='TURBO THRUSTERS', trigger=('play',), effects=[('mods', {'scope': 'chosen', 'side': 'own', 'types': ('character',)}, [('grant', 'evasive', 1)], 'next')], cond=None, once=False, may=False, cost={'ink': 1, 'optional': True}, text='TURBO THRUSTERS When you play this character, you may pay 1 {I} to give chosen character of yours Evasive until the start of your next turn.', partial=False)"
+  ],
+  "unparsed": []
  },
  "14-72": {
   "abilities": [
@@ -4857,9 +4861,10 @@
   "unparsed": []
  },
  "14-90": {
-  "abilities": [],
+  "abilities": [
+   "Ability(name='Hyperia City Tips', trigger=('ev:exert', 'self'), effects=[('discount_type', 2, 'action')], cond=('my_turn',), once=False, may=False, cost=None, text='Hyperia City Tips During your turn, whenever this character exerts, you pay 2 {I} less for the next action you play this turn.', partial=False)"
+  ],
   "unparsed": [
-   "Hyperia City Tips During your turn, whenever this character exerts, you pay 2 {I} less for the next action you play this turn.",
    "Hyperia City Secrets During your turn, whenever you play a third action, gain 3 lore."
   ]
  },
@@ -4877,13 +4882,13 @@
  },
  "14-93": {
   "abilities": [
-   "Ability(name='ADVANCED CHEMISTRY', trigger=('play+quest',), effects=[('may', [('banish', {'scope': 'chosen', 'side': 'own', 'types': ('item',)})])], cond=None, once=False, may=False, cost=None, text='ADVANCED CHEMISTRY When you play this character and whenever she quests, you may banish chosen item of yours. If you do, draw a card and get 1 ink drop.', partial=True)"
+   "Ability(name='ADVANCED CHEMISTRY', trigger=('play+quest',), effects=[('may', [('banish', {'scope': 'chosen', 'side': 'own', 'types': ('item',)})]), ('unsupported', 'If you do, draw a card and get 1 ink drop.', 'rider')], cond=None, once=False, may=False, cost=None, text='ADVANCED CHEMISTRY When you play this character and whenever she quests, you may banish chosen item of yours. If you do, draw a card and get 1 ink drop.', partial=True)"
   ],
   "unparsed": []
  },
  "14-94": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('damage', {'scope': 'chosen', 'types': ('character',)}, 3, False)], cond=None, once=False, may=False, cost=None, text='Deal 3 damage to chosen character. If that character has damage, deal 5 damage instead.', partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('damage', {'scope': 'chosen', 'types': ('character',)}, 3, False), ('unsupported', 'If that character has damage, deal 5 damage instead.', 'rider')], cond=None, once=False, may=False, cost=None, text='Deal 3 damage to chosen character. If that character has damage, deal 5 damage instead.', partial=True)"
   ],
   "unparsed": []
  },
@@ -5066,15 +5071,16 @@
   "unparsed": []
  },
  "9-126": {
-  "abilities": [],
+  "abilities": [
+   "Ability(name='STRAIGHT SHOOTER', trigger=('play',), effects=[('mods', {'scope': 'self'}, [('mod', 'str', 3)], 'turn')], cond=('shifted',), once=False, may=False, cost=None, text='STRAIGHT SHOOTER When you play this character, if you used Shift to play her, she gets +3 {S} this turn.', partial=False)"
+  ],
   "unparsed": [
-   "STRAIGHT SHOOTER When you play this character, if you used Shift to play her, she gets +3 {S} this turn.",
    "TRIPLE SHOT During your turn, whenever this character deals damage to another character in a challenge, deal the same amount of damage to up to 2 other chosen characters."
   ]
  },
  "9-127": {
   "abilities": [
-   "Ability(name=\"NOTE TO SELF, DON'T DIE\", trigger=('banishes',), effects=[('may', [('ready', {'scope': 'self'})])], cond=('my_turn',), once=False, may=False, cost=None, text=\"NOTE TO SELF, DON'T DIE During your turn, whenever this character banishes another character in a challenge, you may ready this character. If you do, she can't quest for the rest of this turn.\", partial=True)"
+   "Ability(name=\"NOTE TO SELF, DON'T DIE\", trigger=('banishes',), effects=[('may', [('ready', {'scope': 'self'})]), ('ifdo', [('cant', {'scope': 'self'}, ('quest',), 'turn')])], cond=('my_turn',), once=False, may=False, cost=None, text=\"NOTE TO SELF, DON'T DIE During your turn, whenever this character banishes another character in a challenge, you may ready this character. If you do, she can't quest for the rest of this turn.\", partial=False)"
   ],
   "unparsed": []
  },
@@ -5086,7 +5092,7 @@
  },
  "9-130": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('draw', 'each', 2), ('lore', 'each', 2), ('cant', {'scope': 'prev'}, ('quest',), 'turn')], cond=None, once=False, may=False, cost=None, text=\"Each player draws 2 cards and gains 2 lore. If 2 or more characters sang this song, ready them. They can't quest for the rest of this turn.\", partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('draw', 'each', 2), ('lore', 'each', 2), ('unsupported', 'If 2 or more characters sang this song, ready them.', 'rider'), ('cant', {'scope': 'prev'}, ('quest',), 'turn')], cond=None, once=False, may=False, cost=None, text=\"Each player draws 2 cards and gains 2 lore. If 2 or more characters sang this song, ready them. They can't quest for the rest of this turn.\", partial=True)"
   ],
   "unparsed": []
  },
@@ -5178,10 +5184,10 @@
   ]
  },
  "9-150": {
-  "abilities": [],
-  "unparsed": [
-   "ANCIENT INSIGHT Whenever you remove 1 or more damage from one of your characters, gain 2 lore."
-  ]
+  "abilities": [
+   "Ability(name='ANCIENT INSIGHT', trigger=('ev:heal', 'own'), effects=[('lore', 'you', 2)], cond=None, once=False, may=False, cost=None, text='ANCIENT INSIGHT Whenever you remove 1 or more damage from one of your characters, gain 2 lore.', partial=False)"
+  ],
+  "unparsed": []
  },
  "9-151": {
   "abilities": [
@@ -5215,7 +5221,7 @@
  },
  "9-157": {
   "abilities": [
-   "Ability(name=\"DON'T CALL ME CUTE\", trigger=('play',), effects=[('may', [('banish', {'scope': 'chosen', 'types': ('item',)})])], cond=None, once=False, may=False, cost=None, text=\"DON'T CALL ME CUTE When you play this character, you may banish chosen item. If you do, its player draws a card.\", partial=True)"
+   "Ability(name=\"DON'T CALL ME CUTE\", trigger=('play',), effects=[('may', [('banish', {'scope': 'chosen', 'types': ('item',)})]), ('unsupported', 'If you do, its player draws a card.', 'rider')], cond=None, once=False, may=False, cost=None, text=\"DON'T CALL ME CUTE When you play this character, you may banish chosen item. If you do, its player draws a card.\", partial=True)"
   ],
   "unparsed": []
  },
@@ -5348,7 +5354,7 @@
  },
  "9-18": {
   "abilities": [
-   "Ability(name='SIGNATURE RECIPE', trigger=('play',), effects=[('may', [('heal', {'scope': 'chosen', 'types': ('character',)}, 2)])], cond=None, once=False, may=False, cost=None, text='SIGNATURE RECIPE When you play this character, you may remove up to 2 damage from chosen character. If you removed damage this way, you may draw a card.', partial=True)"
+   "Ability(name='SIGNATURE RECIPE', trigger=('play',), effects=[('may', [('heal', {'scope': 'chosen', 'types': ('character',)}, 2)]), ('unsupported', 'If you removed damage this way, you may draw a card.', 'rider')], cond=None, once=False, may=False, cost=None, text='SIGNATURE RECIPE When you play this character, you may remove up to 2 damage from chosen character. If you removed damage this way, you may draw a card.', partial=True)"
   ],
   "unparsed": []
  },
@@ -5427,7 +5433,7 @@
  },
  "9-197": {
   "abilities": [
-   "Ability(name='', trigger=('action',), effects=[('mods', {'scope': 'chosen', 'types': ('character',)}, [('grant', 'resist', 2)], 'next')], cond=None, once=False, may=False, cost=None, text='Chosen character gains Resist +2 until the start of your next turn. If a Hero character is chosen, they can also challenge ready characters this turn.', partial=True)"
+   "Ability(name='', trigger=('action',), effects=[('mods', {'scope': 'chosen', 'types': ('character',)}, [('grant', 'resist', 2)], 'next'), ('unsupported', 'If a Hero character is chosen, they can also challenge ready characters this turn.', 'rider')], cond=None, once=False, may=False, cost=None, text='Chosen character gains Resist +2 until the start of your next turn. If a Hero character is chosen, they can also challenge ready characters this turn.', partial=True)"
   ],
   "unparsed": []
  },

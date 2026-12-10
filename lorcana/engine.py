@@ -135,6 +135,7 @@ class Game:
     resolving = ()          # (source uid, ability text) of the abilities resolving, innermost last
     bag = None              # triggered abilities waiting to resolve (generic.bag_scope), None when no bag is open
     bag_seq = 0
+    cur_effect = None       # the effect tuple resolving (generic._effect), for Decision.ir
 
     def __init__(self, decks, policies, seed=None, first=None, log=False):
         self.rng = random.Random(seed)

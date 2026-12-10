@@ -365,11 +365,22 @@ def run_effects(g, src, p, effects, ctx):
 
 
 def _effect(g, src, p, e, ctx):
+    was = g.cur_effect
+    g.cur_effect = e        # Decision.raw_effect / Decision.ir for any choice this effect asks
+    try:
+        _effect1(g, src, p, e, ctx)
+    finally:
+        g.cur_effect = was
+
+
+def _effect1(g, src, p, e, ctx):
     k = e[0]
     o = g.opp(p)
     pl = g.players[p]
     if k == "py":
         e[1](g, src, p, ctx)
+    elif k == "unsupported":
+        g.log(f"    (not implemented: {e[1]})")
     elif k == "ifelse":
         run_effects(g, src, p, e[2] if cond_ok(g, src, e[1], ctx) else e[3], ctx)
     elif k == "may":
@@ -712,7 +723,27 @@ def emit(g, ev, ctx):
             c = g.cards[u]
             if c.def_id in ids and c.zone == "play":
                 for ab in abil(c.def_id).by_trigger.get(key, ()):
-                    trigger(g, u, ab, ctx)
+                    if len(ab.trigger) < 2 or _ev_ok(g, u, ab.trigger[1], ctx):
+                        trigger(g, u, ab, ctx)
+
+
+def _ev_ok(g, u, who, ctx):
+    """Filter of a parsed event trigger: "self" (the event is about this card), "here" (a character moved to this
+    location), "own" / "opp" (the event's player, or the controller of the card it is about)."""
+    prev = ctx.get("prev") or []
+    if who == "self":
+        return u in prev
+    if who == "here":
+        return ctx.get("loc") == u
+    owner = g.cr(u).owner
+    pl = ctx.get("player")
+    if pl is None and prev:
+        pl = g.cr(prev[0]).owner
+    if who == "own":
+        return pl == owner
+    if who == "opp":
+        return pl is not None and pl != owner
+    return True
 
 
 def aura_flag(g, u, name, ctx=None):

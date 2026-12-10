@@ -5,9 +5,9 @@ through Hyperia City (set 14), plus older cards reprinted there.
 
 **1229 Core cards: 232 vanilla (keywords only, always work) and 997 with ability text.** Of those 997:
 
-- **parser:** 539 (54.1%) are read in full by the text parser alone.
+- **parser:** 557 (55.9%) are read in full by the text parser alone.
 - **override:** 997 (100.0%) have every line covered once the hand-written replacements in `custom*.py` are added, with no dropped rider and no handler that does nothing. This is the old "fully working" number; it says the card was parsed or hand-coded, not that it does what it says.
-- **structured:** 554 (55.6%) are covered with structured effects only, which bots can inspect. The rest run opaque Python handlers (`("py", fn)`) or are hand-written in `abilities.py`.
+- **structured:** 570 (57.2%) are covered with structured effects only, which bots can inspect. The rest run opaque Python handlers (`("py", fn)`) or are hand-written in `abilities.py`.
 - **verified:** 123 (12.3%) are named in a test (an upper bound: a card used as filler counts).
 
 Keywords (Shift, Evasive, Bodyguard, Ward, Rush, Resist, Challenger, Singer, Sing Together, Support, Reckless, Alert, Boost) work on every card.
@@ -16,13 +16,13 @@ Keywords (Shift, Evasive, Bodyguard, Ward, Rush, Resist, Challenger, Singer, Sin
 | --- | --- | --- | --- | --- | --- |
 | 2 | 1 | 0 | 1 | 0 | 0 |
 | 4 | 1 | 0 | 1 | 0 | 0 |
-| 9 | 164 | 124 | 164 | 124 | 24 |
-| 10 | 161 | 93 | 161 | 94 | 18 |
-| 11 | 167 | 84 | 167 | 84 | 23 |
-| 12 | 163 | 86 | 163 | 91 | 16 |
-| 13 | 171 | 70 | 171 | 78 | 21 |
-| 14 | 169 | 82 | 169 | 83 | 21 |
-| all | 997 | 539 | 997 | 554 | 123 |
+| 9 | 164 | 126 | 164 | 125 | 24 |
+| 10 | 161 | 96 | 161 | 97 | 18 |
+| 11 | 167 | 86 | 167 | 86 | 23 |
+| 12 | 163 | 88 | 163 | 93 | 16 |
+| 13 | 171 | 74 | 171 | 81 | 21 |
+| 14 | 169 | 87 | 169 | 88 | 21 |
+| all | 997 | 557 | 997 | 570 | 123 |
 
 ## Parser gaps that block the most cards
 
@@ -53,7 +53,6 @@ Each row is an unparsed wording (numbers and names blanked). *Fixes alone* count
 | 1 | 1 | chosen opponent chooses n of their characters and returns one of those cards to their hand, puts one on the bottom of their deck, and puts one on the top of the |
 | 1 | 1 | chosen opponent reveals their hand and discards each non-character card revealed this way. |
 | 1 | 1 | chosen player draws a card for each different ink type of characters you have in play. |
-| 1 | 1 | crowd pleaser whenever this character sings a song, gain n lore. |
 | 1 | 1 | deal n damage to chosen character. during your turn, when you discard this card, you may play it from your discard. |
 | 1 | 1 | deal n damage to each opposing character and location. then, deal n damage to each opposing character with evasive and each opposing location with evasive. |
 | 1 | 1 | during an opponent's turn, whenever one of your floodborn characters is banished, deal n damage to each opposing character. |
@@ -63,13 +62,14 @@ Each row is an unparsed wording (numbers and names blanked). *Fixes alone* count
 | 1 | 1 | during your turn, if n or more cards were put into your discard this turn, this character gets +n {l}. |
 | 1 | 1 | during your turn, if you've put a card under one of your characters or locations this turn, this character takes no damage from challenges. |
 | 1 | 1 | during your turn, when you discard this card, you may play this character from your discard. |
-| 1 | 1 | during your turn, whenever a card is put into your inkwell, chosen character gets -n {s} this turn. |
 | 1 | 1 | during your turn, whenever a toy character is banished, gain n lore. |
 | 1 | 1 | during your turn, whenever an item is banished, this character gains resist +n until the start of your next turn. |
-| 1 | 1 | during your turn, whenever an opposing character becomes exerted, gain n lore. |
 | 1 | 1 | during your turn, whenever an opposing villain character is banished, you may ready a character here. if you do, they can't quest for the rest of this turn. |
 | 1 | 1 | during your turn, whenever another character is banished in a challenge, you may ready chosen super character. if you do, they can't quest for the rest of this  |
 | 1 | 1 | during your turn, whenever one of your other toy characters is banished, chosen character of yours gains evasive until the start of your next turn. |
+| 1 | 1 | during your turn, whenever this character banishes another character in a challenge, draw a card and get n ink drop. |
+| 1 | 1 | during your turn, whenever this character deals damage to another character in a challenge, deal damage equal to this character's {s} to another chosen characte |
+| 1 | 1 | during your turn, whenever this character deals damage to another character in a challenge, deal the same amount of damage to up to n other chosen characters. |
 
 ### By opening phrase
 
@@ -77,11 +77,11 @@ Unparsed lines grouped by their first clause (up to 6 words): where a new gramma
 
 | Lines | Opening |
 | --- | --- |
-| 52 | when you play this character |
+| 48 | when you play this character |
 | 28 | whenever this character quests |
-| 26 | once during your turn |
-| 23 | during your turn |
 | 20 | {e} |
+| 19 | once during your turn |
+| 19 | during your turn |
 | 8 | at the end of your turn |
 | 5 | when you play this item |
 | 5 | while this character is exerted |
@@ -96,12 +96,12 @@ Unparsed lines grouped by their first clause (up to 6 words): where a new gramma
 | 3 | when you shift a character on |
 | 3 | whenever one of your floodborn characters |
 | 3 | during an opponent's turn |
-| 2 | whenever you remove n or more |
 | 2 | whenever one of your characters is |
 | 2 | whenever you put a card under |
 | 2 | you pay n {i} less to |
 | 2 | while there's a card under this |
 | 2 | {i} |
+| 2 | while you have a character here |
 
 ## Worlds 2026 top-deck cards bots can't inspect
 
