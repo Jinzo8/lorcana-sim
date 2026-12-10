@@ -1,0 +1,32 @@
+ZACH-O1     zach+search:sims=96,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop/assemble/combo amethyst-ruby-glasgow    value 0 policy true
+KRISTON-ER1 kriston-erl+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop/assemble/combo emerald-ruby-sky         value 0 policy true
+STARSCREEN-ER2 starscreen-erl+search:algo=mcts,iters=100,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop emerald-ruby-portugal    value 0 policy true
+MATT-O2     matt+search:sims=36,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop detectives-worlds        value 0 policy true
+MOOO-ER3    mooo-erl+search:algo=mcts,iters=30,cands=3,depth=1 emerald-ruby-sky         value 0 policy true
+STARSCREEN-O3 starscreen+search:sims=12,cands=3,depth=1 amethyst-steel-ccq       value 0 policy true
+MOOO-O4     mooo+search:sims=4,cands=2,depth=1 circle-of-life-worlds    value 0 policy true
+CODY-ER4    cody+search:algo=mcts,iters=10,cands=3,depth=1 emerald-ruby-portugal    value 0 policy true
+seeds: 1 ZACH-O1, 2 KRISTON-ER1, 3 STARSCREEN-ER2, 4 MATT-O2, 5 MOOO-ER3, 6 STARSCREEN-O3, 7 MOOO-O4, 8 CODY-ER4
+[26s] W1 1v8: (1) ZACH-O1 2-0 CODY-ER4 (8) -> ZACH-O1   games: ZACH-O1 (ZACH-O1 first, 15 turns); ZACH-O1 (CODY-ER4 first, 16 turns)
+[60s] W1 3v6: (3) STARSCREEN-ER2 0-2 STARSCREEN-O3 (6) -> STARSCREEN-O3   games: STARSCREEN-O3 (STARSCREEN-ER2 first, 18 turns); STARSCREEN-O3 (STARSCREEN-ER2 first, 22 turns)
+[91s] W1 4v5: (4) MATT-O2 2-0 MOOO-ER3 (5) -> MATT-O2   games: MATT-O2 (MOOO-ER3 first, 20 turns); MATT-O2 (MOOO-ER3 first, 16 turns)
+[91s] W1 2v7: (2) KRISTON-ER1 2-0 MOOO-O4 (7) -> KRISTON-ER1   games: KRISTON-ER1 (KRISTON-ER1 first, 27 turns); KRISTON-ER1 (MOOO-O4 first, 18 turns)
+[104s] L1 b: (3) STARSCREEN-ER2 0-2 MOOO-O4 (7) -> MOOO-O4   games: MOOO-O4 (STARSCREEN-ER2 first, 16 turns); MOOO-O4 (STARSCREEN-ER2 first, 18 turns)
+[140s] W semi 1: (1) ZACH-O1 0-2 MATT-O2 (4) -> MATT-O2   games: MATT-O2 (ZACH-O1 first, 16 turns); MATT-O2 (ZACH-O1 first, 18 turns)
+[144s] L1 a: (5) MOOO-ER3 1-2 CODY-ER4 (8) -> CODY-ER4   games: CODY-ER4 (MOOO-ER3 first, 22 turns); MOOO-ER3 (MOOO-ER3 first, 19 turns); CODY-ER4 (CODY-ER4 first, 19 turns)
+[184s] W semi 2: (2) KRISTON-ER1 1-2 STARSCREEN-O3 (6) -> STARSCREEN-O3   games: KRISTON-ER1 (KRISTON-ER1 first, 15 turns); STARSCREEN-O3 (STARSCREEN-O3 first, 15 turns); STARSCREEN-O3 (KRISTON-ER1 first, 18 turns)
+[202s] W final: (4) MATT-O2 2-0 STARSCREEN-O3 (6) -> MATT-O2   games: MATT-O2 (STARSCREEN-O3 first, 26 turns); MATT-O2 (STARSCREEN-O3 first, 18 turns)
+[207s] L2 b: (1) ZACH-O1 2-0 MOOO-O4 (7) -> ZACH-O1   games: ZACH-O1 (MOOO-O4 first, 28 turns); ZACH-O1 (MOOO-O4 first, 18 turns)
+[282s] L2 a: (2) KRISTON-ER1 2-0 CODY-ER4 (8) -> KRISTON-ER1   games: KRISTON-ER1 (KRISTON-ER1 first, 19 turns); KRISTON-ER1 (CODY-ER4 first, 23 turns)
+[434s] L3: (1) ZACH-O1 1-2 KRISTON-ER1 (2) -> KRISTON-ER1   games: ZACH-O1 (ZACH-O1 first, 17 turns); KRISTON-ER1 (KRISTON-ER1 first, 19 turns); KRISTON-ER1 (ZACH-O1 first, 30 turns)
+[521s] L final: (2) KRISTON-ER1 2-1 STARSCREEN-O3 (6) -> KRISTON-ER1   games: KRISTON-ER1 (KRISTON-ER1 first, 33 turns); STARSCREEN-O3 (STARSCREEN-O3 first, 19 turns); KRISTON-ER1 (KRISTON-ER1 first, 17 turns)
+[1040s] Grand final: (2) KRISTON-ER1 0-2 MATT-O2 (4) -> MATT-O2   games: MATT-O2 (KRISTON-ER1 first, 16 turns); MATT-O2 (KRISTON-ER1 first, 18 turns)
+
+14 matches in 1040.0s
+
+1   MATT-O2
+2   KRISTON-ER1
+3   STARSCREEN-O3
+4   ZACH-O1
+5-6 CODY-ER4, MOOO-O4
+7-8 MOOO-ER3, STARSCREEN-ER2

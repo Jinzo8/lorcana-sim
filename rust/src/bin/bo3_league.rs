@@ -24,6 +24,10 @@
 //! replace the defaults. --value sets MATT's value weight (default 4).
 //! Writes one JSON line per game (to --out or stdout) and the standings to stderr.
 //!
+//! --double-elim with 8 entrants: W1 1v8, 4v5, 2v7, 3v6; semis; final. Losers: L1 the W1 losers of each half,
+//! L2 the L1 winners v the semi loser of the other half, L3, then the losers' final v the winners' final loser;
+//! grand final with reset. Placings 1, 2, 3, 4, 5-6, 7-8. Rounds that don't depend on each other run together.
+//!
 //! --double-elim: instead of the round robin, a 6-entrant double-elimination bracket of Bo3 matches, seeded in
 //! --entries order (seed 1 first). Winners: R1 3v6, 4v5; semis 1 v (4/5), 2 v (3/6); final. Losers: R1 the semi
 //! losers v the R1 losers (crossed to avoid rematches), R2, then the losers' final v the winners' final loser.
@@ -466,7 +470,7 @@ fn main() {
 
 /// The double-elimination bracket (see the module doc). Seeds are indexes into `es` (0 = seed 1).
 fn double_elim(es: &[Entry], seed: u64, out: Option<String>) {
-    assert_eq!(es.len(), 6, "--double-elim needs 6 entrants");
+    assert!(es.len() == 6 || es.len() == 8, "--double-elim needs 6 or 8 entrants");
     let out: Arc<Mutex<Box<dyn Write + Send>>> = Arc::new(Mutex::new(match out {
         Some(f) => Box::new(std::fs::File::create(f).unwrap()),
         None => Box::new(std::io::stdout()),
@@ -519,6 +523,33 @@ fn double_elim(es: &[Entry], seed: u64, out: Option<String>) {
         hs.into_iter().map(|h| h.join().unwrap()).collect()
     };
     let n = |i: usize| es[i].name.clone();
+    if es.len() == 8 {
+        eprintln!("seeds: {}", (0..8).map(|i| format!("{} {}", i + 1, n(i))).collect::<Vec<_>>().join(", "));
+        let w1 = round(vec![("W1 1v8", 0, 7), ("W1 4v5", 3, 4), ("W1 2v7", 1, 6), ("W1 3v6", 2, 5)]);
+        // winners' semis and losers' R1 (the W1 losers, same half of the bracket) together
+        let r = round(vec![
+            ("W semi 1", w1[0].0, w1[1].0), ("W semi 2", w1[2].0, w1[3].0),
+            ("L1 a", w1[0].1, w1[1].1), ("L1 b", w1[2].1, w1[3].1),
+        ]);
+        let (sf, l1) = (r[..2].to_vec(), r[2..].to_vec());
+        // winners' final and losers' R2: the L1 winners meet the semi loser of the other half (no rematches)
+        let r = round(vec![("W final", sf[0].0, sf[1].0), ("L2 a", l1[0].0, sf[1].1), ("L2 b", l1[1].0, sf[0].1)]);
+        let (wf, l2) = (r[0], r[1..].to_vec());
+        let l3 = round(vec![("L3", l2[0].0, l2[1].0)]);
+        let lf = round(vec![("L final", l3[0].0, wf.1)]);
+        let (wchamp, lchamp) = (wf.0, lf[0].0);
+        let gf = round(vec![("Grand final", wchamp, lchamp)]);
+        let champ = if gf[0].0 == wchamp { wchamp } else { round(vec![("Grand final reset", wchamp, lchamp)])[0].0 };
+        let second = if champ == wchamp { lchamp } else { wchamp };
+        eprintln!("\n{} matches in {:.1}s\n", m, t0.elapsed().as_secs_f64());
+        eprintln!("1   {}", n(champ));
+        eprintln!("2   {}", n(second));
+        eprintln!("3   {}", n(lf[0].1));
+        eprintln!("4   {}", n(l3[0].1));
+        eprintln!("5-6 {}, {}", n(l2[0].1), n(l2[1].1));
+        eprintln!("7-8 {}, {}", n(l1[0].1), n(l1[1].1));
+        return;
+    }
     eprintln!("seeds: {}", (0..6).map(|i| format!("{} {}", i + 1, n(i))).collect::<Vec<_>>().join(", "));
     let r1 = round(vec![("W1 3v6", 2, 5), ("W1 4v5", 3, 4)]);
     let sf = round(vec![("W semi 1", 0, r1[1].0), ("W semi 2", 1, r1[0].0)]);
