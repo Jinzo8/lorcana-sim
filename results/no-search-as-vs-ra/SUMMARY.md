@@ -12,5 +12,7 @@ Logged: the first 600 games of each KRISTON-LITE row replayed in Python with bat
 | MOOO (Ru/Am) vs CODY (Am/St) | 59.8% | 64% / 55% |
 | CODY (Am/St) vs CODY (Ru/Am) | 43.7% | 49% / 39% |
 
+**2026-12-10: these rows predate the Shere Khan ink-drop fix (results/rules-audit/REPORT.md); rerun rows in results/rules-audit/rerun/ put Am/St about 0.9 points lower.**
+
 Files: kl-*.jsonl / mooo-*.jsonl / cody-as.jsonl (Rust, with per-turn stats: quested, challenged, chars played,
 unspent ink), kl-*-logged.jsonl + kl-*-logs/ (Python logs).

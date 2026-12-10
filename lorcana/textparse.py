@@ -700,8 +700,11 @@ _TRIGGERS = [
     (r"Whenever one of your other (?:(?P<cls>[A-Z][\w ]*?) )?characters is banished in a challenge,? ", ("your_banished_ch", "cls")),
     (r"When this character is challenged,? ", ("challenged",)),
     (r"Whenever (?:he|she|it) challenges another character,? ", ("challenges",)),
-    (r"Whenever one of your (?:other )?(?:(?P<cls>[A-Z][\w ]*?) )?characters challenges another character,? ", ("your_challenges", "cls")),
-    (r"Whenever one of your (?:other )?(?:(?P<cls>[A-Z][\w ]*?) )?characters banishes another character in a challenge,? ", ("your_banishes", "cls")),
+    # "other": the third element (True) keeps the card from triggering on itself (generic._cls_ok)
+    (r"Whenever one of your other (?:(?P<cls>[A-Z][\w ]*?) )?characters challenges another character,? ", ("your_challenges", "cls", True)),
+    (r"Whenever one of your (?:(?P<cls>[A-Z][\w ]*?) )?characters challenges another character,? ", ("your_challenges", "cls")),
+    (r"Whenever one of your other (?:(?P<cls>[A-Z][\w ]*?) )?characters banishes another character in a challenge,? ", ("your_banishes", "cls", True)),
+    (r"Whenever one of your (?:(?P<cls>[A-Z][\w ]*?) )?characters banishes another character in a challenge,? ", ("your_banishes", "cls")),
     (r"Whenever you put a card under this character,? ", ("boosted",)),
     (r"Whenever you put a card under one of your characters or locations,? ", ("you_boost",)),
     (r"Whenever an opponent plays a (song|character|action|item),? ", ("opp_play", "1")),
@@ -810,10 +813,12 @@ def _parse_ability(name, body, line, d):
         ab.effects, ab.partial = parse_body(m.group(2))
         return ab
 
-    m = re.match(r"Once (?:during|per) your turn, (.*)$", body)
+    my_turn_only = False
+    m = re.match(r"Once (during|per) your turn, (.*)$", body)
     if m:
         ab.once = True
-        body = m.group(1)
+        my_turn_only = m.group(1) == "during"   # "Once during your turn, whenever ...": never on an opponent's turn
+        body = m.group(2)
         body = body[0].upper() + body[1:]
     m = re.match(r"During (your turn|an opponent's turn|opponents' turns), ((?:when|whenever) .*)$", body)
     if m:
@@ -844,6 +849,8 @@ def _parse_ability(name, body, line, d):
                 rest = md.group(1)
             rest = rest[0].upper() + rest[1:] if rest else rest
             ab.effects, ab.partial = parse_body(rest)
+            if my_turn_only:
+                ab.cond = ("my_turn",) if ab.cond is None else ("and", ("my_turn",), ab.cond)
             return ab
 
     # ---- actions: the whole text is the effect
