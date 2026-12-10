@@ -33,6 +33,9 @@ pub struct BotConfig {
     /// gate the combo plan: only from own turn 5, and only against fast colours (matchup profile fast >= 0.5) or
     /// when the sweep would banish 3+ characters; pieces are protected from ink and discard only against fast colours
     pub combo_gate: bool,
+    /// apply the deck notes (bot/notes.rs) when the bot's own deck matches one. Off here so bot_config stays the
+    /// Python bots move for move; the roster (bot/roster.rs) turns it on for every bot ("-notes" turns it off).
+    pub notes: bool,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search)
@@ -50,6 +53,7 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         fund,
         combo: 0.0,
         combo_gate: false,
+        notes: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -67,12 +71,22 @@ pub struct HumanPolicy {
     pub gr: Greedy,
     /// [moves that were the human model's top pick, moves chosen among 2+ options]
     pub agree: [u64; 2],
+    /// the deck note for this bot's deck, once looked up
+    note: std::cell::OnceCell<Option<&'static super::notes::DeckNote>>,
 }
 
 impl HumanPolicy {
     /// Python: HumanPolicy(seed) with random.Random(seed) for an int seed
     pub fn new(cfg: BotConfig, seed: u64) -> Self {
-        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0] }
+        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], note: Default::default() }
+    }
+
+    /// The deck note this bot applies (None when notes are off or no note matches its deck).
+    pub fn deck_note(&self, g: &Game, p: u8) -> Option<&'static super::notes::DeckNote> {
+        if !self.cfg.notes {
+            return None;
+        }
+        *self.note.get_or_init(|| super::notes::for_player(g, p))
     }
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
@@ -140,6 +154,9 @@ impl HumanPolicy {
                 inks = other;
             }
         }
+        if let Some(n) = self.deck_note(g, p) {
+            inks = super::notes::filter_inks(n, g, p, inks);
+        }
         let i = self.gr.ink_pick(g, p, &inks);
         Ok(inks[i].clone())
     }
@@ -202,6 +219,12 @@ impl HumanPolicy {
         if self.cfg.combo != 0.0 {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += combo_logit(g, p, a, self.cfg.combo, self.cfg.combo_gate);
+            }
+        }
+        if let Some(n) = self.deck_note(g, p) {
+            let f = super::notes::logits(n, g, p, actions);
+            for i in 0..lp.len() {
+                lp[i] += f[i];
             }
         }
         (lp, top)
@@ -334,6 +357,11 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        if let Some(n) = self.deck_note(g, p) {
+            if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
+                return Some(j);
+            }
+        }
         if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) && kind.starts_with("discard") && kind != "discard_from_opponent" {
             // keep the combo pieces: pick among the other cards when there are any
             let keep: Vec<usize> = (0..options.len())
