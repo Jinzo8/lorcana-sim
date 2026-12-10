@@ -44,6 +44,9 @@ pub struct SearchConfig {
     pub prior: f64,
     /// temperature of ai.win_prob
     pub wp_t: f64,
+    /// don't use the opponent's real 60 cards: refill their unseen cards from a known list with their revealed
+    /// colours that fits every card seen so far (as a player guesses the list), or keep the real ones if none fits
+    pub infer: bool,
     /// skip the search when the instinct's top move leads the runner-up by more than this many nats (0 = never)
     pub sure: f64,
 }
@@ -60,6 +63,7 @@ impl Default for SearchConfig {
             prior: 0.02,
             wp_t: 25.0,
             sure: 0.0,
+            infer: false,
         }
     }
 }
@@ -125,6 +129,68 @@ pub fn determinize(h: &mut Game, p: u8, rng: &mut PyRandom) {
     h.plm(p).deck = mine;
 }
 
+/// The known lists (matchup.META_DECKS) the opponent of p could be playing: their colours match the revealed ones
+/// (or the colours of the cards seen, without a reveal) and they hold every card seen so far.
+/// Returns each fitting list's unseen remainder (card indexes).
+fn fitting_lists(g: &Game, p: u8) -> Vec<Vec<u16>> {
+    use super::matchup::{deck_colors, opp_colors, META_DECKS};
+    let o = Game::opp(p);
+    let op = g.pl(o);
+    let seen: Vec<u16> = (0..g.cards.len() as Uid)
+        .filter(|&u| g.c(u).owner == o && !matches!(g.c(u).zone, Zone::Deck | Zone::Hand) || op.known_hand.contains(u) && g.c(u).owner == o)
+        .map(|u| g.c(u).d.idx)
+        .collect();
+    let cols = opp_colors(g, p);
+    let mut out = vec![];
+    for name in META_DECKS {
+        let Some(mut list) = crate::cards::deck(name) else { continue };
+        if list.len() != g.cards.iter().filter(|c| c.owner == o).count() {
+            continue;
+        }
+        let dc = deck_colors(&list);
+        if let Some(c) = cols {
+            if dc != c {
+                continue;
+            }
+        }
+        let mut ok = true;
+        for &i in &seen {
+            match list.iter().position(|&x| x == i) {
+                Some(k) => {
+                    list.swap_remove(k);
+                }
+                None => {
+                    ok = false;
+                    break;
+                }
+            }
+        }
+        if ok {
+            out.push(list);
+        }
+    }
+    out
+}
+
+/// Rewrite the opponent's unseen cards (hand except known cards, and deck) from a guessed list.
+fn infer_hidden(h: &mut Game, p: u8, rng: &mut PyRandom, lists: &[Vec<u16>]) {
+    if lists.is_empty() {
+        return;
+    }
+    let o = Game::opp(p);
+    let mut rest = lists[rng.randbelow(lists.len())].clone();
+    let op = h.pl(o);
+    let unseen: Vec<Uid> = op.hand.iter().filter(|&&u| !op.known_hand.contains(u)).chain(op.deck.iter()).copied().collect();
+    if unseen.len() != rest.len() {
+        return;
+    }
+    rng.shuffle(&mut rest);
+    for (u, i) in unseen.into_iter().zip(rest) {
+        h.cm(u).d = crate::cards::card(i);
+    }
+    h.refresh_auras();
+}
+
 impl SearchPolicy {
     pub fn new(cfg: SearchConfig, seed: u64) -> Self {
         let base = HumanPolicy::new(bot_config(&cfg.base).expect("unknown base bot"), seed);
@@ -145,9 +211,12 @@ impl SearchPolicy {
     }
 
     /// One rollout of move `a` with sample number j: the value for p (chance to win).
-    fn rollout(&self, g: &Game, p: u8, a: &Action, s: u64) -> f64 {
+    fn rollout(&self, g: &Game, p: u8, a: &Action, s: u64, lists: &[Vec<u16>]) -> f64 {
         let mut h = g.clone_with(self.roll_pols(s));
         let mut rng = PyRandom::new(mix(s) >> 11);
+        if self.cfg.infer {
+            infer_hidden(&mut h, p, &mut rng, lists);
+        }
         determinize(&mut h, p, &mut rng);
         h.rng = PyRandom::new(mix(s ^ 0xABCD) >> 11);
         let _ = (|| -> crate::state::Res {
@@ -203,6 +272,7 @@ impl SearchPolicy {
         let score = |sum: f64, n: usize, i: usize| sum / n.max(1) as f64 + self.cfg.prior * (lp[i] - lmax);
         let mut sum = vec![0.0f64; acts.len()];
         let mut cnt = vec![0usize; acts.len()];
+        let lists = if self.cfg.infer { fitting_lists(g, p) } else { vec![] };
         let mut alive = order.clone();
         let rounds = (usize::BITS - (alive.len() - 1).leading_zeros()).max(1) as usize; // ceil(log2 n)
         for r in 0..rounds {
@@ -210,7 +280,7 @@ impl SearchPolicy {
             for &i in &alive {
                 for _ in 0..per {
                     let j = cnt[i] as u64;
-                    sum[i] += self.rollout(g, p, &acts[i], dseed ^ mix(j + 1));
+                    sum[i] += self.rollout(g, p, &acts[i], dseed ^ mix(j + 1), &lists);
                     cnt[i] += 1;
                     self.stats.rollouts += 1;
                 }
