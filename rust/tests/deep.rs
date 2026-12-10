@@ -56,7 +56,7 @@ fn pieces_ignore_which_hidden_cards_are_in_hand() {
         let a = deck(names[(s as usize) % names.len()]).unwrap();
         let b = deck(names[(s as usize * 5 + 1) % names.len()]).unwrap();
         let mk = |k: u64| -> Box<dyn Policy> {
-            Box::new(Checker { inner: roster::build("mooo", s * 10 + k).unwrap(), rng: PyRandom::new(s * 99 + k), checked: checked.clone() })
+            Box::new(Checker { inner: roster::build("mooo-nodeep", s * 10 + k).unwrap(), rng: PyRandom::new(s * 99 + k), checked: checked.clone() })
         };
         let mut g = Game::new([&a, &b], [mk(1), mk(2)], s, Some((s % 2) as u8));
         g.play_game();
@@ -70,7 +70,11 @@ fn names_and_weights() {
     assert_eq!(s.cfg.deep, DeepCfg::all());
     let s = roster::resolve("mooo-deep@hand=2;par").unwrap();
     assert_eq!(s.cfg.deep, DeepCfg { hand: 2.0, par: 1.0, ..Default::default() });
-    assert!(!roster::resolve("mooo").unwrap().cfg.deep.any());
+    // on by default for the roster bots, off with "-nodeep" and for the Python-parity bots
+    assert_eq!(roster::resolve("mooo").unwrap().cfg.deep, DeepCfg::all());
+    assert!(!roster::resolve("mooo-nodeep").unwrap().cfg.deep.any());
+    assert!(!roster::resolve("mooo-nodeep+search").unwrap().cfg.deep.any());
+    assert!(!roster::resolve("mooo-v4").unwrap().cfg.deep.any());
     // under the search the pieces also score the leaves
     let s = roster::resolve("mooo-deep@safe+search").unwrap();
     let c = s.search.unwrap();

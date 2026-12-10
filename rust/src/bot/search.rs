@@ -473,6 +473,10 @@ impl SearchPolicy {
     fn roll_pols_goal(&self, s: u64, goal: Option<(u8, Goal)>) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
             let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown rollout bot");
+            // rollouts stay light: the deep principles only when the rollout bot's name asks for them
+            if !self.cfg.roll.contains("-deep") {
+                c.deep = super::deep::DeepCfg::default();
+            }
             if let Some(t) = self.cfg.roll_temp {
                 c.temp = t;
             }

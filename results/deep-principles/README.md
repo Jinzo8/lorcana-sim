@@ -1,6 +1,6 @@
 # Deep principles (2026-12-10)
 
-Five soft pieces about time, in `rust/src/bot/deep.rs`, each with its own weight and all off by default. None is a
+Five soft pieces about time, in `rust/src/bot/deep.rs`, each with its own weight. None is a
 hard rule: each is a nudge on the bot's move scores, a term on the search's leaf, a price inside `evaluate`, or an
 ink filter that never removes the last choice.
 
@@ -12,7 +12,12 @@ ink filter that never removes the last choice.
 | `role` | Who is the beatdown, by matchup | `lorcana/data/role_table.json` (long-game edge of our list against theirs) leans challenges or quests. |
 | `engine` | Kill the engine, not the biggest body | Ink of a character's cost its stats don't explain, when its text keeps working; added to `evaluate` and to challenge scores. |
 
-Use: `mooo-deep` (all five at weight 1), `mooo-deep@hand;par` (only those), `mooo-deep@hand=4;engine=2` (weights).
+**Default (Hayden, 2026-12-10): on at weight 1 for every roster bot** except the `-v4` Python-parity bots, although
+the tests below show no gain: the pieces are sound Lorcana and the sim's bots may not yet be good enough to punish
+what they prevent. `mooo-nodeep` turns them off; in the tables below "mooo (baseline)" is today's `mooo-nodeep` and
+"mooo-deep" is today's `mooo`.
+
+Use: `mooo-nodeep` (off), `mooo-deep@hand;par` (only those), `mooo-deep@hand=4;engine=2` (weights).
 With `+search` the hand, safe and par pieces also score the leaves (`leaf_deep`, 0.05 per lore).
 
 The sixth idea from the gap report, reading the opponent's hand from their plays, is PR 176 (opt-in, no gain).
@@ -71,7 +76,7 @@ not worth it. `mooo-deep+search` plays (48 games vs MOOO: 37-11, baseline 38-10 
 
 ```
 cd rust && cargo build --release
-target/release/search_league --player mooo-deep --opp cody,matt,mooo --games 5760 --seed 1000
+target/release/search_league --player mooo --opp cody-nodeep,matt-nodeep,mooo-nodeep --games 5760 --seed 1000
 target/release/deepcheck --games 3000 --seed 20000 > rows0.csv     # also seeds 25000, 30000, 35000
 python tools/deep_check.py rows0.csv rows1.csv rows2.csv rows3.csv
 ```

@@ -119,6 +119,11 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     let mut cfg = bot_config(bot)?;
     // deck notes on, except for the -v4 bots, which stay the Python bots move for move
     cfg.notes = cfg.net != super::human::Net::V4;
+    // deep principles (bot/deep.rs) on at weight 1 for the same bots (Hayden, 2026-12-10); "-nodeep" turns them
+    // off, "-deep@..." sets the pieces and weights
+    if cfg.net != super::human::Net::V4 {
+        cfg.deep = super::deep::DeepCfg::all();
+    }
     let name: &'static str = match lower.as_str() {
         "zach" => "zach",
         "starscreen" => "starscreen",
@@ -156,6 +161,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-notes": play without the deck notes (bot/notes.rs), which every roster bot applies by default
     let no_notes = name.contains("-notes");
     let name = &name.replace("-notes", "");
+    // "-nodeep": play without the deep principles (bot/deep.rs), which every roster bot applies by default
+    let no_deep = name.contains("-nodeep");
+    let name = &name.replace("-nodeep", "");
     // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
     let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
@@ -196,7 +204,10 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             }
         }
     }
-    // a "-deep" bot's search adds the pieces' position score to its leaves (unless the name set it)
+    if no_deep {
+        s.cfg.deep = super::deep::DeepCfg::default();
+    }
+    // with the deep principles on, the search adds their position score to its leaves (unless the name set it)
     if s.cfg.deep.any() {
         if let Some(c) = s.search.as_mut() {
             c.deep = s.cfg.deep;
