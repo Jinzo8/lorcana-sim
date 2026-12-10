@@ -22,6 +22,8 @@ pub mod rng;
 pub mod state;
 pub mod trace;
 pub mod val;
+pub mod value;
+pub mod learn;
 
 pub use game::{Action, Game};
 pub use state::{GameOver, Res, Uid};

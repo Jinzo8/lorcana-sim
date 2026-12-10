@@ -65,7 +65,8 @@ pub struct SearchConfig {
     pub sure: f64,
     /// keep the bot's own move unless another candidate's score beats it by at least this much (chance to win)
     pub margin: f64,
-    /// leaf score: "eval" (win_prob of ai.evaluate), "learned" (the learned win model, learned.win_logit) or
+    /// leaf score: "value" (default: the value model, src/value, judged only from what the searching player can
+    /// see), "eval" (win_prob of ai.evaluate), "learned" (the learned win model, learned.win_logit) or
     /// "starscreen" (evaluate + STARSCREEN's principle terms, eval::starscreen_delta)
     pub leaf: String,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
@@ -87,7 +88,7 @@ impl Default for SearchConfig {
             infer: false,
             roll_gain: None,
             margin: 0.0,
-            leaf: "eval".into(),
+            leaf: "value".into(),
             hide: true,
         }
     }
@@ -148,6 +149,10 @@ impl Searchable for HumanPolicy {
         }
         a
     }
+    /// the v5 model's turn context (previous move this turn)
+    fn note_move(&mut self, g: &Game, _p: u8, a: &Action) {
+        HumanPolicy::note_move(self, g, a)
+    }
 }
 
 pub struct SearchPolicy {
@@ -172,6 +177,7 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     }
     match cfg.leaf.as_str() {
         "learned" => 1.0 / (1.0 + (-win_logit(h, p).clamp(-50.0, 50.0)).exp()),
+        "value" => crate::value::win_prob(h, p),
         // STARSCREEN: the evaluation plus its principle terms (eval::starscreen_delta)
         "starscreen" => win_prob(evaluate(h, p) + starscreen_delta(h, p), cfg.wp_t, 0.0),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),

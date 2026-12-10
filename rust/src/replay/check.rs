@@ -1124,7 +1124,9 @@ pub fn walk(dir: &std::path::Path, f: &mut dyn FnMut(&std::path::Path)) {
         if e.file_name().to_string_lossy().starts_with('.') {
             continue;
         }
-        if p.is_dir() {
+        // the entry's own type (no extra stat per file: slow on network and VM-shared folders)
+        let is_dir = e.file_type().map_or(false, |t| if t.is_symlink() { p.is_dir() } else { t.is_dir() });
+        if is_dir {
             walk(&p, f);
         } else {
             f(&p);

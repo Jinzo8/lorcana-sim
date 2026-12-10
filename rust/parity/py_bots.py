@@ -8,6 +8,9 @@ Python loops over math.tanh / math.exp / math.log, in the order the Rust port us
 --numpy keeps numpy, to measure how often the real thing differs.
 
 Usage (repo root): python rust/parity/py_bots.py <bot-a> <bot-b> <deck-a> <deck-b> <first-seed> <n-games> [--numpy]
+
+Compare with `bottrace cody-v4 matt-v4 ...`: in Rust the plain names play on the v5 human move model since
+2026-12-10, and the Python bots are the v4 ones. Here "cody-v4" and "cody" are the same bot.
 """
 import math
 import os
@@ -211,7 +214,7 @@ class Logged:
 
 
 def make(name, seed):
-    cfg = bot_config(name)
+    cfg = bot_config(name[:-3] if name.endswith("-v4") else name)
     pol = ai.HumanPolicy(seed, **cfg["kw"])
     pol.mull_style = cfg["mull_style"]
     pol.mull_human = cfg["mull_human"]
