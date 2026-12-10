@@ -1,0 +1,116 @@
+{
+  "cody": {
+    "bot": "cody-nodeep",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+  },
+  "cody-deep": {
+    "bot": "cody",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "kriston": {
+    "bot": "kriston",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "matt": {
+    "bot": "matt-nodeep",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+  },
+  "matt-deep": {
+    "bot": "matt",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "mimic": {
+    "bot": "mimic",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "mooo": {
+    "bot": "mooo-nodeep",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+  },
+  "mooo+search": {
+    "bot": "mooo+search-nodeep",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+  },
+  "mooo+turnplan+search": {
+    "bot": "mooo+turnplan+search",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "quick run: 16 blocks against cody, matt and mooo"
+  },
+  "mooo-deep": {
+    "bot": "mooo",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "mooo-evalbase": {
+    "bot": "mooo-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "mooo-turnplan": {
+    "bot": "mooo-turnplan",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "mooo-v5": {
+    "bot": "mooo-v5",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "search-all": {
+    "bot": "mooo+search:lines=true,leaf=value_noctl",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-deep": {
+    "bot": "mooo+search",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-evalbase": {
+    "bot": "mooo+search-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-lines": {
+    "bot": "mooo+search:lines=true-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-lines-turnplan": {
+    "bot": "mooo+turnplan+search:lines=true-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-noctl": {
+    "bot": "mooo+search:leaf=value_noctl-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  }
+}

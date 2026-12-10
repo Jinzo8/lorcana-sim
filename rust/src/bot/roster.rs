@@ -11,6 +11,8 @@
 //!                                          settings, "mooo+turnplan+search" keeps it on under the search
 //!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
 //!                                          default when its own deck matches one (bot_config alone keeps them off)
+//!   "mooo+cfg:principles=1,race=0.5"       any numeric or on/off BotConfig field set by name (BotConfig::set);
+//!                                          goes last, after any search switch: "mooo+search:sims=24+cfg:fund=3"
 //! A bot whose `allow_search` is false refuses "+search" (and plays without search even if it had a default).
 //!
 //! To give a new bot the search: implement `search::Searchable` for its policy (every method has a default),
@@ -176,6 +178,12 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-notes": play without the deck notes (bot/notes.rs), which every roster bot applies by default
     let no_notes = name.contains("-notes");
     let name = &name.replace("-notes", "");
+    // "+cfg:key=value,..." (always last): BotConfig fields set by name, e.g. "mooo+search+cfg:principles=1"
+    let (name, cfg_opts) = match name.split_once("+cfg:") {
+        Some((n, o)) => (n.to_string(), Some(o.to_string())),
+        None => (name.to_string(), None),
+    };
+    let name = &name;
     // "-nodeep": play without the deep principles (bot/deep.rs), which every roster bot applies by default
     let no_deep = name.contains("-nodeep");
     let name = &name.replace("-nodeep", "");
@@ -248,6 +256,10 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     }
     if no_notes {
         s.cfg.notes = false;
+    }
+    for kv in cfg_opts.iter().flat_map(|o| o.split(',')).filter(|kv| !kv.is_empty()) {
+        let (k, v) = kv.split_once('=').ok_or_else(|| format!("bot setting {kv}: expected key=value"))?;
+        s.cfg.set(k.trim(), v.trim())?;
     }
     // with the search on, the planner only when the name asks for it ("+turnplan+search"); without it, on for every
     // bot but the -v4 ones ("zach-search" plays as "mooo")
