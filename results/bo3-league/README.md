@@ -153,3 +153,21 @@ CODY on tree search). Seed 720000, 10 matches, 6 min. Log `de-5.txt`, games `de-
 
 Champion STARSCREEN (undefeated, grand final MATT 2-1). Placings 1 STARSCREEN, 2 MATT, 3 ZACH, 4 KRISTON, 5-6 MOOO
 and CODY. KRISTON on a real Amethyst/Ruby list beat CODY 2-0 and MOOO 2-0 and took ZACH to 3 games.
+
+## de5x (2026-12-10, cloud): de-5 setup, 6 tournaments
+
+`entries-de5.json` on seeds 720000 (de-5) and 730000-770000, two brackets at a time. Logs and games in `de5x/`,
+totals in `de5x/summary.txt`.
+
+| Bot | Search | Deck | Titles | Avg place | Matches | Games |
+|---|---|---|---|---|---|---|
+| STARSCREEN | tier 1 flat | Amber/Steel | 4 | 2.08 | 13-4 | 28-13 (68%) |
+| ZACH | tier 2 flat | Princess | 2 | 2.42 | 18-8 | 42-21 (67%) |
+| MOOO | tier 2 tree | Detectives | 0 | 3.67 | 9-12 | 22-29 (43%) |
+| KRISTON | tier 1 tree | Amethyst/Ruby Glasgow | 0 | 3.83 | 11-12 | 27-28 (49%) |
+| MATT | tier 3 flat | Amethyst/Steel | 0 | 4.25 | 4-12 | 12-27 (31%) |
+| CODY | tier 3 tree | Emerald/Amethyst RED | 0 | 4.75 | 5-12 | 13-26 (33%) |
+
+The two flat-search bots in tiers 1-2 won every title; the tier-3 bots finished last. Within a tier the flat bot
+beat the tree bot head to head in tiers 1 and 2 (STARSCREEN 4-1 in matches over KRISTON, ZACH 7-1 over MOOO); in
+tier 3 CODY led MATT 2-1. Each bot still has its own deck, so search and deck are not separated.
