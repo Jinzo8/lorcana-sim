@@ -644,7 +644,15 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
             damage_chosen(g, p, n)?;
         }
         C2_31 => banish_chosen(g, p, |g, u| strength(g, u, false) >= 5, false)?, // World's Greatest Criminal Mind
-        C10_197 => damage_chosen(g, p, 4)?, // He Hurled His Thunderbolt
+        C10_197 => {
+            // He Hurled His Thunderbolt: 4 damage, then your Deity characters gain Challenger +2 this turn
+            damage_chosen(g, p, 4)?;
+            for u in g.chars(p) {
+                if g.c(u).d.has_cls(CLS_DEITY) {
+                    g.cm(u).tmp.add("challenger", 2);
+                }
+            }
+        }
         C4_28 => look_and_take(g, p, 5, |g, u| g.c(u).d.is_char(), 2, "look_take")?, // Look at This Family
         // ---- Emerald/Amber "Circle of Life" (Worlds 2026 #1)
         C13_85 => {

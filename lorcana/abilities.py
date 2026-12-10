@@ -410,8 +410,11 @@ def on_play(g, uid, shifted=False):
         damage_chosen(g, p, len(g.chars(p)))
     elif did == "2-31":     # World's Greatest Criminal Mind
         banish_chosen(g, p, lambda u: strength(g, u) >= 5, may=False)
-    elif did == "10-197":   # He Hurled His Thunderbolt
+    elif did == "10-197":   # He Hurled His Thunderbolt: 4 damage, your Deity characters gain Challenger +2
         damage_chosen(g, p, 4)
+        for u in g.chars(p):
+            if g.c(u).d.has_class("Deity"):
+                g.c(u).tmp["challenger"] = g.c(u).tmp.get("challenger", 0) + 2
     elif did == "4-28":     # Look at This Family
         look_and_take(g, p, 5, lambda cc: cc.d.type == "character", max_take=2)
 

@@ -283,3 +283,23 @@ fn text_matches_are_pinned() {
     assert!(digs_text(text("13-20")), "Jasmine: each player draws a card");
     assert!(digs_text(text("12-2")), "Monterey Jack: top card into your hand");
 }
+
+#[test]
+fn thunderbolt_gives_deities_challenger() {
+    const BOLT: &str = "10-197"; // He Hurled His Thunderbolt: 4 damage; your Deity characters gain Challenger +2
+    const HERMES: &str = "10-112"; // a Deity
+    let mut g = table(&[BOLT, HERMES, MILO]);
+    put(&mut g, 0, MILO, Zone::Play); // 5 willpower: takes the 4 damage (the test policy picks the first option)
+    let hermes = put(&mut g, 0, HERMES, Zone::Play);
+    let mine = put(&mut g, 0, THOMAS, Zone::Play);
+    let theirs = put(&mut g, 1, HERMES, Zone::Play);
+    let target = put(&mut g, 1, THOMAS, Zone::Play);
+    g.cm(target).exerted = true;
+    let before = ab::challenge_damage(&g, hermes, true);
+    let bolt = put(&mut g, 0, BOLT, Zone::Hand);
+    ink(&mut g, 0, 4);
+    g.do_action(&Action::Play(bolt)).unwrap();
+    assert_eq!(ab::challenge_damage(&g, hermes, true), before + 2);
+    assert_eq!(g.c(mine).tmp.get("challenger"), 0, "not a Deity");
+    assert_eq!(g.c(theirs).tmp.get("challenger"), 0, "not mine");
+}
