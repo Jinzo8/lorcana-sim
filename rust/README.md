@@ -175,6 +175,20 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
 | Bots | `python rust/parity/py_bots.py <bot-a> <bot-b> <deck-a> <deck-b> <seed> <n>` vs `bottrace <bot-a>-v4 <bot-b>-v4 ...` | every decision of bot-vs-bot games (numpy kernels swapped for plain loops; `--numpy` keeps numpy) |
 | Replays | `python rust/parity/py_replays.py data/replays > py.jsonl`, `rust/target/release/replays data/replays > rs.jsonl`, `python rust/parity/diff_replays.py py.jsonl rs.jsonl` | every game record and every decision: the state, the move and the sim check's status, detail and mapping problems |
 
+## Rules invariants and move judge (`rulecheck`)
+
+`src/bin/rulecheck.rs` plays games and re-derives, at every decision, what the rules demand of the state and of
+the moves on offer (zones, lethal damage, drying, exerted-only challenges, Evasive, Bodyguard, Reckless, Ward on
+choices, one ink a turn). Mode `plays` also flags moves nobody makes on purpose (an action card that changes
+nothing, the winning quests left on the table). It prints each kind of violation with a count and the first
+example, and exits 1 if there is any. Run it after a rule or card change; the findings of the first run are in
+results/engine-audit.
+
+```sh
+rust/target/release/rulecheck random 1 40000                        # random piles of every Core card, random play (30 s)
+rust/target/release/rulecheck plays 1000 900 proven mooo,matt,cody  # bots on the proven decks, moves judged (4 min)
+```
+
 ## Results (2026-12-09, cloud container, CPython 3.13)
 
 - **Engine and cards:** identical on all 361 pairings of the 19 named decks and on pools covering every

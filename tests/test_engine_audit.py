@@ -1,0 +1,79 @@
+"""Engine and card rulings found by the 2026-12-10 logic audit (results/engine-audit/README.md). The same cases run
+on the Rust engine in rust/tests/rules.rs."""
+from lorcana import abilities as A
+from lorcana.cards import CARDS
+from lorcana.sanity import cares_about_plays, prune
+from tests.test_core_cards import make_game, find
+
+DALE, LUISA, THOMAS, MOWGLI = "12-22", "12-62", "11-1", "10-19"
+WITHER, MEILIN, LENNY, JUDY, MILO, MICKEY = "13-101", "13-16", "12-79", "14-9", "12-82", "14-23"
+
+
+def test_dale_deals_willpower_without_challenger():
+    g = make_game(p0_play=[LUISA], p1_play=[THOMAS])
+    luisa, thomas = find(g, 0, LUISA), find(g, 1, THOMAS)
+    g.c(thomas).exerted = True
+    assert A.challenge_damage(g, luisa, challenging=True) == 2      # strength 0, Challenger +2
+    g = make_game(p0_play=[LUISA, DALE], p1_play=[THOMAS])
+    luisa, thomas = find(g, 0, LUISA), find(g, 1, THOMAS)
+    g.c(thomas).exerted = True
+    assert A.challenge_damage(g, luisa, challenging=True) == 3      # willpower 3; Challenger is a strength bonus
+    g.do(("challenge", luisa, thomas))
+    assert g.c(thomas).damage == 3
+
+
+def test_mowgli_reveals_the_hand():
+    g = make_game(p0_hand=[MOWGLI], p1_hand=[THOMAS, THOMAS, THOMAS])
+    hand = list(g.players[1].hand)
+    assert not g.players[1].known_hand
+    g.do(("play", find(g, 0, MOWGLI, "hand")))
+    assert len(g.players[1].hand) == 3 and set(hand) <= g.players[1].known_hand
+
+
+def test_play_counts_are_read_from_the_text():
+    low = lambda i: CARDS[i].text.lower()
+    assert not cares_about_plays(low(MEILIN))       # an on-play text that mentions a song
+    assert not cares_about_plays(low("14-14"))      # "played 2 or more characters"
+    assert not cares_about_plays(low("10-17"))      # Ariel's song trigger is resolved by the trial, not exempted
+    assert cares_about_plays("its own reward {e} — if you've played 2 or more cards this turn, gain 1 lore.", False)
+    rush = "electric move if you've played a song this turn, this character gains rush this turn."
+    assert cares_about_plays(rush) and not cares_about_plays(rush, False)
+
+
+def test_action_with_no_effect_is_pruned_next_to_meilin():
+    g = make_game(p0_play=[MEILIN], p0_hand=[WITHER], p1_play=[THOMAS])
+    play = ("play", find(g, 0, WITHER, "hand"))
+    acts = g.legal_actions()
+    assert play in acts and play not in prune(g, 0, acts)
+    # Lenny readies when an action is played: with him exerted the play does something, so it stays
+    g = make_game(p0_play=[MEILIN, LENNY], p0_hand=[WITHER], p1_play=[THOMAS])
+    play = ("play", find(g, 0, WITHER, "hand"))
+    assert play not in prune(g, 0, g.legal_actions())
+    g.c(find(g, 0, LENNY)).exerted = True
+    assert play in prune(g, 0, g.legal_actions())
+
+
+def test_judy_cannot_heal_an_opposing_ward_character():
+    g = make_game(p0_hand=[JUDY], p1_play=[MILO])
+    milo = find(g, 1, MILO)
+    g.c(milo).damage = 2
+    seen = []
+    ask = g.ask
+    g.ask = lambda p, kind, opts, **info: (seen.append((kind, list(opts))), ask(p, kind, opts, **info))[1]
+    g.do(("play", find(g, 0, JUDY, "hand")))
+    assert all(milo not in opts for kind, opts in seen if kind == "heal")
+    assert g.c(milo).damage == 2
+
+
+def test_hot_dog_gives_both_players_a_drop():
+    g = make_game(p0_play=[MICKEY])
+    g.c(find(g, 0, MICKEY)).exerted = True
+    g.end_turn()
+    assert (g.players[0].ink_drops, g.players[1].ink_drops) == (1, 1)
+
+
+def test_damage_goes_where_resist_does_not_soak_it():
+    flash, fire = "14-171", "9-P3-8"     # Flash 3/2 Resist +1; Strength of a Raging Fire: 1 damage per character
+    g = make_game(p0_play=[THOMAS], p0_hand=[fire], p1_play=[flash, THOMAS])
+    g.do(("play", find(g, 0, fire, "hand")))
+    assert (g.c(find(g, 1, flash)).damage, g.c(find(g, 1, THOMAS)).damage) == (0, 1)

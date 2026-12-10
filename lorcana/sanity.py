@@ -97,16 +97,32 @@ def _board(g, p, skip):
     return pls, cs, len(g.turn_fx) if g.turn_fx else 0, len(g.players[p].hand) - 1
 
 
+def cares_about_plays(t, song=True):
+    """Card text (lower case) with a condition on what was played this turn ("if you've played a song this turn",
+    "if you've played 2 or more cards this turn", "if you played an action this turn"): the one thing that makes
+    an action worth casting that the trial in empty_action cannot see. "Whenever you play a song" abilities need
+    no exemption (the trial resolves them and the board shows what they did), and text that only mentions a song
+    or an action ("when you play this character, ... discards an action card") does not count. Text about songs
+    counts only when the card played is a song (`song`)."""
+    i = t.find("played")
+    while i >= 0:
+        seg = t[i:i + 40].split(",")[0].split(".")[0]
+        if (song and "song" in seg) or "action" in seg or "card" in seg:
+            return True
+        i = t.find("played", i + 1)
+    return False
+
+
 def empty_action(g, p, a):
     """Playing or singing an action card that does nothing: the board, both decks, the opponent's hand and the
     caster's hand (less the card itself) are unchanged afterwards."""
     try:
         if a[0] not in ("play", "sing") or g.c(a[1]).d.type != "action":
             return False
-        # cards that care about what you played this turn ("whenever you play an action", Enigmatic Inkcaster's
-        # "if you've played 2 or more cards") can make an empty action worth casting: keep it then
-        if any("play" in t and ("played" in t or "action" in t or "song" in t)
-               for u in g.players[p].play for t in (g.cr(u).d.text.lower(),)):
+        # cards that count what you played this turn (Enigmatic Inkcaster's "if you've played 2 or more cards")
+        # can make an empty action worth casting: keep it then
+        song = g.cr(a[1]).d.song
+        if any(cares_about_plays(g.cr(u).d.text.lower(), song) for u in g.players[p].play):
             return False
         skip = set(a[2]) if a[0] == "sing" else set()
         before = _board(g, p, skip)

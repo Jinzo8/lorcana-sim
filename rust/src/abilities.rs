@@ -116,13 +116,9 @@ pub fn willpower(g: &Game, uid: Uid) -> i32 {
 pub fn challenge_damage(g: &Game, uid: Uid, challenging: bool) -> i32 {
     let owner = g.c(uid).owner;
     if g.chars(owner).iter().any(|&u| is(g, u, C12_22)) {
-        return (willpower(g, uid)
-            + if challenging {
-                challenger_bonus(g, uid)
-            } else {
-                0
-            })
-        .max(0);
+        // Spike Suit swaps the stat the damage is read from, so strength modifiers (Challenger +N is one) don't
+        // count; willpower modifiers do (Wilds Unknown release notes)
+        return willpower(g, uid).max(0);
     }
     strength(g, uid, challenging)
 }
@@ -454,6 +450,14 @@ pub fn damage_chosen(g: &mut Game, p: u8, amount: i32) -> Res {
     Ok(())
 }
 
+/// Player q reveals their hand: the opponent now knows every card in it.
+fn reveal_hand(g: &mut Game, q: u8) {
+    let hand = g.pl(q).hand.clone();
+    for u in hand {
+        g.plm(q).known_hand.add(u);
+    }
+}
+
 fn items_of(g: &Game, ps: [u8; 2]) -> Vec<Uid> {
     ps.iter()
         .flat_map(|&q| {
@@ -485,6 +489,7 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
                     .copied()
                     .filter(|&u| !g.c(u).d.is_char())
                     .collect();
+                reveal_hand(g, o);
                 if !opts.is_empty() {
                     let pick =
                         py_or_first(g.ask_card(p, "discard_from_opponent", &opts, false), &opts);
@@ -501,6 +506,7 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
                 .copied()
                 .filter(|&u| !g.c(u).d.is_char())
                 .collect();
+            reveal_hand(g, o);
             if !opts.is_empty() {
                 let pick = py_or_first(g.ask_card(o, "discard_own", &opts, false), &opts);
                 g.move_to(pick, Zone::Discard)?;
@@ -539,11 +545,12 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
         }
         C14_9 => {
             // Judy Hopps - Helpful Officer: remove up to 2 damage from chosen character
-            let opts: Vec<Uid> = g
+            let hurt: Vec<Uid> = g
                 .all_chars()
                 .into_iter()
                 .filter(|&u| g.c(u).damage > 0)
                 .collect();
+            let opts = choosable(g, p, hurt);
             if !opts.is_empty() {
                 if let Some(pick) = g.ask_card_i(
                     p,
@@ -650,10 +657,7 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
                 .copied()
                 .filter(|&u| g.c(u).d.is(CardType::Action))
                 .collect();
-            let hand = g.pl(o).hand.clone();
-            for u in hand {
-                g.plm(o).known_hand.add(u);
-            }
+            reveal_hand(g, o);
             if !opts.is_empty() {
                 let pick = py_or_first(g.ask_card(p, "discard_from_opponent", &opts, false), &opts);
                 g.move_to(pick, Zone::Discard)?;
@@ -980,8 +984,8 @@ pub fn end_of_turn(g: &mut Game, p: u8) -> Res {
     for u in g.chars(p) {
         if is(g, u, C14_23) && g.c(u).exerted {
             // Mickey Mouse - Best in Town: HOT DOG
-            g.plm(0).ink_drops += 1;
-            g.plm(1).ink_drops += 1;
+            g.get_drop(0, 1)?;
+            g.get_drop(1, 1)?;
         }
     }
     for u in g.chars(p) {
