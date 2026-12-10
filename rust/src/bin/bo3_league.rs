@@ -19,7 +19,7 @@
 //!               logit after it (x --value, at MATT's temperature 0.5), no policy model, no search
 //!
 //! Usage: bo3_league [--rounds 1] [--seed 500000] [--threads 4] [--out games.jsonl] [--entries entries.json]
-//!                   [--value 1.0] [--max-turns 0]
+//!                   [--value 1.0] [--max-turns 0] [--focus NAME]
 //! --entries: a JSON list of {"name": .., "bot": <roster name, with search switch>, "deck": .., "value": w} to
 //! replace the defaults. --value sets MATT's value weight (default 4).
 //! Writes one JSON line per game (to --out or stdout) and the standings to stderr.
@@ -85,6 +85,27 @@ struct Tally {
     wither: u32,
     wither_after_malicious: u32,
     red: u32,
+    challenge: u32,
+    ink: u32,
+    /// characters played (play or shift)
+    chars: u32,
+    /// our own turn number of the first quest (0 = never)
+    first_quest: i32,
+    /// our lore and the opponent's lore at the start of each of our turns
+    lore_by_turn: Vec<[i32; 2]>,
+    /// our own turn number when each Leviathan reached play, and opposing characters gone between our previous
+    /// decision and the first decision with it in play (the wipe)
+    levi_turns: Vec<i32>,
+    levi_wipe: Vec<i32>,
+    olaf: u32,
+    strange: u32,
+    /// at the start of each of our turns: L = Leviathan in hand, l = Olaf in hand, O = Olaf in play,
+    /// D = Retro Evolution Device in play (ready), d = Device in hand; then the ink we have
+    turn_state: Vec<String>,
+    /// our turns on which the Device was used
+    red_turns: Vec<i32>,
+    #[serde(skip)]
+    last_opp: i32,
     /// The Leviathans seen in our play area (however they got there, e.g. via Retro Evolution Device)
     leviathan_in_play: u32,
     #[serde(skip)]
@@ -106,12 +127,43 @@ impl Policy for Counting {
         let i = self.inner.choose_action(g, p, actions);
         let name = |u: lorcana::Uid| g.c(u).d.name;
         let mut t = self.t.borrow_mut();
+        let pl = &g.players[p as usize];
+        if t.lore_by_turn.len() < pl.turns_taken as usize {
+            t.lore_by_turn.push([pl.lore, g.players[1 - p as usize].lore]);
+            let has = |zone: &Vec<lorcana::Uid>, n: &str, ready: bool| zone.iter().any(|&x| g.c(x).d.name == n && (!ready || !g.c(x).exerted));
+            let mut f = String::new();
+            for (ok, ch) in [
+                (has(&pl.hand, "The Leviathan", false), 'L'),
+                (has(&pl.hand, "Olaf", false), 'l'),
+                (has(&pl.play, "Olaf", false), 'O'),
+                (has(&pl.play, "Retro Evolution Device", true), 'D'),
+                (has(&pl.hand, "Retro Evolution Device", false), 'd'),
+            ] {
+                if ok {
+                    f.push(ch);
+                }
+            }
+            f.push_str(&format!(" {}", pl.inkwell.len()));
+            t.turn_state.push(f);
+        }
+        match &actions[i] {
+            Action::Challenge(..) => t.challenge += 1,
+            Action::Ink(_) => t.ink += 1,
+            Action::Quest(_) if t.first_quest == 0 => t.first_quest = pl.turns_taken as i32,
+            Action::Play(u) | Action::Shift(u, _, _) if g.c(*u).d.is_char() => t.chars += 1,
+            _ => {}
+        }
         for &u in &g.players[p as usize].play {
             if name(u).starts_with("The Leviathan") && !t.levi_seen.contains(&u) {
                 t.levi_seen.push(u);
                 t.leviathan_in_play += 1;
+                let opp_now = g.players[1 - p as usize].play.iter().filter(|&&x| g.c(x).d.is_char()).count() as i32;
+                let w = t.last_opp - opp_now;
+                t.levi_turns.push(pl.turns_taken as i32);
+                t.levi_wipe.push(w);
             }
         }
+        t.last_opp = g.players[1 - p as usize].play.iter().filter(|&&x| g.c(x).d.is_char()).count() as i32;
         let card = match &actions[i] {
             Action::Quest(_) => {
                 t.quest += 1;
@@ -121,6 +173,8 @@ impl Policy for Counting {
             Action::Ability(u, _, _) | Action::GenAbility(u, _) => {
                 if name(*u).starts_with("Retro Evolution Device") {
                     t.red += 1;
+                    let tt = g.players[p as usize].turns_taken as i32;
+                    t.red_turns.push(tt);
                 }
                 None
             }
@@ -132,6 +186,10 @@ impl Policy for Counting {
             } else if n.starts_with("Malicious, Mean, and Scary") {
                 t.malicious += 1;
                 t.mal_turn = g.turn;
+            } else if n == "Olaf" {
+                t.olaf += 1;
+            } else if n.starts_with("Strange Things") {
+                t.strange += 1;
             } else if n.starts_with("To Wither a Flower") {
                 t.wither += 1;
                 if t.mal_turn == g.turn {
@@ -217,11 +275,18 @@ fn main() {
         deck(&e.deck).unwrap_or_else(|| panic!("{}: unknown deck {}", e.name, e.deck));
         eprintln!("{:<11} {:<28} {:<24} value {} policy {}", e.name, e.bot, e.deck, e.value, e.policy);
     }
+    // --focus NAME: only the pairs with that entrant in them
+    let focus = get("--focus");
     let mut jobs: Vec<(usize, usize, usize, u64)> = vec![];
     let mut m = 0;
     for r in 0..rounds {
         for i in 0..entries.len() {
             for j in i + 1..entries.len() {
+                if let Some(f) = &focus {
+                    if &entries[i].name != f && &entries[j].name != f {
+                        continue;
+                    }
+                }
                 // alternate the seats between rounds
                 let (a, b) = if r % 2 == 0 { (i, j) } else { (j, i) };
                 jobs.push((m, a, b, seed + m as u64));

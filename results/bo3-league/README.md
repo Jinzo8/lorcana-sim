@@ -30,3 +30,24 @@ Standings: MOOO 4-1, STARSCREEN 4-1, CODY 3-2, KRISTON 3-2, MATT 1-4, ZACH 0-5 (
 ZACH quested 30 times in 12 games (the other bots 7-14 a game), Retro Evolution Device fired 10 times and put
 The Leviathan into play 6 times in 3 games (never hard cast; 1 of those 3 games won), and To Wither a Flower was
 played 7 times, 2 of them behind Malicious, Mean, and Scary (7 Malicious plays).
+
+## er-focus-1..3 (2026-12-10, cloud): why Emerald/Ruby loses
+
+`bo3_league --focus ZACH --rounds 6` (only ZACH's pairs) with ZACH on `zach-er+search:leaf=value`, seeds 540000,
+550000, 560000 (bot code at d1a494e for batches 2-3, 8c2606e-era for batch 1). 90 matches, 202 games. Game lines now
+also log challenges, inks, characters played, first quest turn, lore at the start of each of our turns, Leviathan
+turn and wipe size, Olaf / Strange Things plays, and a per-turn hand/board flag string (`turn_state`).
+
+- ZACH won 56 of 202 games (28%). When The Leviathan reached play (87 games) he won 50 (57%); when it didn't
+  (115 games) he won 6 (5%). Nearly every Leviathan came off Retro Evolution Device on Olaf, not a hard cast.
+- By opponent (games, wins, Leviathan games, wins with it): CODY 38/2/4/1, MOOO 38/5/18/5, STARSCREEN 42/6/14/6,
+  KRISTON 43/14/26/14, MATT 41/29/25/24. Aggro kills him before the combo; Circle of Life survives the wipe.
+- He plays ~4.7 characters a game to the opponent's ~9, quests ~4 times to their ~15, and is at 0-1 lore through
+  his 6th turn while the opponent has 5-8. First Leviathan lands on his turn 5-9 (median 7), often with the
+  opponent already on 12+.
+- When Leviathan, Olaf in play and a ready Device all lined up, he fired the combo (12 such turns in batch 3, 10
+  used). The misses are assembly: in no-Leviathan games he never held The Leviathan in 18 of 40, never had Olaf in
+  play at a turn start in 26 of 40 (Olaf removed before it could be used in 9), and held the Device in hand with 3+
+  ink for 137 turns over 70 games (first in play median turn 7).
+- Test (not kept): a nudge to play the Device as soon as possible moved it to turn 5 and cut held turns to 44, but
+  Leviathan games (30 -> 28) and wins (20 -> 23 of 70) didn't change: Device timing isn't the bottleneck.
