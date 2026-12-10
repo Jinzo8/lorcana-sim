@@ -20,8 +20,10 @@ def test_bots_resolve_by_name_in_any_case():
 
 
 def test_starscreen_is_zach_plus_principles():
-    z, s = bot_config("zach"), bot_config("starscreen")
-    assert s["kw"] == z["kw"] and "w" not in z
+    # STARSCREEN is the ZACH of 2026-12-09 (2 candidates, no fund term), the same search as KRISTON v1; ZACH has
+    # moved on since (3 candidates, 2 extra turns, fund 1)
+    z, s, k = bot_config("zach"), bot_config("starscreen"), bot_config("kriston-v1")
+    assert s["kw"] == {kk: v for kk, v in k["kw"].items() if kk != "principles"} and "w" not in z
     pol = H.make(s, 1)
     assert isinstance(pol, LookaheadPolicy) and pol.w["p_threat"] > 0 and pol.w["p_flip"] > 0
     assert not H.make(z, 1).w.get("p_threat")
