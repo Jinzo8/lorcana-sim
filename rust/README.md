@@ -66,8 +66,6 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
 
 - `g.ask(...) or opts[0]` treats a pick of uid 0 as "no pick" (Elisa Maza, Mickey Expedition Leader, Goliath,
   Good Aim, ...).
-- A few old printings alias another alias (1-147 -> 9-237, whose card is 9-151), and `canon()` follows one
-  step only, so the replay check compares 9-237 against the sim's 9-151 and reports a mapping problem.
 - The replay check's retry of other choices logs each question's option list, and `generic.pick` later removes
   the pick from that same list, so the retries see one option fewer (`Policy::options_shrunk`).
 - In `sim_check`, a card placed into a hidden hand rebinds `hidden`, so cards milled from an unknown deck stop

@@ -229,6 +229,10 @@ fn triple_shot(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
         return Ok(());
     }
     let hit = prev(c);
+    // "deals damage to another character in a challenge": not when challenging a location
+    if !hit.map_or(false, |h| g.c(h).d.is_char()) {
+        return Ok(());
+    }
     let n = c.amount.unwrap_or(0);
     let mut pool: Vec<Uid> = g.chars(Game::opp(p)).into_iter().filter(|&u| Some(u) != hit).collect();
     for _ in 0..2 {
