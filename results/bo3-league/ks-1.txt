@@ -1,0 +1,18 @@
+STARSCREEN  starscreen+search:sims=96,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop/assemble/combo amber-amethyst-glasgow   value 0 policy true
+KRISTON     kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15 emerald-steel-mexico     value 0 policy true
+[1/1 178s] STARSCREEN vs KRISTON: 1-2 (KRISTON)
+
+1 matches in 178.3s on 1 threads
+
+#   bot         deck                       pts matches   games
+1   KRISTON     emerald-steel-mexico         3   1-0-0     2-1
+2   STARSCREEN  amber-amethyst-glasgow       0   0-0-1     1-2
+
+games won, row vs column:
+               KRISTON STARSCREEN
+KRISTON              -        2-1
+STARSCREEN         1-2          -
+
+real	2m58.286s
+user	2m57.242s
+sys	0m0.028s

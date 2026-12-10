@@ -196,3 +196,30 @@ MATT) and off for the others (KRISTON, ZACH, CODY). Seed 780000, 10 matches, 12 
 
 Champion ZACH (no plan; undefeated, 8-2 in games: MOOO 2-0, MATT 2-1, STARSCREEN 2-0 and 2-1). Placings 1 ZACH,
 2 STARSCREEN (plan), 3 KRISTON, 4 MOOO (plan), 5-6 CODY and MATT (plan). Games: planners 10-13, non-planners 15-12.
+
+## de-8swap (2026-12-10, cloud): de-7half with decks swapped inside each tier
+
+`entries-de8swap.json`: same bots, plans (STARSCREEN, MOOO, MATT) and seed (780000) as de-7half, decks swapped
+between the two bots of each tier: STARSCREEN <-> KRISTON (Amber/Steel, Amethyst/Ruby Glasgow), MOOO <-> ZACH
+(Princess, Detectives), MATT <-> CODY (Amethyst/Steel, RED). 11 matches (grand-final reset), 33 min.
+
+Champion KRISTON (lost round 1 to CODY, won the losers' bracket, then beat MOOO 2-1 twice). Placings 1 KRISTON,
+2 MOOO, 3 STARSCREEN, 4 CODY, 5-6 ZACH and MATT. Log `de-8swap.txt`, games `de-8swap.jsonl`.
+
+| Tier | de-7half (games) | de-8swap (games) |
+|---|---|---|
+| 1 | STARSCREEN plan, Amber/Steel 5-4 (2nd); KRISTON Am/Ruby 4-6 (3rd) | STARSCREEN plan, Am/Ruby 2-5 (3rd); KRISTON Amber/Steel 8-4 (1st) |
+| 2 | ZACH Princess 8-2 (1st); MOOO plan, Detectives 3-5 (4th) | MOOO plan, Princess 7-3 (2nd); ZACH Detectives 1-4 (5-6) |
+| 3 | MATT plan, Am/Steel 2-4; CODY RED 3-4 | MATT plan, RED 1-4; CODY Am/Steel 6-5 (4th) |
+
+In every tier the better result followed the deck, not the plan: the bot on Amber/Steel, Princess and
+Amethyst/Steel did better both times, planner or not, and the tier-1 and tier-2 head-to-heads flipped with the decks
+(STARSCREEN 2-0 KRISTON, then KRISTON 2-0 STARSCREEN; ZACH 2-0 MOOO, then MOOO 2-0 ZACH). Planners' games:
+10-13 and 10-12; non-planners 15-12 and 15-13. No sign of a plan edge at this sample size.
+
+## ks-1 (2026-12-10, cloud): STARSCREEN v KRISTON on the two newest proven decks
+
+`entries-ks1.json`: one Bo3, de-7half bot settings (STARSCREEN flat tier-1 search with plan, KRISTON tree search
+without), STARSCREEN on `amber-amethyst-glasgow` (CCQ Glasgow winner), KRISTON on `emerald-steel-mexico` (CCQ México
+5th), seed 790000, 3 min. KRISTON won 2-1: game 1 KRISTON 20-7 (17 turns), game 2 STARSCREEN 21-16 (21 turns),
+game 3 KRISTON 20-1 (15 turns).
