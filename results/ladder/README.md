@@ -33,9 +33,12 @@ under a new label, commit the games file.
 ## What is fixed
 
 - **Gauntlet** (`ladder.json`): cody, matt, mooo and mooo+search, as they played when they were rated. When a
-  new feature becomes a default for every bot, pin the gauntlet to the old behaviour in `ladder.json` (as done
-  with `-nodeep` when the deep principles became the default), so the games on file stay true. On a branch
-  where the feature is on but the pin is not in `ladder.json` yet, `--opp-suffix -nodeep` does it for one run.
+  new feature becomes a default for every bot, pin the gauntlet to the old behaviour in `ladder.json`, so the
+  games on file stay true. The pins so far: `-nodeep` (deep principles), `-noerl` (Emerald/Ruby combo line) and
+  `-classic` (cody and matt before they got a search of their own). The labels `cody` and `matt` on the ladder
+  therefore mean the classic bots; rate today's defaults under new labels. Replaying a sample after the pins
+  reproduced 430 of 432 recorded games. On a branch where a feature is on but the pin is not in `ladder.json`
+  yet, `--opp-suffix` adds it for one run.
 - **Decks**: the 11 proven decks (`cards::PROVEN_DECKS`, the default pool of every sim): four control (Circle of
   Life, Emerald/Amethyst, Emerald/Ruby Portugal and Sky), three aggro (Amber/Steel, Princess, Emerald/Steel),
   four midrange (Detectives, Amethyst/Steel, Amethyst/Ruby, Amber/Amethyst). The archetype tags are a judgement

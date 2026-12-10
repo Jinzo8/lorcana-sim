@@ -69,11 +69,12 @@ fn default_config() -> Value {
         // 66 pairings in all (55 pairs + 11 mirrors); the first 33 are the default run, 33-65 the top-up
         "blocks": 33,
         "gauntlet": [
-            // "-nodeep": the gauntlet stays as it was rated, before the deep principles became the default
-            {"label": "cody", "bot": "cody-nodeep"},
-            {"label": "matt", "bot": "matt-nodeep"},
-            {"label": "mooo", "bot": "mooo-nodeep"},
-            {"label": "mooo+search", "bot": "mooo+search-nodeep"}
+            // the gauntlet stays as it was rated: before the deep principles ("-nodeep"), the Emerald/Ruby combo
+            // line ("-noerl") and the stronger cody and matt ("-classic") became defaults
+            {"label": "cody", "bot": "cody-classic-noerl-nodeep"},
+            {"label": "matt", "bot": "matt-classic-noerl-nodeep"},
+            {"label": "mooo", "bot": "mooo-noerl-nodeep"},
+            {"label": "mooo+search", "bot": "mooo-noerl+search-nodeep"}
         ],
         "decks": decks
     })

@@ -1,9 +1,15 @@
 {
   "cody": {
-    "bot": "cody-nodeep",
+    "bot": "cody-classic-noerl-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
+  },
+  "cody-2": {
+    "bot": "cody",
+    "commit": "4765677",
+    "added": "2026-12-10",
+    "note": "the default cody and matt since PR 189: one-turn search, fundamentals, mulligan fixes"
   },
   "cody-deep": {
     "bot": "cody",
@@ -18,10 +24,16 @@
     "note": "no search; cody, matt and mooo only"
   },
   "matt": {
-    "bot": "matt-nodeep",
+    "bot": "matt-classic-noerl-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
+  },
+  "matt-2": {
+    "bot": "matt",
+    "commit": "4765677",
+    "added": "2026-12-10",
+    "note": "the default cody and matt since PR 189: one-turn search, fundamentals, mulligan fixes"
   },
   "matt-deep": {
     "bot": "matt",
@@ -36,16 +48,16 @@
     "note": "no search; cody, matt and mooo only"
   },
   "mooo": {
-    "bot": "mooo-nodeep",
+    "bot": "mooo-noerl-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
   },
   "mooo+search": {
-    "bot": "mooo+search-nodeep",
+    "bot": "mooo-noerl+search-nodeep",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; rated before the deep principles became the default, pinned with -nodeep since"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
   },
   "mooo+turnplan+search": {
     "bot": "mooo+turnplan+search",
