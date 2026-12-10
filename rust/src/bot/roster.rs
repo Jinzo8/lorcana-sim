@@ -129,6 +129,15 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
     }
+    // a "-er" bot's search plays its rollouts with the Leviathan plan too (both seats: the plan only acts on the
+    // cards it names, so it changes nothing for the opponent's deck)
+    if s.cfg.er_plan != 0.0 {
+        if let Some(c) = s.search.as_mut() {
+            if !c.roll.ends_with("-er") {
+                c.roll = format!("{}-er", c.roll);
+            }
+        }
+    }
     Ok(s)
 }
 

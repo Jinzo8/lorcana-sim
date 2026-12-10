@@ -128,6 +128,12 @@ pub trait Searchable: Policy {
         let _ = (g, p, actions);
         a
     }
+    /// A move the bot's own plan insists on (e.g. a combo line found by its own search), checked before the search.
+    /// Default: none.
+    fn plan_move(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
+        let _ = (g, p, actions);
+        None
+    }
     /// Told the move that is played (for bots that track the turn so far). Default: nothing.
     fn note_move(&mut self, g: &Game, p: u8, a: &Action) {
         let _ = (g, p, a);
@@ -151,6 +157,10 @@ impl Searchable for HumanPolicy {
             a = b;
         }
         a
+    }
+    /// the Leviathan plan's combo turn (bot/leviathan.rs), for "-er" bots
+    fn plan_move(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
+        self.er_combo(g, p, actions)
     }
     /// the v5 model's turn context (previous move this turn)
     fn note_move(&mut self, g: &Game, _p: u8, a: &Action) {
@@ -323,7 +333,7 @@ impl SearchPolicy {
 
     fn roll_pols(&self, s: u64) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
-            let mut c = bot_config(&self.cfg.roll).expect("unknown rollout bot");
+            let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown rollout bot");
             if let Some(t) = self.cfg.roll_temp {
                 c.temp = t;
             }
@@ -445,6 +455,9 @@ impl SearchPolicy {
             return acts[0].clone();
         }
         if let Some(a) = hardrules::hard_rule(seen, p, &acts) {
+            return a;
+        }
+        if let Some(a) = self.base.plan_move(seen, p, &acts) {
             return a;
         }
         let i = self.search(g, seen, p, &acts);

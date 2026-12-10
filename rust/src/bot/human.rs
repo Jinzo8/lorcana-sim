@@ -325,6 +325,15 @@ impl HumanPolicy {
         (lp, top)
     }
 
+    /// The Leviathan plan's combo turn (bot/leviathan.rs): the first step of a board-wipe line, if there is one.
+    pub fn er_combo(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
+        if self.cfg.er_plan == 0.0 || self.gr.simulating || actions.len() < 2 {
+            return None;
+        }
+        let seed = self.rng.getrandbits(32);
+        super::leviathan::combo_turn(g, p, actions, seed)
+    }
+
     /// HumanPolicy._pick
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
         if self.cfg.guard {
@@ -336,6 +345,9 @@ impl HumanPolicy {
                 }
                 return a;
             }
+        }
+        if let Some(a) = self.er_combo(g, p, actions) {
+            return a;
         }
         let (lp, top) = self.instinct(g, p, actions);
         self.agree[1] += 1;
