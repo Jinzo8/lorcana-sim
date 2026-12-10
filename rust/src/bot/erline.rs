@@ -1,4 +1,6 @@
-//! The Emerald/Ruby combo line as a plan over turns ("<bot>-erl", bot/roster.rs; `er_line` in the bot's settings).
+//! The Emerald/Ruby combo line as a plan over turns. Every bot plays it by default since 2026-12-10 (`er_line` in the
+//! bot's settings; "<bot>-noerl" in bot/roster.rs switches it off). It names its three cards, so it does nothing
+//! for a deck without them.
 //!
 //! The combo: Olaf - Snowman of Action (9, 1 less per action in our discard) is banished by Retro Evolution Device
 //! (3; exert, 1 ink) to play The Leviathan for free, which banishes up to 10 strength of opposing characters when

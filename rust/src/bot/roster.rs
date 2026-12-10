@@ -121,7 +121,14 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         s.name = crate::state::intern(&lower);
         return Some(s);
     }
-    // "<bot>-erl": the Emerald/Ruby combo line as a plan over turns (bot/erline.rs)
+    // "<bot>-noerl": without the Emerald/Ruby combo line (bot/erline.rs), which every bot plays by default;
+    // "<bot>-erl": the old name of a bot with it on, kept so earlier commands still run
+    if let Some(base) = lower.strip_suffix("-noerl") {
+        let mut s = spec(base)?;
+        s.cfg.er_line = 0.0;
+        s.name = crate::state::intern(&lower);
+        return Some(s);
+    }
     if let Some(base) = lower.strip_suffix("-erl") {
         let mut s = spec(base)?;
         s.cfg.er_line = 3.0;
@@ -241,6 +248,16 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
+    }
+    // a "-er" bot's search plays its rollouts with the Leviathan plan too (both seats: the plan only acts on the
+    // cards it names, so it changes nothing for the opponent's deck)
+    // a "-noerl" bot's search plays its rollouts without the combo line too
+    if s.cfg.er_line == 0.0 {
+        if let Some(c) = s.search.as_mut() {
+            if !c.roll.ends_with("-noerl") {
+                c.roll = format!("{}-noerl", c.roll);
+            }
+        }
     }
     // a "-er" bot's search plays its rollouts with the Leviathan plan too (both seats: the plan only acts on the
     // cards it names, so it changes nothing for the opponent's deck)
