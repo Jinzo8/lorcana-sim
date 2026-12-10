@@ -76,6 +76,9 @@ pub struct SearchConfig {
     pub leaf_combo: f64,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
+    /// the lore race layer (bot/race.rs): look for a winning line with any moves at the root before the hard
+    /// rules, and score a leaf as won / lost when the player about to move quests to 20 with the board alone
+    pub race: bool,
 }
 
 impl Default for SearchConfig {
@@ -97,6 +100,7 @@ impl Default for SearchConfig {
             leaf_fund: 0.0,
             leaf_combo: 0.0,
             hide: true,
+            race: false,
         }
     }
 }
@@ -209,6 +213,11 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
             None => 0.5,
             _ => 0.0,
         };
+    }
+    if cfg.race {
+        if let Some(v) = super::race::leaf_override(h, p) {
+            return v;
+        }
     }
     let v = match cfg.leaf.as_str() {
         "learned" => 1.0 / (1.0 + (-win_logit(h, p).clamp(-50.0, 50.0)).exp()),
@@ -507,6 +516,12 @@ impl SearchPolicy {
         if acts.len() == 1 {
             self.last_how = "only";
             return acts[0].clone();
+        }
+        if self.cfg.race {
+            if let Some(a) = super::race::lethal_move(seen, p, &acts, &super::race::LethalCfg::default()) {
+                self.last_how = "lethal";
+                return a;
+            }
         }
         if let Some(a) = hardrules::hard_rule(seen, p, &acts) {
             self.last_how = "hard_rule";

@@ -11,7 +11,7 @@ use crate::policy::{AskInfo, Choice, Policy};
 use crate::state::Uid;
 
 /// hardrules._Quiet: first option, declines "may", never acts.
-struct Quiet;
+pub(crate) struct Quiet;
 impl Policy for Quiet {
     fn mulligan(&mut self, _g: &Game, _p: u8, _hand: &[Uid]) -> Vec<Uid> {
         vec![]
@@ -32,7 +32,7 @@ const HOSTILE: [&str; 6] = ["damage", "debuff", "debuff_strength", "banish", "bo
 
 /// hardrules._Trial: harmful effects to the opposing character with the most lore, "may" taken, else the
 /// rules-only defaults of mcts.default_options.
-struct Trial;
+pub(crate) struct Trial;
 impl Policy for Trial {
     fn mulligan(&mut self, _g: &Game, _p: u8, _hand: &[Uid]) -> Vec<Uid> {
         vec![]
@@ -100,10 +100,10 @@ fn default_option(g: &Game, p: u8, kind: &str, options: &[Choice], cards: &[(usi
     }
 }
 
-fn copy(g: &Game) -> Game {
+pub(crate) fn copy(g: &Game) -> Game {
     g.clone_with([Box::new(Quiet), Box::new(Quiet)])
 }
-fn trial_copy(g: &Game) -> Game {
+pub(crate) fn trial_copy(g: &Game) -> Game {
     g.clone_with([Box::new(Trial), Box::new(Trial)])
 }
 
@@ -183,7 +183,7 @@ pub fn opp_threat(g: &Game, p: u8) -> i32 {
 }
 
 /// hardrules.sim_threat: their next turn played out on a copy, questing with everything
-fn sim_threat(g: &Game, p: u8) -> i32 {
+pub(crate) fn sim_threat(g: &Game, p: u8) -> i32 {
     let o = 1 - p;
     let mut h = copy(g);
     let _ = (|| -> crate::Res {
@@ -200,7 +200,7 @@ fn sim_threat(g: &Game, p: u8) -> i32 {
     h.pl(o).lore
 }
 
-fn threat(g: &Game, p: u8) -> i32 {
+pub(crate) fn threat(g: &Game, p: u8) -> i32 {
     let n = opp_threat(g, p);
     if n < WIN_LORE - 4 {
         return n;

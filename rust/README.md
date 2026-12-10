@@ -63,6 +63,28 @@ rust/target/release/search_league --player 'mooo+search:depth=3' --opp cody,matt
 rust/target/release/league --games 504 --seed 110000 --zach '{"depth":3}'                             # random-deck league
 ```
 
+## Lore race and lethal calculator (any bot, opt-in)
+
+`src/bot/race.rs` answers three questions fast enough to ask on every move:
+
+- `race::clock(g, p)`: each side's lore after its next questing turn with what is in play (played out on a copy),
+  its lore per turn after that, the turns it needs to reach 20, and who gets there first counting the turn order
+  (`Race::margin`, in half-turns). A feature for any model; at the start of a turn a margin of +1 won 63% of
+  bot games and -1 won 43%.
+- `race::find_lethal(g, p, cfg)`: a bounded search (400 positions, 4 moves before questing out, 0.5 ms a move on
+  average) for a line that wins this turn with any moves: songs, actions, "when played" lore, shifting onto a dry
+  character, abilities, moves, one ink, then questing with everything. A line is trusted only if it also wins on
+  two copies with our deck reshuffled and the opponent's hand redealt. It finds every win the quest-only hard
+  rule finds (tests/race.rs).
+- `race::leaf_override(h, p)`: a search leaf where the player about to move quests to 20 with the board alone is
+  scored 1 / 0 instead of the value model's guess.
+
+Switches: bot names ending `-race` (or `-lethal`) use the lethal finder before the hard rules; with `+search`
+they also set `SearchConfig::race` (root lethal + leaf override), which `mooo+search:race=true` sets alone.
+`-race@W` adds the race nudge (`race::race_bonus`, quest harder when ahead, hit questers when behind) at weight W.
+`race_probe` prints how often the finder beats the quest-only rule and how well the clock predicts the winner.
+Results: results/race/README.md.
+
 ## Use
 
 ```sh
