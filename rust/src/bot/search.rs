@@ -226,6 +226,12 @@ pub trait Searchable: Policy {
         let _ = (g, p, actions);
         None
     }
+    /// The bot's own cut of this decision's moves, after the move filters and before the hard rules (e.g. a deck
+    /// plan that holds a card back, or leaves only the next step of a combo). Default: all of them.
+    fn keep_moves(&mut self, g: &Game, p: u8, actions: Vec<Action>) -> Vec<Action> {
+        let _ = (g, p);
+        actions
+    }
     /// Told the move that is played (for bots that track the turn so far). Default: nothing.
     fn note_move(&mut self, g: &Game, p: u8, a: &Action) {
         let _ = (g, p, a);
@@ -259,6 +265,13 @@ impl Searchable for HumanPolicy {
     /// the Leviathan plan's combo turn (bot/leviathan.rs), for "-er" bots
     fn plan_move(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
         self.er_combo(g, p, actions)
+    }
+    /// the Emerald/Ruby combo line ("-erl" bots, bot/erline.rs); a hard rule (lethal, lethal defense) comes first
+    fn keep_moves(&mut self, g: &Game, p: u8, actions: Vec<Action>) -> Vec<Action> {
+        if self.cfg.er_line == 0.0 || hardrules::hard_rule(g, p, &actions).is_some() {
+            return actions;
+        }
+        super::erline::keep_moves(g, p, actions)
     }
     /// the v5 model's turn context (previous move this turn)
     fn note_move(&mut self, g: &Game, _p: u8, a: &Action) {
@@ -824,6 +837,7 @@ impl SearchPolicy {
         }
         if acts.len() > 1 {
             acts = sanity::prune(seen, p, &acts, true);
+            acts = self.base.keep_moves(seen, p, acts);
         }
         if acts.len() == 1 {
             self.last_how = "only";

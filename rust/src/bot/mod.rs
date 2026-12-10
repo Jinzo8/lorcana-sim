@@ -17,6 +17,7 @@ pub mod plan;
 pub mod turnplan;
 pub mod mcts;
 pub mod principles;
+pub mod erline;
 pub mod leviathan;
 pub mod notes;
 pub mod control;

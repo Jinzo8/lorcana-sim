@@ -407,6 +407,7 @@ impl TurnPlanPolicy {
         }
         if acts.len() > 1 {
             acts = sanity::prune(g, p, &acts, true);
+            acts = self.base.keep_moves(g, p, acts);
         }
         if acts.len() == 1 {
             return acts[0].clone();
@@ -475,6 +476,9 @@ impl Searchable for TurnPlanPolicy {
     }
     fn plan_move(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
         self.base.plan_move(g, p, actions)
+    }
+    fn keep_moves(&mut self, g: &Game, p: u8, actions: Vec<Action>) -> Vec<Action> {
+        self.base.keep_moves(g, p, actions)
     }
     fn note_move(&mut self, g: &Game, p: u8, a: &Action) {
         if *a == Action::End {

@@ -110,6 +110,13 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         s.name = crate::state::intern(&lower);
         return Some(s);
     }
+    // "<bot>-erl": the Emerald/Ruby combo line as a plan over turns (bot/erline.rs)
+    if let Some(base) = lower.strip_suffix("-erl") {
+        let mut s = spec(base)?;
+        s.cfg.er_line = 3.0;
+        s.name = crate::state::intern(&lower);
+        return Some(s);
+    }
     if let Some(base) = lower.strip_suffix("-er") {
         let mut s = spec(base)?;
         s.cfg.er_plan = 4.0;
@@ -223,6 +230,15 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     }
     // a "-er" bot's search plays its rollouts with the Leviathan plan too (both seats: the plan only acts on the
     // cards it names, so it changes nothing for the opponent's deck)
+    // a "-erl" bot's search plays its rollouts with the combo line too, so a set-up move is judged with the line
+    // that follows it
+    if s.cfg.er_line != 0.0 {
+        if let Some(c) = s.search.as_mut() {
+            if !c.roll.ends_with("-erl") {
+                c.roll = format!("{}-erl", c.roll);
+            }
+        }
+    }
     if s.cfg.er_plan != 0.0 {
         if let Some(c) = s.search.as_mut() {
             if !c.roll.ends_with("-er") {

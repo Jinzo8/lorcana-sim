@@ -64,6 +64,8 @@ pub struct BotConfig {
     /// Emerald/Ruby: dig for the missing combo piece (draw/loot cards while The Leviathan isn't in hand or no
     /// Olaf is in play or hand): logit weight, 0 = off. Bot names ending "-erx" / "-erd".
     pub er_dig: f64,
+    /// the Emerald/Ruby combo line as a plan over turns (bot/erline.rs, "<bot>-erl"); 0 = off
+    pub er_line: f64,
     /// Emerald/Ruby: early board (cheap characters on our first 5 turns, challenges on exerted questers then):
     /// logit weight, 0 = off. Bot names ending "-erx" / "-erb".
     pub er_block: f64,
@@ -181,6 +183,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         policy: true,
         er_plan: 0.0,
         er_dig: 0.0,
+        er_line: 0.0,
         er_block: 0.0,
         goal: super::plan::Goal::None,
         goal_w: 0.0,
@@ -292,6 +295,13 @@ impl HumanPolicy {
     pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
         super::deep::set_engine_w(self.cfg.deep.engine);
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
+        if self.cfg.er_line != 0.0 {
+            match super::erline::ink(g, p, actions) {
+                Some(Some(a)) => return Ok(a),
+                Some(None) if !rest.is_empty() => return Err(rest),
+                _ => {}
+            }
+        }
         // a deck note with its own inking (notes.rs ink_plan) decides in place of everything below
         if !rest.is_empty() {
             if let Some(plan) = self.deck_note(g, p).and_then(|n| super::notes::ink_plan(n, g, p, &inks)) {
@@ -494,6 +504,16 @@ impl HumanPolicy {
                 return a;
             }
         }
+        let kept;
+        let actions = if self.cfg.er_line != 0.0 {
+            kept = super::erline::keep_moves(g, p, actions.to_vec());
+            if kept.len() == 1 {
+                return kept[0].clone();
+            }
+            &kept[..]
+        } else {
+            actions
+        };
         if let Some(a) = self.er_combo(g, p, actions) {
             return a;
         }
@@ -614,6 +634,11 @@ impl Policy for HumanPolicy {
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
         super::deep::set_engine_w(self.cfg.deep.engine);
+        if self.cfg.er_line != 0.0 {
+            if let Some(j) = super::erline::choose(g, kind, options) {
+                return Some(j);
+            }
+        }
         if let Some(n) = self.deck_note(g, p) {
             if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
                 return Some(j);
