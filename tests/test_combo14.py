@@ -51,3 +51,28 @@ def test_toulouse_lock_counts_opponent_actions():
     assert toulouse_lock_value(h, 0) == 0.0          # no actions seen in their discard yet
     h.move(find(h, 1, "10-97", "hand"), "discard")
     assert toulouse_lock_value(h, 0) > 0
+
+
+DAY_CAMP, HIGGINS = "14-PD1-13", "10-5"   # Judy Hopps - Day Camp Instructor (2), Higgins - Undercover Officer (1)
+
+
+def test_day_camp_judy_needs_another_character_first():
+    """LEND A PAW: "if you played another character this turn" put the top card of your deck into your inkwell."""
+    from lorcana.sanity import char_before_after_char
+    for first, ink_gain in ((DAY_CAMP, 0), (HIGGINS, 1)):
+        g = make_game(p0_hand=[DAY_CAMP, HIGGINS], ink=(3, 3))
+        second = HIGGINS if first == DAY_CAMP else DAY_CAMP
+        ink0 = len(g.players[0].inkwell)
+        g.do(("play", find(g, 0, first, "hand")))
+        g.do(("play", find(g, 0, second, "hand")))
+        assert len(g.players[0].inkwell) == ink0 + ink_gain
+    # picking Day Camp Judy first: play Higgins first instead (both still fit in 3 ink)
+    g = make_game(p0_hand=[DAY_CAMP, HIGGINS], ink=(3, 3))
+    judy, higgins = ("play", find(g, 0, DAY_CAMP, "hand")), ("play", find(g, 0, HIGGINS, "hand"))
+    assert char_before_after_char(g, 0, judy, [judy, higgins], lambda a: True) == higgins
+    assert char_before_after_char(g, 0, judy, [judy, higgins], lambda a: False) is None
+    assert char_before_after_char(g, 0, higgins, [judy, higgins], lambda a: True) is None
+    # not enough ink for both: Judy alone is fine
+    g = make_game(p0_hand=[DAY_CAMP, HIGGINS], ink=(2, 3))
+    judy, higgins = ("play", find(g, 0, DAY_CAMP, "hand")), ("play", find(g, 0, HIGGINS, "hand"))
+    assert char_before_after_char(g, 0, judy, [judy, higgins], lambda a: True) is None

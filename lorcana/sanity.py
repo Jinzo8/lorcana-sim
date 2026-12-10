@@ -343,3 +343,31 @@ def play_before_challenge(g, p, a, actions, close_enough):
     except Exception:
         return None
     return None
+
+
+def char_before_after_char(g, p, a, actions, close_enough):
+    """A "when you play this character, if you played another character this turn" card (lorcana.ai.AFTER_CHAR:
+    Judy Hopps - Day Camp Instructor and Always Vigilant, Clawhauser, Nick Wilde - Toy Drive Officer) picked as the
+    first character of the turn wastes its ability. Return another character play the search rates within its
+    margin (close_enough(play) is True) after which `a` is still affordable, so the AI plays that one first;
+    else None. (2026-12-10 overlay: suggested Day Camp Judy, then Higgins; the human move prior likes the 2-drop
+    first and doesn't know the condition.)"""
+    try:
+        from .ai import AFTER_CHAR
+        if a[0] not in ("play", "shift") or g.players[p].chars_played:
+            return None
+        d = g.c(a[1]).d
+        if d.type != "character" or d.full_name not in AFTER_CHAR:
+            return None
+        for b in actions:
+            if b[0] not in ("play", "shift") or b[1] == a[1] or not close_enough(b):
+                continue
+            db = g.c(b[1]).d
+            if db.type != "character" or db.full_name in AFTER_CHAR:
+                continue
+            h = _seq(g, p, b, a)
+            if h is not None and h.c(a[1]).zone == "play" and h.players[p].chars_played >= 2:
+                return b
+    except Exception:
+        return None
+    return None
