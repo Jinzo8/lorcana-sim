@@ -23,6 +23,8 @@ pub enum Net {
     V5,
     /// v5 without the greedy-gain inputs (policy_v5_fast.json): no one-step simulation per move, for move ordering
     V5Fast,
+    /// v5 distilled from the search (learn::distill, policy_d1.json): the bot's scores pick what MOOO+search picks
+    D1,
 }
 
 #[derive(Clone, Debug)]
@@ -56,15 +58,19 @@ pub struct BotConfig {
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
 ///
-/// - `cody`, `matt`, `mooo`: the bots on the v5 human move model (the default since 2026-12-10; `-v5` names the same);
+/// - `cody`, `matt`, `mooo`: the bots on the d1 model (v5 distilled from MOOO+search, Hayden's default since
+///   2026-12-10, results/distill; `-d1` names the same);
+/// - `cody-v5`, `matt-v5`, `mooo-v5`: the bots on the v5 human move model (the default before d1);
 /// - `cody-v4`, `matt-v4`, `mooo-v4`: the bots as in Python, on the v4 model, move for move the same as the Python
 ///   bots (lorcana/bots.py); the parity check (rust/parity/py_bots.py vs bottrace) uses these;
 /// - `-v5fast`: v5 without the gain inputs;
+/// - `-d1`: on v5 distilled from MOOO+search's choices (learn::distill): `mooo-d1` plays, without searching, the
+///   move MOOO's search would pick far more often than `mooo` does;
 /// - `mimic`: plays like the people in the replays, nothing added: samples its move straight from v5 (temperature
 ///   1, no style lean, no gain nudge, no trade term), with the hard rules on and the human mulligan model.
 pub fn bot_config(name: &str) -> Option<BotConfig> {
     let lower = name.to_ascii_lowercase();
-    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4)] {
+    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1)] {
         if let Some(base) = lower.strip_suffix(suffix) {
             let mut c = bot_config_v4(base)?;
             c.name = crate::state::intern(&lower);
@@ -85,7 +91,7 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         return Some(c);
     }
     let mut c = bot_config_v4(&lower)?;
-    c.net = Net::V5;
+    c.net = Net::D1;
     Some(c)
 }
 
@@ -144,9 +150,13 @@ impl HumanPolicy {
     pub fn logp(&self, g: &Game, p: u8, acts: &[Action], gains: Option<&[f64]>) -> Vec<f64> {
         match self.cfg.net {
             Net::V4 => human_logp(&self.gr, g, p, acts, gains),
-            Net::V5 | Net::V5Fast => {
+            Net::V5 | Net::V5Fast | Net::D1 => {
                 let ctx = self.ctx.borrow_mut().get(g);
-                let net = if self.cfg.net == Net::V5 { v5::policy_net() } else { v5::policy_net_fast() };
+                let net = match self.cfg.net {
+                    Net::V5 => v5::policy_net(),
+                    Net::D1 => v5::policy_net_d1(),
+                    _ => v5::policy_net_fast(),
+                };
                 v5::logp_with(net, &self.gr, g, p, acts, &ctx, gains)
             }
         }
