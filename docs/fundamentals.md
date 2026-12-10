@@ -539,3 +539,11 @@ Without search, vs CODY on the study 1 seeds (2,000 games a side): KRISTON-LITE 
 (weight 8: 40.8% and 57.8%), as v1 did. With search (Circle of Life vs Ruby/Amethyst) it changes nothing measurable.
 Mulligan 1-2 as an override of the bot's own mulligan cost Princess 3.6 points and was left out.
 
+
+### Shared principles for KRISTON and STARSCREEN (2026-12-10)
+
+The parts that helped at every weight (Ink 1-2, 11's coverage bonus, 12's turn order, and the payoff-condition
+check) are one module that KRISTON, KRISTON-LITE and STARSCREEN share: `rust/src/bot/core.rs`,
+`lorcana/core_principles.py`. Every other bot is unchanged, and `-nocore` turns the module off. Without search it
+adds about a point (KRISTON-LITE +0.9 / +1.1 vs CODY). With search it changes nothing measurable (KRISTON -1.0 ±1.5,
+STARSCREEN -0.8 ±1.3). Details: `results/core-principles/SUMMARY.md`.

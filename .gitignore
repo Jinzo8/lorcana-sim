@@ -21,3 +21,5 @@ results/long-sim-500/*.partial
 results/long-sim-500/*-progress.txt
 data/human-all/
 data/human-s14/
+data/policy/
+data/distill/

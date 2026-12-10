@@ -66,7 +66,7 @@ BOTS = {
     # 2-candidate search, and every candidate is nudged by its principles bonus (1 lore = one close call)
     "kriston": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
                                       "all_challenges": False, "human_prior": 8.0, "human_cap": None,
-                                      "human_policy": NET, "principles": 1.0, "pv": 2}},
+                                      "human_policy": NET, "principles": 1.0, "pv": 2, "core": 1.0}},
     # 2026-12-10 (Hayden): KRISTON and KRISTON-LITE weigh every principle of the full fundamentals doc (pv 2:
     # principles 1-17, ink and mulligan; lorcana/principles.py). The -v1 bots keep the six-principle version.
     "kriston-v1": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
@@ -76,7 +76,7 @@ BOTS = {
     # top move, temp 0) plus the start-of-turn principles assessment (lorcana/principles.py), every move nudged by
     # principles x its bonus in logits per lore. Against MOOO the difference is the principles alone.
     "kriston-lite": {"ai": "human", "kw": {"temp": 0.0, "net_file": NET, "guard": True, "gain": 0.3, "trade": 2.0,
-                                           "bias": {"challenge": 1.0}, "principles": 1.0, "pv": 2}},
+                                           "bias": {"challenge": 1.0}, "principles": 1.0, "pv": 2, "core": 1.0}},
     "kriston-lite-v1": {"ai": "human", "kw": {"temp": 0.0, "net_file": NET, "guard": True, "gain": 0.3, "trade": 2.0,
                                               "bias": {"challenge": 1.0}, "principles": 1.0}},
 }

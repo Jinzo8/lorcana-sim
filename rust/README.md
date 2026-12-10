@@ -25,6 +25,9 @@ there is a native look-ahead search (`src/bot/search.rs`, below) that any bot ca
 | `src/policy.rs` | policy objects | `Policy` trait the engine asks; `RandomPolicy` |
 | `src/bot/` | `lorcana/ai.py` (GreedyPolicy and its models), `lorcana/bots.py` | CODY, MATT, MOOO: greedy choices, evaluation and learned model, human move model, ink and mulligan models, sanity filters, hard rules |
 | `src/replay/` | `advisor/duels.py`, `advisor/state.py`, `tools/human_games.py` (replay half) | duels.ink replays: snapshot + JSON-patch reader, snapshot -> advisor state, building sim positions (with stand-ins for unknown cards), the per-move sim check, match-history.json |
+| `src/value/`, `data/value_model.json`, `src/bin/valuedata.rs` | (new, Rust only; trained by `tools/value_train.py`) | the value model: a player's chance to win from what that player can see (`value::observe`, `value::win_prob`); the search's `leaf: "value"` |
+| `src/learn/` | (new, Rust only) | the v5 human move model: visible-only features, network, trainer, replay extractor (`bin/policy_data`, `bin/policy_train`); weights in `data/policy_v5.json` and `data/policy_v5_fast.json`. See results/policy-v5 |
+| `src/learn/distill.rs`, `src/bin/distill_data.rs`, `data/policy_d1.json` | (new, Rust only) | v5 retrained on the search's own choices (AlphaZero-style distillation); the `-d1` bots. See results/distill |
 | `parity/` | | parity harnesses (Python side of each check) |
 
 Function names follow the Python files so the two can be read side by side. `PY_QUIRK` marks Python behaviour
@@ -70,7 +73,13 @@ rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bo
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
 rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 rust/target/release/circle --out data/circle --secs 300 --threads 4   # circle of life: MOOO vs CODY/MATT -> human-model training rows
+rust/target/release/advise < requests.jsonl       # the overlay's move choice (advisor/advise.py calls it; results/advisor-rust)
 ```
+
+Bot names: `cody`, `matt`, `mooo` play on the v5 human move model (the default since 2026-12-10, results/policy-v5;
+`-v5` names the same, `-v5fast` its no-simulation version); `cody-v4`, `matt-v4`, `mooo-v4` are the Python bots on
+the v4 model, move for move; `mimic` samples straight from v5. Because of the default, the bot tools' Rust games no
+longer equal `LORCANA_ENGINE=python`'s (which has only the v4 bots).
 
 `replays` reads every `*.replay.gz` under the folder (and any `match-history.json` there) and writes
 `games.jsonl` and `decisions.jsonl` in the same format as `python tools/human_games.py` (replays only: live
@@ -83,7 +92,7 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
 | Engine + cards | `python rust/parity/check.py --games 200 --deck-a <deck> --deck-b <deck>` (any named deck, or a `pools.py` spec) | full state at every decision, legal actions in order, every ability choice, result |
 | Card pools | `python rust/parity/pools.py handwritten\|generic\|custom\|core\|legacy` | prints 60-card decks that together hold every card of the pool, 4 copies each, for `check.py` |
 | Bot evaluation | `python rust/parity/py_botprobe.py ...` vs `botprobe` | `evaluate`, learned model and combo value, to the last bit |
-| Bots | `python rust/parity/py_bots.py <bot-a> <bot-b> <deck-a> <deck-b> <seed> <n>` vs `bottrace` | every decision of bot-vs-bot games (numpy kernels swapped for plain loops; `--numpy` keeps numpy) |
+| Bots | `python rust/parity/py_bots.py <bot-a> <bot-b> <deck-a> <deck-b> <seed> <n>` vs `bottrace <bot-a>-v4 <bot-b>-v4 ...` | every decision of bot-vs-bot games (numpy kernels swapped for plain loops; `--numpy` keeps numpy) |
 | Replays | `python rust/parity/py_replays.py data/replays > py.jsonl`, `rust/target/release/replays data/replays > rs.jsonl`, `python rust/parity/diff_replays.py py.jsonl rs.jsonl` | every game record and every decision: the state, the move and the sim check's status, detail and mapping problems |
 
 ## Results (2026-12-09, cloud container, CPython 3.13)

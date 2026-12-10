@@ -2,6 +2,7 @@
 import h2h_all as H
 from lorcana.bots import bot_config
 from lorcana.principles import Assessment, Assessment2, bonus, bonuses, clock, exchange, make_assessment, mulligan_v2
+from lorcana.core_principles import bonuses as core_bonuses, ink_choice
 from tests.test_core_cards import make_game, find
 
 
@@ -47,8 +48,8 @@ def test_clean_kill_of_a_quester_beats_a_trade():
 def test_kriston_is_the_first_zach_plus_principles():
     # KRISTON is the ZACH of 2026-12-09 (2 candidates, no fund term) plus the principles; ZACH has moved on since
     v1, k = bot_config("kriston-v1"), bot_config("kriston")
-    assert {kk: v for kk, v in k["kw"].items() if kk != "pv"} == v1["kw"]
-    assert k["kw"]["pv"] == 2 and "pv" not in v1["kw"]
+    assert {kk: v for kk, v in k["kw"].items() if kk not in ("pv", "core")} == v1["kw"]
+    assert k["kw"]["pv"] == 2 and k["kw"]["core"] == 1.0 and "pv" not in v1["kw"] and "core" not in v1["kw"]
     assert H.make(k, 1).principles == 1.0 and H.make(bot_config("zach"), 1).principles == 0.0
     assert H.make(k, 1).pv == 2 and H.make(v1, 1).pv == 1
 
@@ -65,8 +66,9 @@ def test_v2_assessment_answers_the_new_questions():
     assert A.value(g, gaston) > Assessment(g, 0).value(g, gaston) - 0.1 * g.cr(gaston).d.cost
 
 
-def test_v2_quest_waits_for_a_good_challenge():
-    # principle 12: Gaston has a clean kill on an exerted Simba, so questing with him first is charged
+def test_core_quest_waits_for_a_good_challenge():
+    # principle 12 (shared core, lorcana/core_principles.py): Gaston has a clean kill on an exerted Simba, so
+    # questing with him first is charged
     g = make_game(p0_play=["13-15"], p1_play=["9-105"])
     simba = find(g, 1, "9-105")
     g.cards[simba].exerted = True
@@ -75,8 +77,9 @@ def test_v2_quest_waits_for_a_good_challenge():
     A = make_assessment(g, 0, 2)
     assert A.posture == "race"
     acts = [("quest", gaston), ("challenge", gaston, simba), ("end",)]
-    b = bonuses(g, 0, acts, A, 2)
-    assert b[1] > 0 and b[0] == -0.5
+    assert bonuses(g, 0, acts, A, 2)[1] > 0
+    assert core_bonuses(g, 0, acts, A)[0] == -0.5
+    assert core_bonuses(g, 0, acts, None)[0] == -0.5     # STARSCREEN: no assessment of its own
 
 
 def test_v1_bonuses_are_the_old_bonus():
@@ -97,3 +100,16 @@ def test_mulligan_v2_keeps_one_uninkable_when_the_ink_floor_is_met():
         assert len(back) == len(unink) - 1
     else:
         assert back == unink
+
+
+def test_core_ink_keeps_the_last_card_mid_game():
+    g = make_game(p0_play=["13-15"])
+    me = g.players[0]
+    if not me.hand:
+        u = me.deck.pop()
+        g.cards[u].zone = "hand"
+        me.hand.append(u)
+    del me.hand[1:]
+    g.turn = 9 if g.first == 0 else 10     # own turn 5
+    inks = [("ink", u) for u in me.hand]
+    assert ink_choice(g, 0, inks, inks + [("end",)])[0] == "skip"

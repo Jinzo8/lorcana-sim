@@ -8,6 +8,9 @@ Python loops over math.tanh / math.exp / math.log, in the order the Rust port us
 --numpy keeps numpy, to measure how often the real thing differs.
 
 Usage (repo root): python rust/parity/py_bots.py <bot-a> <bot-b> <deck-a> <deck-b> <first-seed> <n-games> [--numpy]
+
+Compare with `bottrace cody-v4 matt-v4 ...`: in Rust the plain names play on the v5 human move model since
+2026-12-10, and the Python bots are the v4 ones. Here "cody-v4" and "cody" are the same bot.
 """
 import math
 import os
@@ -152,6 +155,11 @@ def pick(self, g, p, actions):
         from lorcana.principles import bonuses
         A = self._turn_assessment(g, p)
         lp = [x + self.principles * b for x, b in zip(lp, bonuses(g, p, actions, A, getattr(self, "pv", 1)))]
+    if getattr(self, "core", 0.0):
+        from lorcana.core_principles import bonuses as core_bonuses
+        A = self._assess if getattr(self, "principles", 0.0) else None
+        cb = core_bonuses(g, p, actions, A)
+        lp = [x + self.core * b for x, b in zip(lp, cb)]
     if self.temp > 0:
         lmax = max(lp)
         z = [x / self.temp if not (self.floor > 0 and not (x >= lmax + math.log(self.floor))) else -math.inf
@@ -215,7 +223,7 @@ class Logged:
 
 
 def make(name, seed):
-    cfg = bot_config(name)
+    cfg = bot_config(name[:-3] if name.endswith("-v4") else name)
     pol = ai.HumanPolicy(seed, **cfg["kw"])
     pol.mull_style = cfg["mull_style"]
     pol.mull_human = cfg["mull_human"]

@@ -1,0 +1,4 @@
+kriston+search:leaf=value (circle-of-life-worlds) vs mooo (amethyst-ruby-glasgow) w=None: 1000 games 536s  A 73.0% ±2.8  A first 80% second 66%
+kriston-nocore+search:leaf=value (circle-of-life-worlds) vs mooo (amethyst-ruby-glasgow) w=None: 1000 games 563s  A 74.0% ±2.7  A first 80% second 68%
+starscreen (emerald-ruby-worlds) vs mooo (princess-aggro-worlds) w=None: 1000 games 730s  A 8.8% ±1.8  A first 12% second 5%
+starscreen-nocore (emerald-ruby-worlds) vs mooo (princess-aggro-worlds) w=None: 1000 games 806s  A 9.6% ±1.8  A first 12% second 8%

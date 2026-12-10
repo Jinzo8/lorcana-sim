@@ -32,7 +32,7 @@ impl Policy for Quiet {
 }
 
 /// principles._after: the game after move a (None if it ended)
-fn after(g: &Game, a: &Action) -> Option<Game> {
+pub(crate) fn after(g: &Game, a: &Action) -> Option<Game> {
     let mut h = g.clone_with([Box::new(Quiet), Box::new(Quiet)]);
     match h.do_action(a) {
         Ok(_) => Some(h),
@@ -62,7 +62,7 @@ fn py_floordiv(vx: f64, wx: f64) -> f64 {
     }
 }
 
-fn rate(g: &Game, q: u8) -> i32 {
+pub(crate) fn rate(g: &Game, q: u8) -> i32 {
     g.chars(q).iter().map(|&u| ab::lore_value(g, u)).sum()
 }
 
@@ -77,7 +77,7 @@ pub fn clock(g: &Game, q: u8) -> f64 {
 }
 
 /// principles._kills: could a banish u in one challenge?
-fn kills(g: &Game, a: Uid, u: Uid) -> bool {
+pub(crate) fn kills(g: &Game, a: Uid, u: Uid) -> bool {
     let (ac, c) = (g.c(a), g.c(u));
     if ac.d.cant_challenge {
         return false;
@@ -88,7 +88,7 @@ fn kills(g: &Game, a: Uid, u: Uid) -> bool {
     ab::challenge_damage(g, a, false) + ac.d.challenger - c.d.resist >= ab::willpower(g, u) - c.damage
 }
 
-fn can_banish(g: &Game, u: Uid, by: u8) -> bool {
+pub(crate) fn can_banish(g: &Game, u: Uid, by: u8) -> bool {
     g.chars(by).iter().any(|&a| kills(g, a, u))
 }
 
@@ -171,7 +171,7 @@ impl Assessment {
 }
 
 /// principles.exchange: their loss minus ours, in lore
-fn exchange(g: &Game, att: Uid, dfn: Uid, a: &Action, ass: &Assessment) -> f64 {
+pub(crate) fn exchange(g: &Game, att: Uid, dfn: Uid, a: &Action, ass: &Assessment) -> f64 {
     if g.c(dfn).d.ctype != CardType::Character {
         return 0.0;
     }
@@ -187,7 +187,7 @@ fn exchange(g: &Game, att: Uid, dfn: Uid, a: &Action, ass: &Assessment) -> f64 {
     theirs - ours
 }
 
-fn develops(g: &Game, a: &Action) -> bool {
+pub(crate) fn develops(g: &Game, a: &Action) -> bool {
     match a {
         Action::Play(u) | Action::Shift(u, ..) => g.c(*u).d.ctype == CardType::Character,
         _ => false,
@@ -328,7 +328,7 @@ pub fn own_turn(g: &Game, p: u8) -> i32 {
 }
 
 /// principles.covers: the other side's questers u could banish in one challenge (principle 11)
-fn covers(g: &Game, u: Uid) -> usize {
+pub(crate) fn covers(g: &Game, u: Uid) -> usize {
     let o = 1 - g.c(u).owner;
     g.chars(o).iter().filter(|&&v| ab::lore_value(g, v) != 0 && kills(g, u, v)).count()
 }
@@ -364,7 +364,7 @@ impl Policy for Aim {
     }
 }
 
-fn after_aimed(g: &Game, a: &Action) -> Option<Game> {
+pub(crate) fn after_aimed(g: &Game, a: &Action) -> Option<Game> {
     let mut h = g.clone_with([Box::new(Aim), Box::new(Aim)]);
     match h.do_action(a) {
         Ok(_) => Some(h),
@@ -438,18 +438,11 @@ pub fn bonuses(g: &Game, p: u8, actions: &[Action], ass: &Assessment) -> Vec<f64
     let early = if v.own <= 5 && !off("p7") { 1.3 } else { 1.0 };
     let urgent = if v.urgent && !off("p17") { 1.3 } else { 1.0 };
     let mut ex: Vec<f64> = vec![0.0; actions.len()];
-    let mut best_ch: Vec<(Uid, f64)> = Vec::new();
     for (i, a) in actions.iter().enumerate() {
         if let Action::Challenge(att, dfn) = a {
-            let x = exchange(g, *att, *dfn, a, ass);
-            ex[i] = x;
-            match best_ch.iter_mut().find(|e| e.0 == *att) {
-                Some(e) => e.1 = e.1.max(x),
-                None => best_ch.push((*att, (-99.0f64).max(x))),
-            }
+            ex[i] = exchange(g, *att, *dfn, a, ass);
         }
     }
-    let has_quest = actions.iter().any(|a| matches!(a, Action::Quest(_)));
     let mut out = Vec::with_capacity(actions.len());
     for (i, a) in actions.iter().enumerate() {
         let b = match a {
@@ -466,7 +459,7 @@ pub fn bonuses(g: &Game, p: u8, actions: &[Action], ass: &Assessment) -> Vec<f64
                 }
                 x.min(6.0).max(-6.0)
             }
-            Action::Quest(u) => quest2(g, p, *u, a, ass, v, &best_ch),
+            Action::Quest(u) => quest2(g, p, *u, a, ass, v),
             _ if develops(g, a) => {
                 let u = match a {
                     Action::Play(u) | Action::Shift(u, ..) => *u,
@@ -474,10 +467,6 @@ pub fn bonuses(g: &Game, p: u8, actions: &[Action], ass: &Assessment) -> Vec<f64
                 };
                 let mut b = 0.5 * lean * early * urgent;
                 if let Some(h) = after(g, a) {
-                    let cov = h.chars(o).iter().filter(|&&x| ab::lore_value(&h, x) != 0 && can_banish(&h, x, p)).count();
-                    if !off("p11") {
-                        b += 0.3 * (cov as f64 - v.covered as f64).max(0.0);
-                    }
                     if !off("p9") && v.own >= 5 && v.n_hand == 1 && v.exposed && h.c(u).zone == Zone::Play && can_banish(&h, u, o) {
                         b -= 0.4;
                     }
@@ -488,7 +477,7 @@ pub fn bonuses(g: &Game, p: u8, actions: &[Action], ass: &Assessment) -> Vec<f64
                 if off("p13") {
                     0.0
                 } else {
-                    effect2(g, p, a, ass, has_quest)
+                    effect2(g, p, a, ass)
                 }
             }
             Action::End => {
@@ -507,7 +496,7 @@ pub fn bonuses(g: &Game, p: u8, actions: &[Action], ass: &Assessment) -> Vec<f64
     out
 }
 
-fn quest2(g: &Game, p: u8, u: Uid, a: &Action, ass: &Assessment, v: &V2, best_ch: &[(Uid, f64)]) -> f64 {
+fn quest2(g: &Game, p: u8, u: Uid, a: &Action, ass: &Assessment, v: &V2) -> f64 {
     let lv = ab::lore_value(g, u);
     if lv == 0 {
         return 0.0;
@@ -515,10 +504,6 @@ fn quest2(g: &Game, p: u8, u: Uid, a: &Action, ass: &Assessment, v: &V2, best_ch
     let me = g.pl(p).lore;
     if me + lv >= WIN_LORE || me + rate(g, p) >= WIN_LORE {
         return 0.0;
-    }
-    let bc = best_ch.iter().find(|e| e.0 == u).map(|e| e.1).unwrap_or(-99.0);
-    if !off("p12") && ass.posture != Posture::Flip && bc > 0.5 {
-        return -0.5;
     }
     let Some(h) = after(g, a) else { return 0.0 };
     if h.c(u).zone == Zone::Play && threatened(&h, u) {
@@ -538,7 +523,7 @@ fn quest2(g: &Game, p: u8, u: Uid, a: &Action, ass: &Assessment, v: &V2, best_ch
     f * lv as f64
 }
 
-fn effect2(g: &Game, p: u8, a: &Action, ass: &Assessment, has_quest: bool) -> f64 {
+fn effect2(g: &Game, p: u8, a: &Action, ass: &Assessment) -> f64 {
     let o = 1 - p;
     let Some(h) = after_aimed(g, a) else { return 0.0 };
     let mut gone_them = 0.0;
@@ -553,41 +538,8 @@ fn effect2(g: &Game, p: u8, a: &Action, ass: &Assessment, has_quest: bool) -> f6
             gone_us += ass.value(g, v);
         }
     }
-    let mut x = gone_them * (if ass.posture == Posture::Defend { 1.3 } else { 1.0 }) - gone_us;
-    let base = g.pl(p).hand.len() as i64 - if matches!(a, Action::Play(_) | Action::Sing(..)) { 1 } else { 0 };
-    if has_quest && h.pl(p).hand.len() as i64 > base {
-        x += 0.3;
-    }
+    let x = gone_them * (if ass.posture == Posture::Defend { 1.3 } else { 1.0 }) - gone_us;
     x.min(6.0).max(-6.0)
-}
-
-/// principles.ink_choice
-pub enum InkChoice {
-    Skip,
-    Force(Vec<Action>),
-    Ink(Vec<Action>),
-}
-
-pub fn ink_choice(g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> InkChoice {
-    let hand = &g.pl(p).hand;
-    let own = own_turn(g, p);
-    let has_rest = actions.iter().any(|a| !matches!(a, Action::Ink(_)));
-    if (4..=6).contains(&own) && hand.len() == 1 && has_rest {
-        return InkChoice::Skip;
-    }
-    let cheap = hand.iter().filter(|&&u| g.c(u).d.cost <= 2).count();
-    if cheap >= 3 {
-        let keep: Vec<Action> =
-            inks.iter().filter(|a| matches!(a, Action::Ink(u) if g.c(*u).d.cost < 5)).cloned().collect();
-        if !keep.is_empty() {
-            inks = keep;
-        }
-    }
-    let lead = g.pl(p).lore - g.pl(1 - p).lore;
-    if own >= 7 && lead <= -3 && hand.len() >= 3 {
-        return InkChoice::Force(inks);
-    }
-    InkChoice::Ink(inks)
 }
 
 /// principles.mulligan_v2. Experiment switch LORCANA_MULL_V (Rust only) for Mulligan 2 on a working hand (2+ cheap

@@ -23,7 +23,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUST = os.path.join(ROOT, "rust")
-BOTS = ("cody", "matt", "mooo", "kriston-lite")   # bots with a Rust port (lorcana/bots.py)
+# bots with a Rust port (lorcana/bots.py). Since 2026-12-10 the Rust bots play on the v5 human move model
+# (results/policy-v5), so their games differ from LORCANA_ENGINE=python's; "cody-v4" etc. are the Python ones.
+BOTS = ("cody", "matt", "mooo", "kriston-lite")
 _warned = set()
 
 
@@ -152,3 +154,24 @@ def imap(py_play, rust_job, rust_row, jobs, procs, use_rust):
 def turns(r):
     """Whole player turns in a game result, as the tools count them (sum of both players' turn_stats)."""
     return sum(len(t) for t in r["turn_stats"])
+
+
+def advise(req, timeout=60):
+    """The overlay's move choice from the Rust search (rust/src/bin/advise.rs): req is {"state", "bot", "seed",
+    "plan_steps", "exclude"}; returns its answer dict, or None (with a warning) when the engine is python, the
+    binary is missing or stale, or it fails, so advisor/advise.py falls back to the Python AI."""
+    if engine() != "rust":
+        return None
+    exe = binary("advise")
+    if exe is None:
+        return None
+    try:
+        r = subprocess.run([exe], input=json.dumps(req) + "\n", capture_output=True, text=True, timeout=timeout)
+        out = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception as e:   # crash, timeout or no output
+        _warn(f"advise failed ({e}); using the Python AI")
+        return None
+    if "error" in out:
+        _warn(f"advise: {out['error']}; using the Python AI")
+        return None
+    return out

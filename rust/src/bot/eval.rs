@@ -406,7 +406,7 @@ fn is_body(d: &crate::cards::CardDef) -> bool {
     d.is_char() && d.cost >= 8 && d.id != LEVIATHAN
 }
 
-fn wipe_payoff(g: &Game, p: u8) -> f64 {
+pub fn wipe_payoff(g: &Game, p: u8) -> f64 {
     let o = 1 - p;
     let mut items: Vec<(f64, i32)> = g.chars(o).iter().map(|&u| (char_value(g, u, 0.0), ab::strength(g, u, false).max(0))).collect();
     items.sort_by(|a, b| (-a.0 / (a.1 as f64 + 0.5)).partial_cmp(&(-b.0 / (b.1 as f64 + 0.5))).unwrap());

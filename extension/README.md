@@ -8,8 +8,17 @@ duels.ink page ──(game traffic, read-only)──> extension ──> local ad
                                                overlay <── best move + suggested turn
 ```
 
-The overlay is a thin client: all the thinking happens in the Python sim, so every AI upgrade
-in `lorcana/` shows up in the overlay without touching the extension.
+The overlay is a thin client: all the thinking happens in the local server, so every AI upgrade
+shows up in the overlay without touching the extension.
+
+**Which AI picks the move (since 2026-12-10):** the Rust search, MOOO + search (`rust/src/bin/advise.rs`,
+`rust/src/bot/search.rs`), picks the move and the rest-of-turn plan, and its rollout win chances fill "Other
+options" (shown as %). Everything else stays in Python: the mulligan call, matchup tips, "What I'm thinking", hover
+info and warnings. Build it once with `cd rust && cargo build --release`. If the build is missing or out of date,
+or `LORCANA_ENGINE=python` is set, the overlay uses the Python AI (Optimus, `LookaheadPolicy`) as before.
+`LORCANA_ADVISE_BOT=zach` picks another roster bot with a search. Why: on the same 96 deals against the same
+opponent (MOOO v4), MOOO + search won 69.8% and Optimus 60.4% (`results/advisor-rust/`), and it answers in
+about 0.3 to 5 s instead of 7 to 12 s.
 
 ## Setup (once)
 

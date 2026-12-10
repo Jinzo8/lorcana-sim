@@ -191,14 +191,14 @@ def bonus(g, p, a, A, actions=None):
 #   8  who wins?     even clocks make a challenge worth more than when racing; the racer's safe quests count more
 #   9  reserve       late, don't empty the hand onto a board their next turn can reach entirely
 #   10 paid off      the risk of a quest is the character's future lore and threat, not its cost (value2)
-#   11 board threat  a character is worth the opposing questers it can banish (value2); a play that covers new
-#                    questers of theirs gets a bonus
-#   12 turn order    don't quest with a character that has a good challenge to make; a draw before questing
+#   11 board threat  a character is worth the opposing questers it can banish (value2)
 #   13 answers       an action, song or ability is worth the threat it removes (theirs minus ours)
 #   14/17 payoffs    against a short clock (theirs <= 3 turns) a play now counts more (urgent)
 #   15 waiting       the defender's charge for a risky quest shrinks when nothing in hand can change the board
 #   16 resources     passing with any castable card (not only characters) costs something
-#   Ink 1/2, Mulligan 3: ink_choice() and mulligan_v2(), called by the policies.
+#   Mulligan 3: mulligan_v2(), called by the policies.
+#   Ink 1-2, 11 (covering new questers) and 12 (turn order) are in lorcana/core_principles.py, the module KRISTON
+#   and STARSCREEN share (kw core).
 # ---------------------------------------------------------------------------------------------------------------
 
 def own_turn(g, p):
@@ -297,14 +297,7 @@ def bonuses(g, p, actions, A, pv=1):
     lean = 1.5 if A.initiative == "them" else 1.0
     early = 1.3 if A.own <= 5 else 1.0
     urgent = 1.3 if A.urgent else 1.0
-    ex = {}
-    best_ch = {}
-    for i, a in enumerate(actions):
-        if a[0] == "challenge":
-            x = exchange(g, p, a, A)
-            ex[i] = x
-            best_ch[a[1]] = max(best_ch.get(a[1], -99.0), x)
-    has_quest = any(a[0] == "quest" for a in actions)
+    ex = {i: exchange(g, p, a, A) for i, a in enumerate(actions) if a[0] == "challenge"}
     out = []
     for i, a in enumerate(actions):
         k = a[0]
@@ -319,17 +312,15 @@ def bonuses(g, p, actions, A, pv=1):
                 x *= 1.15     # principle 8: an even race is where changing it pays most after being behind
             b = max(-6.0, min(6.0, x))
         elif k == "quest":
-            b = _quest2(g, p, a, A, best_ch)
+            b = _quest2(g, p, a, A)
         elif k in ("play", "shift") and g.cr(a[1]).d.type == "character":
             b = 0.5 * lean * early * urgent
             h = _after(g, a)
             if h is not None:
-                cov = sum(1 for v in h.chars(o) if h.lore_value(v) and can_banish(h, v, p))
-                b += 0.3 * max(0, cov - A.covered)
                 if A.own >= 5 and A.n_hand == 1 and A.exposed and h.cr(a[1]).zone == "play" and can_banish(h, a[1], o):
                     b -= 0.4      # principle 9: the last card onto a board their next turn reaches entirely
         elif k in ("play", "sing", "ability", "gen_ability"):
-            b = _effect2(g, p, a, A, has_quest)
+            b = _effect2(g, p, a, A)
         elif k == "end":
             if any(x[0] in ("play", "shift") and g.cr(x[1]).d.type == "character" for x in actions):
                 b = -0.5 * lean * early
@@ -339,7 +330,7 @@ def bonuses(g, p, actions, A, pv=1):
     return out
 
 
-def _quest2(g, p, a, A, best_ch):
+def _quest2(g, p, a, A):
     u = a[1]
     lv = g.lore_value(u)
     if not lv:
@@ -347,8 +338,6 @@ def _quest2(g, p, a, A, best_ch):
     me = g.players[p]
     if me.lore + lv >= WIN_LORE or me.lore + board_rate(g, p) >= WIN_LORE:
         return 0.0
-    if A.posture != "flip" and best_ch.get(u, -99.0) > 0.5:
-        return -0.5       # principle 12: settle the fight before committing this body to lore
     h = _after(g, a)
     if h is None:
         return 0.0
@@ -364,9 +353,9 @@ def _quest2(g, p, a, A, best_ch):
     return f * lv
 
 
-def _effect2(g, p, a, A, has_quest):
-    """Principles 8, 12 and 13: an action, song or ability is worth the threat it removes, theirs minus ours, more
-    when we are the side that has to change the race; drawing before questing is worth a little."""
+def _effect2(g, p, a, A):
+    """Principles 8 and 13: an action, song or ability is worth the threat it removes, theirs minus ours, more
+    when we are the side that has to change the race."""
     o = 1 - p
     h = _after_aimed(g, a)
     if h is None:
@@ -374,29 +363,7 @@ def _effect2(g, p, a, A, has_quest):
     gone_them = sum(A.value(g, v) for v in g.chars(o) if h.cr(v).zone != "play")
     gone_us = sum(A.value(g, v) for v in g.chars(p) if h.cr(v).zone != "play")
     x = gone_them * (1.3 if A.posture == "defend" else 1.0) - gone_us
-    base = len(g.players[p].hand) - (1 if a[0] in ("play", "sing") else 0)
-    if has_quest and len(h.players[p].hand) > base:
-        x += 0.3
     return max(-6.0, min(6.0, x))
-
-
-def ink_choice(g, p, inks, actions):
-    """Ink 1 and 2. Returns ("force", inks) to ink even past the usual stop, ("skip", None) to keep the card, or
-    ("ink", inks) with the inks narrowed to the cards we'll need least."""
-    hand = g.players[p].hand
-    own = own_turn(g, p)
-    rest = [a for a in actions if a[0] != "ink"]
-    if 4 <= own <= 6 and len(hand) == 1 and rest:
-        return "skip", None        # Ink 1: the last card is the only possible next threat
-    cheap = sum(1 for u in hand if g.cr(u).d.cost <= 2)
-    if cheap >= 3:
-        keep = [a for a in inks if g.cr(a[1]).d.cost < 5]
-        if keep:
-            inks = keep            # Ink 2: with early plays to spare, ink a spare cheap card, not the top end
-    lead = g.players[p].lore - g.players[1 - p].lore
-    if own >= 7 and lead <= -3 and len(hand) >= 3:
-        return "force", inks       # Ink 1: behind, ink buys the bigger turn that changes the race
-    return "ink", inks
 
 
 def mulligan_v2(g, p, hand, back):

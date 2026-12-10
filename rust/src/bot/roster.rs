@@ -6,6 +6,8 @@
 //!   "mooo+search:depth=3,sims=48"          search on, with these settings changed (any SearchConfig field)
 //!   "mooo+search:{\"depth\":3}"            the same, as JSON
 //!   "zach-search"                          search off (ZACH without search is MOOO)
+//!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
+//!                                          default when its own deck matches one (bot_config alone keeps them off)
 //! A bot whose `allow_search` is false refuses "+search" (and plays without search even if it had a default).
 //!
 //! To give a new bot the search: implement `search::Searchable` for its policy (every method has a default),
@@ -34,8 +36,9 @@ pub fn zach_search() -> SearchConfig {
 }
 
 /// What "+search" turns on when the bot has no search settings of its own (results/rust/search-layer.md): 36
-/// playouts a move, 3 turns deep, MOOO plays the rollouts at temperature 0, the learned win model scores the
-/// leaf, and the bot's own move stands unless another beats it by 3 points of win chance. As strong as ZACH's
+/// playouts a move, 3 turns deep, MOOO plays the rollouts at temperature 0, the value model (src/value) scores
+/// the leaf (Hayden's default since 2026-12-10: 72.0% vs 70.6% with the learned model over CODY, MATT and MOOO,
+/// 432 games each on the same seeds, results/value-model/README.md), and the bot's own move stands unless another beats it by 3 points of win chance. As strong as ZACH's
 /// 96-playout settings in the test (70.1% vs 69.3% over CODY, MATT and MOOO) at 2.5x the speed.
 pub fn default_search() -> SearchConfig {
     SearchConfig {
@@ -44,9 +47,15 @@ pub fn default_search() -> SearchConfig {
         roll_temp: None,
         prior: 0.004,
         margin: 0.03,
-        leaf: "learned".into(),
+        leaf: "value".into(),
         ..SearchConfig::default()
     }
+}
+
+/// STARSCREEN's search: the roster default with the value model as the leaf, plus the six fundamentals' position
+/// score (bot/fundamentals.rs) added to the leaf's win logit at 0.05 per lore. MOOO's instincts.
+pub fn starscreen_search() -> SearchConfig {
+    SearchConfig { leaf: "value".into(), leaf_fund: 0.05, ..default_search() }
 }
 
 /// The roster. CODY, MATT and MOOO play without search by default (they stay the Python bots, move for move) and
@@ -60,16 +69,46 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         return Some(s);
     }
     let lower = name.to_ascii_lowercase();
+    // "<bot>-nocore": the bot without the shared principles (bot/core.rs), for KRISTON and STARSCREEN
+    if let Some(base) = lower.strip_suffix("-nocore") {
+        let mut s = spec(base)?;
+        s.cfg.core = 0.0;
+        s.name = crate::state::intern(&lower);
+        return Some(s);
+    }
+    // "<bot>-er": the bot with the Emerald/Ruby Leviathan plan and the Malicious + To Wither a Flower combo on
+    // "<bot>-erx" / "-erd" / "-erb": the "-er" bot plus digging for the combo pieces (d), an early board (b), or both
+    for (suf, dig, block) in [("-erx", 2.0, 2.0), ("-erd", 2.0, 0.0), ("-erb", 0.0, 2.0)] {
+        if let Some(base) = lower.strip_suffix(suf) {
+            let mut s = spec(&format!("{base}-er"))?;
+            s.cfg.er_dig = dig;
+            s.cfg.er_block = block;
+            s.name = crate::state::intern(&lower);
+            return Some(s);
+        }
+    }
+    if let Some(base) = lower.strip_suffix("-er") {
+        let mut s = spec(base)?;
+        s.cfg.er_plan = 4.0;
+        s.cfg.combo = 4.0;
+        s.name = crate::state::intern(&lower);
+        return Some(s);
+    }
     let (bot, allow_search, search) = match lower.as_str() {
         "cody" | "matt" | "mooo" => (lower.as_str(), true, None),
+        // STARSCREEN: MOOO's instincts plus the shared principles (bot/core.rs), with its own search
+        "starscreen" => ("starscreen", true, Some(starscreen_search())),
         // any other bot that bot_config knows (e.g. new model versions) may search too
         other if bot_config(other).is_some() => (other, true, None),
         "zach" => ("mooo", true, Some(zach_search())),
         _ => return None,
     };
-    let cfg = bot_config(bot)?;
+    let mut cfg = bot_config(bot)?;
+    // deck notes on, except for the -v4 bots, which stay the Python bots move for move
+    cfg.notes = cfg.net != super::human::Net::V4;
     let name: &'static str = match lower.as_str() {
         "zach" => "zach",
+        "starscreen" => "starscreen",
         _ => cfg.name,
     };
     Some(BotSpec { name, cfg, allow_search, search })
@@ -101,6 +140,9 @@ pub fn parse_search(base: SearchConfig, opts: &str) -> Result<SearchConfig, Stri
 
 /// The bot spec with the name's search switch applied.
 pub fn resolve(name: &str) -> Result<BotSpec, String> {
+    // "-notes": play without the deck notes (bot/notes.rs), which every roster bot applies by default
+    let no_notes = name.contains("-notes");
+    let name = &name.replace("-notes", "");
     // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
     let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
@@ -119,6 +161,22 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
+    }
+    // a "-er" bot's search plays its rollouts with the Leviathan plan too (both seats: the plan only acts on the
+    // cards it names, so it changes nothing for the opponent's deck)
+    if s.cfg.er_plan != 0.0 {
+        if let Some(c) = s.search.as_mut() {
+            if !c.roll.ends_with("-er") {
+                c.roll = format!("{}-er", c.roll);
+            }
+            // and its leaves count the setup toward the wipe (unless the name set leaf_combo itself)
+            if c.leaf_combo == 0.0 && !name.contains("leaf_combo") {
+                c.leaf_combo = 0.1;
+            }
+        }
+    }
+    if no_notes {
+        s.cfg.notes = false;
     }
     Ok(s)
 }
