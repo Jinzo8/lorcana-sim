@@ -22,7 +22,12 @@
 //! there, and their deck; our own deck order) and gets its own RNG. With `hide` (default) the bot's ranking,
 //! inking, effect choices and the hard rules also see a redealt copy, so nothing reads the opponent's real hand
 //! or the real deck orders. The redeal uses the opponent's real remaining cards (their decklist is taken as
-//! known) unless `infer` guesses the list from their colours and the cards seen.
+//! known) unless `infer` guesses the list from their colours and the cards seen. Every redeal goes through
+//! `SearchPolicy::guess` (`HandGuess`), where a model of the opponent's likely hand plugs in.
+//!
+//! `algo: "mcts"` replaces steps 3 and 4 with a tree over both players' moves (bot/mcts.rs, results/rust/mcts.md):
+//! the root still shares out its walks by sequential halving, but each walk descends a PUCT tree (the instincts
+//! as priors) before the rollout bot plays the leaf out and `leaf_value` judges it.
 
 use serde::{Deserialize, Serialize};
 
@@ -76,6 +81,29 @@ pub struct SearchConfig {
     pub leaf_combo: f64,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
+    /// "flat" (default: rollouts per root candidate, as described above) or "mcts" (bot/mcts.rs: a PUCT tree over
+    /// both players' moves, the bot's instincts as priors, `leaf` judging the positions)
+    pub algo: String,
+    /// mcts: tree walks per decision
+    pub iters: usize,
+    /// mcts: how the root shares out the walks: "halving" (default: sequential halving over the root candidates, as
+    /// the flat search, with common deals; the move is the best mean + `prior` bonus) or "puct" (as every other
+    /// node; the move is the most visited; about 5 points weaker in the test, results/rust/mcts.md)
+    pub root: String,
+    /// mcts: exploration constant of PUCT
+    pub cpuct: f64,
+    /// mcts: temperature applied to the instinct logits to make the priors
+    pub ptemp: f64,
+    /// mcts: candidates kept per node below the root (the root keeps `cands`)
+    pub tree_cands: usize,
+    /// mcts: one-step gain weight of the bot that gives the priors below the root (None: the rollout bot's own)
+    pub tree_gain: Option<f64>,
+    /// mcts: a new leaf in the middle of a turn has that turn finished by the rollout bot before it is judged
+    pub leaf_finish: bool,
+    /// mcts: turns the rollout bot plays from a new leaf before it is judged
+    pub leaf_turns: u32,
+    /// mcts: an unvisited move starts at its node's mean value minus this
+    pub fpu: f64,
 }
 
 impl Default for SearchConfig {
@@ -97,6 +125,16 @@ impl Default for SearchConfig {
             leaf_fund: 0.0,
             leaf_combo: 0.0,
             hide: true,
+            algo: "flat".into(),
+            iters: 100,
+            root: "halving".into(),
+            cpuct: 1.5,
+            ptemp: 1.0,
+            tree_cands: 4,
+            tree_gain: None,
+            leaf_finish: true,
+            leaf_turns: 2,
+            fpu: 0.05,
         }
     }
 }
@@ -181,22 +219,39 @@ impl Searchable for HumanPolicy {
     }
 }
 
+/// How the search fills in what the searching player can't see. Every rollout, tree walk and redealt copy goes
+/// through `redeal`, so a model of the opponent's likely hand (a hand guesser) plugs in here
+/// (`SearchPolicy::guess`). It gets a copy of the real game and must leave every card p can see where it is.
+pub trait HandGuess: Send + Sync {
+    fn redeal(&self, h: &mut Game, p: u8, rng: &mut PyRandom);
+}
+
+/// The default: the opponent's unseen cards are equally likely to be anywhere in their hand and deck.
+pub struct Uniform;
+impl HandGuess for Uniform {
+    fn redeal(&self, h: &mut Game, p: u8, rng: &mut PyRandom) {
+        determinize(h, p, rng)
+    }
+}
+
 pub struct SearchPolicy {
     pub cfg: SearchConfig,
     /// the wrapped bot
     pub base: Box<dyn Searchable>,
-    seed: u64,
-    n: u64,
+    pub(crate) seed: u64,
+    pub(crate) n: u64,
     /// redealt copies made (its own counter, so `hide: false` replays the rollout seeds of before)
     hn: u64,
     pub stats: SearchStats,
     /// when set, every searched decision is recorded here as a training position for the no-search bots
     /// (learn::distill): what the bot saw, its own scores and the move the search chose
     pub rec: Option<Vec<crate::learn::distill::Rec>>,
-    /// the turn context of this player's moves (for `rec`)
-    ctx: crate::learn::policy::CtxTracker,
+    /// the turn context of this player's moves (for `rec`, and the tree's priors)
+    pub(crate) ctx: crate::learn::policy::CtxTracker,
+    /// fills in the hidden cards (default `Uniform`)
+    pub guess: std::sync::Arc<dyn HandGuess>,
     /// the last decision, for the overlay's advise binary: how it was made ("ink", "only", "hard_rule", "sure",
-    /// "search") and each searched candidate's mean rollout win chance and rollout count
+    /// "search") and each searched candidate's mean rollout (or tree walk) win chance and count
     pub last_how: &'static str,
     pub last_scores: Vec<(Action, f64, usize)>,
 }
@@ -229,7 +284,7 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
 }
 
-fn mix(mut x: u64) -> u64 {
+pub(crate) fn mix(mut x: u64) -> u64 {
     // splitmix64
     x = x.wrapping_add(0x9E3779B97F4A7C15);
     x = (x ^ (x >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
@@ -277,7 +332,7 @@ pub fn determinize(h: &mut Game, p: u8, rng: &mut PyRandom) {
 /// The known lists (matchup.META_DECKS) the opponent of p could be playing: their colours match the revealed ones
 /// (or the colours of the cards seen, without a reveal) and they hold every card seen so far.
 /// Returns each fitting list's unseen remainder (card indexes).
-fn fitting_lists(g: &Game, p: u8) -> Vec<Vec<u16>> {
+pub(crate) fn fitting_lists(g: &Game, p: u8) -> Vec<Vec<u16>> {
     use super::matchup::{deck_colors, opp_colors, META_DECKS};
     let o = Game::opp(p);
     let op = g.pl(o);
@@ -318,7 +373,7 @@ fn fitting_lists(g: &Game, p: u8) -> Vec<Vec<u16>> {
 }
 
 /// Rewrite the opponent's unseen cards (hand except known cards, and deck) from a guessed list.
-fn infer_hidden(h: &mut Game, p: u8, rng: &mut PyRandom, lists: &[Vec<u16>]) {
+pub(crate) fn infer_hidden(h: &mut Game, p: u8, rng: &mut PyRandom, lists: &[Vec<u16>]) {
     if lists.is_empty() {
         return;
     }
@@ -345,7 +400,19 @@ impl SearchPolicy {
 
     /// The search on top of any bot.
     pub fn wrap(base: Box<dyn Searchable>, cfg: SearchConfig, seed: u64) -> Self {
-        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default(), rec: None, ctx: Default::default(), last_how: "", last_scores: Vec::new() }
+        SearchPolicy {
+            cfg,
+            base,
+            seed,
+            n: 0,
+            hn: 0,
+            stats: SearchStats::default(),
+            rec: None,
+            ctx: Default::default(),
+            guess: std::sync::Arc::new(Uniform),
+            last_how: "",
+            last_scores: Vec::new(),
+        }
     }
 
     /// A redealt copy of g as p could know it (for the bot's own ranking and choices under `hide`).
@@ -354,12 +421,12 @@ impl SearchPolicy {
         let s = mix(self.seed ^ mix(self.hn ^ 0x41DE_0000_0000));
         let mut h = g.clone_with(self.roll_pols(s));
         let mut rng = PyRandom::new(mix(s) >> 11);
-        determinize(&mut h, p, &mut rng);
+        self.guess.redeal(&mut h, p, &mut rng);
         h.rng = PyRandom::new(mix(s ^ 0xABCD) >> 11);
         h
     }
 
-    fn roll_pols(&self, s: u64) -> [Box<dyn Policy>; 2] {
+    pub(crate) fn roll_pols(&self, s: u64) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
             let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown rollout bot");
             if let Some(t) = self.cfg.roll_temp {
@@ -382,7 +449,7 @@ impl SearchPolicy {
         if self.cfg.infer {
             infer_hidden(&mut h, p, &mut rng, lists);
         }
-        determinize(&mut h, p, &mut rng);
+        self.guess.redeal(&mut h, p, &mut rng);
         h.rng = PyRandom::new(mix(s ^ 0xABCD) >> 11);
         let _ = (|| -> crate::state::Res {
             if *a != Action::End {
@@ -434,6 +501,9 @@ impl SearchPolicy {
             return top;
         }
         self.last_how = "search";
+        if self.cfg.algo == "mcts" {
+            return self.mcts(g, seen, p, acts, &lp, &order);
+        }
         self.stats.searched += 1;
         self.n += 1;
         let dseed = mix(self.seed ^ mix(self.n ^ ((g.turn as u64) << 32)));
@@ -474,15 +544,21 @@ impl SearchPolicy {
         }
         self.last_scores =
             order.iter().filter(|&&i| cnt[i] > 0).map(|&i| (acts[i].clone(), sum[i] / cnt[i] as f64, cnt[i])).collect();
+        let q: Vec<Option<f32>> = (0..acts.len()).map(|i| (cnt[i] > 0).then(|| (sum[i] / cnt[i] as f64) as f32)).collect();
+        self.record(g, seen, p, acts, &lp, best, top, q);
+        best
+    }
+
+    /// For `rec`: the searched decision as a training position for the no-search bots.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn record(&mut self, g: &Game, seen: &Game, p: u8, acts: &[Action], lp: &[f64], best: usize, top: usize, q: Vec<Option<f32>>) {
         if self.rec.is_some() {
             if let Some(lm) = self.base.model_logp(seen, p, acts) {
                 let ctx = self.ctx.get(g);
-                let q: Vec<Option<f32>> = (0..acts.len()).map(|i| (cnt[i] > 0).then(|| (sum[i] / cnt[i] as f64) as f32)).collect();
-                let r = crate::learn::distill::Rec::new(seen, p, acts, &ctx, &lp, &lm, best, top, q);
+                let r = crate::learn::distill::Rec::new(seen, p, acts, &ctx, lp, &lm, best, top, q);
                 self.rec.as_mut().unwrap().push(r);
             }
         }
-        best
     }
 
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
