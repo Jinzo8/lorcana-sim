@@ -3,6 +3,7 @@
 //!     valuedata selfplay --games 20000 --seed 1 --threads 4 --out data/value/self [--bots cody,matt,mooo] [--every 3]
 //!     valuedata selfplay --games 3000 --entries results/value-model/entries-search.json --out data/value/search
 //!
+//! --minutes M: start no new game after M minutes.
 //! --entries: a JSON list of {"bot": roster name with search switch, "deck": ..}; each game is two different entries
 //!   (search bots' full games, so the model sees how strong play converts setups into wins).
 //!     valuedata replays data/replays --out data/value/human
@@ -207,6 +208,8 @@ fn selfplay(args: &[String]) {
     let threads: usize = get("--threads").map(|x| x.parse().unwrap()).unwrap_or(4);
     let every: usize = get("--every").map(|x| x.parse().unwrap()).unwrap_or(3);
     let out = get("--out").expect("--out DIR");
+    // --minutes M: start no new game after M minutes (the dump is written when the games in hand finish)
+    let minutes: f64 = get("--minutes").map(|x| x.parse().unwrap()).unwrap_or(0.0);
     let bots: Vec<String> = get("--bots").unwrap_or("cody,matt,mooo".into()).split(';').flat_map(|b| {
         // "a,b,c" lists bots, but a search bot's settings hold commas too: split on ',' only outside "+search..."
         if b.contains("+search") { vec![b.to_string()] } else { b.split(',').map(String::from).collect() }
@@ -232,7 +235,7 @@ fn selfplay(args: &[String]) {
             let (sink, next, bots, decks, entries) = (sink.clone(), next.clone(), bots.clone(), decks.clone(), entries.clone());
             std::thread::spawn(move || loop {
                 let k = next.fetch_add(1, Ordering::SeqCst);
-                if k >= games {
+                if k >= games || (minutes > 0.0 && t0.elapsed().as_secs_f64() > minutes * 60.0) {
                     break;
                 }
                 let s = seed * 1_000_003 + k as u64;
