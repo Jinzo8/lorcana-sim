@@ -1,0 +1,24 @@
+results/starscreen-er/starscreen-er-first-vs-mooo-princess-1000.jsonl
+  1000 games (0 errors): seat 0 won 150 (15.0% +/- 2.2)
+  avg turns 14.2, avg final lore 4.4 vs 19.1
+  games with a Leviathan: 206 (20.6%); Leviathans played: 328 (Device 301, hard cast 27)
+    condition met: 254 (77%)
+    wiped: 254 (77%)
+    condition met, nothing banished: 0 (0%)
+    fizzled (<2 in discard): 74 (23%)
+    fizzled: Olaf was the only discard: 36 (11%)
+    empty board: 0 (0%)
+    device banished a Leviathan: 79 (24%)
+  won 134/163 games with a Leviathan wipe; 10/794 games with no Leviathan
+results/starscreen-er/zach-er-first-vs-mooo-princess-1000.jsonl
+  1000 games (0 errors): seat 0 won 100 (10.0% +/- 1.9)
+  avg turns 13.7, avg final lore 3.3 vs 19.4
+  games with a Leviathan: 154 (15.4%); Leviathans played: 236 (Device 212, hard cast 24)
+    condition met: 173 (73%)
+    wiped: 173 (73%)
+    condition met, nothing banished: 0 (0%)
+    fizzled (<2 in discard): 63 (27%)
+    fizzled: Olaf was the only discard: 31 (13%)
+    empty board: 0 (0%)
+    device banished a Leviathan: 49 (21%)
+  won 83/117 games with a Leviathan wipe; 12/846 games with no Leviathan
