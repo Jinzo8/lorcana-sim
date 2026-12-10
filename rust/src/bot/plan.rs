@@ -13,6 +13,10 @@
 //!   race       quest, play lore, skip challenges that don't clear a real quester
 //!   stabilize  clear their questers, keep our characters out of reach (don't quest into a banish), build a wall
 //!   develop    spend the ink on board (characters, items, songs), don't throw characters away
+//!   assemble   dig for the pieces: play / use / sing the cards that draw, look at the top of the deck or search
+//!              it (read from the card text), keep the board safe (no quests into a banish, no losing trades),
+//!              hold cards rather than flood the board. General: any deck's draw and dig cards count, so it
+//!              serves combo decks (Emerald/Ruby Leviathan) and control decks looking for answers alike.
 
 use serde::{Deserialize, Serialize};
 
@@ -29,10 +33,11 @@ pub enum Goal {
     Race,
     Stabilize,
     Develop,
+    Assemble,
 }
 
 impl Goal {
-    pub const ALL: [Goal; 4] = [Goal::None, Goal::Race, Goal::Stabilize, Goal::Develop];
+    pub const ALL: [Goal; 5] = [Goal::None, Goal::Race, Goal::Stabilize, Goal::Develop, Goal::Assemble];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -40,6 +45,7 @@ impl Goal {
             Goal::Race => "race",
             Goal::Stabilize => "stabilize",
             Goal::Develop => "develop",
+            Goal::Assemble => "assemble",
         }
     }
 
@@ -54,6 +60,12 @@ fn trade(g: &Game, att: crate::state::Uid, tgt: crate::state::Uid) -> (bool, boo
     let back = (ab::challenge_damage(g, tgt, false) - ab::resist(g, att)).max(0);
     let dies = back >= ab::willpower(g, att) - g.c(att).damage;
     (!dies, k)
+}
+
+/// Does the card dig: draw, look at the top of a deck, search the deck or put cards into the hand (card text).
+pub fn digs(g: &Game, u: crate::state::Uid) -> bool {
+    let t = g.c(u).d.text.to_ascii_lowercase();
+    t.contains("draw") || t.contains("look at the top") || t.contains("search your deck") || t.contains("into your hand")
 }
 
 /// The goal's nudge for each move, in nats (times `w`). Ink and End get 0, except where noted.
@@ -127,6 +139,40 @@ pub fn logits(g: &Game, p: u8, actions: &[Action], goal: Goal, w: f64) -> Vec<f6
                         }
                     }
                     Action::End if can_spend && ink > 0 => -0.5,
+                    _ => 0.0,
+                },
+                Goal::Assemble => match a {
+                    Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) => {
+                        if digs(g, *u) {
+                            1.0
+                        } else if g.c(*u).d.ctype == CardType::Character {
+                            -0.2
+                        } else {
+                            0.0
+                        }
+                    }
+                    Action::Ability(u, ..) | Action::GenAbility(u, _) => {
+                        if digs(g, *u) {
+                            1.0
+                        } else {
+                            0.0
+                        }
+                    }
+                    Action::Quest(u) => {
+                        if threatened(g, *u, 0) {
+                            -0.75
+                        } else {
+                            0.0
+                        }
+                    }
+                    Action::Challenge(att, tgt) => {
+                        let (lives, k) = trade(g, *att, *tgt);
+                        if lives && k {
+                            0.0
+                        } else {
+                            -1.0
+                        }
+                    }
                     _ => 0.0,
                 },
             };

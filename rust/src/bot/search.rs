@@ -122,7 +122,7 @@ pub struct SearchStats {
     pub changed: u64,
     pub rollouts: u64,
     /// turns planned, per goal (Goal::ALL order)
-    pub goals: [u64; 4],
+    pub goals: [u64; 5],
 }
 
 /// What a bot gives the search. Every method has a default, so any bot can be wrapped.
