@@ -1,14 +1,15 @@
 //! The look-ahead search (bot/search.rs) against the human-style bots, over the bot league's deck pairings.
 //!
 //!   search_league [--player mooo+search] [--opp cody,matt,mooo] [--games 72] [--seed 1] [--threads N]
-//!                 [--decks a,b,..]
+//!                 [--decks a,b,..] [--out games.jsonl]
 //!
 //! `--player` is any bot name with its search switch (bot/roster.rs), e.g. "mooo+search:turns=3,samples=8"
 //! or plain "mooo" for the baseline.
 //!
 //! Games come in blocks of four like tools/bot_league.py: one deck pairing per block (every pair of the deck
 //! pool and every mirror, in turn), the player in both seats, each seat once going first. Prints one summary
-//! line per opponent.
+//! line per opponent. `--out` also writes one JSON line per game (opponent, game index, decks, the player's seat and
+//! deck, winner), so two runs on the same seed can be compared game by game (tools/value_paired.py).
 
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
@@ -70,6 +71,8 @@ fn main() {
     let spec = roster::resolve(&player).unwrap_or_else(|e| panic!("{e}"));
     let deck_names: Vec<String> =
         arg(&args, "--decks").map_or(DECKS.iter().map(|s| s.to_string()).collect(), |x| x.split(',').map(String::from).collect());
+    let out: Option<Arc<Mutex<std::fs::File>>> =
+        arg(&args, "--out").map(|p| Arc::new(Mutex::new(std::fs::File::create(p).expect("--out"))));
     let mut pairs: Vec<(String, String)> = Vec::new();
     for i in 0..deck_names.len() {
         for j in i + 1..deck_names.len() {
@@ -89,8 +92,8 @@ fn main() {
     let t0 = Instant::now();
     let workers: Vec<_> = (0..threads)
         .map(|_| {
-            let (jobs, next, results, pairs, spec) =
-                (jobs.clone(), next.clone(), results.clone(), pairs.clone(), spec.clone());
+            let (jobs, next, results, pairs, spec, out) =
+                (jobs.clone(), next.clone(), results.clone(), pairs.clone(), spec.clone(), out.clone());
             std::thread::spawn(move || loop {
                 let i = {
                     let mut n = next.lock().unwrap();
@@ -125,6 +128,13 @@ fn main() {
                 let st = stats.lock().unwrap().clone();
                 if std::env::var("LEAGUE_LOG").is_ok() {
                     eprintln!("{opp} #{gi} {da} v {db} seat {me_seat} first {first}: winner {w:?} T{} {secs:.1}s {} searched", g.turn, st.searched);
+                }
+                if let Some(f) = &out {
+                    use std::io::Write;
+                    let line = serde_json::json!({"opp": opp, "game": gi, "decks": [da, db], "seat": me_seat,
+                        "deck": if me_seat == 0 { da } else { db }, "first": first, "winner": w, "turns": g.turn,
+                        "secs": secs});
+                    writeln!(f.lock().unwrap(), "{line}").unwrap();
                 }
                 let mut r = results.lock().unwrap();
                 let e = &mut r.iter_mut().find(|x| &x.0 == opp).unwrap().1;
