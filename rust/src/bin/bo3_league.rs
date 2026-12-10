@@ -296,7 +296,40 @@ fn main() {
     let focus = get("--focus");
     let mut jobs: Vec<(usize, usize, usize, u64)> = vec![];
     let mut m = 0;
-    for r in 0..rounds {
+    // --ab LEAF (e.g. value@results/value-model/value_model_v2.json): a seed-paired A/B test of a search leaf instead
+    // of a league. Every entrant gets a twin "NAME*" whose search uses LEAF; each pair of decks (and each deck against
+    // itself) plays twice on the same seed: A* vs B, then A vs B*. Entrants without search are left out.
+    let mut entries = entries;
+    let ab = get("--ab");
+    if let Some(leaf) = &ab {
+        let base: Vec<Entry> = entries.iter().filter(|e| roster::resolve(&e.bot).map_or(false, |s| s.search.is_some())).cloned().collect();
+        let n = base.len();
+        let mut twins = base.clone();
+        for e in twins.iter_mut() {
+            e.name = format!("{}*", e.name);
+            e.bot = if e.bot.contains("+search:") {
+                format!("{},leaf={leaf}", e.bot)
+            } else if e.bot.contains("+search") {
+                format!("{}:leaf={leaf}", e.bot)
+            } else {
+                format!("{}+search:leaf={leaf}", e.bot)
+            };
+            roster::resolve(&e.bot).unwrap_or_else(|x| panic!("{}: {x}", e.name));
+        }
+        entries = base.into_iter().chain(twins).collect();
+        for r in 0..rounds {
+            for i in 0..n {
+                for j in i..n {
+                    let s = seed + m as u64;
+                    let (x, y) = if r % 2 == 0 { (i, j) } else { (j, i) };
+                    jobs.push((m, x + n, y, s));
+                    jobs.push((m + 1, x, y + n, s));
+                    m += 2;
+                }
+            }
+        }
+    }
+    for r in 0..(if ab.is_some() { 0 } else { rounds }) {
         for i in 0..entries.len() {
             for j in i + 1..entries.len() {
                 if let Some(f) = &focus {
