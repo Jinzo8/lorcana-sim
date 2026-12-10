@@ -23,11 +23,15 @@ pub struct BotConfig {
     pub bias: Vec<(&'static str, f64)>,
     /// bots.MULL_HUMAN: mulligan like duels.ink players at this temperature (None: GreedyPolicy's checklist)
     pub mull_human: Option<f64>,
+    /// bots.MULL_STYLE: how the bot reacts to the opponent's colours when a runner shows them (lorcana/matchup.py)
+    pub mull_style: Option<&'static str>,
+    /// weight of the six fundamentals (lorcana/fundamentals.py), MOOO only
+    pub fund: f64,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search)
 pub fn bot_config(name: &str) -> Option<BotConfig> {
-    let base = |name, temp, bias: Vec<(&'static str, f64)>, mull| BotConfig {
+    let base = |name, temp, bias: Vec<(&'static str, f64)>, mull, style, fund| BotConfig {
         name,
         temp,
         guard: true,
@@ -36,11 +40,13 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         floor: 0.0,
         bias,
         mull_human: Some(mull),
+        mull_style: Some(style),
+        fund,
     };
     match name.to_ascii_lowercase().as_str() {
-        "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0)),
-        "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0)),
-        "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5)),
+        "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
+        "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0)),
+        "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         _ => None,
     }
 }
@@ -87,10 +93,18 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_ink
-    fn choose_ink(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Action {
+    fn choose_ink(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Action {
+        match self.ink_step(g, p, inks, actions) {
+            Ok(a) => a,
+            Err(rest) => self.choose_action_py(g, p, &rest),
+        }
+    }
+
+    /// GreedyPolicy.choose_ink's decision: Ok(the ink move), or Err(the other moves) when it would not ink now.
+    pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
         if self.gr.ink_stop(g, p) && !rest.is_empty() {
-            return self.choose_action_py(g, p, &rest);
+            return Err(rest);
         }
         let hand = g.pl(p).hand.clone();
         let avail = g.ink_available(p);
@@ -105,13 +119,13 @@ impl HumanPolicy {
         let keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
         if keep.is_empty() {
             if !rest.is_empty() {
-                return self.choose_action_py(g, p, &rest);
+                return Err(rest);
             }
         } else if keep.len() < inks.len() {
             inks = keep;
         }
         let i = self.gr.ink_pick(g, p, &inks);
-        inks[i].clone()
+        Ok(inks[i].clone())
     }
 
     /// HumanPolicy._trade_logit
@@ -134,8 +148,8 @@ impl HumanPolicy {
         0.0
     }
 
-    /// The logits _pick samples from (log P_human + lean + gain + trade), and the human model's own top move.
-    pub fn scores(&self, g: &Game, p: u8, actions: &[Action]) -> (Vec<f64>, usize) {
+    /// The bot's move logits (log P_human + lean + gain + trade + fundamentals) and the human model's own top move.
+    pub fn instinct(&self, g: &Game, p: u8, actions: &[Action]) -> (Vec<f64>, usize) {
         let mut gains: Option<Vec<f64>> = None;
         if self.cfg.gain != 0.0 {
             let base = evaluate(g, p);
@@ -163,6 +177,12 @@ impl HumanPolicy {
                 lp[i] += self.trade_logit(g, a);
             }
         }
+        if self.cfg.fund != 0.0 {
+            let f = super::fundamentals::logits(g, p, actions, self.cfg.fund);
+            for i in 0..lp.len() {
+                lp[i] += f[i];
+            }
+        }
         (lp, top)
     }
 
@@ -178,7 +198,7 @@ impl HumanPolicy {
                 return a;
             }
         }
-        let (lp, top) = self.scores(g, p, actions);
+        let (lp, top) = self.instinct(g, p, actions);
         self.agree[1] += 1;
         if self.cfg.temp > 0.0 {
             let lmax = lp.iter().copied().fold(f64::NEG_INFINITY, f64::max);
@@ -282,7 +302,11 @@ pub fn human_logp(gr: &Greedy, g: &Game, p: u8, acts: &[Action], gains: Option<&
 impl Policy for HumanPolicy {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         let temp = self.cfg.mull_human.expect("bot without mull_human");
-        mulligan::human_mulligan(g, p, hand, &mut self.rng, temp)
+        let back = mulligan::human_mulligan(g, p, hand, &mut self.rng, temp);
+        match self.cfg.mull_style {
+            Some(st) => super::matchup::adjust(g, p, hand, back, st),
+            None => back,
+        }
     }
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
         let a = self.choose_action_py(g, p, actions);

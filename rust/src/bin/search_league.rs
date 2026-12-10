@@ -15,7 +15,7 @@ use std::time::Instant;
 
 use lorcana::bot::human::HumanPolicy;
 use lorcana::bot::roster;
-use lorcana::bot::search::{SearchStats, Searching};
+use lorcana::bot::search::{SearchPolicy, SearchStats};
 use lorcana::cards::deck;
 use lorcana::policy::Policy;
 use lorcana::Game;
@@ -36,7 +36,7 @@ fn arg<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
 }
 
 /// Wraps the searcher so its stats can be read after the game took ownership of the box.
-struct Shared(Arc<Mutex<SearchStats>>, Searching<HumanPolicy>);
+struct Shared(Arc<Mutex<SearchStats>>, SearchPolicy);
 impl Policy for Shared {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[lorcana::Uid]) -> Vec<lorcana::Uid> {
         self.1.mulligan(g, p, hand)
@@ -104,10 +104,12 @@ fn main() {
                 let (da, db) = &pairs[block as usize % pairs.len()];
                 let stats = Arc::new(Mutex::new(SearchStats::default()));
                 let my_seed = s * 13 + 1 + me_seat as u64;
-                let bot = HumanPolicy::new(spec.cfg.clone(), my_seed);
                 let me: Box<dyn Policy> = match &spec.search {
-                    Some(c) => Box::new(Shared(stats.clone(), Searching::new(bot, c.clone(), my_seed * 7919 + 17))),
-                    None => Box::new(bot),
+                    Some(c) => {
+                        let bot = Box::new(HumanPolicy::new(spec.cfg.clone(), my_seed));
+                        Box::new(Shared(stats.clone(), SearchPolicy::wrap(bot, c.clone(), my_seed)))
+                    }
+                    None => roster::build_spec(&spec, my_seed),
                 };
                 let them = roster::build(opp, s * 13 + 2 - me_seat as u64).unwrap_or_else(|e| panic!("{e}"));
                 // seat 0 plays deck a, seat 1 deck b (as bot_league), so the searcher plays each deck of the pair
@@ -134,14 +136,18 @@ fn main() {
                 e[3] += (st.searched) as f64;
                 e[4] += secs;
                 e[5] += st.rollouts as f64;
-                e[6] += st.overruled as f64;
+                e[6] += st.changed as f64;
             })
         })
         .collect();
     for w in workers {
         w.join().unwrap();
     }
-    println!("player={player} {:?} games/opp={games} seed={seed0} ({:.0}s)", spec.search.as_ref().map(|c| (c.top_k, c.samples, c.turns, c.rollout.name, c.rollout.gain, c.prior_w, c.margin, c.learned_leaf)), t0.elapsed().as_secs_f64());
+    println!(
+        "player={player} search={} games/opp={games} seed={seed0} ({:.0}s)",
+        spec.search.as_ref().map_or("off".to_string(), |c| serde_json::to_string(c).unwrap()),
+        t0.elapsed().as_secs_f64()
+    );
     for (opp, e) in results.lock().unwrap().iter() {
         let n = e[0] + e[1] + e[2];
         let score = (e[0] + 0.5 * e[2]) / n;
