@@ -57,3 +57,25 @@ with 1-3 cards left. Some of those look wrong: holding Lionheart (cost 6) at 5 i
 - Demona - Imperious Spellcaster's discard ability is limited to once a turn (search cap in generic.activated_actions); the card has no limit.
 - Mickey Mouse - Best in Town's HOT DOG adds drops directly, skipping get_drop (Baymax replacement and "got a drop" tracking).
 - Dale - Ready for His Shot adds Challenger to willpower damage (abilities.challenge_damage); no Challenger in the Princess deck.
+
+## Fix and rerun (2026-12-10)
+Fixed in lorcana/textparse.py ("Once during your turn, whenever" now also requires your turn; "one of your other
+characters challenges / banishes" records "other") and the "other" check in generic._cls_ok and rust/src/generic.rs
+cls_ok. rust/data/abilities.json regenerated: 9 cards change (Shere Khan 14-195, Pluto - Steel Champion 10-191,
+Gustav 3-173, and six "Once during your turn" cards whose triggers already only happen on your turn).
+Parity: identical on 200 Am/St vs Ru/Am, 100 Am/St vs Princess and 100 games of decks built from the 9 changed cards.
+Tests: tests/test_log_audit_fixes.py.
+
+No-search rows rerun on Rust, same seeds, 10,000 games each (A win %, ±1.0):
+
+| Row (A vs B) | before | after | change | games whose winner changed |
+|---|---|---|---|---|
+| KRISTON-LITE (Am/St) vs CODY (Ru/Am) | 52.0 | 51.0 | -1.0 | 305 |
+| MOOO (Am/St) vs CODY (Ru/Am) | 51.7 | 50.9 | -0.9 | 305 |
+| KRISTON-LITE (Ru/Am) vs CODY (Am/St) | 58.8 | 59.7 | +0.9 | 274 |
+| MOOO (Ru/Am) vs CODY (Am/St) | 59.8 | 60.5 | +0.7 | 297 |
+| CODY (Am/St) vs CODY (Ru/Am) | 43.7 | 42.8 | -0.9 | 334 |
+
+Amethyst/Steel loses about 0.9 points across the board. KRISTON-LITE vs MOOO comparisons are unchanged
+(both moved the same way). Rows in results/rules-audit/rerun/. Older studies (Study 1, KRISTON vs MATT) ran on
+Python with the bug; their Am/St numbers are about a point high.

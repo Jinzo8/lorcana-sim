@@ -1118,8 +1118,12 @@ fn fire_others(g: &mut Game, p: u8, trig: &str, ctx: &Ctx, check: &dyn Fn(&Game,
     Ok(())
 }
 
+/// Class filter of a "one of your [other] [Class] characters ..." trigger; "other" (trigger[2]) skips the card itself.
 fn cls_ok(subject: Uid) -> impl Fn(&Game, Uid, &Ability) -> bool {
-    move |g, _u, x| x.trigger.len() < 2 || !x.trigger.at(1).truthy() || ab::has_class(g, subject, x.trigger.at(1).str())
+    move |g, u, x| {
+        !(x.trigger.at(2).truthy() && u == subject)
+            && (x.trigger.len() < 2 || !x.trigger.at(1).truthy() || ab::has_class(g, subject, x.trigger.at(1).str()))
+    }
 }
 
 fn always(_g: &Game, _u: Uid, _x: &Ability) -> bool {
