@@ -93,7 +93,7 @@ LEGACY = {
     "pick_opp": ("target", HURT, None),
     # typed decisions with no legacy kind of their own
     "name_card": ("name_card", NEUTRAL, "name_card"),
-    "order": ("order", NEUTRAL, "order"),
+    "order": ("order", NEUTRAL, "order"),     # options: generic.BagEntry; which waiting trigger resolves next
     "distribute": ("distribute", NEUTRAL, "distribute"),
 }
 

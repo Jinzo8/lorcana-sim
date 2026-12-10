@@ -133,6 +133,8 @@ class Game:
     public_colors = None    # [colours of P0's deck, of P1's deck] once revealed
     strict_decisions = _decision.strict_default()   # unknown choice kinds and invalid answers raise (tests, fuzz)
     resolving = ()          # (source uid, ability text) of the abilities resolving, innermost last
+    bag = None              # triggered abilities waiting to resolve (generic.bag_scope), None when no bag is open
+    bag_seq = 0
 
     def __init__(self, decks, policies, seed=None, first=None, log=False):
         self.rng = random.Random(seed)
@@ -204,6 +206,7 @@ class Game:
         g.log_lines = []
         g.track = None
         g.defer = None     # a lookahead copy taken mid-batch resolves its own banishes at once
+        g.bag = None       # ... and its own triggers (abilities still waiting in this game's bag are not copied)
         return g
 
     @property

@@ -686,6 +686,22 @@ def has_ev(def_id):
     return bool(a and any(k.startswith("ev:") for k in a.by_trigger))
 
 
+def _bagged(fn):
+    """Run an event hook inside a bag scope: the triggers it raises wait in the bag and resolve when it ends."""
+    import functools
+
+    @functools.wraps(fn)
+    def w(g, *a, **k):
+        with bag_scope(g):
+            return fn(g, *a, **k)
+    return w
+
+
+def _bagged_late(fn):
+    return _bagged(fn)
+
+
+@_bagged_late
 def emit(g, ev, ctx):
     """Engine event (engine.py): run every 'ev:<ev>' ability of cards in play. Custom abilities (custom*.py)
     check in their own code whether the event concerns them."""
@@ -696,7 +712,7 @@ def emit(g, ev, ctx):
             c = g.cards[u]
             if c.def_id in ids and c.zone == "play":
                 for ab in abil(c.def_id).by_trigger.get(key, ()):
-                    run(g, u, ab, ctx)
+                    trigger(g, u, ab, ctx)
 
 
 def aura_flag(g, u, name, ctx=None):
@@ -714,27 +730,125 @@ def aura_flag(g, u, name, ctx=None):
     return False
 
 
+# =========================================================================== the bag
+# Triggered abilities raised by one event wait in the bag (CR 6.2.3) and are resolved after it: the active player
+# resolves all of theirs first, choosing the order when they have more than one (Decision kind "order"), then the
+# other player. Triggers raised while the bag resolves join it, so the active player again picks among everything
+# waiting. "If" conditions are checked when an ability resolves (run -> cond_ok), and a game state check follows
+# every resolution (CR 1.8). Actions and activated abilities resolve at once; only these trigger hooks use the bag.
+# Hand-written cards in abilities.py fire their own triggers outside the bag.
+
+class BagEntry:
+    __slots__ = ("id", "controller", "source", "ability", "ctx", "state")
+
+    def __init__(self, id, controller, source, ability, ctx, state):
+        self.id, self.controller, self.source, self.ability, self.ctx, self.state = \
+            id, controller, source, ability, ctx, state
+
+    def __repr__(self):
+        return f"BagEntry({self.id}, P{self.controller}, {self.source}, {self.ability.name or self.ability.text[:20]!r})"
+
+
+# engine globals an ability may read when it resolves; kept as they were when it triggered
+_BAG_STATE = ("banish_info", "challenge_ctx", "banish_batch", "singers")
+
+
+def trigger(g, u, ab, ctx=None):
+    """A triggered ability of card u: into the bag while one is open, else resolved at once."""
+    bag = g.bag
+    if bag is None:
+        run(g, u, ab, ctx)
+        return
+    ctx = dict(ctx or {})
+    p = ctx.get("controller", g.cr(u).owner)
+    g.bag_seq += 1
+    bag.append(BagEntry(g.bag_seq, p, u, ab, ctx, tuple(getattr(g, k, None) for k in _BAG_STATE)))
+
+
+class bag_scope:
+    """`with bag_scope(g):` collects the triggers an event raises, and resolves them when the outermost scope
+    closes."""
+    __slots__ = ("g", "outer")
+
+    def __init__(self, g):
+        self.g = g
+
+    def __enter__(self):
+        g = self.g
+        self.outer = g.bag is None
+        if self.outer:
+            g.bag = []
+        return g.bag
+
+    def __exit__(self, et, ev, tb):
+        if not self.outer:
+            return False
+        g = self.g
+        try:
+            if et is None:
+                resolve_bag(g)
+        finally:
+            g.bag = None
+        return False
+
+
+def resolve_bag(g):
+    bag = g.bag
+    while bag and not g.ended:
+        a = g.active
+        mine = [e for e in bag if e.controller == a]
+        group = mine or [e for e in bag if e.controller != a]
+        if len(group) > 1:
+            p = group[0].controller
+            # default: the order the engine raised them in (what the sim always did)
+            e = g.ask(p, "order", group, may=False, default=group[0], src=None)
+            if e not in group:
+                e = group[0]
+        else:
+            e = group[0]
+        bag.remove(e)
+        _resolve_entry(g, e)
+
+
+def _resolve_entry(g, e):
+    if e.source not in g.cards:
+        return
+    saved = tuple(getattr(g, k, None) for k in _BAG_STATE)
+    for k, v in zip(_BAG_STATE, e.state):
+        setattr(g, k, v)
+    try:
+        run(g, e.source, e.ability, e.ctx)
+    finally:
+        for k, v in zip(_BAG_STATE, saved):
+            setattr(g, k, v)
+    if not g.ended:
+        g.state_check()
+
+
 # =========================================================================== hooks
 def fire(g, uid, trig, ctx=None):
     a = abil(g.cr(uid).def_id)
     if a is None:
         return
-    for ab in a.by_trigger.get(trig, ()):
-        run(g, uid, ab, ctx)
+    with bag_scope(g):
+        for ab in a.by_trigger.get(trig, ()):
+            trigger(g, uid, ab, ctx)
 
 
+@_bagged
 def on_play(g, uid, shifted=False):
     d = g.cr(uid).d
     a = abil(d.id)
     if a is not None:
         if d.type == "action":
             for ab in a.by_trigger.get("action", ()):
-                run(g, uid, ab, {"self_type": "song" if d.song else "action"})
+                run(g, uid, ab, {"self_type": "song" if d.song else "action"})   # an action resolves at once
         else:
             for ab in a.by_trigger.get("play", ()):
-                run(g, uid, ab, {"shifted": shifted, "self_type": d.type})
+                trigger(g, uid, ab, {"shifted": shifted, "self_type": d.type})
 
 
+@_bagged
 def after_play_any(g, uid):
     """'Whenever you play a ...' triggers on the player's other cards."""
     c = g.cr(uid)
@@ -745,7 +859,7 @@ def after_play_any(g, uid):
         if a is not None:
             for ab in a.by_trigger.get("opp_play", ()):
                 if _type_ok(d, ab.trigger[1]):
-                    run(g, u, ab, {"played": uid})
+                    trigger(g, u, ab, {"played": uid})
     for u in list(g.players[p].play):
         if u == uid:
             continue
@@ -758,9 +872,10 @@ def after_play_any(g, uid):
                 continue
             if cls and not d.has_class(cls):
                 continue
-            run(g, u, ab, {"prev": [uid] if g.cr(uid).zone == "play" else [], "played": uid})
+            trigger(g, u, ab, {"prev": [uid] if g.cr(uid).zone == "play" else [], "played": uid})
 
 
+@_bagged
 def on_quest(g, uid):
     fire(g, uid, "quest")
     on_quest_here(g, uid)
@@ -775,9 +890,10 @@ def on_quest(g, uid):
                 continue
             if cls and not g.has_class(uid, cls):
                 continue
-            run(g, u, ab, {"prev": [uid]})
+            trigger(g, u, ab, {"prev": [uid]})
 
 
+@_bagged
 def _fire_others(g, p, trig, subject, ctx, check=None):
     for u in list(g.players[p].play):
         a = abil(g.cr(u).def_id)
@@ -786,46 +902,50 @@ def _fire_others(g, p, trig, subject, ctx, check=None):
         for ab in a.by_trigger.get(trig, ()):
             if check is not None and not check(u, ab):
                 continue
-            run(g, u, ab, dict(ctx))
+            trigger(g, u, ab, dict(ctx))
 
 
 def _cls_ok(g, subject):
     return lambda u, ab: (len(ab.trigger) < 2 or not ab.trigger[1] or g.has_class(subject, ab.trigger[1]))
 
 
+@_bagged
 def on_challenge(g, att, dfn):
     fire(g, att, "challenges", {"prev": [dfn]})
     _fire_others(g, g.cr(att).owner, "your_challenges", att, {"prev": [dfn]}, _cls_ok(g, att))
     fire(g, dfn, "challenged", {"prev": [att]})
 
 
+@_bagged
 def on_boost(g, uid):
     """A card was put under uid."""
     fire(g, uid, "boosted")
     _fire_others(g, g.cr(uid).owner, "you_boost", uid, {"prev": [uid]})
 
 
+@_bagged
 def on_quest_here(g, uid):
     loc = g.cr(uid).at
     if loc is not None and loc >= 0 and g.cr(loc).zone == "play":
         fire(g, loc, "here_quests", {"prev": [uid]})
 
 
+@_bagged
 def on_banished(g, uid, in_challenge, by=None):
     """uid has just been banished (it is in the discard now)."""
     c = g.cr(uid)
     a = abil(c.def_id)
     if a is not None:
         for ab in a.by_trigger.get("banished", ()):
-            run(g, uid, ab, {"controller": c.owner})
+            trigger(g, uid, ab, {"controller": c.owner})
         if in_challenge:
             for ab in a.by_trigger.get("banished_challenge", ()):
-                run(g, uid, ab, {"controller": c.owner})
+                trigger(g, uid, ab, {"controller": c.owner})
             # "when this character is challenged and banished": only as the defender
             cc = g.challenge_ctx
             if cc is not None and cc[1] == uid:
                 for ab in a.by_trigger.get("banished_challenged", ()):
-                    run(g, uid, ab, {"controller": c.owner})
+                    trigger(g, uid, ab, {"controller": c.owner})
     # the challenger still "banishes another character" when it is banished by the same damage
     if in_challenge and by is not None and (g.cr(by).zone == "play" or by in g.banish_batch):
         fire(g, by, "banishes", {"prev": [uid]})
@@ -843,9 +963,10 @@ def on_banished(g, uid, in_challenge, by=None):
                 a2 = abil(g.cr(u).def_id)
                 if a2 is not None:
                     for ab in a2.by_trigger.get("opp_banished_challenge", ()):
-                        run(g, u, ab, {"prev": [uid]})
+                        trigger(g, u, ab, {"prev": [uid]})
 
 
+@_bagged
 def your_banished(g, uid):
     """Character uid was just banished: run its owner's "whenever one of your characters is banished" abilities.
     Called for every banished character, also hand-written ones (on_banished only runs for those in a challenge)."""
@@ -854,7 +975,7 @@ def your_banished(g, uid):
         a2 = abil(g.cr(u).def_id)
         if a2 is not None:
             for ab in a2.by_trigger.get("your_banished", ()):
-                run(g, u, ab, {"prev": [uid]})
+                trigger(g, u, ab, {"prev": [uid]})
     # an ability that triggers as its card leaves play sees its own event: "whenever one of your characters is
     # banished" (not "other") triggers for the card itself, and for the other characters banished in the same
     # event (Belle - Snowfield Strategist under The Leviathan); those still in play were covered above
@@ -868,14 +989,16 @@ def your_banished(g, uid):
         if a2 is not None:
             for ab in a2.by_trigger.get("your_banished", ()):
                 if " other " not in f" {ab.text.lower()} ":
-                    run(g, u, ab, {"prev": [uid]})
+                    trigger(g, u, ab, {"prev": [uid]})
 
 
+@_bagged
 def start_of_turn(g, p):
     for u in list(g.players[p].play):
         fire(g, u, "start")
 
 
+@_bagged
 def end_of_turn(g, p):
     """'At the end of your turn' triggers of p's cards, with a game state check after each one resolves
     (a character the first trigger leaves with lethal damage is banished before the next trigger chooses)."""

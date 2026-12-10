@@ -252,7 +252,11 @@ random two-colour decks from the whole card pool in that mode.
 
 ## Known gaps
 
-"Bag" triggers resolve immediately. Every Core card has each ability line parsed or hand-coded, but that is not
+Triggered abilities wait in a bag (`generic.bag_scope`, CR 6.2.3 / 1.8): the triggers one event raises are
+resolved after it, the active player's first, in the order the player chooses (Decision kind `order`; the default
+is the order the engine raised them in), and triggers raised meanwhile join the bag. Two gaps remain: hand-written
+cards in `abilities.py` fire their triggers outside the bag, and the Rust port still resolves triggers at once.
+Every Core card has each ability line parsed or hand-coded, but that is not
 the same as understood: of 997 Core cards with ability text, the parser alone reads 539, 554 run only structured
 effects a bot can inspect (the rest use opaque Python handlers), and 123 are named in a test. See
 `docs/card-coverage.md` (`python tools/card_coverage.py`; `tests/test_coverage.py` fails if a card loses a level).
