@@ -18,9 +18,19 @@ def py(fn):
 def _sleight_of_hand(g, src, p, ctx):
     """Put any number of cards from hand on the bottom, draw that many plus 1. AI: bottom uninkable cards
     it can't cast soon and extra copies of expensive cards."""
+    from .custom_kit import decide
     pl = g.players[p]
     ink = len(pl.inkwell)
-    bottom = [u for u in pl.hand if g.cr(u).d.cost > ink + 3]
+    rule = [u for u in pl.hand if g.cr(u).d.cost > ink + 3]
+    # "any number of cards": one card at a time, until the player stops (the fixed rule's picks are the defaults)
+    bottom = []
+    while True:
+        opts = [u for u in pl.hand if u not in bottom]
+        nxt = next((u for u in rule if u not in bottom), None)
+        x = decide(g, p, "bottom_from_hand", opts, nxt, may=True, uid=src)
+        if x is None:
+            break
+        bottom.append(x)
     if not bottom:
         return      # "If you do": putting no cards on the bottom draws nothing (CR 6.1.5.1)
     for u in bottom:
@@ -32,8 +42,12 @@ def _sleight_of_hand(g, src, p, ctx):
 
 # ---------------------------------------------------------------- Belle - Snowfield Strategist
 def _winter_stockpile(g, src, p, ctx):
+    from .custom_kit import decide_yes
     for u in ctx.get("prev", []):
         if g.cr(u).zone == "discard" and g.cr(u).owner == p:
+            # "you may put that card into your inkwell": the fixed rule always does
+            if not decide_yes(g, p, "may_ink_card", True, uid=src, card=u):
+                continue
             g.move(u, "inkwell")
             g.c(u).exerted = True
 
@@ -50,7 +64,10 @@ def _hades_deal(g, src, p, ctx):
         return
     from .ai import char_value
     # opponent tucks it if it's worth more than 2 of our cards
-    if g.decide(o, "hades_tuck", char_value(g, t) > 2 * 1.2, uid=t):
+    # the opponent's answer, now asked of the opponent's policy; the fixed rule (default): tuck it if it's worth
+    # more than 2 of our cards
+    from .custom_kit import decide_yes
+    if decide_yes(g, o, "hades_tuck", char_value(g, t) > 2 * 1.2, uid=t):
         from .generic import _leave_play
         _leave_play(g, t, "deck")     # the whole stack goes to the bottom (CR 5.1.1.7)
         g.move(t, "deck")

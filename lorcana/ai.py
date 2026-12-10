@@ -696,6 +696,7 @@ def _net_cards(net, g, a):
 
 class GreedyPolicy:
     name = "greedy"
+    typed_decisions = True   # answers choices hoisted out of hand-written cards (Decision.has_default) itself
 
     # Optional AI upgrades (see README "AI features"); empty = original AI.
     ALL_FEATURES = ("song_ink", "circle_discard", "combo", "combo_ink")
@@ -1036,6 +1037,9 @@ class GreedyPolicy:
         return self._with_w(self._choose, g, p, kind, options, info)
 
     def _choose(self, g, p, kind, options, info):
+        d = info.get("decision")
+        if d is not None and d.has_default:
+            return self._hoisted(g, p, kind, options, info, d)
         o = g.opp(p)
         may = info.get("may", True)
         if kind in ("may_draw", "may_ink_top"):
@@ -1257,6 +1261,26 @@ class GreedyPolicy:
             kv = self.keep_values(g, p, list(g.players[p].hand), len(g.players[p].inkwell))
             return min(options, key=kv)
         return self._choose_by_polarity(g, p, kind, options, info, val)
+
+    def _hoisted(self, g, p, kind, options, info, d):
+        """Choices that hand-written cards used to make by a fixed rule (roadmap step 2). The rule's answer is the
+        default; kinds with a better answer than the rule get it here."""
+        if d.effect == "exert_inkwell":
+            # Sulley - Protective Monster: exerting the inkwell gives him Rush (RILED UP). Worth it when the ink left
+            # can't play anything in hand and Rush lets him banish a character now and survive the challenge.
+            u = d.source
+            ink = g.ink_available(p)
+            if u is None or any(g.cr(x).d.cost <= ink for x in g.players[p].hand):
+                return False
+            att = g.strength(u, challenging=True)
+            left = g.willpower(u) - g.cr(u).damage
+            for t in g.chars(g.opp(p)):
+                if not g.cr(t).exerted:
+                    continue
+                if att - g.resist(t) >= g.willpower(t) - g.cr(t).damage and g.strength(t) - g.resist(u) < left:
+                    return True
+            return False
+        return d.default
 
     def _buff_target(self, g, p, mine, info, val):
         """Who gets a helpful "mods" effect, by what the effect changes (Decision.effect = ("mods", changes, dur)):

@@ -562,6 +562,9 @@ class _Scripted:
         n = len(self.log)
         self.log.append((kind, options))
         pick = self.script.get(n)
+        if isinstance(pick, bool) and isinstance(options, (list, tuple)) and pick in options \
+                and all(isinstance(o, bool) for o in options):
+            return pick      # a yes/no asked with [True, False] options (choices hoisted out of card code)
         if isinstance(options, (list, tuple)) and options:
             if isinstance(pick, int) and not isinstance(pick, bool) and pick < len(options):
                 return options[pick]

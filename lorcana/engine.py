@@ -243,7 +243,13 @@ class Game:
         d = info.get("decision")
         if d is None:
             d = info["decision"] = _decision.make(self, p, kind, options, info, strict=self.strict_decisions)
-        pick = self.policies[p].choose(self, p, kind, options, info)
+        pol = self.policies[p]
+        if d.has_default and not getattr(pol, "typed_decisions", False):
+            # a choice a hand-written card used to make by a fixed rule (roadmap step 2): bots that don't read typed
+            # decisions keep that rule's answer, so rollouts and random policies play these cards as before
+            pick = d.default
+        else:
+            pick = pol.choose(self, p, kind, options, info)
         if self.strict_decisions:
             _check_answer(d, pick)
         if self.logging:
