@@ -3,13 +3,14 @@
 //! they wrap (move ranking, inking, effect choices); the rollout bots don't use them.
 //!
 //! Rule types ("vs": "any", "fast", "slow" or "not_slow", from the opponent's shown colours, lorcana/matchup.py profile share >= 0.5):
-//!   no_ink  {cards}                          keep these cards out of the inkwell while there is another card to ink
+//!   no_ink  {cards, weight}                  add `weight` to these cards' keep value when choosing what to ink
 //!   bias    {kind, logit}                    add logit to every move of this kind ("challenge", "quest", "play", ...)
 //!   combo   {first, then, from_turn, min_kill, logit}
 //!                                            from own turn `from_turn`, +logit to `first` when `then` is in hand, can
 //!                                            still be cast this turn and the two together banish `min_kill`+
 //!                                            characters (1 + 2 damage), and +logit to `then` on 2+ damaged characters
-//!   prefer  {choice, cards}                  for this effect choice, take the first of these cards that is offered
+//!   prefer  {choice, cards, weight}          play_from_discard: add `weight` to these cards' evaluation
+//! Every rule is a weight, never a hard rule: the bot (and the search above it) can still go against it.
 use std::sync::OnceLock;
 
 use serde::Deserialize;
@@ -42,6 +43,10 @@ pub struct Rule {
     pub min_kill: usize,
     #[serde(default)]
     pub choice: Option<String>,
+    /// no_ink: keep value added to these cards when picking the ink (lowest is inked; a needed card gets +4);
+    /// prefer: evaluation points added to these cards' option. Weights, not hard rules: a big enough reason wins.
+    #[serde(default)]
+    pub weight: f64,
 }
 
 fn any() -> String {
@@ -149,40 +154,40 @@ pub fn logits(n: &DeckNote, g: &Game, p: u8, actions: &[Action]) -> Vec<f64> {
     out
 }
 
-/// The inks left after the no_ink rules (unchanged if they would leave none).
-pub fn filter_inks(n: &DeckNote, g: &Game, p: u8, inks: Vec<Action>) -> Vec<Action> {
-    let keep_out: Vec<&str> = n
-        .rules
-        .iter()
-        .filter(|r| r.kind == "no_ink" && applies(g, p, &r.vs))
-        .flat_map(|r| r.cards.iter().map(|s| s.as_str()))
-        .collect();
-    if keep_out.is_empty() {
-        return inks;
+/// Extra keep value for each ink move from the no_ink rules (None when no rule applies).
+pub fn ink_bias(n: &DeckNote, g: &Game, p: u8, inks: &[Action]) -> Option<Vec<f64>> {
+    let rules: Vec<&Rule> = n.rules.iter().filter(|r| r.kind == "no_ink" && applies(g, p, &r.vs)).collect();
+    if rules.is_empty() {
+        return None;
     }
-    let other: Vec<Action> = inks
-        .iter()
-        .filter(|a| match a {
-            Action::Ink(u) => !keep_out.contains(&g.c(*u).d.id),
-            _ => true,
-        })
-        .cloned()
-        .collect();
-    if other.is_empty() {
-        inks
-    } else {
-        other
-    }
+    Some(
+        inks.iter()
+            .map(|a| match a {
+                Action::Ink(u) => rules.iter().filter(|r| r.cards.iter().any(|c| id_is(g, *u, c))).map(|r| r.weight).sum(),
+                _ => 0.0,
+            })
+            .collect(),
+    )
 }
 
-/// A preferred answer to an effect choice, if a prefer rule names one of the offered cards.
+/// A weighted answer to an effect choice: for "play_from_discard", GreedyPolicy's own scoring (the position after the
+/// card enters play) plus `weight` for the cards a prefer rule names. None: no prefer rule for this choice.
 pub fn prefer(n: &DeckNote, g: &Game, p: u8, kind: &str, options: &[Choice]) -> Option<usize> {
-    for r in n.rules.iter().filter(|r| r.kind == "prefer" && r.choice.as_deref() == Some(kind) && applies(g, p, &r.vs)) {
-        for c in &r.cards {
-            if let Some(j) = options.iter().position(|o| matches!(o, Choice::Card(u) if g.c(*u).owner == p && id_is(g, *u, c))) {
-                return Some(j);
-            }
-        }
+    if kind != "play_from_discard" {
+        return None;
     }
-    None
+    let rules: Vec<&Rule> =
+        n.rules.iter().filter(|r| r.kind == "prefer" && r.choice.as_deref() == Some(kind) && applies(g, p, &r.vs)).collect();
+    if rules.is_empty() {
+        return None;
+    }
+    let opts: Vec<Uid> = options.iter().filter_map(|o| if let Choice::Card(u) = o { Some(*u) } else { None }).collect();
+    if opts.len() != options.len() || opts.is_empty() {
+        return None;
+    }
+    let bonus = |u: Uid| -> f64 {
+        rules.iter().filter(|r| r.cards.iter().any(|c| id_is(g, u, c))).map(|r| r.weight).sum()
+    };
+    let best = super::greedy::play_from_discard_pick(g, p, &opts, &bonus)?;
+    options.iter().position(|o| matches!(o, Choice::Card(u) if *u == best))
 }

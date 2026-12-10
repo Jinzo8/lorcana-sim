@@ -225,10 +225,8 @@ impl HumanPolicy {
                 inks = other;
             }
         }
-        if let Some(n) = self.deck_note(g, p) {
-            inks = super::notes::filter_inks(n, g, p, inks);
-        }
-        let i = self.gr.ink_pick(g, p, &inks);
+        let bias = self.deck_note(g, p).and_then(|n| super::notes::ink_bias(n, g, p, &inks));
+        let i = self.gr.ink_pick_bias(g, p, &inks, bias.as_deref());
         Ok(inks[i].clone())
     }
 
@@ -429,7 +427,7 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
-        if let Some(n) = self.deck_note(g, p) {
+        if let (Some(n), false) = (self.deck_note(g, p), self.gr.simulating) {
             if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
                 return Some(j);
             }
