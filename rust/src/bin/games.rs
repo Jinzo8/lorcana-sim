@@ -2,7 +2,8 @@
 //! stdin and writes one JSON result per line, in finishing order:
 //!
 //!   job:    {"id": .., "bots": ["cody", "matt"], "pol_seeds": [s0, s1], "decks": [deck0, deck1], "seed": s, "first": 0|1|null}
-//!           a deck is a list of card ids or a named deck; bots, seeds and decks are by seat
+//!           a deck is a list of card ids or a named deck; bots, seeds and decks are by seat; a bot name may carry
+//!           a search switch ("mooo+search", "mooo+search:turns=3", bot/roster.rs)
 //!   result: {"id": .., "winner": 0|1|null, "turn": g.turn, "lore": [..], "turn_stats": [[[q, c, ch, ink_left], ..], ..],
 //!            "mull": [cards put back, ..]}
 //!
@@ -11,7 +12,7 @@
 use std::io::{BufRead, Write};
 use std::sync::{Arc, Mutex};
 
-use lorcana::bot::human::{bot_config, HumanPolicy};
+use lorcana::bot::roster;
 use lorcana::cards::{by_id, deck};
 use lorcana::policy::Policy;
 use lorcana::Game;
@@ -35,9 +36,8 @@ fn play(job: &Value) -> Result<Value, String> {
     let mut pols: Vec<Box<dyn Policy>> = Vec::new();
     for seat in 0..2 {
         let name = job["bots"][seat].as_str().ok_or("bots: two names")?;
-        let cfg = bot_config(name).ok_or_else(|| format!("{name} has no Rust port (cody, matt, mooo)"))?;
         let seed = job["pol_seeds"][seat].as_u64().ok_or("pol_seeds: two non-negative integers")?;
-        pols.push(Box::new(HumanPolicy::new(cfg, seed)));
+        pols.push(roster::build(name, seed)?);
     }
     let d0 = deck_of(&job["decks"][0])?;
     let d1 = deck_of(&job["decks"][1])?;

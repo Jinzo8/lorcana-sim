@@ -133,7 +133,7 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
-    fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+    pub fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
         let actions = if actions.len() > 1 { sanity::prune(g, p, actions, !self.gr.simulating) } else { actions.to_vec() };
         let mut a = self.choose_action_inner(g, p, &actions);
         if !self.gr.simulating && actions.len() > 1 {

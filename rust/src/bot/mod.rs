@@ -11,4 +11,5 @@ pub mod mulligan;
 pub mod sanity;
 pub mod fundamentals;
 pub mod matchup;
+pub mod roster;
 pub mod search;
