@@ -24,7 +24,7 @@ BASE_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "th
           "lore_lin": 3.0, "lore_sq": 0.08, "race_cap": 4.0, "race_future": 0.6,
           "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15, "combo": 0.0,
           "combo14": 1.0, "retro": 0.0, "retro_keep": 0.0,
-          "combo_value": 0.5}
+          "combo_value": 0.5, "c_abil": 0.0, "tag_keep": 0.0}
 
 
 def load_weights(path=WEIGHTS_FILE):
@@ -177,8 +177,48 @@ def char_value(g, u, h=0.0):
     c = g.cr(u)
     d = c.d
     remaining = max(0, g.willpower(u) - c.damage)
-    return ((W["c_lore"] + W["lore_h"] * h) * g.lore_value(u) + W["c_str"] * d.strength
-            + W["c_wp"] * remaining + W["c_cost"] * d.cost)
+    v = ((W["c_lore"] + W["lore_h"] * h) * g.lore_value(u) + W["c_str"] * d.strength
+         + W["c_wp"] * remaining + W["c_cost"] * d.cost)
+    if W.get("c_abil"):
+        v += W["c_abil"] * ability_value(d.id)
+    return v
+
+
+# Ability-aware value (roadmap step 7): what a character keeps doing while it stays in play, read from its typed
+# effect IR (lorcana/ir.py tags). One-shot effects (play triggers, actions) are already spent once it is on the
+# board, so only repeating effects and keywords count. Off while W["c_abil"] is 0.
+ABIL_W = {"engine": 0.8, "aura": 0.5, "ready": 0.3, "ward": 0.6, "bodyguard": 0.3, "support": 0.3,
+          "challenger": 0.1, "resist": 0.4, "evasive": 0.5, "singer": 0.1}
+_ABIL_CACHE = {}
+_KEEP_CACHE = {}
+
+
+def _tags(def_id):
+    from . import ir
+    try:
+        return ir.tags(ir.card_ir(def_id))
+    except Exception:   # a card the IR can't build (unknown id in a test deck): no ability value
+        return {}
+
+
+def ability_value(def_id):
+    """Board value of a character's repeating abilities and keywords, from its IR tags (cached per card)."""
+    v = _ABIL_CACHE.get(def_id)
+    if v is None:
+        t = _tags(def_id)
+        v = _ABIL_CACHE[def_id] = sum(ABIL_W[k] * min(x, 4.0) for k, x in t.items() if k in ABIL_W)
+    return v
+
+
+def tag_keep_value(def_id):
+    """Keep value (not inking) for a card whose text removes, draws or cheats out cards, from its IR tags: the
+    generic form of the hand-written KEY_CARDS list, for the cards that list doesn't name."""
+    v = _KEEP_CACHE.get(def_id)
+    if v is None:
+        t = _tags(def_id)
+        v = _KEEP_CACHE[def_id] = min(3.0, t.get("removal", 0) / 3 + 0.5 * t.get("draw", 0) + t.get("cheat", 0)
+                                      + 0.5 * t.get("bounce", 0) / 2 + 0.5 * t.get("card_advantage", 0))
+    return v
 
 
 RETRO_DEVICE = "11-100"
@@ -205,7 +245,10 @@ def retro_potential(g, p):
 def char_value_static(d):
     """Value of a card definition independent of board state (for hand decisions)."""
     if d.type == "character":
-        return 1.6 * d.lore + 0.35 * d.strength + 0.35 * d.willpower + 0.2 * d.cost
+        v = 1.6 * d.lore + 0.35 * d.strength + 0.35 * d.willpower + 0.2 * d.cost
+        if W.get("c_abil"):
+            v += W["c_abil"] * ability_value(d.id)
+        return v
     return 1.0 + 0.3 * d.cost
 
 
@@ -258,6 +301,8 @@ def combo_keep_bonus(g, p, u, hand):
     d = g.cr(u).d
     base = KEY_CARDS.get(d.id, 0.0)
     partners = COMBO_PARTNERS.get(d.id)
+    if not base and not partners and W.get("tag_keep"):
+        base = W["tag_keep"] * tag_keep_value(d.id)
     if not base and not partners:
         return 0.0
     if partners:
@@ -406,6 +451,7 @@ def evaluate(g, p, mover=None):
     we_move = mover == p
     k_lore = W["c_lore"] + W["lore_h"] * h
     c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
+    c_abil = W.get("c_abil", 0.0)
     cards = g.cards
     # numbers the learned model's features need again (learned_blend): computed once, shared through `cache`
     wps = {}
@@ -422,6 +468,8 @@ def evaluate(g, p, mover=None):
             if kc_me:   # high-water mark: lore from a character most of their deck can banish is less certain
                 kl *= 1.0 - hwm * kc_me[min(max(remaining, 0), len(kc_me) - 1)]
             v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+            if c_abil:
+                v += c_abil * ability_value(d.id)
             if c.exerted:
                 if atk is None:
                     atk = atks[o] = _attackers(g, o)
@@ -440,6 +488,8 @@ def evaluate(g, p, mover=None):
             if kc_me:
                 kl *= 1.0 - hwm * kc_me[min(max(remaining, 0), len(kc_me) - 1)]
             v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+            if c_abil:
+                v += c_abil * ability_value(d.id)
             s += v
             if my_vals is not None and remaining <= reach:
                 my_vals.append(v)
@@ -473,6 +523,8 @@ def evaluate(g, p, mover=None):
         if kc_op:
             kl *= 1.0 - hwm * kc_op[min(max(remaining, 0), len(kc_op) - 1)]
         v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
+        if c_abil:
+            v += c_abil * ability_value(d.id)
         if opp_threat and c.exerted:
             if atk is None:
                 atk = atks[p] = _attackers(g, p)
