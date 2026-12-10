@@ -10,6 +10,8 @@
 //!                                            still be cast this turn and the two together banish `min_kill`+
 //!                                            characters (1 + 2 damage), and +logit to `then` on 2+ damaged characters
 //!   prefer  {choice, cards}                  for this effect choice, take the first of these cards that is offered
+//!   want    {cards, logit}                   +logit to play one of these cards while no copy of it is in play, half
+//!                                            of it to use its ability
 //!   ink_plan {plan}                          the deck's own inking, in place of the general ink choice and its
 //!                                            "stop inking" rule ("leviathan": `leviathan_ink`)
 use std::sync::OnceLock;
@@ -110,6 +112,21 @@ pub fn logits(n: &DeckNote, g: &Game, p: u8, actions: &[Action]) -> Vec<f64> {
     let mut out = vec![0.0; actions.len()];
     for r in n.rules.iter().filter(|r| applies(g, p, &r.vs)) {
         match r.kind.as_str() {
+            "want" => {
+                // an engine card with no copy in play yet: +logit to play it, half of it to use its ability
+                for (i, a) in actions.iter().enumerate() {
+                    match a {
+                        Action::Play(u) if r.cards.iter().any(|c| id_is(g, *u, c)) => {
+                            let id = g.c(*u).d.id;
+                            if !g.pl(p).play.iter().any(|&x| id_is(g, x, id)) {
+                                out[i] += r.logit;
+                            }
+                        }
+                        Action::GenAbility(u, _) if r.cards.iter().any(|c| id_is(g, *u, c)) => out[i] += 0.5 * r.logit,
+                        _ => {}
+                    }
+                }
+            }
             "bias" => {
                 let k = r.move_kind.as_deref().unwrap_or("");
                 for (i, a) in actions.iter().enumerate() {
@@ -191,6 +208,24 @@ pub fn prefer(n: &DeckNote, g: &Game, p: u8, kind: &str, options: &[Choice]) -> 
     None
 }
 
+/// The cards the plan keeps in the opening hand (one copy each): taken out of the cards the mulligan sends back.
+pub fn plan_mulligan(n: &DeckNote, g: &Game, hand: &[Uid], back: Vec<Uid>) -> Vec<Uid> {
+    use super::leviathan::{RETRO, RIVERA, TORN};
+    if !n.rules.iter().any(|r| r.kind == "ink_plan" && r.plan.as_deref() == Some("leviathan")) {
+        return back;
+    }
+    let mut out = back.clone();
+    for id in [RIVERA, TORN, RETRO, "13-81"] {
+        let kept = hand.iter().any(|&u| id_is(g, u, id) && !back.contains(&u));
+        if !kept {
+            if let Some(i) = out.iter().position(|&u| id_is(g, u, id)) {
+                out.remove(i);
+            }
+        }
+    }
+    out
+}
+
 /// The deck's own inking, if its note has an ink_plan rule: Some(Some(ink move)), Some(None) = don't ink this
 /// turn, None = no plan (the general ink choice decides).
 pub fn ink_plan(n: &DeckNote, g: &Game, p: u8, inks: &[Action]) -> Option<Option<Action>> {
@@ -249,8 +284,8 @@ fn leviathan_keep(g: &Game, p: u8, u: Uid) -> f64 {
         "12-113" => 4.5,          // Roller Bob
         "11-79" => 3.5,           // Stegmutt
         "12-95" => 3.0,           // Strange Things
-        RIVERA => if has(&pl.play, RIVERA) || nth > 0 { 1.0 } else if pl.turns_taken <= 3 { 6.0 } else { 3.5 },
-        TORN => if has(&pl.play, TORN) || nth > 0 { 1.5 } else { 4.0 },
+        RIVERA => if has(&pl.play, RIVERA) || nth > 0 { 1.0 } else if pl.turns_taken <= 5 { 7.0 } else { 4.0 },
+        TORN => if has(&pl.play, TORN) || nth > 0 { 1.5 } else { 7.5 },
         _ => 4.0 + 0.2 * g.c(u).d.cost as f64,
     };
     // a card that uses this turn's ink well is worth more now
@@ -272,9 +307,11 @@ fn leviathan_ink(g: &Game, p: u8, inks: &[Action]) -> Option<Action> {
     let has = |zone: &[Uid], id: &str| zone.iter().any(|&u| id_is(g, u, id));
     let lev = has(&pl.hand, LEVIATHAN);
     let dev_out = has(&pl.play, RETRO);
-    // how far to ink: the dearest card in hand at its real cost (The Leviathan: 10, to hard-cast it), at least 7
-    let top = pl.hand.iter().map(|&u| real_cost(g, p, u)).max().unwrap_or(0);
-    let target = top.clamp(7, 10);
+    // every ink is a card: go past 6 only for a card in hand that needs it (The Leviathan counts only while there
+    // is no Device to bring it in)
+    let dev = dev_out || has(&pl.hand, RETRO);
+    let need = pl.hand.iter().filter(|&&u| !(dev && id_is(g, u, LEVIATHAN))).map(|&u| real_cost(g, p, u)).max().unwrap_or(0);
+    let target = need.clamp(6, 10);
     if ink_now >= target {
         return None;
     }

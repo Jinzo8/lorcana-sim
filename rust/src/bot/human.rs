@@ -622,8 +622,12 @@ impl Policy for HumanPolicy {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         let temp = self.cfg.mull_human.expect("bot without mull_human");
         let back = mulligan::human_mulligan(g, p, hand, &mut self.rng, temp);
-        match self.cfg.mull_style {
+        let back = match self.cfg.mull_style {
             Some(st) => super::matchup::adjust(g, p, hand, back, st),
+            None => back,
+        };
+        match self.deck_note(g, p) {
+            Some(n) => super::notes::plan_mulligan(n, g, hand, back),
             None => back,
         }
     }
