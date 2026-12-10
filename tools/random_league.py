@@ -6,8 +6,9 @@ sees the opponent's ink colours before the mulligan (lorcana/matchup.py).
     python tools/random_league.py --out results/bots/random-league-on.jsonl --report-only
     python tools/random_league.py --compare results/bots/random-league-on.jsonl results/bots/random-league-off.jsonl
 
-Game i (seed + i) draws both decks independently and uniformly from the deck pool (decks.DECKS by default, mirrors
-allowed) and the first player by coin flip, all from its own seed, so a run with --no-reveal on the same --seed plays
+Game i (seed + i) draws both decks independently and uniformly from the deck pool (decks.PROVEN_DECKS by default
+since 2026-12-10, --decks classic for the old decks.DECKS pool; mirrors allowed) and the first player by coin flip,
+all from its own seed, so a run with --no-reveal on the same --seed plays
 the same deals, decks and play order: only the mulligans (and what follows from them) can differ. --games is the
 total, split evenly over the 6 pairings; the seat order alternates within a pairing.
 """
@@ -25,7 +26,7 @@ os.chdir(ROOT)
 
 import h2h_all as H  # noqa: E402
 from lorcana.bots import BOTS  # noqa: E402
-from lorcana.decks import DECKS, EXTRA_DECKS  # noqa: E402
+from lorcana.decks import DECKS, EXTRA_DECKS, deck_pool  # noqa: E402
 from lorcana.engine import Game  # noqa: E402
 from lorcana import rust  # noqa: E402
 from lorcana.matchup import deck_colors, profile  # noqa: E402
@@ -163,7 +164,8 @@ def main():
     ap.add_argument("--bots", default=",".join(BOTS))
     ap.add_argument("--games", type=int, default=504, help="total games")
     ap.add_argument("--seed", type=int, default=12000)
-    ap.add_argument("--decks", default="", help="comma-separated deck pool (default: decks.DECKS)")
+    ap.add_argument("--decks", default="proven",
+                    help="deck pool: proven (default, decks.PROVEN_DECKS), classic (the old decks.DECKS pool) or a,b,..")
     ap.add_argument("--no-reveal", action="store_true", help="hide the opponent's colours (the old behaviour)")
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     ap.add_argument("--out", default="")
@@ -175,7 +177,7 @@ def main():
         on, off = load(a.compare[0]), load(a.compare[1])
         print(compare(on, off, bots))
         return
-    pool = [x for x in a.decks.split(",") if x] or list(DECKS)
+    pool = deck_pool(a.decks)
     if a.report_only:
         games = load(a.out)
     else:

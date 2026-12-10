@@ -256,6 +256,15 @@ impl HumanPolicy {
     pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
         super::deep::set_engine_w(self.cfg.deep.engine);
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
+        // a deck note with its own inking (notes.rs ink_plan) decides in place of everything below
+        if !rest.is_empty() {
+            if let Some(plan) = self.deck_note(g, p).and_then(|n| super::notes::ink_plan(n, g, p, &inks)) {
+                return match plan {
+                    Some(a) => Ok(a),
+                    None => Err(rest),
+                };
+            }
+        }
         if self.gr.ink_stop(g, p) && !rest.is_empty() {
             return Err(rest);
         }
@@ -571,6 +580,9 @@ impl Policy for HumanPolicy {
         super::deep::set_engine_w(self.cfg.deep.engine);
         if let Some(n) = self.deck_note(g, p) {
             if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
+                return Some(j);
+            }
+            if let Some(j) = super::notes::plan_discard(n, g, p, kind, options) {
                 return Some(j);
             }
         }

@@ -3,7 +3,9 @@
 //! output lines as the Python runner, so a run on the same --seed plays the same deals.
 //!
 //! Usage: league --games 504 --seed 110000 [--bots cody,mooo,matt,zach] [--threads 4] [--out file.jsonl]
-//!               [--skip zach] [--only zach] [--zach '<search config json>']
+//!               [--skip zach] [--only zach] [--zach '<search config json>'] [--decks proven|classic|a,b,..]
+//! --decks: the deck pool (cards::deck_pool). Default "proven" (decks.PROVEN_DECKS, since 2026-12-10); "classic" is
+//! the old 8-deck pool (decks.DECKS), so runs from before then replay with --decks classic.
 //! Bot names may carry a search switch ("mooo+search:depth=3", bot/roster.rs); --zach replaces ZACH's settings
 //! (default: roster::zach_search).
 use std::io::Write;
@@ -14,15 +16,10 @@ use std::time::Instant;
 use lorcana::bot::matchup::{deck_colors, profile};
 use lorcana::bot::roster;
 use lorcana::bot::search::{SearchConfig, SearchPolicy};
-use lorcana::cards::deck;
+use lorcana::cards::{deck, deck_pool};
 use lorcana::policy::Policy;
 use lorcana::rng::PyRandom;
 use lorcana::Game;
-
-const POOL: [&str; 8] = [
-    "porfiry", "porfiry-v1", "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds",
-    "princess-aggro-worlds", "emerald-ruby-worlds", "emerald-amethyst-red",
-];
 
 fn make(name: &str, seed: u64, zach: &SearchConfig) -> Box<dyn Policy> {
     if name == "zach" {
@@ -31,12 +28,12 @@ fn make(name: &str, seed: u64, zach: &SearchConfig) -> Box<dyn Policy> {
     roster::build(name, seed).unwrap_or_else(|e| panic!("{e}"))
 }
 
-fn play(names: &[String; 2], s: u64, reveal: bool, zach: &SearchConfig) -> String {
+fn play(names: &[String; 2], s: u64, reveal: bool, zach: &SearchConfig, pool: &[String]) -> String {
     let mut rng = PyRandom::new(s * 7919 + 17);
-    let decks = [*rng.choice(&POOL), *rng.choice(&POOL)];
+    let decks = [rng.choice(pool).clone(), rng.choice(pool).clone()];
     let first = rng.randbelow(2) as u8;
     let pols = [make(&names[0], s * 13 + 1, zach), make(&names[1], s * 13 + 2, zach)];
-    let (da, db) = (deck(decks[0]).unwrap(), deck(decks[1]).unwrap());
+    let (da, db) = (deck(&decks[0]).unwrap(), deck(&decks[1]).unwrap());
     let mut g = Game::new([&da, &db], pols, s, Some(first));
     g.reveal_colors = reveal;
     let w = g.play_game();
@@ -68,6 +65,11 @@ fn main() {
     let skip = get("--skip");
     let only = get("--only");
     let reveal = !args.iter().any(|a| a == "--no-reveal");
+    let pool = Arc::new(deck_pool(&get("--decks").unwrap_or_default()));
+    for d in pool.iter() {
+        deck(d).unwrap_or_else(|| panic!("unknown deck {d}"));
+    }
+    eprintln!("deck pool: {}", pool.join(","));
     let zach: SearchConfig = match get("--zach") {
         Some(j) => serde_json::from_str(&j).expect("bad --zach json"),
         None => roster::zach_search(),
@@ -106,13 +108,13 @@ fn main() {
     let total = jobs.len();
     let hs: Vec<_> = (0..threads)
         .map(|_| {
-            let (jobs, next, out, zach) = (jobs.clone(), next.clone(), out.clone(), zach.clone());
+            let (jobs, next, out, zach, pool) = (jobs.clone(), next.clone(), out.clone(), zach.clone(), pool.clone());
             std::thread::spawn(move || loop {
                 let k = next.fetch_add(1, Ordering::SeqCst);
                 if k >= jobs.len() {
                     break;
                 }
-                let line = play(&jobs[k].0, jobs[k].1, reveal, &zach);
+                let line = play(&jobs[k].0, jobs[k].1, reveal, &zach, &pool);
                 let mut o = out.lock().unwrap();
                 writeln!(o, "{line}").unwrap();
                 o.flush().unwrap();

@@ -82,12 +82,10 @@
       "min_match": 5,
       "rules": [
         {
-          "type": "no_ink",
-          "cards": [
-            "9-73"
-          ],
+          "type": "ink_plan",
+          "plan": "leviathan",
           "vs": "any",
-          "why": "Games where Prince Phillip landed won 38% vs 14% when he was only inked and 7% when neither (12,494 games, every matchup up), yet MOOO inked one without ever playing him in 46% of games."
+          "why": "Audit of 20 logged games vs Circle of Life (results/kriston-mcts-vs-starscreen, 2026-12-10): the general ink choice inked Retro Evolution Device 17 times and Olaf 16 times, stopped at 9 ink so The Leviathan (10) was never hard-cast, and the old 'never ink Prince Phillip' rule made it ink its only play of the turn (Tod, Malicious) and pass. The plan keeps one copy of each engine piece, inks extra copies and dead cards first, and inks to 10 with The Leviathan in hand."
         },
         {
           "type": "bias",

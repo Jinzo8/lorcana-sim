@@ -6,6 +6,9 @@
 //!   "mooo+search:depth=3,sims=48"          search on, with these settings changed (any SearchConfig field)
 //!   "mooo+search:{\"depth\":3}"            the same, as JSON
 //!   "zach-search"                          search off (ZACH without search is MOOO)
+//!   "mooo-turnplan"                         without the turn planner (bot/turnplan.rs), which every bot without search
+//!                                          uses by default (not the -v4 bots); "mooo+turnplan:beam=16" changes its
+//!                                          settings, "mooo+turnplan+search" keeps it on under the search
 //!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
 //!                                          default when its own deck matches one (bot_config alone keeps them off)
 //! A bot whose `allow_search` is false refuses "+search" (and plays without search even if it had a default).
@@ -16,6 +19,7 @@
 use serde_json::Value;
 
 use super::human::{bot_config, BotConfig, HumanPolicy};
+use super::turnplan::{TurnPlanConfig, TurnPlanPolicy};
 use super::search::{SearchConfig, SearchPolicy, Searchable};
 use crate::policy::Policy;
 
@@ -28,6 +32,9 @@ pub struct BotSpec {
     pub allow_search: bool,
     /// its search settings (None: plays without search unless the name says "+search")
     pub search: Option<SearchConfig>,
+    /// the turn planner's settings (bot/turnplan.rs). On by default for the plain bots; "-turnplan" turns it off, "+turnplan"
+    /// turns it on (also under the search, where it is off by default)
+    pub turnplan: Option<TurnPlanConfig>,
 }
 
 /// ZACH's search (results/rust/zach-search.md): MOOO's instincts, 96 rollouts over the top 6 moves, 3 turns deep.
@@ -129,11 +136,19 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "starscreen" => "starscreen",
         _ => cfg.name,
     };
-    Some(BotSpec { name, cfg, allow_search, search })
+    // the turn planner on by default (Hayden, 2026-12-10; results/turnplan), except for the -v4 bots (Python-identical)
+    // and the bots that search by default (the planner adds nothing under the search)
+    let turnplan = (cfg.net != super::human::Net::V4 && search.is_none()).then(TurnPlanConfig::default);
+    Some(BotSpec { name, cfg, allow_search, search, turnplan })
 }
 
 /// `opts` ("key=value,key=value" or a JSON object) applied on top of `base`.
 pub fn parse_search(base: SearchConfig, opts: &str) -> Result<SearchConfig, String> {
+    parse_opts(base, opts)
+}
+
+/// `opts` applied on top of `base`, for any settings struct (SearchConfig, TurnPlanConfig).
+pub fn parse_opts<T: serde::Serialize + serde::de::DeserializeOwned>(base: T, opts: &str) -> Result<T, String> {
     let mut v = serde_json::to_value(&base).map_err(|e| e.to_string())?;
     let opts = opts.trim();
     let changes: serde_json::Map<String, Value> = if opts.starts_with('{') {
@@ -164,6 +179,21 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-nodeep": play without the deep principles (bot/deep.rs), which every roster bot applies by default
     let no_deep = name.contains("-nodeep");
     let name = &name.replace("-nodeep", "");
+    // "-turnplan": play without the turn planner, which the plain roster bots use by default
+    let no_plan = name.contains("-turnplan");
+    let name = &name.replace("-turnplan", "");
+    // "+turnplan" / "+turnplan:beam=16": the turn planner (bot/turnplan.rs); it may sit before or after "+search"
+    let (name, plan) = match name.find("+turnplan") {
+        None => (name.to_string(), None),
+        Some(i) => {
+            let rest = &name[i + "+turnplan".len()..];
+            let end = [rest.find("+search"), rest.find("-search")].into_iter().flatten().min().unwrap_or(rest.len());
+            let opts = rest[..end].trim_start_matches(':');
+            let pc = parse_opts(TurnPlanConfig::default(), opts).map_err(|e| format!("plan settings: {e}"))?;
+            (format!("{}{}", &name[..i], &rest[end..]), Some(pc))
+        }
+    };
+    let name = &name;
     // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
     let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
@@ -219,18 +249,35 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     if no_notes {
         s.cfg.notes = false;
     }
+    // with the search on, the planner only when the name asks for it ("+turnplan+search"); without it, on for every
+    // bot but the -v4 ones ("zach-search" plays as "mooo")
+    // nor for the "-race" / "-lethal" bots, whose lethal finder runs inside the bot's own move choice, which the
+    // planner replaces ("+turnplan" still turns it on)
+    s.turnplan = (s.search.is_none() && s.cfg.net != super::human::Net::V4 && !s.cfg.lethal && s.cfg.race == 0.0)
+        .then(TurnPlanConfig::default);
+    if plan.is_some() {
+        s.turnplan = plan;
+    }
+    if no_plan {
+        s.turnplan = None;
+    }
     Ok(s)
 }
 
-/// The bot itself, without search.
-fn make_bot(s: &BotSpec, seed: u64) -> Box<dyn Searchable> {
-    Box::new(HumanPolicy::new(s.cfg.clone(), seed))
+/// The bot itself, without search (with the turn planner when the spec has it).
+pub fn make_bot(s: &BotSpec, seed: u64) -> Box<dyn Searchable> {
+    let bot = Box::new(HumanPolicy::new(s.cfg.clone(), seed));
+    match &s.turnplan {
+        None => bot,
+        Some(pc) => Box::new(TurnPlanPolicy::wrap(bot, pc.clone(), seed)),
+    }
 }
 
 /// A policy for the spec. The bot gets `seed` as it always has, so a bot without search plays exactly as before.
 pub fn build_spec(s: &BotSpec, seed: u64) -> Box<dyn Policy> {
     match &s.search {
-        None => Box::new(HumanPolicy::new(s.cfg.clone(), seed)),
+        None if s.turnplan.is_none() => Box::new(HumanPolicy::new(s.cfg.clone(), seed)),
+        None => make_bot(s, seed),
         Some(c) => Box::new(SearchPolicy::wrap(make_bot(s, seed), c.clone(), seed)),
     }
 }

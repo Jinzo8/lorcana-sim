@@ -70,6 +70,31 @@ rust/target/release/search_league --player 'mooo+search:depth=3' --opp cody,matt
 rust/target/release/league --games 504 --seed 110000 --zach '{"depth":3}'                             # random-deck league
 ```
 
+## Turn planner (any bot)
+
+(Not the plan-level search, `src/bot/plan.rs` / `+search:plan=...`, which picks goals for the next turns.)
+
+`src/bot/turnplan.rs` finds a good order for the rest of the turn. Like the search it is a layer: `TurnPlanPolicy` wraps any
+`Searchable` bot. At each move with a real choice (after the bot's own ink decision, the move filters and the hard
+rules) it beam-searches sequences of our own moves this turn on a redealt copy, scores every prefix by the position
+right after ending the turn there (`search::leaf_value`, the value model by default), and plays the first move of the
+best line, unless it beats the bot's own first move by less than `margin` (0.03 chance to win). It never ends the turn
+earlier than the bot would (`no_end`). About 5 ms a decision. Under the search, the planned move becomes the bot's top
+instinct, which the rollouts then check.
+
+**On by default (2026-12-10)** for every bot that doesn't search, except the `-v4` bots; off under the search, where
+it added nothing. `mooo-turnplan` is MOOO without it.
+
+| Name | Plays |
+|---|---|
+| `mooo` | MOOO with the planner (`TurnPlanConfig` defaults) |
+| `mooo-turnplan` | MOOO without the planner |
+| `mooo+turnplan:beam=16,margin=0.05` | with these `TurnPlanConfig` fields changed (or JSON) |
+| `mooo+turnplan+search` | the planner, then the search on top |
+
+Held-out results (seed 9001, 1,200 games against each of CODY, MATT, MOOO): MOOO 53.4% -> 61.4%, MATT 50.4% -> 60.3%,
+CODY 46.1% -> 59.8%, for 0.14 s a game instead of 0.03. See results/turnplan.
+
 ## Lore race and lethal calculator (any bot, opt-in)
 
 `src/bot/race.rs` answers three questions fast enough to ask on every move:
