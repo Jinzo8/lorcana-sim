@@ -1,0 +1,30 @@
+STARSCREEN  starscreen+search:sims=96,cands=6,depth=3,leaf_fund=0.15,plan=race/stabilize/develop/assemble/combo amethyst-ruby-glasgow    value 0 policy true
+MATT        matt+search:sims=12,cands=3,depth=1,plan=race/stabilize/develop/assemble/combo emerald-amethyst-red     value 0 policy true
+ZACH        zach+search:leaf=value,sims=36,cands=6,depth=3 detectives-worlds        value 0 policy true
+CODY        cody+search:algo=mcts,iters=30,cands=3,depth=1 amethyst-steel-ccq       value 0 policy true
+KRISTON     kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15 amber-steel-worlds       value 0 policy true
+MOOO        mooo+search:algo=mcts,iters=100,cands=6,depth=3,plan=race/stabilize/develop/assemble/combo princess-aggro-worlds    value 0 policy true
+seeds: 1 STARSCREEN, 2 MATT, 3 ZACH, 4 CODY, 5 KRISTON, 6 MOOO
+[34s] W1 3v6: (3) ZACH 0-2 MOOO (6) -> MOOO   games: MOOO (MOOO first, 9 turns); MOOO (ZACH first, 16 turns)
+[379s] W1 4v5: (4) CODY 2-0 KRISTON (5) -> CODY   games: CODY (CODY first, 23 turns); CODY (KRISTON first, 22 turns)
+[413s] W semi 2: (2) MATT 1-2 MOOO (6) -> MOOO   games: MATT (MATT first, 23 turns); MOOO (MOOO first, 13 turns); MOOO (MATT first, 18 turns)
+[477s] W semi 1: (1) STARSCREEN 2-1 CODY (4) -> STARSCREEN   games: CODY (STARSCREEN first, 42 turns); STARSCREEN (STARSCREEN first, 19 turns); STARSCREEN (CODY first, 32 turns)
+[501s] L1 a: (3) ZACH 1-2 CODY (4) -> CODY   games: ZACH (ZACH first, 17 turns); CODY (CODY first, 17 turns); CODY (ZACH first, 30 turns)
+[515s] L1 b: (2) MATT 0-2 KRISTON (5) -> KRISTON   games: KRISTON (MATT first, 14 turns); KRISTON (MATT first, 16 turns)
+[541s] W final: (1) STARSCREEN 0-2 MOOO (6) -> MOOO   games: MOOO (MOOO first, 17 turns); MOOO (STARSCREEN first, 14 turns)
+[644s] L2: (4) CODY 1-2 KRISTON (5) -> KRISTON   games: KRISTON (KRISTON first, 13 turns); CODY (CODY first, 19 turns); KRISTON (KRISTON first, 13 turns)
+[730s] L final: (1) STARSCREEN 0-2 KRISTON (5) -> KRISTON   games: KRISTON (KRISTON first, 13 turns); KRISTON (STARSCREEN first, 16 turns)
+[1060s] Grand final: (5) KRISTON 2-1 MOOO (6) -> KRISTON   games: MOOO (MOOO first, 11 turns); KRISTON (KRISTON first, 9 turns); KRISTON (MOOO first, 16 turns)
+[2002s] Grand final reset: (5) KRISTON 2-1 MOOO (6) -> KRISTON   games: MOOO (MOOO first, 11 turns); KRISTON (KRISTON first, 11 turns); KRISTON (MOOO first, 10 turns)
+
+11 matches in 2002.1s
+
+1   KRISTON
+2   MOOO
+3   STARSCREEN
+4   CODY
+5-6 ZACH, MATT
+
+real	33m22.155s
+user	35m22.961s
+sys	0m0.064s

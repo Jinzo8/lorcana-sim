@@ -1,0 +1,322 @@
+{
+ "replays | viewer circle-of-life-worlds | turns 1-99": {
+  "n": 33851,
+  "actual": 0.5708546042442322,
+  "shipped": 0.5549665689468384,
+  "ctl": 0.5711691379547119,
+  "noctl": 0.5442182421684265,
+  "shipped_logloss": 0.5420772271947776,
+  "ctl_logloss": 0.5475971444945397,
+  "noctl_logloss": 0.5626205640183253
+ },
+ "replays | viewer circle-of-life-worlds | turns 1-4": {
+  "n": 6723,
+  "actual": 0.5479696393013,
+  "shipped": 0.5052719116210938,
+  "ctl": 0.49228012561798096,
+  "noctl": 0.5627261400222778,
+  "shipped_logloss": 0.6823890732407861,
+  "ctl_logloss": 0.692162614884633,
+  "noctl_logloss": 0.6768585486200112
+ },
+ "replays | viewer circle-of-life-worlds | turns 5-8": {
+  "n": 7830,
+  "actual": 0.5463601350784302,
+  "shipped": 0.5285793542861938,
+  "ctl": 0.5524165034294128,
+  "noctl": 0.550957977771759,
+  "shipped_logloss": 0.6429767666982406,
+  "ctl_logloss": 0.6485832437154081,
+  "noctl_logloss": 0.6507466427655763
+ },
+ "replays | viewer circle-of-life-worlds | turns 9-99": {
+  "n": 19298,
+  "actual": 0.5887656807899475,
+  "shipped": 0.582985520362854,
+  "ctl": 0.6062610745429993,
+  "noctl": 0.5350359082221985,
+  "shipped_logloss": 0.4522565237395267,
+  "ctl_logloss": 0.4562594507266882,
+  "noctl_logloss": 0.48706614557765227
+ },
+ "replays | viewer emerald-amethyst-red | turns 1-99": {
+  "n": 1501,
+  "actual": 0.28247836232185364,
+  "shipped": 0.471804678440094,
+  "ctl": 0.48622792959213257,
+  "noctl": 0.4813329875469208,
+  "shipped_logloss": 0.4887104567343165,
+  "ctl_logloss": 0.5176639557380672,
+  "noctl_logloss": 0.5264053347869593
+ },
+ "replays | viewer emerald-amethyst-red | turns 1-4": {
+  "n": 221,
+  "actual": 0.31221720576286316,
+  "shipped": 0.46156924962997437,
+  "ctl": 0.4529789984226227,
+  "noctl": 0.5524844527244568,
+  "shipped_logloss": 0.6074031548389852,
+  "ctl_logloss": 0.6089524654364556,
+  "noctl_logloss": 0.7272343618324087
+ },
+ "replays | viewer emerald-amethyst-red | turns 5-8": {
+  "n": 257,
+  "actual": 0.29182878136634827,
+  "shipped": 0.47377052903175354,
+  "ctl": 0.47775357961654663,
+  "noctl": 0.4827387034893036,
+  "shipped_logloss": 0.5393524880666881,
+  "ctl_logloss": 0.559845671211212,
+  "noctl_logloss": 0.6067242928013972
+ },
+ "replays | viewer emerald-amethyst-red | turns 9-99": {
+  "n": 1023,
+  "actual": 0.27370479702949524,
+  "shipped": 0.47352200746536255,
+  "ctl": 0.49553975462913513,
+  "noctl": 0.4656088948249817,
+  "shipped_logloss": 0.4503467340231227,
+  "ctl_logloss": 0.4873458115348003,
+  "noctl_logloss": 0.4628421019553318
+ },
+ "replays | viewer emerald-ruby-worlds | turns 1-99": {
+  "n": 1197,
+  "actual": 0.5522138476371765,
+  "shipped": 0.5245798230171204,
+  "ctl": 0.49514126777648926,
+  "noctl": 0.5976451635360718,
+  "shipped_logloss": 0.5613085343324745,
+  "ctl_logloss": 0.5482364752277684,
+  "noctl_logloss": 0.517248765322187
+ },
+ "replays | viewer emerald-ruby-worlds | turns 1-4": {
+  "n": 210,
+  "actual": 0.5523809790611267,
+  "shipped": 0.39939963817596436,
+  "ctl": 0.4005793631076813,
+  "noctl": 0.5727217793464661,
+  "shipped_logloss": 0.7979698712066712,
+  "ctl_logloss": 0.7741667332182453,
+  "noctl_logloss": 0.7011686074049976
+ },
+ "replays | viewer emerald-ruby-worlds | turns 5-8": {
+  "n": 238,
+  "actual": 0.5630252361297607,
+  "shipped": 0.45685359835624695,
+  "ctl": 0.4395280182361603,
+  "noctl": 0.56465083360672,
+  "shipped_logloss": 0.8105948858541057,
+  "ctl_logloss": 0.7879883734805165,
+  "noctl_logloss": 0.7838895799550807
+ },
+ "replays | viewer emerald-ruby-worlds | turns 9-99": {
+  "n": 749,
+  "actual": 0.5487316250801086,
+  "shipped": 0.5811975598335266,
+  "ctl": 0.539325475692749,
+  "noctl": 0.6151171326637268,
+  "shipped_logloss": 0.4157424029496579,
+  "ctl_logloss": 0.40870869690713546,
+  "noctl_logloss": 0.38095546663057306
+ },
+ "replays | viewer ALL | turns 1-99": {
+  "n": 99876,
+  "actual": 0.5392186045646667,
+  "shipped": 0.5587518215179443,
+  "ctl": 0.5666452646255493,
+  "noctl": 0.5481806993484497,
+  "shipped_logloss": 0.5528104211737529,
+  "ctl_logloss": 0.5534107918537323,
+  "noctl_logloss": 0.5646605780737738
+ },
+ "replays | viewer ALL | turns 1-4": {
+  "n": 18907,
+  "actual": 0.5271063446998596,
+  "shipped": 0.5369940996170044,
+  "ctl": 0.5237653851509094,
+  "noctl": 0.5725268721580505,
+  "shipped_logloss": 0.6912597482455489,
+  "ctl_logloss": 0.6920142488934601,
+  "noctl_logloss": 0.689881807398157
+ },
+ "replays | viewer ALL | turns 5-8": {
+  "n": 21771,
+  "actual": 0.5289146304130554,
+  "shipped": 0.5448265075683594,
+  "ctl": 0.5551597476005554,
+  "noctl": 0.5494213104248047,
+  "shipped_logloss": 0.6553957485097589,
+  "ctl_logloss": 0.6569476600306172,
+  "noctl_logloss": 0.6624198869302821
+ },
+ "replays | viewer ALL | turns 9-99": {
+  "n": 59198,
+  "actual": 0.5468766093254089,
+  "shipped": 0.5708220601081848,
+  "ctl": 0.5845644474029541,
+  "noctl": 0.5399486422538757,
+  "shipped_logloss": 0.4708642981902292,
+  "ctl_logloss": 0.471065497767292,
+  "noctl_logloss": 0.4887141661012214
+ },
+ "bot games | viewer circle-of-life-worlds | turns 1-99": {
+  "n": 21841,
+  "actual": 0.3639485239982605,
+  "shipped": 0.44386211037635803,
+  "ctl": 0.45096343755722046,
+  "noctl": 0.4298356771469116,
+  "shipped_logloss": 0.4155870869426755,
+  "ctl_logloss": 0.41791709226667895,
+  "noctl_logloss": 0.4793613860927757
+ },
+ "bot games | viewer circle-of-life-worlds | turns 1-4": {
+  "n": 2383,
+  "actual": 0.32605957984924316,
+  "shipped": 0.4563309848308563,
+  "ctl": 0.4369507133960724,
+  "noctl": 0.5313830971717834,
+  "shipped_logloss": 0.5959541220030127,
+  "ctl_logloss": 0.5858677034049529,
+  "noctl_logloss": 0.7027896986752389
+ },
+ "bot games | viewer circle-of-life-worlds | turns 5-8": {
+  "n": 4686,
+  "actual": 0.3228766620159149,
+  "shipped": 0.41172972321510315,
+  "ctl": 0.4251837134361267,
+  "noctl": 0.4630051553249359,
+  "shipped_logloss": 0.5201356418973969,
+  "ctl_logloss": 0.5286046457710988,
+  "noctl_logloss": 0.617644861399249
+ },
+ "bot games | viewer circle-of-life-worlds | turns 9-99": {
+  "n": 14772,
+  "actual": 0.3830896317958832,
+  "shipped": 0.45204371213912964,
+  "ctl": 0.4614018499851227,
+  "noctl": 0.4029320478439331,
+  "shipped_logloss": 0.3533254315766718,
+  "ctl_logloss": 0.3557110144123452,
+  "noctl_logloss": 0.39945168976390044
+ },
+ "bot games | viewer emerald-amethyst-red | turns 1-99": {
+  "n": 24920,
+  "actual": 0.3591894209384918,
+  "shipped": 0.4291774034500122,
+  "ctl": 0.4321017861366272,
+  "noctl": 0.4949832558631897,
+  "shipped_logloss": 0.39037413102962387,
+  "ctl_logloss": 0.38921308172885033,
+  "noctl_logloss": 0.5188730398436353
+ },
+ "bot games | viewer emerald-amethyst-red | turns 1-4": {
+  "n": 2891,
+  "actual": 0.3026634454727173,
+  "shipped": 0.40333274006843567,
+  "ctl": 0.42150115966796875,
+  "noctl": 0.5769572257995605,
+  "shipped_logloss": 0.5599581810340523,
+  "ctl_logloss": 0.5699743115068336,
+  "noctl_logloss": 0.7561106559366703
+ },
+ "bot games | viewer emerald-amethyst-red | turns 5-8": {
+  "n": 4971,
+  "actual": 0.30215248465538025,
+  "shipped": 0.38384637236595154,
+  "ctl": 0.4011151194572449,
+  "noctl": 0.5171316862106323,
+  "shipped_logloss": 0.47191166429959264,
+  "ctl_logloss": 0.479253825000457,
+  "noctl_logloss": 0.6598419859713089
+ },
+ "bot games | viewer emerald-amethyst-red | turns 9-99": {
+  "n": 17058,
+  "actual": 0.3853910267353058,
+  "shipped": 0.4467678368091583,
+  "ctl": 0.4429284632205963,
+  "noctl": 0.4746357798576355,
+  "shipped_logloss": 0.33787145976406996,
+  "ctl_logloss": 0.33233811103525746,
+  "noctl_logloss": 0.43758504715248586
+ },
+ "bot games | viewer emerald-ruby-worlds | turns 1-99": {
+  "n": 22472,
+  "actual": 0.17341580986976624,
+  "shipped": 0.2755126655101776,
+  "ctl": 0.26159706711769104,
+  "noctl": 0.39341241121292114,
+  "shipped_logloss": 0.318700571968021,
+  "ctl_logloss": 0.3074914997348544,
+  "noctl_logloss": 0.4836805729590042
+ },
+ "bot games | viewer emerald-ruby-worlds | turns 1-4": {
+  "n": 2844,
+  "actual": 0.11708860844373703,
+  "shipped": 0.26284274458885193,
+  "ctl": 0.2501431703567505,
+  "noctl": 0.5387120246887207,
+  "shipped_logloss": 0.3858913303505791,
+  "ctl_logloss": 0.37676282842395153,
+  "noctl_logloss": 0.7508516349245425
+ },
+ "bot games | viewer emerald-ruby-worlds | turns 5-8": {
+  "n": 4869,
+  "actual": 0.1178886815905571,
+  "shipped": 0.22120486199855804,
+  "ctl": 0.22699128091335297,
+  "noctl": 0.43706566095352173,
+  "shipped_logloss": 0.3199322763416227,
+  "ctl_logloss": 0.31975568951124755,
+  "noctl_logloss": 0.5876849728643321
+ },
+ "bot games | viewer emerald-ruby-worlds | turns 9-99": {
+  "n": 14759,
+  "actual": 0.2025882452726364,
+  "shipped": 0.29587027430534363,
+  "ctl": 0.275220662355423,
+  "noctl": 0.35101255774497986,
+  "shipped_logloss": 0.3053468430273704,
+  "ctl_logloss": 0.29009723191094694,
+  "noctl_logloss": 0.39788668967632707
+ },
+ "bot games | viewer ALL | turns 1-99": {
+  "n": 189094,
+  "actual": 0.5,
+  "shipped": 0.5173255205154419,
+  "ctl": 0.5411377549171448,
+  "noctl": 0.5175304412841797,
+  "shipped_logloss": 0.3631701484746014,
+  "ctl_logloss": 0.36513378293466775,
+  "noctl_logloss": 0.4401748585816215
+ },
+ "bot games | viewer ALL | turns 1-4": {
+  "n": 24276,
+  "actual": 0.5,
+  "shipped": 0.5078062415122986,
+  "ctl": 0.5218441486358643,
+  "noctl": 0.556492030620575,
+  "shipped_logloss": 0.5418997928597109,
+  "ctl_logloss": 0.5446857283131482,
+  "noctl_logloss": 0.6516615907863447
+ },
+ "bot games | viewer ALL | turns 5-8": {
+  "n": 43842,
+  "actual": 0.5,
+  "shipped": 0.505834698677063,
+  "ctl": 0.5466459393501282,
+  "noctl": 0.5249953866004944,
+  "shipped_logloss": 0.452942715268183,
+  "ctl_logloss": 0.4587736530368179,
+  "noctl_logloss": 0.5590152604506042
+ },
+ "bot games | viewer ALL | turns 9-99": {
+  "n": 120976,
+  "actual": 0.5,
+  "shipped": 0.523400068283081,
+  "ctl": 0.5430130958557129,
+  "noctl": 0.507006824016571,
+  "shipped_logloss": 0.2947710468308279,
+  "ctl_logloss": 0.2951681516439451,
+  "noctl_logloss": 0.35466820594190945
+ }
+}

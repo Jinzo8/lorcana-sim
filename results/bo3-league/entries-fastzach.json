@@ -1,0 +1,8 @@
+[
+ {"name":"STARSCREEN","bot":"starscreen","deck":"emerald-ruby-worlds","value":0.0},
+ {"name":"KRISTON","bot":"kriston+search:leaf=value","deck":"circle-of-life-worlds","value":0.0},
+ {"name":"MOOO","bot":"mooo+search:leaf=value","deck":"amethyst-ruby","value":0.0},
+ {"name":"ZACH","bot":"mooo+search:leaf=value","deck":"amethyst-steel-ccq","value":0.0},
+ {"name":"CODY","bot":"cody","deck":"princess-aggro-worlds","value":0.0},
+ {"name":"MATT","bot":"matt","deck":"amber-steel-worlds","value":4.0,"policy":false}
+]

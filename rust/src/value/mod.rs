@@ -242,6 +242,17 @@ fn model_at_shared(path: &str) -> &'static ValueModel {
     v
 }
 
+/// The candidate model retrained without the bot games that had a control deck in either seat (Circle of Life,
+/// Emerald/Amethyst, Emerald/Ruby); replays kept. data/value_model_noctl.json, or LORCANA_VALUE_MODEL_NOCTL.
+/// Not the default: pick it with the search option `leaf=value_noctl` (results/value-model/noctl.md).
+pub fn model_noctl() -> &'static ValueModel {
+    static M: OnceLock<ValueModel> = OnceLock::new();
+    M.get_or_init(|| match std::env::var("LORCANA_VALUE_MODEL_NOCTL") {
+        Ok(path) if !path.is_empty() => ValueModel::load(&path).expect("LORCANA_VALUE_MODEL_NOCTL"),
+        _ => ValueModel::from_json(include_str!("../../data/value_model_noctl.json")).expect("data/value_model_noctl.json"),
+    })
+}
+
 /// p's chance to win according to the shipped value model.
 pub fn win_prob(g: &Game, p: u8) -> f64 {
     model().win_prob(g, p)

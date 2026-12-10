@@ -27,6 +27,7 @@ there is a native look-ahead search (`src/bot/search.rs`, below) that any bot ca
 | `src/replay/` | `advisor/duels.py`, `advisor/state.py`, `tools/human_games.py` (replay half) | duels.ink replays: snapshot + JSON-patch reader, snapshot -> advisor state, building sim positions (with stand-ins for unknown cards), the per-move sim check, match-history.json |
 | `src/value/`, `data/value_model.json`, `src/bin/valuedata.rs` | (new, Rust only; trained by `tools/value_train.py`) | the value model: a player's chance to win from what that player can see (`value::observe`, `value::win_prob`); the search's `leaf: "value"` |
 | `src/learn/` | (new, Rust only) | the v5 human move model: visible-only features, network, trainer, replay extractor (`bin/policy_data`, `bin/policy_train`); weights in `data/policy_v5.json` and `data/policy_v5_fast.json`. See results/policy-v5 |
+| `src/learn/distill.rs`, `src/bin/distill_data.rs`, `data/policy_d1.json` | (new, Rust only) | v5 retrained on the search's own choices (AlphaZero-style distillation); the `-d1` bots. See results/distill |
 | `parity/` | | parity harnesses (Python side of each check) |
 
 Function names follow the Python files so the two can be read side by side. `PY_QUIRK` marks Python behaviour
@@ -41,7 +42,22 @@ redealt, our deck reshuffled, a fresh RNG; same copies and seeds for every move)
 more turns with human-style bots, scores the leaf as a chance to win (`leaf_value`, the one place a leaf is
 judged) and picks the best, with a pull toward the bot's own move. With `hide` (default) the bot's own ranking,
 inking, effect choices and the hard rules also see a redealt copy, so nothing reads hidden cards. The
-opponent's decklist is taken as known unless `infer` is set.
+opponent's decklist is taken as known unless `infer` is set. Every redeal goes through `SearchPolicy::guess`
+(trait `HandGuess`), the hook for a model of the opponent's likely hand.
+
+`algo=mcts` (`src/bot/mcts.rs`) swaps the playouts for a tree over both players' moves: the same root (sequential
+halving over the bot's top moves), then PUCT below it with the bot's instincts as priors, a short playout and the
+value model at each new leaf. It ties the flat search head to head so far, so it is opt-in
+(results/rust/mcts.md).
+
+`lines=true` (`src/bot/lines.rs`, opt-in) adds turn lines: a planner walks this turn's plays a few moves deep and
+offers every line that swings the board by more than its moves do one at a time (a set-up move, then its payoff:
+Malicious, Mean, and Scary before To Wither a Flower, a cheap character before GOT YOU NOW). The search plays the
+whole line in that candidate's rollouts, keeps the line's cards out of the inkwell (`hold`: how many more ink ahead
+it looks, default 2), and inks when the ink is what brings a line online. No card names are read. Control decks
+with `mooo+search:lines=true`: 26.8% vs 20.6%, +6.2 ± 4.4 over 384 paired games (results/control-audit/README.md).
+`src/bot/control.rs` holds the arithmetic it shares with the audit tool (`control_audit`): who banishes whom, the
+lore a board threatens, what a character on the table is worth.
 
 Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
 
@@ -50,6 +66,8 @@ Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
 | `mooo`, `cody`, `matt` | the bot as before (no search; still identical to Python) |
 | `mooo+search` | MOOO with the search, `roster::default_search` settings |
 | `mooo+search:depth=3,sims=36,leaf=learned` or `mooo+search:{"depth":3}` | with these `SearchConfig` fields changed |
+| `mooo+search:lines=true` | MOOO with the search and turn lines |
+| `mooo+search:algo=mcts` | MOOO with the tree search (`iters=100,leaf_turns=2` by default) |
 | `zach` | MOOO + search (`roster::zach_search`) |
 | `zach-search` | ZACH without search (= MOOO) |
 
@@ -62,6 +80,67 @@ rust/target/release/search_league --player 'mooo+search:depth=3' --opp cody,matt
 rust/target/release/league --games 504 --seed 110000 --zach '{"depth":3}'                             # random-deck league
 ```
 
+## Turn planner (any bot)
+
+(Not the plan-level search, `src/bot/plan.rs` / `+search:plan=...`, which picks goals for the next turns.)
+
+`src/bot/turnplan.rs` finds a good order for the rest of the turn. Like the search it is a layer: `TurnPlanPolicy` wraps any
+`Searchable` bot. At each move with a real choice (after the bot's own ink decision, the move filters and the hard
+rules) it beam-searches sequences of our own moves this turn on a redealt copy, scores every prefix by the position
+right after ending the turn there (`search::leaf_value`, the value model by default), and plays the first move of the
+best line, unless it beats the bot's own first move by less than `margin` (0.03 chance to win). It never ends the turn
+earlier than the bot would (`no_end`). About 5 ms a decision. Under the search, the planned move becomes the bot's top
+instinct, which the rollouts then check.
+
+**On by default (2026-12-10)** for every bot that doesn't search, except the `-v4` bots; off under the search, where
+it added nothing. `mooo-turnplan` is MOOO without it.
+
+| Name | Plays |
+|---|---|
+| `mooo` | MOOO with the planner (`TurnPlanConfig` defaults) |
+| `mooo-turnplan` | MOOO without the planner |
+| `mooo+turnplan:beam=16,margin=0.05` | with these `TurnPlanConfig` fields changed (or JSON) |
+| `mooo+turnplan+search` | the planner, then the search on top |
+
+Held-out results (seed 9001, 1,200 games against each of CODY, MATT, MOOO): MOOO 53.4% -> 61.4%, MATT 50.4% -> 60.3%,
+CODY 46.1% -> 59.8%, for 0.14 s a game instead of 0.03. See results/turnplan.
+
+## Lore race and lethal calculator (any bot, opt-in)
+
+`src/bot/race.rs` answers three questions fast enough to ask on every move:
+
+- `race::clock(g, p)`: each side's lore after its next questing turn with what is in play (played out on a copy),
+  its lore per turn after that, the turns it needs to reach 20, and who gets there first counting the turn order
+  (`Race::margin`, in half-turns). A feature for any model; at the start of a turn a margin of +1 won 63% of
+  bot games and -1 won 43%.
+- `race::find_lethal(g, p, cfg)`: a bounded search (400 positions, 4 moves before questing out, 0.5 ms a move on
+  average) for a line that wins this turn with any moves: songs, actions, "when played" lore, shifting onto a dry
+  character, abilities, moves, one ink, then questing with everything. A line is trusted only if it also wins on
+  two copies with our deck reshuffled and the opponent's hand redealt. It finds every win the quest-only hard
+  rule finds (tests/race.rs).
+- `race::leaf_override(h, p)`: a search leaf where the player about to move quests to 20 with the board alone is
+  scored 1 / 0 instead of the value model's guess.
+
+Switches: bot names ending `-race` (or `-lethal`) use the lethal finder before the hard rules; with `+search`
+they also set `SearchConfig::race` (root lethal + leaf override), which `mooo+search:race=true` sets alone.
+`-race@W` adds the race nudge (`race::race_bonus`, quest harder when ahead, hit questers when behind) at weight W.
+`race_probe` prints how often the finder beats the quest-only rule and how well the clock predicts the winner.
+Results (results/race/README.md): no measurable win-rate change. Plain bots: finder +0.0, nudge -0.3 to -2.9 points; search with `race=true` 66.5% vs 66.5% over 576 paired games. Off by default.
+
+## Deep principles (on by default)
+
+`src/bot/deep.rs`: five soft pieces about time, a weight each, on at weight 1 for every roster bot except the
+`-v4` Python-parity bots (Hayden's call, 2026-12-10): `hand` (answers and wipes the
+opponent could hold, read from card text and their unseen cards as one pool), `safe` (full and safe lore rates:
+pinned questers), `par` (the option value of a held answer), `role` (the long-game edge of the matchup) and `engine`
+(what a character's text keeps doing, priced inside `evaluate`). `mooo-nodeep` turns them off,
+`mooo-deep@hand;par` keeps only those, `mooo-deep@hand=4;engine=2` sets weights; with `+search` the leaves add
+`leaf_deep` x `deep::position` (the rollout bots play without the pieces).
+
+Results (results/deep-principles/README.md): no measurable win-rate change (54.4% vs 54.1% over 17,280 games, all
+five on), and the position terms add nothing to the value model's prediction on 146,000 positions. On by default
+anyway: the pieces are sound Lorcana and cost nothing, and the sim's bots may not yet punish what they prevent.
+
 ## Use
 
 ```sh
@@ -72,6 +151,9 @@ rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bo
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
 rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 rust/target/release/circle --out data/circle --secs 300 --threads 4   # circle of life: MOOO vs CODY/MATT -> human-model training rows
+rust/target/release/control_audit --hero mooo+search:lines=true --deck circle-of-life-worlds --games 40   # what a bot does with each card (results/control-audit)
+rust/target/release/gamelog mooo+search mooo circle-of-life-worlds amber-steel-worlds 11 1                # a game log with card names
+rust/target/release/advise < requests.jsonl       # the overlay's move choice (advisor/advise.py calls it; results/advisor-rust)
 ```
 
 Bot names: `cody`, `matt`, `mooo` play on the v5 human move model (the default since 2026-12-10, results/policy-v5;

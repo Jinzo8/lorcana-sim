@@ -6,5 +6,6 @@
 //! - `data`: the training-position extractor (replay -> positions with the human's move), used by
 //!   `bin/policy_data`, and the binary shard format both binaries share.
 pub mod data;
+pub mod distill;
 pub mod policy;
 pub mod train;

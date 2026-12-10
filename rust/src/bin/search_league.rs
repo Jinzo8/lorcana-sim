@@ -1,35 +1,28 @@
 //! The look-ahead search (bot/search.rs) against the human-style bots, over the bot league's deck pairings.
 //!
 //!   search_league [--player mooo+search] [--opp cody,matt,mooo] [--games 72] [--seed 1] [--threads N]
-//!                 [--decks a,b,..]
+//!                 [--decks proven|classic|a,b,..]   (default proven, decks.PROVEN_DECKS, since 2026-12-10)
+//!                 [--out games.jsonl [--resume]]
 //!
 //! `--player` is any bot name with its search switch (bot/roster.rs), e.g. "mooo+search:turns=3,samples=8"
 //! or plain "mooo" for the baseline.
 //!
 //! Games come in blocks of four like tools/bot_league.py: one deck pairing per block (every pair of the deck
 //! pool and every mirror, in turn), the player in both seats, each seat once going first. Prints one summary
-//! line per opponent.
+//! line per opponent. `--out` also writes one JSON line per game (opponent, game index, decks, the player's seat and
+//! deck, winner), so two runs on the same seed can be compared game by game (tools/value_paired.py). `--resume`
+//! keeps the games already in that file and plays only the missing ones (the summary then covers the new ones only).
 
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
 use lorcana::bot::human::HumanPolicy;
 use lorcana::bot::roster;
+use lorcana::bot::turnplan::TurnPlanPolicy;
 use lorcana::bot::search::{SearchPolicy, SearchStats};
-use lorcana::cards::deck;
+use lorcana::cards::{deck, deck_pool};
 use lorcana::policy::Policy;
 use lorcana::Game;
-
-const DECKS: [&str; 8] = [
-    "porfiry",
-    "porfiry-v1",
-    "amber-steel-worlds",
-    "circle-of-life-worlds",
-    "detectives-worlds",
-    "princess-aggro-worlds",
-    "emerald-ruby-worlds",
-    "emerald-amethyst-red",
-];
 
 fn arg<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
     args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).map(|s| s.as_str())
@@ -58,6 +51,30 @@ impl Policy for Shared {
     }
 }
 
+/// The planner alone: its plans count as searched decisions, its changed moves as overruled.
+struct SharedPlan(Arc<Mutex<SearchStats>>, TurnPlanPolicy);
+impl Policy for SharedPlan {
+    fn mulligan(&mut self, g: &Game, p: u8, hand: &[lorcana::Uid]) -> Vec<lorcana::Uid> {
+        self.1.mulligan(g, p, hand)
+    }
+    fn choose_action(&mut self, g: &Game, p: u8, actions: &[lorcana::Action]) -> usize {
+        let i = self.1.choose_action(g, p, actions);
+        let st = &self.1.stats;
+        *self.0.lock().unwrap() = SearchStats { decisions: st.decisions, searched: st.plans, changed: st.changed, rollouts: st.nodes, ..Default::default() };
+        i
+    }
+    fn choose(
+        &mut self,
+        g: &Game,
+        p: u8,
+        kind: &'static str,
+        options: &[lorcana::policy::Choice],
+        info: &lorcana::policy::AskInfo,
+    ) -> Option<usize> {
+        self.1.choose(g, p, kind, options, info)
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let opps: Vec<String> = arg(&args, "--opp").unwrap_or("cody,matt,mooo").split(',').map(String::from).collect();
@@ -68,8 +85,21 @@ fn main() {
         .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()));
     let player = arg(&args, "--player").unwrap_or("mooo+search").to_string();
     let spec = roster::resolve(&player).unwrap_or_else(|e| panic!("{e}"));
-    let deck_names: Vec<String> =
-        arg(&args, "--decks").map_or(DECKS.iter().map(|s| s.to_string()).collect(), |x| x.split(',').map(String::from).collect());
+    // --decks: "proven" (default since 2026-12-10, decks.PROVEN_DECKS), "classic" (the old 8-deck pool) or a list
+    let deck_names: Vec<String> = deck_pool(arg(&args, "--decks").unwrap_or(""));
+    let resume = args.iter().any(|a| a == "--resume");
+    let mut done: std::collections::HashSet<(String, u64)> = Default::default();
+    if let (true, Some(p)) = (resume, arg(&args, "--out")) {
+        for l in std::fs::read_to_string(p).unwrap_or_default().lines() {
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(l) {
+                done.insert((v["opp"].as_str().unwrap_or("").to_string(), v["game"].as_u64().unwrap_or(u64::MAX)));
+            }
+        }
+    }
+    let out: Option<Arc<Mutex<std::fs::File>>> = arg(&args, "--out").map(|p| {
+        let f = std::fs::OpenOptions::new().create(true).write(true).append(resume).truncate(!resume).open(p);
+        Arc::new(Mutex::new(f.expect("--out")))
+    });
     let mut pairs: Vec<(String, String)> = Vec::new();
     for i in 0..deck_names.len() {
         for j in i + 1..deck_names.len() {
@@ -80,7 +110,8 @@ fn main() {
         pairs.push((n.clone(), n.clone()));
     }
     // (opponent, game index)
-    let jobs: Vec<(String, u64)> = opps.iter().flat_map(|o| (0..games).map(move |i| (o.clone(), i))).collect();
+    let jobs: Vec<(String, u64)> =
+        opps.iter().flat_map(|o| (0..games).map(move |i| (o.clone(), i))).filter(|j| !done.contains(j)).collect();
     let jobs = Arc::new(jobs);
     let next = Arc::new(Mutex::new(0usize));
     // per opponent: wins, losses, draws, searcher decisions, seconds in the searcher, rollouts, overruled
@@ -89,8 +120,8 @@ fn main() {
     let t0 = Instant::now();
     let workers: Vec<_> = (0..threads)
         .map(|_| {
-            let (jobs, next, results, pairs, spec) =
-                (jobs.clone(), next.clone(), results.clone(), pairs.clone(), spec.clone());
+            let (jobs, next, results, pairs, spec, out) =
+                (jobs.clone(), next.clone(), results.clone(), pairs.clone(), spec.clone(), out.clone());
             std::thread::spawn(move || loop {
                 let i = {
                     let mut n = next.lock().unwrap();
@@ -104,12 +135,16 @@ fn main() {
                 let (da, db) = &pairs[block as usize % pairs.len()];
                 let stats = Arc::new(Mutex::new(SearchStats::default()));
                 let my_seed = s * 13 + 1 + me_seat as u64;
-                let me: Box<dyn Policy> = match &spec.search {
-                    Some(c) => {
-                        let bot = Box::new(HumanPolicy::new(spec.cfg.clone(), my_seed));
+                let me: Box<dyn Policy> = match (&spec.search, &spec.turnplan) {
+                    (Some(c), _) => {
+                        let bot = roster::make_bot(&spec, my_seed);
                         Box::new(Shared(stats.clone(), SearchPolicy::wrap(bot, c.clone(), my_seed)))
                     }
-                    None => roster::build_spec(&spec, my_seed),
+                    (None, Some(pc)) => {
+                        let bot = Box::new(HumanPolicy::new(spec.cfg.clone(), my_seed));
+                        Box::new(SharedPlan(stats.clone(), TurnPlanPolicy::wrap(bot, pc.clone(), my_seed)))
+                    }
+                    (None, None) => roster::build_spec(&spec, my_seed),
                 };
                 let them = roster::build(opp, s * 13 + 2 - me_seat as u64).unwrap_or_else(|e| panic!("{e}"));
                 // seat 0 plays deck a, seat 1 deck b (as bot_league), so the searcher plays each deck of the pair
@@ -125,6 +160,13 @@ fn main() {
                 let st = stats.lock().unwrap().clone();
                 if std::env::var("LEAGUE_LOG").is_ok() {
                     eprintln!("{opp} #{gi} {da} v {db} seat {me_seat} first {first}: winner {w:?} T{} {secs:.1}s {} searched", g.turn, st.searched);
+                }
+                if let Some(f) = &out {
+                    use std::io::Write;
+                    let line = serde_json::json!({"opp": opp, "game": gi, "decks": [da, db], "seat": me_seat,
+                        "deck": if me_seat == 0 { da } else { db }, "first": first, "winner": w, "turns": g.turn,
+                        "secs": secs});
+                    writeln!(f.lock().unwrap(), "{line}").unwrap();
                 }
                 let mut r = results.lock().unwrap();
                 let e = &mut r.iter_mut().find(|x| &x.0 == opp).unwrap().1;
@@ -144,8 +186,9 @@ fn main() {
         w.join().unwrap();
     }
     println!(
-        "player={player} search={} games/opp={games} seed={seed0} ({:.0}s)",
+        "player={player} search={} turnplan={} games/opp={games} seed={seed0} ({:.0}s)",
         spec.search.as_ref().map_or("off".to_string(), |c| serde_json::to_string(c).unwrap()),
+        spec.turnplan.as_ref().map_or("off".to_string(), |c| serde_json::to_string(c).unwrap()),
         t0.elapsed().as_secs_f64()
     );
     for (opp, e) in results.lock().unwrap().iter() {
@@ -164,5 +207,9 @@ fn main() {
             if e[3] > 0.0 { 1000.0 * e[4] / e[3] } else { 0.0 },
             if e[3] > 0.0 { 100.0 * e[6] / e[3] } else { 0.0 },
         );
+    }
+    let (seen, changed) = lorcana::bot::deep::counts();
+    if seen > 0 {
+        println!("  deep principles: changed the bot's top move at {changed} of {seen} decisions ({:.1}%)", 100.0 * changed as f64 / seen as f64);
     }
 }

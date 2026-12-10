@@ -47,8 +47,19 @@ ZACH (MOOO + search) vs CODY / MOOO / MATT, 504 games each way on the same seeds
 | evaluate | 62.3% | 63.1% | 60.1% | 63.7% |
 
 Paired difference **+7.1 points (95% interval +3.8 to +10.5)**; 57 games flipped to wins, 21 to losses. About
-10% slower per game. Run on the search before PR 158 (main's ZACH search); `leaf` defaults to "eval", so nothing
-changes until a bot asks for `leaf=value`.
+10% slower per game. Run on the search before PR 158 (main's ZACH search).
+
+**Default since 2026-12-10 (Hayden's call):** every bot's search scores its leaf with the value model
+(`SearchConfig::default` and the roster's `default_search`; `leaf=eval` / `leaf=learned` still work). On main's
+search layer with policy v5, `mooo+search` (36 playouts, 3 turns) over CODY / MATT / MOOO, 144 games each,
+seed 7, same deals both ways:
+
+| Leaf | vs CODY | vs MATT | vs MOOO | total |
+|---|---|---|---|---|
+| value model | 69.4% | 73.6% | 72.9% | **72.0%** (311 / 432) |
+| learned model (previous default) | 68.1% | 73.6% | 70.1% | 70.6% (305 / 432) |
+
++1.4 points, inside the noise (about +-4 points), and slightly faster per game.
 
 ## Rerun
     rust/target/release/valuedata selfplay --games 80000 --seed 7 --threads 14 --out data/value/self
