@@ -30,6 +30,7 @@ use super::eval::{evaluate, win_logit};
 use super::greedy::Greedy;
 use super::hardrules;
 use super::human::{bot_config, HumanPolicy};
+use super::plan::{self, Goal};
 use super::sanity;
 use crate::game::{Action, Game};
 use crate::policy::{AskInfo, Choice, Policy};
@@ -76,6 +77,15 @@ pub struct SearchConfig {
     pub leaf_combo: f64,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
+    /// plan-level search (bot/plan.rs): the goals to choose from at the start of each of our turns, separated by
+    /// "/" ("race/stabilize/develop"; "," in JSON); "none" (the bot as it is) is always a choice. Empty = off.
+    pub plan: String,
+    /// rollouts per goal when choosing the goal
+    pub plan_sims: usize,
+    /// goal nudge weight (nats per goal logit unit), on our side of the rollouts and on the move ranking
+    pub plan_w: f64,
+    /// the goal chosen must beat "none" by at least this much chance to win
+    pub plan_margin: f64,
 }
 
 impl Default for SearchConfig {
@@ -97,6 +107,10 @@ impl Default for SearchConfig {
             leaf_fund: 0.0,
             leaf_combo: 0.0,
             hide: true,
+            plan: String::new(),
+            plan_sims: 16,
+            plan_w: 1.5,
+            plan_margin: 0.0,
         }
     }
 }
@@ -107,6 +121,8 @@ pub struct SearchStats {
     pub searched: u64,
     pub changed: u64,
     pub rollouts: u64,
+    /// turns planned, per goal (Goal::ALL order)
+    pub goals: [u64; 4],
 }
 
 /// What a bot gives the search. Every method has a default, so any bot can be wrapped.
@@ -181,6 +197,9 @@ pub struct SearchPolicy {
     /// redealt copies made (its own counter, so `hide: false` replays the rollout seeds of before)
     hn: u64,
     pub stats: SearchStats,
+    /// the goal for this turn (plan-level search) and the (turn, player) it was chosen for
+    pub goal: Goal,
+    goal_at: (i32, u8),
 }
 
 /// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
@@ -327,7 +346,7 @@ impl SearchPolicy {
 
     /// The search on top of any bot.
     pub fn wrap(base: Box<dyn Searchable>, cfg: SearchConfig, seed: u64) -> Self {
-        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default() }
+        SearchPolicy { cfg, base, seed, n: 0, hn: 0, stats: SearchStats::default(), goal: Goal::None, goal_at: (-1, 0) }
     }
 
     /// A redealt copy of g as p could know it (for the bot's own ranking and choices under `hide`).
@@ -342,6 +361,11 @@ impl SearchPolicy {
     }
 
     fn roll_pols(&self, s: u64) -> [Box<dyn Policy>; 2] {
+        self.roll_pols_goal(s, None)
+    }
+
+    /// The rollout bots; with `goal` = Some((p, goal)), p's side follows the goal.
+    fn roll_pols_goal(&self, s: u64, goal: Option<(u8, Goal)>) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
             let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown rollout bot");
             if let Some(t) = self.cfg.roll_temp {
@@ -349,6 +373,12 @@ impl SearchPolicy {
             }
             if let Some(x) = self.cfg.roll_gain {
                 c.gain = x;
+            }
+            if let Some((p, gl)) = goal {
+                if k == p as u64 + 1 {
+                    c.goal = gl;
+                    c.goal_w = self.cfg.plan_w;
+                }
             }
             let mut pol = HumanPolicy::new(c, mix(s ^ k) >> 11);
             pol.gr.simulating = true;
@@ -358,8 +388,10 @@ impl SearchPolicy {
     }
 
     /// One rollout of move `a` with sample number j: the value for p (chance to win).
-    fn rollout(&self, g: &Game, p: u8, a: &Action, s: u64, lists: &[Vec<u16>]) -> f64 {
-        let mut h = g.clone_with(self.roll_pols(s));
+    /// `a` = None: no forced move, our side plays the rest of the turn itself (to judge a goal).
+    fn rollout(&self, g: &Game, p: u8, a: Option<&Action>, s: u64, lists: &[Vec<u16>], goal: Goal) -> f64 {
+        let gl = if goal == Goal::None { None } else { Some((p, goal)) };
+        let mut h = g.clone_with(self.roll_pols_goal(s, gl));
         let mut rng = PyRandom::new(mix(s) >> 11);
         if self.cfg.infer {
             infer_hidden(&mut h, p, &mut rng, lists);
@@ -367,8 +399,10 @@ impl SearchPolicy {
         determinize(&mut h, p, &mut rng);
         h.rng = PyRandom::new(mix(s ^ 0xABCD) >> 11);
         let _ = (|| -> crate::state::Res {
-            if *a != Action::End {
-                h.do_action(a)?;
+            if a != Some(&Action::End) {
+                if let Some(a) = a {
+                    h.do_action(a)?;
+                }
                 loop {
                     let acts = h.legal_actions();
                     let q = h.active;
@@ -392,10 +426,59 @@ impl SearchPolicy {
         leaf_value(&h, p, &self.cfg)
     }
 
+    /// Plan-level search: the goal for this turn and the next. Every goal (and "none") plays `plan_sims` rollouts
+    /// from here, our side following the goal for the rest of this turn and our later turns in the rollout, with
+    /// the same redeals and seeds for every goal; the best mean wins, if it beats "none" by `plan_margin`.
+    fn choose_goal(&mut self, g: &Game, p: u8) -> Goal {
+        let mut goals = vec![Goal::None];
+        for x in self.cfg.plan.split([',', '/', '|']).filter_map(Goal::parse) {
+            if !goals.contains(&x) {
+                goals.push(x);
+            }
+        }
+        if goals.len() == 1 || self.cfg.plan_sims == 0 {
+            return Goal::None;
+        }
+        self.n += 1;
+        let dseed = mix(self.seed ^ mix(self.n ^ ((g.turn as u64) << 32) ^ 0x9A4E_0000));
+        let lists = if self.cfg.infer { fitting_lists(g, p) } else { vec![] };
+        let mut best = (Goal::None, f64::NEG_INFINITY);
+        let mut none = 0.0;
+        let mut means = vec![];
+        for &gl in &goals {
+            let mut sum = 0.0;
+            for j in 0..self.cfg.plan_sims as u64 {
+                sum += self.rollout(g, p, None, dseed ^ mix(j + 1), &lists, gl);
+                self.stats.rollouts += 1;
+            }
+            let m = sum / self.cfg.plan_sims as f64;
+            means.push(m);
+            if gl == Goal::None {
+                none = m;
+            }
+            if m > best.1 {
+                best = (gl, m);
+            }
+        }
+        if best.0 != Goal::None && best.1 - none < self.cfg.plan_margin {
+            best.0 = Goal::None;
+        }
+        if std::env::var_os("LORCANA_PLAN_LOG").is_some() {
+            let ms: Vec<String> = goals.iter().zip(&means).map(|(x, m)| format!("{}={m:.3}", x.name())).collect();
+            eprintln!("PLAN p{p} t{} lore {}-{} -> {} [{}]", g.turn, g.pl(p).lore, g.pl(Game::opp(p)).lore, best.0.name(), ms.join(" "));
+        }
+        best.0
+    }
+
     /// The search over the instinct's top candidates.
     /// `seen` is what the bot ranks on (a redealt copy under `hide`); the rollouts redeal from `g` themselves.
     fn search(&mut self, g: &Game, seen: &Game, p: u8, acts: &[Action], plan: Option<usize>) -> usize {
-        let lp = self.base.move_scores(seen, p, acts);
+        let mut lp = self.base.move_scores(seen, p, acts);
+        if self.goal != Goal::None {
+            for (x, y) in lp.iter_mut().zip(plan::logits(seen, p, acts, self.goal, self.cfg.plan_w)) {
+                *x += y;
+            }
+        }
         let mut order: Vec<usize> = (0..acts.len()).collect();
         order.sort_by(|&i, &j| lp[j].partial_cmp(&lp[i]).unwrap().then(i.cmp(&j)));
         let top = order[0];
@@ -428,7 +511,7 @@ impl SearchPolicy {
             for &i in &alive {
                 for _ in 0..per {
                     let j = cnt[i] as u64;
-                    sum[i] += self.rollout(g, p, &acts[i], dseed ^ mix(j + 1), &lists);
+                    sum[i] += self.rollout(g, p, Some(&acts[i]), dseed ^ mix(j + 1), &lists, self.goal);
                     cnt[i] += 1;
                     self.stats.rollouts += 1;
                 }
@@ -473,6 +556,11 @@ impl SearchPolicy {
         }
         if let Some(a) = hardrules::hard_rule(seen, p, &acts) {
             return a;
+        }
+        if !self.cfg.plan.is_empty() && self.goal_at != (g.turn, p) {
+            self.goal_at = (g.turn, p);
+            self.goal = self.choose_goal(g, p);
+            self.stats.goals[Goal::ALL.iter().position(|&x| x == self.goal).unwrap()] += 1;
         }
         // the bot's own plan (e.g. the Leviathan combo turn) is one more candidate for the search, not an override
         let plan = self.base.plan_move(seen, p, &acts).and_then(|a| acts.iter().position(|b| *b == a));
