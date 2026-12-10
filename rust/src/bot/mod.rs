@@ -15,3 +15,4 @@ pub mod roster;
 pub mod search;
 pub mod principles;
 pub mod leviathan;
+pub mod notes;

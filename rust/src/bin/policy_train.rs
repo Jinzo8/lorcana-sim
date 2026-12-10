@@ -6,6 +6,14 @@
 //!                  [--batch 256] [--wd 0.0001] [--min-count 3] [--partial-weight 1.0] [--no-gain] [--no-ctx]
 //!     policy_train --data data/policy --eval rust/data/policy_v5.json      # score a saved model only
 //!
+//! Distillation (learn::distill, shards from bin/distill_data): `--offsets` adds each move's stored offset (what
+//! the bot adds to the model's log P) to the model's score, so the model learns to make the bot pick the
+//! search's move; `--init rust/data/policy_v5.json` starts from that model (its sizes, vocabulary and
+//! normalisation); `--sharp k` trains on k times the bot's scores (a bot that plays its top move needs the
+//! right order more than the right spread); `--anchor x` decays the weights toward the starting model instead of toward zero. The "v4"
+//! columns of the report are then the bot's own pick (without the search), and "held_out_overruled" the
+//! held-out positions where the search overruled the bot.
+//!
 //! With --ckpt the run stops after --budget seconds and picks up where it left off the next time it is started
 //! with the same arguments; the model and the report (--report, default <out>.report.json) are written once the
 //! last epoch is done. Epochs are chosen on the validation games (10-20% of the md5 split); the held-out games
@@ -24,6 +32,12 @@ use serde_json::{json, Value};
 
 struct Enc {
     dims: Dims,
+    /// per move: added to the model's score (distillation), or empty
+    off: Vec<f32>,
+    /// per move: may the training loss see it (distillation's --cands; empty = every move)
+    cand: Vec<bool>,
+    /// the loss's softmax reads the scores times this (distillation for a bot that plays its top move)
+    sharp: f32,
     dense: Vec<f32>,
     cards: Vec<(u8, u32)>,
     moves: Vec<EncMove>,
@@ -148,6 +162,12 @@ fn evaluate(w: &[f32], e: &Enc, data: &Data, idx: &[usize], threads: usize) -> S
                             &e.phi[m0 * N_PHI..m1 * N_PHI],
                             &mut c,
                         );
+                        let mut s = s;
+                        if !e.off.is_empty() {
+                            for (x, o) in s.iter_mut().zip(&e.off[m0..m1]) {
+                                *x = (*x + o) * e.sharp;
+                            }
+                        }
                         let t = &e.target[m0..m1];
                         let (loss, _) = set_xent(&s, t);
                         let mut order: Vec<usize> = (0..s.len()).collect();
@@ -194,6 +214,10 @@ fn main() {
     let no_ctx = args.iter().any(|a| a == "--no-ctx");
     let seed: u64 = arg(&args, "--seed").map_or(1, |s| s.parse().unwrap());
     let eval_model = arg(&args, "--eval").map(PathBuf::from);
+    let init_model = arg(&args, "--init").map(PathBuf::from);
+    let use_off = args.iter().any(|a| a == "--offsets");
+    let anchor: f32 = arg(&args, "--anchor").map_or(0.0, |s| s.parse().unwrap());
+    let sharp: f32 = arg(&args, "--sharp").map_or(1.0, |s| s.parse().unwrap());
     let t0 = Instant::now();
 
     // ---------------------------------------------------------------- data
@@ -204,8 +228,13 @@ fn main() {
         .filter(|p| p.to_string_lossy().ends_with(".bin.gz"))
         .collect();
     shards.sort();
+    let mut off: Vec<f32> = vec![];
     for s in &shards {
         data.load_shard(s);
+        if use_off {
+            off.extend(lorcana::learn::distill::read_offsets(s).expect("--offsets: shard without its .off file"));
+            assert_eq!(off.len(), data.moves.len(), "offsets file does not match its shard: {}", s.display());
+        }
     }
     let dropped = data.dedup_views();
     let nd = data.nd;
@@ -213,7 +242,8 @@ fn main() {
     let is_partial = |i: usize| data.pos[i].flags & F_PARTIAL != 0;
     let train: Vec<usize> = (0..data.pos.len()).filter(|&i| data.pos[i].split == 0).collect();
     let val: Vec<usize> = (0..data.pos.len()).filter(|&i| data.pos[i].split == 1 && !is_partial(i)).collect();
-    let test_full: Vec<usize> = (0..data.pos.len()).filter(|&i| data.pos[i].split == 2 && !is_partial(i)).collect();
+    let eval_all = args.iter().any(|a| a == "--eval-all"); // score every position as held out (with --eval)
+    let test_full: Vec<usize> = (0..data.pos.len()).filter(|&i| (data.pos[i].split == 2 || eval_all) && !is_partial(i)).collect();
     let test_s14: Vec<usize> = test_full.iter().copied().filter(|&i| data.pos[i].flags & F_S14 != 0).collect();
     let test_part: Vec<usize> = (0..data.pos.len()).filter(|&i| data.pos[i].split == 2 && is_partial(i)).collect();
     eprintln!(
@@ -227,7 +257,8 @@ fn main() {
     );
 
     // ---------------------------------------------------------------- vocabulary and normalisation
-    let (vocab, dmean, dstd, pmean, pstd, gain) = if let Some(m) = &eval_model {
+    let start_model = eval_model.as_ref().or(init_model.as_ref());
+    let (vocab, dmean, dstd, pmean, pstd, gain) = if let Some(m) = start_model {
         let net = PolicyNet::from_json(&serde_json::from_str(&std::fs::read_to_string(m).unwrap()).unwrap());
         (net.vocab.clone(), net.dmean.clone(), net.dstd.clone(), net.pmean.clone(), net.pstd.clone(), net.gain)
     } else {
@@ -284,8 +315,19 @@ fn main() {
     let smap: Vec<u32> = data.strings.iter().map(|s| vidx.get(s.as_str()).copied().unwrap_or(1)).collect();
     let cmap = |x: u32| if x == u32::MAX { 0 } else { smap[x as usize] };
     let ctx0 = nd - N_CTX;
+    let init_net = init_model.as_ref().map(|m| PolicyNet::from_json(&serde_json::from_str(&std::fs::read_to_string(m).unwrap()).unwrap()));
+    let (dim, hidden) = match start_model {
+        Some(m) => {
+            let n = PolicyNet::from_json(&serde_json::from_str(&std::fs::read_to_string(m).unwrap()).unwrap());
+            (n.dims.d, vec![n.dims.h1, n.dims.h2])
+        }
+        None => (dim, hidden),
+    };
     let e = Enc {
         dims: Dims { nd, z: N_ZONES, d: dim, v: vocab.len(), np: N_PHI, k: N_KINDS, h1: hidden[0], h2: hidden[1] },
+        off,
+        cand: vec![],
+        sharp,
         dense: data.dense.iter().enumerate().map(|(i, &x)| {
             let j = i % nd;
             if no_ctx && j >= ctx0 { 0.0 } else { (x - dmean[j]) / dstd[j] }
@@ -302,6 +344,29 @@ fn main() {
     debug_assert!(data.pos.iter().all(|p| p.dense % nd == 0));
     data.phi = vec![];
     let dims = e.dims;
+    let mut e = e;
+    // --cands k: the loss compares only the k moves the bot scores highest with the starting model (the moves its
+    // search tried); the rest stay where the starting model put them
+    if let (Some(k), Some(n)) = (arg(&args, "--cands").map(|s| s.parse::<usize>().unwrap()), init_net.as_ref()) {
+        let mut cand = vec![false; e.moves.len()];
+        let mut c = Cache::default();
+        for p in &data.pos {
+            let (m0, m1) = p.moves;
+            let s = forward(&n.params, &dims, &e.dense[p.dense..p.dense + nd], &e.cards[p.cards.0..p.cards.1], &e.moves[m0..m1], &e.phi[m0 * N_PHI..m1 * N_PHI], &mut c);
+            let s: Vec<f32> = s.iter().zip(&e.off[m0..m1]).map(|(a, b)| a + b).collect();
+            let mut order: Vec<usize> = (0..s.len()).collect();
+            order.sort_by(|&a, &b| s[b].partial_cmp(&s[a]).unwrap().then(a.cmp(&b)));
+            for &j in order.iter().take(k) {
+                cand[m0 + j] = true;
+            }
+            for j in m0..m1 {
+                if e.target[j] {
+                    cand[j] = true;
+                }
+            }
+        }
+        e.cand = cand;
+    }
     eprintln!("dims {:?}: {} parameters, vocabulary {}", dims, dims.n_params(), vocab.len());
 
     let sets = |w: &[f32], e: &Enc, data: &Data| -> Value {
@@ -324,6 +389,7 @@ fn main() {
             "held_out_set14_full_hand": evaluate(w, e, data, &test_s14, threads).json(),
             "held_out_full_hand": evaluate(w, e, data, &test_full, threads).json(),
             "held_out_rebuilt_hand": evaluate(w, e, data, &test_part, threads).json(),
+            "held_out_overruled": evaluate(w, e, data, &test_full.iter().copied().filter(|&i| data.pos[i].flags & lorcana::learn::distill::F_CHANGED != 0).collect::<Vec<_>>(), threads).json(),
             "held_out_full_hand_by_kind": by_kind,
         })
     };
@@ -337,14 +403,21 @@ fn main() {
 
     // ---------------------------------------------------------------- training
     let config = json!({"hidden": hidden, "dim": dim, "lr": lr0, "batch": batch, "wd": wd, "min_count": min_count,
-                        "partial_weight": partial_w, "gain": gain, "ctx": !no_ctx, "epochs": epochs, "seed": seed});
+                        "partial_weight": partial_w, "gain": gain, "ctx": !no_ctx, "epochs": epochs, "seed": seed,
+                        "init": init_model.as_ref().map(|p| p.display().to_string()), "offsets": use_off, "anchor": anchor, "sharp": sharp});
     let mut ck = match ckpt_path.as_ref().and_then(|p| load_ckpt(p)) {
         Some(c) if c.head["config"] == config && c.params.len() == dims.n_params() => {
             eprintln!("resuming at epoch {} step {}", c.head["epoch"], c.head["cursor"]);
             c
         }
         _ => {
-            let params = init(&dims, seed);
+            let params = match &init_net {
+                Some(n) => {
+                    assert_eq!(n.dims, dims, "--init model's sizes differ");
+                    n.params.clone()
+                }
+                None => init(&dims, seed),
+            };
             Ckpt {
                 head: json!({"config": config, "epoch": 0, "cursor": 0, "best_val": null, "best_epoch": null, "log": [], "adam_t": 0}),
                 adam: Adam::new(params.len()),
@@ -397,7 +470,25 @@ fn main() {
                                     &e_ref.phi[m0 * N_PHI..m1 * N_PHI],
                                     &mut c,
                                 );
+                                let mut s = s;
+                                if !e_ref.off.is_empty() {
+                                    for (x, o) in s.iter_mut().zip(&e_ref.off[m0..m1]) {
+                                        *x = (*x + o) * e_ref.sharp;
+                                    }
+                                }
+                                if !e_ref.cand.is_empty() {
+                                    for (x, &c) in s.iter_mut().zip(&e_ref.cand[m0..m1]) {
+                                        if !c {
+                                            *x = -1e4;
+                                        }
+                                    }
+                                }
                                 let (loss, mut ds) = set_xent(&s, &e_ref.target[m0..m1]);
+                                if !e_ref.off.is_empty() {
+                                    for x in ds.iter_mut() {
+                                        *x *= e_ref.sharp;
+                                    }
+                                }
                                 let wt = if p.flags & F_PARTIAL != 0 { partial_w } else { 1.0 };
                                 for x in ds.iter_mut() {
                                     *x *= wt;
@@ -427,6 +518,12 @@ fn main() {
                 *x *= inv;
             }
             ck.adam.step(&mut ck.params, &g, lr, wd);
+            if anchor > 0.0 {
+                let w0 = &init_net.as_ref().unwrap().params;
+                for (x, x0) in ck.params.iter_mut().zip(w0) {
+                    *x -= lr * anchor * (*x - x0);
+                }
+            }
             cursor += 1;
         }
         ck.head["cursor"] = json!(cursor);

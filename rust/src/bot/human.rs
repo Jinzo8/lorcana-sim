@@ -23,6 +23,8 @@ pub enum Net {
     V5,
     /// v5 without the greedy-gain inputs (policy_v5_fast.json): no one-step simulation per move, for move ordering
     V5Fast,
+    /// v5 distilled from the search (learn::distill, policy_d1.json): the bot's scores pick what MOOO+search picks
+    D1,
 }
 
 #[derive(Clone, Debug)]
@@ -63,19 +65,29 @@ pub struct BotConfig {
     /// Emerald/Ruby: early board (cheap characters on our first 5 turns, challenges on exerted questers then):
     /// logit weight, 0 = off. Bot names ending "-erx" / "-erb".
     pub er_block: f64,
+    /// gate the combo plan: only from own turn 5, and only against fast colours (matchup profile fast >= 0.5) or
+    /// when the sweep would banish 3+ characters; pieces are protected from ink and discard only against fast colours
+    pub combo_gate: bool,
+    /// apply the deck notes (bot/notes.rs) when the bot's own deck matches one. Off here so bot_config stays the
+    /// Python bots move for move; the roster (bot/roster.rs) turns it on for every bot ("-notes" turns it off).
+    pub notes: bool,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
 ///
-/// - `cody`, `matt`, `mooo`: the bots on the v5 human move model (the default since 2026-12-10; `-v5` names the same);
+/// - `cody`, `matt`, `mooo`: the bots on the d1 model (v5 distilled from MOOO+search, Hayden's default since
+///   2026-12-10, results/distill; `-d1` names the same);
+/// - `cody-v5`, `matt-v5`, `mooo-v5`: the bots on the v5 human move model (the default before d1);
 /// - `cody-v4`, `matt-v4`, `mooo-v4`: the bots as in Python, on the v4 model, move for move the same as the Python
 ///   bots (lorcana/bots.py); the parity check (rust/parity/py_bots.py vs bottrace) uses these;
 /// - `-v5fast`: v5 without the gain inputs;
+/// - `-d1`: on v5 distilled from MOOO+search's choices (learn::distill): `mooo-d1` plays, without searching, the
+///   move MOOO's search would pick far more often than `mooo` does;
 /// - `mimic`: plays like the people in the replays, nothing added: samples its move straight from v5 (temperature
 ///   1, no style lean, no gain nudge, no trade term), with the hard rules on and the human mulligan model.
 pub fn bot_config(name: &str) -> Option<BotConfig> {
     let lower = name.to_ascii_lowercase();
-    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4)] {
+    for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1)] {
         if let Some(base) = lower.strip_suffix(suffix) {
             let mut c = bot_config_v4(base)?;
             c.name = crate::state::intern(&lower);
@@ -96,7 +108,7 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         return Some(c);
     }
     let mut c = bot_config_v4(&lower)?;
-    c.net = Net::V5;
+    c.net = Net::D1;
     Some(c)
 }
 
@@ -120,12 +132,15 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         er_plan: 0.0,
         er_dig: 0.0,
         er_block: 0.0,
+        combo_gate: false,
+        notes: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
         "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0)),
         "mooo-mmsw" => Some(BotConfig { name: "mooo-mmsw", combo: 4.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "kriston" => Some(BotConfig { name: "kriston", principles: 1.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        "mooo-mmsw2" => Some(BotConfig { name: "mooo-mmsw2", combo: 4.0, combo_gate: true, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         _ => None,
     }
@@ -141,12 +156,14 @@ pub struct HumanPolicy {
     pub ctx: RefCell<CtxTracker>,
     /// the principles assessment of this turn (computed at our first decision of the turn)
     pub assess: RefCell<Option<super::principles::Assessment>>,
+    /// the deck note for this bot's deck, once looked up
+    note: std::cell::OnceCell<Option<&'static super::notes::DeckNote>>,
 }
 
 impl HumanPolicy {
     /// Python: HumanPolicy(seed) with random.Random(seed) for an int seed
     pub fn new(cfg: BotConfig, seed: u64) -> Self {
-        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()), assess: RefCell::new(None) }
+        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()), assess: RefCell::new(None), note: Default::default() }
     }
 
     /// Records a move this player made (for the v5 model's turn context). `choose_action` does this itself;
@@ -159,12 +176,24 @@ impl HumanPolicy {
     pub fn logp(&self, g: &Game, p: u8, acts: &[Action], gains: Option<&[f64]>) -> Vec<f64> {
         match self.cfg.net {
             Net::V4 => human_logp(&self.gr, g, p, acts, gains),
-            Net::V5 | Net::V5Fast => {
+            Net::V5 | Net::V5Fast | Net::D1 => {
                 let ctx = self.ctx.borrow_mut().get(g);
-                let net = if self.cfg.net == Net::V5 { v5::policy_net() } else { v5::policy_net_fast() };
+                let net = match self.cfg.net {
+                    Net::V5 => v5::policy_net(),
+                    Net::D1 => v5::policy_net_d1(),
+                    _ => v5::policy_net_fast(),
+                };
                 v5::logp_with(net, &self.gr, g, p, acts, &ctx, gains)
             }
         }
+    }
+
+    /// The deck note this bot applies (None when notes are off or no note matches its deck).
+    pub fn deck_note(&self, g: &Game, p: u8) -> Option<&'static super::notes::DeckNote> {
+        if !self.cfg.notes {
+            return None;
+        }
+        *self.note.get_or_init(|| super::notes::for_player(g, p))
     }
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
@@ -232,11 +261,14 @@ impl HumanPolicy {
                 inks = other;
             }
         }
-        if self.cfg.combo != 0.0 {
+        if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) {
             let other: Vec<Action> = inks.iter().filter(|a| !is_piece(g, nets::act_card(a).unwrap())).cloned().collect();
             if !other.is_empty() {
                 inks = other;
             }
+        }
+        if let Some(n) = self.deck_note(g, p) {
+            inks = super::notes::filter_inks(n, g, p, inks);
         }
         let i = self.gr.ink_pick(g, p, &inks);
         Ok(inks[i].clone())
@@ -305,7 +337,13 @@ impl HumanPolicy {
         }
         if self.cfg.combo != 0.0 {
             for (i, a) in actions.iter().enumerate() {
-                lp[i] += combo_logit(g, p, a, self.cfg.combo);
+                lp[i] += combo_logit(g, p, a, self.cfg.combo, self.cfg.combo_gate);
+            }
+        }
+        if let Some(n) = self.deck_note(g, p) {
+            let f = super::notes::logits(n, g, p, actions);
+            for i in 0..lp.len() {
+                lp[i] += f[i];
             }
         }
         if self.cfg.er_plan != 0.0 {
@@ -478,6 +516,11 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        if let Some(n) = self.deck_note(g, p) {
+            if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
+                return Some(j);
+            }
+        }
         if self.cfg.er_plan != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
             // the Leviathan plan's discards (leviathan.keep_bonus / discard_bonus): keep the engine and combo
             // pieces, and among the rest throw an action first (it makes Olaf cheaper)
@@ -499,7 +542,7 @@ impl Policy for HumanPolicy {
                 }
             }
         }
-        if self.cfg.combo != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
+        if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) && kind.starts_with("discard") && kind != "discard_from_opponent" {
             // keep the combo pieces: pick among the other cards when there are any
             let keep: Vec<usize> = (0..options.len())
                 .filter(|&j| !matches!(options[j], Choice::Card(u) if g.c(u).owner == p && is_piece(g, u)))
@@ -532,7 +575,22 @@ fn combo_targets(g: &Game, p: u8) -> (usize, usize) {
 /// The combo plan's nudge for one move. Malicious when To Wither a Flower is in hand and can still be cast this turn
 /// (ink left, or a ready singer of cost 4+ not used for Malicious) and it would banish 2+ characters: +w; Malicious
 /// without that: -w/2 (hold it). To Wither a Flower on 2+ damaged characters: +w; on none: -w/2.
-fn combo_logit(g: &Game, p: u8, a: &Action, w: f64) -> f64 {
+/// The opponent's shown colours look like an aggro deck (lorcana/matchup.py profile: fast share >= 0.5).
+fn vs_fast(g: &Game, p: u8) -> bool {
+    super::matchup::opp_colors(g, p).and_then(super::matchup::profile).map_or(false, |pr| pr.fast >= 0.5)
+}
+
+fn combo_logit(g: &Game, p: u8, a: &Action, w: f64, gate: bool) -> f64 {
+    if gate {
+        if g.pl(p).turns_taken < 5 {
+            return 0.0;
+        }
+        let fast = vs_fast(g, p);
+        let (kill, _) = combo_targets(g, p);
+        if !fast && kill < 3 && !matches!(a, Action::Play(u) | Action::Sing(u, _) if g.c(*u).d.id == WITHER) {
+            return 0.0;
+        }
+    }
     let (song, singers): (Uid, &[Uid]) = match a {
         Action::Play(u) => (*u, &[]),
         Action::Sing(u, s) => (*u, s.as_slice()),

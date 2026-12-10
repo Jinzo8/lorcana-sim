@@ -234,12 +234,16 @@ pub fn backward(w: &[f32], dm: &Dims, cards: &[(u8, u32)], moves: &[EncMove], ds
 /// Softmax cross-entropy against a set of equally right moves (the human's move, and any move that does the
 /// same thing): loss = -log sum_{j in target} p_j. Returns (loss, d loss / d scores).
 pub fn set_xent(s: &[f32], target: &[bool]) -> (f32, Vec<f32>) {
-    let mx = s.iter().copied().fold(f32::NEG_INFINITY, f32::max);
-    let e: Vec<f32> = s.iter().map(|x| (x - mx).exp()).collect();
-    let z: f32 = e.iter().sum();
-    let zt: f32 = e.iter().zip(target).filter(|(_, &t)| t).map(|(x, _)| *x).sum();
-    let loss = -(zt / z).ln();
-    let ds = e.iter().zip(target).map(|(x, &t)| x / z - if t { x / zt } else { 0.0 }).collect();
+    // in log space, so a target far below the best move (huge score gaps in distillation) can't underflow
+    let lse = |it: &mut dyn Iterator<Item = f32>| -> f32 {
+        let v: Vec<f32> = it.collect();
+        let m = v.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+        m + v.iter().map(|x| (x - m).exp()).sum::<f32>().ln()
+    };
+    let la = lse(&mut s.iter().copied());
+    let lt = lse(&mut s.iter().zip(target).filter(|(_, &t)| t).map(|(x, _)| *x));
+    let loss = la - lt;
+    let ds = s.iter().zip(target).map(|(&x, &t)| (x - la).exp() - if t { (x - lt).exp() } else { 0.0 }).collect();
     (loss, ds)
 }
 
