@@ -24,13 +24,20 @@ pub struct BotConfig {
     pub bias: Vec<(&'static str, f64)>,
     /// bots.MULL_HUMAN: mulligan like duels.ink players at this temperature (None: GreedyPolicy's checklist)
     pub mull_human: Option<f64>,
-    /// logit per lore of the principles bonus (principles.rs); 0 = off
+    /// bots.MULL_STYLE: how the bot reacts to the opponent's colours when a runner shows them (lorcana/matchup.py)
+    pub mull_style: Option<&'static str>,
+    /// weight of the six fundamentals (lorcana/fundamentals.py), MOOO only
+    pub fund: f64,
+    /// Circle of Life combo plan (Malicious, Mean, and Scary then To Wither a Flower the same turn): logit weight,
+    /// 0 = off. Also keeps both cards out of the inkwell and the discard. Rust only (bot "mooo-mmsw").
+    pub combo: f64,
+    /// logit per lore of the start-of-turn principles bonus (principles.rs, KRISTON-LITE); 0 = off
     pub principles: f64,
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search)
 pub fn bot_config(name: &str) -> Option<BotConfig> {
-    let base = |name, temp, bias: Vec<(&'static str, f64)>, mull| BotConfig {
+    let base = |name, temp, bias: Vec<(&'static str, f64)>, mull, style, fund| BotConfig {
         name,
         temp,
         guard: true,
@@ -39,13 +46,20 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         floor: 0.0,
         bias,
         mull_human: Some(mull),
+        mull_style: Some(style),
+        fund,
+        combo: 0.0,
         principles: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
-        "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0)),
-        "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0)),
-        "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5)),
-        "kriston-lite" => Some(BotConfig { principles: 1.0, ..base("kriston-lite", 0.0, vec![("challenge", 1.0)], 0.0) }),
+        "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
+        "mooo" => Some(base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0)),
+        "mooo-mmsw" => Some(BotConfig { name: "mooo-mmsw", combo: 4.0, ..base("mooo", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 2.0) }),
+        "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
+        // KRISTON-LITE: MOOO as of 2026-12-10 morning (no fundamentals term) + the principles assessment
+        "kriston-lite" => {
+            Some(BotConfig { principles: 1.0, ..base("kriston-lite", 0.0, vec![("challenge", 1.0)], 0.0, "steady", 0.0) })
+        }
         _ => None,
     }
 }
@@ -56,7 +70,7 @@ pub struct HumanPolicy {
     pub gr: Greedy,
     /// [moves that were the human model's top pick, moves chosen among 2+ options]
     pub agree: [u64; 2],
-    /// this turn's principles assessment
+    /// this turn's principles assessment (principles > 0)
     pub assess: Option<Assessment>,
 }
 
@@ -67,7 +81,7 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
-    fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+    pub fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
         let actions = if actions.len() > 1 { sanity::prune(g, p, actions, !self.gr.simulating) } else { actions.to_vec() };
         let mut a = self.choose_action_inner(g, p, &actions);
         if !self.gr.simulating && actions.len() > 1 {
@@ -83,9 +97,7 @@ impl HumanPolicy {
 
     /// HumanPolicy._choose_action
     fn choose_action_inner(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
-        if self.cfg.principles != 0.0 && !self.gr.simulating {
-            self.turn_assessment(g, p);
-        }
+        self.turn_assessment(g, p);
         let inks: Vec<Action> = actions.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         if !inks.is_empty() {
             return self.choose_ink(g, p, inks, actions);
@@ -97,10 +109,18 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_ink
-    fn choose_ink(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Action {
+    fn choose_ink(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Action {
+        match self.ink_step(g, p, inks, actions) {
+            Ok(a) => a,
+            Err(rest) => self.choose_action_py(g, p, &rest),
+        }
+    }
+
+    /// GreedyPolicy.choose_ink's decision: Ok(the ink move), or Err(the other moves) when it would not ink now.
+    pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
         if self.gr.ink_stop(g, p) && !rest.is_empty() {
-            return self.choose_action_py(g, p, &rest);
+            return Err(rest);
         }
         let hand = g.pl(p).hand.clone();
         let avail = g.ink_available(p);
@@ -115,20 +135,19 @@ impl HumanPolicy {
         let keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
         if keep.is_empty() {
             if !rest.is_empty() {
-                return self.choose_action_py(g, p, &rest);
+                return Err(rest);
             }
         } else if keep.len() < inks.len() {
             inks = keep;
         }
-        let i = self.gr.ink_pick(g, p, &inks);
-        inks[i].clone()
-    }
-
-    /// HumanPolicy._turn_assessment: computed at our first decision of the turn and kept for the rest of it
-    fn turn_assessment(&mut self, g: &Game, p: u8) {
-        if !matches!(&self.assess, Some(a) if a.p == p && a.turn == g.turn) {
-            self.assess = Some(Assessment::new(g, p));
+        if self.cfg.combo != 0.0 {
+            let other: Vec<Action> = inks.iter().filter(|a| !is_piece(g, nets::act_card(a).unwrap())).cloned().collect();
+            if !other.is_empty() {
+                inks = other;
+            }
         }
+        let i = self.gr.ink_pick(g, p, &inks);
+        Ok(inks[i].clone())
     }
 
     /// HumanPolicy._trade_logit
@@ -151,18 +170,18 @@ impl HumanPolicy {
         0.0
     }
 
-    /// HumanPolicy._pick
-    fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
-        if self.cfg.guard {
-            if let Some(a) = hardrules::hard_rule(g, p, actions) {
-                self.agree[1] += 1;
-                let lp = human_logp(&self.gr, g, p, actions, None);
-                if actions[argmax(&lp)] == a {
-                    self.agree[0] += 1;
-                }
-                return a;
-            }
+    /// HumanPolicy._turn_assessment: the principles, weighed at our first decision of the turn and kept for the rest
+    pub fn turn_assessment(&mut self, g: &Game, p: u8) {
+        if self.cfg.principles == 0.0 || self.gr.simulating {
+            return;
         }
+        if !matches!(&self.assess, Some(a) if a.p == p && a.turn == g.turn) {
+            self.assess = Some(Assessment::new(g, p));
+        }
+    }
+
+    /// The bot's move logits (log P_human + lean + gain + trade + fundamentals) and the human model's own top move.
+    pub fn instinct(&self, g: &Game, p: u8, actions: &[Action]) -> (Vec<f64>, usize) {
         let mut gains: Option<Vec<f64>> = None;
         if self.cfg.gain != 0.0 {
             let base = evaluate(g, p);
@@ -175,7 +194,6 @@ impl HumanPolicy {
         }
         let mut lp = human_logp(&self.gr, g, p, actions, gains.as_deref());
         let top = argmax(&lp);
-        self.agree[1] += 1;
         if !self.cfg.bias.is_empty() {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += self.cfg.bias.iter().find(|b| b.0 == a.kind()).map(|b| b.1).unwrap_or(0.0);
@@ -191,13 +209,47 @@ impl HumanPolicy {
                 lp[i] += self.trade_logit(g, a);
             }
         }
+        if self.cfg.fund != 0.0 {
+            let f = super::fundamentals::logits(g, p, actions, self.cfg.fund);
+            for i in 0..lp.len() {
+                lp[i] += f[i];
+            }
+        }
+        if self.cfg.combo != 0.0 {
+            for (i, a) in actions.iter().enumerate() {
+                lp[i] += combo_logit(g, p, a, self.cfg.combo);
+            }
+        }
         if self.cfg.principles != 0.0 {
-            self.turn_assessment(g, p);
-            let ass = self.assess.as_ref().unwrap();
+            let fresh;
+            let ass = match &self.assess {
+                Some(a) if a.p == p && a.turn == g.turn => a,
+                _ => {
+                    fresh = Assessment::new(g, p);
+                    &fresh
+                }
+            };
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += self.cfg.principles * principles::bonus(g, p, a, ass, actions);
             }
         }
+        (lp, top)
+    }
+
+    /// HumanPolicy._pick
+    fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        if self.cfg.guard {
+            if let Some(a) = hardrules::hard_rule(g, p, actions) {
+                self.agree[1] += 1;
+                let lp = human_logp(&self.gr, g, p, actions, None);
+                if actions[argmax(&lp)] == a {
+                    self.agree[0] += 1;
+                }
+                return a;
+            }
+        }
+        let (lp, top) = self.instinct(g, p, actions);
+        self.agree[1] += 1;
         if self.cfg.temp > 0.0 {
             let lmax = lp.iter().copied().fold(f64::NEG_INFINITY, f64::max);
             let z: Vec<f64> = lp
@@ -300,13 +352,73 @@ pub fn human_logp(gr: &Greedy, g: &Game, p: u8, acts: &[Action], gains: Option<&
 impl Policy for HumanPolicy {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         let temp = self.cfg.mull_human.expect("bot without mull_human");
-        mulligan::human_mulligan(g, p, hand, &mut self.rng, temp)
+        let back = mulligan::human_mulligan(g, p, hand, &mut self.rng, temp);
+        match self.cfg.mull_style {
+            Some(st) => super::matchup::adjust(g, p, hand, back, st),
+            None => back,
+        }
     }
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
         let a = self.choose_action_py(g, p, actions);
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        if self.cfg.combo != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
+            // keep the combo pieces: pick among the other cards when there are any
+            let keep: Vec<usize> = (0..options.len())
+                .filter(|&j| !matches!(options[j], Choice::Card(u) if g.c(u).owner == p && is_piece(g, u)))
+                .collect();
+            if !keep.is_empty() && keep.len() < options.len() {
+                let sub: Vec<Choice> = keep.iter().map(|&j| options[j].clone()).collect();
+                return self.gr.choose(g, p, kind, &sub, info).map(|k| keep[k]);
+            }
+        }
         self.gr.choose(g, p, kind, options, info)
     }
+}
+
+pub const MMS: &str = "10-97";
+pub const WITHER: &str = "13-101";
+
+fn is_piece(g: &Game, u: Uid) -> bool {
+    let id = g.c(u).d.id;
+    id == MMS || id == WITHER
+}
+
+/// Opposing characters that 1 + 2 damage would banish, and opposing characters already damaged.
+fn combo_targets(g: &Game, p: u8) -> (usize, usize) {
+    let op = g.chars(1 - p);
+    let kill = op.iter().filter(|&&u| ab::willpower(g, u) - g.c(u).damage <= 3).count();
+    let dmg = op.iter().filter(|&&u| g.c(u).damage > 0).count();
+    (kill, dmg)
+}
+
+/// The combo plan's nudge for one move. Malicious when To Wither a Flower is in hand and can still be cast this turn
+/// (ink left, or a ready singer of cost 4+ not used for Malicious) and it would banish 2+ characters: +w; Malicious
+/// without that: -w/2 (hold it). To Wither a Flower on 2+ damaged characters: +w; on none: -w/2.
+fn combo_logit(g: &Game, p: u8, a: &Action, w: f64) -> f64 {
+    let (song, singers): (Uid, &[Uid]) = match a {
+        Action::Play(u) => (*u, &[]),
+        Action::Sing(u, s) => (*u, s.as_slice()),
+        _ => return 0.0,
+    };
+    let id = g.c(song).d.id;
+    if id == MMS {
+        let wither = g.pl(p).hand.iter().any(|&u| g.c(u).d.id == WITHER);
+        let ink_left = g.ink_available(p) - if matches!(a, Action::Play(_)) { g.c(song).d.cost } else { 0 };
+        let singer_left = g
+            .chars(p)
+            .into_iter()
+            .any(|u| !singers.contains(&u) && !g.c(u).exerted && g.is_dry(u) && ab::singer_value(g, u) >= 4);
+        let (kill, _) = combo_targets(g, p);
+        if wither && (ink_left >= 4 || singer_left) && kill >= 2 {
+            return w;
+        }
+        return -0.5 * w;
+    }
+    if id == WITHER {
+        let (_, dmg) = combo_targets(g, p);
+        return if dmg >= 2 { w } else if dmg == 0 { -0.5 * w } else { 0.0 };
+    }
+    0.0
 }

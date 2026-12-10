@@ -5,7 +5,8 @@ fitted to real duels.ink players' moves), so human-style players can be played a
     python tools/bot_league.py --games 96          # every bot vs every other bot + realism report
 
 - CODY  casual:  samples each move from the human model's odds (temp 1.0), so he makes the slips real players make
-- MOOO  steady:  always the move real players make most often in that spot (temp 0), the "typical" player
+- MOOO  steady:  always the move real players make most often in that spot (temp 0), the "typical" player, nudged
+                 by the six fundamentals (lorcana/fundamentals.py)
 - MATT  racer:   human model leaning a little toward questing and developing the board (temp 0.5)
 - ZACH  thinker: a small look-ahead (2 candidates, 1 sample) where the human move model decides anything the search
                  sees no clear edge in: a good human, weaker than Optimus
@@ -27,7 +28,10 @@ BOTS = {
     #            and leave theirs" (the audit saw CODY throw away 5.7% of his challenges)
     # plus a challenge lean, because the bots quest far more than real players (quest share 0.78-0.83 vs 0.66).
     "cody": {"ai": "human", "kw": {"temp": 1.0, "net_file": NET, "guard": True, "gain": 0.3, "trade": 2.0, "bias": {"challenge": 2.0}}},
-    "mooo": {"ai": "human", "kw": {"temp": 0.0, "net_file": NET, "guard": True, "gain": 0.3, "trade": 2.0, "bias": {"challenge": 1.0}}},
+    # MOOO plays the six fundamentals from the 2026-12-09 study on top (lorcana/fundamentals.py, weight 2 in
+    # lore-equivalents; results/bots/fundamentals-tuning.md).
+    "mooo": {"ai": "human", "kw": {"temp": 0.0, "net_file": NET, "guard": True, "gain": 0.3, "trade": 2.0, "bias": {"challenge": 1.0},
+                                   "fund": 2.0}},
     # MATT's lean halved on 2026-12-09 (quest 0.8 -> 0.25): quest share 0.85 -> 0.78 (real players 0.66, MOOO 0.71).
     # Still the bot that leans most toward questing: his challenge lean is the smallest of the three.
     "matt": {"ai": "human", "kw": {"temp": 0.5, "net_file": NET, "bias": {"quest": 0.25, "play": 0.15, "challenge": 0.5},
@@ -35,9 +39,12 @@ BOTS = {
     # ZACH's search shrunk on 2026-12-09 so he is no longer Optimus: 2 candidates, 1 sample, no extra end-game or
     # close-call search, and an uncapped human prior at 8, so the human move wins whenever the search sees no
     # clear edge. Screen (48 games each): 35% vs Optimus, 71% vs MOOO.
-    "zach": {"ai": "optimus", "kw": {"top_k": 2, "samples": 1, "adaptive": 0, "endgame_turns": 0,
+    # 2026-12-09 (Hayden): deeper look-ahead (3 candidates, each played out 2 more turns: our next turn and their
+    # reply) and the six fundamentals as a position term (lorcana/fundamentals.position, weight 1), tested as one
+    # change: 53.8% +- 3.9 vs the previous ZACH over 320 games (results/bots/zach-deep-fund.md).
+    "zach": {"ai": "optimus", "kw": {"top_k": 3, "samples": 1, "adaptive": 0, "endgame_turns": 0, "extra_turns": 2,
                                      "all_challenges": False, "human_prior": 8.0, "human_cap": None,
-                                     "human_policy": NET}},
+                                     "human_policy": NET, "fund": 1.0}},
     # STARSCREEN (2026-12-09): ZACH plus the six principles from docs/fundamentals.md, weighed in every position
     # the search judges. General terms, no card or matchup rules:
     #   1 initiative     p_bodies: more characters in play = you choose the exchanges (the search's existing
@@ -79,7 +86,7 @@ MULL_HUMAN = {"cody": 1.0, "mooo": 0.0, "matt": 0.5, "kriston-lite": 0.0}
 
 ABOUT = {
     "cody": "casual: samples moves by real players' odds",
-    "mooo": "steady: always the most common human move",
+    "mooo": "steady: most common human move + fundamentals",
     "matt": "racer: human model, slight lean to quests",
     "zach": "thinker: small look-ahead + human instincts",
     "kriston": "ZACH + start-of-turn principles assessment",
