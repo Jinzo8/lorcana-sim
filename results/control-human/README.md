@@ -198,3 +198,11 @@ arm): **27.0% -> 30.1% (+3.1 ± 5.3)**; vs Amber/Steel 27.3% -> 26.6% (-0.8 ± 6
 (+7.0 ± 8.2); 48 results changed. All three Circle of Life runs together: **+4.2 ± 4.6 over 384 paired games**.
 That leans positive, just short of significant. The gain is against Princess, not Amber/Steel. Emerald/Amethyst
 should stay off.
+
+**v2 (Hayden, 2026-12-11): Wither needs a damage source, and Malicious + Wither is an opening combo.** To Wither a
+Flower ("each opposing damaged") now counts only when the keep also holds a card that deals damage by itself
+(text: "deal ... damage" or "damage counter", e.g. Malicious, Don Karnage - Debonair Pirate, Piercing Attack).
+A keep holding a damage sweeper and a damaged-only sweeper (Malicious + Wither) gets double the bonus. Same 1,500
+keep-or-not deals: hands dealt both now keep both 38 of 44 (v1: 0; old: 0); Wither without Malicious is kept 17 of
+51 (v1: 40). Same 256 paired games: **27.0% -> 28.9% (+2.0 ± 4.8)**; Amber/Steel -1.6 ± 6.5, Princess +5.5 ± 7.0
+(`col-256/paired-sweep-v2.jsonl`). Same picture as v1: small, positive, not proven.
