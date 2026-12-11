@@ -180,13 +180,18 @@ fn str_of(v: Option<&Value>) -> Option<String> {
 
 /// The search bot's own mulligan for `hand` (the cards it puts back).
 fn roster_mulligan(bot: &str, seed: u64, g: &Game, me: u8, hand: &[Uid]) -> Result<Vec<Uid>, String> {
-    let mut pol = crate::bot::roster::build(bot, seed)?;
+    // a close variant of a proven list (45+ of its 60 cards) uses that list's learned win model (Hayden 2026-12-11:
+    // his Emerald/Steel list, a few cards off emerald-steel-mexico, got the per-card human model instead)
+    let mut s = crate::bot::roster::resolve(bot)?;
+    s.cfg.mull_near = 45;
+    let mut pol = crate::bot::roster::build_spec(&s, seed);
     Ok(pol.mulligan(g, me, hand))
 }
 
 /// The mulligan advice from the search bot's own mulligan (`roster_mulligan`).
+#[allow(clippy::too_many_arguments)]
 fn bot_mulligan(mut out: Map<String, Value>, g: &Game, me: u8, hand: &[Uid], back: &[Uid], refs: &[Option<Value>],
-                t0: Instant) -> Value {
+                t0: Instant, model_deck: Option<&str>) -> Value {
     out.insert("mulligan".into(), json!(back.iter().map(|&u| json!({"id": g.c(u).d.id, "name": text::name(g, u),
         "ref": refs.get(u as usize).cloned().flatten()})).collect::<Vec<_>>()));
     let txt = if back.is_empty() {
@@ -207,8 +212,13 @@ fn bot_mulligan(mut out: Map<String, Value>, g: &Game, me: u8, hand: &[Uid], bac
         {"topic": "Hand", "text": format!("{}/{n} inkable, {} plays at 2 or less, {} at 5+. On the {first}.",
             hand.iter().filter(|&&u| g.c(u).d.inkable).count(), hand.iter().filter(|&&u| g.c(u).d.cost <= 2).count(),
             hand.iter().filter(|&&u| g.c(u).d.cost >= 5).count())},
-        {"topic": "How it decides", "text": "No learned model for this deck, so it uses the strong bots' own hand-aware \
-            mulligan (it weighs the curve, inkable cards and what each card does with the rest of the hand)."}]));
+        {"topic": "How it decides", "text": match model_deck {
+            Some(d) => format!("The bots' learned mulligan for {d} (your list is that list or a close variant): every way \
+                to send cards back is scored by its win chance after the redraw, plus how often strong players keep \
+                each card."),
+            None => "No learned model for a list like this, so it keeps what strong players keep most often with \
+                this hand (the hand-aware human model).".to_string(),
+        }}]));
     out.insert("matchup_tips".into(), json!([]));
     out.insert("ms".into(), json!(t0.elapsed().as_millis() as u64));
     Value::Object(out)
@@ -310,7 +320,8 @@ pub fn advise(req: &Value) -> Result<Value, String> {
             // own mulligan, the hand-aware one the strong bots use (bot/handink.rs, on for every search bot since
             // 2026-12-11), instead of the Python AI's "send back expensive and uninkable cards" rule
             let back = roster_mulligan(&bot, seed, g, me, &hand)?;
-            return Ok(bot_mulligan(out, g, me, &hand, &back, refs, t0));
+            let used = crate::bot::mullmodel::model_deck(g, me, &hand, 45);
+            return Ok(bot_mulligan(out, g, me, &hand, &back, refs, t0, used));
         };
         let back: Vec<Uid> = info.back.iter().map(|&i| hand[i]).collect();
         out.insert("mulligan".into(), json!(back.iter().map(|&u| json!({"id": g.c(u).d.id, "name": text::name(g, u),

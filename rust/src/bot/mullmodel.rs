@@ -130,12 +130,38 @@ fn win(m: &Model, dm: &DeckModel, hand: &[&'static str], play: bool, opps: &[usi
     s / opps.len() as f64
 }
 
-/// The model for player p's deck, if it knows it.
-fn deck_model(g: &Game, p: u8, hand: &[Uid]) -> Option<&'static DeckModel> {
+/// The model for player p's deck, if it knows it. With `near` > 0, a deck it doesn't know exactly uses the model of
+/// the known list sharing the most cards with it, if that is at least `near` of them (a close variant of a proven
+/// list: Hayden 2026-12-11, "it shouldn't matter as much the exact decklist"); cards the model has no term for
+/// count through the hand's shape only.
+fn deck_model(g: &Game, p: u8, hand: &[Uid], near: usize) -> Option<&'static DeckModel> {
     let pl = g.pl(p);
     let mut list: Vec<&'static str> = pl.deck.iter().chain(hand.iter()).map(|&u| g.c(u).d.id).collect();
     list.sort();
-    model().decks.iter().find(|(_, d)| d.list == list).map(|(_, d)| d)
+    let decks = &model().decks;
+    if let Some((_, d)) = decks.iter().find(|(_, d)| d.list == list) {
+        return Some(d);
+    }
+    if near == 0 {
+        return None;
+    }
+    // both sorted: the size of the multiset intersection
+    let shared = |known: &[&'static str]| {
+        let (mut i, mut j, mut n) = (0, 0, 0);
+        while i < known.len() && j < list.len() {
+            match known[i].cmp(list[j]) {
+                std::cmp::Ordering::Equal => {
+                    n += 1;
+                    i += 1;
+                    j += 1;
+                }
+                std::cmp::Ordering::Less => i += 1,
+                std::cmp::Ordering::Greater => j += 1,
+            }
+        }
+        n
+    };
+    decks.iter().map(|(_, d)| (shared(&d.list), d)).filter(|(n, _)| *n >= near).max_by_key(|(n, _)| *n).map(|(_, d)| d)
 }
 
 /// Opponent decks consistent with what is shown (their colours), else all.
@@ -236,15 +262,22 @@ pub fn sweep_keep(g: &Game, p: u8, hand: &[Uid], back: Vec<Uid>, w: f64) -> Vec<
 }
 
 /// The cards to send back, or None when the model doesn't know this deck.
-pub fn choose(g: &Game, p: u8, hand: &[Uid], seed: u64) -> Option<Vec<Uid>> {
-    choose_with(g, p, hand, seed, None)
+pub fn choose(g: &Game, p: u8, hand: &[Uid], seed: u64, near: usize) -> Option<Vec<Uid>> {
+    choose_with(g, p, hand, seed, None, near)
 }
 
 /// `choose` with a bonus (in win-chance units) added to each candidate, given which hand positions it keeps
 /// (e.g. the hand-aware human keep model, bot/handink.rs).
-pub fn choose_with(g: &Game, p: u8, hand: &[Uid], seed: u64, bonus: Option<&dyn Fn(&[bool]) -> f64>) -> Option<Vec<Uid>> {
+pub fn choose_with(
+    g: &Game,
+    p: u8,
+    hand: &[Uid],
+    seed: u64,
+    bonus: Option<&dyn Fn(&[bool]) -> f64>,
+    near: usize,
+) -> Option<Vec<Uid>> {
     let m = model();
-    let dm = deck_model(g, p, hand)?;
+    let dm = deck_model(g, p, hand, near)?;
     let opps = opp_set(g, p);
     let play = g.first == p;
     let ids: Vec<&'static str> = hand.iter().map(|&u| g.c(u).d.id).collect();
@@ -327,9 +360,15 @@ pub fn choose_with(g: &Game, p: u8, hand: &[Uid], seed: u64, bonus: Option<&dyn 
     Some(best.1.into_iter().map(|i| hand[i]).collect())
 }
 
+/// The known list whose learned model player p's deck uses (`deck_model` with `near`).
+pub fn model_deck(g: &Game, p: u8, hand: &[Uid], near: usize) -> Option<&'static str> {
+    let dm = deck_model(g, p, hand, near)?;
+    model().decks.iter().find(|(_, d)| std::ptr::eq(d, dm)).map(|(n, _)| n.as_str())
+}
+
 /// Does the hand model know player p's deck?
 pub fn known_deck(g: &Game, p: u8, hand: &[Uid]) -> bool {
-    deck_model(g, p, hand).is_some()
+    deck_model(g, p, hand, 0).is_some()
 }
 
 #[cfg(test)]

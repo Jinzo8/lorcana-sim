@@ -127,6 +127,10 @@ pub struct BotConfig {
     /// human model in the score of each keep ("+cfg:hand_mull=0.05"). Otherwise any non-zero value keeps exactly
     /// the cards the human model keeps more often than not.
     pub hand_mull: f64,
+    /// the learned mulligan (mull_model) on a deck it doesn't know exactly: use the model of the closest known list
+    /// if they share at least this many cards; 0 = exact lists only (the default). Rust only, opt-in
+    /// ("+cfg:mull_near=45"; the overlay uses 45).
+    pub mull_near: usize,
     /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
     /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
     pub recur: f64,
@@ -192,6 +196,7 @@ impl BotConfig {
             "hand_ink_base" => self.hand_ink_base = num()?,
             "hand_ink_pair" => self.hand_ink_pair = num()?,
             "hand_mull" => self.hand_mull = num()?,
+            "mull_near" => self.mull_near = num()? as usize,
             "recur" => self.recur = num()?,
             "mull_sweep" => self.mull_sweep = num()?,
             "mull_sweep_col" => self.mull_sweep_col = flag()?,
@@ -359,6 +364,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         hand_ink_base: 1.0,
         hand_ink_pair: 1.0,
         hand_mull: 0.0,
+        mull_near: 0,
         recur: 0.0,
         mull_sweep: 0.0,
         mull_sweep_col: false,
@@ -898,9 +904,9 @@ impl Policy for HumanPolicy {
                     logits.as_ref().map_or(0.0, |l| hw * super::handink::keep_loglik(l, kept))
                         + super::mullmodel::sweep_bonus(g, p, hand, kept, sw)
                 };
-                super::mullmodel::choose_with(g, p, hand, seed, Some(&bonus))
+                super::mullmodel::choose_with(g, p, hand, seed, Some(&bonus), self.cfg.mull_near)
             } else {
-                super::mullmodel::choose(g, p, hand, seed)
+                super::mullmodel::choose(g, p, hand, seed, self.cfg.mull_near)
             };
             if let Some(back) = picked {
                 return match self.deck_note(g, p) {
