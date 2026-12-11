@@ -1,0 +1,59 @@
+ZACH        zach                         amber-steel-worlds       value 0 policy true
+STARSCREEN  starscreen                   amethyst-steel-ccq       value 0 policy true
+KRISTON     kriston+search               emerald-steel-mexico     value 0 policy true
+MOOO        mooo+search                  detectives-worlds        value 0 policy true
+MATT        matt                         amber-amethyst-glasgow   value 0 policy true
+CODY        cody                         princess-aggro-worlds    value 0 policy true
+SEGHER      segher                       emerald-amethyst-red     value 0 policy true
+DEVEN       deven                        amethyst-ruby-glasgow    value 0 policy true
+ZACH-MCTS   zach+search:algo=mcts,iters=300 amber-steel-worlds       value 0 policy true
+STARSCREEN-LEAFTIE starscreen+search:leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+KRISTON-DEVEN kriston-deven+search         emerald-steel-mexico     value 0 policy true
+MOOO-HANDINK mooo+search+cfg:hand_ink=16,hand_mull=0.05 detectives-worlds        value 0 policy true
+MATT-HANDINK matt+cfg:hand_ink=16,hand_mull=0.05 amber-amethyst-glasgow   value 0 policy true
+CODY-LEAFTIE cody+search:leaf_tie=0.01    princess-aggro-worlds    value 0 policy true
+HUMAN-SEARCH human+search                 emerald-amethyst-red     value 0 policy true
+ZACH-V1     zach-v1                      amethyst-ruby-glasgow    value 0 policy true
+seeds: 1 ZACH, 2 STARSCREEN, 3 KRISTON, 4 MOOO, 5 MATT, 6 CODY, 7 SEGHER, 8 DEVEN, 9 ZACH-MCTS, 10 STARSCREEN-LEAFTIE, 11 KRISTON-DEVEN, 12 MOOO-HANDINK, 13 MATT-HANDINK, 14 CODY-LEAFTIE, 15 HUMAN-SEARCH, 16 ZACH-V1
+[5s] W1 2v15: (2) STARSCREEN 2-0 HUMAN-SEARCH (15) -> STARSCREEN   games: STARSCREEN (STARSCREEN first, 19 turns); STARSCREEN (HUMAN-SEARCH first, 22 turns)
+[17s] W1 5v12: (5) MATT 2-0 MOOO-HANDINK (12) -> MATT   games: MATT (MOOO-HANDINK first, 22 turns); MATT (MOOO-HANDINK first, 18 turns)
+[17s] W1 4v13: (4) MOOO 2-0 MATT-HANDINK (13) -> MOOO   games: MOOO (MATT-HANDINK first, 26 turns); MOOO (MATT-HANDINK first, 22 turns)
+[20s] W1 7v10: (7) SEGHER 2-1 STARSCREEN-LEAFTIE (10) -> SEGHER   games: SEGHER (STARSCREEN-LEAFTIE first, 30 turns); STARSCREEN-LEAFTIE (STARSCREEN-LEAFTIE first, 21 turns); SEGHER (SEGHER first, 27 turns)
+[26s] W1 3v14: (3) KRISTON 2-1 CODY-LEAFTIE (14) -> KRISTON   games: KRISTON (KRISTON first, 15 turns); CODY-LEAFTIE (CODY-LEAFTIE first, 11 turns); KRISTON (KRISTON first, 13 turns)
+[45s] W1 6v11: (6) CODY 1-2 KRISTON-DEVEN (11) -> KRISTON-DEVEN   games: CODY (CODY first, 11 turns); KRISTON-DEVEN (KRISTON-DEVEN first, 17 turns); KRISTON-DEVEN (CODY first, 14 turns)
+[56s] W1 8v9: (8) DEVEN 0-2 ZACH-MCTS (9) -> ZACH-MCTS   games: ZACH-MCTS (ZACH-MCTS first, 17 turns); ZACH-MCTS (DEVEN first, 14 turns)
+[80s] W1 1v16: (1) ZACH 2-1 ZACH-V1 (16) -> ZACH   games: ZACH-V1 (ZACH first, 20 turns); ZACH (ZACH first, 11 turns); ZACH (ZACH-V1 first, 16 turns)
+[92s] W2 c: (2) STARSCREEN 2-0 SEGHER (7) -> STARSCREEN   games: STARSCREEN (SEGHER first, 20 turns); STARSCREEN (SEGHER first, 24 turns)
+[94s] W2 d: (3) KRISTON 1-2 KRISTON-DEVEN (11) -> KRISTON-DEVEN   games: KRISTON-DEVEN (KRISTON-DEVEN first, 19 turns); KRISTON (KRISTON first, 17 turns); KRISTON-DEVEN (KRISTON-DEVEN first, 15 turns)
+[96s] L1 b: (12) MOOO-HANDINK 1-2 MATT-HANDINK (13) -> MATT-HANDINK   games: MATT-HANDINK (MATT-HANDINK first, 17 turns); MOOO-HANDINK (MOOO-HANDINK first, 21 turns); MATT-HANDINK (MATT-HANDINK first, 13 turns)
+[97s] L1 a: (8) DEVEN 0-2 ZACH-V1 (16) -> ZACH-V1   games: ZACH-V1 (DEVEN first, 32 turns); ZACH-V1 (DEVEN first, 24 turns)
+[97s] L1 c: (10) STARSCREEN-LEAFTIE 0-2 HUMAN-SEARCH (15) -> HUMAN-SEARCH   games: HUMAN-SEARCH (HUMAN-SEARCH first, 25 turns); HUMAN-SEARCH (STARSCREEN-LEAFTIE first, 24 turns)
+[103s] W2 b: (4) MOOO 2-0 MATT (5) -> MOOO   games: MOOO (MOOO first, 17 turns); MOOO (MATT first, 24 turns)
+[113s] L1 d: (6) CODY 2-1 CODY-LEAFTIE (14) -> CODY   games: CODY (CODY first, 13 turns); CODY-LEAFTIE (CODY-LEAFTIE first, 13 turns); CODY (CODY first, 13 turns)
+[326s] W2 a: (1) ZACH 1-2 ZACH-MCTS (9) -> ZACH-MCTS   games: ZACH-MCTS (ZACH-MCTS first, 11 turns); ZACH (ZACH first, 11 turns); ZACH-MCTS (ZACH-MCTS first, 11 turns)
+[331s] W semi 2: (2) STARSCREEN 0-2 KRISTON-DEVEN (11) -> KRISTON-DEVEN   games: KRISTON-DEVEN (KRISTON-DEVEN first, 25 turns); KRISTON-DEVEN (STARSCREEN first, 16 turns)
+[336s] L2 c: (5) MATT 2-1 HUMAN-SEARCH (15) -> MATT   games: HUMAN-SEARCH (MATT first, 24 turns); MATT (MATT first, 23 turns); MATT (HUMAN-SEARCH first, 16 turns)
+[343s] L2 b: (7) SEGHER 2-1 MATT-HANDINK (13) -> SEGHER   games: MATT-HANDINK (MATT-HANDINK first, 21 turns); SEGHER (SEGHER first, 29 turns); SEGHER (MATT-HANDINK first, 26 turns)
+[361s] L2 a: (3) KRISTON 1-2 ZACH-V1 (16) -> ZACH-V1   games: ZACH-V1 (KRISTON first, 24 turns); KRISTON (KRISTON first, 19 turns); ZACH-V1 (ZACH-V1 first, 23 turns)
+[389s] L2 d: (1) ZACH 2-1 CODY (6) -> ZACH   games: CODY (CODY first, 15 turns); ZACH (ZACH first, 11 turns); ZACH (CODY first, 14 turns)
+[421s] W semi 1: (4) MOOO 1-2 ZACH-MCTS (9) -> ZACH-MCTS   games: MOOO (MOOO first, 23 turns); ZACH-MCTS (ZACH-MCTS first, 11 turns); ZACH-MCTS (MOOO first, 16 turns)
+[434s] L3 b: (1) ZACH 0-2 MATT (5) -> MATT   games: MATT (MATT first, 19 turns); MATT (ZACH first, 18 turns)
+[441s] L3 a: (7) SEGHER 2-0 ZACH-V1 (16) -> SEGHER   games: SEGHER (ZACH-V1 first, 20 turns); SEGHER (ZACH-V1 first, 26 turns)
+[469s] W final: (9) ZACH-MCTS 1-2 KRISTON-DEVEN (11) -> KRISTON-DEVEN   games: ZACH-MCTS (KRISTON-DEVEN first, 18 turns); KRISTON-DEVEN (KRISTON-DEVEN first, 17 turns); KRISTON-DEVEN (ZACH-MCTS first, 14 turns)
+[482s] L4 a: (2) STARSCREEN 2-1 SEGHER (7) -> STARSCREEN   games: STARSCREEN (SEGHER first, 28 turns); SEGHER (SEGHER first, 23 turns); STARSCREEN (STARSCREEN first, 13 turns)
+[493s] L4 b: (4) MOOO 0-2 MATT (5) -> MATT   games: MATT (MATT first, 23 turns); MATT (MOOO first, 16 turns)
+[506s] L5: (2) STARSCREEN 2-1 MATT (5) -> STARSCREEN   games: STARSCREEN (STARSCREEN first, 29 turns); MATT (MATT first, 17 turns); STARSCREEN (STARSCREEN first, 25 turns)
+[604s] L final: (2) STARSCREEN 1-2 ZACH-MCTS (9) -> ZACH-MCTS   games: ZACH-MCTS (STARSCREEN first, 16 turns); STARSCREEN (STARSCREEN first, 19 turns); ZACH-MCTS (ZACH-MCTS first, 15 turns)
+[633s] Grand final: (9) ZACH-MCTS 2-1 KRISTON-DEVEN (11) -> ZACH-MCTS   games: ZACH-MCTS (ZACH-MCTS first, 13 turns); KRISTON-DEVEN (KRISTON-DEVEN first, 15 turns); ZACH-MCTS (ZACH-MCTS first, 13 turns)
+[806s] Grand final reset: (9) ZACH-MCTS 1-2 KRISTON-DEVEN (11) -> KRISTON-DEVEN   games: ZACH-MCTS (KRISTON-DEVEN first, 14 turns); KRISTON-DEVEN (KRISTON-DEVEN first, 11 turns); KRISTON-DEVEN (ZACH-MCTS first, 18 turns)
+
+31 matches in 805.6s
+
+1     KRISTON-DEVEN
+2     ZACH-MCTS
+3     STARSCREEN
+4     MATT
+5-6   SEGHER, MOOO
+7-8   ZACH-V1, ZACH
+9-12  KRISTON, MATT-HANDINK, HUMAN-SEARCH, CODY
+13-16 DEVEN, MOOO-HANDINK, STARSCREEN-LEAFTIE, CODY-LEAFTIE
