@@ -133,6 +133,10 @@ class Game:
     public_colors = None    # [colours of P0's deck, of P1's deck] once revealed
     strict_decisions = _decision.strict_default()   # unknown choice kinds and invalid answers raise (tests, fuzz)
     resolving = ()          # (source uid, ability text) of the abilities resolving, innermost last
+    bag = None              # triggered abilities waiting to resolve (generic.bag_scope), None when no bag is open
+    bag_seq = 0
+    cur_effect = None       # the effect tuple resolving (generic._effect), for Decision.ir
+    cur_call = None         # (src, player, effect, ctx) of that effect, so a bot can replay it on a copy
 
     def __init__(self, decks, policies, seed=None, first=None, log=False):
         self.rng = random.Random(seed)
@@ -204,6 +208,7 @@ class Game:
         g.log_lines = []
         g.track = None
         g.defer = None     # a lookahead copy taken mid-batch resolves its own banishes at once
+        g.bag = None       # ... and its own triggers (abilities still waiting in this game's bag are not copied)
         return g
 
     @property
@@ -243,7 +248,13 @@ class Game:
         d = info.get("decision")
         if d is None:
             d = info["decision"] = _decision.make(self, p, kind, options, info, strict=self.strict_decisions)
-        pick = self.policies[p].choose(self, p, kind, options, info)
+        pol = self.policies[p]
+        if d.has_default and not getattr(pol, "typed_decisions", False):
+            # a choice a hand-written card used to make by a fixed rule (roadmap step 2): bots that don't read typed
+            # decisions keep that rule's answer, so rollouts and random policies play these cards as before
+            pick = d.default
+        else:
+            pick = pol.choose(self, p, kind, options, info)
         if self.strict_decisions:
             _check_answer(d, pick)
         if self.logging:

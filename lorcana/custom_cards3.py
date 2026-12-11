@@ -1,5 +1,5 @@
 """Hand-written abilities, Core sets 11-12. See custom_kit.py for the helpers."""
-from .custom_kit import (A, on, act, flag, aflag, stat, cond, NOTHING, prev, choose, choose_char, may,
+from .custom_kit import (A, decide, decide_yes, on, act, flag, aflag, stat, cond, NOTHING, prev, choose, choose_char, may,
                          may_pay, tmp, until, draw, lore, lose, ink_top, to_ink, reveal_top, to_hand, to_bottom,
                          shuffle_into_deck, discard_pick, discard_to_hand, discard_own, play_free, best_free, ready,
                          exert, cant, damage, banish, move_to, locations, items, at, here, named, my_turn, char_val)
@@ -37,7 +37,8 @@ def _giving_heart(g, s, p, ctx):
     opts = [u for u in g.players[p].play if u != s]
     if not opts:
         return
-    t = max(opts, key=lambda u: (g.cr(u).d.type == "character", g.cr(u).d.cost))
+    t = decide(g, p, "pick_own", opts, max(opts, key=lambda u: (g.cr(u).d.type == "character", g.cr(u).d.cost)),
+               uid=s, effect="put_under")
     for x in bi[1]:
         if g.cr(x).zone == "discard":
             g.players[p].discard.remove(x)
@@ -167,7 +168,7 @@ def _evil_vanquished(g, s, p, ctx):
         return
     opts = [x for x in here(g, s) if g.cr(x).exerted]
     if opts:
-        t = max(opts, key=lambda x: g.strength(x))
+        t = decide(g, p, "ready_target", opts, max(opts, key=lambda x: g.strength(x)), uid=s)
         ready(g, t)
         cant(g, t, "quest")
 
@@ -260,7 +261,7 @@ def _only_one_here(g, s, u):
 def _clarion_call(g, s, p, ctx):
     opts = [u for u in g.chars(p) if u != s and g.has_class(u, "Seven Dwarfs") and g.cr(u).exerted]
     if opts:
-        t = min(opts, key=lambda u: g.cr(u).d.cost)
+        t = decide(g, p, "bounce_own", opts, min(opts, key=lambda u: g.cr(u).d.cost), uid=s)
         to_hand(g, t)
         draw(g, p)
 
@@ -294,8 +295,7 @@ def _thats_enough(g, s, p, ctx):
 def _i_can_take_it(g, s, p, ctx):
     opts = [u for u in g.chars(p) if u != s and g.cr(u).damage]
     if opts:
-        # by default from her most valuable damaged ally; a policy may pick another
-        t = g.prefer(p, "luisa_from", opts, max(opts, key=lambda u: char_val(g, u)))
+        t = decide(g, p, "heal", opts, max(opts, key=lambda u: char_val(g, u)), uid=s, effect="move_damage_from")
         g.c(t).damage -= 1
         g.put_damage(s, 1)
     if g.cr(s).damage >= 3:
@@ -463,7 +463,7 @@ def _the_claw(g, s, p, ctx):
 
 def _claw_pay(g, s):
     p = g.cr(s).owner
-    u = min(g.chars(p), key=lambda x: char_val(g, x))
+    u = decide(g, p, "banish_own", g.chars(p), min(g.chars(p), key=lambda x: char_val(g, x)), uid=s)
     banish(g, u)
 
 
@@ -500,7 +500,7 @@ def _spring_loaded_pay(g, s, p, ctx):
         return
     opts = [u for u in g.players[p].discard if g.cr(u).d.type == "character" and g.cr(u).d.has_class("Toy")]
     if opts:
-        to_bottom(g, min(opts, key=lambda x: g.cr(x).d.cost))
+        to_bottom(g, decide(g, p, "bottom_from_discard", opts, min(opts, key=lambda x: g.cr(x).d.cost), uid=s))
 
 
 # 12-119 Babyhead - Leader of Sid's Toys
