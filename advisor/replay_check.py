@@ -179,7 +179,11 @@ def check_position(state, use_rust, seed=1):
     if g is None or raw is None:
         return out, []
     me = state.get("me", 0)
+    raw = raw[:len(out.get("plan_actions") or [])]     # only the steps the overlay showed (it may stop early)
     issues = check_plan(g, pols, me, raw, shown=out.get("plan"))
+    if (out.get("plan") or [""])[-1].startswith("(then ask again"):
+        # the plan stops at a card it can't know yet and plans the rest once you see it: no verdict on inking
+        issues = [i for i in issues if i["kind"] != "missed-ink"]
     if out.get("plan_cut"):
         issues.append(_issue("engine-split", len(raw), f"Rust's next move '{out['plan_cut']}' isn't legal in the "
                                                        "Python game, so the shown plan stops early"))

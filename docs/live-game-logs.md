@@ -62,5 +62,5 @@ card), a Day Camp Judy-style card played before the other character, information
 that never inks, and a second same-name card acting without "the other". It reads the regression cases in
 `advisor/replay_cases/` (past overlay bugs: PR 170, 173, 184), the `advice` records and flags in these logs
 (spectated games skipped), and duels.ink replays in `data/replays/`. Pass files or folders to check only those,
-`--cases-only` for just the cases, `--json` for machine-readable results. It exits 1 on an error outside the cases
-whose fix is still in an open PR.
+`--cases-only` for just the cases, `--json` for machine-readable results. It exits 1 on any error (a case can carry
+`open_fix` while its fix waits in an open PR).
