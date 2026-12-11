@@ -174,8 +174,43 @@ fn str_of(v: Option<&Value>) -> Option<String> {
     as_str(v).filter(|s| !s.is_empty()).map(String::from)
 }
 
-/// The full advice for an advisor state. Errors (and the mulligan of a deck without a learned model, which uses
-/// the Python AI's rule) return Err, so advisor/advise.py answers with its own code instead.
+/// The search bot's own mulligan for `hand` (the cards it puts back).
+fn roster_mulligan(bot: &str, seed: u64, g: &Game, me: u8, hand: &[Uid]) -> Result<Vec<Uid>, String> {
+    let mut pol = crate::bot::roster::build(bot, seed)?;
+    Ok(pol.mulligan(g, me, hand))
+}
+
+/// The mulligan advice from the search bot's own mulligan (`roster_mulligan`).
+fn bot_mulligan(mut out: Map<String, Value>, g: &Game, me: u8, hand: &[Uid], back: &[Uid], refs: &[Option<Value>],
+                t0: Instant) -> Value {
+    out.insert("mulligan".into(), json!(back.iter().map(|&u| json!({"id": g.c(u).d.id, "name": text::name(g, u),
+        "ref": refs.get(u as usize).cloned().flatten()})).collect::<Vec<_>>()));
+    let txt = if back.is_empty() {
+        "Keep all 7".to_string()
+    } else {
+        format!("Put back {}: {}", back.len(), back.iter().map(|&u| text::name(g, u)).collect::<Vec<_>>().join(", "))
+    };
+    out.insert("best".into(), json!({"kind": "mulligan", "text": txt}));
+    let cards: Vec<Value> = hand.iter().map(|&u| {
+        let d = g.c(u).d;
+        json!({"id": d.id, "name": text::name(g, u), "keep": !back.contains(&u), "ref": refs.get(u as usize).cloned().flatten(),
+               "delta": null, "reason": format!("{}-cost {}{}", d.cost, type_name(d), if d.inkable { "" } else { ", uninkable" })})
+    }).collect();
+    out.insert("mulligan_detail".into(), json!({"cards": cards, "going_first": g.first == me, "source": "search bot"}));
+    let n = hand.len();
+    let first = if g.first == me { "play (no turn-1 draw)" } else { "draw" };
+    out.insert("thinking".into(), json!([
+        {"topic": "Hand", "text": format!("{}/{n} inkable, {} plays at 2 or less, {} at 5+. On the {first}.",
+            hand.iter().filter(|&&u| g.c(u).d.inkable).count(), hand.iter().filter(|&&u| g.c(u).d.cost <= 2).count(),
+            hand.iter().filter(|&&u| g.c(u).d.cost >= 5).count())},
+        {"topic": "How it decides", "text": "No learned model for this deck, so it uses the strong bots' own hand-aware \
+            mulligan (it weighs the curve, inkable cards and what each card does with the rest of the hand)."}]));
+    out.insert("matchup_tips".into(), json!([]));
+    out.insert("ms".into(), json!(t0.elapsed().as_millis() as u64));
+    Value::Object(out)
+}
+
+/// The full advice for an advisor state. Errors return Err, so advisor/advise.py answers with its own code instead.
 pub fn advise(req: &Value) -> Result<Value, String> {
     let t0 = Instant::now();
     let root = root(req);
@@ -265,9 +300,14 @@ pub fn advise(req: &Value) -> Result<Value, String> {
         let lib: Vec<&str> = g.pl(me).deck.iter().map(|&u| g.c(u).d.id).collect();
         // LookaheadPolicy(seed).rng, as Python passes it
         let mut rng = PyRandom::new(seed);
-        let info = my
-            .and_then(|d| mull::explain_bottom(&models, &ids, &lib, g.first == me, d, opp_known, &mut rng))
-            .ok_or("no learned mulligan model for this deck (the Python AI's rule decides)")?;
+        let info = my.and_then(|d| mull::explain_bottom(&models, &ids, &lib, g.first == me, d, opp_known, &mut rng));
+        let Some(info) = info else {
+            // no learned per-deck model (most decks, including any list that isn't one of ours): the search bot's
+            // own mulligan, the hand-aware one the strong bots use (bot/handink.rs, on for every search bot since
+            // 2026-12-11), instead of the Python AI's "send back expensive and uninkable cards" rule
+            let back = roster_mulligan(&bot, seed, g, me, &hand)?;
+            return Ok(bot_mulligan(out, g, me, &hand, &back, refs, t0));
+        };
         let back: Vec<Uid> = info.back.iter().map(|&i| hand[i]).collect();
         out.insert("mulligan".into(), json!(back.iter().map(|&u| json!({"id": g.c(u).d.id, "name": text::name(g, u),
             "ref": refs.get(u as usize).cloned().flatten()})).collect::<Vec<_>>()));

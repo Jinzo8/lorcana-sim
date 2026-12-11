@@ -505,7 +505,11 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
             if t in legal:
                 ranking.append({"score": round(mean * 100, 1), "rollouts": n, **_act_json(rg, legal[t], refs)})
     out["ranking"] = [out["best"]] + [r for r in ranking if r["text"] != best_j["text"]]
-    why = [(r["score"], r["text"]) for r in ranking][:2]
+    # the move shown first, then the best-scored other one (the pick need not be the top score: the AI's own move
+    # stands unless another beats it by the search's margin), as rust/src/overlay/mod.rs
+    shown = [r for r in ranking if r["text"] == best_j["text"]][:1]
+    shown += [r for r in ranking if r["text"] != best_j["text"]][:2 - len(shown)]
+    why = [(r["score"], r["text"]) for r in shown]
     if best[0] == "ink":
         why = [("ink", describe(g, best))] + why
     elif not why:

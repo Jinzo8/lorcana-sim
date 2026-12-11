@@ -5,7 +5,6 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::Instant;
 
-use crate::bot::human::HumanPolicy;
 use crate::bot::roster;
 use crate::bot::search::SearchPolicy;
 use crate::game::{Action, Game};
@@ -16,7 +15,9 @@ use crate::state::{Uid, Zone};
 pub fn searcher(bot: &str, seed: u64) -> Result<SearchPolicy, String> {
     let s = roster::resolve(bot)?;
     let cfg = s.search.clone().ok_or_else(|| format!("{bot} has no search (try zach or mooo+search)"))?;
-    let mut pol = SearchPolicy::wrap(Box::new(HumanPolicy::new(s.cfg.clone(), seed)), cfg, seed);
+    // the bot as the roster builds it, so a turn planner under the search ("+turnplan+search", CODY, MATT) is kept
+    // (before 2026-12-11 the overlay built the bare instincts and silently dropped it)
+    let mut pol = SearchPolicy::wrap(roster::make_bot(&s, seed), cfg, seed);
     // the overlay asks the rollouts whether to ink, not the bot's "enough ink" rule (2026-12-10: 6 ink, 3 cards
     // in hand, the plan never inked)
     pol.cfg.ink_search = true;

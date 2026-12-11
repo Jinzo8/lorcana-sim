@@ -71,7 +71,8 @@ def move_choice(ranking, win=False):
     (s1, a1), (s2, a2) = ranking[0], ranking[1]
     gap = s1 - s2
     if win:
-        close = " Close call: the rollouts can't really separate these." if abs(gap) < 2.0 else ""
+        close = (" The AI's own pick stands unless another move beats it by 3 points in the rollouts." if gap < 0 else
+                 " Close call: the rollouts can't really separate these." if abs(gap) < 2.0 else "")
         return {"topic": "Why this move", "text": pre + f"Win chance in the search's rollouts: {a1} {s1:.0f}% vs {a2} "
                                                         f"{s2:.0f}% ({gap:+.1f} points).{close}"}
     close = (" Close call: the sampled rollouts can't really separate these."
