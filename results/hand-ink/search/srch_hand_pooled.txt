@@ -1,2 +1,4 @@
 A = mooo+search   B = mooo+search+cfg:hand_ink=16,hand_mull=0.05   opponent mooo+search
 all                                B-A  +4.0 ±  2.1  (A  32.8%  B  36.8%, n=600)
+control hero vs aggro              B-A  +4.0 ±  2.1  (A  32.8%  B  36.8%, n=600)
+  circle-of-life-worlds            B-A  +4.0 ±  2.1  (A  32.8%  B  36.8%, n=600)
