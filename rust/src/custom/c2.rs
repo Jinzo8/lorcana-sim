@@ -83,9 +83,7 @@ fn on_the_trail(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         g.move_to(x, Zone::Hand)
     } else {
         g.move_to(x, Zone::Deck)?;
-        let deck = &mut g.plm(p).deck;
-        remove_val(deck, x);
-        deck.insert(0, x);
+        g.on_top(x);
         Ok(())
     }
 }

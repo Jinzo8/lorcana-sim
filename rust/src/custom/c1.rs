@@ -320,6 +320,7 @@ fn calculating(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     sort_by_f(&mut top, |u| -card_value_in_hand(g, u));
     let n = top.len();
     g.plm(p).deck[..n].copy_from_slice(&top);
+    g.plm(p).known_top.clear(); // the order is the owner's secret now
     Ok(())
 }
 
@@ -447,9 +448,7 @@ fn here_to_help(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 fn crowd_favorite(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     if let Some(x) = discard_pick(g, p, |d| d.song, "return_song", true, None) {
         g.move_to(x, Zone::Deck)?;
-        let deck = &mut g.plm(p).deck;
-        remove_val(deck, x);
-        deck.insert(0, x);
+        g.on_top(x);
     }
     Ok(())
 }
@@ -458,6 +457,7 @@ fn crowd_favorite(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 fn cauldron_calls(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     if let Some(x) = discard_pick(g, p, |d| d.ctype == CardType::Character, "play_from_discard", false, None) {
         g.move_to(x, Zone::Deck)?;
+        g.plm(p).forget_place(x);
         remove_val(&mut g.plm(p).deck, x);
         g.cm(x).zone = Zone::Under;
         g.cm(s).under.push(x);

@@ -176,3 +176,224 @@ fn damage_goes_where_resist_does_not_soak_it() {
     g.do_action(&Action::Play(fire)).unwrap();
     assert_eq!((g.c(flash).damage, g.c(thomas).damage), (0, 1), "1 damage into Resist +1 would do nothing");
 }
+
+#[test]
+fn damage_skips_lilos_extra_layers() {
+    use lorcana::bot::roster;
+    const LILO: &str = "11-195"; // Lilo - Bundled Up 1/2, 2 lore: takes no damage the first time each opposing turn
+    const FIRE: &str = "9-P3-8";
+    let mut g = table(&[LILO, FIRE]);
+    g.policies = [Some(roster::build("mooo", 1).unwrap()), Some(roster::build("mooo", 2).unwrap())];
+    put(&mut g, 0, THOMAS, Zone::Play);
+    let lilo = put(&mut g, 1, LILO, Zone::Play);
+    let thomas = put(&mut g, 1, THOMAS, Zone::Play);
+    assert!(ab::shielded(&g, lilo) && !ab::shielded(&g, thomas));
+    let fire = put(&mut g, 0, FIRE, Zone::Hand);
+    ink(&mut g, 0, 3);
+    g.do_action(&Action::Play(fire)).unwrap();
+    assert_eq!((g.c(lilo).damage, g.c(thomas).damage), (0, 1), "the damage would have been prevented on Lilo");
+    assert!(ab::shielded(&g, lilo), "her shield was not used up");
+}
+
+/// A card both players watched go to the bottom (or top) of a deck is still there in every world the search
+/// imagines, and a shuffle of that deck forgets it.
+#[test]
+fn search_remembers_cards_put_on_the_bottom_or_top() {
+    use lorcana::bot::search::determinize;
+    use lorcana::rng::PyRandom;
+    let mut g = table(&[MILO]);
+    let tucked = put(&mut g, 1, MILO, Zone::Play);
+    let second = put(&mut g, 1, THOMAS, Zone::Play);
+    // Hades / Above the Crowd: from play to the bottom of its owner's deck
+    for u in [tucked, second] {
+        g.move_to(u, Zone::Deck).unwrap();
+        g.put_bottom(1, &[u]);
+    }
+    assert_eq!(g.pl(1).known_bottom, vec![tucked, second]);
+    let topped = put(&mut g, 1, MILO, Zone::Play);
+    g.move_to(topped, Zone::Deck).unwrap();
+    g.on_top(topped);
+    assert_eq!(g.pl(1).known_top, vec![topped]);
+    assert_eq!(g.pl(1).known_bottom, vec![tucked, second]);
+    g.draw(1, 7).unwrap();
+    assert!(g.pl(1).known_top.is_empty(), "the top card was drawn");
+    let mut in_hand = 0;
+    for seed in 0..200 {
+        let mut h = g.clone_with([Box::new(First), Box::new(First)]);
+        determinize(&mut h, 0, &mut PyRandom::new(seed));
+        let pl = h.pl(1);
+        assert_eq!(pl.hand.len(), 7);
+        assert_eq!(pl.deck.len(), g.pl(1).deck.len());
+        assert_eq!(&pl.deck[pl.deck.len() - 2..], &[tucked, second], "seed {seed}");
+        assert!(pl.deck.iter().all(|&u| h.c(u).zone == Zone::Deck) && pl.hand.iter().all(|&u| h.c(u).zone == Zone::Hand));
+        in_hand += pl.hand.contains(&topped) as usize;
+    }
+    assert!(in_hand > 0 && in_hand < 200, "a drawn card is hidden again: {in_hand}");
+    // a facedown card put under them (the rest of a look at the top) moves them up one place
+    let facedown = g.pl(1).deck[0];
+    g.put_bottom(1, &[facedown]);
+    assert_eq!(g.pl(1).known_bottom, vec![tucked, second, lorcana::state::HIDDEN]);
+    for seed in 0..50 {
+        let mut h = g.clone_with([Box::new(First), Box::new(First)]);
+        determinize(&mut h, 0, &mut PyRandom::new(seed));
+        let d = &h.pl(1).deck;
+        assert_eq!(&d[d.len() - 3..d.len() - 1], &[tucked, second], "seed {seed}");
+    }
+    // drawing a tucked card (or shuffling) ends the knowledge
+    g.move_to(second, Zone::Hand).unwrap();
+    assert_eq!(g.pl(1).known_bottom, vec![tucked, lorcana::state::HIDDEN]);
+    g.move_to(tucked, Zone::Hand).unwrap();
+    assert!(g.pl(1).known_bottom.is_empty());
+}
+
+/// Places where the engine or a bot reads card text instead of simulating. Each list is the full set of cards the
+/// match touches today, checked against the printed cards: a new card that lands in one of them fails here and
+/// gets read by a person.
+#[test]
+fn text_matches_are_pinned() {
+    use lorcana::cards::db;
+    use lorcana::generic::{abil, sees_own_banish};
+    let mut got: Vec<(&str, bool)> = vec![];
+    for d in db().py_order.iter() {
+        if let Some(a) = abil(d.idx) {
+            for ab in a.trig("your_banished") {
+                got.push((d.id, sees_own_banish(ab)));
+            }
+        }
+    }
+    got.sort();
+    let mut want = vec![
+        ("10-116", true),  // David Xanatos: "whenever one of your characters is banished"
+        ("11-158", true),  // Belle - Snowfield Strategist: "one of your characters" (she inks herself too)
+        ("12-119", false), // Babyhead: "your other characters"
+        ("3-78", false),   // Lyle Tiberius Rourke: other
+        ("5-100", true),   // Emerald Chromicon (an item)
+        ("7-12", false),   // Wendy Darling: other
+        ("7-27", false),   // Wreck-It Ralph: other
+        ("8-194", false),  // Vinnie: other
+        ("8-22", true),    // Tramp: "one of your characters"
+    ];
+    want.sort();
+    assert_eq!(got, want, "a 'your character is banished' ability was added or changed: read its printed text");
+
+    use lorcana::bot::plan::digs_text;
+    let text = |id: &str| by_id(id).unwrap().text;
+    assert!(!digs_text(text("10-173")), "Goliath - Clan Leader: only 'they draw'");
+    assert!(!digs_text(text("10-167")), "Ink Amplifier: triggers on an opponent's draw");
+    assert!(digs_text(text("13-20")), "Jasmine: each player draws a card");
+    assert!(digs_text(text("12-2")), "Monterey Jack: top card into your hand");
+}
+
+#[test]
+fn thunderbolt_gives_deities_challenger() {
+    const BOLT: &str = "10-197"; // He Hurled His Thunderbolt: 4 damage; your Deity characters gain Challenger +2
+    const HERMES: &str = "10-112"; // a Deity
+    let mut g = table(&[BOLT, HERMES, MILO]);
+    put(&mut g, 0, MILO, Zone::Play); // 5 willpower: takes the 4 damage (the test policy picks the first option)
+    let hermes = put(&mut g, 0, HERMES, Zone::Play);
+    let mine = put(&mut g, 0, THOMAS, Zone::Play);
+    let theirs = put(&mut g, 1, HERMES, Zone::Play);
+    let target = put(&mut g, 1, THOMAS, Zone::Play);
+    g.cm(target).exerted = true;
+    let before = ab::challenge_damage(&g, hermes, true);
+    let bolt = put(&mut g, 0, BOLT, Zone::Hand);
+    ink(&mut g, 0, 4);
+    g.do_action(&Action::Play(bolt)).unwrap();
+    assert_eq!(ab::challenge_damage(&g, hermes, true), before + 2);
+    assert_eq!(g.c(mine).tmp.get("challenger"), 0, "not a Deity");
+    assert_eq!(g.c(theirs).tmp.get("challenger"), 0, "not mine");
+}
+
+/// `First`, but answers the sim's fixed-rule choices its own way: `no` kinds get the opposite yes/no, and a
+/// `prefer` gets an option other than the default.
+struct Contrary;
+impl Policy for Contrary {
+    fn mulligan(&mut self, _g: &Game, _p: u8, _hand: &[Uid]) -> Vec<Uid> {
+        vec![]
+    }
+    fn choose_action(&mut self, _g: &Game, _p: u8, _actions: &[Action]) -> usize {
+        0
+    }
+    fn choose(&mut self, _g: &Game, _p: u8, _kind: &'static str, options: &[Choice], _info: &AskInfo) -> Option<usize> {
+        (!options.is_empty()).then_some(0)
+    }
+    fn decide(&mut self, _g: &Game, _p: u8, _kind: &'static str, default: bool, _uid: Option<Uid>) -> bool {
+        !default
+    }
+    fn prefer(&mut self, _g: &Game, _p: u8, _kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        *options.iter().find(|&&u| u != default).unwrap_or(&default)
+    }
+}
+
+/// Choices the sim used to make by a fixed rule now pass through the policy (Policy::decide / Policy::prefer):
+/// the default answer is the old rule, and a policy may answer differently.
+#[test]
+fn fixed_rule_choices_reach_the_policy() {
+    const BELLE: &str = "11-158"; // Snowfield Strategist: may ink a banished character of yours
+    const PALS: &str = "13-59"; // Aladdin & Genie: SLEIGHT OF HAND
+    const LUISA: &str = "12-60"; // Confident Climber: I CAN TAKE IT
+    for contrary in [false, true] {
+        let mut g = table(&[BELLE, PALS, LUISA, MILO]);
+        if contrary {
+            g.policies[0] = Some(Box::new(Contrary));
+        }
+        // Belle: inks the banished character by default, may leave it
+        put(&mut g, 0, BELLE, Zone::Play);
+        let thomas = put(&mut g, 0, THOMAS, Zone::Play);
+        g.banish(thomas).unwrap();
+        assert_eq!(g.c(thomas).zone, if contrary { Zone::Discard } else { Zone::Inkwell });
+
+        // Sleight of Hand: by default keeps cheap cards (no draw); told to bottom them, draws that many plus 1
+        let pals = put(&mut g, 0, PALS, Zone::Hand);
+        put(&mut g, 0, THOMAS, Zone::Hand);
+        put(&mut g, 0, THOMAS, Zone::Hand);
+        ink(&mut g, 0, 6);
+        g.do_action(&Action::Play(pals)).unwrap();
+        assert_eq!(g.pl(0).hand.len(), if contrary { 3 } else { 2 });
+
+        // Luisa: takes 1 damage from her most valuable damaged ally by default, or from the one the policy names
+        let luisa = put(&mut g, 0, LUISA, Zone::Play);
+        let a = put(&mut g, 0, THOMAS, Zone::Play);
+        let b = put(&mut g, 0, MILO, Zone::Play);
+        g.cm(a).damage = 1;
+        g.cm(b).damage = 1;
+        let act = g
+            .legal_actions()
+            .into_iter()
+            .find(|x| matches!(x, Action::Ability(u, ..) | Action::GenAbility(u, ..) if *u == luisa))
+            .expect("I CAN TAKE IT is on offer");
+        g.do_action(&act).unwrap();
+        assert_eq!(g.c(luisa).damage, 1);
+        let from_default = if g.c(a).damage == 0 { a } else { b };
+        if !contrary {
+            assert_eq!(from_default, b, "Milo is worth more than Thomas");
+        } else {
+            assert_eq!(from_default, a, "the policy picked the other one");
+        }
+    }
+}
+
+/// Wasabi's TWIN BLADES says "another chosen character", with no "may": when the opponent has no other character
+/// to choose, one of ours takes the damage.
+#[test]
+fn twin_blades_must_hit_someone() {
+    const WASABI: &str = "14-125"; // Called into Battle 4/5
+    let mut g = table(&[WASABI]);
+    let wasabi = put(&mut g, 0, WASABI, Zone::Play);
+    let mine = put(&mut g, 0, THOMAS, Zone::Play);
+    let theirs = put(&mut g, 1, THOMAS, Zone::Play);
+    g.cm(theirs).exerted = true;
+    let n = ab::strength(&g, wasabi, true);
+    g.do_action(&Action::Challenge(wasabi, theirs)).unwrap();
+    assert_eq!(g.c(theirs).zone, Zone::Discard);
+    assert_eq!(g.c(wasabi).damage, n, "Wasabi survives it (5 willpower), Thomas (4) would not");
+    assert_eq!(g.c(mine).damage, 0);
+    // with a second opposing character it goes there, as before
+    let mut g = table(&[WASABI]);
+    let wasabi = put(&mut g, 0, WASABI, Zone::Play);
+    let theirs = put(&mut g, 1, THOMAS, Zone::Play);
+    let other = put(&mut g, 1, THOMAS, Zone::Play);
+    g.cm(theirs).exerted = true;
+    g.do_action(&Action::Challenge(wasabi, theirs)).unwrap();
+    assert_eq!((g.c(wasabi).damage, g.c(other).zone), (0, Zone::Discard));
+}

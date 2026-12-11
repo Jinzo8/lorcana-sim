@@ -167,6 +167,9 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
 
 ## Parity checks (run from the repo root after `cargo build --release`)
 
+`rust/parity/ci.sh` runs the rules fuzzer, the engine check on nine deck pairs and the bot check on five in about
+two minutes; CI runs it on every pull request (`.github/workflows/tests.yml`, job `engine`).
+
 | Check | Command | Compares |
 |---|---|---|
 | Engine + cards | `python rust/parity/check.py --games 200 --deck-a <deck> --deck-b <deck>` (any named deck, or a `pools.py` spec) | full state at every decision, legal actions in order, every ability choice, result |

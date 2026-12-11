@@ -487,10 +487,12 @@ impl Greedy {
                     let kills: Vec<Uid> = theirs
                         .iter()
                         .copied()
-                        .filter(|&u| amt - ab::resist(g, u) >= ab::willpower(g, u) - g.c(u).damage)
+                        .filter(|&u| !ab::shielded(g, u) && amt - ab::resist(g, u) >= ab::willpower(g, u) - g.c(u).damage)
                         .collect();
-                    // no kill: at least hit something the damage lands on (Resist can soak all of it)
-                    let hurt: Vec<Uid> = theirs.iter().copied().filter(|&u| amt > ab::resist(g, u)).collect();
+                    // no kill: at least hit something the damage lands on (Resist can soak all of it, and
+                    // Lilo - Bundled Up ignores the first damage each opposing turn)
+                    let hurt: Vec<Uid> =
+                        theirs.iter().copied().filter(|&u| !ab::shielded(g, u) && amt > ab::resist(g, u)).collect();
                     let pool = if !kills.is_empty() {
                         kills
                     } else if !hurt.is_empty() {

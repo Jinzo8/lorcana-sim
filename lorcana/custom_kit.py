@@ -131,6 +131,10 @@ def decide(g, p, kind, opts, default, may=False, **info):
         return opts[0]
     if default is None and not may:
         default = opts[0]
+    pref = getattr(g.policies[p], "prefer", None)
+    if pref is not None and not may:   # a policy with Game.prefer's hook answers it directly
+        x = pref(g, p, kind, opts, default)
+        return x if x in opts else default
     x = g.ask(p, kind, opts, may=may, default=default, **info)
     if x is None and not may:
         x = default
@@ -139,6 +143,9 @@ def decide(g, p, kind, opts, default, may=False, **info):
 
 def decide_yes(g, p, kind, default, **info):
     """A yes/no a hand-written card used to answer by a fixed rule (see decide)."""
+    dec = getattr(g.policies[p], "decide", None)
+    if dec is not None:   # a policy with Game.decide's hook (e.g. the human-game check) answers it directly
+        return bool(dec(g, p, kind, bool(default), info))
     return bool(g.ask(p, kind, [True, False], may=False, default=bool(default), **info))
 
 

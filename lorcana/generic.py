@@ -998,6 +998,12 @@ def on_banished(g, uid, in_challenge, by=None):
                         trigger(g, u, ab, {"prev": [uid]})
 
 
+def sees_own_banish(ab):
+    """Does this "whenever one of your characters is banished" ability also trigger for its own card? Yes unless
+    it says "your other characters". tests/test_engine_audit.py lists every such card with its answer."""
+    return " other " not in f" {ab.text.lower()} "
+
+
 @_bagged
 def your_banished(g, uid):
     """Character uid was just banished: run its owner's "whenever one of your characters is banished" abilities.
@@ -1020,7 +1026,7 @@ def your_banished(g, uid):
         a2 = abil(x.def_id)
         if a2 is not None:
             for ab in a2.by_trigger.get("your_banished", ()):
-                if " other " not in f" {ab.text.lower()} ":
+                if sees_own_banish(ab):
                     trigger(g, u, ab, {"prev": [uid]})
 
 
