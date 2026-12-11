@@ -21,6 +21,9 @@ ap.add_argument('--bot',default='mooo+search')
 ap.add_argument('--out',required=True)
 ap.add_argument('--threads',type=int,default=4)
 ap.add_argument('--timeout',type=int,default=40)
+ap.add_argument('--free-plays',action='store_true',
+    help='also put in the hand the characters that entered play that turn without a logged play (played for free '
+         'by an effect such as Retro Evolution Device), read from the next turn\'s first position')
 A=ap.parse_args(); BOT=A.bot; OUT=A.out
 ADVISE=os.environ.get('ADVISE','/tmp/tgt/release/advise')
 spec={json.loads(l)['game_id'] for l in open(A.games) if json.loads(l)['pov']=='spectate'}
@@ -51,6 +54,14 @@ for (gid,turn,seat),ds in groups:
     st=copy.deepcopy(ds[0]['state'])
     if st.get('active')!=seat: continue
     hand=[a['cards'][0] for a in acts if a['kind'] in ('play','shift','ink','sing') and a['cards']]
+    free=[]
+    nxt=groups_by.get((gid,turn+1,1-seat))
+    if A.free_plays and nxt:
+        before={c.get('ref') for c in st['players'][seat]['play']}
+        logged={r for a in acts for r in (a.get('refs') or [])[:1]}
+        free=[c['id'] for c in nxt[0]['state']['players'][seat]['play']
+              if c.get('ref') and c['ref'] not in before and c['ref'] not in logged]
+        hand+=free
     st['me']=seat
     st['players'][seat]['hand']=[{'id':c} for c in hand]
     st['players'][seat].pop('hand_count',None)
