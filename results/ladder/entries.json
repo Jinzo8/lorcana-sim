@@ -17,6 +17,12 @@
     "added": "2026-12-11",
     "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
   },
+  "cody-4": {
+    "bot": "cody",
+    "commit": "d03a37d",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
+  },
   "cody-deep": {
     "bot": "cody",
     "commit": "local merge",
