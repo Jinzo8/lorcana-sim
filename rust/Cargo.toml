@@ -11,6 +11,7 @@ flate2 = "1"
 sha2 = "0.10"
 md-5 = "0.10"
 mimalloc = { version = "0.1", default-features = false }
+smallvec = { version = "1", features = ["union"] }
 
 [profile.release]
 opt-level = 3
