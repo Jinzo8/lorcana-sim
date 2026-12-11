@@ -121,6 +121,9 @@ pub struct SearchConfig {
     pub plan_w: f64,
     /// the goal chosen must beat "none" by at least this much chance to win
     pub plan_margin: f64,
+    /// a fixed focus instead of a chosen goal: follow the first goal in `plan` every turn, without the goal
+    /// rollouts (e.g. `plan=stabilize,plan_force=true`: always try to stop the opponent's lore). Off by default.
+    pub plan_force: bool,
     /// the lore race layer (bot/race.rs): look for a winning line with any moves at the root before the hard
     /// rules, and score a leaf as won / lost when the player about to move quests to 20 with the board alone
     pub race: bool,
@@ -201,6 +204,7 @@ impl Default for SearchConfig {
             plan_sims: 16,
             plan_w: 1.5,
             plan_margin: 0.0,
+            plan_force: false,
             race: false,
             algo: "flat".into(),
             iters: 100,
@@ -702,6 +706,9 @@ impl SearchPolicy {
         }
         if goals.len() == 1 || self.cfg.plan_sims == 0 {
             return Goal::None;
+        }
+        if self.cfg.plan_force {
+            return goals[1];
         }
         self.n += 1;
         let dseed = mix(self.seed ^ mix(self.n ^ ((g.turn as u64) << 32) ^ 0x9A4E_0000));

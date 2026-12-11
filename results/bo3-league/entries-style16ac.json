@@ -1,0 +1,18 @@
+[
+ {"name": "ZACH", "bot": "zach+search:plan=stabilize,plan_force=true", "deck": "circle-of-life-worlds"},
+ {"name": "STARSCREEN", "bot": "starscreen+search:plan=stabilize,plan_force=true", "deck": "circle-of-life-worlds"},
+ {"name": "KRISTON", "bot": "kriston+search:plan=stabilize,plan_force=true", "deck": "circle-of-life-worlds"},
+ {"name": "MOOO", "bot": "mooo+search", "deck": "amber-steel-worlds"},
+ {"name": "MATT", "bot": "matt", "deck": "amber-steel-worlds"},
+ {"name": "CODY", "bot": "cody", "deck": "amber-steel-worlds"},
+ {"name": "MOOO-QUESTCAND", "bot": "mooo+search:quest_cand=true,plan=stabilize,plan_force=true", "deck": "circle-of-life-worlds"},
+ {"name": "ZACH-RACE", "bot": "zach+search:race=true", "deck": "amber-steel-worlds"},
+ {"name": "ZACH-MCTS", "bot": "zach+search:algo=mcts,iters=100,plan=stabilize,plan_force=true", "deck": "circle-of-life-worlds"},
+ {"name": "STARSCREEN-LEAFTIE", "bot": "starscreen+search:leaf_tie=0.01,plan=stabilize,plan_force=true", "deck": "circle-of-life-worlds"},
+ {"name": "KRISTON-LEAFFUND", "bot": "kriston+search:leaf_fund=0.15,plan=stabilize,plan_force=true", "deck": "circle-of-life-worlds"},
+ {"name": "MOOO-PLAN", "bot": "mooo+search:plan=race/stabilize/develop", "deck": "amber-steel-worlds"},
+ {"name": "MATT-COMBOPLAN", "bot": "matt+search:plan=race/stabilize/develop/assemble/combo", "deck": "amber-steel-worlds"},
+ {"name": "CODY-LINES", "bot": "cody+search:lines=true", "deck": "amber-steel-worlds"},
+ {"name": "KRISTON-LEAFDEEP", "bot": "kriston+search:leaf_deep=0.05,plan=stabilize,plan_force=true", "deck": "circle-of-life-worlds"},
+ {"name": "CODY-INKREACH", "bot": "cody+cfg:ink_reach=true", "deck": "amber-steel-worlds"}
+]

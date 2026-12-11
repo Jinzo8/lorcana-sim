@@ -1,0 +1,58 @@
+ZACH        zach+search:plan=stabilize,plan_force=true circle-of-life-worlds    value 0 policy true
+STARSCREEN  starscreen+search:plan=stabilize,plan_force=true circle-of-life-worlds    value 0 policy true
+KRISTON     kriston+search:plan=stabilize,plan_force=true circle-of-life-worlds    value 0 policy true
+MOOO        mooo+search                  amber-steel-worlds       value 0 policy true
+MATT        matt                         amber-steel-worlds       value 0 policy true
+CODY        cody                         amber-steel-worlds       value 0 policy true
+MOOO-QUESTCAND mooo+search:quest_cand=true,plan=stabilize,plan_force=true circle-of-life-worlds    value 0 policy true
+ZACH-RACE   zach+search:race=true        amber-steel-worlds       value 0 policy true
+ZACH-MCTS   zach+search:algo=mcts,iters=100,plan=stabilize,plan_force=true circle-of-life-worlds    value 0 policy true
+STARSCREEN-LEAFTIE starscreen+search:leaf_tie=0.01,plan=stabilize,plan_force=true circle-of-life-worlds    value 0 policy true
+KRISTON-LEAFFUND kriston+search:leaf_fund=0.15,plan=stabilize,plan_force=true circle-of-life-worlds    value 0 policy true
+MOOO-PLAN   mooo+search:plan=race/stabilize/develop amber-steel-worlds       value 0 policy true
+MATT-COMBOPLAN matt+search:plan=race/stabilize/develop/assemble/combo amber-steel-worlds       value 0 policy true
+CODY-LINES  cody+search:lines=true       amber-steel-worlds       value 0 policy true
+KRISTON-LEAFDEEP kriston+search:leaf_deep=0.05,plan=stabilize,plan_force=true circle-of-life-worlds    value 0 policy true
+CODY-INKREACH cody+cfg:ink_reach=true      amber-steel-worlds       value 0 policy true
+seeds: 1 ZACH, 2 STARSCREEN, 3 KRISTON, 4 MOOO, 5 MATT, 6 CODY, 7 MOOO-QUESTCAND, 8 ZACH-RACE, 9 ZACH-MCTS, 10 STARSCREEN-LEAFTIE, 11 KRISTON-LEAFFUND, 12 MOOO-PLAN, 13 MATT-COMBOPLAN, 14 CODY-LINES, 15 KRISTON-LEAFDEEP, 16 CODY-INKREACH
+[20s] W1 2v15: (2) STARSCREEN 2-0 KRISTON-LEAFDEEP (15) -> STARSCREEN   games: STARSCREEN (STARSCREEN first, 19 turns); STARSCREEN (KRISTON-LEAFDEEP first, 16 turns)
+[29s] W1 7v10: (7) MOOO-QUESTCAND 2-1 STARSCREEN-LEAFTIE (10) -> MOOO-QUESTCAND   games: MOOO-QUESTCAND (STARSCREEN-LEAFTIE first, 24 turns); STARSCREEN-LEAFTIE (STARSCREEN-LEAFTIE first, 21 turns); MOOO-QUESTCAND (MOOO-QUESTCAND first, 29 turns)
+[31s] W1 1v16: (1) ZACH 1-2 CODY-INKREACH (16) -> CODY-INKREACH   games: CODY-INKREACH (CODY-INKREACH first, 11 turns); ZACH (ZACH first, 17 turns); CODY-INKREACH (CODY-INKREACH first, 11 turns)
+[65s] W1 8v9: (8) ZACH-RACE 1-2 ZACH-MCTS (9) -> ZACH-MCTS   games: ZACH-MCTS (ZACH-MCTS first, 19 turns); ZACH-RACE (ZACH-RACE first, 11 turns); ZACH-MCTS (ZACH-MCTS first, 17 turns)
+[70s] W1 4v13: (4) MOOO 2-0 MATT-COMBOPLAN (13) -> MOOO   games: MOOO (MOOO first, 11 turns); MOOO (MATT-COMBOPLAN first, 12 turns)
+[72s] W1 3v14: (3) KRISTON 1-2 CODY-LINES (14) -> CODY-LINES   games: CODY-LINES (CODY-LINES first, 9 turns); KRISTON (KRISTON first, 21 turns); CODY-LINES (CODY-LINES first, 11 turns)
+[73s] W1 6v11: (6) CODY 2-0 KRISTON-LEAFFUND (11) -> CODY   games: CODY (CODY first, 15 turns); CODY (KRISTON-LEAFFUND first, 16 turns)
+[101s] W1 5v12: (5) MATT 1-2 MOOO-PLAN (12) -> MOOO-PLAN   games: MOOO-PLAN (MATT first, 10 turns); MATT (MATT first, 11 turns); MOOO-PLAN (MOOO-PLAN first, 11 turns)
+[109s] L1 c: (10) STARSCREEN-LEAFTIE 2-1 KRISTON-LEAFDEEP (15) -> STARSCREEN-LEAFTIE   games: STARSCREEN-LEAFTIE (KRISTON-LEAFDEEP first, 20 turns); KRISTON-LEAFDEEP (KRISTON-LEAFDEEP first, 21 turns); STARSCREEN-LEAFTIE (STARSCREEN-LEAFTIE first, 15 turns)
+[112s] L1 a: (1) ZACH 0-2 ZACH-RACE (8) -> ZACH-RACE   games: ZACH-RACE (ZACH first, 16 turns); ZACH-RACE (ZACH first, 12 turns)
+[113s] W2 c: (2) STARSCREEN 2-0 MOOO-QUESTCAND (7) -> STARSCREEN   games: STARSCREEN (STARSCREEN first, 25 turns); STARSCREEN (MOOO-QUESTCAND first, 22 turns)
+[117s] L1 d: (3) KRISTON 2-1 KRISTON-LEAFFUND (11) -> KRISTON   games: KRISTON-LEAFFUND (KRISTON-LEAFFUND first, 19 turns); KRISTON (KRISTON first, 25 turns); KRISTON (KRISTON-LEAFFUND first, 26 turns)
+[179s] W2 d: (6) CODY 2-0 CODY-LINES (14) -> CODY   games: CODY (CODY-LINES first, 16 turns); CODY (CODY-LINES first, 14 turns)
+[206s] W2 b: (4) MOOO 1-2 MOOO-PLAN (12) -> MOOO-PLAN   games: MOOO (MOOO first, 11 turns); MOOO-PLAN (MOOO-PLAN first, 9 turns); MOOO-PLAN (MOOO first, 12 turns)
+[221s] W2 a: (9) ZACH-MCTS 2-0 CODY-INKREACH (16) -> ZACH-MCTS   games: ZACH-MCTS (ZACH-MCTS first, 17 turns); ZACH-MCTS (CODY-INKREACH first, 18 turns)
+[272s] L1 b: (5) MATT 2-1 MATT-COMBOPLAN (13) -> MATT   games: MATT (MATT first, 11 turns); MATT-COMBOPLAN (MATT-COMBOPLAN first, 9 turns); MATT (MATT first, 13 turns)
+[283s] W semi 2: (2) STARSCREEN 0-2 CODY (6) -> CODY   games: CODY (CODY first, 15 turns); CODY (STARSCREEN first, 12 turns)
+[288s] W semi 1: (9) ZACH-MCTS 0-2 MOOO-PLAN (12) -> MOOO-PLAN   games: MOOO-PLAN (ZACH-MCTS first, 12 turns); MOOO-PLAN (ZACH-MCTS first, 14 turns)
+[293s] L2 d: (3) KRISTON 1-2 CODY-INKREACH (16) -> CODY-INKREACH   games: CODY-INKREACH (KRISTON first, 14 turns); KRISTON (KRISTON first, 21 turns); CODY-INKREACH (CODY-INKREACH first, 11 turns)
+[315s] L2 b: (5) MATT 2-1 MOOO-QUESTCAND (7) -> MATT   games: MOOO-QUESTCAND (MOOO-QUESTCAND first, 19 turns); MATT (MATT first, 15 turns); MATT (MOOO-QUESTCAND first, 10 turns)
+[322s] L2 c: (4) MOOO 2-1 STARSCREEN-LEAFTIE (10) -> MOOO   games: STARSCREEN-LEAFTIE (STARSCREEN-LEAFTIE first, 21 turns); MOOO (MOOO first, 17 turns); MOOO (STARSCREEN-LEAFTIE first, 12 turns)
+[338s] L2 a: (8) ZACH-RACE 2-1 CODY-LINES (14) -> ZACH-RACE   games: ZACH-RACE (CODY-LINES first, 10 turns); CODY-LINES (CODY-LINES first, 11 turns); ZACH-RACE (ZACH-RACE first, 11 turns)
+[411s] L3 b: (4) MOOO 1-2 CODY-INKREACH (16) -> CODY-INKREACH   games: MOOO (MOOO first, 13 turns); CODY-INKREACH (CODY-INKREACH first, 9 turns); CODY-INKREACH (MOOO first, 14 turns)
+[448s] W final: (6) CODY 2-1 MOOO-PLAN (12) -> CODY   games: CODY (CODY first, 9 turns); MOOO-PLAN (MOOO-PLAN first, 13 turns); CODY (CODY first, 11 turns)
+[449s] L3 a: (5) MATT 2-1 ZACH-RACE (8) -> MATT   games: MATT (ZACH-RACE first, 12 turns); ZACH-RACE (ZACH-RACE first, 11 turns); MATT (MATT first, 13 turns)
+[463s] L4 b: (9) ZACH-MCTS 1-2 CODY-INKREACH (16) -> CODY-INKREACH   games: ZACH-MCTS (ZACH-MCTS first, 21 turns); CODY-INKREACH (CODY-INKREACH first, 9 turns); CODY-INKREACH (ZACH-MCTS first, 16 turns)
+[492s] L4 a: (2) STARSCREEN 1-2 MATT (5) -> MATT   games: MATT (MATT first, 15 turns); STARSCREEN (STARSCREEN first, 15 turns); MATT (MATT first, 19 turns)
+[530s] L5: (5) MATT 2-1 CODY-INKREACH (16) -> MATT   games: CODY-INKREACH (MATT first, 12 turns); MATT (MATT first, 13 turns); MATT (CODY-INKREACH first, 14 turns)
+[571s] L final: (5) MATT 1-2 MOOO-PLAN (12) -> MOOO-PLAN   games: MATT (MATT first, 13 turns); MOOO-PLAN (MOOO-PLAN first, 11 turns); MOOO-PLAN (MATT first, 18 turns)
+[581s] Grand final: (6) CODY 2-0 MOOO-PLAN (12) -> CODY   games: CODY (MOOO-PLAN first, 12 turns); CODY (MOOO-PLAN first, 14 turns)
+
+30 matches in 580.6s
+
+1     CODY
+2     MOOO-PLAN
+3     MATT
+4     CODY-INKREACH
+5-6   STARSCREEN, ZACH-MCTS
+7-8   ZACH-RACE, MOOO
+9-12  CODY-LINES, MOOO-QUESTCAND, STARSCREEN-LEAFTIE, KRISTON
+13-16 ZACH, MATT-COMBOPLAN, KRISTON-LEAFDEEP, KRISTON-LEAFFUND
