@@ -26,6 +26,7 @@ pub mod val;
 pub mod value;
 pub mod learn;
 pub mod guess;
+pub mod overlay;
 
 pub use game::{Action, Game};
 pub use state::{GameOver, Res, Uid};
