@@ -1,0 +1,44 @@
+{
+ "merida-ink-inc-5k": {
+  "archetype": "Amber/Amethyst Merida",
+  "source": "RobertB, Ink Inc Open: Hyperia City 5K (88 players), 8th, 2026-11-14",
+  "url": "https://inkdecks.com/lorcana-metagame/deck-remember-meeeeeeen-532616",
+  "ids": "ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3"
+ },
+ "shere-khan-top-deck-keep": {
+  "archetype": "Amethyst/Steel Shere Khan",
+  "source": "Treky, Top Deck Keep Scaling Case Event (31 players), 5th, 2026-10-24",
+  "url": "https://inkdecks.com/lorcana-metagame/deck-fly-my-pretty-527296",
+  "ids": "ids:12-62*4,13-39*4,12-196*4,14-40*3,14-182*3,11-187*3,10-60*3,14-56*3,14-47*4,14-180*2,10-40*2,9-45*4,14-195*4,12-60*3,10-59*2,10-55*4,13-63*3,2-201*4,13-70*1"
+ },
+ "steelsong-barcelona": {
+  "archetype": "Amber/Steel Steelsong",
+  "source": "Manuel Beltran, CCQ Barcelona (170 players), 19th, 2026-12-05",
+  "url": "https://inkdecks.com/lorcana-metagame/deck-steelsongv8-534742",
+  "ids": "ids:14-21*4,11-25*4,14-4*2,4-25*4,11-187*3,14-19*4,13-16*4,14-180*1,11-191*3,10-17*4,11-11*3,11-7*4,10-28*2,11-29*4,2-201*4,12-29*2,2-31*2,10-197*4,9-199*1,4-28*1"
+ },
+ "amber-emerald-songs-barcelona": {
+  "archetype": "Amber/Emerald Songs",
+  "source": "Jean-Francois Celentano, CCQ Barcelona (170 players), 26th, 2026-12-05",
+  "url": "https://inkdecks.com/lorcana-metagame/deck-bismillah-c-est-les-tenebres-534479",
+  "ids": "ids:9-6*2,9-78*4,14-21*4,11-25*4,4-25*4,14-19*4,14-89*4,13-16*4,10-17*2,11-11*4,12-86*4,9-77*2,11-94*4,11-29*4,10-97*4,9-99*3,13-101*3"
+ },
+ "princesses-barcelona": {
+  "archetype": "Amber/Sapphire Princesses",
+  "source": "Simbala, CCQ Barcelona (170 players), 108th, 2026-12-05",
+  "url": "https://inkdecks.com/lorcana-metagame/deck-las-guapas-535406",
+  "ids": "ids:9-6*4,14-23*4,14-138*2,12-11*4,11-158*3,10-155*4,11-155*2,10-147*3,13-156*3,14-18*2,14-157*4,9-151*4,9-24*3,14-155*3,9-163*3,11-32*2,10-207*2,10-165*2,11-28*4,12-170*2"
+ },
+ "amber-ruby-actions-glasgow": {
+  "archetype": "Amber/Ruby Actions",
+  "source": "WSTD OOTG, CCQ Glasgow (74 players), 29th, 2026-12-05",
+  "url": "https://inkdecks.com/lorcana-metagame/deck-amber-ruby-535345",
+  "ids": "ids:14-117*3,12-123*2,12-117*2,11-111*2,12-113*1,13-24*2,11-122*4,12-125*1,14-132*4,14-133*4,13-34*3,12-133*4,12-129*4,14-128*2,12-130*3,10-207*3,13-135*4,11-28*4,10-27*2,14-29*2,9-26*4"
+ },
+ "mickey-minnie-glasgow": {
+  "archetype": "Emerald/Sapphire Mickey & Minnie",
+  "source": "RocketPanda, CCQ Glasgow (74 players), 19th, 2026-12-05",
+  "url": "https://inkdecks.com/lorcana-metagame/deck-emerald-sapphire-535384",
+  "ids": "ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2"
+ }
+}
