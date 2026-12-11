@@ -24,7 +24,7 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
-use lorcana::learn::data::{Data, F_PARTIAL, F_S14};
+use lorcana::learn::data::{Data, F_LIVE, F_PARTIAL, F_S14};
 use lorcana::learn::policy::{EncMove, PolicyNet, N_CTX, N_KINDS, N_ZONES};
 use lorcana::learn::train::{backward, forward, init, set_xent, Adam, Cache, Dims, Lcg};
 use lorcana::bot::nets::{KINDS, N_PHI};
@@ -210,6 +210,8 @@ fn main() {
     let wd: f32 = arg(&args, "--wd").map_or(1e-4, |s| s.parse().unwrap());
     let min_count: u64 = arg(&args, "--min-count").map_or(3, |s| s.parse().unwrap());
     let partial_w: f32 = arg(&args, "--partial-weight").map_or(1.0, |s| s.parse().unwrap());
+    // --live-weight x: loss weight of the overlay's live-log positions (F_LIVE), on top of --partial-weight
+    let live_w: f32 = arg(&args, "--live-weight").map_or(1.0, |s| s.parse().unwrap());
     let no_gain = args.iter().any(|a| a == "--no-gain");
     let no_ctx = args.iter().any(|a| a == "--no-ctx");
     let seed: u64 = arg(&args, "--seed").map_or(1, |s| s.parse().unwrap());
@@ -246,6 +248,8 @@ fn main() {
     let test_full: Vec<usize> = (0..data.pos.len()).filter(|&i| (data.pos[i].split == 2 || eval_all) && !is_partial(i)).collect();
     let test_s14: Vec<usize> = test_full.iter().copied().filter(|&i| data.pos[i].flags & F_S14 != 0).collect();
     let test_part: Vec<usize> = (0..data.pos.len()).filter(|&i| data.pos[i].split == 2 && is_partial(i)).collect();
+    // the overlay's live logs (bin/policy_data --decisions): every held-out position, rebuilt hand or not
+    let test_live: Vec<usize> = (0..data.pos.len()).filter(|&i| (data.pos[i].split == 2 || eval_all) && data.pos[i].flags & F_LIVE != 0).collect();
     eprintln!(
         "train {} ({} rebuilt-hand), validation {}, held out: {} full-hand ({} Set 14), {} rebuilt-hand",
         train.len(),
@@ -255,6 +259,9 @@ fn main() {
         test_s14.len(),
         test_part.len()
     );
+    if !test_live.is_empty() {
+        eprintln!("held out from the overlay's live logs: {}", test_live.len());
+    }
 
     // ---------------------------------------------------------------- vocabulary and normalisation
     let start_model = eval_model.as_ref().or(init_model.as_ref());
@@ -389,6 +396,7 @@ fn main() {
             "held_out_set14_full_hand": evaluate(w, e, data, &test_s14, threads).json(),
             "held_out_full_hand": evaluate(w, e, data, &test_full, threads).json(),
             "held_out_rebuilt_hand": evaluate(w, e, data, &test_part, threads).json(),
+            "held_out_live": evaluate(w, e, data, &test_live, threads).json(),
             "held_out_overruled": evaluate(w, e, data, &test_full.iter().copied().filter(|&i| data.pos[i].flags & lorcana::learn::distill::F_CHANGED != 0).collect::<Vec<_>>(), threads).json(),
             "held_out_full_hand_by_kind": by_kind,
         })
@@ -403,7 +411,7 @@ fn main() {
 
     // ---------------------------------------------------------------- training
     let config = json!({"hidden": hidden, "dim": dim, "lr": lr0, "batch": batch, "wd": wd, "min_count": min_count,
-                        "partial_weight": partial_w, "gain": gain, "ctx": !no_ctx, "epochs": epochs, "seed": seed,
+                        "partial_weight": partial_w, "live_weight": live_w, "gain": gain, "ctx": !no_ctx, "epochs": epochs, "seed": seed,
                         "init": init_model.as_ref().map(|p| p.display().to_string()), "offsets": use_off, "anchor": anchor, "sharp": sharp});
     let mut ck = match ckpt_path.as_ref().and_then(|p| load_ckpt(p)) {
         Some(c) if c.head["config"] == config && c.params.len() == dims.n_params() => {
@@ -489,7 +497,8 @@ fn main() {
                                         *x *= e_ref.sharp;
                                     }
                                 }
-                                let wt = if p.flags & F_PARTIAL != 0 { partial_w } else { 1.0 };
+                                let wt = if p.flags & F_PARTIAL != 0 { partial_w } else { 1.0 }
+                                    * if p.flags & F_LIVE != 0 { live_w } else { 1.0 };
                                 for x in ds.iter_mut() {
                                     *x *= wt;
                                 }
