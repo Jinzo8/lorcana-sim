@@ -42,6 +42,54 @@ fn guarded(g: &Game, u: Uid) -> bool {
     g.pl(me).play.iter().any(|&b| b != u && g.c(b).d.is_char() && !g.c(b).exerted && ab::has_bodyguard(g, b))
 }
 
+/// Lore p's side loses if the opponent takes the free kill on `u` (0 when no opposing character can): its worth less
+/// the lore the cheapest killer gives up by challenging.
+pub fn loss(g: &Game, u: Uid) -> f64 {
+    if guarded(g, u) {
+        return 0.0;
+    }
+    let ks = killers(g, u);
+    if ks.is_empty() {
+        return 0.0;
+    }
+    let given_up = ks.iter().map(|&a| ab::lore_value(g, a).max(0)).min().unwrap_or(0) as f64;
+    (control::worth(g, u) - given_up).max(0.0)
+}
+
+/// Free kills waiting in a position, from p's side, in lore: what the player to move can take on the other side's
+/// exerted characters (+ when that is p, - when it is the opponent). Each attacker is counted once at most, so two
+/// exposed characters with one killer count only the bigger loss.
+pub fn leaf_term(g: &Game, p: u8) -> f64 {
+    if g.ended {
+        return 0.0;
+    }
+    let mover = g.active;
+    let victim = Game::opp(mover);
+    let mut losses: Vec<(f64, Vec<Uid>)> = g
+        .pl(victim)
+        .play
+        .iter()
+        .copied()
+        .filter(|&u| g.c(u).d.is_char() && g.c(u).exerted)
+        .map(|u| (loss(g, u), killers(g, u)))
+        .filter(|x| x.0 > 0.0)
+        .collect();
+    losses.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+    let mut used: Vec<Uid> = vec![];
+    let mut total = 0.0;
+    for (l, ks) in losses {
+        if let Some(&k) = ks.iter().find(|k| !used.contains(k)) {
+            used.push(k);
+            total += l;
+        }
+    }
+    if mover == p {
+        total
+    } else {
+        -total
+    }
+}
+
 /// Lore the quest by `u` stands to lose (0 when nothing can take a free kill on it).
 pub fn risk(g: &Game, u: Uid) -> f64 {
     if guarded(g, u) {

@@ -89,6 +89,18 @@
     "added": "2026-12-10",
     "note": "no search; cody, matt and mooo only"
   },
+  "mull-base": {
+    "bot": "mooo+search-nodeep+cfg:mull_model=0",
+    "commit": "cb32df5+dirty",
+    "added": "2026-12-10",
+    "note": "mooo+search on the old (human keep-rate) mulligan, same build as mull-model; quick run of 16 blocks against cody, matt and mooo"
+  },
+  "mull-model": {
+    "bot": "mooo+search-nodeep+cfg:mull_model=1",
+    "commit": "cb32df5+dirty",
+    "added": "2026-12-10",
+    "note": "learned mulligan (bot/mullmodel.rs, results/mulligan-model); quick run of 16 blocks against cody, matt and mooo"
+  },
   "search-all": {
     "bot": "mooo+search:lines=true,leaf=value_noctl",
     "commit": "local merge",
@@ -125,6 +137,12 @@
     "added": "2026-12-10",
     "note": "focus fire (PR from the spectated-games thread); quick run of 12 blocks vs cody, matt, mooo"
   },
+  "search-leafx": {
+    "bot": "mooo+search:leaf_expose=0.1,expose=0",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
   "search-lines": {
     "bot": "mooo+search:lines=true-nodeep",
     "commit": "local merge",
@@ -149,16 +167,34 @@
     "added": "2026-12-10",
     "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
   },
-  "mull-base": {
-    "bot": "mooo+search-nodeep+cfg:mull_model=0",
-    "commit": "cb32df5+dirty",
-    "added": "2026-12-10",
-    "note": "mooo+search on the old (human keep-rate) mulligan, same build as mull-model; quick run of 16 blocks against cody, matt and mooo"
+  "search-noexp-1211": {
+    "bot": "mooo+search:expose=0",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
   },
-  "mull-model": {
-    "bot": "mooo+search-nodeep+cfg:mull_model=1",
-    "commit": "cb32df5+dirty",
-    "added": "2026-12-10",
-    "note": "learned mulligan (bot/mullmodel.rs, results/mulligan-model); quick run of 16 blocks against cody, matt and mooo"
+  "tp-base": {
+    "bot": "mooo+turnplan",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "tp-x05": {
+    "bot": "mooo+turnplan:expose=0.05",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "tp-x10": {
+    "bot": "mooo+turnplan:expose=0.1",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "tp-x20": {
+    "bot": "mooo+turnplan:expose=0.2",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
   }
 }

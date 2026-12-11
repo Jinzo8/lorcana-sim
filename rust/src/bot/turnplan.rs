@@ -65,6 +65,9 @@ pub struct TurnPlanConfig {
     pub boost: f64,
     /// never end the turn earlier than the bot would: "end now" is a candidate only when it is the bot's own move
     pub no_end: bool,
+    /// the leaf's free-kill term (SearchConfig::leaf_expose): how much the free kills left open at the end of the
+    /// planned turn count; 0 = off
+    pub expose: f64,
 }
 
 impl Default for TurnPlanConfig {
@@ -80,6 +83,7 @@ impl Default for TurnPlanConfig {
             commit: false,
             boost: 1.0,
             no_end: true,
+            expose: 0.0,
         }
     }
 }
@@ -181,7 +185,7 @@ pub struct Planner {
 
 impl Planner {
     pub fn new(cfg: TurnPlanConfig, seed: u64) -> Self {
-        let leaf = SearchConfig { leaf: cfg.leaf.clone(), ..SearchConfig::default() };
+        let leaf = SearchConfig { leaf: cfg.leaf.clone(), leaf_expose: cfg.expose, ..SearchConfig::default() };
         Planner { cfg, leaf, seed, n: 0 }
     }
 

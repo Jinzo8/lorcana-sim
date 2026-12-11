@@ -77,3 +77,20 @@ fn on_by_default_and_noexpose_turns_it_off() {
     assert_eq!(resolve("mooo+search:expose=0.02").unwrap().search.unwrap().expose, 0.02);
     assert_eq!(resolve("mooo+search-nofocus-noexpose+cfg:mull_model=0").unwrap().search.unwrap().expose, 0.0);
 }
+
+#[test]
+fn leaf_term_counts_free_kills_for_the_side_to_move() {
+    use lorcana::bot::expose::leaf_term;
+    let mut g = table();
+    // seat 0 to move; an exerted opposing quester that one of ours kills and survives
+    let theirs = pick(&g, 1, |g, u| g.c(u).d.lore >= 1 && g.c(u).d.willpower <= 3).expect("a small quester");
+    to_play(&mut g, theirs);
+    let (w, s) = (g.c(theirs).d.willpower, g.c(theirs).d.strength);
+    let big = pick(&g, 0, |g, u| g.c(u).d.strength >= w && g.c(u).d.willpower > s).expect("a bigger character");
+    to_play(&mut g, big);
+    assert_eq!(leaf_term(&g, 0), 0.0, "a ready character can't be challenged");
+    g.cm(theirs).exerted = true;
+    let x = leaf_term(&g, 0);
+    assert!(x > 0.0);
+    assert_eq!(leaf_term(&g, 1), -x);
+}
