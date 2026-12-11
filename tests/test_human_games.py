@@ -346,3 +346,13 @@ def test_alternate_printings_map_to_the_core_card():
     assert canon("1-216") == "9-188" and canon("3-D23-3") == "9-90"
     states = [{"cards": {"14-229": {"name": "Max Goof - Karaoke Star"}, "99-999": {"name": "Nobody"}}}]
     assert hg.sim_unknown(states) == ["99-999"]
+
+
+def test_sung_song_keeps_its_singers():
+    a = hg.action_from_duels({"type": "PLAY_CARD", "player": 1, "cardId": "9-26", "cardInstanceId": "s",
+                              "cardName": "Circle of Life", "cardType": "action", "source": "hand",
+                              "singers": [{"instanceId": "a", "cardName": "Tod - Clever Fox"},
+                                          {"instanceId": "b", "cardName": "Chernabog - Unnatural Force"}]})
+    assert a["kind"] == "play" and a["singers"] == ["a", "b"]
+    assert a["singer_names"] == ["Tod - Clever Fox", "Chernabog - Unnatural Force"]
+    assert "singers" not in hg.action_from_duels({"type": "PLAY_CARD", "player": 1, "cardId": "9-26"})
