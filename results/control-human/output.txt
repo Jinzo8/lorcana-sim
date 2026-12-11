@@ -1,0 +1,79 @@
+## Labels (seats)
+  aggro       69  amber/steel 24, amber/emerald 18, emerald/steel 15, amber 7, amber/amethyst 5
+  control    139  amber/emerald 54, emerald/ruby 29, sapphire/steel 15, amethyst/emerald 15, amber/amethyst 11, amber/ruby 8, amber/sapphire 4, emerald/steel 2, amber/steel 1
+  midrange   191  amber/sapphire 94, amethyst/steel 34, amber/amethyst 17, amethyst/ruby 17, amber/emerald 7, amethyst/emerald 5, emerald/steel 4, sapphire/steel 4, amethyst/sapphire 3, emerald/ruby 1, ruby 1, amber/ruby 1, amber 1, emerald/sapphire 1, amethyst 1
+  unknown     29  ? 29
+  control record by opponent: vs aggro 10-9, vs control 22-22, vs midrange 34-37, vs unknown 4-0
+  complete control turns with a bot line: 763, of them vs aggro: 76
+
+## Opposing characters gone after each sweeper/removal cast by a control seat (snapshot diff)
+  Malicious, Mean, and Scary                   casts  99  removed/cast 0.74   vs aggro 15 casts 1.27
+  To Wither a Flower                           casts  40  removed/cast 1.93   vs aggro  8 casts 2.25
+  Circle of Life                               casts  35  removed/cast 1.43   vs aggro  7 casts 2.00
+  Milo Thatch - Getting His Hands Dirty        casts  31  removed/cast 0.68   vs aggro  0 casts
+  Three Arrows                                 casts  28  removed/cast 1.32   vs aggro  1 casts 1.00
+  Retro Evolution Device                       casts  26  removed/cast 0.00   vs aggro  4 casts 0.00
+  Don Karnage - Debonair Pirate                casts  24  removed/cast 0.96   vs aggro  5 casts 1.80
+  Strange Things                               casts  16  removed/cast 0.00   vs aggro  2 casts 0.00
+  Raging Storm                                 casts  15  removed/cast 3.67   vs aggro  0 casts
+  Chernabog - Unnatural Force                  casts  14  removed/cast 0.93   vs aggro  2 casts 3.50
+  Aladdin & Genie - Mischievous Pals           casts  10  removed/cast 0.00   vs aggro  1 casts 0.00
+  He Hurled His Thunderbolt                    casts   9  removed/cast 1.56   vs aggro  2 casts 1.00
+  Windstorm                                    casts   5  removed/cast 0.60   vs aggro  0 casts
+  Don Karnage - Khan's Courier                 casts   5  removed/cast 0.00   vs aggro  2 casts 0.00
+  The Leviathan - Guardian of Atlantis         casts   4  removed/cast 1.75   vs aggro  1 casts 5.00
+  Red Moon Ritual                              casts   3  removed/cast 1.33   vs aggro  0 casts
+
+## Ink share of used cards (inked / (inked + played)), human control seats vs sim control audit (MOOO)
+  circle-of-li Max Goof - Rebellious Teen               human   5/ 30 =  17%   sim  76%
+  circle-of-li Strike a Good Match                      human   7/ 44 =  16%   sim  68%
+  circle-of-li Lenny - Toy Binoculars                   human   8/ 17 =  47%   sim  76%
+  circle-of-li Meilin Lee - Losing Control              human   8/ 59 =  14%   sim  41%
+  circle-of-li Circle of Life                           human   7/ 44 =  16%   sim  41%
+  circle-of-li Milo Thatch - Getting His Hands Dirty    human   4/ 28 =  14%   sim  36%
+  circle-of-li Max Goof - Chart Topper                  human   7/ 24 =  29%   sim  41%
+  circle-of-li Tod - Clever Fox                         human  13/ 37 =  35%   sim  47%
+  circle-of-li Malicious, Mean, and Scary               human   8/ 73 =  11%   sim  21%
+  circle-of-li Max Goof - Karaoke Star                  human  10/ 39 =  26%   sim  29%
+  circle-of-li Chernabog - Unnatural Force              human   0/ 14 =   0%   sim   0%
+  circle-of-li Don Karnage - Debonair Pirate            human   0/ 15 =   0%   sim   0%
+  circle-of-li Akood et Emuti                           human   0/ 58 =   0%   sim   0%
+  circle-of-li To Wither a Flower                       human   0/ 32 =   0%   sim   0%
+  circle-of-li Angel - Siren Singer                     human  24/ 32 =  75%   sim  70%
+  circle-of-li Ariel - Ethereal Voice                   human   8/ 31 =  26%   sim  18%
+  emerald-amet Junior Woodchuck Guidebook               human   3/ 18 =  17%   sim  70%
+  emerald-amet Elsa - Exploring the Unknown             human   2/  8 =  25%   sim  52%
+  emerald-amet Aladdin & Genie - Mischievous Pals       human   4/ 15 =  27%   sim  44%
+  emerald-amet Tod - Clever Fox                         human   2/ 17 =  12%   sim  27%
+  emerald-amet Aladdin - Doing His Part                 human   6/ 17 =  35%   sim  43%
+  emerald-amet Malicious, Mean, and Scary               human   3/ 20 =  15%   sim  16%
+  emerald-amet Milo Thatch - Getting His Hands Dirty    human   2/  9 =  22%   sim  21%
+  emerald-amet Hades - Looking for a Deal               human   5/ 16 =  31%   sim  27%
+  emerald-amet Retro Evolution Device                   human   9/ 14 =  64%   sim  44%
+  emerald-ruby Strange Things                           human   2/ 19 =  11%   sim  89%
+  emerald-ruby Another Tale to Spin                     human   1/ 18 =   6%   sim  76%
+  emerald-ruby Strike a Good Match                      human   3/ 37 =   8%   sim  66%
+  emerald-ruby Olaf - Snowman of Action                 human   1/ 53 =   2%   sim  39%
+  emerald-ruby Tod - Clever Fox                         human   5/ 35 =  14%   sim  43%
+  emerald-ruby Inner Strength                           human   9/ 31 =  29%   sim  54%
+  emerald-ruby Retro Evolution Device                   human  14/ 35 =  40%   sim  53%
+  emerald-ruby The Torn Corner                          human   7/ 31 =  23%   sim  33%
+  emerald-ruby Lyle Tiberius Rourke - Adventurer for Hi human   2/  8 =  25%   sim  29%
+  emerald-ruby Malicious, Mean, and Scary               human   2/ 20 =  10%   sim  11%
+  emerald-ruby Max Goof - Karaoke Star                  human   8/ 32 =  25%   sim  25%
+  emerald-ruby Roller Bob - Sid's Toy                   human   4/ 11 =  36%   sim   4%
+  emerald-ruby Rivera Family Photo                      human   5/  9 =  56%   sim  12%
+
+## Songs by control seats: sung (no ink spent) vs paid
+  Malicious, Mean, and Scary     human sung  57 paid  35   bot sung  29 paid  47
+  Strike a Good Match            human sung  32 paid  42   bot sung  12 paid  35
+  Akood et Emuti                 human sung  47 paid   9   bot sung  33 paid  16
+  To Wither a Flower             human sung  24 paid  13   bot sung  19 paid  14
+  Circle of Life                 human sung  21 paid  11   bot sung  19 paid   7
+  Another Tale to Spin           human sung   7 paid  10   bot sung   1 paid  12
+
+## Challenges by control seats, same positions (turns-vs-bot)
+  vs aggro human n= 29  target lore 1.34  target cost 2.10  attacker dies 0.17
+  vs aggro bot   n= 32  target lore 1.34  target cost 2.00  attacker dies 0.09
+  vs other human n=190  target lore 1.38  target cost 3.67  attacker dies 0.33
+  vs other bot   n=172  target lore 1.36  target cost 3.54  attacker dies 0.26

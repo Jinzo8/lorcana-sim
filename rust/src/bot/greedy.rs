@@ -216,6 +216,48 @@ fn combo_keep_bonus(g: &Game, p: u8, u: Uid, hand: &[Uid]) -> f64 {
     base * if dup <= 1 { 1.0 } else { 1.0 / (2 * dup - 1) as f64 }
 }
 
+// ---------------------------------------------------------------- song engine keep (opt-in, Rust only)
+thread_local! {
+    static SONG_KEEP_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Weight of the song-engine keep bonus in the ink choice on this thread (BotConfig.song_keep; 0 = off).
+pub fn song_keep_w() -> f64 {
+    SONG_KEEP_W.with(|c| c.get())
+}
+
+pub fn set_song_keep_w(w: f64) {
+    SONG_KEEP_W.with(|c| c.set(w));
+}
+
+fn mentions_song(dd: &CardDef) -> bool {
+    !dd.song && dd.text.to_ascii_lowercase().contains("song")
+}
+
+/// Song-engine keep bonus (0 or 1) for card u of player p. Spectated human control decks (results/control-human)
+/// keep their cheap songs and the cards that find, return or reward songs (Max Goof - Rebellious Teen inked 17% by
+/// humans vs 76% by the bot). Applies only when p's own cards hold 6+ songs costing 4 or less and 4+ other cards
+/// whose text mentions songs; read from card text, so no card names.
+pub fn song_keep(g: &Game, p: u8, u: Uid) -> f64 {
+    let dd = d(g, u);
+    let cheap_song = |x: &CardDef| x.song && x.cost <= 4;
+    if !cheap_song(dd) && !mentions_song(dd) {
+        return 0.0;
+    }
+    let pl = g.pl(p);
+    let all = pl.deck.iter().chain(&pl.hand).chain(&pl.play).chain(&pl.inkwell).chain(&pl.discard);
+    let (mut songs, mut payoffs) = (0, 0);
+    for &x in all {
+        let xd = d(g, x);
+        if cheap_song(xd) {
+            songs += 1;
+        } else if mentions_song(xd) {
+            payoffs += 1;
+        }
+    }
+    if songs >= 6 && payoffs >= 4 { 1.0 } else { 0.0 }
+}
+
 /// GreedyPolicy.keep_values(g, p, hand, ink_now, v2): how much we want to keep each card (lowest = ink / discard).
 pub struct KeepValues<'a> {
     g: &'a Game,
@@ -281,7 +323,9 @@ impl KeepValues<'_> {
     pub fn get(&self, u: Uid) -> f64 {
         let dd = d(self.g, u);
         let copies = self.hand.iter().filter(|&&h| d(self.g, h).id == dd.id).count() as i32;
-        self.base(u) - eval::HUMAN_INK * nets::ink_score(dd.id, dd.cost, copies, self.ink_now)
+        let w = song_keep_w();
+        let sk = if w != 0.0 && self.v2 { w * song_keep(self.g, self.p, u) } else { 0.0 };
+        self.base(u) - eval::HUMAN_INK * nets::ink_score(dd.id, dd.cost, copies, self.ink_now) + sk
     }
 }
 

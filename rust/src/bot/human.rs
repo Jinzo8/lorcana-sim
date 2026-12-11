@@ -91,6 +91,9 @@ pub struct BotConfig {
     /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
     /// decks it knows (others keep the human mulligan); 0 = off
     pub mull_model: f64,
+    /// song-engine keep bonus in the ink choice (greedy.rs `song_keep`), in keep-value points; 0 = off.
+    /// Rust only, opt-in ("+cfg:song_keep=2").
+    pub song_keep: f64,
 }
 
 impl BotConfig {
@@ -119,6 +122,7 @@ impl BotConfig {
             "goal_w" => self.goal_w = num()?,
             "race" => self.race = num()?,
             "mull_model" => self.mull_model = num()?,
+            "song_keep" => self.song_keep = num()?,
             "guard" => self.guard = flag()?,
             "policy" => self.policy = flag()?,
             "combo_gate" => self.combo_gate = flag()?,
@@ -218,6 +222,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         deep: super::deep::DeepCfg::default(),
         lethal: false,
         mull_model: 0.0,
+        song_keep: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -376,7 +381,9 @@ impl HumanPolicy {
         if self.cfg.deep.par != 0.0 {
             inks = super::deep::filter_inks(g, p, inks, &self.cfg.deep);
         }
+        super::greedy::set_song_keep_w(self.cfg.song_keep);
         let i = self.gr.ink_pick(g, p, &inks);
+        super::greedy::set_song_keep_w(0.0);
         Ok(inks[i].clone())
     }
 
