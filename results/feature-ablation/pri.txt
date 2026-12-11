@@ -1,0 +1,74 @@
+FULL        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 princess-aggro-worlds    value 0 policy true
+NO-D1       mooo-v5+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=1 princess-aggro-worlds    value 0 policy true
+NO-MULL     mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=0 princess-aggro-worlds    value 0 policy true
+NO-DEEP     mooo-nodeep+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 princess-aggro-worlds    value 0 policy true
+NO-NOTES    mooo-notes+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 princess-aggro-worlds    value 0 policy true
+NO-FOCUS    mooo-nofocus+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 princess-aggro-worlds    value 0 policy true
+NO-EXPOSE   mooo-noexpose+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 princess-aggro-worlds    value 0 policy true
+NO-QCAND    mooo+search:sims=36,cands=6,depth=3,quest_cand=false,leaf_tie=0.01 princess-aggro-worlds    value 0 policy true
+NO-TIE      mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0 princess-aggro-worlds    value 0 policy true
+[1/40 24s] FULL vs NO-NOTES: 2-0 (FULL)
+[2/40 34s] FULL vs NO-DEEP: 2-0 (FULL)
+[3/40 51s] FULL vs NO-D1: 2-1 (FULL)
+[4/40 131s] FULL vs NO-MULL: 1-2 (NO-MULL)
+[5/40 159s] FULL vs NO-FOCUS: 2-1 (FULL)
+[6/40 179s] FULL vs NO-QCAND: 2-1 (FULL)
+[7/40 206s] FULL vs NO-EXPOSE: 1-2 (NO-EXPOSE)
+[8/40 258s] NO-D1 vs FULL: 2-1 (NO-D1)
+[9/40 260s] NO-DEEP vs FULL: 2-0 (NO-DEEP)
+[10/40 352s] NO-NOTES vs FULL: 1-2 (FULL)
+[11/40 391s] NO-MULL vs FULL: 1-2 (FULL)
+[12/40 398s] NO-EXPOSE vs FULL: 1-2 (FULL)
+[13/40 408s] NO-FOCUS vs FULL: 2-1 (NO-FOCUS)
+[14/40 448s] FULL vs NO-TIE: 1-2 (NO-TIE)
+[15/40 464s] NO-TIE vs FULL: 0-2 (FULL)
+[16/40 569s] FULL vs NO-MULL: 1-2 (NO-MULL)
+[17/40 639s] FULL vs NO-NOTES: 1-2 (NO-NOTES)
+[18/40 667s] FULL vs NO-D1: 2-0 (FULL)
+[19/40 668s] NO-QCAND vs FULL: 2-1 (NO-QCAND)
+[20/40 688s] FULL vs NO-QCAND: 2-0 (FULL)
+[21/40 688s] FULL vs NO-DEEP: 2-1 (FULL)
+[22/40 768s] FULL vs NO-FOCUS: 1-2 (NO-FOCUS)
+[23/40 794s] NO-D1 vs FULL: 1-2 (FULL)
+[24/40 832s] NO-DEEP vs FULL: 1-2 (FULL)
+[25/40 841s] FULL vs NO-TIE: 1-2 (NO-TIE)
+[26/40 860s] FULL vs NO-EXPOSE: 2-1 (FULL)
+[27/40 873s] NO-FOCUS vs FULL: 2-1 (NO-FOCUS)
+[28/40 893s] NO-MULL vs FULL: 2-1 (NO-MULL)
+[29/40 921s] NO-TIE vs FULL: 2-0 (NO-TIE)
+[30/40 953s] NO-EXPOSE vs FULL: 0-2 (FULL)
+[31/40 980s] NO-QCAND vs FULL: 2-1 (NO-QCAND)
+[32/40 1007s] FULL vs NO-MULL: 2-1 (FULL)
+[33/40 1036s] FULL vs NO-D1: 1-2 (NO-D1)
+[34/40 1056s] FULL vs NO-NOTES: 0-2 (NO-NOTES)
+[35/40 1080s] FULL vs NO-EXPOSE: 1-2 (NO-EXPOSE)
+[36/40 1086s] FULL vs NO-DEEP: 2-1 (FULL)
+[37/40 1131s] FULL vs NO-TIE: 2-1 (FULL)
+[38/40 1145s] NO-NOTES vs FULL: 2-1 (NO-NOTES)
+[39/40 1177s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[40/40 1191s] FULL vs NO-FOCUS: 2-0 (FULL)
+
+40 matches in 1191.4s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   FULL        princess-aggro-worlds       60 20-0-20   57-53
+2   NO-MULL     princess-aggro-worlds        9   3-0-2     8-7
+3   NO-NOTES    princess-aggro-worlds        9   3-0-2     7-6
+4   NO-TIE      princess-aggro-worlds        9   3-0-2     7-6
+5   NO-FOCUS    princess-aggro-worlds        9   3-0-2     7-7
+6   NO-QCAND    princess-aggro-worlds        9   3-0-2     7-7
+7   NO-D1       princess-aggro-worlds        6   2-0-3     6-8
+8   NO-EXPOSE   princess-aggro-worlds        6   2-0-3     6-8
+9   NO-DEEP     princess-aggro-worlds        3   1-0-4     5-8
+
+games won, row vs column:
+                  FULL    NO-MULL   NO-NOTES     NO-TIE   NO-FOCUS   NO-QCAND      NO-D1  NO-EXPOSE    NO-DEEP
+FULL                 -        7-8        6-7        6-7        7-7        7-7        8-6        8-6        8-5
+NO-MULL            8-7          -        0-0        0-0        0-0        0-0        0-0        0-0        0-0
+NO-NOTES           7-6        0-0          -        0-0        0-0        0-0        0-0        0-0        0-0
+NO-TIE             7-6        0-0        0-0          -        0-0        0-0        0-0        0-0        0-0
+NO-FOCUS           7-7        0-0        0-0        0-0          -        0-0        0-0        0-0        0-0
+NO-QCAND           7-7        0-0        0-0        0-0        0-0          -        0-0        0-0        0-0
+NO-D1              6-8        0-0        0-0        0-0        0-0        0-0          -        0-0        0-0
+NO-EXPOSE          6-8        0-0        0-0        0-0        0-0        0-0        0-0          -        0-0
+NO-DEEP            5-8        0-0        0-0        0-0        0-0        0-0        0-0        0-0          -

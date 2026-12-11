@@ -4,6 +4,6 @@
 cd "$(dirname "$0")/../.."
 T=$1; shift
 for t in "$@"; do
-  rust/target/release/bo3_league --entries results/feature-ablation/entries-$t.json --focus FULL --rounds 20 \
+  rust/target/release/bo3_league --entries results/feature-ablation/entries-$t.json --focus FULL --rounds 5 \
     --seed 870000 --threads $T --out results/feature-ablation/$t.jsonl > results/feature-ablation/$t.txt 2>&1
 done

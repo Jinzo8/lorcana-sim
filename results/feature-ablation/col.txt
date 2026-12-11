@@ -1,0 +1,74 @@
+FULL        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 circle-of-life-worlds    value 0 policy true
+NO-D1       mooo-v5+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=1 circle-of-life-worlds    value 0 policy true
+NO-MULL     mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=0 circle-of-life-worlds    value 0 policy true
+NO-DEEP     mooo-nodeep+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 circle-of-life-worlds    value 0 policy true
+NO-NOTES    mooo-notes+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 circle-of-life-worlds    value 0 policy true
+NO-FOCUS    mooo-nofocus+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 circle-of-life-worlds    value 0 policy true
+NO-EXPOSE   mooo-noexpose+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 circle-of-life-worlds    value 0 policy true
+NO-QCAND    mooo+search:sims=36,cands=6,depth=3,quest_cand=false,leaf_tie=0.01 circle-of-life-worlds    value 0 policy true
+NO-TIE      mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0 circle-of-life-worlds    value 0 policy true
+[1/40 7s] FULL vs NO-MULL: 2-0 (FULL)
+[2/40 9s] FULL vs NO-DEEP: 0-2 (NO-DEEP)
+[3/40 10s] FULL vs NO-D1: 1-2 (NO-D1)
+[4/40 11s] FULL vs NO-NOTES: 1-2 (NO-NOTES)
+[5/40 15s] FULL vs NO-FOCUS: 1-2 (NO-FOCUS)
+[6/40 15s] FULL vs NO-EXPOSE: 2-0 (FULL)
+[7/40 20s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[8/40 23s] NO-D1 vs FULL: 1-2 (FULL)
+[9/40 23s] NO-DEEP vs FULL: 2-0 (NO-DEEP)
+[10/40 24s] NO-MULL vs FULL: 2-1 (NO-MULL)
+[11/40 24s] FULL vs NO-TIE: 2-0 (FULL)
+[12/40 34s] NO-FOCUS vs FULL: 1-2 (FULL)
+[13/40 35s] NO-QCAND vs FULL: 1-2 (FULL)
+[14/40 35s] NO-EXPOSE vs FULL: 1-2 (FULL)
+[15/40 36s] NO-NOTES vs FULL: 2-1 (NO-NOTES)
+[16/40 40s] NO-TIE vs FULL: 0-2 (FULL)
+[17/40 42s] FULL vs NO-MULL: 0-2 (NO-MULL)
+[18/40 47s] FULL vs NO-DEEP: 2-1 (FULL)
+[19/40 47s] FULL vs NO-D1: 2-1 (FULL)
+[20/40 50s] FULL vs NO-FOCUS: 2-0 (FULL)
+[21/40 51s] FULL vs NO-NOTES: 2-0 (FULL)
+[22/40 52s] FULL vs NO-EXPOSE: 2-0 (FULL)
+[23/40 57s] FULL vs NO-TIE: 2-0 (FULL)
+[24/40 59s] NO-D1 vs FULL: 2-1 (NO-D1)
+[25/40 63s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[26/40 67s] NO-MULL vs FULL: 2-1 (NO-MULL)
+[27/40 68s] NO-DEEP vs FULL: 1-2 (FULL)
+[28/40 72s] NO-NOTES vs FULL: 2-1 (NO-NOTES)
+[29/40 76s] NO-FOCUS vs FULL: 2-1 (NO-FOCUS)
+[30/40 78s] NO-QCAND vs FULL: 2-1 (NO-QCAND)
+[31/40 81s] NO-EXPOSE vs FULL: 2-1 (NO-EXPOSE)
+[32/40 82s] NO-TIE vs FULL: 1-2 (FULL)
+[33/40 86s] FULL vs NO-MULL: 0-2 (NO-MULL)
+[34/40 89s] FULL vs NO-D1: 1-2 (NO-D1)
+[35/40 92s] FULL vs NO-NOTES: 0-2 (NO-NOTES)
+[36/40 94s] FULL vs NO-DEEP: 1-2 (NO-DEEP)
+[37/40 96s] FULL vs NO-FOCUS: 2-1 (FULL)
+[38/40 97s] FULL vs NO-EXPOSE: 2-1 (FULL)
+[39/40 99s] FULL vs NO-TIE: 2-0 (FULL)
+[40/40 101s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+
+40 matches in 101.2s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   FULL        circle-of-life-worlds       57 19-0-21   54-52
+2   NO-MULL     circle-of-life-worlds       12   4-0-1     8-4
+3   NO-QCAND    circle-of-life-worlds       12   4-0-1     9-6
+4   NO-NOTES    circle-of-life-worlds       12   4-0-1     8-5
+5   NO-DEEP     circle-of-life-worlds        9   3-0-2     8-5
+6   NO-D1       circle-of-life-worlds        9   3-0-2     8-7
+7   NO-FOCUS    circle-of-life-worlds        6   2-0-3     6-8
+8   NO-EXPOSE   circle-of-life-worlds        3   1-0-4     4-9
+9   NO-TIE      circle-of-life-worlds        0   0-0-5    1-10
+
+games won, row vs column:
+                  FULL    NO-MULL   NO-QCAND   NO-NOTES    NO-DEEP      NO-D1   NO-FOCUS  NO-EXPOSE     NO-TIE
+FULL                 -        4-8        6-9        5-8        5-8        7-8        8-6        9-4       10-1
+NO-MULL            8-4          -        0-0        0-0        0-0        0-0        0-0        0-0        0-0
+NO-QCAND           9-6        0-0          -        0-0        0-0        0-0        0-0        0-0        0-0
+NO-NOTES           8-5        0-0        0-0          -        0-0        0-0        0-0        0-0        0-0
+NO-DEEP            8-5        0-0        0-0        0-0          -        0-0        0-0        0-0        0-0
+NO-D1              8-7        0-0        0-0        0-0        0-0          -        0-0        0-0        0-0
+NO-FOCUS           6-8        0-0        0-0        0-0        0-0        0-0          -        0-0        0-0
+NO-EXPOSE          4-9        0-0        0-0        0-0        0-0        0-0        0-0          -        0-0
+NO-TIE            1-10        0-0        0-0        0-0        0-0        0-0        0-0        0-0          -

@@ -1,0 +1,74 @@
+FULL        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+NO-D1       mooo-v5+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=1 amethyst-steel-ccq       value 0 policy true
+NO-MULL     mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=0 amethyst-steel-ccq       value 0 policy true
+NO-DEEP     mooo-nodeep+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+NO-NOTES    mooo-notes+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+NO-FOCUS    mooo-nofocus+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+NO-EXPOSE   mooo-noexpose+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+NO-QCAND    mooo+search:sims=36,cands=6,depth=3,quest_cand=false,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+NO-TIE      mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0 amethyst-steel-ccq       value 0 policy true
+[1/40 18s] FULL vs NO-NOTES: 0-2 (NO-NOTES)
+[2/40 23s] FULL vs NO-MULL: 1-2 (NO-MULL)
+[3/40 28s] FULL vs NO-D1: 1-2 (NO-D1)
+[4/40 30s] FULL vs NO-DEEP: 2-1 (FULL)
+[5/40 49s] FULL vs NO-FOCUS: 1-2 (NO-FOCUS)
+[6/40 51s] FULL vs NO-TIE: 0-2 (NO-TIE)
+[7/40 63s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[8/40 63s] FULL vs NO-EXPOSE: 1-2 (NO-EXPOSE)
+[9/40 67s] NO-D1 vs FULL: 2-0 (NO-D1)
+[10/40 71s] NO-MULL vs FULL: 0-2 (FULL)
+[11/40 94s] NO-NOTES vs FULL: 2-0 (NO-NOTES)
+[12/40 96s] NO-DEEP vs FULL: 2-1 (NO-DEEP)
+[13/40 98s] NO-FOCUS vs FULL: 1-2 (FULL)
+[14/40 105s] NO-EXPOSE vs FULL: 1-2 (FULL)
+[15/40 122s] FULL vs NO-D1: 2-0 (FULL)
+[16/40 125s] FULL vs NO-MULL: 2-0 (FULL)
+[17/40 136s] NO-TIE vs FULL: 2-1 (NO-TIE)
+[18/40 137s] NO-QCAND vs FULL: 1-2 (FULL)
+[19/40 140s] FULL vs NO-DEEP: 2-0 (FULL)
+[20/40 155s] FULL vs NO-NOTES: 2-1 (FULL)
+[21/40 158s] FULL vs NO-FOCUS: 0-2 (NO-FOCUS)
+[22/40 163s] FULL vs NO-QCAND: 2-1 (FULL)
+[23/40 165s] FULL vs NO-EXPOSE: 1-2 (NO-EXPOSE)
+[24/40 178s] NO-DEEP vs FULL: 0-2 (FULL)
+[25/40 178s] FULL vs NO-TIE: 0-2 (NO-TIE)
+[26/40 187s] NO-D1 vs FULL: 2-1 (NO-D1)
+[27/40 194s] NO-MULL vs FULL: 1-2 (FULL)
+[28/40 198s] NO-FOCUS vs FULL: 0-2 (FULL)
+[29/40 205s] NO-NOTES vs FULL: 2-1 (NO-NOTES)
+[30/40 218s] NO-EXPOSE vs FULL: 2-1 (NO-EXPOSE)
+[31/40 220s] NO-QCAND vs FULL: 1-2 (FULL)
+[32/40 221s] NO-TIE vs FULL: 1-2 (FULL)
+[33/40 232s] FULL vs NO-D1: 2-0 (FULL)
+[34/40 239s] FULL vs NO-NOTES: 1-2 (NO-NOTES)
+[35/40 240s] FULL vs NO-MULL: 2-1 (FULL)
+[36/40 247s] FULL vs NO-FOCUS: 2-0 (FULL)
+[37/40 262s] FULL vs NO-DEEP: 1-2 (NO-DEEP)
+[38/40 263s] FULL vs NO-TIE: 0-2 (NO-TIE)
+[39/40 265s] FULL vs NO-EXPOSE: 2-0 (FULL)
+[40/40 270s] FULL vs NO-QCAND: 2-0 (FULL)
+
+40 matches in 270.3s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   FULL        amethyst-steel-ccq          60 20-0-20   53-50
+2   NO-TIE      amethyst-steel-ccq          12   4-0-1     9-3
+3   NO-NOTES    amethyst-steel-ccq          12   4-0-1     9-4
+4   NO-EXPOSE   amethyst-steel-ccq           9   3-0-2     7-7
+5   NO-D1       amethyst-steel-ccq           9   3-0-2     6-6
+6   NO-FOCUS    amethyst-steel-ccq           6   2-0-3     5-7
+7   NO-DEEP     amethyst-steel-ccq           6   2-0-3     5-8
+8   NO-QCAND    amethyst-steel-ccq           3   1-0-4     5-9
+9   NO-MULL     amethyst-steel-ccq           3   1-0-4     4-9
+
+games won, row vs column:
+                  FULL     NO-TIE   NO-NOTES  NO-EXPOSE      NO-D1   NO-FOCUS    NO-DEEP   NO-QCAND    NO-MULL
+FULL                 -        3-9        4-9        7-7        6-6        7-5        8-5        9-5        9-4
+NO-TIE             9-3          -        0-0        0-0        0-0        0-0        0-0        0-0        0-0
+NO-NOTES           9-4        0-0          -        0-0        0-0        0-0        0-0        0-0        0-0
+NO-EXPOSE          7-7        0-0        0-0          -        0-0        0-0        0-0        0-0        0-0
+NO-D1              6-6        0-0        0-0        0-0          -        0-0        0-0        0-0        0-0
+NO-FOCUS           5-7        0-0        0-0        0-0        0-0          -        0-0        0-0        0-0
+NO-DEEP            5-8        0-0        0-0        0-0        0-0        0-0          -        0-0        0-0
+NO-QCAND           5-9        0-0        0-0        0-0        0-0        0-0        0-0          -        0-0
+NO-MULL            4-9        0-0        0-0        0-0        0-0        0-0        0-0        0-0          -
