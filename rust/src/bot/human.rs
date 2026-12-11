@@ -89,7 +89,8 @@ pub struct BotConfig {
     /// else. Rust only (bot names ending "-race" / "-lethal").
     pub lethal: bool,
     /// ink the only card we could play when the hand also holds a card we can't reach yet (an uninkable or
-    /// costlier card above our ink): without it a small hand can sit on 2-3 ink for the rest of the game
+    /// costlier card above our ink): without it a small hand can sit on 2-3 ink for the rest of the game.
+    /// On by default; bot names ending "-noreach" (or `+cfg:ink_reach=false`) turn it off
     pub ink_reach: bool,
     /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
     /// decks it knows (others keep the human mulligan); 0 = off
@@ -97,6 +98,12 @@ pub struct BotConfig {
     /// song-engine keep bonus in the ink choice (greedy.rs `song_keep`), in keep-value points; 0 = off.
     /// Rust only, opt-in ("+cfg:song_keep=2").
     pub song_keep: f64,
+    /// draw keep bonus in the ink choice (greedy.rs `draw_keep`: actions and songs that draw or add a card to the
+    /// hand), in keep-value points; 0 = off. Rust only, opt-in ("+cfg:draw_keep=2").
+    pub draw_keep: f64,
+    /// move-logit bonus for playing a card that draws or puts cards into your hand (greedy.rs `draw_play`: 1 for
+    /// such an action or song, 0.5 for a character or item that does it when played); 0 = off. Rust only.
+    pub draw_play: f64,
     /// hand-aware human ink model (bot/handink.rs) in the ink choice, in keep-value points per logit (the card-only
     /// model it replaces weighs 8); 0 = off. Rust only, opt-in ("+cfg:hand_ink=8").
     pub hand_ink: f64,
@@ -122,6 +129,15 @@ pub struct BotConfig {
     pub search_targets: bool,
     /// DEVEN: GreedyPolicy feature "may_rollout", "you may" effects tried both ways inside look-ahead copies
     pub may_rollout: bool,
+    /// HUMAN (Hayden, 2026-12-11): play only what was learned from people. The v5 human move model's top move with
+    /// no hand-written lean and no Support plan or challenge-first reordering (see also `ink_human`). The roster also leaves
+    /// the deck notes, deep principles and turn planner off for it. The hard rules and the pruning of moves that
+    /// can't help stay on as guards. Rust only.
+    pub pure: bool,
+    /// pick the ink card by the hand-aware human ink model alone (`human_ink_pick`; with hand_ink = -1 the older
+    /// card-only model) instead of GreedyPolicy's keep values. On for HUMAN; "+cfg:ink_human=0" gives HUMAN the
+    /// greedy ink choice. Rust only.
+    pub ink_human: bool,
 }
 
 impl BotConfig {
@@ -152,6 +168,8 @@ impl BotConfig {
             "race" => self.race = num()?,
             "mull_model" => self.mull_model = num()?,
             "song_keep" => self.song_keep = num()?,
+            "draw_keep" => self.draw_keep = num()?,
+            "draw_play" => self.draw_play = num()?,
             "hand_ink" => self.hand_ink = num()?,
             "hand_ink_base" => self.hand_ink_base = num()?,
             "hand_ink_pair" => self.hand_ink_pair = num()?,
@@ -167,6 +185,8 @@ impl BotConfig {
             "notes" => self.notes = flag()?,
             "lethal" => self.lethal = flag()?,
             "ink_reach" => self.ink_reach = flag()?,
+            "pure" => self.pure = flag()?,
+            "ink_human" => self.ink_human = flag()?,
             _ => return Err(format!("unknown bot setting {key} (see BotConfig::set in bot/human.rs)")),
         }
         Ok(())
@@ -187,6 +207,35 @@ impl BotConfig {
 ///   1, no style lean, no gain nudge, no trade term), with the hard rules on and the human mulligan model.
 pub fn bot_config(name: &str) -> Option<BotConfig> {
     let lower = name.to_ascii_lowercase();
+    // HUMAN (Hayden, 2026-12-11: "play as close to a strong human as possible", from the human games and apart from
+    // the other bots): the v5 human move model (not d1, which learned from MOOO+search), its top move (a strong
+    // player plays their read, they don't roll for it; "+cfg:temp=1" samples like MIMIC), the human ink model for
+    // the ink card and the duels.ink keep rates for the mulligan (temperature 0: keep what people mostly keep).
+    // Nothing from MOOO: no style lean, gain nudge, trade term, fundamentals, recursion keep or learned mulligan.
+    // "human-v4" reads the v4 model. (No "human-d1": the d1 model only makes sense with MOOO's additions on top,
+    // which it was trained around; alone it won 1.8% against MOOO.)
+    if let Some(net) = match lower.as_str() {
+        "human" => Some(Net::V5),
+        "human-v4" => Some(Net::V4),
+        _ => None,
+    } {
+        let mut c = bot_config_v4("cody")?;
+        c.name = crate::state::intern(&lower);
+        c.temp = 0.0;
+        c.gain = 0.0;
+        c.trade = 0.0;
+        c.bias = vec![];
+        c.fund = 0.0;
+        c.mull_human = Some(0.0);
+        c.mull_style = None;
+        c.er_line = 0.0;
+        c.net = net;
+        c.pure = true;
+        c.ink_human = true;
+        // the hand-aware human mulligan (bot/handink.rs, PR 232): send back what people send back more often than not
+        c.hand_mull = 1.0;
+        return Some(c);
+    }
     for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1), ("-d2", Net::D2)] {
         if let Some(base) = lower.strip_suffix(suffix) {
             let mut c = bot_config_v4(base)?;
@@ -272,9 +321,11 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         race: 0.0,
         deep: super::deep::DeepCfg::default(),
         lethal: false,
-        ink_reach: false,
+        ink_reach: true,
         mull_model: 0.0,
         song_keep: 0.0,
+        draw_keep: 0.0,
+        draw_play: 0.0,
         hand_ink: 0.0,
         hand_ink_base: 1.0,
         hand_ink_pair: 1.0,
@@ -284,6 +335,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         tag_keep: 0.0,
         search_targets: false,
         may_rollout: false,
+        pure: false,
+        ink_human: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -369,7 +422,7 @@ impl HumanPolicy {
         // GreedyPolicy.choose_action: _with_w around _choose_action only (not the pruning or the checks after it)
         let w = self.gr.w;
         let mut a = super::irtags::with_w(w, || self.choose_action_inner(g, p, &actions));
-        if !self.gr.simulating && actions.len() > 1 {
+        if !self.gr.simulating && actions.len() > 1 && !self.cfg.pure {
             if let Some(b) = self.gr.follow_support_plan(g, p, &actions) {
                 a = b;
             }
@@ -465,11 +518,19 @@ impl HumanPolicy {
         if self.cfg.deep.par != 0.0 {
             inks = super::deep::filter_inks(g, p, inks, &self.cfg.deep);
         }
+        if self.cfg.ink_human {
+            super::handink::set_pair_w(self.cfg.hand_ink_pair);
+            let i = human_ink_pick(g, p, &inks, self.cfg.hand_ink == -1.0);
+            super::handink::set_pair_w(1.0);
+            return Ok(inks[i].clone());
+        }
         super::greedy::set_song_keep_w(self.cfg.song_keep);
         super::greedy::set_recur_w(self.cfg.recur);
+        super::greedy::set_draw_keep_w(self.cfg.draw_keep);
         super::handink::set_cfg(self.cfg.hand_ink, self.cfg.hand_ink_base);
         super::handink::set_pair_w(self.cfg.hand_ink_pair);
         let i = self.gr.ink_pick(g, p, &inks);
+        super::greedy::set_draw_keep_w(0.0);
         super::greedy::set_song_keep_w(0.0);
         super::greedy::set_recur_w(0.0);
         super::handink::set_cfg(0.0, 1.0);
@@ -530,6 +591,13 @@ impl HumanPolicy {
         if self.cfg.trade != 0.0 {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += self.trade_logit(g, a);
+            }
+        }
+        if self.cfg.draw_play != 0.0 {
+            for (i, a) in actions.iter().enumerate() {
+                if let Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) = a {
+                    lp[i] += self.cfg.draw_play * super::greedy::draw_play(g, *u);
+                }
             }
         }
         if self.cfg.fund != 0.0 {
@@ -683,6 +751,28 @@ impl HumanPolicy {
     }
 }
 
+/// The card people would ink (HUMAN): the highest score of the hand-aware human ink model (bot/handink.rs, fit on
+/// 39k ink decisions from the replays with the full hand: a per-card preference, position terms and a term for
+/// every other card in hand), as an index into `inks`. `old` = the card-only model (lorcana/data/human_ink.json).
+pub fn human_ink_pick(g: &Game, p: u8, inks: &[Action], old: bool) -> usize {
+    let hand = &g.pl(p).hand;
+    let ink_now = g.pl(p).inkwell.len() as i32;
+    let sc: Vec<f64> = inks
+        .iter()
+        .map(|a| {
+            let u = nets::act_card(a).unwrap();
+            if old {
+                let dd = &g.c(u).d;
+                let copies = hand.iter().filter(|&&h| g.c(h).d.id == dd.id).count() as i32;
+                nets::ink_score(dd.id, dd.cost, copies, ink_now)
+            } else {
+                super::handink::score(g, u, hand, ink_now)
+            }
+        })
+        .collect();
+    argmax(&sc)
+}
+
 /// np.argmax: the first largest
 pub fn argmax(v: &[f64]) -> usize {
     let mut best = 0;
@@ -791,7 +881,62 @@ impl Policy for HumanPolicy {
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
         // GreedyPolicy.choose runs under the policy's own weights (_with_w)
         let w = self.gr.w;
-        super::irtags::with_w(w, || self.choose_rules(g, p, kind, options, info))
+        super::irtags::with_w(w, || self.choose_inner(g, p, kind, options, info))
+    }
+}
+
+impl HumanPolicy {
+    fn choose_inner(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        super::deep::set_engine_w(self.cfg.deep.engine);
+        if info.default.is_some() {
+            // a hoisted choice (roadmap step 2): GreedyPolicy._hoisted answers it, before any other rule
+            return self.gr.choose(g, p, kind, options, info);
+        }
+        if self.cfg.er_line != 0.0 {
+            if let Some(j) = super::erline::choose(g, kind, options) {
+                return Some(j);
+            }
+        }
+        if let Some(n) = self.deck_note(g, p) {
+            if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
+                return Some(j);
+            }
+            if let Some(j) = super::notes::plan_discard(n, g, p, kind, options) {
+                return Some(j);
+            }
+        }
+        if self.cfg.er_plan != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
+            // the Leviathan plan's discards (leviathan.keep_bonus / discard_bonus): keep the engine and combo
+            // pieces, and among the rest throw an action first (it makes Olaf cheaper)
+            let own = |j: usize| match options[j] {
+                Choice::Card(u) if g.c(u).owner == p => Some(u),
+                _ => None,
+            };
+            let rest: Vec<usize> = (0..options.len()).filter(|&j| own(j).map_or(true, |u| !is_er_keep(g, u))).collect();
+            if !rest.is_empty() {
+                let acts: Vec<usize> = rest
+                    .iter()
+                    .copied()
+                    .filter(|&j| own(j).map_or(false, |u| g.c(u).d.ctype == crate::cards::CardType::Action))
+                    .collect();
+                let pool = if acts.is_empty() { rest } else { acts };
+                if pool.len() < options.len() {
+                    let sub: Vec<Choice> = pool.iter().map(|&j| options[j].clone()).collect();
+                    return self.gr.choose(g, p, kind, &sub, info).map(|k| pool[k]);
+                }
+            }
+        }
+        if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) && kind.starts_with("discard") && kind != "discard_from_opponent" {
+            // keep the combo pieces: pick among the other cards when there are any
+            let keep: Vec<usize> = (0..options.len())
+                .filter(|&j| !matches!(options[j], Choice::Card(u) if g.c(u).owner == p && is_piece(g, u)))
+                .collect();
+            if !keep.is_empty() && keep.len() < options.len() {
+                let sub: Vec<Choice> = keep.iter().map(|&j| options[j].clone()).collect();
+                return self.gr.choose(g, p, kind, &sub, info).map(|k| keep[k]);
+            }
+        }
+        self.gr.choose(g, p, kind, options, info)
     }
 }
 
@@ -1016,61 +1161,5 @@ fn er_logit(g: &Game, p: u8, a: &Action, c: &ErCtx, w: f64) -> f64 {
             if theirs <= 1 || !super::fundamentals::threatened(g, *u, 0) { 0.5 * w * lv.min(3.0) / 3.0 + 0.25 * w } else { 0.0 }
         }
         _ => 0.0,
-    }
-}
-
-impl HumanPolicy {
-    /// HumanPolicy.choose (GreedyPolicy._choose with the bot's own rules first)
-    fn choose_rules(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
-        super::deep::set_engine_w(self.cfg.deep.engine);
-        if info.default.is_some() {
-            // a hoisted choice (roadmap step 2): GreedyPolicy._hoisted answers it, before any other rule
-            return self.gr.choose(g, p, kind, options, info);
-        }
-        if self.cfg.er_line != 0.0 {
-            if let Some(j) = super::erline::choose(g, kind, options) {
-                return Some(j);
-            }
-        }
-        if let Some(n) = self.deck_note(g, p) {
-            if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
-                return Some(j);
-            }
-            if let Some(j) = super::notes::plan_discard(n, g, p, kind, options) {
-                return Some(j);
-            }
-        }
-        if self.cfg.er_plan != 0.0 && kind.starts_with("discard") && kind != "discard_from_opponent" {
-            // the Leviathan plan's discards (leviathan.keep_bonus / discard_bonus): keep the engine and combo
-            // pieces, and among the rest throw an action first (it makes Olaf cheaper)
-            let own = |j: usize| match options[j] {
-                Choice::Card(u) if g.c(u).owner == p => Some(u),
-                _ => None,
-            };
-            let rest: Vec<usize> = (0..options.len()).filter(|&j| own(j).map_or(true, |u| !is_er_keep(g, u))).collect();
-            if !rest.is_empty() {
-                let acts: Vec<usize> = rest
-                    .iter()
-                    .copied()
-                    .filter(|&j| own(j).map_or(false, |u| g.c(u).d.ctype == crate::cards::CardType::Action))
-                    .collect();
-                let pool = if acts.is_empty() { rest } else { acts };
-                if pool.len() < options.len() {
-                    let sub: Vec<Choice> = pool.iter().map(|&j| options[j].clone()).collect();
-                    return self.gr.choose(g, p, kind, &sub, info).map(|k| pool[k]);
-                }
-            }
-        }
-        if self.cfg.combo != 0.0 && (!self.cfg.combo_gate || vs_fast(g, p)) && kind.starts_with("discard") && kind != "discard_from_opponent" {
-            // keep the combo pieces: pick among the other cards when there are any
-            let keep: Vec<usize> = (0..options.len())
-                .filter(|&j| !matches!(options[j], Choice::Card(u) if g.c(u).owner == p && is_piece(g, u)))
-                .collect();
-            if !keep.is_empty() && keep.len() < options.len() {
-                let sub: Vec<Choice> = keep.iter().map(|&j| options[j].clone()).collect();
-                return self.gr.choose(g, p, kind, &sub, info).map(|k| keep[k]);
-            }
-        }
-        self.gr.choose(g, p, kind, options, info)
     }
 }

@@ -12,6 +12,8 @@
 //!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
 //!                                          default when its own deck matches one (bot_config alone keeps them off)
 //!   "zach-nofocus"                         the search without focus fire (bot/focus.rs), on by default
+//!   "zach-noreach"                         never ink the only playable card, even below an unreachable one (BotConfig
+//!                                          ink_reach, on by default)
 //!   "zach-noexpose"                        the search without the free-kill quest penalty (bot/expose.rs), on by
 //!                                          default (expose=0.01)
 //!   "mooo+cfg:principles=1,race=0.5"       any numeric or on/off BotConfig field set by name (BotConfig::set);
@@ -111,6 +113,15 @@ pub fn starscreen_search() -> SearchConfig {
     SearchConfig { leaf: "value".into(), leaf_fund: 0.05, ..default_search() }
 }
 
+/// SEGHER's search, the control-deck specialist (Hayden, 2026-12-11; results/segher/README.md): the roster search
+/// (`default_search`: 3 turns deep, value-model leaf) with turn lines on (bot/lines.rs: set-up + payoff lines as
+/// extra candidates, played out whole in their rollouts, and the best line's cards kept out of the inkwell) and 96
+/// rollouts a decision instead of 36. MOOO's instincts, with the hand-aware ink choice and mulligan on (see `spec`).
+/// Built for Circle of Life / Emerald/Amethyst style decks.
+pub fn segher_search() -> SearchConfig {
+    SearchConfig { lines: true, sims: 96, ..default_search() }
+}
+
 /// The roster. MOOO plays without search by default and may be given it; ZACH is MOOO with the search on. CODY and
 /// MATT search one turn ahead by default since 2026-12-10 (`one_turn_search`; "cody-search" turns it off, and
 /// "cody-classic" / "matt-classic" are the bots from before that day, without search).
@@ -197,6 +208,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "mooo" => (lower.as_str(), true, None),
         // any other bot that bot_config knows (e.g. new model versions) may search too
         other if bot_config(other).is_some() => (other, true, None),
+        "segher" => ("mooo", true, Some(segher_search())),
         "starscreen" => ("mooo", true, Some(starscreen_search())),
         // DEVEN (lorcana/bots.py "deven" is Optimus + the card-text roadmap features; Rust has no Optimus): MOOO's
         // instincts under the roster search, with DEVEN's features (human::deven)
@@ -204,24 +216,31 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         _ => return None,
     };
     let mut cfg = bot_config(bot)?;
+    // SEGHER: the hand-aware ink choice and mulligan (bot/human.rs hand_ink / hand_mull, PR 232) on by default
+    // (Hayden, 2026-12-11; results/segher: +2.5 +- 3.1 on the control bench, and closer to what people do)
+    if lower == "segher" {
+        cfg.hand_ink = 16.0;
+        cfg.hand_mull = 0.05;
+    }
     // MATT the racer: the lore race layer (as "mooo-race"); its search turns `race` on below in `resolve`
     if lower == "matt" {
         cfg.lethal = true;
     }
     // deck notes on, except for the -v4 bots, which stay the Python bots move for move
-    cfg.notes = cfg.net != super::human::Net::V4;
+    cfg.notes = cfg.net != super::human::Net::V4 && !cfg.pure;
     // deep principles (bot/deep.rs) on at weight 1 for the same bots (Hayden, 2026-12-10); "-nodeep" turns them
     // off, "-deep@..." sets the pieces and weights
-    if cfg.net != super::human::Net::V4 {
+    if cfg.net != super::human::Net::V4 && !cfg.pure {
         cfg.deep = super::deep::DeepCfg::all();
     }
     let name: &'static str = match lower.as_str() {
-        "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" | "deven" => crate::state::intern(&lower),
+        "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" | "segher" | "deven" => crate::state::intern(&lower),
         _ => cfg.name,
     };
     // the turn planner on by default (Hayden, 2026-12-10; results/turnplan), except for the -v4 bots (Python-identical)
     // and the bots that search by default (the planner adds nothing under the search)
-    let turnplan = (cfg.net != super::human::Net::V4 && search.is_none()).then(TurnPlanConfig::default);
+    // (HUMAN neither: it plays the human move model's own pick)
+    let turnplan = (cfg.net != super::human::Net::V4 && search.is_none() && !cfg.pure).then(TurnPlanConfig::default);
     let plan_under_search = matches!(lower.as_str(), "cody-v2" | "matt-v2");
     let turnplan = if plan_under_search { Some(TurnPlanConfig::default()) } else { turnplan };
     Some(BotSpec { name, cfg, allow_search, search, turnplan, plan_under_search })
@@ -273,9 +292,16 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-nofocus": the search without focus fire (bot/focus.rs), which every search bot uses by default
     let no_focus = name.contains("-nofocus");
     let name = &name.replace("-nofocus", "");
+    // "-noreach": never ink the only card we could play, even with an unreachable card in hand (BotConfig
+    // ink_reach, on by default); its search's rollout bot too
+    let no_reach = name.contains("-noreach");
+    let name = &name.replace("-noreach", "");
     // "-noexpose": the search without the free-kill quest penalty (bot/expose.rs), on by default
     let no_expose = name.contains("-noexpose");
     let name = &name.replace("-noexpose", "");
+    // "-nodraw": a search bot without the draw value (draw_play=1, draw_keep=3), on by default for search bots
+    let no_draw = name.contains("-nodraw");
+    let name = &name.replace("-nodraw", "");
     // "-turnplan": play without the turn planner, which the plain roster bots use by default
     let no_plan = name.contains("-turnplan");
     let name = &name.replace("-turnplan", "");
@@ -306,6 +332,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
                 return Err(format!("{bot} is not allowed to use the search"));
             }
             let opts = sw["+search".len()..].trim_start_matches(':');
+            // HUMAN's search ("human+search") is the default search: HUMAN's instincts rank the moves and make the
+            // ink, effect and mulligan choices, MOOO plays out the rollouts (results/human-bot: 54% vs MOOO and
+            // 63.6% human agreement, against 45% and 62.3% with HUMAN in the rollouts, "human+search:roll=human")
             s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
@@ -360,6 +389,14 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             c.expose = 0.0;
         }
     }
+    if no_reach {
+        s.cfg.ink_reach = false;
+        if let Some(c) = s.search.as_mut() {
+            if !c.roll.contains("ink_reach") {
+                c.roll = if c.roll.contains("+cfg:") { format!("{},ink_reach=false", c.roll) } else { format!("{}+cfg:ink_reach=false", c.roll) };
+            }
+        }
+    }
     if no_deep {
         s.cfg.deep = super::deep::DeepCfg::default();
     }
@@ -375,6 +412,13 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     if no_notes {
         s.cfg.notes = false;
     }
+    // draw value on for every search bot (Hayden, 2026-12-11: value draw cards higher on every deck;
+    // results/spectate-2026-12-10/draw.md): its own move choice favours draw plays and keeps draw spells out of
+    // the inkwell; its rollouts play as before
+    if s.search.is_some() && !no_draw {
+        s.cfg.draw_play = 1.0;
+        s.cfg.draw_keep = 3.0;
+    }
     for kv in cfg_opts.iter().flat_map(|o| o.split(',')).filter(|kv| !kv.is_empty()) {
         let (k, v) = kv.split_once('=').ok_or_else(|| format!("bot setting {kv}: expected key=value"))?;
         s.cfg.set(k.trim(), v.trim())?;
@@ -382,8 +426,8 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // with the search on, the planner only when the name asks for it ("+turnplan+search"); without it, on for every
     // bot but the -v4 ones ("zach-search" plays as "mooo")
     // nor for the "-race" / "-lethal" bots, whose lethal finder runs inside the bot's own move choice, which the
-    // planner replaces ("+turnplan" still turns it on)
-    s.turnplan = ((s.search.is_none() || s.plan_under_search) && s.cfg.net != super::human::Net::V4 && !s.cfg.lethal && s.cfg.race == 0.0)
+    // planner replaces ("+turnplan" still turns it on); nor for HUMAN (`pure`), which plays the human model's pick
+    s.turnplan = ((s.search.is_none() || s.plan_under_search) && s.cfg.net != super::human::Net::V4 && !s.cfg.lethal && s.cfg.race == 0.0 && !s.cfg.pure)
         .then(TurnPlanConfig::default);
     if plan.is_some() {
         s.turnplan = plan;

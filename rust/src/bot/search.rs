@@ -102,6 +102,10 @@ pub struct SearchConfig {
     /// - for the ones the opponent can take on our exerted characters) to the leaf's win logit; 0 = off
     #[serde(default)]
     pub leaf_expose: f64,
+    /// add this x (our cards in hand - theirs, clamped to +-4) to the leaf's win logit; 0 = off. Human games say
+    /// the value model underrates card advantage (results/human-principles: 2+ cards down costs another 11-13 pts)
+    #[serde(default)]
+    pub leaf_cards: f64,
     pub deep: super::deep::DeepCfg,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
@@ -189,6 +193,7 @@ impl Default for SearchConfig {
             leaf_combo: 0.0,
             leaf_deep: 0.0,
             leaf_expose: 0.0,
+            leaf_cards: 0.0,
             deep: super::deep::DeepCfg::default(),
             hide: true,
             guess: "uniform".into(),
@@ -380,7 +385,7 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
         l if l.starts_with("value@") => crate::value::model_at(&l["value@".len()..]).win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
     };
-    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 && cfg.leaf_deep == 0.0 && cfg.leaf_expose == 0.0 {
+    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 && cfg.leaf_deep == 0.0 && cfg.leaf_expose == 0.0 && cfg.leaf_cards == 0.0 {
         return v;
     }
     let v = v.clamp(1e-6, 1.0 - 1e-6);
@@ -396,6 +401,10 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     }
     if cfg.leaf_expose != 0.0 {
         z += cfg.leaf_expose * super::expose::leaf_term(h, p);
+    }
+    if cfg.leaf_cards != 0.0 {
+        let d = h.pl(p).hand.len() as f64 - h.pl(Game::opp(p)).hand.len() as f64;
+        z += cfg.leaf_cards * d.clamp(-4.0, 4.0);
     }
     1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
 }

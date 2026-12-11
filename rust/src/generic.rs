@@ -278,7 +278,7 @@ pub fn cond_ok(g: &Game, src: Uid, cond: &Val, ctx: Option<&Ctx>) -> bool {
         "own_has" => g.chars(p).iter().any(|&u| u != src && match_simple(g, u, a(1))),
         "opp_count" => g.chars(o).iter().filter(|&&u| match_simple(g, u, a(1))).count() as i32 >= a(2).int(),
         "any_in_play" => {
-            let pool = if a(2).truthy() { g.chars(o) } else { g.all_chars() };
+            let pool = if a(2).truthy() { g.chars(o).into_vec() } else { g.all_chars() };
             pool.iter().any(|&u| match_simple(g, u, a(1)))
         }
         "banished_this_turn" => match a(1).opt_str() {
@@ -311,7 +311,7 @@ pub fn cond_ok(g: &Game, src: Uid, cond: &Val, ctx: Option<&Ctx>) -> bool {
 
 /// Python _named: name, one of a dual name, or the full name.
 pub fn named(d: &CardDef, name: &str) -> bool {
-    d.name == name || d.name_parts.iter().any(|n| *n == name) || d.full_name() == name
+    d.name == name || d.name_parts.iter().any(|n| *n == name) || d.full() == name
 }
 
 pub fn type_ok(d: &CardDef, typ: Option<&str>) -> bool {
@@ -750,6 +750,33 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
             g.plm(p).type_discounts.add(t, a(1).int());
         }
         "look" => look(g, p, a(1).int() as usize, a(2), a(3).int())?,
+        "look_ink" => {
+            // How Far I'll Go: one of the top n into your hand, the rest into your inkwell facedown
+            let top: Vec<Uid> = g.pl(p).deck.iter().take(a(1).int() as usize).copied().collect();
+            if !top.is_empty() {
+                let x = g.ask_card(p, "look_take", &top, false).unwrap_or(top[0]);
+                g.move_to(x, Zone::Hand)?;
+                for &u in top.iter().filter(|&&u| u != x) {
+                    g.move_to(u, Zone::Inkwell)?;
+                    g.cm(u).exerted = a(2).truthy();
+                }
+            }
+        }
+        "loot_per" => {
+            // Tramp - Street-Smart Dog: draw a card for each ..., then choose and discard that many
+            let n = count_for_each(g, src, a(1).str()).max(0) as usize;
+            if n > 0 {
+                g.draw(p, n)?;
+                for _ in 0..n {
+                    let h = g.pl(p).hand.clone();
+                    if h.is_empty() {
+                        break;
+                    }
+                    let x = ab::py_or_first(g.ask_card(p, "discard_own", &h, false), &h);
+                    g.move_to(x, Zone::Discard)?;
+                }
+            }
+        }
         "scry" => {
             let top: Vec<Uid> = g.pl(p).deck.iter().take(a(1).int() as usize).copied().collect();
             if !top.is_empty() {

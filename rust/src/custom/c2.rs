@@ -314,7 +314,7 @@ fn wisdom_of_willow(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 fn ohana(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let mut opts: Vec<Uid> = g.chars(p).into_iter().filter(|&u| g.c(u).damage != 0).collect();
     if opts.is_empty() {
-        opts = g.chars(p);
+        opts = g.chars(p).into_vec();
     }
     let Some(t) = choose(g, p, opts, "heal", false)? else { return Ok(()) };
     let n = g.c(t).damage;
@@ -347,7 +347,7 @@ fn mystical_insight(g: &mut Game, s: Uid, _p: u8, _c: &mut Ctx) -> Res {
 
 // 11-42 Pocahontas - Following the Wind
 fn what_is_my_path(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
-    let mut opts = g.chars(p);
+    let mut opts = g.chars(p).into_vec();
     opts.extend(g.chars(Game::opp(p)));
     opts.retain(|&u| u != s && g.c(u).exerted);
     let opts = ab::choosable(g, p, opts);
@@ -604,7 +604,7 @@ fn boost_targets(g: &Game, p: u8, exclude: Option<Uid>) -> Vec<Uid> {
 }
 
 fn haunting_presence(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
-    let opts = g.chars(p);
+    let opts = g.chars(p).into_vec();
     let Some(t) = choose(g, p, opts, "banish_own", false)? else { return Ok(()) };
     banish(g, t)?;
     let opts = boost_targets(g, p, None);

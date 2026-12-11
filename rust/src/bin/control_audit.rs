@@ -97,7 +97,7 @@ fn play_one(hero: &str, opp: &str, hd: &[u16], od: &[u16], seed: u64, hero_seat:
                     g.do_action(&a)?;
                     continue;
                 }
-                let before: Vec<Uid> = g.chars(o);
+                let before: Vec<Uid> = g.chars(o).into_vec();
                 let hand_before: Vec<Uid> = g.pl(h).hand.clone();
                 let card = match &a {
                     Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) => Some((*u, name(&g, *u))),

@@ -167,7 +167,7 @@ fn toulouse_lock_value(g: &Game, p: u8) -> f64 {
 }
 
 fn stone_by_day_penalty(g: &Game, p: u8) -> f64 {
-    if g.pl(p).hand.len() < 3 || g.chars(p).iter().any(|&u| g.c(u).d.full_name() == "Angela - Night Warrior") {
+    if g.pl(p).hand.len() < 3 || g.chars(p).iter().any(|&u| g.c(u).d.full() == "Angela - Night Warrior") {
         return 0.0;
     }
     py_sum(

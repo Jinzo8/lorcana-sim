@@ -66,10 +66,10 @@ const GARGOYLE_ENABLERS: &[&str] = &["Demona - Imperious Spellcaster", "Goliath 
     "Demona - Scourge of the Wyvern Clan", "Shere Khan - Khan Industries CEO"];
 
 /// ai._act_name: full name of the card an action uses (played, sung, shifted, activated, questing, challenging)
-fn act_name(g: &Game, a: &Action) -> Option<String> {
+fn act_name(g: &Game, a: &Action) -> Option<&'static str> {
     match a {
         Action::Play(u) | Action::Sing(u, _) | Action::Shift(u, ..) | Action::Ability(u, ..) | Action::GenAbility(u, _)
-        | Action::Quest(u) | Action::Challenge(u, _) => Some(d(g, *u).full_name()),
+        | Action::Quest(u) | Action::Challenge(u, _) => Some(d(g, *u).full()),
         _ => None,
     }
 }
@@ -87,8 +87,8 @@ enum PayTest {
     ChallengeOrQuest,
 }
 
-fn in_set(set: &[&str], name: &Option<String>) -> bool {
-    name.as_deref().is_some_and(|n| set.contains(&n))
+fn in_set(set: &[&str], name: &Option<&'static str>) -> bool {
+    name.is_some_and(|n| set.contains(&n))
 }
 
 impl PayTest {
@@ -121,16 +121,16 @@ fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
     let pl = g.pl(p);
     let u = nets::act_card(a).unwrap();
     let dd = d(g, u);
-    let hand: Vec<String> = pl.hand.iter().filter(|&&x| x != u).map(|&x| d(g, x).full_name()).collect();
-    let board: Vec<String> = pl.play.iter().map(|&x| d(g, x).full_name()).collect();
-    let any = |v: &[String], set: &[&str]| v.iter().any(|n| set.contains(&n.as_str()));
+    let hand: Vec<&'static str> = pl.hand.iter().filter(|&&x| x != u).map(|&x| d(g, x).full()).collect();
+    let board: Vec<&'static str> = pl.play.iter().map(|&x| d(g, x).full()).collect();
+    let any = |v: &[&'static str], set: &[&str]| v.iter().any(|n| set.contains(n));
     let is_play = matches!(a, Action::Play(_) | Action::Shift(..));
-    let n = name.as_str();
+    let n = name;
     let mut tests = vec![];
     if is_play && dd.is_char() && !AFTER_CHAR.contains(&n) && pl.chars_played == 0 && any(&hand, AFTER_CHAR) {
         tests.push(PayTest::Is(AFTER_CHAR));
     }
-    if is_play && dd.is_char() && hand.iter().any(|x| x == RAGING_FIRE) {
+    if is_play && dd.is_char() && hand.iter().any(|&x| x == RAGING_FIRE) {
         tests.push(PayTest::IsOne(RAGING_FIRE));
     }
     if (is_play && PINGERS.contains(&n)) || (matches!(a, Action::Sing(..)) && PINGERS.contains(&n)) {
@@ -139,7 +139,7 @@ fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
     if matches!(a, Action::Challenge(..)) && any(&hand, FINISHERS) {
         tests.push(PayTest::Is(FINISHERS));
     }
-    if is_play && n == "Don Karnage - Khan's Courier" && hand.iter().any(|x| x == "Don Karnage - Debonair Pirate") {
+    if is_play && n == "Don Karnage - Khan's Courier" && hand.iter().any(|&x| x == "Don Karnage - Debonair Pirate") {
         tests.push(PayTest::KarnageShift);
     }
     if REDUCERS.contains(&n) && (matches!(a, Action::Ability(..) | Action::GenAbility(..) | Action::Quest(_)) || is_play) {
@@ -153,7 +153,7 @@ fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
             tests.push(PayTest::SongSinger);
         }
     }
-    if is_play && n == "Max Goof - Karaoke Star" && board.iter().any(|x| x == "Max Goof - Chart Topper") {
+    if is_play && n == "Max Goof - Karaoke Star" && board.iter().any(|&x| x == "Max Goof - Chart Topper") {
         tests.push(PayTest::ChartTopper);
     }
     if DROP_MAKERS.contains(&n) && is_play && any(&hand, DROP_PAYOFF) {
@@ -261,6 +261,50 @@ pub fn song_keep(g: &Game, p: u8, u: Uid) -> f64 {
         }
     }
     if songs >= 6 && payoffs >= 4 { 1.0 } else { 0.0 }
+}
+
+// ---------------------------------------------------------------- draw keep (opt-in, Rust only)
+thread_local! {
+    static DRAW_KEEP_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Weight of the draw keep bonus in the ink choice on this thread (BotConfig.draw_keep; 0 = off).
+pub fn draw_keep_w() -> f64 {
+    DRAW_KEEP_W.with(|c| c.get())
+}
+
+pub fn set_draw_keep_w(w: f64) {
+    DRAW_KEEP_W.with(|c| c.set(w));
+}
+
+/// Draw keep bonus (0 or 1): an action or song whose text draws cards or puts a card into your hand. In Hayden's own
+/// replays (full hands, results/spectate-2026-12-10/draw.md) the bot inked Strike a Good Match 2.2x as often as the
+/// human and Ohana Means Family 3x, and cast them far less. Read from card text, so no card names.
+pub fn draw_keep(g: &Game, u: Uid) -> f64 {
+    let dd = d(g, u);
+    if !dd.is(CardType::Action) {
+        return 0.0;
+    }
+    let t = dd.text.to_ascii_lowercase();
+    if t.contains("draw") || t.contains("into your hand") {
+        1.0
+    } else {
+        0.0
+    }
+}
+
+/// Draw play bonus (BotConfig.draw_play): 1 for an action or song that draws or puts a card into your hand, 0.5 for
+/// a character or item that does it when played (Hayden, 2026-12-11: value draw cards higher on every deck).
+pub fn draw_play(g: &Game, u: Uid) -> f64 {
+    if draw_keep(g, u) > 0.0 {
+        return 1.0;
+    }
+    let t = d(g, u).text.to_ascii_lowercase();
+    if t.contains("when you play this") && (t.contains("draw") || t.contains("into your hand")) {
+        0.5
+    } else {
+        0.0
+    }
 }
 
 // ---------------------------------------------------------------- recursion keep (opt-in, Rust only)
@@ -386,6 +430,10 @@ impl KeepValues<'_> {
         let copies = self.hand.iter().filter(|&&h| d(self.g, h).id == dd.id).count() as i32;
         let w = song_keep_w();
         let mut sk = if w != 0.0 && self.v2 { w * song_keep(self.g, self.p, u) } else { 0.0 };
+        let dw = draw_keep_w();
+        if dw != 0.0 {
+            sk += dw * draw_keep(self.g, u);
+        }
         let rw = recur_w();
         if rw != 0.0 {
             sk += rw * recur_keep(self.g, self.p, u, &self.hand);

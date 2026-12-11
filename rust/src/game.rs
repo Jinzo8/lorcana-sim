@@ -213,7 +213,7 @@ impl Game {
         Game {
             rng: self.rng.clone(),
             policies: [Some(p0), Some(p1)],
-            cards: self.cards.clone(),
+            cards: crate::state::clone_cards(&self.cards),
             players: self.players.clone(),
             turn: self.turn,
             winner: self.winner,
@@ -418,7 +418,8 @@ impl Game {
         }
     }
 
-    pub fn chars(&self, p: u8) -> Vec<Uid> {
+    /// p's characters in play, in play order (inline up to 16: no allocation)
+    pub fn chars(&self, p: u8) -> crate::state::Uids {
         self.pl(p)
             .play
             .iter()
@@ -428,7 +429,7 @@ impl Game {
     }
 
     pub fn all_chars(&self) -> Vec<Uid> {
-        let mut v = self.chars(0);
+        let mut v = self.chars(0).into_vec();
         v.extend(self.chars(1));
         v
     }

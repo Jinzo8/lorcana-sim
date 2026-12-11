@@ -102,7 +102,7 @@ fn clock(need: i32, lore: i32) -> f64 {
 
 fn side(g: &Game, q: u8, out: &mut Vec<f64>) {
     let pl = g.pl(q);
-    let chars: Vec<Uid> = g.chars(q);
+    let chars: Vec<Uid> = g.chars(q).into_vec();
     let lv: Vec<i32> = chars.iter().map(|&u| ab::lore_value(g, u)).collect();
     let board_lore: i32 = lv.iter().sum();
     let need = (WIN_LORE - pl.lore).max(0);
