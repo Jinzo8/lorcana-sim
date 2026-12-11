@@ -9,8 +9,9 @@
 //!            random legal moves (~25,000 games/s on 4 threads); any roster name works (bot/roster.rs):
 //!            "mooo-turnplan" (rules only, ~180 games/s), "mooo" (turn planner, ~18 games/s). Search bots work too,
 //!            but slowly. Default: random.
-//! --decks    a deck pool (cards::deck_pool), or "random": every game both players get 15 random non-legacy cards
-//!            x4, so every card in the pool gets played. Default: random.
+//! --decks    a deck pool (cards::deck_pool, or "s14": every named deck with a set 14 card), or "random": every game
+//!            both players get 15 random non-legacy cards x4, so every card in the pool gets played; "random:POOL"
+//!            draws those cards only from that deck pool's cards (e.g. random:s14). Default: random.
 //! --matchup  with exactly two named decks: every game is deck A vs deck B (no mirrors); the decks swap seats every
 //!            fourth game, so each deck plays first and second, and with each bot, equally often.
 //! --include  card ids (e.g. "C14_16") put into every random deck as 4 copies each, to test those cards' abilities.
@@ -18,6 +19,12 @@
 //! --cards    per-card CSV: games in a deck, win rate of the deck holding it, times played / quested / challenged /
 //!            activated, and how often each ability hook fired and changed the game (stats.rs).
 //! --no-stats skips the ability counters (about 2x faster with random bots).
+//! --log DIR  training positions (learn::data shard format, read by policy_train and learn::data::Data): every
+//!            decision with 2+ legal moves where the bot didn't ink, as the mover saw it (policy::observe, no hidden
+//!            cards), with the move the bot picked as the target. The flag bit F_WON marks positions whose mover won
+//!            the game, for value training; split by game key "fastsim:SEED" (learn::data::split_of). Each worker
+//!            writes DIR/f<seed>_w<worker>_<n>.bin.gz every --per-shard games (default 500). --log-every N keeps
+//!            every N-th decision (default 1). Data stays out of git: keep DIR under data/.
 //!
 //! Prints a summary: speed, win rates by bot, seat and deck, game length, games with no winner, crashes with their
 //! seeds (each game is caught, so one engine panic doesn't stop the run; replay it with --seed S --games 1
@@ -34,6 +41,9 @@ use std::time::Instant;
 use lorcana::bot::roster;
 use lorcana::cards::{by_id, card, db, deck, deck_pool, CardType};
 use lorcana::game::Action;
+use lorcana::learn::data::{write_shard, RawPos, F_WON};
+use lorcana::learn::distill::{to_raw, Rec};
+use lorcana::learn::policy::CtxTracker;
 use lorcana::generic;
 use lorcana::policy::{AskInfo, Choice, Policy, RandomPolicy};
 use lorcana::rng::PyRandom;
@@ -49,6 +59,8 @@ struct Watched {
     moves: Option<Vec<[u64; 4]>>,
     /// where the counts go when the game is dropped
     sink: Moves,
+    /// --log: the decisions recorded so far (every --log-every-th non-ink move with 2+ legal moves)
+    log: Option<(Arc<Mutex<Vec<Rec>>>, CtxTracker, u64, u64)>,
 }
 
 impl Watched {
@@ -73,6 +85,18 @@ impl Policy for Watched {
             let _p = Paused::new();
             self.pol.choose_action(g, p, actions)
         };
+        if let Some((recs, ctx, every, n)) = self.log.as_mut() {
+            if actions.len() >= 2 && !matches!(actions[i], Action::Ink(_)) {
+                *n += 1;
+                if *n % *every == 0 {
+                    let _p = Paused::new();
+                    let zero = vec![0.0; actions.len()];
+                    let c = ctx.get(g);
+                    recs.lock().unwrap().push(Rec::new(g, p, actions, &c, &zero, &zero, i, i, vec![None; actions.len()]));
+                }
+            }
+            ctx.record(g, &actions[i]);
+        }
         match &actions[i] {
             Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) => self.note(g, *u, 0),
             Action::Quest(u) => self.note(g, *u, 1),
@@ -150,6 +174,7 @@ struct Cfg {
     pool: Vec<u16>,
     seed: u64,
     stats: bool,
+    log_every: u64,
 }
 
 #[derive(Default)]
@@ -167,6 +192,8 @@ struct Agg {
     /// card idx -> [games in a deck, wins of that deck]
     in_deck: BTreeMap<u16, [u64; 2]>,
     crashes: Vec<(u64, String)>,
+    /// training positions written (--log)
+    positions: u64,
 }
 
 fn add(m: &mut [u64; 2], won: bool) {
@@ -174,7 +201,7 @@ fn add(m: &mut [u64; 2], won: bool) {
     m[1] += won as u64;
 }
 
-fn play(cfg: &Cfg, i: u64, moves: &Moves, agg: &mut Agg) -> serde_json::Value {
+fn play(cfg: &Cfg, i: u64, moves: &Moves, agg: &mut Agg, log: Option<&mut Vec<RawPos>>) -> serde_json::Value {
     let s = cfg.seed + i;
     let mut rng = PyRandom::new(s.wrapping_mul(7919).wrapping_add(17));
     let swap = (i / 2) % 2 == 1;
@@ -195,11 +222,13 @@ fn play(cfg: &Cfg, i: u64, moves: &Moves, agg: &mut Agg) -> serde_json::Value {
         ([a, b], [da, db])
     };
     let first = (i % 2) as u8;
+    let recs: [Arc<Mutex<Vec<Rec>>>; 2] = Default::default();
     let pols: [Box<dyn Policy>; 2] = [0, 1].map(|q: u64| {
         Box::new(Watched {
             pol: make_bot(&names[q as usize], s * 13 + 1 + q),
             moves: cfg.stats.then(Vec::new),
             sink: moves.clone(),
+            log: log.is_some().then(|| (recs[q as usize].clone(), CtxTracker::default(), cfg.log_every, 0)),
         }) as Box<dyn Policy>
     });
     let res = catch_unwind(AssertUnwindSafe(|| {
@@ -232,8 +261,22 @@ fn play(cfg: &Cfg, i: u64, moves: &Moves, agg: &mut Agg) -> serde_json::Value {
                     }
                 }
             }
-            serde_json::json!({"seed": s, "bots": names, "decks": dn, "first": first, "winner": w,
-                               "turns": turn, "lore": lore})
+            let mut logged = 0;
+            if let Some(out) = log {
+                let key = format!("fastsim:{s}");
+                for q in 0..2u8 {
+                    let r = std::mem::take(&mut *recs[q as usize].lock().unwrap());
+                    for (mut raw, _) in to_raw(&key, q, r) {
+                        if w == Some(q) {
+                            raw.flags |= F_WON;
+                        }
+                        out.push(raw);
+                        logged += 1;
+                    }
+                }
+            }
+            serde_json::json!({"seed": s, "key": format!("fastsim:{s}"), "bots": names, "decks": dn, "first": first,
+                               "winner": w, "turns": turn, "lore": lore, "positions": logged})
         }
         Err(e) => {
             let msg = e
@@ -280,8 +323,14 @@ fn main() {
         make_bot(b, 1); // fail fast on a bad name
     }
     let decks_arg = get("--decks").unwrap_or("random".into());
-    let random_decks = decks_arg == "random";
-    let decks = if random_decks { Vec::new() } else { deck_pool(&decks_arg) };
+    // "random:POOL": random piles drawn only from the cards of that deck pool (e.g. random:s14)
+    let (random_decks, card_pool) = match decks_arg.strip_prefix("random") {
+        Some("") => (true, None),
+        Some(rest) => (true, Some(rest.trim_start_matches(':').to_string())),
+        None => (false, None),
+    };
+    let named = |spec: &str| deck_pool(spec);
+    let decks = if random_decks { Vec::new() } else { named(&decks_arg) };
     for d in decks.iter() {
         deck(d).unwrap_or_else(|| panic!("unknown deck {d}"));
     }
@@ -300,8 +349,32 @@ fn main() {
     if matchup && decks.len() != 2 {
         panic!("--matchup needs exactly two named decks");
     }
-    let pool: Vec<u16> = db().cards.iter().filter(|c| !c.legacy).map(|c| c.idx).collect();
-    let cfg = Arc::new(Cfg { bots, decks, random_decks, matchup, include, pool, seed, stats: !has("--no-stats") });
+    let pool: Vec<u16> = match &card_pool {
+        None => db().cards.iter().filter(|c| !c.legacy).map(|c| c.idx).collect(),
+        Some(spec) => {
+            let mut v: Vec<u16> = named(spec).iter().flat_map(|d| deck(d).expect("unknown deck")).collect();
+            v.sort_unstable();
+            v.dedup();
+            v
+        }
+    };
+    let log_dir = get("--log").map(std::path::PathBuf::from);
+    if let Some(d) = &log_dir {
+        std::fs::create_dir_all(d).expect("--log DIR");
+    }
+    let log_every: u64 = get("--log-every").map(|x| x.parse().expect("--log-every")).unwrap_or(1).max(1);
+    let per_shard: u64 = get("--per-shard").map(|x| x.parse().expect("--per-shard")).unwrap_or(500).max(1);
+    let cfg = Arc::new(Cfg {
+        bots,
+        decks,
+        random_decks,
+        matchup,
+        include,
+        pool,
+        seed,
+        stats: !has("--no-stats"),
+        log_every,
+    });
 
     // engine panics are caught per game and reported in the summary; keep stderr quiet
     std::panic::set_hook(Box::new(|_| {}));
@@ -311,21 +384,37 @@ fn main() {
     let moves: Moves = Arc::new(Mutex::new(Vec::new()));
     let t0 = Instant::now();
     let handles: Vec<_> = (0..threads)
-        .map(|_| {
-            let (cfg, next, out, moves) = (cfg.clone(), next.clone(), out.clone(), moves.clone());
+        .map(|w| {
+            let (cfg, next, out, moves, log_dir) = (cfg.clone(), next.clone(), out.clone(), moves.clone(), log_dir.clone());
             std::thread::spawn(move || {
                 stats::enable(cfg.stats);
                 let mut agg = Agg::default();
+                let mut buf: Vec<RawPos> = Vec::new();
+                let (mut in_buf, mut shard) = (0u64, 0usize);
+                let mut flush = |buf: &mut Vec<RawPos>, shard: &mut usize| {
+                    if let (Some(d), false) = (&log_dir, buf.is_empty()) {
+                        write_shard(&d.join(format!("f{}_w{w:02}_{:04}.bin.gz", cfg.seed, *shard)), buf);
+                        buf.clear();
+                        *shard += 1;
+                    }
+                };
                 loop {
                     let i = next.fetch_add(1, Ordering::Relaxed) as u64;
                     if i >= games {
                         break;
                     }
-                    let line = play(&cfg, i, &moves, &mut agg);
+                    let line = play(&cfg, i, &moves, &mut agg, log_dir.is_some().then_some(&mut buf));
                     if let Some(o) = &out {
                         writeln!(o.lock().unwrap(), "{line}").unwrap();
                     }
+                    agg.positions += line["positions"].as_u64().unwrap_or(0);
+                    in_buf += 1;
+                    if in_buf >= per_shard {
+                        flush(&mut buf, &mut shard);
+                        in_buf = 0;
+                    }
                 }
+                flush(&mut buf, &mut shard);
                 (agg, stats::take())
             })
         })
@@ -359,6 +448,7 @@ fn main() {
             e[1] += v[1];
         }
         agg.crashes.extend(a.crashes);
+        agg.positions += a.positions;
         if counts.len() < c.len() {
             counts.resize(c.len(), CardCount::default());
         }
@@ -390,6 +480,9 @@ fn main() {
             agg.no_winner,
             agg.crashes.len()
         );
+    }
+    if let Some(d) = &log_dir {
+        println!("logged {} training positions to {}", agg.positions, d.display());
     }
     if cfg.bots[0] != cfg.bots[1] {
         println!("\nwin rate by bot:");

@@ -44,7 +44,15 @@ counters (~15,000 without), `mooo-turnplan` ~180 games/s, `mooo` ~18 games/s (se
 fastsim --games 50000 --cards cards.csv                       # random bots, random decks: ability coverage of every card
 fastsim --include 9-24,12-65 --games 5000 --cards cards.csv    # put 4 of each into every random deck to test them
 fastsim --bots mooo-turnplan,mooo --decks proven --games 2000 --out games.jsonl   # bot vs bot, win rates by bot/seat/deck
+fastsim --decks random:s14 --games 50000 --cards cards.csv    # ability coverage of the cards in the set 14 decks
+fastsim --bots mooo-turnplan --decks s14 --games 20000 --log data/fastsim-s14   # training positions, set 14 decks
 ```
+
+`--decks s14` is every named deck with a set 14 card (`cards::deck_pool("s14")`, also taken by `valuedata selfplay
+--decks s14`). `--log DIR` writes every non-ink decision with 2+ legal moves as a training position in the
+`learn::data` shard format that `policy_train` reads (what the mover saw, the move the bot picked, and flag `F_WON`
+when the mover went on to win); `mooo-turnplan` logs ~60 positions a game at ~200 games/s. For value-model rows
+use `valuedata selfplay --bots mooo-turnplan --decks s14`.
 
 It prints speed, win rates by bot, seat and deck, game length, crashes with their seeds (each game is caught), and
 the cards whose triggered or activated abilities never changed the game in `--min-plays` plays. `--cards` writes

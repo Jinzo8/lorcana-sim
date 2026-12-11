@@ -52,6 +52,8 @@ pub fn hash64(s: &str) -> u64 {
 
 pub const F_PARTIAL: u8 = 1;
 pub const F_S14: u8 = 2;
+/// (bot games, bin/fastsim --log) the mover went on to win the game
+pub const F_WON: u8 = 8;
 
 /// One training position.
 pub struct RawPos {

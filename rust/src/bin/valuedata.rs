@@ -232,7 +232,7 @@ fn selfplay(args: &[String]) {
         if b.contains("+search") { vec![b.to_string()] } else { b.split(',').map(String::from).collect() }
     }).collect();
     let decks: Vec<String> = match get("--decks") {
-        Some(d) => d.split(',').map(String::from).collect(),
+        Some(d) => lorcana::cards::deck_pool(&d),
         None => db().deck_order.clone(),
     };
     // --entries file.json: [{"bot": .., "deck": ..}, ..]; each game draws two different entries (a bot keeps its
