@@ -108,3 +108,24 @@ before building anything.
 Control vs aggro is 19 games here. The older duels.ink replays on Hayden's PC show the owner's full hand and
 decklist. Running the same labels over them would give exact ink choices (no spectating bias) and enough control
 vs aggro games to measure mulligans and the early turns, which the spectated games mostly miss.
+
+## First try at gap 1: `song_keep` (opt-in, 2026-12-11)
+
+`rust/src/bot/greedy.rs` `song_keep`: in a deck with 6+ songs costing 4 or less and 4+ other cards whose text
+mentions songs, cheap songs and those cards get `W` keep-value points in the ink choice. Off by default; on with
+`+cfg:song_keep=W` (e.g. `mooo+cfg:song_keep=2`).
+
+Behaviour check, `control_audit --hero <bot> --opp mooo --deck circle-of-life-worlds --vs
+amber-steel-worlds,princess-aggro-worlds --games 100` (200 games each, same seeds):
+
+| | win | Max Goof - Rebellious Teen ink / play / stuck | Strike a Good Match ink / play | Meilin Lee ink / play |
+| --- | --- | --- | --- | --- |
+| mooo | 26.5% | 78 / 12 / 5 | 59 / 27 | 38 / 54 |
+| song_keep=2 | 28.0% | 73 / 11 / 8 | 58 / 28 | 35 / 56 |
+| song_keep=6 | 26.5% | 66 / 14 / 10 | 50 / 33 | 29 / 58 |
+
+The keep bonus barely moves the ink choice and does not change results. Kept copies of Max Goof - Rebellious Teen
+mostly end up stuck in hand: the bot plays it 11-14% of the time it sees it, where humans play it in 25 of the 30
+uses. So the gap is in what the bot plays as well as what it inks. It does not value playing a 2/2 whose effect
+returns Malicious from the discard. A next try would add that value to the move choice (the song in the discard,
+weighted by how many opposing characters it would kill), not only to the ink choice.
