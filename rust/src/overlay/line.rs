@@ -5,7 +5,6 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::Instant;
 
-use crate::bot::human::HumanPolicy;
 use crate::bot::roster;
 use crate::bot::search::SearchPolicy;
 use crate::game::{Action, Game};
@@ -16,7 +15,9 @@ use crate::state::{Uid, Zone};
 pub fn searcher(bot: &str, seed: u64) -> Result<SearchPolicy, String> {
     let s = roster::resolve(bot)?;
     let cfg = s.search.clone().ok_or_else(|| format!("{bot} has no search (try zach or mooo+search)"))?;
-    let mut pol = SearchPolicy::wrap(Box::new(HumanPolicy::new(s.cfg.clone(), seed)), cfg, seed);
+    // the bot as the roster builds it, so a turn planner under the search ("+turnplan+search", CODY, MATT) is kept
+    // (before 2026-12-11 the overlay built the bare instincts and silently dropped it)
+    let mut pol = SearchPolicy::wrap(roster::make_bot(&s, seed), cfg, seed);
     // the overlay asks the rollouts whether to ink, not the bot's "enough ink" rule (2026-12-10: 6 ink, 3 cards
     // in hand, the plan never inked)
     pol.cfg.ink_search = true;
@@ -135,6 +136,8 @@ pub struct Line {
     /// the searched candidates (move, mean rollout win chance, rollouts) at plan step `scored_step`
     pub scores: Vec<(Action, f64, usize)>,
     pub scored_step: usize,
+    /// set when `fill_ink` changed the search's order so the turn spends more of its ink (the card moved first)
+    pub refit: Option<String>,
     pub ms: u64,
 }
 
@@ -302,6 +305,53 @@ fn info_first(g: &Game, bot: &str, seed: u64, me: u8, pol: &mut SearchPolicy, mu
     Ok(line)
 }
 
+/// Use all the ink (Hayden 2026-12-11: turn 2, 3 ink, Pluto - Friendly Pooch, Mickey Mouse - Best in Town and
+/// Grandmother Willow - Ancient Advisor in hand: the plan played Pluto then Mickey and left 1 ink unused, while
+/// Willow first makes the next character 1 cheaper and fits all three). The search judges one move at a time on a
+/// few rollouts, so an order that wastes ink can win by noise or by the bot's own pick standing. When the plan
+/// ends with ink unused and a cheap card still in hand, try that card in front of each of the plan's first plays
+/// (the rest of the plan followed while legal, then the search again) and keep the order that ends best by
+/// `outcome` (strictly better: more lore, more characters). Returns the line and the card moved, if any.
+#[allow(clippy::too_many_arguments)]
+fn fill_ink(g: &Game, bot: &str, seed: u64, me: u8, pol: &mut SearchPolicy, line: Moves, steps: usize,
+            exclude: &[String]) -> Result<(Moves, Option<Uid>), String> {
+    let left = line.2.ink_available(me);
+    if line.1 == "won" || left <= 0 || line.2.active != me {
+        return Ok((line, None));
+    }
+    let played: Vec<Uid> = line.0.iter().filter_map(main_card).collect();
+    // where a card can go: in front of the plan's first two plays (shifts and songs count)
+    let spots: Vec<usize> = line.0.iter().enumerate()
+        .filter(|(_, a)| matches!(a, Action::Play(_) | Action::Shift(..) | Action::Sing(..)))
+        .map(|(k, _)| k).take(2).collect();
+    // cards still in hand afterwards, cheap enough that a discount or the spare ink could pay for them
+    let cands: Vec<Uid> = line.2.pl(me).hand.iter().copied()
+        .filter(|&u| !played.contains(&u) && g.pl(me).hand.contains(&u) && g.c(u).d.cost <= left + 1).collect();
+    let body: Vec<Action> = line.0.iter().filter(|a| **a != Action::End).cloned().collect();
+    let mut best: Option<(Moves, Uid)> = None;
+    for &k in &spots {
+        for &u in &cands {
+            let mv = Action::Play(u);
+            let mut prefix: Vec<Action> = body[..k].to_vec();
+            prefix.push(mv.clone());
+            prefix.extend(body[k..].iter().cloned());
+            // the prefix up to the moved card must be legal as is, and the card must be a move the caller allows
+            let Some(alt) = play_line(g, bot, seed, me, pol, &prefix, k + 1, steps, exclude)? else { continue };
+            if blind(g, &mv) || exclude.contains(&mv.fmt()) {
+                continue;
+            }
+            let bar = best.as_ref().map(|b| &b.0).unwrap_or(&line);
+            if alt.1 != "won" && outcome(&alt.2, me) > outcome(&bar.2, me) && alt.2.ink_available(me) < bar.2.ink_available(me) {
+                best = Some((alt, u));
+            }
+        }
+    }
+    Ok(match best {
+        Some((alt, u)) => (alt, Some(u)),
+        None => (line, None),
+    })
+}
+
 /// The search's move in `g` and the rest of our turn (at most `steps` moves), each later move asked of the same
 /// search on a copy of the game, information first; then the plan played once more on a copy that notes what each
 /// move's effects did, stopping where a move finds a card the game hasn't shown. `exclude`: moves (Action::fmt
@@ -328,6 +378,8 @@ pub fn search_line_ex(g: &Game, bot: &str, seed: u64, me: u8, steps: usize, excl
         }
     }
     let moves = info_first(g, bot, seed, me, &mut pol, first, steps, exclude)?;
+    let (moves, refit) = fill_ink(g, bot, seed, me, &mut pol, moves, steps, exclude)?;
+    let refit = refit.map(|u| g.c(u).d.full_name());
 
     // play the plan again (same game, same fresh policies: the same game) and note what each move did
     let notes: Notes = Rc::new(RefCell::new(Vec::new()));
@@ -335,7 +387,7 @@ pub fn search_line_ex(g: &Game, bot: &str, seed: u64, me: u8, steps: usize, excl
     let wrap = |p: Box<dyn Policy>| -> Box<dyn Policy> { Box::new(Recorder { inner: p, notes: notes.clone() }) };
     let mut h = g.clone_with([wrap(a0), wrap(a1)]);
     let mut line = Line { plan: vec![], games: vec![], notes: vec![], after: bare(g), end: moves.1.clone(), how,
-                          scores, scored_step, ms: 0 };
+                          scores, scored_step, refit, ms: 0 };
     for a in &moves.0 {
         if !h.legal_actions().contains(a) {
             line.end = "steps".into(); // can't happen (same game, same policies); stop the plan if it does

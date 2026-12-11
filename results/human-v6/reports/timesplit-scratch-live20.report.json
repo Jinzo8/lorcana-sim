@@ -1,0 +1,155 @@
+{
+  "config": {
+    "hidden": [
+      256,
+      128
+    ],
+    "dim": 32,
+    "lr": 0.0020000000949949026,
+    "batch": 256,
+    "wd": 0.05000000074505806,
+    "min_count": 3,
+    "partial_weight": 1.0,
+    "live_weight": 20.0,
+    "gain": true,
+    "ctx": true,
+    "epochs": 4,
+    "seed": 1,
+    "init": null,
+    "offsets": false,
+    "anchor": 0.0,
+    "sharp": 1.0
+  },
+  "best_epoch": 3,
+  "log": [
+    {
+      "epoch": 0,
+      "val_top1": 0.61,
+      "val_nll": 0.977,
+      "v4_val_top1": 0.595,
+      "secs": 25.0
+    },
+    {
+      "epoch": 1,
+      "val_top1": 0.633,
+      "val_nll": 0.931,
+      "v4_val_top1": 0.595,
+      "secs": 45.0
+    },
+    {
+      "epoch": 2,
+      "val_top1": 0.644,
+      "val_nll": 0.906,
+      "v4_val_top1": 0.595,
+      "secs": 65.0
+    },
+    {
+      "epoch": 3,
+      "val_top1": 0.645,
+      "val_nll": 0.904,
+      "v4_val_top1": 0.595,
+      "secs": 86.0
+    }
+  ],
+  "results": {
+    "held_out_set14_full_hand": {
+      "positions": 4019,
+      "top1": 0.642,
+      "top3": 0.909,
+      "nll": 0.94,
+      "v4_top1": 0.574,
+      "v4_top3": 0.898,
+      "v4_nll": 1.059,
+      "greedy_top1": 0.47
+    },
+    "held_out_full_hand": {
+      "positions": 22888,
+      "top1": 0.647,
+      "top3": 0.921,
+      "nll": 0.905,
+      "v4_top1": 0.592,
+      "v4_top3": 0.906,
+      "v4_nll": 1.026,
+      "greedy_top1": 0.459
+    },
+    "held_out_rebuilt_hand": {
+      "positions": 30810,
+      "top1": 0.721,
+      "top3": 0.942,
+      "nll": 0.724,
+      "v4_top1": 0.684,
+      "v4_top3": 0.931,
+      "v4_nll": 0.814,
+      "greedy_top1": 0.54
+    },
+    "held_out_live": {
+      "positions": 10711,
+      "top1": 0.688,
+      "top3": 0.927,
+      "nll": 0.819,
+      "v4_top1": 0.643,
+      "v4_top3": 0.914,
+      "v4_nll": 0.922,
+      "greedy_top1": 0.5
+    },
+    "held_out_overruled": {
+      "positions": 0,
+      "top1": 0.0,
+      "top3": 0.0,
+      "nll": 0.0,
+      "v4_top1": 0.0,
+      "v4_top3": 0.0,
+      "v4_nll": 0.0,
+      "greedy_top1": 0.0
+    },
+    "held_out_full_hand_by_kind": {
+      "end": {
+        "n": 2835,
+        "top1": 0.68,
+        "v4_top1": 0.62
+      },
+      "play": {
+        "n": 9973,
+        "top1": 0.696,
+        "v4_top1": 0.66
+      },
+      "quest": {
+        "n": 5596,
+        "top1": 0.617,
+        "v4_top1": 0.529
+      },
+      "challenge": {
+        "n": 2506,
+        "top1": 0.491,
+        "v4_top1": 0.452
+      },
+      "sing": {
+        "n": 1204,
+        "top1": 0.603,
+        "v4_top1": 0.626
+      },
+      "shift": {
+        "n": 301,
+        "top1": 0.658,
+        "v4_top1": 0.535
+      },
+      "ability": {
+        "n": 199,
+        "top1": 0.492,
+        "v4_top1": 0.392
+      },
+      "gen_ability": {
+        "n": 888,
+        "top1": 0.639,
+        "v4_top1": 0.584
+      },
+      "move": {
+        "n": 95,
+        "top1": 0.442,
+        "v4_top1": 0.316
+      }
+    }
+  },
+  "train_positions": 346078,
+  "dense_ctx": 14
+}

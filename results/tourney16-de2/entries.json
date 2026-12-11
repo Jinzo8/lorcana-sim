@@ -1,0 +1,90 @@
+[
+ {
+  "name": "CODY",
+  "bot": "cody",
+  "deck": "amber-steel-worlds",
+  "r1_first": true
+ },
+ {
+  "name": "ZACH",
+  "bot": "zach",
+  "deck": "emerald-ruby-portugal"
+ },
+ {
+  "name": "MOOO-FUND",
+  "bot": "mooo+search:leaf_fund=0.05",
+  "deck": "princess-aggro-worlds",
+  "r1_first": true
+ },
+ {
+  "name": "MATT",
+  "bot": "matt",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "MOOO-TIE",
+  "bot": "mooo+search:quest_cand=true,leaf_tie=0.05",
+  "deck": "emerald-steel-mexico",
+  "r1_first": true
+ },
+ {
+  "name": "MOOO-SEARCH",
+  "bot": "mooo+search",
+  "deck": "emerald-ruby-sky"
+ },
+ {
+  "name": "MOOO-LEAFX",
+  "bot": "mooo+search:leaf_expose=0.1,expose=0",
+  "deck": "emerald-steel-mexico",
+  "r1_first": true
+ },
+ {
+  "name": "HUMAN",
+  "bot": "human+search",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "MOOO-NOEXPOSE",
+  "bot": "mooo+search:expose=0",
+  "deck": "princess-aggro-worlds",
+  "r1_first": true
+ },
+ {
+  "name": "SEGHER-CIRCLE",
+  "bot": "segher",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "MOOO-FOCUS",
+  "bot": "mooo+search:focus=true",
+  "deck": "amber-steel-worlds",
+  "r1_first": true
+ },
+ {
+  "name": "SEGHER-ER",
+  "bot": "segher",
+  "deck": "emerald-ruby-portugal"
+ },
+ {
+  "name": "MOOO-EXPOSE",
+  "bot": "mooo+search:expose=0.01",
+  "deck": "amber-steel-worlds",
+  "r1_first": true
+ },
+ {
+  "name": "SEGHER-EA",
+  "bot": "segher",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "MOOO-NODEEP",
+  "bot": "mooo+search-nodeep+cfg:mull_model=1",
+  "deck": "princess-aggro-worlds",
+  "r1_first": true
+ },
+ {
+  "name": "SEGHER-SKY",
+  "bot": "segher",
+  "deck": "emerald-ruby-sky"
+ }
+]

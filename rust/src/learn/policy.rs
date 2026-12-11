@@ -392,6 +392,18 @@ pub fn policy_net_d2() -> &'static PolicyNet {
     })
 }
 
+/// v6 (rust/data/policy_v6.json): v5 fine-tuned on the overlay's watched games as well (results/human-v6)
+pub fn policy_net_v6() -> &'static PolicyNet {
+    static N: OnceLock<PolicyNet> = OnceLock::new();
+    N.get_or_init(|| {
+        let d: Value = match std::env::var("LORCANA_POLICY_V6") {
+            Ok(path) => serde_json::from_str(&std::fs::read_to_string(&path).expect("read LORCANA_POLICY_V6")).unwrap(),
+            Err(_) => serde_json::from_str(include_str!("../../data/policy_v6.json")).unwrap(),
+        };
+        PolicyNet::from_json(&d)
+    })
+}
+
 /// Move ordering for a search: v5's log P_human of every move in `acts` (any subset of the legal moves, inks
 /// included: an ink move gets the lowest score, as the model doesn't rank inks). Uses the fast model, so no
 /// move is simulated.
