@@ -600,6 +600,8 @@ impl SearchPolicy {
         let mut rng = PyRandom::new(mix(s) >> 11);
         self.guess.redeal(&mut h, p, &mut rng);
         h.rng = PyRandom::new(mix(s ^ 0xABCD) >> 11);
+        // the effect being resolved, so the bot's "search_targets" can replay it on this copy (DEVEN)
+        h.cur_call = g.cur_call.clone();
         h
     }
 
@@ -1001,6 +1003,9 @@ impl SearchPolicy {
 impl Policy for SearchPolicy {
     fn typed_decisions(&self) -> bool {
         self.base.typed_decisions()
+    }
+    fn tracks_calls(&self) -> bool {
+        self.base.tracks_calls()
     }
     fn has_decide(&self) -> bool {
         self.base.has_decide()

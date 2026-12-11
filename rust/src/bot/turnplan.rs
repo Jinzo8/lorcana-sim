@@ -435,6 +435,9 @@ impl Policy for TurnPlanPolicy {
     fn typed_decisions(&self) -> bool {
         self.base.typed_decisions()
     }
+    fn tracks_calls(&self) -> bool {
+        self.base.tracks_calls()
+    }
     fn has_decide(&self) -> bool {
         self.base.has_decide()
     }

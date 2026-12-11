@@ -68,6 +68,8 @@ pub struct AskInfo<'a> {
     /// default= : the fixed rule's answer of a choice hoisted out of a hand-written card (roadmap step 2);
     /// Some(None) declines. Policies without typed_decisions() get it without being asked.
     pub default: Option<Option<Choice>>,
+    /// max= : how many more of the options this pick may still take (generic.pick passes n - i); None = 1
+    pub max: Option<i32>,
 }
 
 /// The modes of a "choose_mode" ask.
@@ -121,6 +123,11 @@ pub trait Policy {
     /// Python `typed_decisions = True` (GreedyPolicy and its subclasses): the policy answers choices that carry a
     /// default (hoisted choices, the bag's order) itself; any other policy gets the default without being asked.
     fn typed_decisions(&self) -> bool {
+        false
+    }
+    /// The policy replays the effect being resolved when it is asked a choice (GreedyPolicy feature
+    /// "search_targets"): a game built with it records `Game::cur_call` (Python g.cur_call). Wrappers forward it.
+    fn tracks_calls(&self) -> bool {
         false
     }
     /// Python: the policy has a decide() method (the replay check's scripted policy), which custom_kit.decide_yes

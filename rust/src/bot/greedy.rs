@@ -202,6 +202,11 @@ fn combo_keep_bonus(g: &Game, p: u8, u: Uid, hand: &[Uid]) -> f64 {
     let dd = d(g, u);
     let mut base = KEY_CARDS.iter().find(|x| x.0 == dd.id).map(|x| x.1).unwrap_or(0.0);
     let partners = COMBO_PARTNERS.iter().find(|x| x.0 == dd.id).map(|x| x.1);
+    let tag_keep = super::irtags::w().tag_keep;
+    if base == 0.0 && partners.is_none() && tag_keep != 0.0 {
+        // the generic form of KEY_CARDS (DEVEN, roadmap step 7): removal, draw and cheat cards from their IR tags
+        base = tag_keep * super::irtags::tag_keep_value(dd.id);
+    }
     if base == 0.0 && partners.is_none() {
         return 0.0;
     }
@@ -409,6 +414,24 @@ pub struct Greedy {
     pub simulating: bool,
     pub simulating_support: bool,
     pub support_plan: Option<SupportPlan>,
+    /// GreedyPolicy.feat switches beyond the defaults (DEVEN's roadmap step 8); copies of the game this policy
+    /// plays in carry them, as Python hands the policy itself to its copies
+    pub feat: Feat,
+    /// GreedyPolicy._in_may: inside a "may_rollout" trial, a nested "may" falls back to the ink rule
+    pub in_may: bool,
+    /// the policy's own ability weights (self.w["c_abil"], self.w["tag_keep"]), in force while it decides
+    pub w: super::irtags::AbilW,
+}
+
+/// Opt-in GreedyPolicy features (lorcana/ai.py `feat`), off by default.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Feat {
+    /// "search_targets": replay the resolving effect on a copy once per candidate target (best 4 by the polarity
+    /// prior) and keep the best position (`search_decision`)
+    pub search_targets: bool,
+    /// "may_rollout": inside look-ahead copies, try "you may" effects both ways (one level deep) instead of the
+    /// ink rule
+    pub may_rollout: bool,
 }
 
 /// What a choice picked, before it becomes an index into the options.
@@ -450,7 +473,62 @@ impl Policy for SimPolicy {
         end_index(actions)
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
-        self.0.choose(g, p, kind, options, info)
+        // GreedyPolicy.choose runs under the policy's own weights (_with_w)
+        let w = self.0.w;
+        super::irtags::with_w(w, || self.0.choose(g, p, kind, options, info))
+    }
+}
+
+thread_local! {
+    static SEARCHED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+/// Effect choices answered by `search_decision` on this thread so far (feature "search_targets").
+pub fn searched_choices() -> u64 {
+    SEARCHED.with(|c| c.get())
+}
+
+/// ai._Answer: a copy's stand-in for `search_decision`: answers the first choice that offers card `u` with `u`, and
+/// every other choice like the quick policy (default weights, not simulating).
+pub struct Answer {
+    u: Uid,
+    used: bool,
+    quick: Greedy,
+}
+
+impl Answer {
+    pub fn new(u: Uid) -> Answer {
+        Answer { u, used: false, quick: Greedy::default() }
+    }
+}
+
+impl Policy for Answer {
+    fn typed_decisions(&self) -> bool {
+        true
+    }
+    fn mulligan(&mut self, _g: &Game, _p: u8, _hand: &[Uid]) -> Vec<Uid> {
+        vec![]
+    }
+    fn choose_action(&mut self, _g: &Game, _p: u8, actions: &[Action]) -> usize {
+        end_index(actions)
+    }
+    fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        if !self.used {
+            // PY_QUIRK: Python's `u in options` also matches a mode number or a bool equal to the uid
+            let u = self.u as i32;
+            let hit = options.iter().position(|o| match *o {
+                Choice::Card(x) => x as i32 == u,
+                Choice::Int(i) => i == u,
+                Choice::Bool(b) => b as i32 == u,
+                Choice::Str(_) => false,
+            });
+            if let Some(i) = hit {
+                self.used = true;
+                return Some(i);
+            }
+        }
+        let w = self.quick.w;
+        super::irtags::with_w(w, || self.quick.choose(g, p, kind, options, info))
     }
 }
 
@@ -467,7 +545,7 @@ impl Greedy {
     /// [self (simulating) if q == p else _QuickPolicy() for q in range(2)]
     pub fn sim_pols(&self, p: u8, support: bool) -> [Box<dyn Policy>; 2] {
         let me: Box<dyn Policy> =
-            Box::new(SimPolicy(Greedy { simulating: true, simulating_support: support, support_plan: None }));
+            Box::new(SimPolicy(Greedy { simulating: true, simulating_support: support, support_plan: None, feat: self.feat, in_may: self.in_may, w: self.w }));
         if p == 0 {
             [me, quick()]
         } else {
@@ -575,6 +653,11 @@ impl Greedy {
     pub fn choose_pick(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Pick {
         if let Some(dflt) = info.default {
             return self.hoisted(g, p, kind, info, dflt);
+        }
+        if self.feat.search_targets && !self.simulating {
+            if let Some(u) = self.search_decision(g, p, kind, options, info) {
+                return Pick::Card(u);
+            }
         }
         let o = Game::opp(p);
         let may = info.may;
@@ -899,6 +982,54 @@ impl Greedy {
         dflt.map(from_choice).unwrap_or(Pick::None)
     }
 
+    /// GreedyPolicy._search_decision (roadmap step 8, feature "search_targets"): replay the effect being resolved
+    /// on a copy of the game once per candidate answer and keep the answer whose position evaluates best for the
+    /// chooser. Candidates are ordered by the polarity prior (harmful effects: the opponent's most valuable cards
+    /// first; helpful ones: ours) and only the first 4 are tried. Only single-card picks of a generic effect are
+    /// searched (None: fall through to the normal rules); boost targets are left out (searching them matched people
+    /// less often: replay check boost first-try 82.4% -> 71.1%).
+    fn search_decision(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<Uid> {
+        const TOP: usize = 4;
+        let eff = crate::decision::effect(kind, info);
+        if kind == "boost_target" || matches!(eff, Some("boost") | Some("boost_free")) {
+            return None;
+        }
+        let call = g.cur_call.clone()?;
+        let pol = crate::decision::polarity(kind, info);
+        if crate::decision::tkind(kind) != "target" || info.max.unwrap_or(1) != 1 || !(2..=12).contains(&options.len()) || pol == 0 {
+            return None;
+        }
+        let opts = Self::cards(options);
+        if opts.len() != options.len() {
+            return None;
+        }
+        let mine = |u: Uid| g.c(u).owner == p;
+        let val = |u: Uid| if card_type(g, u) == CardType::Character { char_value(g, u, 0.0) } else { 1.0 + 0.4 * d(g, u).cost as f64 };
+        let good = |u: Uid| if pol < 0 { !mine(u) } else { mine(u) };
+        // sorted(options, key=lambda u: (not good(u), -val(u)))[:top]: stable
+        let mut keyed: Vec<(bool, f64, Uid)> = opts.iter().map(|&u| (!good(u), -val(u), u)).collect();
+        keyed.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.partial_cmp(&b.1).unwrap()));
+        let mut best: Option<Uid> = None;
+        let mut best_v = -1e18f64;
+        for &(_, _, u) in keyed.iter().take(TOP) {
+            let mut h = g.clone_with([Box::new(Answer::new(u)), Box::new(Answer::new(u))]);
+            let mut ctx = call.ctx.clone();
+            let _ = (|| -> crate::Res {
+                gn::effect1(&mut h, call.src, call.p, &call.e, &mut ctx)?;
+                h.state_check()
+            })();
+            let v = evaluate(&h, p);
+            if v > best_v {
+                best = Some(u);
+                best_v = v;
+            }
+        }
+        if best.is_some() {
+            SEARCHED.with(|c| c.set(c.get() + 1));
+        }
+        best
+    }
+
     /// GreedyPolicy._may_choice: try the optional effect (and its cost) on a copy; take it if the position is better.
     fn may_choice(&mut self, g: &Game, p: u8, kind: &str, info: &AskInfo) -> bool {
         let effects = info.effects.filter(|e| e.truthy());
@@ -915,7 +1046,8 @@ impl Greedy {
         let (Some(effects), Some(src)) = (effects, src) else {
             return blocked <= 0.0;
         };
-        if self.simulating {
+        let nested = self.simulating;
+        if nested && (!self.feat.may_rollout || self.in_may) {
             return blocked <= 0.0;
         }
         let trial = |me: &mut Greedy, yes: bool| -> f64 {
@@ -943,8 +1075,12 @@ impl Greedy {
             me.simulating = prev;
             evaluate(&h, p)
         };
+        // roadmap step 8, feature "may_rollout": inside a look-ahead copy, try the "may" both ways too (one level
+        // deep: a "may" asked inside that trial falls back to the ink rule)
+        self.in_may = nested;
         let yes = trial(self, true);
         let no = trial(self, false);
+        self.in_may = false;
         yes - blocked >= no
     }
 
@@ -993,7 +1129,7 @@ impl Greedy {
     /// GreedyPolicy._can_banish_this_turn (depth 3)
     fn can_banish_this_turn(&self, h: Game, p: u8, t: Uid) -> Option<Vec<Action>> {
         let h = h.clone_with(self.sim_pols(p, true));
-        banish_dfs(&h, p, t, 3)
+        banish_dfs(&h, p, t, 3, self.feat)
     }
 
     /// GreedyPolicy._follow_support_plan
@@ -1114,7 +1250,7 @@ fn from_choice(c: Choice) -> Pick {
 }
 
 /// GreedyPolicy._banish_dfs: the actions (at most depth) that banish t this turn, or None.
-fn banish_dfs(h: &Game, p: u8, t: Uid, depth: i32) -> Option<Vec<Action>> {
+fn banish_dfs(h: &Game, p: u8, t: Uid, depth: i32, feat: Feat) -> Option<Vec<Action>> {
     if depth == 0 || h.ended {
         return None;
     }
@@ -1137,7 +1273,7 @@ fn banish_dfs(h: &Game, p: u8, t: Uid, depth: i32) -> Option<Vec<Action>> {
             _ => {}
         }
     }
-    let sim = Greedy { simulating: true, simulating_support: true, support_plan: None };
+    let sim = Greedy { simulating: true, simulating_support: true, feat, w: super::irtags::w(), ..Default::default() };
     for a in acts {
         let mut k = h.clone_with(sim.sim_pols(p, true));
         if k.do_action(&a).is_err() {
@@ -1146,7 +1282,7 @@ fn banish_dfs(h: &Game, p: u8, t: Uid, depth: i32) -> Option<Vec<Action>> {
         if !k.chars(Game::opp(p)).contains(&t) {
             return Some(vec![a]);
         }
-        if let Some(rest) = banish_dfs(&k, p, t, depth - 1) {
+        if let Some(rest) = banish_dfs(&k, p, t, depth - 1, feat) {
             let mut v = vec![a];
             v.extend(rest);
             return Some(v);

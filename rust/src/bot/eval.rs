@@ -41,16 +41,26 @@ pub fn char_value(g: &Game, u: Uid, h: f64) -> f64 {
     let c = g.c(u);
     let d = c.d;
     let remaining = (ab::willpower(g, u) - c.damage).max(0);
-    (C_LORE + LORE_H * h) * ab::lore_value(g, u) as f64
+    let v = (C_LORE + LORE_H * h) * ab::lore_value(g, u) as f64
         + C_STR * d.strength as f64
         + C_WP * remaining as f64
-        + C_COST * d.cost as f64
+        + C_COST * d.cost as f64;
+    let c_abil = super::irtags::c_abil();
+    if c_abil != 0.0 {
+        return v + c_abil * super::irtags::ability_value(d.id);
+    }
+    v
 }
 
 /// ai.char_value_static(d)
 pub fn char_value_static(d: &crate::cards::CardDef) -> f64 {
     if d.is_char() {
-        return 1.6 * d.lore as f64 + 0.35 * d.strength as f64 + 0.35 * d.willpower as f64 + 0.2 * d.cost as f64;
+        let v = 1.6 * d.lore as f64 + 0.35 * d.strength as f64 + 0.35 * d.willpower as f64 + 0.2 * d.cost as f64;
+        let c_abil = super::irtags::c_abil();
+        if c_abil != 0.0 {
+            return v + c_abil * super::irtags::ability_value(d.id);
+        }
+        return v;
     }
     1.0 + 0.3 * d.cost as f64
 }
@@ -220,6 +230,7 @@ pub fn evaluate(g: &Game, p: u8) -> f64 {
     let ahead = t_me < t_op - 1.0;
     let h = 0.0f64.max(4.0f64.min(t_me.min(t_op) - 1.0));
     let k_lore = C_LORE + LORE_H * h;
+    let c_abil = super::irtags::c_abil();
     // mover is None: the opponent moves next, our exerted characters are at risk
     let mut atk: Option<Vec<Attacker>> = None;
     let threat_mult = if ahead { THREAT_AHEAD } else { THREAT_BEHIND };
@@ -230,6 +241,9 @@ pub fn evaluate(g: &Game, p: u8) -> f64 {
         let remaining = wp - c.damage;
         let kl = k_lore * lv as f64;
         let mut v = kl + C_STR * d.strength as f64 + C_WP * remaining.max(0) as f64 + C_COST * d.cost as f64;
+        if c_abil != 0.0 {
+            v += c_abil * super::irtags::ability_value(d.id);
+        }
         if c.exerted {
             let a = atk.get_or_insert_with(|| attackers(g, o));
             if threatened_ex(g, u, Some(remaining), Some(a), false, false) {
@@ -245,6 +259,9 @@ pub fn evaluate(g: &Game, p: u8) -> f64 {
         let remaining = wp - c.damage;
         let kl = k_lore * lv as f64;
         let mut v = kl + C_STR * d.strength as f64 + C_WP * remaining.max(0) as f64 + C_COST * d.cost as f64;
+        if c_abil != 0.0 {
+            v += c_abil * super::irtags::ability_value(d.id);
+        }
         if c.d.id == "11-195" && !c.used.has("extra_layers") {
             v += SHIELD;
         }
