@@ -119,36 +119,6 @@ def choose(g, p, opts, kind="debuff", may=False, **info):
     return x
 
 
-def decide(g, p, kind, opts, default, may=False, **info):
-    """A choice a hand-written card used to make by a fixed rule, asked as a typed Decision instead (roadmap step 2).
-    `default` is that rule's answer: bots that don't read typed decisions get it without being asked, and the
-    greedy bots answer with it too, so play is unchanged while search, the replay check and new bots can see and try
-    the other answers. Returns one of opts, or None only when may=True and the answer is to decline."""
-    opts = list(opts)
-    if not opts:
-        return None
-    if len(opts) == 1 and not may:
-        return opts[0]
-    if default is None and not may:
-        default = opts[0]
-    pref = getattr(g.policies[p], "prefer", None)
-    if pref is not None and not may:   # a policy with Game.prefer's hook answers it directly
-        x = pref(g, p, kind, opts, default)
-        return x if x in opts else default
-    x = g.ask(p, kind, opts, may=may, default=default, **info)
-    if x is None and not may:
-        x = default
-    return x
-
-
-def decide_yes(g, p, kind, default, **info):
-    """A yes/no a hand-written card used to answer by a fixed rule (see decide)."""
-    dec = getattr(g.policies[p], "decide", None)
-    if dec is not None:   # a policy with Game.decide's hook (e.g. the human-game check) answers it directly
-        return bool(dec(g, p, kind, bool(default), info))
-    return bool(g.ask(p, kind, [True, False], may=False, default=bool(default), **info))
-
-
 def choose_char(g, p, side="any", pred=None, kind=None, may=False, src=None, other=False):
     pool = g.chars(g.opp(p)) if side == "opp" else g.chars(p) if side == "own" else g.chars(p) + g.chars(g.opp(p))
     pool = [u for u in pool if (pred is None or pred(u)) and not (other and u == src)]
@@ -345,9 +315,8 @@ def items(g, p):
 
 
 def best_location(g, p):
-    """The location a "move ... to a location" effect uses: asked (default: the one with the most lore)."""
     locs = locations(g, p)
-    return decide(g, p, "which_location", locs, max(locs, key=lambda x: g.cr(x).d.lore)) if locs else None
+    return max(locs, key=lambda x: g.cr(x).d.lore) if locs else None
 
 
 def at(g, u):

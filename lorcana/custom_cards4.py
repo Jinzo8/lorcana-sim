@@ -1,5 +1,5 @@
 """Hand-written abilities, Core sets 12-13. See custom_kit.py for the helpers."""
-from .custom_kit import (A, decide, decide_yes, on, act, flag, aflag, stat, cond, NOTHING, prev, choose, choose_char, may,
+from .custom_kit import (A, on, act, flag, aflag, stat, cond, NOTHING, prev, choose, choose_char, may,
                          may_pay, tmp, until, draw, lore, lose, ink_top, to_ink, reveal_top, to_hand, to_bottom,
                          shuffle_into_deck, discard_pick, discard_to_hand, discard_own, play_free, best_free, ready,
                          exert, cant, damage, banish, move_to, locations, items, best_location, at, here, named,
@@ -45,10 +45,7 @@ def _enter_exerted_for(g, s, p, worth):
 # 12-123 Hercules - Young Rescuer
 def _heroic_sacrifice(g, s, p, ctx):
     pl = g.players[p]
-    if not pl.discard:
-        return
-    # "you may discard your hand": the fixed rule (default) only does it with at most 1 card in hand
-    if not decide_yes(g, p, "may_hoisted", len(pl.hand) <= 1, uid=s, effect="discard_hand"):
+    if len(pl.hand) > 1 or not pl.discard:
         return
     for u in list(pl.hand):
         g.move(u, "discard")
@@ -84,8 +81,7 @@ def _hero_work(g, s, p, ctx):
 def _buzzing(g, s, p, ctx):
     opts = [u for u in g.chars(p) if u != s and not g.cr(u).exerted]
     if opts:
-        t = decide(g, p, "buff", opts, max(opts, key=lambda u: g.strength(u)), uid=s,
-                   effect=("mods", (("mod", "str", g.willpower(s)),), "turn"))
+        t = max(opts, key=lambda u: g.strength(u))
         tmp(g, t, "str", g.willpower(s))
 
 
@@ -94,7 +90,7 @@ def _feel_better(g, s, p, ctx):
     room = g.willpower(s) - g.cr(s).damage - 1
     opts = [u for u in g.chars(p) if u != s and 0 < g.cr(u).damage <= room]
     if opts:
-        t = decide(g, p, "heal", opts, max(opts, key=lambda u: g.cr(u).damage), uid=s, effect="move_damage_from")
+        t = max(opts, key=lambda u: g.cr(u).damage)
         n = g.cr(t).damage
         g.c(t).damage = 0
         g.put_damage(s, n)
@@ -161,8 +157,7 @@ def _monologuing(g, s, p, ctx):
 def _tough_it_out(g, s, p, ctx):
     others = [u for u in g.chars(p) if u != s]
     if others and _enter_exerted_for(g, s, p, lambda: any(g.cr(u).exerted for u in others)):
-        t = decide(g, p, "buff", others, max(others, key=lambda u: char_val(g, u)), uid=s,
-                   effect=("mods", (("grant", "resist", 2),), "until"))
+        t = max(others, key=lambda u: char_val(g, u))
         until(g, t, "kw:resist", 2, p)
 
 
@@ -170,8 +165,7 @@ def _tough_it_out(g, s, p, ctx):
 def _fightin_talk(g, s, p, ctx):
     ready_ = [u for u in g.chars(p) if u != s and not g.cr(u).exerted and g.can_challenge_now(u)]
     if ready_ and g.chars(g.opp(p)) and _enter_exerted_for(g, s, p, lambda: True):
-        t = decide(g, p, "buff", ready_, max(ready_, key=lambda u: g.strength(u)), uid=s,
-                   effect=("mods", (("grant", "challenger", 3),), "turn"))
+        t = max(ready_, key=lambda u: g.strength(u))
         tmp(g, t, "kw:challenger", 3)
 
 
@@ -221,7 +215,7 @@ def _touch_the_sky(g, s, p, ctx):
     mine = g.chars(p)
     if loc is None or not mine:
         return
-    u = decide(g, p, "move_to_location", mine, max(mine, key=lambda x: (g.cr(x).at != loc, g.cr(x).d.lore)), uid=s)
+    u = max(mine, key=lambda x: (g.cr(x).at != loc, g.cr(x).d.lore))
     move_to(g, u, loc)
     draw(g, p, g.lore_value(loc))
 
@@ -379,7 +373,7 @@ def _magical_summons(g, s, p, ctx):
     deck = g.players[p].deck
     opts = [u for u in deck if g.cr(u).d.has_class("Hunny") or "Hunny" in g.cr(u).d.name]
     if opts:
-        x = decide(g, p, "look_take", opts, max(opts, key=lambda u: g.cr(u).d.cost), uid=s)
+        x = max(opts, key=lambda u: g.cr(u).d.cost)
         g.move(x, "hand")
         g.rng.shuffle(deck)
 

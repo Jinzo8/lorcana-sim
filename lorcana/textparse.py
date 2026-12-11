@@ -70,9 +70,6 @@ def parse_target(s):
     elif re.match(r"(Chosen|Each|All|Your|Another|Up to|One of|This|That|A|An) ", s):
         s = s[0].lower() + s[1:]
     low = s
-    if re.match(r"(?:he|she) (?:gets|gains|can't|can|loses)\b", low):
-        # "If you used Shift to play her, she gets +3 {S}": a subject pronoun names the card itself
-        return {"scope": "self"}, low[len(re.match(r"\w+", low).group()):]
     if re.match(r"(this character|this item|this location|him|her|them|they|it|itself|herself|himself)\b", low, re.I):
         w = re.match(r"\w+(?: \w+)?", low).group()
         if w.lower().startswith("this"):
@@ -204,11 +201,6 @@ def _parse_effect(s):
     if m and not s.startswith("Look"):
         return parse_effect(m.group(1)) + parse_effect(m.group(2))
 
-    # "give chosen character Challenger +2 and Resist +2 ..." is "chosen character gains ..."
-    m = re.match(r"(?:You may )?[Gg]ive (chosen (?:[\w']+ )*?characters?(?: of yours)?) ((?:Challenger|Resist|Evasive|Rush|Ward|"
-                 r"Bodyguard|Support|Alert|Reckless)\b.*)$", s)
-    if m:
-        return parse_effect(f"{m.group(1)} gains {m.group(2)}")
     # ---- cards / lore / ink
     m = re.match(r"(?:You )?[Dd]raw (a|an|\d+|two|three) cards?$", s)
     if m:
@@ -270,7 +262,7 @@ def _parse_effect(s):
     m = re.match(r"Look at the top (\d+) cards of your deck\. Put (?:one|1) on the top of your deck and the (?:other|rest) on the bottom(?: of your deck)?(?: in any order)?$", s)
     if m:
         return [("scry", int(m.group(1)))]
-    m = re.match(r"Look at chosen opponent's hand$|Chosen (?:opponent|player) reveals their hand$", s)
+    m = re.match(r"Look at chosen opponent's hand$|Chosen opponent reveals their hand$", s)
     if m:
         return [("reveal_hand",)]
     m = re.match(r"You pay (\d+) \{I\} less for the next (item|action|location|song) you play this turn$", s)
@@ -525,9 +517,6 @@ def parse_cond(s):
     m = re.match(r"an opponent has more cards in their inkwell than you$", s)
     if m:
         return ("opp_more_ink",)
-    m = re.match(r"you(?:'ve)? played an? (action|item|location|character) this turn$", s)
-    if m:
-        return ("played_this_turn", m.group(1))
     m = re.match(r"you've played a song this turn$|you played a song this turn$", s)
     if m:
         return ("played_this_turn", "song")
@@ -719,17 +708,6 @@ _TRIGGERS = [
     (r"Whenever a character quests while here,? ", ("here_quests",)),
     (r"Whenever (?:a|one of your) characters? is banished while here,? ", ("here_banished",)),
     (r"Whenever one of your (?:other )?characters is banished,? ", ("your_banished",)),
-    # engine events (generic.emit) with a filter on who / what the event is about (generic._ev_ok)
-    (r"Whenever (?:a|one of your) characters? moves? here,? ", ("ev:moved", "here")),
-    (r"Whenever you move a character here,? ", ("ev:moved", "here")),
-    (r"Whenever this character moves to a location,? ", ("ev:moved", "self")),
-    (r"Whenever this character sings a song,? ", ("ev:sing", "self")),
-    (r"Whenever this character (?:exerts|becomes exerted),? ", ("ev:exert", "self")),
-    (r"Whenever an opposing character becomes exerted,? ", ("ev:exert", "opp")),
-    (r"Whenever (?:a card is put into your inkwell|you put a card into your inkwell),? ", ("ev:ink", "own")),
-    (r"Whenever you remove (?:1 or more )?damage from (?:one of your characters|a character of yours),? ", ("ev:heal", "own")),
-    (r"Whenever you remove an ink drop,? ", ("ev:drop_removed", "own")),
-    (r"Whenever a card leaves your discard,? ", ("ev:leave_discard", "own")),
 ]
 
 
@@ -792,8 +770,6 @@ def parse_body(text):
             # the ability is left out entirely rather than run half of it
             if i == 0 or not re.match(r"(If |Otherwise|This damage|For each|That |Then, if)", sent):
                 raise
-            # kept as an explicit node (lorcana/ir.py Unsupported) instead of disappearing; the engine skips it
-            effects.append(("unsupported", sent, "rider"))
             bad += 1
     return effects, bad > 0
 

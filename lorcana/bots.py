@@ -45,11 +45,6 @@ BOTS = {
     "zach": {"ai": "optimus", "kw": {"top_k": 3, "samples": 1, "adaptive": 0, "endgame_turns": 0, "extra_turns": 2,
                                      "all_challenges": False, "human_prior": 8.0, "human_cap": None,
                                      "human_policy": NET, "fund": 1.0}},
-    # 2026-12-11 (Hayden): DEVEN: the card-text roadmap (PRs 202-209) as one bot to test before merging: Optimus plus the
-    # ability-aware scoring (step 7: W c_abil, tag_keep) and search over effect choices (step 8: search_targets
-    # without boost targets, may_rollout). Everything else is Optimus as it is on main.
-    "deven": {"ai": "optimus", "kw": {"feat": ["search_targets", "may_rollout"]},
-                "w": {"c_abil": 0.25, "tag_keep": 1.0}},
 }
 
 # How each bot uses the opponent's ink colours at the mulligan when a runner shows them (Game.reveal_colors,
@@ -67,7 +62,6 @@ ABOUT = {
     "mooo": "steady: most common human move + fundamentals",
     "matt": "racer: human model, slight lean to quests",
     "zach": "thinker: small look-ahead + human instincts",
-    "deven": "Optimus + card-text roadmap (ability scoring, effect-choice search)",
 }
 
 
@@ -76,8 +70,5 @@ def bot_config(name):
     c = BOTS.get(str(name).lower())
     if c is None:
         return None
-    out = {"ai": c["ai"], "kw": {k: (dict(v) if isinstance(v, dict) else v) for k, v in c["kw"].items()},
-           "mull_style": MULL_STYLE.get(str(name).lower()), "mull_human": MULL_HUMAN.get(str(name).lower())}
-    if "w" in c:
-        out["w"] = dict(c["w"])
-    return out
+    return {"ai": c["ai"], "kw": {k: (dict(v) if isinstance(v, dict) else v) for k, v in c["kw"].items()},
+            "mull_style": MULL_STYLE.get(str(name).lower()), "mull_human": MULL_HUMAN.get(str(name).lower())}

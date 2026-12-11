@@ -75,25 +75,9 @@ LEGACY = {
     "return_song": ("target", HELP, "return_to_hand"),
     "ink_from_hand": ("target", NEUTRAL, "ink_from_hand"),
     "dino_play": ("target", HELP, "play_free"),
-    # choices hoisted out of hand-written cards (roadmap step 2); each call passes default= (the old fixed rule)
-    "discard_cost": ("discard", HURT, "discard_cost"),
-    "bottom_from_hand": ("discard", NEUTRAL, "bottom_from_hand"),
-    "move_to_location": ("target", HELP, "move_to_location"),
-    "which_location": ("target", HELP, "move_to_location"),
-    "boost_target": ("target", HELP, "boost"),
-    "ready_exert_own": ("target", HURT, "exert_cost"),
-    "item_cost": ("target", HURT, "banish_cost"),
-    "lore_from": ("target", NEUTRAL, "lore_from"),
-    "bottom_from_discard": ("target", NEUTRAL, "bottom_from_discard"),
-    "hades_tuck": ("optional", HURT, "tuck"),
-    "may_ink_card": ("optional", HELP, "ink"),
-    "may_hoisted": ("optional", NEUTRAL, None),
-    "play_from_under": ("target", HELP, "play_free"),
-    "pick_own": ("target", HELP, None),
-    "pick_opp": ("target", HURT, None),
     # typed decisions with no legacy kind of their own
     "name_card": ("name_card", NEUTRAL, "name_card"),
-    "order": ("order", NEUTRAL, "order"),     # options: generic.BagEntry; which waiting trigger resolves next
+    "order": ("order", NEUTRAL, "order"),
     "distribute": ("distribute", NEUTRAL, "distribute"),
 }
 
@@ -118,9 +102,6 @@ class Decision:
     max: int = 1
     source: object = None
     source_ability_text: str = ""
-    default: object = None     # the fixed rule's answer, for choices hoisted out of hand-written cards
-    has_default: bool = False
-    raw_effect: object = None  # the engine effect tuple resolving when the choice was asked, if any
     info: dict = field(default_factory=dict, repr=False)
 
     @property
@@ -134,14 +115,6 @@ class Decision:
     @property
     def optional(self):
         return self.min == 0
-
-    @property
-    def ir(self):
-        """The resolving effect as a typed IR node (lorcana/ir.py), or None."""
-        if self.raw_effect is None:
-            return None
-        from . import ir
-        return ir.effect(self.raw_effect, self.source_ability_text)
 
 
 def make(g, p, kind, options, info, strict=False):
@@ -167,8 +140,7 @@ def make(g, p, kind, options, info, strict=False):
                 src = src2
     return Decision(kind=tkind, legacy_kind=kind, options=options, chooser=p, polarity=pol, effect=eff,
                     min=info.get("min", 0 if may else 1), max=info.get("max", 1), source=src,
-                    source_ability_text=text, default=info.get("default"), has_default="default" in info,
-                    raw_effect=getattr(g, "cur_effect", None), info=info)
+                    source_ability_text=text, info=info)
 
 
 def changes_polarity(changes):

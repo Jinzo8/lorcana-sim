@@ -1,5 +1,5 @@
 """Hand-written abilities, Core sets 13-14. See custom_kit.py for the helpers."""
-from .custom_kit import (A, decide, decide_yes, on, act, flag, aflag, stat, cond, NOTHING, prev, choose, choose_char, may,
+from .custom_kit import (A, on, act, flag, aflag, stat, cond, NOTHING, prev, choose, choose_char, may,
                          may_pay, tmp, until, draw, lore, lose, ink_top, to_ink, reveal_top, to_hand, to_bottom,
                          shuffle_into_deck, discard_pick, discard_to_hand, discard_own, opp_reveals_discards,
                          play_free, best_free, ready, exert, cant, damage, banish, move_to, locations, items,
@@ -65,8 +65,7 @@ def _move_pair(g, s, p, buff=None):
     move_to(g, s, loc)
     others = [u for u in g.chars(p) if u != s and g.cr(u).at != loc]
     if others:
-        u = decide(g, p, "move_to_location", others, max(others, key=lambda x: (not g.cr(x).exerted, g.cr(x).d.lore)),
-                   uid=s)
+        u = max(others, key=lambda x: (not g.cr(x).exerted, g.cr(x).d.lore))
         move_to(g, u, loc)
         if buff:
             tmp(g, u, buff[0], buff[1])
@@ -75,7 +74,7 @@ def _move_pair(g, s, p, buff=None):
 def _move_self(g, s, p, pred=None):
     locs = [x for x in locations(g, p) if x != g.cr(s).at and (pred is None or pred(x))]
     if locs:
-        move_to(g, s, decide(g, p, "which_location", locs, max(locs, key=lambda x: g.cr(x).d.lore), uid=s))
+        move_to(g, s, max(locs, key=lambda x: g.cr(x).d.lore))
 
 
 def _floodborn_banished(g, p, ctx):
@@ -145,7 +144,7 @@ def _regenerate(g, s, p, ctx):
     opts = [u for u in g.chars(p) if g.cr(u).d.name in names]
     if not opts:
         return
-    t = decide(g, p, "banish_own", opts, min(opts, key=lambda u: char_val(g, u)), uid=s)
+    t = min(opts, key=lambda u: char_val(g, u))
     nm = g.cr(t).d.name
     banish(g, t)
     new = [u for u in g.players[p].hand if g.cr(u).d.type == "character" and g.cr(u).d.name == nm]
@@ -169,7 +168,7 @@ def _moving_partner(g, s, p, ctx):
     move_to(g, s, loc)
     others = [u for u in g.chars(p) if u != s and g.cr(u).at != loc]
     if others:
-        move_to(g, decide(g, p, "move_to_location", others, max(others, key=lambda x: g.cr(x).d.lore), uid=s), loc)
+        move_to(g, max(others, key=lambda x: g.cr(x).d.lore), loc)
 
 
 # 13-126 Tigger - Hunny Barbarian
@@ -212,8 +211,7 @@ def _erratic_screams(g, s, p, ctx):
 def _balloons(g, s, p, ctx):
     locs = locations(g, p)
     if locs:
-        g.c(s).mods.append(("link", decide(g, p, "which_location", locs, max(locs, key=lambda x: g.cr(x).d.lore),
-                                           uid=s), -9))
+        g.c(s).mods.append(("link", max(locs, key=lambda x: g.cr(x).d.lore), -9))
 
 
 def _linked(g, s, u):
@@ -225,7 +223,7 @@ def _moving_day(g, s, p, ctx):
     h = [u for u in g.chars(p) if g.cr(u).at == s]
     locs = [x for x in locations(g, p) if x != s]
     if h and locs:
-        move_to(g, h[0], decide(g, p, "which_location", locs, max(locs, key=lambda x: g.cr(x).d.lore), uid=s))
+        move_to(g, h[0], max(locs, key=lambda x: g.cr(x).d.lore))
         lore(g, p, 1)
 
 
@@ -309,7 +307,7 @@ def _botanical_evil(g, s, p, ctx):
     t = choose_char(g, p, "opp", may=True)
     if t is None:
         return
-    g.move(decide(g, p, "discard_cost", fodder, min(fodder, key=lambda u: g.cr(u).d.cost), uid=s), "discard")
+    g.move(min(fodder, key=lambda u: g.cr(u).d.cost), "discard")
     damage(g, t, 2, s)
 
 
@@ -420,17 +418,6 @@ def _one_sided_deal(g, s, p, ctx):
         _drop(g, p)
 
 
-# 13-128 Sulley - Protective Monster
-def _fearsome_glare(g, s, p, ctx):
-    ink = g.players[p].inkwell
-    if not ink or all(g.cr(u).exerted for u in ink):
-        return
-    if decide_yes(g, p, "may_hoisted", False, uid=s, effect="exert_inkwell"):
-        for u in ink:
-            g.c(u).exerted = True
-        g.refresh_auras()
-
-
 # 14-90 Belle - Exceptional Writer
 def _city_tips(g, s, p, ctx):
     if prev(ctx) == s and my_turn(g, p):
@@ -448,10 +435,7 @@ def _city_secrets(g, s, p, ctx):
 def _advanced_chemistry(g, s, p, ctx):
     its = [u for u in items(g, p) if g.cr(u).d.cost <= 2]
     if its:
-        x = decide(g, p, "item_cost", its, min(its, key=lambda u: g.cr(u).d.cost), may=True, uid=s)
-        if x is None:
-            return
-        banish(g, x)
+        banish(g, min(its, key=lambda u: g.cr(u).d.cost))
         draw(g, p)
         _drop(g, p)
 
@@ -576,7 +560,7 @@ def _all_by_design(g, s, p, ctx):
     pl = g.players[p]
     if not g.cr(s).exerted or pl.hand or len(pl.inkwell) < 8:
         return
-    x = decide(g, p, "look_take", pl.inkwell, max(pl.inkwell, key=lambda u: g.cr(u).d.cost), uid=s)
+    x = max(pl.inkwell, key=lambda u: g.cr(u).d.cost)
     g.move(x, "hand")
     for u in pl.inkwell:
         g.c(u).exerted = True
@@ -650,7 +634,7 @@ def _hat_couture(g, s, p, ctx):
 def _pockets_pay(g, s):
     p = g.cr(s).owner
     its = [u for u in items(g, p) if u != s]
-    banish(g, decide(g, p, "item_cost", its, min(its, key=lambda u: g.cr(u).d.cost), uid=s))
+    banish(g, min(its, key=lambda u: g.cr(u).d.cost))
 
 
 # 14-196 Tiana - Party Hostess
@@ -659,7 +643,7 @@ def _ideal_venue(g, s, p, ctx):
     hand = g.players[p].hand
     locs = [u for u in hand if g.cr(u).d.type == "location"]
     if locs:
-        x = decide(g, p, "play_free", locs, max(locs, key=lambda u: g.cr(u).d.cost), uid=s)
+        x = max(locs, key=lambda u: g.cr(u).d.cost)
         g.move(x, "discard")
         play_free(g, p, x)
     else:
@@ -685,8 +669,7 @@ def _easy_commute(g, s, p, ctx):
     loc = best_location(g, p)
     opts = [u for u in g.chars(p) if g.cr(u).at != loc]
     if loc is not None and opts:
-        move_to(g, decide(g, p, "move_to_location", opts, max(opts, key=lambda u: (not g.cr(u).exerted, g.cr(u).d.lore)),
-                          uid=s), loc)
+        move_to(g, max(opts, key=lambda u: (not g.cr(u).exerted, g.cr(u).d.lore)), loc)
 
 
 def _hyperia(g, u):
@@ -738,9 +721,8 @@ CARDS5 = {
     "13-127": {"KID-TASTROPHE!": on("challenges", lambda g, s, p, c: banish(g, prev(c)) if prev(c) is not None and
                                     g.cr(prev(c)).d.type == "character" and g.strength(prev(c)) <= 3 else None,
                                     "KID-TASTROPHE!")},
-    # exerting your inkwell turns on RILED UP (Rush while all cards in your inkwell are exerted): a real choice,
-    # asked as one; the fixed rule (and the default answer) is to decline
-    "13-128": {"FEARSOME GLARE": on("play", _fearsome_glare, "FEARSOME GLARE")},
+    # exerting your own inkwell has no upside in the sim, so the AI always declines this 'may'
+    "13-128": {"FEARSOME GLARE": on("play", lambda g, s, p, c: None, "FEARSOME GLARE")},
     "13-132": {"INSPIRING DANCE": on("quest", lambda g, s, p, c: [setattr(g.c(u), "exerted", False)
                                                                   for u in g.players[p].inkwell], "INSPIRING DANCE")},
     "13-133": {"INCREDIBLE TACTICS": [on("quest", lambda g, s, p, c: draw(g, p, len(g.cr(s).under)), "INCREDIBLE TACTICS"),

@@ -24,7 +24,7 @@ BASE_W = {"lore_h": 2.0, "race": 6.0, "opp_mult": 1.0, "threat_ahead": 0.65, "th
           "lore_lin": 3.0, "lore_sq": 0.08, "race_cap": 4.0, "race_future": 0.6,
           "c_lore": 1.6, "c_str": 0.35, "c_wp": 0.3, "c_cost": 0.25, "ink_drop": 0.4, "ink_over7": 0.15, "combo": 0.0,
           "combo14": 1.0, "retro": 0.0, "retro_keep": 0.0,
-          "combo_value": 0.5, "c_abil": 0.0, "tag_keep": 0.0}
+          "combo_value": 0.5}
 
 
 def load_weights(path=WEIGHTS_FILE):
@@ -177,48 +177,8 @@ def char_value(g, u, h=0.0):
     c = g.cr(u)
     d = c.d
     remaining = max(0, g.willpower(u) - c.damage)
-    v = ((W["c_lore"] + W["lore_h"] * h) * g.lore_value(u) + W["c_str"] * d.strength
-         + W["c_wp"] * remaining + W["c_cost"] * d.cost)
-    if W.get("c_abil"):
-        v += W["c_abil"] * ability_value(d.id)
-    return v
-
-
-# Ability-aware value (roadmap step 7): what a character keeps doing while it stays in play, read from its typed
-# effect IR (lorcana/ir.py tags). One-shot effects (play triggers, actions) are already spent once it is on the
-# board, so only repeating effects and keywords count. Off while W["c_abil"] is 0.
-ABIL_W = {"engine": 0.8, "aura": 0.5, "ready": 0.3, "ward": 0.6, "bodyguard": 0.3, "support": 0.3,
-          "challenger": 0.1, "resist": 0.4, "evasive": 0.5, "singer": 0.1}
-_ABIL_CACHE = {}
-_KEEP_CACHE = {}
-
-
-def _tags(def_id):
-    from . import ir
-    try:
-        return ir.tags(ir.card_ir(def_id))
-    except Exception:   # a card the IR can't build (unknown id in a test deck): no ability value
-        return {}
-
-
-def ability_value(def_id):
-    """Board value of a character's repeating abilities and keywords, from its IR tags (cached per card)."""
-    v = _ABIL_CACHE.get(def_id)
-    if v is None:
-        t = _tags(def_id)
-        v = _ABIL_CACHE[def_id] = sum(ABIL_W[k] * min(x, 4.0) for k, x in t.items() if k in ABIL_W)
-    return v
-
-
-def tag_keep_value(def_id):
-    """Keep value (not inking) for a card whose text removes, draws or cheats out cards, from its IR tags: the
-    generic form of the hand-written KEY_CARDS list, for the cards that list doesn't name."""
-    v = _KEEP_CACHE.get(def_id)
-    if v is None:
-        t = _tags(def_id)
-        v = _KEEP_CACHE[def_id] = min(3.0, t.get("removal", 0) / 3 + 0.5 * t.get("draw", 0) + t.get("cheat", 0)
-                                      + 0.5 * t.get("bounce", 0) / 2 + 0.5 * t.get("card_advantage", 0))
-    return v
+    return ((W["c_lore"] + W["lore_h"] * h) * g.lore_value(u) + W["c_str"] * d.strength
+            + W["c_wp"] * remaining + W["c_cost"] * d.cost)
 
 
 RETRO_DEVICE = "11-100"
@@ -245,10 +205,7 @@ def retro_potential(g, p):
 def char_value_static(d):
     """Value of a card definition independent of board state (for hand decisions)."""
     if d.type == "character":
-        v = 1.6 * d.lore + 0.35 * d.strength + 0.35 * d.willpower + 0.2 * d.cost
-        if W.get("c_abil"):
-            v += W["c_abil"] * ability_value(d.id)
-        return v
+        return 1.6 * d.lore + 0.35 * d.strength + 0.35 * d.willpower + 0.2 * d.cost
     return 1.0 + 0.3 * d.cost
 
 
@@ -301,8 +258,6 @@ def combo_keep_bonus(g, p, u, hand):
     d = g.cr(u).d
     base = KEY_CARDS.get(d.id, 0.0)
     partners = COMBO_PARTNERS.get(d.id)
-    if not base and not partners and W.get("tag_keep"):
-        base = W["tag_keep"] * tag_keep_value(d.id)
     if not base and not partners:
         return 0.0
     if partners:
@@ -451,7 +406,6 @@ def evaluate(g, p, mover=None):
     we_move = mover == p
     k_lore = W["c_lore"] + W["lore_h"] * h
     c_str, c_wp, c_cost = W["c_str"], W["c_wp"], W["c_cost"]
-    c_abil = W.get("c_abil", 0.0)
     cards = g.cards
     # numbers the learned model's features need again (learned_blend): computed once, shared through `cache`
     wps = {}
@@ -468,8 +422,6 @@ def evaluate(g, p, mover=None):
             if kc_me:   # high-water mark: lore from a character most of their deck can banish is less certain
                 kl *= 1.0 - hwm * kc_me[min(max(remaining, 0), len(kc_me) - 1)]
             v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
-            if c_abil:
-                v += c_abil * ability_value(d.id)
             if c.exerted:
                 if atk is None:
                     atk = atks[o] = _attackers(g, o)
@@ -488,8 +440,6 @@ def evaluate(g, p, mover=None):
             if kc_me:
                 kl *= 1.0 - hwm * kc_me[min(max(remaining, 0), len(kc_me) - 1)]
             v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
-            if c_abil:
-                v += c_abil * ability_value(d.id)
             s += v
             if my_vals is not None and remaining <= reach:
                 my_vals.append(v)
@@ -523,8 +473,6 @@ def evaluate(g, p, mover=None):
         if kc_op:
             kl *= 1.0 - hwm * kc_op[min(max(remaining, 0), len(kc_op) - 1)]
         v = kl + c_str * d.strength + c_wp * max(0, remaining) + c_cost * d.cost
-        if c_abil:
-            v += c_abil * ability_value(d.id)
         if opp_threat and c.exerted:
             if atk is None:
                 atk = atks[p] = _attackers(g, p)
@@ -748,7 +696,6 @@ def _net_cards(net, g, a):
 
 class GreedyPolicy:
     name = "greedy"
-    typed_decisions = True   # answers choices hoisted out of hand-written cards (Decision.has_default) itself
 
     # Optional AI upgrades (see README "AI features"); empty = original AI.
     ALL_FEATURES = ("song_ink", "circle_discard", "combo", "combo_ink")
@@ -766,10 +713,6 @@ class GreedyPolicy:
     #   ink_v2   value actions, songs and items like a card of their cost (not 1 + 0.3 x cost), keep combo pieces
     #            next to their partners (soft bonus, split across copies), add the value net's view of each ink
     #            (w["ink_vnet"]), and use the same values for Tod / Strike a Good Match discards (results/action-ink/)
-    #   search_targets  (roadmap step 8) replay the resolving effect on a copy once per candidate target (best 4 by
-    #            the polarity prior) and keep the best position, instead of the hand-written target rules
-    #   may_rollout     (roadmap step 8) inside look-ahead copies, try "you may" effects both ways (one level deep)
-    #            instead of always taking them when the ink is free
     DEFAULT_ON = ("ink_far", "choice_v2", "combo14", "ink_v2", "keep_play")
 
     def __init__(self, seed=None, w=None, feat=()):
@@ -1093,13 +1036,6 @@ class GreedyPolicy:
         return self._with_w(self._choose, g, p, kind, options, info)
 
     def _choose(self, g, p, kind, options, info):
-        d = info.get("decision")
-        if d is not None and d.has_default:
-            return self._hoisted(g, p, kind, options, info, d)
-        if d is not None and "search_targets" in self.feat and not self.simulating:
-            r = self._search_decision(g, p, options, d)
-            if r is not _NO_SEARCH:
-                return r
         o = g.opp(p)
         may = info.get("may", True)
         if kind in ("may_draw", "may_ink_top"):
@@ -1324,26 +1260,6 @@ class GreedyPolicy:
             return min(options, key=kv)
         return self._choose_by_polarity(g, p, kind, options, info, val)
 
-    def _hoisted(self, g, p, kind, options, info, d):
-        """Choices that hand-written cards used to make by a fixed rule (roadmap step 2). The rule's answer is the
-        default; kinds with a better answer than the rule get it here."""
-        if d.effect == "exert_inkwell":
-            # Sulley - Protective Monster: exerting the inkwell gives him Rush (RILED UP). Worth it when the ink left
-            # can't play anything in hand and Rush lets him banish a character now and survive the challenge.
-            u = d.source
-            ink = g.ink_available(p)
-            if u is None or any(g.cr(x).d.cost <= ink for x in g.players[p].hand):
-                return False
-            att = g.strength(u, challenging=True)
-            left = g.willpower(u) - g.cr(u).damage
-            for t in g.chars(g.opp(p)):
-                if not g.cr(t).exerted:
-                    continue
-                if att - g.resist(t) >= g.willpower(t) - g.cr(t).damage and g.strength(t) - g.resist(u) < left:
-                    return True
-            return False
-        return d.default
-
     def _buff_target(self, g, p, mine, info, val):
         """Who gets a helpful "mods" effect, by what the effect changes (Decision.effect = ("mods", changes, dur)):
         +lore on a character that can still quest this turn, +strength / Challenger on one that can still challenge,
@@ -1371,48 +1287,6 @@ class GreedyPolicy:
             if danger:
                 return max(danger, key=val)
         return max(ready, key=val)
-
-    def _search_decision(self, g, p, options, d, top=4):
-        """Search over an effect's choice (roadmap step 8, feature "search_targets"): replay the effect being
-        resolved on a copy of the game once per candidate answer and keep the answer whose position evaluates
-        best for the chooser. Candidates are ordered by the polarity prior (harmful effects: the opponent's most
-        valuable cards first; helpful ones: ours) and only the first `top` are tried. Only single-card picks of an
-        effect the copy can replay are searched; anything else falls through to the normal handlers."""
-        call = g.cur_call
-        # boost targets are left out: searching them matched people less often (replay check: boost first-try
-        # 82.4% -> 71.1%), the static evaluation can't see what the card under the character will do later
-        if d.legacy_kind in ("boost_target",) or d.effect in ("boost", "boost_free"):
-            return _NO_SEARCH
-        if call is None or d.kind != "target" or d.max != 1 or not 2 <= len(options) <= 12 or d.polarity == 0 \
-                or not all(isinstance(u, int) and not isinstance(u, bool) and u in g.cards for u in options):
-            return _NO_SEARCH
-        src, owner, e, ctx = call
-        mine = lambda u: g.cr(u).owner == p
-        val = lambda u: char_value(g, u) if g.cr(u).d.type == "character" else 1.0 + 0.4 * g.cr(u).d.cost
-        # polarity prior: where the effect most likely belongs, best first
-        good = (lambda u: not mine(u)) if d.hurts else mine
-        cands = sorted(options, key=lambda u: (not good(u), -val(u)))[:top]
-        from . import generic
-        best, best_v = _NO_SEARCH, -1e18
-        for u in cands:
-            h = g.clone()
-            h.cur_call = None
-            h.policies = [_Answer(u) for _ in range(2)]
-            prev = self.simulating
-            self.simulating = True
-            try:
-                generic._effect1(h, src, owner, e, dict(ctx, prev=list(ctx.get("prev", []))))
-                h.state_check()
-            except GameOver:
-                pass
-            except Exception:
-                return _NO_SEARCH
-            finally:
-                self.simulating = prev
-            v = evaluate(h, p)
-            if v > best_v:
-                best, best_v = u, v
-        return best
 
     def _choose_by_polarity(self, g, p, kind, options, info, val):
         """A choice no handler above knows: answer from the typed decision instead of taking options[0].
@@ -1471,10 +1345,7 @@ class GreedyPolicy:
         blocked = self._blocked_play_value(g, p, amount) if amount else 0.0
         effects = info.get("effects")
         src = info.get("uid")
-        nested = self.simulating
-        if nested and ("may_rollout" not in self.feat or getattr(self, "_in_may", False)):
-            return blocked <= 0.0
-        if not effects or src is None:
+        if self.simulating or not effects or src is None:
             return blocked <= 0.0
         from . import generic
 
@@ -1501,15 +1372,10 @@ class GreedyPolicy:
                 self.simulating = prev
             return evaluate(h, p)
 
-        # roadmap step 8, feature "may_rollout": inside a look-ahead copy, try the "may" both ways too (one level
-        # deep: a "may" asked inside that trial falls back to the ink rule)
-        self._in_may = nested
         try:
             return trial(True) - blocked >= trial(False)
         except Exception:
             return blocked <= 0.0
-        finally:
-            self._in_may = False
 
     def _blocked_play_value(self, g, p, amount):
         """Value of the best card in hand we could cast this turn now but not after spending `amount` ink."""
@@ -1671,9 +1537,6 @@ def _best_replayed_song(self, g, p, options):
 
 
 GreedyPolicy._best_replayed_song = _best_replayed_song
-
-
-_NO_SEARCH = object()
 
 
 class _QuickPolicy(GreedyPolicy):
@@ -3017,23 +2880,3 @@ def sim_mulligan(policy, g, p, hand, blind=False, rollouts=24, turns=3):
         if v > best_v:
             best, best_v = c, v
     return list(best)
-
-
-class _Answer(_QuickPolicy):
-    """Copy-of-the-game stand-in for GreedyPolicy._search_decision: answers the first choice that offers card `u`
-    with `u`, and every other choice like the quick policy."""
-
-    def __new__(cls, *args, **kw):
-        q = _QuickPolicy.__new__(_QuickPolicy)
-        q.__class__ = cls
-        return q
-
-    def __init__(self, u):
-        self.answer_u = u
-        self.used = False
-
-    def choose(self, g, p, kind, options, info):
-        if not self.used and isinstance(options, list) and self.answer_u in options:
-            self.used = True
-            return self.answer_u
-        return _QuickPolicy.choose(self, g, p, kind, options, info)
