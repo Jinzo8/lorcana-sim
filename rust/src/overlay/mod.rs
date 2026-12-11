@@ -368,6 +368,10 @@ pub fn advise(req: &Value) -> Result<Value, String> {
     for r in ranking.iter().take(2) {
         why.push(text::Why::Score(r["score"].as_f64().unwrap(), r["text"].as_str().unwrap().to_string()));
     }
+    if why.is_empty() && crate::bot::sanity::info_move(g, best) {
+        // information first, and the plan stops at what it finds: the search's scores are for a later step
+        why.push(text::Why::Info(text::describe(g, best)));
+    }
     out.insert("thinking".into(), json!(text::thinking(g, me, opp_known, true, Some(&ln.after), &why)));
     let mut held: Vec<String> = g.legal_actions().iter().filter(|a| line::blind(g, a)).map(|a| text::name(g, line::main_card(a).unwrap())).collect();
     held.sort();

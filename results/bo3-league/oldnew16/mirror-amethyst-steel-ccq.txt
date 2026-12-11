@@ -1,0 +1,23 @@
+NEW-MOOO-F2 mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+OLD-MOOO@amethyst-steel-ccq mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5 amethyst-steel-ccq       value 0 policy true
+[1/10 36s] OLD-MOOO@amethyst-steel-ccq vs NEW-MOOO-F2: 0-2 (NEW-MOOO-F2)
+[2/10 38s] NEW-MOOO-F2 vs OLD-MOOO@amethyst-steel-ccq: 1-2 (OLD-MOOO@amethyst-steel-ccq)
+[3/10 38s] OLD-MOOO@amethyst-steel-ccq vs NEW-MOOO-F2: 1-2 (NEW-MOOO-F2)
+[4/10 41s] NEW-MOOO-F2 vs OLD-MOOO@amethyst-steel-ccq: 2-1 (NEW-MOOO-F2)
+[5/10 66s] NEW-MOOO-F2 vs OLD-MOOO@amethyst-steel-ccq: 2-1 (NEW-MOOO-F2)
+[6/10 73s] OLD-MOOO@amethyst-steel-ccq vs NEW-MOOO-F2: 1-2 (NEW-MOOO-F2)
+[7/10 75s] NEW-MOOO-F2 vs OLD-MOOO@amethyst-steel-ccq: 0-2 (OLD-MOOO@amethyst-steel-ccq)
+[8/10 86s] NEW-MOOO-F2 vs OLD-MOOO@amethyst-steel-ccq: 0-2 (OLD-MOOO@amethyst-steel-ccq)
+[9/10 95s] OLD-MOOO@amethyst-steel-ccq vs NEW-MOOO-F2: 2-1 (OLD-MOOO@amethyst-steel-ccq)
+[10/10 95s] OLD-MOOO@amethyst-steel-ccq vs NEW-MOOO-F2: 0-2 (NEW-MOOO-F2)
+
+10 matches in 94.8s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NEW-MOOO-F2 amethyst-steel-ccq          18   6-0-4   14-12
+2   OLD-MOOO@amethyst-steel-ccq amethyst-steel-ccq          12   4-0-6   12-14
+
+games won, row vs column:
+            NEW-MOOO-F2 OLD-MOOO@amethyst-steel-ccq
+NEW-MOOO-F2          -      14-12
+OLD-MOOO@amethyst-steel-ccq      12-14          -

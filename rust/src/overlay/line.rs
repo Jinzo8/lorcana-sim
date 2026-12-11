@@ -16,7 +16,11 @@ use crate::state::{Uid, Zone};
 pub fn searcher(bot: &str, seed: u64) -> Result<SearchPolicy, String> {
     let s = roster::resolve(bot)?;
     let cfg = s.search.clone().ok_or_else(|| format!("{bot} has no search (try zach or mooo+search)"))?;
-    Ok(SearchPolicy::wrap(Box::new(HumanPolicy::new(s.cfg.clone(), seed)), cfg, seed))
+    let mut pol = SearchPolicy::wrap(Box::new(HumanPolicy::new(s.cfg.clone(), seed)), cfg, seed);
+    // the overlay asks the rollouts whether to ink, not the bot's "enough ink" rule (2026-12-10: 6 ink, 3 cards
+    // in hand, the plan never inked)
+    pol.cfg.ink_search = true;
+    Ok(pol)
 }
 
 /// The game's own policies, which answer effect choices: our bot for us, MOOO for them.
@@ -195,8 +199,110 @@ fn effects(before: &Game, after: &Game, me: u8, a: &Action, picks: Vec<(String, 
     (out, stop)
 }
 
+/// What a plan leaves for us, for comparing two orders of the same turn: our lore, our ink, our characters in
+/// play, minus their characters in play.
+fn outcome(h: &Game, me: u8) -> (i32, usize, usize, i64) {
+    let o = Game::opp(me);
+    (h.pl(me).lore, h.pl(me).inkwell.len(), h.chars(me).len(), -(h.chars(o).len() as i64))
+}
+
+/// (moves, how it ended, the game after, the search's scored options at its first searched decision)
+type Moves = (Vec<Action>, String, Game, Option<(usize, Vec<(Action, f64, usize)>)>);
+
+/// Play `prefix`, then keep asking the search until the turn ends. None if one of the first `must` prefix moves
+/// isn't legal; the prefix moves after those are followed while they stay legal, and the search takes over from
+/// the first that isn't.
+#[allow(clippy::too_many_arguments)]
+fn play_line(g: &Game, bot: &str, seed: u64, me: u8, pol: &mut SearchPolicy, prefix: &[Action], must: usize, steps: usize,
+             exclude: &[String]) -> Result<Option<Moves>, String> {
+    let mut h = g.clone_with(policies(bot, seed, me)?);
+    let mut plan: Vec<Action> = vec![];
+    let mut end = "steps".to_string();
+    let mut scored = None;
+    let mut follow = prefix.len();
+    for k in 0..steps {
+        if k < follow && !h.legal_actions().contains(&prefix[k]) {
+            if k < must {
+                return Ok(None);
+            }
+            follow = k;
+        }
+        let a = if k < follow {
+            prefix[k].clone()
+        } else {
+            let acts = allowed(&h, h.legal_actions(), exclude);
+            let j = pol.choose_action(&h, me, &acts);
+            if scored.is_none() && pol.last_how == "search" {
+                scored = Some((k, pol.last_scores.clone()));
+            }
+            acts[j].clone()
+        };
+        plan.push(a.clone());
+        if a == Action::End {
+            end = "end".into();
+            break;
+        }
+        if h.do_action(&a).is_err() || h.ended {
+            end = "won".into();
+            break;
+        }
+        if h.active != me {
+            break;
+        }
+    }
+    Ok(Some((plan, end, h, scored)))
+}
+
+/// Information first (Hayden 2026-12-10): a move that draws or looks at cards (bot::sanity::info_move: Judy Hopps -
+/// Uncovering Clues' quest, a draw song, ...) goes to the front of the turn when the plan makes it anyway, then the
+/// turn's ink (so the ink choice sees what was found), then the rest in the plan's order. Each change is kept only
+/// if the turn ends no worse (outcome). Up to two information moves; advisor/advise.py _info_first does the same
+/// for the Python AI.
+#[allow(clippy::too_many_arguments)]
+fn info_first(g: &Game, bot: &str, seed: u64, me: u8, pol: &mut SearchPolicy, mut line: Moves, steps: usize,
+              exclude: &[String]) -> Result<Moves, String> {
+    let mut fixed = 0usize;
+    let mut infos = 0;
+    loop {
+        if line.1 == "won" {
+            break;
+        }
+        let want = |a: &Action| if infos < 2 { crate::bot::sanity::info_move(g, a) } else { matches!(a, Action::Ink(_)) };
+        let Some(i) = (fixed..line.0.len()).find(|&i| want(&line.0[i])) else {
+            if infos < 2 {
+                infos = 2; // no (more) information moves: on to the ink
+                continue;
+            }
+            break;
+        };
+        if i > fixed {
+            let mut prefix: Vec<Action> = line.0[..fixed].to_vec();
+            prefix.push(line.0[i].clone());
+            prefix.extend(line.0[fixed..].iter().enumerate().filter(|(j, _)| fixed + j != i).map(|(_, a)| a.clone()));
+            match play_line(g, bot, seed, me, pol, &prefix, fixed + 1, steps, exclude)? {
+                Some(alt) if alt.1 == "won" || outcome(&alt.2, me) >= outcome(&line.2, me) => line = alt,
+                _ => {
+                    if infos >= 2 {
+                        break;
+                    }
+                    infos = 2;
+                    continue;
+                }
+            }
+        }
+        fixed += 1;
+        if infos >= 2 {
+            break; // the ink is placed
+        }
+        infos += 1;
+    }
+    Ok(line)
+}
+
 /// The search's move in `g` and the rest of our turn (at most `steps` moves), each later move asked of the same
-/// search on a copy of the game. `exclude`: moves (Action::fmt text) it must not pick.
+/// search on a copy of the game, information first; then the plan played once more on a copy that notes what each
+/// move's effects did, stopping where a move finds a card the game hasn't shown. `exclude`: moves (Action::fmt
+/// text) it must not pick.
 pub fn search_line_ex(g: &Game, bot: &str, seed: u64, me: u8, steps: usize, exclude: &[String]) -> Result<Line, String> {
     let t0 = Instant::now();
     if g.active != me {
@@ -211,26 +317,37 @@ pub fn search_line_ex(g: &Game, bot: &str, seed: u64, me: u8, steps: usize, excl
     // decision of the plan, so the overlay can still show the options
     let mut scores = pol.last_scores.clone();
     let mut scored_step = 0usize;
+    let first = play_line(g, bot, seed, me, &mut pol, &[best], 1, steps, exclude)?.ok_or("the move isn't legal")?;
+    if scores.is_empty() {
+        if let Some((k, sc)) = first.3.clone() {
+            scores = sc;
+            scored_step = k;
+        }
+    }
+    let moves = info_first(g, bot, seed, me, &mut pol, first, steps, exclude)?;
 
+    // play the plan again (same game, same fresh policies: the same game) and note what each move did
     let notes: Notes = Rc::new(RefCell::new(Vec::new()));
     let [a0, a1] = policies(bot, seed, me)?;
     let wrap = |p: Box<dyn Policy>| -> Box<dyn Policy> { Box::new(Recorder { inner: p, notes: notes.clone() }) };
     let mut h = g.clone_with([wrap(a0), wrap(a1)]);
-    let mut line = Line { plan: vec![], games: vec![], notes: vec![], after: bare(g), end: "steps".into(), how,
-                          scores: vec![], scored_step: 0, ms: 0 };
-    let mut a = best;
-    for k in 0..steps {
+    let mut line = Line { plan: vec![], games: vec![], notes: vec![], after: bare(g), end: moves.1.clone(), how,
+                          scores, scored_step, ms: 0 };
+    for a in &moves.0 {
+        if !h.legal_actions().contains(a) {
+            line.end = "steps".into(); // can't happen (same game, same policies); stop the plan if it does
+            break;
+        }
         line.plan.push(a.clone());
         line.games.push(bare(&h));
-        if a == Action::End {
+        if *a == Action::End {
             line.notes.push(vec![]);
-            line.end = "end".into();
             break;
         }
         notes.borrow_mut().clear();
-        let res = h.do_action(&a);
+        let res = h.do_action(a);
         let picks = std::mem::take(&mut *notes.borrow_mut());
-        let (ns, stop) = effects(line.games.last().unwrap(), &h, me, &a, picks);
+        let (ns, stop) = effects(line.games.last().unwrap(), &h, me, a, picks);
         line.notes.push(ns);
         if res.is_err() || h.ended {
             line.end = "won".into();
@@ -240,20 +357,8 @@ pub fn search_line_ex(g: &Game, bot: &str, seed: u64, me: u8, steps: usize, excl
             line.end = "replan".into();
             break;
         }
-        if h.active != me || k + 1 == steps {
-            break;
-        }
-        let acts = allowed(&h, h.legal_actions(), exclude);
-        let j = pol.choose_action(&h, me, &acts);
-        a = acts[j].clone();
-        if scores.is_empty() && pol.last_how == "search" {
-            scores = pol.last_scores.clone();
-            scored_step = line.plan.len();
-        }
     }
     line.after = bare(&h);
-    line.scores = scores;
-    line.scored_step = scored_step;
     line.ms = t0.elapsed().as_millis() as u64;
     Ok(line)
 }

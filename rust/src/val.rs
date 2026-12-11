@@ -5,7 +5,7 @@ use serde_json::Value;
 
 use crate::custom::{self, Native};
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub enum Val {
     None,
     Bool(bool),

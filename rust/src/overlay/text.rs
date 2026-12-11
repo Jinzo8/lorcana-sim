@@ -16,6 +16,19 @@ pub fn name(g: &Game, u: Uid) -> String {
     g.c(u).d.full_name()
 }
 
+/// advise._which: the card's name, as "the other <name>" when another copy of it in play is already exerted (two
+/// Day Camp Judys: one quested, the other challenges)
+fn which(g: &Game, u: Uid) -> String {
+    let c = g.c(u);
+    let nm = name(g, u);
+    let other = !c.exerted && g.pl(c.owner).play.iter().any(|&v| v != u && name(g, v) == nm && g.c(v).exerted);
+    if other {
+        format!("the other {nm}")
+    } else {
+        nm
+    }
+}
+
 /// advise.describe(g, a)
 pub fn describe(g: &Game, a: &Action) -> String {
     let n = |u: &Uid| name(g, *u);
@@ -24,8 +37,8 @@ pub fn describe(g: &Game, a: &Action) -> String {
         Action::Play(u) => format!("Play {} ({} ink)", n(u), g.c(*u).d.cost),
         Action::Shift(u, t, _) => format!("Shift {} onto {}", n(u), n(t)),
         Action::Sing(u, s) => format!("Sing {} with {}", n(u), s.iter().map(n).collect::<Vec<_>>().join(", ")),
-        Action::Quest(u) => format!("Quest with {} (+{} lore)", n(u), ab::lore_value(g, *u)),
-        Action::Challenge(a, t) => format!("Challenge {} with {}", n(t), n(a)),
+        Action::Quest(u) => format!("Quest with {} (+{} lore)", which(g, *u), ab::lore_value(g, *u)),
+        Action::Challenge(a, t) => format!("Challenge {} with {}", n(t), which(g, *a)),
         Action::Boost(u) => format!("Boost {}", n(u)),
         Action::Ability(u, k, t) => {
             let on = t.map(|t| format!(" on {}", n(&t))).unwrap_or_default();
@@ -139,6 +152,8 @@ fn lethal_checks(g: &Game, me: u8) -> Vec<Value> {
 /// A score in "why this move": a number, or "ink" for an ink drop (which rollouts don't score)
 pub enum Why {
     Ink(String),
+    /// an information move put first, whose scores belong to a later step
+    Info(String),
     Score(f64, String),
 }
 
@@ -149,6 +164,10 @@ fn move_choice(ranking: &[Why]) -> Option<Value> {
         return None;
     }
     let mut pre = String::new();
+    if let Why::Info(t) = &r[0] {
+        return Some(tip("Why this move", format!("{t}: it draws or looks at cards, so it goes first (information first); \
+                                                  the rest of the turn is planned once you see what it finds.")));
+    }
     if let Why::Ink(t) = &r[0] {
         pre = format!("{t}: the AI inks first, choosing the card by its ink rule (not rollouts). Next decision: ");
         r = &r[1..];
@@ -158,7 +177,7 @@ fn move_choice(ranking: &[Why]) -> Option<Value> {
     }
     let sc = |w: &Why| match w {
         Why::Score(s, t) => (*s, t.clone()),
-        Why::Ink(t) => (0.0, t.clone()),
+        Why::Ink(t) | Why::Info(t) => (0.0, t.clone()),
     };
     if r.len() == 1 {
         return Some(tip("Why this move", format!("{pre}Only scored option: {}.", sc(&r[0]).1)));

@@ -435,6 +435,9 @@ impl Policy for TurnPlanPolicy {
     fn typed_decisions(&self) -> bool {
         self.base.typed_decisions()
     }
+    fn tracks_calls(&self) -> bool {
+        self.base.tracks_calls()
+    }
     fn has_decide(&self) -> bool {
         self.base.has_decide()
     }
@@ -479,6 +482,9 @@ impl Searchable for TurnPlanPolicy {
     }
     fn ink_move(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
         self.base.ink_move(g, p, inks, actions)
+    }
+    fn ink_forced(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Option<Action> {
+        self.base.ink_forced(g, p, inks, actions)
     }
     fn finish_move(&mut self, g: &Game, p: u8, a: Action, actions: &[Action]) -> Action {
         // the planner already ordered the turn; the bot's own fix-ups apply only to a move the planner didn't pick

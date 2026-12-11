@@ -17,6 +17,9 @@ impl Policy for Logged {
     fn typed_decisions(&self) -> bool {
         self.pol.typed_decisions()
     }
+    fn tracks_calls(&self) -> bool {
+        self.pol.tracks_calls()
+    }
     fn has_decide(&self) -> bool {
         self.pol.has_decide()
     }
@@ -47,7 +50,19 @@ impl Policy for Logged {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    let cfg = |n: &str| lorcana::bot::roster::spec(n).map(|s| s.cfg).or_else(|| bot_config(n)).expect("unknown bot");
+    // "<bot>+cfg:key=value,...": a bot_config bot with BotConfig fields set by name (e.g. "mooo-v4+cfg:er_line=0",
+    // the Python bots exactly: Python has no Emerald/Ruby combo line)
+    let cfg = |n: &str| {
+        if let Some((base, opts)) = n.split_once("+cfg:") {
+            let mut c = bot_config(base).expect("unknown bot");
+            for kv in opts.split(',') {
+                let (k, v) = kv.split_once('=').expect("+cfg: key=value");
+                c.set(k, v).unwrap();
+            }
+            return c;
+        }
+        lorcana::bot::roster::spec(n).map(|s| s.cfg).or_else(|| bot_config(n)).expect("unknown bot")
+    };
     let (ba, bb) = (cfg(&args[1]), cfg(&args[2]));
     let a = deck(&args[3]).expect("unknown deck");
     let b = deck(&args[4]).expect("unknown deck");

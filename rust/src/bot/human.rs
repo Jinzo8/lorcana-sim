@@ -120,6 +120,15 @@ pub struct BotConfig {
     /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
     /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
     pub recur: f64,
+    /// DEVEN (lorcana/bots.py "deven", roadmap step 7): weight of a character's ability value (bot/irtags.rs, from
+    /// its IR tags) in its board value, Python W["c_abil"]; 0 = off. "+cfg:c_abil=0.25"
+    pub c_abil: f64,
+    /// DEVEN: weight of the IR tag keep value (removal / draw / cheat cards) in the ink choice, W["tag_keep"]; 0 = off
+    pub tag_keep: f64,
+    /// DEVEN (roadmap step 8): GreedyPolicy feature "search_targets", effect targets picked by replaying the effect
+    pub search_targets: bool,
+    /// DEVEN: GreedyPolicy feature "may_rollout", "you may" effects tried both ways inside look-ahead copies
+    pub may_rollout: bool,
     /// HUMAN (Hayden, 2026-12-11): play only what was learned from people. The v5 human move model's top move with
     /// no hand-written lean and no Support plan or challenge-first reordering (see also `ink_human`). The roster also leaves
     /// the deck notes, deep principles and turn planner off for it. The hard rules and the pruning of moves that
@@ -154,6 +163,7 @@ impl BotConfig {
             "er_plan" => self.er_plan = num()?,
             "er_dig" => self.er_dig = num()?,
             "er_block" => self.er_block = num()?,
+            "er_line" => self.er_line = num()?,
             "goal_w" => self.goal_w = num()?,
             "race" => self.race = num()?,
             "mull_model" => self.mull_model = num()?,
@@ -165,6 +175,10 @@ impl BotConfig {
             "hand_ink_pair" => self.hand_ink_pair = num()?,
             "hand_mull" => self.hand_mull = num()?,
             "recur" => self.recur = num()?,
+            "c_abil" => self.c_abil = num()?,
+            "tag_keep" => self.tag_keep = num()?,
+            "search_targets" => self.search_targets = flag()?,
+            "may_rollout" => self.may_rollout = flag()?,
             "guard" => self.guard = flag()?,
             "policy" => self.policy = flag()?,
             "combo_gate" => self.combo_gate = flag()?,
@@ -272,6 +286,14 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
 }
 
 fn bot_config_v4(name: &str) -> Option<BotConfig> {
+    // "<bot>-deven": the bot with DEVEN's card-text features (lorcana/bots.py "deven": W c_abil 0.25, tag_keep 1,
+    // features search_targets and may_rollout). "mooo-deven-v4" is the bot parity check's DEVEN (py_bots.py)
+    if let Some(base) = name.strip_suffix("-deven") {
+        let mut c = bot_config_v4(base)?;
+        c.name = crate::state::intern(name);
+        deven(&mut c);
+        return Some(c);
+    }
     let base = |name, temp, bias: Vec<(&'static str, f64)>, mull, style, fund| BotConfig {
         name,
         temp,
@@ -309,6 +331,10 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         hand_ink_pair: 1.0,
         hand_mull: 0.0,
         recur: 0.0,
+        c_abil: 0.0,
+        tag_keep: 0.0,
+        search_targets: false,
+        may_rollout: false,
         pure: false,
         ink_human: false,
     };
@@ -321,6 +347,16 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         "matt" => Some(base("matt", 0.5, vec![("quest", 0.25), ("play", 0.15), ("challenge", 0.5)], 0.5, "racer", 0.0)),
         _ => None,
     }
+}
+
+/// DEVEN's card-text features (lorcana/bots.py "deven"), on top of any bot: ability value in the evaluation
+/// (c_abil 0.25), the IR keep value in the ink choice (tag_keep 1), and search over effect choices (search_targets,
+/// may_rollout).
+pub fn deven(c: &mut BotConfig) {
+    c.c_abil = 0.25;
+    c.tag_keep = 1.0;
+    c.search_targets = true;
+    c.may_rollout = true;
 }
 
 pub struct HumanPolicy {
@@ -340,7 +376,12 @@ pub struct HumanPolicy {
 impl HumanPolicy {
     /// Python: HumanPolicy(seed) with random.Random(seed) for an int seed
     pub fn new(cfg: BotConfig, seed: u64) -> Self {
-        HumanPolicy { cfg, rng: PyRandom::new(seed), gr: Greedy::default(), agree: [0, 0], ctx: RefCell::new(CtxTracker::default()), assess: RefCell::new(None), note: Default::default() }
+        let gr = Greedy {
+            feat: super::greedy::Feat { search_targets: cfg.search_targets, may_rollout: cfg.may_rollout },
+            w: super::irtags::AbilW { c_abil: cfg.c_abil, tag_keep: cfg.tag_keep },
+            ..Greedy::default()
+        };
+        HumanPolicy { cfg, rng: PyRandom::new(seed), gr, agree: [0, 0], ctx: RefCell::new(CtxTracker::default()), assess: RefCell::new(None), note: Default::default() }
     }
 
     /// Records a move this player made (for the v5 model's turn context). `choose_action` does this itself;
@@ -378,7 +419,9 @@ impl HumanPolicy {
     pub fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
         super::deep::set_engine_w(self.cfg.deep.engine);
         let actions = if actions.len() > 1 { sanity::prune(g, p, actions, !self.gr.simulating) } else { actions.to_vec() };
-        let mut a = self.choose_action_inner(g, p, &actions);
+        // GreedyPolicy.choose_action: _with_w around _choose_action only (not the pruning or the checks after it)
+        let w = self.gr.w;
+        let mut a = super::irtags::with_w(w, || self.choose_action_inner(g, p, &actions));
         if !self.gr.simulating && actions.len() > 1 && !self.cfg.pure {
             if let Some(b) = self.gr.follow_support_plan(g, p, &actions) {
                 a = b;
@@ -433,6 +476,13 @@ impl HumanPolicy {
         if self.gr.ink_stop(g, p) && !rest.is_empty() {
             return Err(rest);
         }
+        self.ink_step_forced(g, p, inks, actions)
+    }
+
+    /// ink_step without the "stop inking" checks (GreedyPolicy.choose_ink(force=True)): the card it would ink, or
+    /// Err when inking would cost the only card it can play.
+    pub fn ink_step_forced(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
         let hand = g.pl(p).hand.clone();
         let avail = g.ink_available(p);
         let playable: Vec<Uid> = actions
@@ -832,8 +882,13 @@ impl Policy for HumanPolicy {
         self.note_move(g, &a);
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
+    fn tracks_calls(&self) -> bool {
+        self.gr.feat.search_targets
+    }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
-        self.choose_inner(g, p, kind, options, info)
+        // GreedyPolicy.choose runs under the policy's own weights (_with_w)
+        let w = self.gr.w;
+        super::irtags::with_w(w, || self.choose_inner(g, p, kind, options, info))
     }
 }
 

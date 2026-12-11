@@ -1,0 +1,4 @@
+NOTES-col    vs opponents 60/144 = 41.7% ±8.1   head-to-head 7/20
+NONOTES-col  vs opponents 62/145 = 42.8% ±8.1   head-to-head 13/20
+NOTES-er     vs opponents 48/160 = 30.0% ±7.1   head-to-head 16/20
+NONOTES-er   vs opponents 21/145 = 14.5% ±5.7   head-to-head 4/20
