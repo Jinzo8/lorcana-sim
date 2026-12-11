@@ -63,7 +63,7 @@ for r in runs:
     for g in fin:
         s[g['a']] += g['w']; s[g['b']] += 1 - g['w']
     reach[max(s, key=s.get)]['title'] += 1
-print(f'\n## Over {len(runs)} brackets (seeds 16, 6, 101-106)\n')
+print(f'\n## Over {len(runs)} brackets (all seeds on file)\n')
 print('| seed | bot | deck | titles | finals | semis | quarters |\n|---|---|---|---|---|---|---|')
 for i, (n, e) in enumerate(ent.items(), 1):
     r = reach[n]
