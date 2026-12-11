@@ -232,14 +232,48 @@ The Python roadmap steps that change play are ported, with parity holding:
   `unsupported` rider nodes (skipped), and the 24 overrides retired in `custom.RETIRED` all come through
   `data/abilities.json` (`python rust/tools/gen_abilities.py`).
 
-Not ported (off by default in Python, used only by the Optimus-based DEVEN bot, which Rust doesn't have): the effect
-IR (`lorcana/ir.py`), ability-aware scoring (`c_abil`, `tag_keep`), `search_targets`, `may_rollout`, `ir_dense`.
+DEVEN's features (roadmap steps 7-8) are ported too, see the next section.
 
 Checked: the CI set (`parity/ci.sh`), engine parity on all 441 pairings of the 21 named decks (10 games each) and on
 the 262 pools that hold every hand-written, text-parsed, custom, Core and legacy card (40 games each), all
 identical. Bots (`mooo` vs `cody`, 2 games a pairing): 335 of 441 pairings identical; the other 106 already
 differed before the roadmap merge (pre-merge Python vs pre-merge Rust diverge on the same pairings), nearly all with
 one of the three Emerald/Ruby decks.
+
+## DEVEN's card-text features (2026-12-11)
+
+Python's DEVEN (`lorcana/bots.py` "deven") is Optimus plus the roadmap's bot features. Rust has no Optimus, so the
+features are ported into the greedy core every Rust bot shares, and any bot can switch them on:
+
+- **IR tags** (`src/bot/irtags.rs`, `data/ir_tags.json` from `python rust/tools/gen_ir_tags.py`): each card's
+  `ir.tags(ir.card_ir(id))` in Python's order, so the sums below add the same floats in the same order. CI fails
+  when the JSON is stale. `irtags::ir_dense` is `encode.ir_dense` (summed tag vectors of my hand, my board, their
+  board), for a net that opts in.
+- **Ability value** (`W["c_abil"]`, `BotConfig.c_abil`): `ability_value` added to a character's board value in
+  `char_value`, `char_value_static` and `evaluate`. **IR keep value** (`W["tag_keep"]`, `BotConfig.tag_keep`):
+  `tag_keep_value` as the keep bonus of a card that KEY_CARDS and COMBO_PARTNERS don't list. The weights are per
+  thread and in force only while the bot decides (`irtags::with_w`, Python `_with_w`), so a copy's stand-in policy
+  and the opponent still evaluate with 0.
+- **search_targets** (`Greedy::search_decision`, `BotConfig.search_targets`): a single-card target pick of a generic
+  effect is answered by replaying that effect on a copy once per candidate (best 4 by the polarity prior) with
+  `Answer` stand-ins and keeping the best evaluation. Boost targets are left out. The engine records the effect
+  being resolved (`Game::cur_call`) only in games where a policy says `tracks_calls()` (wrappers forward it), so
+  other games pay nothing.
+- **may_rollout** (`Greedy::may_choice`, `BotConfig.may_rollout`): inside a look-ahead copy a "you may" is tried both
+  ways too, one level deep (`Greedy::in_may`).
+
+Bot names: `<bot>-deven` is any bot with all four on (`human::deven`: c_abil 0.25, tag_keep 1, as Python's DEVEN on
+main); `deven` is MOOO's instincts under the roster search (`default_search`) with them; `+cfg:c_abil=0` etc. change
+them (PR #237 sets Python's DEVEN to c_abil 0). `mooo-deven-v4` is the parity check's DEVEN: Python
+`HumanPolicy` with the MOOO settings plus DEVEN's `w` and `feat`.
+
+Checked (bot parity, `py_bots.py` vs `bottrace`): `mooo-deven` mirrors on 21 named-deck pairings (4 games each),
+`mooo-deven` vs CODY and MATT on 21 more (6 games each), and mirrors on the 87 Core and hand-written card pools (3
+games each): all identical except 4 pools where plain MOOO differs the same way. Emerald/Ruby decks need
+`bottrace "mooo-deven-v4+cfg:er_line=0" ...`: the Rust bots play the Emerald/Ruby combo line (`bot/erline.rs`) by
+default and Python has no such line, which is also why plain MOOO vs CODY differs on those decks. A DEVEN game
+answers the same effect choices by search as Python (18 in the `tests/deven.rs` games). Speed: `mooo-deven` plays a
+game in well under 0.1 s, `deven` (with search) in about 13 s, against about 40 s per game for Python's DEVEN.
 
 ## Python quirks copied for parity
 

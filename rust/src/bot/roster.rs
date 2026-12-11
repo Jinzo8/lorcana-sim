@@ -164,6 +164,16 @@ pub fn spec(name: &str) -> Option<BotSpec> {
             return Some(s);
         }
     }
+    // "<bot>-deven": the bot with DEVEN's card-text features (human::deven: ability value c_abil 0.25, IR keep value
+    // tag_keep 1, search over effect targets and "you may" trials); "+cfg:c_abil=0" etc. change them
+    if let Some(base) = lower.strip_suffix("-deven") {
+        if bot_config(&lower).is_none() {
+            let mut s = spec(base)?;
+            super::human::deven(&mut s.cfg);
+            s.name = crate::state::intern(&lower);
+            return Some(s);
+        }
+    }
     if let Some(base) = lower.strip_suffix("-lethal") {
         let mut s = spec(base)?;
         s.cfg.lethal = true;
@@ -204,6 +214,9 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         other if bot_config(other).is_some() => (other, true, None),
         "segher" => ("mooo", true, Some(segher_search())),
         "starscreen" => ("mooo", true, Some(starscreen_search())),
+        // DEVEN (lorcana/bots.py "deven" is Optimus + the card-text roadmap features; Rust has no Optimus): MOOO's
+        // instincts under the roster search, with DEVEN's features (human::deven)
+        "deven" => ("mooo-deven", true, Some(default_search())),
         _ => return None,
     };
     let mut cfg = bot_config(bot)?;
@@ -225,7 +238,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         cfg.deep = super::deep::DeepCfg::all();
     }
     let name: &'static str = match lower.as_str() {
-        "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" | "segher" => crate::state::intern(&lower),
+        "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" | "segher" | "deven" => crate::state::intern(&lower),
         _ => cfg.name,
     };
     // the turn planner on by default (Hayden, 2026-12-10; results/turnplan), except for the -v4 bots (Python-identical)

@@ -3,7 +3,8 @@
 # (.github/workflows/tests.yml); locally, from anywhere: rust/parity/ci.sh
 #   1. the rules fuzzer: random games over every Core card, and bot games, checked after every action
 #   2. engine parity: Python and Rust play the same random games, every decision compared
-#   3. bot parity: CODY, MATT and MOOO (v4) pick the same move in Python and Rust
+#   3. bot parity: CODY, MATT and MOOO (v4) pick the same move in Python and Rust, and so does MOOO with DEVEN's
+#      card-text features ("mooo-deven": ability value, IR keep value, search over effect choices)
 # Needs the release binaries: cd rust && cargo build --release (CI builds without LTO to save time).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -12,6 +13,10 @@ BIN=rust/target/release
 echo "== rules fuzzer"
 $BIN/rulecheck random 1 5000
 $BIN/rulecheck bots 1 60
+
+echo "== IR tags (rust/data/ir_tags.json, DEVEN's ability values) match the Python cards"
+python3 rust/tools/gen_ir_tags.py --out "${TMPDIR:-/tmp}/ir_tags.json" > /dev/null
+cmp -s "${TMPDIR:-/tmp}/ir_tags.json" rust/data/ir_tags.json || { echo "rust/data/ir_tags.json is stale: python rust/tools/gen_ir_tags.py"; exit 1; }
 
 echo "== engine parity"
 # decks that between them hold every hand-written card
@@ -41,4 +46,6 @@ bots mooo matt detectives-worlds amethyst-steel-ccq
 bots matt cody princess-aggro-worlds emerald-amethyst-red
 bots mooo mooo amethyst-ruby-glasgow emerald-steel-mexico
 bots cody matt amber-amethyst-glasgow amber-steel-worlds
+bots mooo-deven mooo-deven amber-amethyst-glasgow amethyst-ruby
+bots mooo-deven cody circle-of-life-worlds detectives-worlds
 echo "all checks passed"

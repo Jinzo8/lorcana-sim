@@ -123,6 +123,11 @@ pub struct Game {
     /// triggered abilities waiting to resolve (generic::bagged), None when no bag is open
     pub bag: Option<Vec<crate::generic::BagEntry>>,
     pub bag_seq: i32,
+    /// record `cur_call` while effects resolve (a policy here has GreedyPolicy feature "search_targets"); off in
+    /// copies, whose policies never search
+    pub track_calls: bool,
+    /// Python g.cur_call: the generic effect being resolved, so a bot can replay it on a copy with each answer
+    pub cur_call: Option<std::rc::Rc<crate::generic::CurCall>>,
 }
 
 impl Game {
@@ -189,7 +194,10 @@ impl Game {
             public_colors: None,
             bag: None,
             bag_seq: 0,
+            track_calls: false,
+            cur_call: None,
         };
+        g.track_calls = g.policies.iter().any(|x| x.as_ref().is_some_and(|x| x.tracks_calls()));
         g.refresh_auras();
         g.first = match first {
             Some(f) => f,
@@ -231,6 +239,8 @@ impl Game {
             public_colors: self.public_colors,
             bag: None, // ... and its own triggers (abilities still waiting in this game's bag are not copied)
             bag_seq: self.bag_seq,
+            track_calls: false,
+            cur_call: None,
         }
     }
 

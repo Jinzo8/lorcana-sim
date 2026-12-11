@@ -223,8 +223,15 @@ class Logged:
 
 
 def make(name, seed):
-    cfg = bot_config(name[:-3] if name.endswith("-v4") else name)
-    pol = ai.HumanPolicy(seed, **cfg["kw"])
+    name = name[:-3] if name.endswith("-v4") else name
+    extra = {}
+    if name.endswith("-deven"):
+        # "<bot>-deven": the bot with DEVEN's card-text features (bots.BOTS["deven"]: its w and feat), as in Rust
+        from lorcana.bots import BOTS
+        name = name[:-len("-deven")]
+        extra = {"w": dict(BOTS["deven"]["w"]), "feat": list(BOTS["deven"]["kw"]["feat"])}
+    cfg = bot_config(name)
+    pol = ai.HumanPolicy(seed, **cfg["kw"], **extra)
     pol.mull_style = cfg["mull_style"]
     pol.mull_human = cfg["mull_human"]
     return pol

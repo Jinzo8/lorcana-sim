@@ -2,6 +2,7 @@
 //! and effect choices of ai.GreedyPolicy, the rules-only move filters (sanity.py) and hard rules (hardrules.py),
 //! the human move model (humannet.py), the human ink and mulligan models, and HumanPolicy itself.
 pub mod eval;
+pub mod irtags;
 pub mod probe;
 pub mod greedy;
 pub mod nets;

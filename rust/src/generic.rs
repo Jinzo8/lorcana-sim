@@ -456,6 +456,7 @@ pub fn pick(g: &mut Game, p: u8, kind: &'static str, opts: Vec<Uid>, may: bool, 
         }
         let mut inf = info.clone();
         inf.may = may || i > 0;
+        inf.max = Some(n - i);
         let mut x = g.ask_card_i(p, kind, &opts, &inf);
         if let Some(a) = g.last_ask(p) {
             asks.push(a);
@@ -525,9 +526,32 @@ pub fn run_effects(g: &mut Game, src: Uid, p: u8, effects: &Val, ctx: &mut Ctx) 
         if g.ended {
             return Ok(());
         }
-        effect(g, src, p, e, ctx)?;
+        if g.track_calls {
+            // Python _effect: g.cur_call = (src, p, e, ctx) while the effect runs
+            let was = g.cur_call.replace(std::rc::Rc::new(CurCall { src, p, e: e.clone(), ctx: ctx.clone() }));
+            let r = effect(g, src, p, e, ctx);
+            g.cur_call = was;
+            r?;
+        } else {
+            effect(g, src, p, e, ctx)?;
+        }
     }
     Ok(())
+}
+
+/// Python g.cur_call: (src, player, effect, ctx) of the generic effect being resolved. The ctx is as it was when
+/// the effect started (Python keeps a reference to the live dict; no effect changes it before its own choice).
+#[derive(Clone, Debug)]
+pub struct CurCall {
+    pub src: Uid,
+    pub p: u8,
+    pub e: Val,
+    pub ctx: Ctx,
+}
+
+/// generic._effect1: run one effect (no `cur_call` bookkeeping), for a bot replaying the effect on a copy
+pub fn effect1(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
+    effect(g, src, p, e, ctx)
 }
 
 fn players_for(who: &str, p: u8, o: u8) -> Vec<u8> {
