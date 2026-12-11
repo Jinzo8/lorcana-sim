@@ -31,6 +31,7 @@ def main():
     involved = collections.defaultdict(collections.Counter)
     kinds = collections.defaultdict(collections.Counter)
     why = collections.defaultdict(collections.Counter)
+    seat = collections.defaultdict(collections.Counter)   # card -> {focus_n, focus_bad, other_n, other_bad}
     total = collections.Counter()
     games = set()
     with open(os.path.join(args.folder, "decisions.jsonl")) as f:
@@ -49,6 +50,10 @@ def main():
             kinds[kind][key] += 1
             if names:
                 actor[names[0]][key] += 1
+                who = "focus" if d.get("focus") else "other"
+                seat[names[0]][who + "_n"] += 1
+                if st in ("diverged", "illegal"):
+                    seat[names[0]][who + "_bad"] += 1
                 if st in ("diverged", "illegal"):
                     why[names[0]][f"{st}: {template(d.get('sim_detail'))}"] += 1
                 for n in set(names[1:]):
@@ -71,14 +76,17 @@ def main():
         n = sum(c.values())
         out.append(f"| {k} | {n} | {100 * (c['ok'] + c['ok_other']) / n:.1f} | {c['diverged']} | {c['illegal']} |")
     out.append("\n## Cards whose own moves go wrong most often (actor)\n\n"
-               "| Card | Moves | Wrong | Wrong % | Most common difference |\n| --- | --- | --- | --- | --- |")
+               "| Card | Moves | Wrong | Wrong % | Wrong % own seat (hand known) | Wrong % other seat (hand hidden) | Most common difference |\n| --- | --- | --- | --- | --- | --- | --- |")
     ranked = sorted(actor.items(), key=lambda kv: -row(kv[1])[1])
     for name, c in ranked[:args.top]:
         n, bad = row(c)
         if not bad:
             break
         top = why[name].most_common(1)[0][0] if why[name] else ""
-        out.append(f"| {name} | {n} | {bad} | {100 * bad / n:.0f} | {top.replace('|', '/')} |")
+        sc = seat[name]
+        fo = f"{100 * sc['focus_bad'] / sc['focus_n']:.0f} ({sc['focus_n']})" if sc["focus_n"] else "-"
+        ot = f"{100 * sc['other_bad'] / sc['other_n']:.0f} ({sc['other_n']})" if sc["other_n"] else "-"
+        out.append(f"| {name} | {n} | {bad} | {100 * bad / n:.0f} | {fo} | {ot} | {top.replace('|', '/')} |")
     out.append("\n## Cards most often involved in a wrong move as target/defender\n\n"
                "| Card | Moves | Wrong | Wrong % |\n| --- | --- | --- | --- |")
     for name, c in sorted(involved.items(), key=lambda kv: -row(kv[1])[1])[:args.top // 2]:
