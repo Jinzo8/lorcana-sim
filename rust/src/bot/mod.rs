@@ -15,6 +15,7 @@ pub mod fundamentals;
 pub mod matchup;
 pub mod roster;
 pub mod search;
+pub mod infofirst;
 pub mod plan;
 pub mod turnplan;
 pub mod mcts;

@@ -88,6 +88,23 @@ Under the search, the hand-aware models are worth +10.4 ± 9.2 points (paired, 4
 HUMAN+search level with MOOO+search (+0.0 ± 8.4, 38 games differ). Without the search they are worth only about
 1.5 points. Game files: `vs-mooo-human+search-handink.jsonl`, `vs-mooo-mooo+search-1211b.jsonl`.
 
+## Ladder (2026-12-11, main at 7ac4a48)
+
+`ladder add --name human-search --bot "human+search" --name zach-1211 --bot zach --among --vs cody,matt,mooo
+--blocks 16`, after a first pass on 8 blocks that also played today's cody-4, matt-4 and zach-3.
+
+| Entry | Rating | 95% range | Games |
+|---|---|---|---|
+| human-search | 1702 | 1619 to 1802 | 276 |
+| zach-1211 (ZACH, same build) | 1661 | 1555 to 1761 | 192 |
+
+- **Paired on the same gauntlet games:** human-search vs zach-1211 is +1.4 ± 13.5 points over 144 games
+  (cody +4.2, matt +2.1, mooo -2.1).
+- **Head to head:** HUMAN+search won 27 of 48 games (56%).
+- **First pass, 28 games each:** 50% against zach-3, 50% against cody-4 and 46% against matt-4.
+
+HUMAN+search is level with ZACH. The data can't separate the two.
+
 ## What this says (first version, before the update above)
 
 - **HUMAN is the most human-like bot we have**, by 8 to 10 points over every MOOO-based bot, on games its model
@@ -107,5 +124,5 @@ HUMAN+search level with MOOO+search (+0.0 ± 8.4, 38 games differ). Without the 
 1. Done (see the update above).
 2. Retrain the move model on the strongest players only. The 2026-12-09 test found no gain from rating filters,
    but those were 3 accounts. The spectated top-ladder games (now 400+) are many different strong players.
-3. Rate `human+search` on the ladder, if wanted.
+3. Done (see the ladder section above).
 4. Add a human model for effect choices (targets, discards), which are still greedy.

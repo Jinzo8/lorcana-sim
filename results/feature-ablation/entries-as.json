@@ -1,0 +1,47 @@
+[
+ {
+  "name": "FULL",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "NO-D1",
+  "bot": "mooo-v5+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=1",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "NO-MULL",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=0",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "NO-DEEP",
+  "bot": "mooo-nodeep+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "NO-NOTES",
+  "bot": "mooo-notes+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "NO-FOCUS",
+  "bot": "mooo-nofocus+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "NO-EXPOSE",
+  "bot": "mooo-noexpose+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "NO-QCAND",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=false,leaf_tie=0.01",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "NO-TIE",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0",
+  "deck": "amber-steel-worlds"
+ }
+]

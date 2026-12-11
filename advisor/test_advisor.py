@@ -8,7 +8,7 @@ from .demo import sample_state
 def test_main_phase():
     st = sample_state(7, 3)
     out = advise(st)
-    assert out["best"]["text"] and out["plan"] and out["plan"][-1].startswith(("End turn", "(wins"))
+    assert out["best"]["text"] and out["plan"] and out["plan"][-1].startswith(("End turn", "(wins", "(then ask again"))
     assert not out["unknown_cards"]
 
 
@@ -293,3 +293,61 @@ def test_day_camp_judy_after_another_character():
         plays = [s for s in plan if s.startswith("Play")]
         assert plays.index("Play Higgins - Undercover Officer (1 ink)") < \
             plays.index("Play Judy Hopps - Day Camp Instructor (2 ink)"), (use_rust, plan)
+
+
+def test_information_first_and_ink():
+    """Hayden 2026-12-10: Judy Hopps - Uncovering Clues' quest looks at the top 3 cards, so it goes first; the plan
+    still inks (6 ink, 3 cards in hand: MOOO's "enough ink" rule skipped it); and the second Day Camp Judy is
+    named "the other" once the first one has quested. Python AI and the Rust search."""
+    from lorcana import rust
+    from lorcana.sanity import info_text
+    from lorcana.cards import CARDS
+    assert info_text(CARDS["10-D23-14"].text, "quest") and info_text(CARDS["13-34"].text, "action")
+    assert not info_text(CARDS["14-PD1-13"].text, "char")       # conditional: stays where the search put it
+    ch = lambda i, **k: dict({"id": i, "exerted": False, "dry": True}, **k)
+    st = {"me": 0, "active": 0, "turn": 9, "phase": "main", "my_deck": "porfiry",
+          "players": [
+              {"lore": 3, "inked": False, "hand": ["13-15", "14-9", "14-16"], "deck_count": 40,
+               "inkwell": [{"id": "10-5", "exerted": False}] * 6,
+               "play": [ch("12-11"), ch("14-9"), ch("14-PD1-13"), ch("10-D23-14"), ch("14-PD1-13")], "discard": []},
+              {"lore": 12, "inked": True, "hand_count": 6, "deck_count": 42,
+               "inkwell": [{"id": "9-109", "exerted": True}] * 4,
+               "play": [ch("9-110", exerted=True), ch("9-109", exerted=True), ch("11-25", dry=False)], "discard": []}]}
+    engines = [False] + ([True] if rust.binary("advise") else [])
+    for use_rust in engines:
+        out = advise(copy.deepcopy(st), use_rust=use_rust)
+        plan = [s.split("  [")[0] for s in out["plan"]]
+        assert plan[0] == "Quest with Judy Hopps - Uncovering Clues (+1 lore)", (use_rust, plan)
+        inks = [i for i, s in enumerate(plan) if s.startswith("Ink ")]
+        # the quest looks at our deck, so the plan may stop there and plan again from the real cards (PR 184)
+        stopped = len(plan) == 2 and plan[1].startswith("(then ask again")
+        assert inks == [1] or (not inks and (not use_rust or stopped)), (use_rust, plan)   # Python's ink search may keep the cards
+        assert out["best"]["text"] == plan[0]
+        judy = [s for s in plan if "Day Camp Instructor" in s and not s.startswith("Play")]
+        assert all("the other" in s for s in judy[1:]), (use_rust, plan)
+
+
+def test_plan_hides_unrevealed_cards():
+    """A plan step that reveals or draws from a deck (Mike Wazowski - Heroic Climber's FIND A FRIEND: each player
+    reveals their top card and may take a character) must not name the card it finds, since the game hasn't
+    revealed it yet; the plan stops there and the overlay plans again from the real card."""
+    from lorcana.ai import GreedyPolicy
+    from .advise import _play_step, describe
+    from .state import build_game
+    st = sample_state(7, 3)
+    me = st["me"]
+    st["players"][me]["hand"].append("13-18")
+    g, _, _ = build_game(st, [GreedyPolicy(1), GreedyPolicy(2)])
+    g.logging = True
+    for q in (0, 1):     # a character on top of each deck, so both players take one
+        d = g.players[q].deck
+        top = next(u for u in d if g.c(u).d.type == "character")
+        d.remove(top)
+        d.insert(0, top)
+    tops = [g.name(g.players[q].deck[0]) for q in (0, 1)]
+    mike = next(u for u in g.players[me].hand if g.c(u).def_id == "13-18")
+    a = ("play", mike)
+    text, stop = _play_step(g, a, me, describe(g, a))
+    assert stop and not any(t in text for t in tops), text
+    assert "unknown until you see it" in text
+    assert all(g.c(u).zone == "hand" for u in g.players[me].hand[-1:])   # the step itself still resolved

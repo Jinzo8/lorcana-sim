@@ -1,0 +1,12 @@
+[
+ {
+  "name": "NEW-STARSCREEN-M2",
+  "bot": "starscreen+search:algo=mcts,iters=100,cands=6,depth=3,leaf_fund=0.15,quest_cand=true",
+  "deck": "ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3"
+ },
+ {
+  "name": "OLD-STARSCREEN@merida-ink-inc-5k",
+  "bot": "mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,leaf_fund=0.05,roll=mooo-v5",
+  "deck": "ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3"
+ }
+]

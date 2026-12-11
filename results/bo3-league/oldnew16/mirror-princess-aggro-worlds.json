@@ -1,0 +1,16 @@
+[
+ {
+  "name": "NEW-MATT-F4",
+  "bot": "matt+search:sims=4,cands=2,depth=1,quest_cand=true,leaf_tie=0.01",
+  "deck": "princess-aggro-worlds",
+  "value": 0.0,
+  "policy": true
+ },
+ {
+  "name": "OLD-MATT@princess-aggro-worlds",
+  "bot": "matt-v5-noerl-nodeep-notes-turnplan",
+  "deck": "princess-aggro-worlds",
+  "value": 4.0,
+  "policy": false
+ }
+]
