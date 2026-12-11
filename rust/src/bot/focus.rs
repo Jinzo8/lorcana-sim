@@ -77,3 +77,62 @@ pub fn gangs(g: &Game, p: u8, acts: &[Action], keep: usize) -> Vec<(Action, Acti
     }
     res
 }
+
+/// Three on one (spectated games, 2026-12-11: three attackers into Judy Hopps - Day Camp Instructor, a target no
+/// pair could banish): the best line of three challenges on one target where only the third banishes it, for
+/// targets no pair of `gangs` reaches, worth more than half of what the three attackers lose. At most `keep` lines,
+/// one per target.
+pub fn triples(g: &Game, p: u8, acts: &[Action], keep: usize) -> Vec<Vec<Action>> {
+    if keep == 0 || g.active != p || g.ended {
+        return vec![];
+    }
+    let paired: Vec<Uid> = gangs(g, p, acts, usize::MAX)
+        .iter()
+        .filter_map(|(a, _)| if let Action::Challenge(_, t) = a { Some(*t) } else { None })
+        .collect();
+    let chal = |h: &Game, a: &Action| -> Option<Game> {
+        let mut h = h.clone_with(Greedy::default().sim_pols(p, false));
+        (h.do_action(a).is_ok() && !h.ended && h.active == p).then_some(h)
+    };
+    let lost = |h: &Game, a: Uid, t: Uid| if control::kills_back(h, a, t) { control::worth(h, a) } else { 0.0 };
+    let mut out: Vec<(f64, Uid, Vec<Action>)> = vec![];
+    for a in acts {
+        let Action::Challenge(a1, t) = *a else { continue };
+        if paired.contains(&t) || control::kills(g, a1, t) || out.iter().any(|x| x.1 == t) {
+            continue;
+        }
+        let gain0 = target_worth(g, t);
+        let l1 = lost(g, a1, t);
+        let Some(h1) = chal(g, a) else { continue };
+        if h1.c(t).zone != Zone::Play {
+            continue;
+        }
+        let mut best: Option<(f64, Vec<Action>)> = None;
+        for b in h1.legal_actions() {
+            let Action::Challenge(a2, t2) = b else { continue };
+            if t2 != t || a2 == a1 || control::kills(&h1, a2, t) {
+                continue;
+            }
+            let l2 = lost(&h1, a2, t);
+            let Some(h2) = chal(&h1, &b) else { continue };
+            if h2.c(t).zone != Zone::Play {
+                continue;
+            }
+            for c in h2.legal_actions() {
+                let Action::Challenge(a3, t3) = c else { continue };
+                if t3 != t || a3 == a1 || a3 == a2 || !control::kills(&h2, a3, t) {
+                    continue;
+                }
+                let gain = gain0 - 0.5 * (l1 + l2 + lost(&h2, a3, t));
+                if gain > 0.0 && best.as_ref().map_or(true, |x| gain > x.0) {
+                    best = Some((gain, vec![a.clone(), b.clone(), c.clone()]));
+                }
+            }
+        }
+        if let Some((gain, line)) = best {
+            out.push((gain, t, line));
+        }
+    }
+    out.sort_by(|x, y| y.0.partial_cmp(&x.0).unwrap());
+    out.into_iter().take(keep).map(|x| x.2).collect()
+}

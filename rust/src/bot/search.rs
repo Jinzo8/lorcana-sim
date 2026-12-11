@@ -323,6 +323,11 @@ impl Searchable for HumanPolicy {
         if let Some(b) = sanity::challenge_first(g, p, &a, actions) {
             a = b;
         }
+        if self.cfg.move_first {
+            if let Some(b) = sanity::move_first(g, p, &a, actions) {
+                a = b;
+            }
+        }
         a
     }
     /// the Leviathan plan's combo turn (bot/leviathan.rs), for "-er" bots
@@ -829,6 +834,12 @@ impl SearchPolicy {
                         if !lines.iter().any(|x| x.0 == k && x.1 == [b.clone()]) {
                             lines.push((k, vec![b]));
                         }
+                    }
+                }
+                // three on one, for a target no pair banishes (focus::triples)
+                for l in super::focus::triples(seen, p, acts, 1) {
+                    if let Some(k) = acts.iter().position(|x| *x == l[0]) {
+                        lines.push((k, l[1..].to_vec()));
                     }
                 }
             }
