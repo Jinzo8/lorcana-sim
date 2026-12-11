@@ -593,7 +593,10 @@
     if (advice) {
       const stale = busy || adviceStale ? " stale" : "";
       if (adviceStale && !busy) body += `<div class="muted">Last suggestion (the board has changed since):</div>`;
-      body += `<div class="best${stale}">${esc(advice.best?.text)}</div>`;
+      // the whole suggestion is for an older board while we think (or after it moved on): dim all of it, not just
+      // the headline, so a plan that replays cards already played doesn't read as current
+      body += `<div class="adv${stale}">`;
+      body += `<div class="best">${esc(advice.best?.text)}</div>`;
       const md = advice.mulligan_detail;
       if (md && md.cards) {
         if (settings.badges && s && s.phase === "mulligan" && badgeFound === 0)
@@ -626,6 +629,7 @@
       }
       if (advice.opp_deck_guess) body += `<div class="muted">Opponent looks like: ${esc(advice.opp_deck_guess)}</div>`;
       body += `<div class="muted">${esc(advice.ms ?? "")} ms</div>`;
+      body += `</div>`;
     }
     const ex = tools && tools.expect;
     if (ex && ex.cards && ex.cards.length) {
@@ -651,7 +655,7 @@
   button.flag{background:#4a2f33;border-color:#7a4a50} .flagbox textarea{width:100%;box-sizing:border-box;background:#1b1e2e;color:#eee;border:1px solid #556;border-radius:5px;font:13px system-ui;margin-top:4px}
   .c{padding:8px 10px} .muted{color:#99a;font-size:11px} .err{color:#ff8a80} .warn{color:#ffd180;font-size:12px;margin-top:6px}
   .caution{color:#ffab91;font-size:12px;border-left:3px solid #ff7043;padding:3px 6px;margin:4px 0;background:rgba(255,112,67,.08)}
-  .best{font-size:18px;font-weight:700;color:#ffe082;margin:6px 0} .best.stale{opacity:.45} .note{color:#c5e1a5;margin:4px 0}
+  .best{font-size:18px;font-weight:700;color:#ffe082;margin:6px 0} .adv.stale{opacity:.45} .note{color:#c5e1a5;margin:4px 0}
   .race{font-size:12px;color:#b3c7ff;margin-bottom:4px} ul{margin:4px 0 0 16px;padding:0;font-size:13px}
   .lbl{color:#aab;font-size:11px;text-transform:uppercase;margin-top:6px} ol{margin:4px 0 0 18px;padding:0}
   table{font-size:12px;border-collapse:collapse} td{padding:1px 4px;vertical-align:top} td:first-child{color:#99a;text-align:right}
