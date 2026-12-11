@@ -118,8 +118,9 @@ pub struct BotConfig {
     /// the deck notes, deep principles and turn planner off for it. The hard rules and the pruning of moves that
     /// can't help stay on as guards. Rust only.
     pub pure: bool,
-    /// pick the ink card by the human ink model alone (`human_ink_pick`) instead of GreedyPolicy's keep values.
-    /// On for HUMAN; "+cfg:ink_human=0" gives HUMAN the greedy ink choice. Rust only.
+    /// pick the ink card by the hand-aware human ink model alone (`human_ink_pick`; with hand_ink = -1 the older
+    /// card-only model) instead of GreedyPolicy's keep values. On for HUMAN; "+cfg:ink_human=0" gives HUMAN the
+    /// greedy ink choice. Rust only.
     pub ink_human: bool,
 }
 
@@ -208,6 +209,8 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         c.net = net;
         c.pure = true;
         c.ink_human = true;
+        // the hand-aware human mulligan (bot/handink.rs, PR 232): send back what people send back more often than not
+        c.hand_mull = 1.0;
         return Some(c);
     }
     for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1), ("-d2", Net::D2)] {
@@ -462,7 +465,10 @@ impl HumanPolicy {
             inks = super::deep::filter_inks(g, p, inks, &self.cfg.deep);
         }
         if self.cfg.ink_human {
-            return Ok(inks[human_ink_pick(g, p, &inks)].clone());
+            super::handink::set_pair_w(self.cfg.hand_ink_pair);
+            let i = human_ink_pick(g, p, &inks, self.cfg.hand_ink == -1.0);
+            super::handink::set_pair_w(1.0);
+            return Ok(inks[i].clone());
         }
         super::greedy::set_song_keep_w(self.cfg.song_keep);
         super::greedy::set_recur_w(self.cfg.recur);
@@ -682,17 +688,23 @@ impl HumanPolicy {
     }
 }
 
-/// The card people would ink (HUMAN): the highest human ink model score (lorcana/data/human_ink.json: a per-card
-/// preference plus copies in hand and cost against the ink we'd have), as an index into `inks`.
-pub fn human_ink_pick(g: &Game, p: u8, inks: &[Action]) -> usize {
+/// The card people would ink (HUMAN): the highest score of the hand-aware human ink model (bot/handink.rs, fit on
+/// 39k ink decisions from the replays with the full hand: a per-card preference, position terms and a term for
+/// every other card in hand), as an index into `inks`. `old` = the card-only model (lorcana/data/human_ink.json).
+pub fn human_ink_pick(g: &Game, p: u8, inks: &[Action], old: bool) -> usize {
     let hand = &g.pl(p).hand;
     let ink_now = g.pl(p).inkwell.len() as i32;
     let sc: Vec<f64> = inks
         .iter()
         .map(|a| {
-            let dd = &g.c(nets::act_card(a).unwrap()).d;
-            let copies = hand.iter().filter(|&&h| g.c(h).d.id == dd.id).count() as i32;
-            nets::ink_score(dd.id, dd.cost, copies, ink_now)
+            let u = nets::act_card(a).unwrap();
+            if old {
+                let dd = &g.c(u).d;
+                let copies = hand.iter().filter(|&&h| g.c(h).d.id == dd.id).count() as i32;
+                nets::ink_score(dd.id, dd.cost, copies, ink_now)
+            } else {
+                super::handink::score(g, u, hand, ink_now)
+            }
         })
         .collect();
     argmax(&sc)

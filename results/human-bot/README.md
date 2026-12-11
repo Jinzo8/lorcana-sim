@@ -11,9 +11,11 @@ and kept apart from the MOOO family.
   431k positions from the 8,450 duels.ink replays (results/policy-v5). It uses v5, not d1, because d1 was
   retrained to pick what MOOO+search picks. HUMAN takes the top move rather than sampling: a strong player plays
   their read, they don't roll for it. `+cfg:temp=1` samples the way MIMIC does.
-- **Inking:** the human ink model alone picks the card (`lorcana/data/human_ink.json`, `human_ink_pick`, flag
-  `ink_human`). When to ink is still GreedyPolicy's rule.
-- **Mulligan:** the duels.ink per-card keep rates at temperature 0 (keep what people mostly keep).
+- **Inking:** the hand-aware human ink model (bot/handink.rs, PR 232) alone picks the card (`human_ink_pick`,
+  flag `ink_human`; `+cfg:hand_ink=-1` = the older card-only `human_ink.json`). When to ink is still
+  GreedyPolicy's rule.
+- **Mulligan:** the hand-aware human mulligan model (`hand_mull=1`: send back what people send back more often
+  than not; `+cfg:hand_mull=0` = the duels.ink per-card keep rates at temperature 0).
 - **Nothing from MOOO:** no style lean, one-step gain nudge, trade term, fundamentals, deck notes, deep
   principles, turn planner, Support plan, challenge-first reordering, recursion keep, learned mulligan or
   Emerald/Ruby line.
@@ -70,7 +72,23 @@ deals.
 
 Game files: `vs-mooo-*.jsonl`.
 
-## What this says
+## Update: the hand-aware ink and mulligan models (PR 232), same seeds, after merging main
+
+| Bot | Games | Win vs MOOO |
+|---|---|---|
+| mooo+search (this build) | 144 | 63.9% |
+| **human+search** with hand-aware ink + mulligan | 144 | **63.9%** |
+| human+search with the older card-only ink + keep rates (this build) | 144 | 53.5% (unchanged) |
+| human, hand-aware | 800 | 35.9% |
+| human, older ink + keep rates | 800 | 34.4% |
+| human, hand-aware ink + learned mulligan (`mull_model=1,hand_mull=0`) | 800 | 39.4% |
+| human, greedy ink | 800 | 34.0% |
+
+Under the search, the hand-aware models are worth +10.4 ± 9.2 points (paired, 47 of 144 games differ). That puts
+HUMAN+search level with MOOO+search (+0.0 ± 8.4, 38 games differ). Without the search they are worth only about
+1.5 points. Game files: `vs-mooo-human+search-handink.jsonl`, `vs-mooo-mooo+search-1211b.jsonl`.
+
+## What this says (first version, before the update above)
 
 - **HUMAN is the most human-like bot we have**, by 8 to 10 points over every MOOO-based bot, on games its model
   never saw. Adding the search costs 2 to 3 points of that.
@@ -86,7 +104,7 @@ Game files: `vs-mooo-*.jsonl`.
 
 ## Next steps (not done here)
 
-1. Plug in the hand-aware ink and mulligan models (`hand_ink` / `hand_mull`) once they land.
+1. Done (see the update above).
 2. Retrain the move model on the strongest players only. The 2026-12-09 test found no gain from rating filters,
    but those were 3 accounts. The spectated top-ladder games (now 400+) are many different strong players.
 3. Rate `human+search` on the ladder, if wanted.
