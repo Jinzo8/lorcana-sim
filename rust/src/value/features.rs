@@ -8,7 +8,9 @@ use crate::game::{Game, WIN_LORE};
 use crate::state::Uid;
 
 /// Card zones of the bag. Hidden cards never appear: the opponent's hand shows only the cards p saw go there.
-pub const ZONE_NAMES: [&str; 10] = [
+/// `my_deck` is what is left in p's own deck, as a set (p built the deck, so p knows its contents, never its order):
+/// combo pieces still to draw. Models trained before it existed simply don't read it (see ValueModel::zone_map).
+pub const ZONE_NAMES: [&str; 11] = [
     "my_hand",
     "my_play_ready",
     "my_play_exerted",
@@ -19,6 +21,7 @@ pub const ZONE_NAMES: [&str; 10] = [
     "my_ink",
     "opp_ink_revealed",
     "opp_hand_known",
+    "my_deck",
 ];
 pub const N_ZONES: usize = ZONE_NAMES.len();
 
@@ -99,7 +102,7 @@ fn clock(need: i32, lore: i32) -> f64 {
 
 fn side(g: &Game, q: u8, out: &mut Vec<f64>) {
     let pl = g.pl(q);
-    let chars: Vec<Uid> = g.chars(q);
+    let chars: Vec<Uid> = g.chars(q).into_vec();
     let lv: Vec<i32> = chars.iter().map(|&u| ab::lore_value(g, u)).collect();
     let board_lore: i32 = lv.iter().sum();
     let need = (WIN_LORE - pl.lore).max(0);
@@ -271,6 +274,9 @@ pub fn observe(g: &Game, p: u8) -> Obs {
     }
     for &u in known.iter() {
         cards.push((9, id(u)));
+    }
+    for &u in me.deck.iter() {
+        cards.push((10, id(u)));
     }
     // order-free: the bag is a sum, but a fixed order keeps dumps and tests deterministic
     cards.sort_unstable();

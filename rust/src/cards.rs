@@ -105,11 +105,30 @@ impl CardDef {
         self.name == name || self.name_parts.iter().any(|n| *n == name)
     }
     pub fn full_name(&self) -> String {
-        if self.version.is_empty() {
-            self.name.to_string()
-        } else {
-            format!("{} - {}", self.name, self.version)
+        self.full().to_string()
+    }
+    /// full_name without the allocation: "Name - Version" (or the name), built once per card.
+    pub fn full(&self) -> &'static str {
+        static T: OnceLock<Vec<&'static str>> = OnceLock::new();
+        static X: std::sync::Mutex<Vec<(u16, &'static str)>> = std::sync::Mutex::new(Vec::new());
+        let make = |d: &CardDef| -> &'static str {
+            if d.version.is_empty() {
+                d.name
+            } else {
+                leak(format!("{} - {}", d.name, d.version))
+            }
+        };
+        let t = T.get_or_init(|| db().cards.iter().map(make).collect());
+        if let Some(&f) = t.get(self.idx as usize) {
+            return f;
         }
+        let mut x = X.lock().unwrap();
+        if let Some(&(_, f)) = x.iter().find(|e| e.0 == self.idx) {
+            return f;
+        }
+        let f = make(self);
+        x.push((self.idx, f));
+        f
     }
     /// Python d.type as a string.
     pub fn type_str(&self) -> &'static str {
@@ -352,6 +371,30 @@ pub fn deck(name: &str) -> Option<Vec<u16>> {
             .map(|i| by_id(i).expect("deck card").idx)
             .collect()
     })
+}
+
+/// lorcana/decks.py PROVEN_DECKS (same order): unmodified tournament lists with a recorded finish. The default deck
+/// pool of the league and search_league bins since 2026-12-10. The two Emerald/Ruby lists (emerald-ruby-portugal,
+/// emerald-ruby-sky) are out until the bots pilot the deck better (Hayden, 2026-12-10); name them to play them.
+pub const PROVEN_DECKS: [&str; 9] = [
+    "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds", "princess-aggro-worlds",
+    "emerald-amethyst-red", "amethyst-steel-ccq",
+    "amethyst-ruby-glasgow", "emerald-steel-mexico", "amber-amethyst-glasgow",
+];
+
+/// The pool before 2026-12-10: Python decks.DECKS, in dict order.
+pub const CLASSIC_DECKS: [&str; 8] = [
+    "porfiry", "porfiry-v1", "amber-steel-worlds", "circle-of-life-worlds", "detectives-worlds",
+    "princess-aggro-worlds", "emerald-ruby-worlds", "emerald-amethyst-red",
+];
+
+/// lorcana/decks.py deck_pool: "" or "proven" = PROVEN_DECKS, "classic" = CLASSIC_DECKS, else comma-separated names.
+pub fn deck_pool(spec: &str) -> Vec<String> {
+    match spec {
+        "" | "proven" => PROVEN_DECKS.iter().map(|s| s.to_string()).collect(),
+        "classic" => CLASSIC_DECKS.iter().map(|s| s.to_string()).collect(),
+        _ => spec.split(',').filter(|x| !x.is_empty()).map(String::from).collect(),
+    }
 }
 
 /// Index of a classification name (ids.rs CLS_* constants are the same numbers).

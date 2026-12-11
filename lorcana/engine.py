@@ -8,6 +8,7 @@ import random
 from dataclasses import dataclass, field
 
 from .cards import card as cdef, canon
+from . import decision as _decision
 
 WIN_LORE = 20
 MAX_TURNS = 80  # safety cap; game is a draw if reached
@@ -115,9 +116,27 @@ class GameOver(Exception):
     pass
 
 
+def _check_answer(d, pick):
+    """Strict mode: a policy's answer must be one of the options, or None only where the choice is optional."""
+    if pick is None:
+        if d.min > 0 and d.options:
+            raise _decision.UnknownDecision(f"no answer to a forced {d.legacy_kind} choice")
+        return
+    if isinstance(pick, (list, tuple)):
+        return
+    if d.options and pick not in d.options:
+        raise _decision.UnknownDecision(f"answer {pick!r} to {d.legacy_kind} is not one of the options")
+
+
 class Game:
     reveal_colors = False   # True: ink colours of both decks are shown before the mulligan (lorcana/matchup.py)
     public_colors = None    # [colours of P0's deck, of P1's deck] once revealed
+    strict_decisions = _decision.strict_default()   # unknown choice kinds and invalid answers raise (tests, fuzz)
+    resolving = ()          # (source uid, ability text) of the abilities resolving, innermost last
+    bag = None              # triggered abilities waiting to resolve (generic.bag_scope), None when no bag is open
+    bag_seq = 0
+    cur_effect = None       # the effect tuple resolving (generic._effect), for Decision.ir
+    cur_call = None         # (src, player, effect, ctx) of that effect, so a bot can replay it on a copy
 
     def __init__(self, decks, policies, seed=None, first=None, log=False):
         self.rng = random.Random(seed)
@@ -189,6 +208,7 @@ class Game:
         g.log_lines = []
         g.track = None
         g.defer = None     # a lookahead copy taken mid-batch resolves its own banishes at once
+        g.bag = None       # ... and its own triggers (abilities still waiting in this game's bag are not copied)
         return g
 
     @property
@@ -225,7 +245,18 @@ class Game:
         """Ask player p's policy to make a choice. Returns an element of options (or None if allowed)."""
         if not options and not info.get("allow_none", True):
             return None
-        pick = self.policies[p].choose(self, p, kind, options, info)
+        d = info.get("decision")
+        if d is None:
+            d = info["decision"] = _decision.make(self, p, kind, options, info, strict=self.strict_decisions)
+        pol = self.policies[p]
+        if d.has_default and not getattr(pol, "typed_decisions", False):
+            # a choice a hand-written card used to make by a fixed rule (roadmap step 2): bots that don't read typed
+            # decisions keep that rule's answer, so rollouts and random policies play these cards as before
+            pick = d.default
+        else:
+            pick = pol.choose(self, p, kind, options, info)
+        if self.strict_decisions:
+            _check_answer(d, pick)
         if self.logging:
             self._log_pick(p, kind, pick)
         return pick
@@ -247,6 +278,14 @@ class Game:
         with a decide() method may answer it instead (the human-game check tries the other answer)."""
         f = getattr(self.policies[p], "decide", None)
         return default if f is None else f(self, p, kind, default, info)
+
+    def prefer(self, p, kind, options, default):
+        """A pick among options the sim makes by a fixed rule (default); a policy with a prefer() method may answer
+        it instead. Kinds: "luisa_from" (I CAN TAKE IT: whose damage to take), "twin_blades_own" (Wasabi with no
+        opposing character to hit)."""
+        f = getattr(self.policies[p], "prefer", None)
+        x = default if f is None else f(self, p, kind, options, default)
+        return x if x in options else default
 
     def chars(self, p):
         cards = self.cards
@@ -955,6 +994,8 @@ class Game:
                     self._use_discounts(pl, u)
                 self.log(f"plays {d.full_name} for {cost}")
                 from_discard = self.cards[u].zone == "discard"
+                if from_discard:
+                    self._remember_me_lock(p, d.name)
                 self.enter_play(u)
                 if from_discard and self.cards[u].zone == "play":
                     self.c(u).exerted = True     # The Horned King - Merciless Master
@@ -984,6 +1025,8 @@ class Game:
                 cost -= 1        # Belle - Always Reading: DREAMING OF MORE
             self.pay_ink(p, cost)
             self._use_discounts(pl, u)
+            if self.cards[u].zone == "discard":
+                self._remember_me_lock(p, d.name)
             t2 = act[3] if len(act) > 3 else None
             self.log(f"shifts {d.full_name} onto {self.name(t)}" + (f" and {self.name(t2)}" if t2 is not None else "")
                      + f" for {cost}")
@@ -1165,6 +1208,12 @@ class Game:
             pt["cls:" + cl] = pt.get("cls:" + cl, 0) + 1
         if d.type == "character" and d.cost >= 5:
             pt["char5"] = pt.get("char5", 0) + 1
+
+    def _remember_me_lock(self, p, name):
+        # Remember Me (14-29): "you can't play characters with the same name as characters you played this way this
+        # turn". Kept in turn_fx under seat p + 2 so it clears with the turn (same encoding as the Rust engine).
+        if (p, "discard_play") in self.turn_fx:
+            self.turn_fx = self.turn_fx + ((p + 2, name),)
 
     def play_for_free(self, p, u):
         """Play card u (from hand or discard) without paying its cost."""

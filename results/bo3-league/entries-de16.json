@@ -1,0 +1,91 @@
+[
+ {
+  "name": "ZACH-F1",
+  "bot": "zach+search:leaf=value,sims=96,cands=6,depth=3",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "STARSCREEN-F1",
+  "bot": "starscreen+search:sims=96,cands=6,depth=3,leaf_fund=0.15",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "KRISTON-M1",
+  "bot": "kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15",
+  "deck": "emerald-steel-mexico",
+  "principles": 2.0
+ },
+ {
+  "name": "ZACH-M1",
+  "bot": "zach+search:algo=mcts,iters=300,cands=6,depth=3",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "STARSCREEN-M2",
+  "bot": "starscreen+search:algo=mcts,iters=100,cands=6,depth=3,leaf_fund=0.15",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "MOOO-M2",
+  "bot": "mooo+search:algo=mcts,iters=100,cands=6,depth=3",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "KRISTON-F2",
+  "bot": "kriston+search:sims=36,cands=6,depth=3,leaf_fund=0.15",
+  "deck": "emerald-ruby-sky",
+  "principles": 2.0
+ },
+ {
+  "name": "MOOO-F2",
+  "bot": "mooo+search:sims=36,cands=6,depth=3",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "CODY-M3",
+  "bot": "cody+search:algo=mcts,iters=30,cands=3,depth=1",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "MATT-M3",
+  "bot": "matt+search:algo=mcts,iters=30,cands=3,depth=1",
+  "deck": "emerald-amethyst-red",
+  "value": 0.0,
+  "policy": true
+ },
+ {
+  "name": "MATT-F3",
+  "bot": "matt+search:sims=12,cands=3,depth=1",
+  "deck": "amethyst-steel-ccq",
+  "value": 0.0,
+  "policy": true
+ },
+ {
+  "name": "MOOO-F3",
+  "bot": "mooo+search:sims=12,cands=3,depth=1",
+  "deck": "emerald-ruby-portugal"
+ },
+ {
+  "name": "CODY-M4",
+  "bot": "cody+search:algo=mcts,iters=10,cands=3,depth=1",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "KRISTON-M4",
+  "bot": "kriston+search:algo=mcts,iters=10,cands=3,depth=1",
+  "deck": "amber-amethyst-glasgow",
+  "principles": 2.0
+ },
+ {
+  "name": "MATT-F4",
+  "bot": "matt+search:sims=4,cands=2,depth=1",
+  "deck": "detectives-worlds",
+  "value": 0.0,
+  "policy": true
+ },
+ {
+  "name": "CODY",
+  "bot": "cody",
+  "deck": "amethyst-ruby-glasgow"
+ }
+]

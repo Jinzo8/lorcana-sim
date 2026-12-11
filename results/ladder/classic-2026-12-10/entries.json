@@ -1,0 +1,56 @@
+{
+  "cody": {
+    "bot": "cody",
+    "commit": "3f9d8a7",
+    "added": "2026-12-10",
+    "note": ""
+  },
+  "kriston": {
+    "bot": "kriston",
+    "commit": "23e0956",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "kriston+search": {
+    "bot": "kriston+search",
+    "commit": "23e0956",
+    "added": "2026-12-10",
+    "note": "quick run: 18 blocks against cody, matt and mooo"
+  },
+  "matt": {
+    "bot": "matt",
+    "commit": "3f9d8a7",
+    "added": "2026-12-10",
+    "note": ""
+  },
+  "mimic": {
+    "bot": "mimic",
+    "commit": "23e0956",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "mooo": {
+    "bot": "mooo",
+    "commit": "3f9d8a7",
+    "added": "2026-12-10",
+    "note": ""
+  },
+  "mooo+search": {
+    "bot": "mooo+search",
+    "commit": "3f9d8a7",
+    "added": "2026-12-10",
+    "note": ""
+  },
+  "mooo-race+search": {
+    "bot": "mooo-race+search",
+    "commit": "23e0956",
+    "added": "2026-12-10",
+    "note": "quick run: 18 blocks against cody, matt and mooo"
+  },
+  "mooo-v5": {
+    "bot": "mooo-v5",
+    "commit": "23e0956",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  }
+}

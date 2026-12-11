@@ -82,12 +82,20 @@
       "min_match": 5,
       "rules": [
         {
-          "type": "no_ink",
+          "type": "ink_plan",
+          "plan": "leviathan",
+          "vs": "any",
+          "why": "Audit of 20 logged games vs Circle of Life (results/kriston-mcts-vs-starscreen, 2026-12-10): the general ink choice inked Retro Evolution Device 17 times and Olaf 16 times, stopped at 9 ink so The Leviathan (10) was never hard-cast, and the old 'never ink Prince Phillip' rule made it ink its only play of the turn (Tod, Malicious) and pass. The plan keeps one copy of each engine piece, inks extra copies and dead cards first, and inks to 10 with The Leviathan in hand."
+        },
+        {
+          "type": "want",
           "cards": [
-            "9-73"
+            "14-132",
+            "14-133"
           ],
           "vs": "any",
-          "why": "Games where Prince Phillip landed won 38% vs 14% when he was only inked and 7% when neither (12,494 games, every matchup up), yet MOOO inked one without ever playing him in 46% of games."
+          "logit": 1.5,
+          "why": "Rivera Family Photo and The Torn Corner are the deck's only card advantage (the Photo fills the discard, the Corner then draws a card a turn for 1 ink). In 60 logged games the Corner was inked 60 times and played 14, and the hand was down to 1 card by own turn 8 with 4 ink unspent; games with 2+ Corner draws won 15 of 17, games with none 5 of 39. With the plan keeping one of each (also in the mulligan), this nudge to play them and inking past 6 only for a card that needs it: Emerald/Ruby vs STARSCREEN on Circle of Life 76 -> 95 wins of 240, unspent ink 14 -> 6 a game (results/kriston-mcts-vs-starscreen, 2026-12-10)."
         },
         {
           "type": "bias",

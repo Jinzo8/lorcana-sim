@@ -22,6 +22,8 @@ bot they wrap (move ranking, inking, effect choices); the rollouts inside the se
 | `bias` | `kind`, `logit` | add `logit` to every move of that kind (`challenge`, `quest`, `play`, `sing`, ...) |
 | `combo` | `first`, `then`, `from_turn`, `min_kill`, `logit` | from own turn `from_turn`, push `first` when `then` is in hand, still castable this turn, and the 1 + 2 damage would banish `min_kill`+ characters; push `then` onto 2+ damaged characters |
 | `prefer` | `choice`, `cards` | for this effect choice (e.g. `play_from_discard`), take the first of these cards on offer |
+| `want` | `cards`, `logit` | +logit to play one of these cards while no copy is in play, half of it to use its ability |
+| `ink_plan` | `plan` | the deck's own inking and "choose and discard" answers, in place of the general ones (`leviathan`: `notes.rs` `leviathan_keep`) |
 
 Each rule carries a `why` with its evidence, and each deck a `left_out` list of what was tried and didn't help.
 
@@ -40,4 +42,4 @@ Each rule carries a `why` with its evidence, and each deck a `left_out` list of 
 | note | signature | source |
 | --- | --- | --- |
 | `circle-of-life` | Circle of Life, Prince Phillip, Malicious Mean and Scary, To Wither a Flower, Milo, Chernabog, Akood et Emuti, Don Karnage (5 of 8) | Circle of Life notes (project files), 2026-12-10. Rules not yet tested as a set. |
-| `emerald-ruby` | Olaf, The Leviathan, Retro Evolution Device, The Torn Corner, Rivera Family Photo, Roller Bob, Stegmutt, Prince Phillip, Malicious Mean and Scary, To Wither a Flower (5 of 10) | Emerald/Ruby notes (project files), 2026-12-10. Rules not yet tested as a set. |
+| `emerald-ruby` | Olaf, The Leviathan, Retro Evolution Device, The Torn Corner, Rivera Family Photo, Roller Bob, Stegmutt, Prince Phillip, Malicious Mean and Scary, To Wither a Flower (5 of 10) | Emerald/Ruby notes (project files), 2026-12-10. `ink_plan` from the 20-game audit: Emerald/Ruby wins vs STARSCREEN on Circle of Life went from 33 to 63 of 180 (results/kriston-mcts-vs-starscreen). |

@@ -55,6 +55,10 @@ def move_choice(ranking, win=False):
     if not ranking:
         return None
     pre = ""
+    if ranking[0][0] == "info":
+        return {"topic": "Why this move", "text": f"{ranking[0][1]}: it draws or looks at cards, so it goes first "
+                                                  "(information first); the rest of the turn is planned once you see "
+                                                  "what it finds."}
     if ranking[0][0] == "ink":
         pre = (f"{ranking[0][1]}: the AI inks first, choosing the card by its ink rule (not rollouts). Next decision: "
                if win else

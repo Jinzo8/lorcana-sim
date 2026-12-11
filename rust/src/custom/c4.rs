@@ -60,8 +60,13 @@ fn enter_exerted_for(g: &mut Game, s: Uid, worth: impl Fn(&Game) -> bool) -> boo
 }
 
 // 12-123 Hercules - Young Rescuer
-fn heroic_sacrifice(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
-    if g.pl(p).hand.len() > 1 || g.pl(p).discard.is_empty() {
+fn heroic_sacrifice(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
+    if g.pl(p).discard.is_empty() {
+        return Ok(());
+    }
+    // "you may discard your hand": the fixed rule (default) only does it with at most 1 card in hand
+    let dflt = g.pl(p).hand.len() <= 1;
+    if !decide_yes(g, p, "may_hoisted", dflt, AskInfo { uid: Some(s), effect: Some("discard_hand"), ..Default::default() }) {
         return Ok(());
     }
     for u in g.pl(p).hand.clone() {
@@ -109,7 +114,8 @@ fn hero_work(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 fn buzzing(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != s && !g.c(u).exerted).collect();
     if !opts.is_empty() {
-        let t = max_by(&opts, |u| strength(g, u)).unwrap();
+        let dflt = max_by(&opts, |u| strength(g, u));
+        let t = decide(g, p, "buff", &opts, dflt, false, AskInfo { uid: Some(s), effect: Some("mods"), ..Default::default() }).unwrap();
         let n = willpower(g, s);
         tmp(g, t, "str", n);
     }
@@ -122,7 +128,9 @@ fn feel_better(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts: Vec<Uid> =
         g.chars(p).into_iter().filter(|&u| u != s && 0 < g.c(u).damage && g.c(u).damage <= room).collect();
     if !opts.is_empty() {
-        let t = max_by(&opts, |u| g.c(u).damage).unwrap();
+        let dflt = max_by(&opts, |u| g.c(u).damage);
+        let info = AskInfo { uid: Some(s), effect: Some("move_damage_from"), ..Default::default() };
+        let t = decide(g, p, "heal", &opts, dflt, false, info).unwrap();
         let n = g.c(t).damage;
         g.cm(t).damage = 0;
         g.put_damage(s, n);
@@ -219,7 +227,8 @@ fn monologuing(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 fn tough_it_out(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let others: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != s).collect();
     if !others.is_empty() && enter_exerted_for(g, s, |g| others.iter().any(|&u| g.c(u).exerted)) {
-        let t = max_by(&others, |u| char_val(g, u)).unwrap();
+        let dflt = max_by(&others, |u| char_val(g, u));
+        let t = decide(g, p, "buff", &others, dflt, false, AskInfo { uid: Some(s), effect: Some("mods"), ..Default::default() }).unwrap();
         until(g, t, "kw:resist", 2, p);
     }
     Ok(())
@@ -230,7 +239,8 @@ fn fightin_talk(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let rdy: Vec<Uid> =
         g.chars(p).into_iter().filter(|&u| u != s && !g.c(u).exerted && g.can_challenge_now(u)).collect();
     if !rdy.is_empty() && !g.chars(Game::opp(p)).is_empty() && enter_exerted_for(g, s, |_| true) {
-        let t = max_by(&rdy, |u| strength(g, u)).unwrap();
+        let dflt = max_by(&rdy, |u| strength(g, u));
+        let t = decide(g, p, "buff", &rdy, dflt, false, AskInfo { uid: Some(s), effect: Some("mods"), ..Default::default() }).unwrap();
         tmp(g, t, "kw:challenger", 3);
     }
     Ok(())
@@ -289,14 +299,15 @@ fn regroup(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
 }
 
 // 12-199 Touch the Sky
-fn touch_the_sky(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn touch_the_sky(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let loc = best_location(g, p);
     let mine = g.chars(p);
     let Some(loc) = loc else { return Ok(()) };
     if mine.is_empty() {
         return Ok(());
     }
-    let u = max_by(&mine, |x| (g.c(x).at != loc as i16, g.c(x).d.lore)).unwrap();
+    let dflt = max_by(&mine, |x| (g.c(x).at != loc as i16, g.c(x).d.lore));
+    let u = decide(g, p, "move_to_location", &mine, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     move_to_loc(g, u, loc)?;
     let n = ab::lore_value(g, loc);
     draw(g, p, n.max(0) as usize)
@@ -494,7 +505,7 @@ fn torrent(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 }
 
 // 13-61 Christopher Robin
-fn magical_summons(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn magical_summons(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts: Vec<Uid> = g
         .pl(p)
         .deck
@@ -503,10 +514,13 @@ fn magical_summons(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         .filter(|&u| g.c(u).d.has_class("Hunny") || g.c(u).d.name.contains("Hunny"))
         .collect();
     if !opts.is_empty() {
-        let x = max_by(&opts, |u| g.c(u).d.cost).unwrap();
+        let dflt = max_by(&opts, |u| g.c(u).d.cost);
+        let x = decide(g, p, "look_take", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         g.move_to(x, Zone::Hand)?;
         let Game { rng, players, .. } = &mut *g;
         rng.shuffle(&mut players[p as usize].deck);
+            players[p as usize].known_bottom.clear();
+            players[p as usize].known_top.clear();
     }
     Ok(())
 }

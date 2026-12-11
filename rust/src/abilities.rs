@@ -116,13 +116,9 @@ pub fn willpower(g: &Game, uid: Uid) -> i32 {
 pub fn challenge_damage(g: &Game, uid: Uid, challenging: bool) -> i32 {
     let owner = g.c(uid).owner;
     if g.chars(owner).iter().any(|&u| is(g, u, C12_22)) {
-        return (willpower(g, uid)
-            + if challenging {
-                challenger_bonus(g, uid)
-            } else {
-                0
-            })
-        .max(0);
+        // Spike Suit swaps the stat the damage is read from, so strength modifiers (Challenger +N is one) don't
+        // count; willpower modifiers do (Wilds Unknown release notes)
+        return willpower(g, uid).max(0);
     }
     strength(g, uid, challenging)
 }
@@ -156,6 +152,10 @@ fn has_named(g: &Game, p: u8, name: &str, exclude: Option<Uid>) -> bool {
 }
 
 pub fn can_play_char(g: &Game, p: u8, uid: Uid) -> bool {
+    // Remember Me: no character with the name of one played from the discard with it this turn
+    if !g.turn_fx.is_empty() && g.turn_fx.iter().any(|&(q, n)| q == p + 2 && n == g.c(uid).d.name) {
+        return false;
+    }
     if is(g, uid, C14_15) {
         return g.pl(p).chars_played >= 1; // Clawhauser: only if you played another character this turn
     }
@@ -223,7 +223,7 @@ pub fn resist(g: &Game, uid: Uid) -> i32 {
 /// Python _kw: has keyword `kw` (a CardDef field name).
 fn kw(g: &Game, uid: Uid, kw: &str, base: bool) -> bool {
     let c = g.c(uid);
-    if g.has_auras() && gn::aura_flag(g, uid, &format!("no_kw:{kw}"), None) {
+    if g.has_auras() && gn::aura_flag(g, uid, &gn::kw_key("no_kw:", kw), None) {
         return false;
     }
     if base {
@@ -353,6 +353,15 @@ pub fn prevent_take(g: &mut Game, uid: Uid) -> bool {
     false
 }
 
+/// The next damage dealt to this character is prevented (what `prevent_damage` would answer, without using it up).
+pub fn shielded(g: &Game, uid: Uid) -> bool {
+    let c = g.c(uid);
+    (c.d.idx == C11_195 && g.active != c.owner && !c.used.has("extra_layers"))
+        || c.tmp.get("shield") != 0
+        || c.has_mod("shield")
+        || (g.has_auras() && gn::aura_flag(g, uid, "no_damage", None))
+}
+
 pub fn prevent_damage(g: &mut Game, uid: Uid) -> bool {
     if prevent_take(g, uid) {
         return true;
@@ -454,6 +463,14 @@ pub fn damage_chosen(g: &mut Game, p: u8, amount: i32) -> Res {
     Ok(())
 }
 
+/// Player q reveals their hand: the opponent now knows every card in it.
+fn reveal_hand(g: &mut Game, q: u8) {
+    let hand = g.pl(q).hand.clone();
+    for u in hand {
+        g.plm(q).known_hand.add(u);
+    }
+}
+
 fn items_of(g: &Game, ps: [u8; 2]) -> Vec<Uid> {
     ps.iter()
         .flat_map(|&q| {
@@ -485,6 +502,7 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
                     .copied()
                     .filter(|&u| !g.c(u).d.is_char())
                     .collect();
+                reveal_hand(g, o);
                 if !opts.is_empty() {
                     let pick =
                         py_or_first(g.ask_card(p, "discard_from_opponent", &opts, false), &opts);
@@ -501,6 +519,7 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
                 .copied()
                 .filter(|&u| !g.c(u).d.is_char())
                 .collect();
+            reveal_hand(g, o);
             if !opts.is_empty() {
                 let pick = py_or_first(g.ask_card(o, "discard_own", &opts, false), &opts);
                 g.move_to(pick, Zone::Discard)?;
@@ -539,11 +558,12 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
         }
         C14_9 => {
             // Judy Hopps - Helpful Officer: remove up to 2 damage from chosen character
-            let opts: Vec<Uid> = g
+            let hurt: Vec<Uid> = g
                 .all_chars()
                 .into_iter()
                 .filter(|&u| g.c(u).damage > 0)
                 .collect();
+            let opts = choosable(g, p, hurt);
             if !opts.is_empty() {
                 if let Some(pick) = g.ask_card_i(
                     p,
@@ -628,7 +648,15 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
             damage_chosen(g, p, n)?;
         }
         C2_31 => banish_chosen(g, p, |g, u| strength(g, u, false) >= 5, false)?, // World's Greatest Criminal Mind
-        C10_197 => damage_chosen(g, p, 4)?, // He Hurled His Thunderbolt
+        C10_197 => {
+            // He Hurled His Thunderbolt: 4 damage, then your Deity characters gain Challenger +2 this turn
+            damage_chosen(g, p, 4)?;
+            for u in g.chars(p) {
+                if g.c(u).d.has_cls(CLS_DEITY) {
+                    g.cm(u).tmp.add("challenger", 2);
+                }
+            }
+        }
         C4_28 => look_and_take(g, p, 5, |g, u| g.c(u).d.is_char(), 2, "look_take")?, // Look at This Family
         // ---- Emerald/Amber "Circle of Life" (Worlds 2026 #1)
         C13_85 => {
@@ -650,10 +678,7 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
                 .copied()
                 .filter(|&u| g.c(u).d.is(CardType::Action))
                 .collect();
-            let hand = g.pl(o).hand.clone();
-            for u in hand {
-                g.plm(o).known_hand.add(u);
-            }
+            reveal_hand(g, o);
             if !opts.is_empty() {
                 let pick = py_or_first(g.ask_card(p, "discard_from_opponent", &opts, false), &opts);
                 g.move_to(pick, Zone::Discard)?;
@@ -702,7 +727,7 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
         }
         C11_77 => {
             // Chernabog: DARK DANCE
-            let opts = choosable(g, p, g.chars(o));
+            let opts = choosable(g, p, g.chars(o).into_vec());
             if !opts.is_empty() {
                 if let Some(pick) = g.ask_card(p, "shuffle_away", &opts, true) {
                     gn::leave_play(g, pick, Zone::Deck, true)?; // the whole stack goes into the deck
@@ -710,6 +735,8 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
                     let mut deck = std::mem::take(&mut g.plm(o).deck);
                     g.rng.shuffle(&mut deck);
                     g.plm(o).deck = deck;
+                    g.plm(o).known_bottom.clear();
+                    g.plm(o).known_top.clear();
                     play_from_discard(g, o)?;
                 }
             }
@@ -824,6 +851,12 @@ fn find_a_friend(g: &mut Game, p: u8) -> Res {
             g.move_to(top, Zone::Hand)?;
         } else {
             g.put_bottom(q, &[top]);
+            // revealed to both players
+            let kb = &mut g.plm(q).known_bottom;
+            match kb.last_mut() {
+                Some(x) => *x = top,
+                None => kb.push(top),
+            }
         }
     }
     Ok(())
@@ -836,7 +869,7 @@ pub fn on_other_quest(g: &mut Game, uid: Uid) -> Res {
     for u in g.chars(p) {
         if u != uid && is(g, u, C12_26) && g.c(u).exerted {
             // Mickey Mouse - Expedition Leader: SECRET PATH
-            let opts = choosable(g, p, g.chars(o));
+            let opts = choosable(g, p, g.chars(o).into_vec());
             if !opts.is_empty() {
                 let pick = py_or_first(
                     g.ask_card_i(
@@ -980,8 +1013,8 @@ pub fn end_of_turn(g: &mut Game, p: u8) -> Res {
     for u in g.chars(p) {
         if is(g, u, C14_23) && g.c(u).exerted {
             // Mickey Mouse - Best in Town: HOT DOG
-            g.plm(0).ink_drops += 1;
-            g.plm(1).ink_drops += 1;
+            g.get_drop(0, 1)?;
+            g.get_drop(1, 1)?;
         }
     }
     for u in g.chars(p) {

@@ -50,6 +50,15 @@ halving over the bot's top moves), then PUCT below it with the bot's instincts a
 value model at each new leaf. It ties the flat search head to head so far, so it is opt-in
 (results/rust/mcts.md).
 
+`lines=true` (`src/bot/lines.rs`, opt-in) adds turn lines: a planner walks this turn's plays a few moves deep and
+offers every line that swings the board by more than its moves do one at a time (a set-up move, then its payoff:
+Malicious, Mean, and Scary before To Wither a Flower, a cheap character before GOT YOU NOW). The search plays the
+whole line in that candidate's rollouts, keeps the line's cards out of the inkwell (`hold`: how many more ink ahead
+it looks, default 2), and inks when the ink is what brings a line online. No card names are read. Control decks
+with `mooo+search:lines=true`: 26.8% vs 20.6%, +6.2 ± 4.4 over 384 paired games (results/control-audit/README.md).
+`src/bot/control.rs` holds the arithmetic it shares with the audit tool (`control_audit`): who banishes whom, the
+lore a board threatens, what a character on the table is worth.
+
 Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
 
 | Name | Plays |
@@ -57,6 +66,7 @@ Who may search is set per bot in `src/bot/roster.rs`. A bot name can switch it:
 | `mooo`, `cody`, `matt` | the bot as before (no search; still identical to Python) |
 | `mooo+search` | MOOO with the search, `roster::default_search` settings |
 | `mooo+search:depth=3,sims=36,leaf=learned` or `mooo+search:{"depth":3}` | with these `SearchConfig` fields changed |
+| `mooo+search:lines=true` | MOOO with the search and turn lines |
 | `mooo+search:algo=mcts` | MOOO with the tree search (`iters=100,leaf_turns=2` by default) |
 | `zach` | MOOO + search (`roster::zach_search`) |
 | `zach-search` | ZACH without search (= MOOO) |
@@ -69,6 +79,31 @@ and add it to `roster::spec`. Every runner that builds bots through the roster (
 rust/target/release/search_league --player 'mooo+search:depth=3' --opp cody,matt,mooo --games 192   # vs the bots
 rust/target/release/league --games 504 --seed 110000 --zach '{"depth":3}'                             # random-deck league
 ```
+
+## Turn planner (any bot)
+
+(Not the plan-level search, `src/bot/plan.rs` / `+search:plan=...`, which picks goals for the next turns.)
+
+`src/bot/turnplan.rs` finds a good order for the rest of the turn. Like the search it is a layer: `TurnPlanPolicy` wraps any
+`Searchable` bot. At each move with a real choice (after the bot's own ink decision, the move filters and the hard
+rules) it beam-searches sequences of our own moves this turn on a redealt copy, scores every prefix by the position
+right after ending the turn there (`search::leaf_value`, the value model by default), and plays the first move of the
+best line, unless it beats the bot's own first move by less than `margin` (0.03 chance to win). It never ends the turn
+earlier than the bot would (`no_end`). About 5 ms a decision. Under the search, the planned move becomes the bot's top
+instinct, which the rollouts then check.
+
+**On by default (2026-12-10)** for every bot that doesn't search, except the `-v4` bots; off under the search, where
+it added nothing. `mooo-turnplan` is MOOO without it.
+
+| Name | Plays |
+|---|---|
+| `mooo` | MOOO with the planner (`TurnPlanConfig` defaults) |
+| `mooo-turnplan` | MOOO without the planner |
+| `mooo+turnplan:beam=16,margin=0.05` | with these `TurnPlanConfig` fields changed (or JSON) |
+| `mooo+turnplan+search` | the planner, then the search on top |
+
+Held-out results (seed 9001, 1,200 games against each of CODY, MATT, MOOO): MOOO 53.4% -> 61.4%, MATT 50.4% -> 60.3%,
+CODY 46.1% -> 59.8%, for 0.14 s a game instead of 0.03. See results/turnplan.
 
 ## Lore race and lethal calculator (any bot, opt-in)
 
@@ -92,6 +127,20 @@ they also set `SearchConfig::race` (root lethal + leaf override), which `mooo+se
 `race_probe` prints how often the finder beats the quest-only rule and how well the clock predicts the winner.
 Results (results/race/README.md): no measurable win-rate change. Plain bots: finder +0.0, nudge -0.3 to -2.9 points; search with `race=true` 66.5% vs 66.5% over 576 paired games. Off by default.
 
+## Deep principles (on by default)
+
+`src/bot/deep.rs`: five soft pieces about time, a weight each, on at weight 1 for every roster bot except the
+`-v4` Python-parity bots (Hayden's call, 2026-12-10): `hand` (answers and wipes the
+opponent could hold, read from card text and their unseen cards as one pool), `safe` (full and safe lore rates:
+pinned questers), `par` (the option value of a held answer), `role` (the long-game edge of the matchup) and `engine`
+(what a character's text keeps doing, priced inside `evaluate`). `mooo-nodeep` turns them off,
+`mooo-deep@hand;par` keeps only those, `mooo-deep@hand=4;engine=2` sets weights; with `+search` the leaves add
+`leaf_deep` x `deep::position` (the rollout bots play without the pieces).
+
+Results (results/deep-principles/README.md): no measurable win-rate change (54.4% vs 54.1% over 17,280 games, all
+five on), and the position terms add nothing to the value model's prediction on 146,000 positions. On by default
+anyway: the pieces are sound Lorcana and cost nothing, and the sim's bots may not yet punish what they prevent.
+
 ## Use
 
 ```sh
@@ -102,6 +151,8 @@ rust/target/release/bottrace cody matt porfiry amber-steel-worlds 1 10      # bo
 rust/target/release/replays data/replays --out data/human-rs [--queue S14] [--no-sim]
 rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # bot games for lorcana/rust.py
 rust/target/release/circle --out data/circle --secs 300 --threads 4   # circle of life: MOOO vs CODY/MATT -> human-model training rows
+rust/target/release/control_audit --hero mooo+search:lines=true --deck circle-of-life-worlds --games 40   # what a bot does with each card (results/control-audit)
+rust/target/release/gamelog mooo+search mooo circle-of-life-worlds amber-steel-worlds 11 1                # a game log with card names
 rust/target/release/advise < requests.jsonl       # the overlay's move choice (advisor/advise.py calls it; results/advisor-rust)
 ```
 
@@ -116,6 +167,9 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
 
 ## Parity checks (run from the repo root after `cargo build --release`)
 
+`rust/parity/ci.sh` runs the rules fuzzer, the engine check on nine deck pairs and the bot check on five in about
+two minutes; CI runs it on every pull request (`.github/workflows/tests.yml`, job `engine`).
+
 | Check | Command | Compares |
 |---|---|---|
 | Engine + cards | `python rust/parity/check.py --games 200 --deck-a <deck> --deck-b <deck>` (any named deck, or a `pools.py` spec) | full state at every decision, legal actions in order, every ability choice, result |
@@ -123,6 +177,20 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
 | Bot evaluation | `python rust/parity/py_botprobe.py ...` vs `botprobe` | `evaluate`, learned model and combo value, to the last bit |
 | Bots | `python rust/parity/py_bots.py <bot-a> <bot-b> <deck-a> <deck-b> <seed> <n>` vs `bottrace <bot-a>-v4 <bot-b>-v4 ...` | every decision of bot-vs-bot games (numpy kernels swapped for plain loops; `--numpy` keeps numpy) |
 | Replays | `python rust/parity/py_replays.py data/replays > py.jsonl`, `rust/target/release/replays data/replays > rs.jsonl`, `python rust/parity/diff_replays.py py.jsonl rs.jsonl` | every game record and every decision: the state, the move and the sim check's status, detail and mapping problems |
+
+## Rules invariants and move judge (`rulecheck`)
+
+`src/bin/rulecheck.rs` plays games and re-derives, at every decision, what the rules demand of the state and of
+the moves on offer (zones, lethal damage, drying, exerted-only challenges, Evasive, Bodyguard, Reckless, Ward on
+choices, one ink a turn). Mode `plays` also flags moves nobody makes on purpose (an action card that changes
+nothing, the winning quests left on the table). It prints each kind of violation with a count and the first
+example, and exits 1 if there is any. Run it after a rule or card change; the findings of the first run are in
+results/engine-audit.
+
+```sh
+rust/target/release/rulecheck random 1 40000                        # random piles of every Core card, random play (30 s)
+rust/target/release/rulecheck plays 1000 900 proven mooo,matt,cody  # bots on the proven decks, moves judged (4 min)
+```
 
 ## Results (2026-12-09, cloud container, CPython 3.13)
 
@@ -143,6 +211,35 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
   Rust 196 s). The alias fix also lifted Python's sim-check "ok" moves from 471,134 to 476,631.
 - **Tools switched (2026-12-10):** `bot_league`, `deck_league`, `random_league --no-reveal`, `bot_tournament` and
   `human_games` give byte-identical output with `LORCANA_ENGINE=python` and with Rust.
+
+## Card-text roadmap in Rust (2026-12-11)
+
+The Python roadmap steps that change play are ported, with parity holding:
+
+- **Typed decisions** (`src/decision.rs`, `lorcana/decision.py`): `AskInfo` carries the decision's overrides
+  (`effect`, `changes` of a stat change, `polarity`, `default`). The greedy bots use them as Python does: buff
+  targets by what the change does (`buff_target`), a polarity-based answer for any kind without a handler
+  (`choose_by_polarity`), forced bounces.
+- **Hoisted choices**: the ~45 choices hand-written cards made by a fixed rule are asked (`kit::decide`,
+  `decide_yes`, `decide_name`) with the rule's answer as `default`. Policies without `typed_decisions()` (random
+  play, the quiet look-ahead stand-ins) get the default without being asked; `HumanPolicy` and `SimPolicy` answer
+  them (`Greedy::hoisted`: the default, or Sulley's FEARSOME GLARE when Rush wins a challenge). Wrappers forward
+  `typed_decisions`, `has_decide` and `has_prefer`.
+- **The bag** (`generic::bagged`, `trigger`, `resolve_bag`): every trigger hook collects its triggers and resolves
+  them when the outermost hook ends, the active player's first, in the order they choose (ask kind `order`, options
+  the entries' ids, default the first raised), with a state check after each.
+- **Parser triggers and riders**: `ev:` triggers with a "self" / "here" / "own" / "opp" filter (`ev_ok`),
+  `unsupported` rider nodes (skipped), and the 24 overrides retired in `custom.RETIRED` all come through
+  `data/abilities.json` (`python rust/tools/gen_abilities.py`).
+
+Not ported (off by default in Python, used only by the Optimus-based DEVEN bot, which Rust doesn't have): the effect
+IR (`lorcana/ir.py`), ability-aware scoring (`c_abil`, `tag_keep`), `search_targets`, `may_rollout`, `ir_dense`.
+
+Checked: the CI set (`parity/ci.sh`), engine parity on all 441 pairings of the 21 named decks (10 games each) and on
+the 262 pools that hold every hand-written, text-parsed, custom, Core and legacy card (40 games each), all
+identical. Bots (`mooo` vs `cody`, 2 games a pairing): 335 of 441 pairings identical; the other 106 already
+differed before the roadmap merge (pre-merge Python vs pre-merge Rust diverge on the same pairings), nearly all with
+one of the three Emerald/Ruby decks.
 
 ## Python quirks copied for parity
 

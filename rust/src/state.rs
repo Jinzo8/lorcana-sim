@@ -5,6 +5,8 @@ use std::sync::{Mutex, OnceLock};
 
 use crate::cards::CardDef;
 
+/// A short list of card uids kept inline (Game::chars).
+pub type Uids = smallvec::SmallVec<[Uid; 16]>;
 pub type Uid = u8;
 /// Python uses -1 for "no location" (CardInst.at).
 pub const NO_LOC: i16 = -1;
@@ -139,7 +141,6 @@ pub struct Mod {
     pub until: i8,
 }
 
-#[derive(Clone)]
 pub struct CardInst {
     pub d: &'static CardDef,
     pub owner: u8,
@@ -152,6 +153,67 @@ pub struct CardInst {
     pub used: KSet,
     pub mods: Vec<Mod>,
     pub at: i16,
+}
+
+/// Clone of an empty Vec without the call into the allocator's clone path: lookahead copies a whole game
+/// (120 cards, four lists each, nearly all empty) many times per search rollout.
+#[inline]
+fn clone_vec<T: Clone>(v: &Vec<T>) -> Vec<T> {
+    if v.is_empty() {
+        Vec::new()
+    } else {
+        v.clone()
+    }
+}
+
+impl Clone for CardInst {
+    #[inline]
+    fn clone(&self) -> Self {
+        CardInst {
+            d: self.d,
+            owner: self.owner,
+            zone: self.zone,
+            exerted: self.exerted,
+            damage: self.damage,
+            entered_turn: self.entered_turn,
+            under: clone_vec(&self.under),
+            tmp: KMap(clone_vec(&self.tmp.0)),
+            used: KSet(clone_vec(&self.used.0)),
+            mods: clone_vec(&self.mods),
+            at: self.at,
+        }
+    }
+}
+
+/// `cards.clone()` for a whole game's cards, faster: one bulk copy, then a real clone only of the lists that own
+/// an allocation (a card's lists are nearly always empty). Same result as `.clone()`.
+pub fn clone_cards(src: &[CardInst]) -> Vec<CardInst> {
+    let n = src.len();
+    let mut v: Vec<CardInst> = Vec::with_capacity(n);
+    // SAFETY: the bytes of every card are copied, then each list that owns heap memory (capacity > 0) is replaced,
+    // with ptr::write so that nothing is dropped, by its own clone; a list with no capacity owns nothing, so its
+    // bitwise copy is a valid empty Vec. All other fields are Copy (`d` is a &'static).
+    unsafe {
+        std::ptr::copy_nonoverlapping(src.as_ptr(), v.as_mut_ptr(), n);
+        let dst = v.as_mut_ptr();
+        for (i, c) in src.iter().enumerate() {
+            let d = dst.add(i);
+            if c.under.capacity() != 0 {
+                std::ptr::addr_of_mut!((*d).under).write(clone_vec(&c.under));
+            }
+            if c.tmp.0.capacity() != 0 {
+                std::ptr::addr_of_mut!((*d).tmp).write(KMap(clone_vec(&c.tmp.0)));
+            }
+            if c.used.0.capacity() != 0 {
+                std::ptr::addr_of_mut!((*d).used).write(KSet(clone_vec(&c.used.0)));
+            }
+            if c.mods.capacity() != 0 {
+                std::ptr::addr_of_mut!((*d).mods).write(clone_vec(&c.mods));
+            }
+        }
+        v.set_len(n);
+    }
+    v
 }
 
 impl CardInst {
@@ -211,6 +273,13 @@ pub struct PlayerState {
     pub discarded_turn: i32,
     pub hand_discarded_turn: i32,
     pub known_hand: UidSet,
+    /// The bottom of this player's deck as both players know it, in deck order (last = bottom card): cards they
+    /// saw go there (tucked from play, put back from the discard, revealed and bottomed), with `HIDDEN` standing
+    /// for a facedown card put below one of those. Starts with a known card. Emptied when the deck is shuffled.
+    /// Rust only: the search's redeals keep them there (bot/search.rs `pin_bottom`).
+    pub known_bottom: Vec<Uid>,
+    /// The same for the top of the deck (a card put there from play or the discard), top card first.
+    pub known_top: Vec<Uid>,
     pub unspent_last: i32,
     pub revealed_ink: UidSet,
     pub ink_log: Vec<(i32, u16, usize)>,
@@ -245,6 +314,8 @@ impl PlayerState {
             discarded_turn: 0,
             hand_discarded_turn: 0,
             known_hand: UidSet::default(),
+            known_bottom: vec![],
+            known_top: vec![],
             unspent_last: 0,
             revealed_ink: UidSet::default(),
             ink_log: vec![],
@@ -275,6 +346,41 @@ impl PlayerState {
             Zone::Inkwell => Some(&mut self.inkwell),
             Zone::Discard => Some(&mut self.discard),
             _ => None,
+        }
+    }
+}
+
+/// A facedown card in `PlayerState::known_bottom`.
+pub const HIDDEN: Uid = Uid::MAX;
+
+impl PlayerState {
+    /// Card u is leaving the deck or moving inside it: drop what was known about its place. Call before the
+    /// deck list changes where possible (a card already taken off the top needs no more than this).
+    pub fn forget_place(&mut self, u: Uid) {
+        if !self.known_top.is_empty() {
+            self.known_top.retain(|&x| x != u);
+        }
+        if self.known_bottom.is_empty() {
+            return;
+        }
+        if let Some(i) = self.known_bottom.iter().position(|&x| x == u) {
+            self.known_bottom.remove(i);
+        } else if let Some(i) = self.deck.iter().position(|&x| x == u) {
+            let (n, k) = (self.deck.len(), self.known_bottom.len());
+            if i + k >= n {
+                self.known_bottom.remove(i + k - n);
+            }
+        }
+        let lead = self.known_bottom.iter().take_while(|&&x| x == HIDDEN).count();
+        self.known_bottom.drain(..lead);
+    }
+
+    /// A card was just put on the bottom of the deck: `seen` if both players know which.
+    pub fn bottomed(&mut self, u: Uid, seen: bool) {
+        if seen {
+            self.known_bottom.push(u);
+        } else if !self.known_bottom.is_empty() {
+            self.known_bottom.push(HIDDEN);
         }
     }
 }

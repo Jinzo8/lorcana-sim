@@ -43,7 +43,7 @@ pub struct BotConfig {
     pub mull_human: Option<f64>,
     /// bots.MULL_STYLE: how the bot reacts to the opponent's colours when a runner shows them (lorcana/matchup.py)
     pub mull_style: Option<&'static str>,
-    /// weight of the six fundamentals (lorcana/fundamentals.py), MOOO only
+    /// weight of the six fundamentals (lorcana/fundamentals.py): MOOO, and CODY and MATT since 2026-12-10
     pub fund: f64,
     /// the human move model
     pub net: Net,
@@ -64,6 +64,9 @@ pub struct BotConfig {
     /// Emerald/Ruby: dig for the missing combo piece (draw/loot cards while The Leviathan isn't in hand or no
     /// Olaf is in play or hand): logit weight, 0 = off. Bot names ending "-erx" / "-erd".
     pub er_dig: f64,
+    /// the Emerald/Ruby combo line as a plan over turns (bot/erline.rs). On for every bot since 2026-12-10 (Hayden):
+    /// it only acts on Olaf, Retro Evolution Device and The Leviathan in our own hand and play. 0 = off ("<bot>-noerl")
+    pub er_line: f64,
     /// Emerald/Ruby: early board (cheap characters on our first 5 turns, challenges on exerted questers then):
     /// logit weight, 0 = off. Bot names ending "-erx" / "-erb".
     pub er_block: f64,
@@ -80,9 +83,100 @@ pub struct BotConfig {
     /// lore race nudge (bot/race.rs `race_bonus`): logit per lore; quest harder when the race clock says we get to
     /// 20 first, hit their questers when it says they do; 0 = off. Rust only (bot names ending "-race").
     pub race: f64,
+    /// deep principles (bot/deep.rs): a weight per piece, all 0 = off. Rust only (bot names with "-deep").
+    pub deep: super::deep::DeepCfg,
     /// look for a winning line this turn with any moves (race::find_lethal), not only quests, before anything
     /// else. Rust only (bot names ending "-race" / "-lethal").
     pub lethal: bool,
+    /// ink the only card we could play when the hand also holds a card we can't reach yet (an uninkable or
+    /// costlier card above our ink): without it a small hand can sit on 2-3 ink for the rest of the game.
+    /// On by default; bot names ending "-noreach" (or `+cfg:ink_reach=false`) turn it off
+    pub ink_reach: bool,
+    /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
+    /// decks it knows (others keep the human mulligan); 0 = off
+    pub mull_model: f64,
+    /// song-engine keep bonus in the ink choice (greedy.rs `song_keep`), in keep-value points; 0 = off.
+    /// Rust only, opt-in ("+cfg:song_keep=2").
+    pub song_keep: f64,
+    /// draw keep bonus in the ink choice (greedy.rs `draw_keep`: actions and songs that draw or add a card to the
+    /// hand), in keep-value points; 0 = off. Rust only, opt-in ("+cfg:draw_keep=2").
+    pub draw_keep: f64,
+    /// move-logit bonus for playing a card that draws or puts cards into your hand (greedy.rs `draw_play`: 1 for
+    /// such an action or song, 0.5 for a character or item that does it when played); 0 = off. Rust only.
+    pub draw_play: f64,
+    /// hand-aware human ink model (bot/handink.rs) in the ink choice, in keep-value points per logit (the card-only
+    /// model it replaces weighs 8); 0 = off. Rust only, opt-in ("+cfg:hand_ink=8").
+    pub hand_ink: f64,
+    /// with hand_ink: the weight of the hand-written keep value (greedy.rs KeepValues::base); 0 = the human model
+    /// alone. Default 1.
+    pub hand_ink_base: f64,
+    /// with hand_ink: scale of the model's pair terms (1 = as fit; 0 = no hand context, for the ablation)
+    pub hand_ink_pair: f64,
+    /// hand-aware human mulligan model (bot/handink.rs keep_logits); 0 = off. Rust only, opt-in. With the learned
+    /// mulligan (mull_model) on a deck it knows: the weight, in win chance per nat of mean log-likelihood, of the
+    /// human model in the score of each keep ("+cfg:hand_mull=0.05"). Otherwise any non-zero value keeps exactly
+    /// the cards the human model keeps more often than not.
+    pub hand_mull: f64,
+    /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
+    /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
+    pub recur: f64,
+    /// HUMAN (Hayden, 2026-12-11): play only what was learned from people. The v5 human move model's top move with
+    /// no hand-written lean and no Support plan or challenge-first reordering (see also `ink_human`). The roster also leaves
+    /// the deck notes, deep principles and turn planner off for it. The hard rules and the pruning of moves that
+    /// can't help stay on as guards. Rust only.
+    pub pure: bool,
+    /// pick the ink card by the hand-aware human ink model alone (`human_ink_pick`; with hand_ink = -1 the older
+    /// card-only model) instead of GreedyPolicy's keep values. On for HUMAN; "+cfg:ink_human=0" gives HUMAN the
+    /// greedy ink choice. Rust only.
+    pub ink_human: bool,
+}
+
+impl BotConfig {
+    /// Sets one numeric or on/off field by name (the roster's "+cfg:key=value" switch, bot/roster.rs), so a
+    /// variant of a bot can be named on a command line or in a ladder entry (bin/ladder.rs) without a new roster
+    /// name. A new feature flag on BotConfig needs one line here to be reachable that way.
+    pub fn set(&mut self, key: &str, val: &str) -> Result<(), String> {
+        let num = || val.parse::<f64>().map_err(|_| format!("bot setting {key}={val}: expected a number"));
+        let flag = || match val {
+            "true" | "1" | "on" => Ok(true),
+            "false" | "0" | "off" => Ok(false),
+            _ => Err(format!("bot setting {key}={val}: expected true or false")),
+        };
+        match key {
+            "temp" => self.temp = num()?,
+            "gain" => self.gain = num()?,
+            "trade" => self.trade = num()?,
+            "floor" => self.floor = num()?,
+            "fund" => self.fund = num()?,
+            "combo" => self.combo = num()?,
+            "principles" => self.principles = num()?,
+            "value" => self.value = num()?,
+            "er_plan" => self.er_plan = num()?,
+            "er_dig" => self.er_dig = num()?,
+            "er_block" => self.er_block = num()?,
+            "goal_w" => self.goal_w = num()?,
+            "race" => self.race = num()?,
+            "mull_model" => self.mull_model = num()?,
+            "song_keep" => self.song_keep = num()?,
+            "draw_keep" => self.draw_keep = num()?,
+            "draw_play" => self.draw_play = num()?,
+            "hand_ink" => self.hand_ink = num()?,
+            "hand_ink_base" => self.hand_ink_base = num()?,
+            "hand_ink_pair" => self.hand_ink_pair = num()?,
+            "hand_mull" => self.hand_mull = num()?,
+            "recur" => self.recur = num()?,
+            "guard" => self.guard = flag()?,
+            "policy" => self.policy = flag()?,
+            "combo_gate" => self.combo_gate = flag()?,
+            "notes" => self.notes = flag()?,
+            "lethal" => self.lethal = flag()?,
+            "ink_reach" => self.ink_reach = flag()?,
+            "pure" => self.pure = flag()?,
+            "ink_human" => self.ink_human = flag()?,
+            _ => return Err(format!("unknown bot setting {key} (see BotConfig::set in bot/human.rs)")),
+        }
+        Ok(())
+    }
 }
 
 /// bots.BOTS (without ZACH, which needs the look-ahead search), their v5 variants and MIMIC.
@@ -99,6 +193,35 @@ pub struct BotConfig {
 ///   1, no style lean, no gain nudge, no trade term), with the hard rules on and the human mulligan model.
 pub fn bot_config(name: &str) -> Option<BotConfig> {
     let lower = name.to_ascii_lowercase();
+    // HUMAN (Hayden, 2026-12-11: "play as close to a strong human as possible", from the human games and apart from
+    // the other bots): the v5 human move model (not d1, which learned from MOOO+search), its top move (a strong
+    // player plays their read, they don't roll for it; "+cfg:temp=1" samples like MIMIC), the human ink model for
+    // the ink card and the duels.ink keep rates for the mulligan (temperature 0: keep what people mostly keep).
+    // Nothing from MOOO: no style lean, gain nudge, trade term, fundamentals, recursion keep or learned mulligan.
+    // "human-v4" reads the v4 model. (No "human-d1": the d1 model only makes sense with MOOO's additions on top,
+    // which it was trained around; alone it won 1.8% against MOOO.)
+    if let Some(net) = match lower.as_str() {
+        "human" => Some(Net::V5),
+        "human-v4" => Some(Net::V4),
+        _ => None,
+    } {
+        let mut c = bot_config_v4("cody")?;
+        c.name = crate::state::intern(&lower);
+        c.temp = 0.0;
+        c.gain = 0.0;
+        c.trade = 0.0;
+        c.bias = vec![];
+        c.fund = 0.0;
+        c.mull_human = Some(0.0);
+        c.mull_style = None;
+        c.er_line = 0.0;
+        c.net = net;
+        c.pure = true;
+        c.ink_human = true;
+        // the hand-aware human mulligan (bot/handink.rs, PR 232): send back what people send back more often than not
+        c.hand_mull = 1.0;
+        return Some(c);
+    }
     for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1), ("-d2", Net::D2)] {
         if let Some(base) = lower.strip_suffix(suffix) {
             let mut c = bot_config_v4(base)?;
@@ -119,8 +242,32 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         c.net = if lower == "mimic" { Net::V5 } else { Net::V5Fast };
         return Some(c);
     }
+    // "cody-classic" / "matt-classic": CODY and MATT as they were before the 2026-12-10 upgrade below
+    if let Some(base) = lower.strip_suffix("-classic") {
+        if base == "cody" || base == "matt" {
+            let mut c = bot_config_v4(base)?;
+            c.name = crate::state::intern(&lower);
+            c.net = Net::D1;
+            return Some(c);
+        }
+    }
     let mut c = bot_config_v4(&lower)?;
     c.net = Net::D1;
+    // CODY and MATT upgrade (Hayden, 2026-12-10: "make them better overall"; results/bots/cody-matt-upgrade.md):
+    // the six fundamentals at MOOO's weight, and mulligans that keep what people mostly keep (temperature 0)
+    // instead of sampling. Their styles stay: CODY's challenge lean and casual colour read, MATT's quest/develop
+    // lean and racer mulligan. Under the turn planner (on by default) the move temperature does not apply.
+    if c.name == "cody" || c.name == "matt" {
+        c.fund = 2.0;
+        c.mull_human = Some(0.0);
+    }
+    // the learned mulligan (bot/mullmodel.rs; Hayden's default since 2026-12-10, results/mulligan-model): +4.2 +- 1.2
+    // points for MOOO over the human keep rates, 2,160 paired games. "+cfg:mull_model=0" turns it off.
+    c.mull_model = 1.0;
+    // recursion keep value (greedy.rs `recur_keep`; Hayden's default since 2026-12-11, results/control-human):
+    // Max Goof - Rebellious Teen inked 78% -> 41%, played 12% -> 31%; paired search games flat (28 -> 29 of 128).
+    // "+cfg:recur=0" turns it off.
+    c.recur = 3.0;
     Some(c)
 }
 
@@ -143,13 +290,27 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         policy: true,
         er_plan: 0.0,
         er_dig: 0.0,
+        er_line: 3.0,
         er_block: 0.0,
         goal: super::plan::Goal::None,
         goal_w: 0.0,
         combo_gate: false,
         notes: false,
         race: 0.0,
+        deep: super::deep::DeepCfg::default(),
         lethal: false,
+        ink_reach: true,
+        mull_model: 0.0,
+        song_keep: 0.0,
+        draw_keep: 0.0,
+        draw_play: 0.0,
+        hand_ink: 0.0,
+        hand_ink_base: 1.0,
+        hand_ink_pair: 1.0,
+        hand_mull: 0.0,
+        recur: 0.0,
+        pure: false,
+        ink_human: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -215,9 +376,10 @@ impl HumanPolicy {
 
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
     pub fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
+        super::deep::set_engine_w(self.cfg.deep.engine);
         let actions = if actions.len() > 1 { sanity::prune(g, p, actions, !self.gr.simulating) } else { actions.to_vec() };
         let mut a = self.choose_action_inner(g, p, &actions);
-        if !self.gr.simulating && actions.len() > 1 {
+        if !self.gr.simulating && actions.len() > 1 && !self.cfg.pure {
             if let Some(b) = self.gr.follow_support_plan(g, p, &actions) {
                 a = b;
             }
@@ -249,8 +411,25 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_ink's decision: Ok(the ink move), or Err(the other moves) when it would not ink now.
-    pub fn ink_step(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+    pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        super::deep::set_engine_w(self.cfg.deep.engine);
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
+        if self.cfg.er_line != 0.0 {
+            match super::erline::ink(g, p, actions) {
+                Some(Some(a)) => return Ok(a),
+                Some(None) if !rest.is_empty() => return Err(rest),
+                _ => {}
+            }
+        }
+        // a deck note with its own inking (notes.rs ink_plan) decides in place of everything below
+        if !rest.is_empty() {
+            if let Some(plan) = self.deck_note(g, p).and_then(|n| super::notes::ink_plan(n, g, p, &inks)) {
+                return match plan {
+                    Some(a) => Ok(a),
+                    None => Err(rest),
+                };
+            }
+        }
         if self.gr.ink_stop(g, p) && !rest.is_empty() {
             return Err(rest);
         }
@@ -271,7 +450,13 @@ impl HumanPolicy {
             })
             .collect();
         let only_play = |u: Uid| playable.contains(&u) && !hand.iter().any(|&v| v != u && g.c(v).d.cost <= avail + 1);
-        let keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
+        let mut keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
+        if keep.is_empty() && self.cfg.ink_reach {
+            let well = g.pl(p).inkwell.len() as i32;
+            if hand.iter().any(|&v| g.c(v).d.cost > well + 1) {
+                keep = inks.clone();
+            }
+        }
         if keep.is_empty() {
             if !rest.is_empty() {
                 return Err(rest);
@@ -294,7 +479,25 @@ impl HumanPolicy {
         if let Some(n) = self.deck_note(g, p) {
             inks = super::notes::filter_inks(n, g, p, inks);
         }
+        if self.cfg.deep.par != 0.0 {
+            inks = super::deep::filter_inks(g, p, inks, &self.cfg.deep);
+        }
+        if self.cfg.ink_human {
+            super::handink::set_pair_w(self.cfg.hand_ink_pair);
+            let i = human_ink_pick(g, p, &inks, self.cfg.hand_ink == -1.0);
+            super::handink::set_pair_w(1.0);
+            return Ok(inks[i].clone());
+        }
+        super::greedy::set_song_keep_w(self.cfg.song_keep);
+        super::greedy::set_recur_w(self.cfg.recur);
+        super::greedy::set_draw_keep_w(self.cfg.draw_keep);
+        super::handink::set_cfg(self.cfg.hand_ink, self.cfg.hand_ink_base);
+        super::handink::set_pair_w(self.cfg.hand_ink_pair);
         let i = self.gr.ink_pick(g, p, &inks);
+        super::greedy::set_draw_keep_w(0.0);
+        super::greedy::set_song_keep_w(0.0);
+        super::greedy::set_recur_w(0.0);
+        super::handink::set_cfg(0.0, 1.0);
         Ok(inks[i].clone())
     }
 
@@ -320,6 +523,7 @@ impl HumanPolicy {
 
     /// The bot's move logits (log P_human + lean + gain + trade + fundamentals) and the human model's own top move.
     pub fn instinct(&self, g: &Game, p: u8, actions: &[Action]) -> (Vec<f64>, usize) {
+        super::deep::set_engine_w(self.cfg.deep.engine);
         if !self.cfg.policy {
             let w = if self.cfg.value != 0.0 { self.cfg.value } else { 1.0 };
             let lp: Vec<f64> = value_nudge(g, p, actions).into_iter().map(|x| w * x).collect();
@@ -351,6 +555,13 @@ impl HumanPolicy {
         if self.cfg.trade != 0.0 {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += self.trade_logit(g, a);
+            }
+        }
+        if self.cfg.draw_play != 0.0 {
+            for (i, a) in actions.iter().enumerate() {
+                if let Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) = a {
+                    lp[i] += self.cfg.draw_play * super::greedy::draw_play(g, *u);
+                }
             }
         }
         if self.cfg.fund != 0.0 {
@@ -410,6 +621,14 @@ impl HumanPolicy {
                 lp[i] += self.cfg.race * v[i];
             }
         }
+        if self.cfg.deep.any() && !self.gr.simulating {
+            let v = super::deep::logits(g, p, actions, &self.cfg.deep);
+            let before = argmax(&lp);
+            for i in 0..lp.len() {
+                lp[i] += v[i];
+            }
+            super::deep::count(argmax(&lp) != before);
+        }
         (lp, top)
     }
 
@@ -439,6 +658,16 @@ impl HumanPolicy {
                 return a;
             }
         }
+        let kept;
+        let actions = if self.cfg.er_line != 0.0 {
+            kept = super::erline::keep_moves(g, p, actions.to_vec());
+            if kept.len() == 1 {
+                return kept[0].clone();
+            }
+            &kept[..]
+        } else {
+            actions
+        };
         if let Some(a) = self.er_combo(g, p, actions) {
             return a;
         }
@@ -484,6 +713,28 @@ impl HumanPolicy {
         }
         actions[j].clone()
     }
+}
+
+/// The card people would ink (HUMAN): the highest score of the hand-aware human ink model (bot/handink.rs, fit on
+/// 39k ink decisions from the replays with the full hand: a per-card preference, position terms and a term for
+/// every other card in hand), as an index into `inks`. `old` = the card-only model (lorcana/data/human_ink.json).
+pub fn human_ink_pick(g: &Game, p: u8, inks: &[Action], old: bool) -> usize {
+    let hand = &g.pl(p).hand;
+    let ink_now = g.pl(p).inkwell.len() as i32;
+    let sc: Vec<f64> = inks
+        .iter()
+        .map(|a| {
+            let u = nets::act_card(a).unwrap();
+            if old {
+                let dd = &g.c(u).d;
+                let copies = hand.iter().filter(|&&h| g.c(h).d.id == dd.id).count() as i32;
+                nets::ink_score(dd.id, dd.cost, copies, ink_now)
+            } else {
+                super::handink::score(g, u, hand, ink_now)
+            }
+        })
+        .collect();
+    argmax(&sc)
 }
 
 /// np.argmax: the first largest
@@ -544,11 +795,42 @@ pub fn human_logp(gr: &Greedy, g: &Game, p: u8, acts: &[Action], gains: Option<&
 }
 
 impl Policy for HumanPolicy {
+    fn typed_decisions(&self) -> bool {
+        true
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
+        if self.cfg.mull_model != 0.0 {
+            let seed = hand.iter().fold(g.first as u64 * 1_000_003 + p as u64, |a, &u| a.wrapping_mul(31).wrapping_add(u as u64 + 7));
+            let picked = if self.cfg.hand_mull != 0.0 {
+                let w = self.cfg.hand_mull;
+                let logits = super::handink::keep_logits(g, hand, g.first == p);
+                let bonus = move |kept: &[bool]| w * super::handink::keep_loglik(&logits, kept);
+                super::mullmodel::choose_with(g, p, hand, seed, Some(&bonus))
+            } else {
+                super::mullmodel::choose(g, p, hand, seed)
+            };
+            if let Some(back) = picked {
+                return match self.deck_note(g, p) {
+                    Some(n) => super::notes::plan_mulligan(n, g, hand, back),
+                    None => back,
+                };
+            }
+        }
+        if self.cfg.hand_mull != 0.0 {
+            let back = super::handink::human_back(g, hand, g.first == p);
+            return match self.deck_note(g, p) {
+                Some(n) => super::notes::plan_mulligan(n, g, hand, back),
+                None => back,
+            };
+        }
         let temp = self.cfg.mull_human.expect("bot without mull_human");
         let back = mulligan::human_mulligan(g, p, hand, &mut self.rng, temp);
-        match self.cfg.mull_style {
+        let back = match self.cfg.mull_style {
             Some(st) => super::matchup::adjust(g, p, hand, back, st),
+            None => back,
+        };
+        match self.deck_note(g, p) {
+            Some(n) => super::notes::plan_mulligan(n, g, hand, back),
             None => back,
         }
     }
@@ -558,8 +840,27 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        self.choose_inner(g, p, kind, options, info)
+    }
+}
+
+impl HumanPolicy {
+    fn choose_inner(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        super::deep::set_engine_w(self.cfg.deep.engine);
+        if info.default.is_some() {
+            // a hoisted choice (roadmap step 2): GreedyPolicy._hoisted answers it, before any other rule
+            return self.gr.choose(g, p, kind, options, info);
+        }
+        if self.cfg.er_line != 0.0 {
+            if let Some(j) = super::erline::choose(g, kind, options) {
+                return Some(j);
+            }
+        }
         if let Some(n) = self.deck_note(g, p) {
             if let Some(j) = super::notes::prefer(n, g, p, kind, options) {
+                return Some(j);
+            }
+            if let Some(j) = super::notes::plan_discard(n, g, p, kind, options) {
                 return Some(j);
             }
         }

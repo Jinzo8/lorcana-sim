@@ -34,7 +34,7 @@ def _arr(path, dtype):
         return np.frombuffer(f.read(), dtype=dtype)
 
 
-def load(folder):
+def load(folder, zones=None):
     meta = json.load(open(os.path.join(folder, "meta.json")))
     D = len(meta["dense_names"])
     rows = _arr(os.path.join(folder, "rows.i32.gz"), "<i4").reshape(-1, 6)
@@ -46,6 +46,14 @@ def load(folder):
     off = np.zeros(len(rows) + 1, np.int64)
     np.cumsum(rows[:, 5], out=off[1:])
     assert off[-1] == len(tok), (folder, off[-1], len(tok))
+    if zones and meta["zones"] != zones:
+        # a dump from a build with more card zones: keep only the zones this model reads
+        assert meta["zones"][:len(zones)] == zones, (folder, meta["zones"])
+        keep = (tok >> 16) < len(zones)
+        cs = np.concatenate([[0], np.cumsum(keep)])
+        off, tok = cs[off], tok[keep]
+        meta = dict(meta, zones=zones)
+        print(f"{folder}: dropped the cards of zones past {zones[-1]} ({int((~keep).sum())} tokens)", file=sys.stderr)
     return dict(meta=meta, rows=rows, dense=dense, base=base, tok=tok, off=off, vocab=vocab, games=games, folder=folder)
 
 
@@ -81,32 +89,58 @@ def split_games(ds, test_frac, val_frac):
 class Data:
     """All folders stacked, tokens remapped to one global card vocabulary."""
 
-    def __init__(self, folders, test_frac_h=0.15, val_frac_h=0.10, test_frac_s=0.05, val_frac_s=0.05):
-        sets = [load(f) for f in folders]
+    def __init__(self, folders, test_frac_h=0.15, val_frac_h=0.10, test_frac_s=0.05, val_frac_s=0.05, drop_decks=(), zones=None,
+                 drop_zones=()):
+        sets = [load(f, zones) for f in folders]
         names = sets[0]["meta"]["dense_names"]
         for s in sets:
             assert s["meta"]["dense_names"] == names, "dumps made with different feature lists"
         self.dense_names = names
-        self.zones = sets[0]["meta"]["zones"]
+        all_zones = sets[0]["meta"]["zones"]
+        for s in sets:
+            assert s["meta"]["zones"] == all_zones, "dumps made with different card zones"
+        # zones left out (e.g. --drop-zones my_deck for a model like the one before that zone existed)
+        zkeep = [z for z in all_zones if z not in drop_zones]
+        znew = np.array([zkeep.index(z) if z in zkeep else -1 for z in all_zones], np.int64)
+        self.zones = zkeep
         gv = {}
-        dense, base, rows, toks, offs, split, src, human_flag, acct2 = [], [], [], [], [], [], [], [], []
+        dense, base, rows, toks, offs, split, src, human_flag, acct2, vdeck = [], [], [], [], [], [], [], [], [], []
         start = 0
         for k, s in enumerate(sets):
             remap = np.array([gv.setdefault(c, len(gv)) for c in s["vocab"]] or [0], np.uint32)
             t = s["tok"]
-            zone = t >> 16
+            zone = znew[(t >> 16).astype(np.int64)]
             card = remap[t & 0xFFFF]
+            if (zone < 0).any():
+                keep = zone >= 0
+                row_of = np.repeat(np.arange(len(s["rows"])), s["rows"][:, 5])
+                cnt = np.bincount(row_of[keep], minlength=len(s["rows"]))
+                s["rows"] = s["rows"].copy()
+                s["rows"][:, 5] = cnt
+                s["off"] = np.concatenate([[0], np.cumsum(cnt)]).astype(np.int64)
+                zone, card = zone[keep], card[keep]
             toks.append((zone.astype(np.uint32) << 16) | card)
             offs.append(s["off"][:-1] + start)
-            start += len(t)
+            start += len(zone)
             sp, human = split_games(s, *(test_frac_h, val_frac_h) if any(
                 str(g.get("source", "")).startswith("replay") for g in s["games"]) else (test_frac_s, val_frac_s))
+            if drop_decks and not human:
+                # bot games with any seat on one of these decks leave training and validation; test keeps them so
+                # the report compares models on the same held-out games
+                dropg = np.array([any(d in drop_decks for d in (g.get("decks") or [])) for g in s["games"]], bool)
+                sp = np.where(dropg & (sp != 2), 3, sp).astype(np.int8)
+                print(f"{s['folder']}: dropped {int((dropg & (sp == 3)).sum())} bot games with a seat on "
+                      f"{', '.join(sorted(drop_decks))} from training / validation", file=sys.stderr)
             gi = s["rows"][:, 0]
             split.append(sp[gi])
             src.append(np.full(len(gi), k, np.int16))
             human_flag.append(np.full(len(gi), human, bool))
             a2 = np.array([str(g.get("source", "")) == "replay:account2" for g in s["games"]], bool)
             acct2.append(a2[gi])
+            # the viewer's deck label (replays: None unless the deck was recognised; "?" marks a guess)
+            dk = [[str(d).rstrip("?") if d else "" for d in (g.get("decks") or [None, None])] for g in s["games"]]
+            seat = s["rows"][:, 2]
+            vdeck.append(np.array([dk[a][b] if b < len(dk[a]) else "" for a, b in zip(gi, seat)], object))
             dense.append(s["dense"])
             base.append(s["base"])
             rows.append(s["rows"])
@@ -125,6 +159,7 @@ class Data:
         self.src = np.concatenate(src)
         self.human = np.concatenate(human_flag)
         self.acct2 = np.concatenate(acct2)
+        self.vdeck = np.concatenate(vdeck)
         self.y = (self.rows[:, 3].astype(np.float32) / 2.0)
         self.turn = self.rows[:, 1]
         self.folders = folders
@@ -248,6 +283,36 @@ def predict(model, data, idx, mean, std, vmap, bs=8192):
     return out
 
 
+def saved_logits(path, data, idx, bs=8192):
+    """Logits of a saved model file (e.g. the shipped one) on rows idx; zones it doesn't know are ignored."""
+    d = json.load(open(path))
+    assert d["dense_names"] == data.dense_names, "the saved model reads other dense features"
+    mz = d["zones"] if isinstance(d["zones"], list) else data.zones[:d["zones"]]
+    zmap = np.array([mz.index(z) if z in mz else -1 for z in data.zones], np.int64)
+    vid = {c: i + 1 for i, c in enumerate(d["vocab"])}
+    vmap = np.array([vid.get(c, 0) for c in data.vocab], np.int64)
+    C, W1 = np.array(d["C"], np.float32), np.array(d["W1"], np.float32)
+    H1, K, Z = W1.shape[1], C.shape[1], len(mz)
+    P = np.array(d["P"], np.float32).reshape(Z * K, H1)
+    W2, w3, wlin = np.array(d["W2"], np.float32), np.array(d["w3"], np.float32), np.array(d["wlin"], np.float32)
+    b1, b2 = np.array(d["b1"], np.float32), np.array(d["b2"], np.float32)
+    mean, std = np.array(d["mean"], np.float32), np.array(d["std"], np.float32)
+    std[std < 1e-6] = 1.0
+    out = np.empty(len(idx), np.float64)
+    for s0 in range(0, len(idx), bs):
+        b = idx[s0:s0 + bs]
+        x = (data.dense[b] - mean) / std
+        seg, zone, card = data.bag(b)
+        zone = zmap[zone]
+        k = zone >= 0
+        bag = np.zeros((len(b) * Z, K), np.float32)
+        np.add.at(bag, seg[k] * Z + zone[k], C[vmap[card[k]]])
+        h1 = np.tanh(x @ W1 + bag.reshape(len(b), Z * K) @ P + b1)
+        z = np.tanh(h1 @ W2 + b2) @ w3 + d["b3"] + x @ wlin
+        out[s0:s0 + bs] = d["calib"][0] * z + d["calib"][1]
+    return out
+
+
 def fit_platt(z, y):
     """Logistic calibration a*z + b (for the hand-written evaluation's baseline)."""
     a, b = 1.0, 0.0
@@ -278,14 +343,35 @@ def main():
     ap.add_argument("--min-count", type=int, default=30)
     ap.add_argument("--human-weight", type=float, default=1.0, help="weight of a replay position vs a self-play one")
     ap.add_argument("--self-max", type=int, default=0, help="use at most this many self-play training positions")
+    ap.add_argument("--drop-self-decks", default="", help="comma list: drop bot games where either seat plays one of "
+                    "these decks from training and validation (replays are kept)")
+    ap.add_argument("--zones-like", default="", help="a model JSON: read only the card zones that model reads (for a "
+                    "dump made by a build with extra zones)")
+    ap.add_argument("--report-decks", default="circle-of-life-worlds,emerald-amethyst-red,emerald-ruby-worlds",
+                    help="extra held-out subsets: positions seen by a player on this deck")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--drop-zones", default="", help="card zones to leave out, comma-separated (e.g. my_deck)")
+    ap.add_argument("--folder-weights", default="", help="weight of each folder's positions, comma-separated")
+    ap.add_argument("--val-folders", default="", help="stop early and fit the temperature on these folders' validation "
+                    "games only (0-based, comma-separated; default: the replays if any, else all)")
+    ap.add_argument("--compare", default="", help="also report this saved model on the test sets (e.g. the shipped one)")
+    ap.add_argument("--max-rows", default="", help="training positions to use at most per folder, comma-separated (0 = all)")
     ap.add_argument("--checks", type=int, default=6, help="validation checks per epoch")
     ap.add_argument("--patience", type=int, default=6, help="stop after this many checks without a better val loss")
     ap.add_argument("--no-calib", action="store_true", help="don't fit the output temperature on the validation games")
     a = ap.parse_args()
     t0 = time.time()
-    data = Data(a.folders)
+    zones = json.load(open(a.zones_like))["zones"] if a.zones_like else None
+    data = Data(a.folders, zones=zones, drop_decks=tuple(d for d in a.drop_self_decks.split(",") if d),
+                drop_zones=[z for z in a.drop_zones.split(",") if z])
     tr = np.where(data.split == 0)[0]
+    if a.max_rows:
+        r = np.random.default_rng(a.seed + 1)
+        parts = []
+        for k, m in enumerate(int(x) for x in a.max_rows.split(",")):
+            t = tr[data.src[tr] == k]
+            parts.append(np.sort(r.choice(t, m, replace=False)) if 0 < m < len(t) else t)
+        tr = np.sort(np.concatenate(parts))
     if a.self_max and (~data.human[tr]).sum() > a.self_max:
         r = np.random.default_rng(a.seed)
         s_idx = tr[~data.human[tr]]
@@ -294,6 +380,8 @@ def main():
     va = np.where(data.split == 1)[0]
     has_h = data.human.any()
     va_main = va[data.human[va]] if has_h else va
+    if a.val_folders:
+        va_main = va[np.isin(data.src[va], [int(x) for x in a.val_folders.split(",")])]
     # vocabulary: cards in enough training positions
     _, _, card = data.bag(tr)
     cnt = np.bincount(card, minlength=len(data.vocab))
@@ -309,6 +397,9 @@ def main():
           f"{len(vocab)} cards in the vocabulary, {D} dense features", file=sys.stderr)
     model = Model(D, len(data.zones), len(vocab) + 1, K=a.k, H1=a.h1, H2=a.h2, seed=a.seed)
     w_all = np.where(data.human, a.human_weight, 1.0).astype(np.float32)
+    if a.folder_weights:
+        fw = np.array([float(x) for x in a.folder_weights.split(",")], np.float32)
+        w_all *= fw[data.src]
     rng = np.random.default_rng(a.seed)
     best, best_p, bad = 1e9, None, 0
     lr = a.lr
@@ -372,6 +463,19 @@ def main():
             subsets["replays_main_account"] = te[data.human[te] & ~data.acct2[te]]
     if (~data.human[te]).any():
         subsets["selfplay"] = te[~data.human[te]]
+        if len(a.folders) > 1:
+            for k, f in enumerate(a.folders):
+                m = (~data.human[te]) & (data.src[te] == k)
+                if m.any():
+                    subsets["selfplay:" + os.path.basename(f.rstrip("/"))] = te[m]
+    for d in a.report_decks.split(","):
+        if not d:
+            continue
+        m = data.vdeck[te] == d
+        if (m & data.human[te]).sum() >= 200:
+            subsets[f"replays_viewer_{d}"] = te[m & data.human[te]]
+        if (m & ~data.human[te]).sum() >= 200:
+            subsets[f"selfplay_viewer_{d}"] = te[m & ~data.human[te]]
     pos = {k: np.searchsorted(te, v) for k, v in subsets.items()}
     report = {"model": {"dense": D, "cards": len(vocab), "h1": a.h1, "h2": a.h2, "k": a.k},
               "training_positions": int(len(tr)), "folders": a.folders, "best_val_log_loss": best, "calibration": calib,
@@ -388,6 +492,8 @@ def main():
             "learned_logit (ai.learned)": sigmoid(data.base[idx, 1]),
             "human_value_net (results/baseline)": sigmoid(data.base[idx, 2]),
         }
+        if a.compare:
+            preds["compare: " + os.path.basename(a.compare)] = sigmoid(saved_logits(a.compare, data, idx))
         r = {}
         for pn, pp in preds.items():
             mm = metrics(pp, y)

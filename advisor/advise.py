@@ -249,6 +249,50 @@ def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True):
     return out
 
 
+REPLAN = "(then ask again once you see the card: the rest of the turn depends on it)"
+
+
+def _unseen(g, me):
+    """The cards nobody at the table has seen: both decks (their order too) and the opponent's hand, less what
+    they've shown. The advisor fills these with sampled guesses, so the plan must not present them as fact.
+    Our own deck counts as unseen even when a snapshot lists its order: the plan never shows a card before the
+    game reveals it."""
+    op = g.players[1 - me]
+    return (tuple(g.players[0].deck), tuple(g.players[1].deck),
+            frozenset(u for u in op.hand if u not in op.known_hand))
+
+
+def _play_step(h, a, me, text):
+    """Play plan step `a` on the plan's game copy and return (step text, stop). The text gets the step's log
+    lines (who takes what, what gets banished, ..). When the step draws, reveals or moves a card from a hidden
+    zone (Mike Wazowski's FIND A FRIEND, draws, look at the top ..), the card it finds isn't known yet: its name
+    is left out and the text says so. `stop` is set when such a card lands on our side (or our own deck
+    changes), because the steps after it were chosen around the guess: the caller ends the plan
+    there and the overlay plans again once the real card shows up."""
+    before = _unseen(h, me)
+    hidden = set(before[0]) | set(before[1]) | set(before[2])
+    zone = {u: h.c(u).zone for u in hidden}
+    n0 = len(h.log_lines)
+    h.do(a)
+    after = _unseen(h, me)
+    moved = {u for u in hidden if h.c(u).zone != zone[u]}   # e.g. their sampled top card revealed into their hand
+    # a known card put under a deck isn't news; a hidden card leaving, or the hidden cards' order changing, is
+    reordered = [tuple(u for u in after[i] if u in hidden) != before[i] for i in (0, 1)]
+    touched = bool(moved) or any(reordered)
+    stop = reordered[me] or any(h.c(u).owner == me for u in moved)
+    names = {h.name(u) for u in moved}
+    extra = []
+    for l in h.log_lines[n0 + 1:]:
+        line = l.split(": ", 1)[-1].strip()
+        if not any(nm in line for nm in names):
+            extra.append(line)
+    if touched:
+        extra.append("what it reveals or draws from a hidden deck is unknown until you see it")
+    if extra:
+        text += "  [" + "; ".join(extra) + "]"
+    return text, stop
+
+
 def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
     """The Python AI's move (LookaheadPolicy, "Optimus"), its rest-of-turn plan and its scored options; fills out
     and returns (best move, game after the plan)."""
@@ -274,11 +318,10 @@ def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
             plan_acts.append(_act_json(h, a, refs))
             if a[0] == "end":
                 break
-            n0 = len(h.log_lines)
-            h.do(a)
-            extra = [l.split(": ", 1)[-1] for l in h.log_lines[n0 + 1:]]
-            if extra:
-                plan[-1] += "  [" + "; ".join(extra) + "]"
+            plan[-1], stop = _play_step(h, a, me, plan[-1])
+            if stop:
+                plan.append(REPLAN)
+                break
     except GameOver:
         plan.append("(wins the game)")
     out["plan"] = plan
@@ -407,11 +450,10 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
             plan_acts.append(_act_json(h, a, refs))
             if a[0] == "end":
                 break
-            n0 = len(h.log_lines)
-            h.do(a)
-            extra = [l.split(": ", 1)[-1] for l in h.log_lines[n0 + 1:]]
-            if extra:
-                plan[-1] += "  [" + "; ".join(extra) + "]"
+            plan[-1], stop = _play_step(h, a, me, plan[-1])
+            if stop:
+                plan.append(REPLAN)
+                break
         else:
             if ans.get("plan_end") == "won":
                 plan.append("(wins the game)")
@@ -433,6 +475,11 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
     why = [(r["score"], r["text"]) for r in ranking][:2]
     if best[0] == "ink":
         why = [("ink", describe(g, best))] + why
+    elif not why:
+        from lorcana.sanity import info_move
+        if info_move(g, me, best):
+            # information first, and the plan stops at what it finds: the search's scores are for a later step
+            why = [("info", describe(g, best))]
     out["score_kind"] = "win chance %"
     out["rust_ms"] = ans.get("ms")
     return {"out": out, "best": best, "after": h, "why": why}

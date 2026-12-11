@@ -211,7 +211,8 @@ fn answer(req: &Value) -> Result<Value, String> {
     let line = info_first(&g, bot, seed, &mut pol, first, steps, &exclude)?;
     let (plan, end) = (line.0.iter().map(|a| a.fmt()).collect::<Vec<_>>(), line.1);
     let best = plan[0].clone();
-    Ok(json!({"best": best, "how": how, "scores": scores, "scored_step": scored_step, "plan": plan, "plan_end": end,
+    let ids: Vec<&str> = g.cards.iter().map(|c| c.d.id).collect();
+    Ok(json!({"ids": ids, "best": best, "how": how, "scores": scores, "scored_step": scored_step, "plan": plan, "plan_end": end,
               "ms": t0.elapsed().as_millis() as u64}))
 }
 

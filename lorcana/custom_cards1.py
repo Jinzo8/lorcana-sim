@@ -1,7 +1,7 @@
 """Hand-written abilities, Core sets 9-10 (part 1). See custom_kit.py for the helpers."""
 from collections import Counter
 
-from .custom_kit import (A, py, E, T, run_text, on, act, flag, aflag, stat, cond, NOTHING, chars, prev,
+from .custom_kit import (A, decide, decide_yes, py, E, T, run_text, on, act, flag, aflag, stat, cond, NOTHING, chars, prev,
                          choose, choose_char, may, may_pay, tmp, until, draw, lore, lose, ink_top, to_ink,
                          reveal_top, to_hand, to_bottom, shuffle_into_deck, discard_pick, discard_to_hand,
                          discard_own, opp_reveals_discards, play_free, best_free, ready, exert, cant, damage,
@@ -14,7 +14,9 @@ def _bruno(g, s, p, ctx):
     deck = g.players[p].deck
     if not deck:
         return
-    name = Counter(g.cr(u).d.full_name for u in deck).most_common(1)[0][0]   # name the likeliest card
+    counts = Counter(g.cr(u).d.full_name for u in deck)
+    # "name a card": any name is legal, but only names left in the deck can hit; default: the likeliest card
+    name = decide(g, p, "name_card", sorted(counts), counts.most_common(1)[0][0], uid=s)
     top = deck[0]
     if g.cr(top).d.full_name == name:
         g.move(top, "hand")
@@ -30,7 +32,10 @@ def _royal_summons(g, s, p, ctx):
         return
     x = min(fodder, key=lambda u: g.cr(u).d.cost)
     best = max(back, key=lambda u: g.cr(u).d.cost)
-    if g.cr(best).d.cost <= g.cr(x).d.cost:
+    # "you may discard a Princess or Queen character card": the fixed rule discards the cheapest one, and only
+    # when the discard holds a costlier character to return
+    x = decide(g, p, "discard_cost", fodder, x if g.cr(best).d.cost > g.cr(x).d.cost else None, may=True, uid=s)
+    if x is None:
         return
     g.move(x, "discard")
     discard_to_hand(g, p, lambda dd: dd.type == "character")
@@ -130,7 +135,7 @@ def _family_vacation(g, s, p, ctx):
     if not others:
         return
     g.c(s).used.add(key)
-    u = max(others, key=lambda x: g.cr(x).d.lore)
+    u = decide(g, p, "move_to_location", others, max(others, key=lambda x: g.cr(x).d.lore), uid=s)
     move_to(g, u, loc)
     draw(g, p)
 
@@ -197,7 +202,8 @@ def _on_a_roll(g, s, p, ctx):
     move_to(g, s, loc)
     others = [u for u in g.chars(p) if u != s]
     if others:
-        u = max(others, key=lambda x: (not g.cr(x).exerted, g.strength(x)))
+        u = decide(g, p, "move_to_location", others, max(others, key=lambda x: (not g.cr(x).exerted, g.strength(x))),
+                   uid=s, effect=("mods", (("mod", "str", 2),), "turn"))
         move_to(g, u, loc)
         tmp(g, u, "str", 2)
 
@@ -286,7 +292,7 @@ def _stick_with_me(g, s, p, ctx):
     allies = [u for u in g.chars(p) if g.has_class(u, "Ally")]
     if not allies:
         return
-    t = max(allies, key=lambda u: g.strength(u) - char_val(g, u))
+    t = decide(g, p, "pick_own", allies, max(allies, key=lambda u: g.strength(u) - char_val(g, u)), uid=s)
     n = g.strength(t)
     if n < 3:
         return
@@ -368,7 +374,9 @@ def _rise_and_join(g, s, p, ctx):
         opts = [u for u in g.cr(s).under if g.cr(u).d.type == "character" and g.char_cost(p, u, g.cr(u).d.cost) <= ink]
         if not opts:
             return
-        u = max(opts, key=lambda x: g.cr(x).d.cost)
+        u = decide(g, p, "play_from_under", opts, max(opts, key=lambda x: g.cr(x).d.cost), may=True, uid=s)
+        if u is None:
+            return
         g.pay_ink(p, g.char_cost(p, u, g.cr(u).d.cost))
         play_free(g, p, u)
 
@@ -427,7 +435,7 @@ def _performance_review(g, s, p, ctx):
     opts = [u for u in g.chars(p) if not g.cr(u).exerted]
     if not opts:
         return
-    t = max(opts, key=lambda u: g.lore_value(u))
+    t = decide(g, p, "ready_exert_own", opts, max(opts, key=lambda u: g.lore_value(u)), uid=s)
     n = g.lore_value(t)
     exert(g, t)
     draw(g, p, n)

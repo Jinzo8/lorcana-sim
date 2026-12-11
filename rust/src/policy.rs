@@ -17,6 +17,8 @@ pub enum Choice {
     Card(Uid),
     Bool(bool),
     Int(i32),
+    /// a card name (custom_cards1._bruno's "name a card")
+    Str(&'static str),
 }
 
 impl Choice {
@@ -27,6 +29,7 @@ impl Choice {
             Choice::Bool(true) => "True".into(),
             Choice::Bool(false) => "False".into(),
             Choice::Int(i) => i.to_string(),
+            Choice::Str(s) => s.to_string(),
         }
     }
 }
@@ -55,6 +58,16 @@ pub struct AskInfo<'a> {
     pub cant: Option<&'a Val>,
     /// exert=True (the effect exerts the chosen character)
     pub exert: bool,
+    // ---- the typed decision (lorcana/decision.py, crate::decision): overrides of the kind's table row
+    /// effect= : the effect being resolved, finer than kind ("tuck", "exert", "move_damage_from", "mods" ...)
+    pub effect: Option<&'static str>,
+    /// the stat / keyword changes of a "mods" effect (Python effect=("mods", changes, duration))
+    pub changes: Option<&'a Val>,
+    /// polarity= : +1 helps the chosen card's controller, -1 hurts it, 0 neutral
+    pub polarity: Option<i8>,
+    /// default= : the fixed rule's answer of a choice hoisted out of a hand-written card (roadmap step 2);
+    /// Some(None) declines. Policies without typed_decisions() get it without being asked.
+    pub default: Option<Option<Choice>>,
 }
 
 /// The modes of a "choose_mode" ask.
@@ -98,6 +111,26 @@ pub trait Policy {
         _uid: Option<Uid>,
     ) -> bool {
         default
+    }
+    /// A pick the sim makes by a fixed rule (`default`, one of `options`) unless the policy overrides it
+    /// (Python Game.prefer). Kinds: "luisa_from" (I CAN TAKE IT: whose damage to take), "twin_blades_own"
+    /// (Wasabi with no opposing character to hit).
+    fn prefer(&mut self, _g: &Game, _p: u8, _kind: &'static str, _options: &[Uid], default: Uid) -> Uid {
+        default
+    }
+    /// Python `typed_decisions = True` (GreedyPolicy and its subclasses): the policy answers choices that carry a
+    /// default (hoisted choices, the bag's order) itself; any other policy gets the default without being asked.
+    fn typed_decisions(&self) -> bool {
+        false
+    }
+    /// Python: the policy has a decide() method (the replay check's scripted policy), which custom_kit.decide_yes
+    /// hands its yes/no to instead of asking.
+    fn has_decide(&self) -> bool {
+        false
+    }
+    /// Python: the policy has a prefer() method, which custom_kit.decide hands a forced pick to instead of asking.
+    fn has_prefer(&self) -> bool {
+        false
     }
     /// For policies that log the questions they are asked (the replay check's scripted answers): the number of
     /// the last one.

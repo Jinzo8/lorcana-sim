@@ -25,6 +25,11 @@
 //! known) unless `infer` guesses the list from their colours and the cards seen. Every redeal goes through
 //! `SearchPolicy::guess` (`HandGuess`), where a model of the opponent's likely hand plugs in.
 //!
+//! `lines: true` (opt-in, bot/lines.rs) adds turn lines to step 2: multi-move lines (a set-up move, then its payoff)
+//! found by a short walk of this turn's plays, each one more candidate whose rollouts play the whole line before the
+//! rollout bot finishes the turn. The cards of the best line available now or within `hold` more ink are kept out
+//! of the inkwell, and an ink that brings a line online is made even when the bot would stop inking.
+//!
 //! `algo: "mcts"` replaces steps 3 and 4 with a tree over both players' moves (bot/mcts.rs, results/rust/mcts.md):
 //! the root still shares out its walks by sequential halving, but each walk descends a PUCT tree (the instincts
 //! as priors) before the rollout bot plays the leaf out and `leaf_value` judges it.
@@ -40,7 +45,7 @@ use super::sanity;
 use crate::game::{Action, Game};
 use crate::policy::{AskInfo, Choice, Policy};
 use crate::rng::PyRandom;
-use crate::state::{Uid, Zone};
+use crate::state::{Uid, Zone, HIDDEN};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
@@ -71,8 +76,18 @@ pub struct SearchConfig {
     pub sure: f64,
     /// keep the bot's own move unless another candidate's score beats it by at least this much (chance to win)
     pub margin: f64,
+    /// always search a quest: when a quest is legal and none made the `cands` cut, the bot's best-ranked quest is
+    /// added as one more candidate (de16-1 replays: the instinct ranked quests out of the top 6, so the search
+    /// never tried them and STARSCREEN-F1 ended turns with a ready quester); false = off
+    pub quest_cand: bool,
+    /// flat search tie-break: add this x the candidate's mean leaf win logit (clamped to +-9.2) to its score, so
+    /// candidates still differ when every rollout ends near 0% or 100% (de16-1 replays: 37% of STARSCREEN-F1's
+    /// searched decisions had every candidate within 1%, leaving the pick to the instinct prior); 0 = off
+    pub leaf_tie: f64,
     /// leaf score: "value" (default: the value model, src/value, judged only from what the searching player can
-    /// see), "eval" (win_prob of ai.evaluate) or "learned" (the learned win model, learned.win_logit)
+    /// see), "value_noctl" (the candidate value model trained without bot control-deck games), "value@<path>" (the
+    /// value model in that file, so two bots in one league can run different models), "eval" (win_prob of
+    /// ai.evaluate) or "learned" (the learned win model, learned.win_logit)
     pub leaf: String,
     /// add this x the fundamentals position score (bot/fundamentals.rs, in lore) to the leaf's win logit; 0 = off
     /// (STARSCREEN)
@@ -80,6 +95,18 @@ pub struct SearchConfig {
     /// add this x the Emerald/Ruby setup score (bot/leviathan.rs `setup`: combo potential + discard fuel, faded on a
     /// short clock) to the leaf's win logit; 0 = off
     pub leaf_combo: f64,
+    /// add this x the deep principles' position score (bot/deep.rs `position`, in lore, pieces and weights from
+    /// `deep`) to the leaf's win logit; 0 = off
+    pub leaf_deep: f64,
+    /// add this x the free kills waiting in the leaf (bot/expose.rs `leaf_term`, in lore: + for the ones we can take,
+    /// - for the ones the opponent can take on our exerted characters) to the leaf's win logit; 0 = off
+    #[serde(default)]
+    pub leaf_expose: f64,
+    /// add this x (our cards in hand - theirs, clamped to +-4) to the leaf's win logit; 0 = off. Human games say
+    /// the value model underrates card advantage (results/human-principles: 2+ cards down costs another 11-13 pts)
+    #[serde(default)]
+    pub leaf_cards: f64,
+    pub deep: super::deep::DeepCfg,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
     /// when the bot's instinct skips inking (it has "enough" ink), still search its ink card against the other
@@ -127,6 +154,28 @@ pub struct SearchConfig {
     pub leaf_turns: u32,
     /// mcts: an unvisited move starts at its node's mean value minus this
     pub fpu: f64,
+    /// turn lines (bot/lines.rs): add the planner's multi-move lines (a set-up move, then its payoff) as extra
+    /// candidates, played out whole in their rollouts. Flat search only.
+    pub lines: bool,
+    /// focus fire (bot/focus.rs, on by default; `-nofocus` or `focus=false` turns it off): offer two challenges on
+    /// one target that neither banishes alone as a two-move line
+    #[serde(default = "focus_on")]
+    pub focus: bool,
+    /// questing into a free kill (bot/expose.rs; on by default at 0.01, `-noexpose` or `expose=0` turns it off): a quest's score loses this x the lore it stands to lose
+    /// (the character's worth, less the lore gained) when an opposing character could banish it next turn and survive
+    #[serde(default = "expose_on")]
+    pub expose: f64,
+    /// with `lines`: keep the cards of the best line available now or with this many more ink out of the inkwell
+    /// while another card can be inked (0 = only this turn's line)
+    pub hold: i32,
+}
+
+fn focus_on() -> bool {
+    true
+}
+
+fn expose_on() -> f64 {
+    0.01
 }
 
 impl Default for SearchConfig {
@@ -144,9 +193,15 @@ impl Default for SearchConfig {
             infer: false,
             roll_gain: None,
             margin: 0.0,
+            quest_cand: false,
+            leaf_tie: 0.0,
             leaf: "value".into(),
             leaf_fund: 0.0,
             leaf_combo: 0.0,
+            leaf_deep: 0.0,
+            leaf_expose: 0.0,
+            leaf_cards: 0.0,
+            deep: super::deep::DeepCfg::default(),
             hide: true,
             ink_search: false,
             info_tie: 0.0,
@@ -166,6 +221,10 @@ impl Default for SearchConfig {
             leaf_finish: true,
             leaf_turns: 2,
             fpu: 0.05,
+            lines: false,
+            focus: true,
+            expose: expose_on(),
+            hold: 2,
         }
     }
 }
@@ -176,6 +235,13 @@ pub struct SearchStats {
     pub searched: u64,
     pub changed: u64,
     pub rollouts: u64,
+    /// searched decisions where the planner offered a line, and where the line was the move played
+    pub lines_offered: u64,
+    pub lines_played: u64,
+    /// with `expose`: searched decisions where a quest on offer risked a free kill
+    pub exposed: u64,
+    /// ink decisions where the planner kept a card out of the inkwell
+    pub held: u64,
     /// turns planned, per goal (Goal::ALL order)
     pub goals: [u64; 6],
 }
@@ -215,6 +281,12 @@ pub trait Searchable: Policy {
         let _ = (g, p, actions);
         None
     }
+    /// The bot's own cut of this decision's moves, after the move filters and before the hard rules (e.g. a deck
+    /// plan that holds a card back, or leaves only the next step of a combo). Default: all of them.
+    fn keep_moves(&mut self, g: &Game, p: u8, actions: Vec<Action>) -> Vec<Action> {
+        let _ = (g, p);
+        actions
+    }
     /// Told the move that is played (for bots that track the turn so far). Default: nothing.
     fn note_move(&mut self, g: &Game, p: u8, a: &Action) {
         let _ = (g, p, a);
@@ -251,6 +323,13 @@ impl Searchable for HumanPolicy {
     /// the Leviathan plan's combo turn (bot/leviathan.rs), for "-er" bots
     fn plan_move(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
         self.er_combo(g, p, actions)
+    }
+    /// the Emerald/Ruby combo line ("-erl" bots, bot/erline.rs); a hard rule (lethal, lethal defense) comes first
+    fn keep_moves(&mut self, g: &Game, p: u8, actions: Vec<Action>) -> Vec<Action> {
+        if self.cfg.er_line == 0.0 || hardrules::hard_rule(g, p, &actions).is_some() {
+            return actions;
+        }
+        super::erline::keep_moves(g, p, actions)
     }
     /// the v5 model's turn context (previous move this turn)
     fn note_move(&mut self, g: &Game, _p: u8, a: &Action) {
@@ -299,6 +378,8 @@ pub struct SearchPolicy {
     /// "search") and each searched candidate's mean rollout (or tree walk) win chance and count
     pub last_how: &'static str,
     pub last_scores: Vec<(Action, f64, usize)>,
+    /// the rest of the line the last move started (the turn it belongs to, the moves still to play)
+    pub line: Option<(i32, Vec<Action>)>,
 }
 
 /// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
@@ -318,9 +399,11 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     let v = match cfg.leaf.as_str() {
         "learned" => 1.0 / (1.0 + (-win_logit(h, p).clamp(-50.0, 50.0)).exp()),
         "value" => crate::value::win_prob(h, p),
+        "value_noctl" => crate::value::model_noctl().win_prob(h, p),
+        l if l.starts_with("value@") => crate::value::model_at(&l["value@".len()..]).win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
     };
-    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 {
+    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 && cfg.leaf_deep == 0.0 && cfg.leaf_expose == 0.0 && cfg.leaf_cards == 0.0 {
         return v;
     }
     let v = v.clamp(1e-6, 1.0 - 1e-6);
@@ -330,6 +413,16 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     }
     if cfg.leaf_combo != 0.0 {
         z += cfg.leaf_combo * super::leviathan::setup(h, p);
+    }
+    if cfg.leaf_deep != 0.0 {
+        z += cfg.leaf_deep * super::deep::position(h, p, &cfg.deep);
+    }
+    if cfg.leaf_expose != 0.0 {
+        z += cfg.leaf_expose * super::expose::leaf_term(h, p);
+    }
+    if cfg.leaf_cards != 0.0 {
+        let d = h.pl(p).hand.len() as f64 - h.pl(Game::opp(p)).hand.len() as f64;
+        z += cfg.leaf_cards * d.clamp(-4.0, 4.0);
     }
     1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
 }
@@ -377,6 +470,54 @@ pub fn determinize(h: &mut Game, p: u8, rng: &mut PyRandom) {
     let mut mine = std::mem::take(&mut h.plm(p).deck);
     rng.shuffle(&mut mine);
     h.plm(p).deck = mine;
+    pin_bottom(h, p, rng);
+}
+
+/// After a redeal: the cards both players saw go to the bottom of a deck (`PlayerState::known_bottom`: tucked by
+/// Hades or Above the Crowd, put back from the discard) or to its top (`known_top`) are still there, in order. One that the redeal put in the
+/// opponent's hand trades places with a random hidden card of their deck. Uses the RNG only when there is such a card.
+pub fn pin_bottom(h: &mut Game, p: u8, rng: &mut PyRandom) {
+    for q in [Game::opp(p), p] {
+        if h.pl(q).known_bottom.is_empty() && h.pl(q).known_top.is_empty() {
+            continue;
+        }
+        let mut kb = h.pl(q).known_bottom.clone();
+        kb.extend(h.pl(q).known_top.iter().copied());
+        if q != p {
+            for &u in &kb {
+                if u == HIDDEN || h.c(u).zone != Zone::Hand {
+                    continue;
+                }
+                let hidden: Vec<Uid> = h.pl(q).deck.iter().copied().filter(|x| !kb.contains(x)).collect();
+                if hidden.is_empty() {
+                    continue;
+                }
+                let x = hidden[rng.randbelow(hidden.len())];
+                let pl = h.plm(q);
+                let (i, j) = (pl.hand.iter().position(|&y| y == u).unwrap(), pl.deck.iter().position(|&y| y == x).unwrap());
+                pl.hand[i] = x;
+                pl.deck[j] = u;
+                h.cm(x).zone = Zone::Hand;
+                h.cm(u).zone = Zone::Deck;
+            }
+        }
+        let pl = h.plm(q);
+        let (n, k) = (pl.deck.len(), pl.known_bottom.len());
+        let kb = pl.known_bottom.clone();
+        pl.deck.retain(|x| !kb.contains(x));
+        for (i, &u) in kb.iter().enumerate() {
+            if u != HIDDEN && !pl.hand.contains(&u) {
+                let at = (n + i).saturating_sub(k).min(pl.deck.len());
+                pl.deck.insert(at, u);
+            }
+        }
+        for &u in pl.known_top.clone().iter().rev() {
+            if !pl.hand.contains(&u) {
+                pl.deck.retain(|&x| x != u);
+                pl.deck.insert(0, u);
+            }
+        }
+    }
 }
 
 /// The known lists (matchup.META_DECKS) the opponent of p could be playing: their colours match the revealed ones
@@ -387,7 +528,10 @@ pub(crate) fn fitting_lists(g: &Game, p: u8) -> Vec<Vec<u16>> {
     let o = Game::opp(p);
     let op = g.pl(o);
     let seen: Vec<u16> = (0..g.cards.len() as Uid)
-        .filter(|&u| g.c(u).owner == o && !matches!(g.c(u).zone, Zone::Deck | Zone::Hand) || op.known_hand.contains(u) && g.c(u).owner == o)
+        .filter(|&u| {
+            g.c(u).owner == o
+                && (!matches!(g.c(u).zone, Zone::Deck | Zone::Hand) || op.known_hand.contains(u) || op.known_bottom.contains(&u) || op.known_top.contains(&u))
+        })
         .map(|u| g.c(u).d.idx)
         .collect();
     let cols = opp_colors(g, p);
@@ -430,7 +574,13 @@ pub(crate) fn infer_hidden(h: &mut Game, p: u8, rng: &mut PyRandom, lists: &[Vec
     let o = Game::opp(p);
     let mut rest = lists[rng.randbelow(lists.len())].clone();
     let op = h.pl(o);
-    let unseen: Vec<Uid> = op.hand.iter().filter(|&&u| !op.known_hand.contains(u)).chain(op.deck.iter()).copied().collect();
+    let unseen: Vec<Uid> = op
+        .hand
+        .iter()
+        .filter(|&&u| !op.known_hand.contains(u))
+        .chain(op.deck.iter().filter(|u| !op.known_bottom.contains(u) && !op.known_top.contains(u)))
+        .copied()
+        .collect();
     if unseen.len() != rest.len() {
         return;
     }
@@ -463,6 +613,7 @@ impl SearchPolicy {
             guess: crate::guess::from_config(&cfg_guess),
             last_how: "",
             last_scores: Vec::new(),
+            line: None,
             goal: Goal::None,
             goal_at: (-1, 0),
         }
@@ -487,6 +638,10 @@ impl SearchPolicy {
     fn roll_pols_goal(&self, s: u64, goal: Option<(u8, Goal)>) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
             let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown rollout bot");
+            // rollouts stay light: the deep principles only when the rollout bot's name asks for them
+            if !self.cfg.roll.contains("-deep") {
+                c.deep = super::deep::DeepCfg::default();
+            }
             if let Some(t) = self.cfg.roll_temp {
                 c.temp = t;
             }
@@ -508,7 +663,9 @@ impl SearchPolicy {
 
     /// One rollout of move `a` with sample number j: the value for p (chance to win).
     /// `a` = None: no forced move, our side plays the rest of the turn itself (to judge a goal).
-    fn rollout(&self, g: &Game, p: u8, a: Option<&Action>, s: u64, lists: &[Vec<u16>], goal: Goal) -> f64 {
+    /// `line`: moves to play right after `a` while they are legal (a turn line, bot/lines.rs), before the rollout
+    /// bot finishes the turn.
+    fn rollout(&self, g: &Game, p: u8, a: Option<&Action>, line: &[Action], s: u64, lists: &[Vec<u16>], goal: Goal) -> f64 {
         let gl = if goal == Goal::None { None } else { Some((p, goal)) };
         let mut h = g.clone_with(self.roll_pols_goal(s, gl));
         let mut rng = PyRandom::new(mix(s) >> 11);
@@ -521,6 +678,12 @@ impl SearchPolicy {
             if a != Some(&Action::End) {
                 if let Some(a) = a {
                     h.do_action(a)?;
+                    for b in line {
+                        if *b == Action::End || !h.legal_actions().contains(b) {
+                            break;
+                        }
+                        h.do_action(b)?;
+                    }
                 }
                 loop {
                     let acts = h.legal_actions();
@@ -567,7 +730,7 @@ impl SearchPolicy {
         for &gl in &goals {
             let mut sum = 0.0;
             for j in 0..self.cfg.plan_sims as u64 {
-                sum += self.rollout(g, p, None, dseed ^ mix(j + 1), &lists, gl);
+                sum += self.rollout(g, p, None, &[], dseed ^ mix(j + 1), &lists, gl);
                 self.stats.rollouts += 1;
             }
             let m = sum / self.cfg.plan_sims as f64;
@@ -609,13 +772,27 @@ impl SearchPolicy {
         let mut order: Vec<usize> = (0..acts.len()).collect();
         order.sort_by(|&i, &j| lp[j].partial_cmp(&lp[i]).unwrap().then(i.cmp(&j)));
         let top = order[0];
+        let risk = if self.cfg.expose > 0.0 { super::expose::quest_risks(seen, acts) } else { vec![0.0; acts.len()] };
         if self.cfg.sims == 0
-            || (plan.is_none() && self.cfg.sure > 0.0 && order.len() > 1 && lp[top] - lp[order[1]] > self.cfg.sure)
+            || (plan.is_none()
+                && self.cfg.sure > 0.0
+                && order.len() > 1
+                && lp[top] - lp[order[1]] > self.cfg.sure
+                && risk[top] == 0.0)
         {
             self.last_how = "sure";
             return top;
         }
         order.truncate(self.cfg.cands.max(1));
+        if self.cfg.quest_cand && !order.iter().any(|&i| matches!(acts[i], Action::Quest(_))) {
+            // the quest the instinct ranks highest
+            if let Some(k) = (0..acts.len())
+                .filter(|&i| matches!(acts[i], Action::Quest(_)))
+                .max_by(|&i, &j| lp[i].partial_cmp(&lp[j]).unwrap().then(j.cmp(&i)))
+            {
+                order.push(k);
+            }
+        }
         if self.cfg.info_tie > 0.0 {
             for k in 0..acts.len() {
                 if !order.contains(&k) && sanity::info_move(seen, &acts[k]) {
@@ -628,7 +805,41 @@ impl SearchPolicy {
                 order.push(k);
             }
         }
-        if order.len() == 1 {
+        // turn lines: (first move, the moves after it)
+        let mut lines: Vec<(usize, Vec<Action>)> = vec![];
+        if (self.cfg.lines || self.cfg.focus) && self.cfg.algo != "mcts" {
+            // the line the last move started comes first, then what the planner finds from here
+            if let Some((t, rest)) = self.line.take() {
+                if t == g.turn {
+                    if let Some(k) = acts.iter().position(|a| *a == rest[0]) {
+                        lines.push((k, rest[1..].to_vec()));
+                    }
+                }
+            }
+            if self.cfg.focus {
+                for (a, b) in super::focus::gangs(seen, p, acts, 2) {
+                    if let Some(k) = acts.iter().position(|x| *x == a) {
+                        if !lines.iter().any(|x| x.0 == k && x.1 == [b.clone()]) {
+                            lines.push((k, vec![b]));
+                        }
+                    }
+                }
+            }
+            let planned = if self.cfg.lines { super::lines::plan(seen, p, &super::lines::Plan::default()) } else { vec![] };
+            for l in planned {
+                if let Some(k) = acts.iter().position(|a| *a == l.steps[0]) {
+                    let rest = l.steps[1..].to_vec();
+                    if !lines.iter().any(|x| x.0 == k && x.1 == rest) {
+                        lines.push((k, rest));
+                    }
+                }
+            }
+            lines.truncate(3);
+            if !lines.is_empty() {
+                self.stats.lines_offered += 1;
+            }
+        }
+        if order.len() == 1 && lines.is_empty() {
             self.last_how = "only";
             return top;
         }
@@ -640,57 +851,105 @@ impl SearchPolicy {
         self.n += 1;
         let dseed = mix(self.seed ^ mix(self.n ^ ((g.turn as u64) << 32)));
         let lmax = lp[top];
-        let score = |sum: f64, n: usize, i: usize| sum / n.max(1) as f64 + self.cfg.prior * (lp[i] - lmax);
-        let mut sum = vec![0.0f64; acts.len()];
-        let mut cnt = vec![0usize; acts.len()];
+        // candidate slots: slot i < acts.len() is move i played on its own; the slots after are turn lines (their
+        // first move, then the rest of the line in the rollout)
+        let n = acts.len();
+        let act_of: Vec<usize> = (0..n).chain(lines.iter().map(|l| l.0)).collect();
+        for k in 0..lines.len() {
+            order.push(n + k);
+        }
+        if risk.iter().any(|&r| r > 0.0) {
+            self.stats.exposed += 1;
+        }
+        let pen = |i: usize| self.cfg.expose * risk[act_of[i]];
+        let mut zsum = vec![0.0f64; act_of.len()];
+        let tie = self.cfg.leaf_tie;
+        let score = |sum: f64, cnt: usize, i: usize, zs: &[f64]| {
+            sum / cnt.max(1) as f64 + tie * zs[i] / cnt.max(1) as f64 + self.cfg.prior * (lp[act_of[i]] - lmax) - pen(i)
+        };
+        let mut sum = vec![0.0f64; act_of.len()];
+        let mut cnt = vec![0usize; act_of.len()];
         let lists = if self.cfg.infer { fitting_lists(g, p) } else { vec![] };
         let mut alive = order.clone();
         let rounds = (usize::BITS - (alive.len() - 1).leading_zeros()).max(1) as usize; // ceil(log2 n)
+        // lines are searched on top of the budget, so the single moves keep their rollouts
+        let sims = self.cfg.sims * order.len() / (order.len() - lines.len()).max(1);
         for r in 0..rounds {
-            let per = (self.cfg.sims / (alive.len() * rounds)).max(1);
+            let per = (sims / (alive.len() * rounds)).max(1);
             for &i in &alive {
+                let rest: &[Action] = if i >= n { &lines[i - n].1 } else { &[] };
                 for _ in 0..per {
                     let j = cnt[i] as u64;
-                    sum[i] += self.rollout(g, p, Some(&acts[i]), dseed ^ mix(j + 1), &lists, self.goal);
+                    let v = self.rollout(g, p, Some(&acts[act_of[i]]), rest, dseed ^ mix(j + 1), &lists, self.goal);
+                    sum[i] += v;
+                    if tie != 0.0 {
+                        let c = v.clamp(1e-4, 1.0 - 1e-4);
+                        zsum[i] += (c / (1.0 - c)).ln();
+                    }
                     cnt[i] += 1;
                     self.stats.rollouts += 1;
                 }
             }
             if r + 1 < rounds {
-                alive.sort_by(|&a, &b| score(sum[b], cnt[b], b).partial_cmp(&score(sum[a], cnt[a], a)).unwrap());
+                alive.sort_by(|&a, &b| score(sum[b], cnt[b], b, &zsum).partial_cmp(&score(sum[a], cnt[a], a, &zsum)).unwrap());
                 alive.truncate((alive.len() + 1) / 2);
             }
         }
         let mut best = *alive
             .iter()
-            .max_by(|&&a, &&b| score(sum[a], cnt[a], a).partial_cmp(&score(sum[b], cnt[b], b)).unwrap().then(b.cmp(&a)))
+            .max_by(|&&a, &&b| score(sum[a], cnt[a], a, &zsum).partial_cmp(&score(sum[b], cnt[b], b, &zsum)).unwrap().then(b.cmp(&a)))
             .unwrap();
         // a searched ink (`ink_search`) is its own decision, as in LookaheadPolicy.search_ink: no margin
-        let ink_pick = neutral_last && best == acts.len() - 1;
+        let ink_pick = neutral_last && act_of[best] == acts.len() - 1;
+        // the bot's own move stands unless another move beats it by `margin` (a line that starts with the bot's
+        // own move is that move)
         if self.cfg.margin > 0.0
             && !ink_pick
-            && best != top
-            && score(sum[best], cnt[best], best) - score(sum[top], cnt[top], top) < self.cfg.margin
+            && act_of[best] != top
+            && score(sum[best], cnt[best], best, &zsum) - score(sum[top], cnt[top], top, &zsum) < self.cfg.margin
         {
             best = top;
         }
-        if self.cfg.info_tie > 0.0 && !ink_pick && !sanity::info_move(seen, &acts[best]) {
+        if self.cfg.info_tie > 0.0 && !ink_pick && !sanity::info_move(seen, &acts[act_of[best]]) {
             // information first: the best-scored information move that is close enough
-            let b = score(sum[best], cnt[best], best);
+            let b = score(sum[best], cnt[best], best, &zsum);
             if let Some(&k) = order
                 .iter()
-                .filter(|&&k| cnt[k] > 0 && sanity::info_move(seen, &acts[k]) && score(sum[k], cnt[k], k) >= b - self.cfg.info_tie)
-                .max_by(|&&a, &&c| score(sum[a], cnt[a], a).partial_cmp(&score(sum[c], cnt[c], c)).unwrap())
+                .filter(|&&k| {
+                    cnt[k] > 0 && sanity::info_move(seen, &acts[act_of[k]]) && score(sum[k], cnt[k], k, &zsum) >= b - self.cfg.info_tie
+                })
+                .max_by(|&&a, &&c| score(sum[a], cnt[a], a, &zsum).partial_cmp(&score(sum[c], cnt[c], c, &zsum)).unwrap())
             {
                 best = k;
             }
         }
-        if best != top {
+        if act_of[best] != top {
             self.stats.changed += 1;
         }
-        self.last_scores =
-            order.iter().filter(|&&i| cnt[i] > 0).map(|&i| (acts[i].clone(), sum[i] / cnt[i] as f64, cnt[i])).collect();
-        let q: Vec<Option<f32>> = (0..acts.len()).map(|i| (cnt[i] > 0).then(|| (sum[i] / cnt[i] as f64) as f32)).collect();
+        self.line = None;
+        if best >= n {
+            self.stats.lines_played += 1;
+            let rest = lines[best - n].1.clone();
+            if !rest.is_empty() {
+                self.line = Some((g.turn, rest));
+            }
+        }
+        let best = act_of[best];
+        // a move's reported score is the better of the move alone and the line it starts
+        let mean = |i: usize| -> Option<(f64, usize)> {
+            (0..act_of.len())
+                .filter(|&s| act_of[s] == i && cnt[s] > 0)
+                .map(|s| (sum[s] / cnt[s] as f64, cnt[s]))
+                .max_by(|a, b| a.0.partial_cmp(&b.0).unwrap())
+        };
+        let mut shown: Vec<usize> = vec![];
+        for &s in &order {
+            if !shown.contains(&act_of[s]) {
+                shown.push(act_of[s]);
+            }
+        }
+        self.last_scores = shown.iter().filter_map(|&i| mean(i).map(|(m, c)| (acts[i].clone(), m, c))).collect();
+        let q: Vec<Option<f32>> = (0..n).map(|i| mean(i).map(|x| x.0 as f32)).collect();
         self.record(g, seen, p, acts, &lp, best, top, q);
         best
     }
@@ -707,6 +966,43 @@ impl SearchPolicy {
         }
     }
 
+    /// With `lines`: the ink moves left after keeping the cards of the best turn line (this turn's, with the ink
+    /// about to be added, or the one `hold` more ink brings) out of the inkwell (unchanged if that would leave
+    /// none), and whether this turn's ink is what brings a line online.
+    fn hold_pieces(&mut self, seen: &Game, p: u8, inks: Vec<Action>) -> (Vec<Action>, bool) {
+        if !self.cfg.lines {
+            return (inks, false);
+        }
+        let cfg = super::lines::Plan::default();
+        let now = super::lines::best(seen, p, 0, &cfg);
+        let inked = super::lines::best(seen, p, 1, &cfg);
+        let unlock = match (&now, &inked) {
+            (None, Some(_)) => true,
+            (Some(a), Some(b)) => b.0 > a.0 + cfg.edge,
+            _ => false,
+        };
+        let mut keep: Vec<Uid> = inked.map(|x| x.1).unwrap_or_default();
+        if self.cfg.hold > 0 {
+            for u in super::lines::pieces(seen, p, 1 + self.cfg.hold, &cfg) {
+                if !keep.contains(&u) {
+                    keep.push(u);
+                }
+            }
+        }
+        if keep.is_empty() {
+            return (inks, false);
+        }
+        let other: Vec<Action> = inks.iter().filter(|a| !matches!(a, Action::Ink(u) if keep.contains(u))).cloned().collect();
+        if other.is_empty() {
+            // every inkable card is part of the line: inking one can't bring it online
+            return (inks, false);
+        }
+        if other.len() < inks.len() {
+            self.stats.held += 1;
+        }
+        (other, unlock)
+    }
+
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
         self.last_scores.clear();
         self.last_how = "";
@@ -716,10 +1012,16 @@ impl SearchPolicy {
         let inks: Vec<Action> = acts.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         let mut ink_cand = None;
         if !inks.is_empty() {
+            let (inks, unlock) = self.hold_pieces(seen, p, inks);
             match self.base.ink_move(seen, p, inks.clone(), &acts) {
                 Ok(a) => {
                     self.last_how = "ink";
                     return a;
+                }
+                // the bot would not ink, but this ink brings a turn line online: ink its least useful card
+                Err(_) if unlock => {
+                    self.last_how = "ink";
+                    return inks[Greedy::default().ink_pick(seen, p, &inks)].clone();
                 }
                 Err(rest) => {
                     if self.cfg.ink_search {
@@ -731,6 +1033,7 @@ impl SearchPolicy {
         }
         if acts.len() > 1 {
             acts = sanity::prune(seen, p, &acts, true);
+            acts = self.base.keep_moves(seen, p, acts);
         }
         let neutral_last = ink_cand.is_some();
         if let Some(a) = ink_cand {
@@ -764,6 +1067,15 @@ impl SearchPolicy {
 }
 
 impl Policy for SearchPolicy {
+    fn typed_decisions(&self) -> bool {
+        self.base.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.base.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.base.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         self.base.mulligan(g, p, hand)
     }
@@ -775,6 +1087,10 @@ impl Policy for SearchPolicy {
             return 0;
         }
         let a = self.pick(g, p, actions);
+        if std::env::var_os("LORCANA_SEARCH_LOG").is_some() {
+            let sc: Vec<String> = self.last_scores.iter().map(|(x, m, c)| format!("{}={m:.3}/{c}", x.fmt())).collect();
+            eprintln!("SEARCH p{p} t{} lore {}-{} {} -> {} [{}]", g.turn, g.pl(p).lore, g.pl(Game::opp(p)).lore, self.last_how, a.fmt(), sc.join(" "));
+        }
         self.base.note_move(g, p, &a);
         self.ctx.record(g, &a);
         actions.iter().position(|b| *b == a).expect("search picked an illegal action")

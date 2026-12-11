@@ -1,0 +1,37 @@
+amber-amethyst-glasgow 18882 CV log loss: opp only 0.6348, pooled hand 0.6260, hand+matchup 0.6246
+== amber-amethyst-glasgow: 18882 hands, win 0.555; generic play +0.97, ink<=3 -0.23, ink4 +0.02, ink7 -0.05, has1 +0.27, has2 -0.00, has3 +0.08, has4 +0.14, n5+ +0.00, play*has1 -0.20, play*has2 +0.14
+   best: Hades - Looking for a Deal +0.31; Rafiki - Mystical Fighter +0.31; Grandmother Willow - Ancient Advisor +0.28; Luisa Madrigal - Pushing Through +0.23; Hamm - Piggy Bank +0.16
+   worst: Besties, Assemble! -0.02; Demona - Scourge of the Wyvern Clan -0.04; Isis Vanderchill - Ice Queen of St. Canard -0.07; Luisa Madrigal - Confident Climber -0.08; Merlin's Shop and Smithy - Magical Market -0.15
+amber-steel-worlds 18891 CV log loss: opp only 0.5766, pooled hand 0.5672, hand+matchup 0.5643
+== amber-steel-worlds: 18891 hands, win 0.650; generic play +1.02, ink<=3 -0.13, ink4 +0.00, ink7 -0.20, has1 +0.48, has2 -0.19, has3 -0.08, has4 -0.11, n5+ +0.13, play*has1 +0.20, play*has2 +0.13
+   best: Dale - Ready for His Shot +0.33; Pudge - Controls the Weather +0.30; Chief Powhatan - Protective Leader +0.24; Lilo - Bundled Up +0.23; Lilo - Snow Artist +0.23
+   worst: Mickey Mouse - Best in Town +0.01; Lilo & Stitch - Fun-Loving Friends +0.00; Strength of a Raging Fire -0.02; Toulouse - Rough and Tumble -0.06; Mickey Mouse - Expedition Leader -0.07
+amethyst-ruby-glasgow 18890 CV log loss: opp only 0.6542, pooled hand 0.6318, hand+matchup 0.6293
+== amethyst-ruby-glasgow: 18890 hands, win 0.420; generic play +0.68, ink<=3 +0.04, ink4 +0.02, ink7 -0.17, has1 +0.22, has2 +0.24, has3 +0.48, has4 -0.12, n5+ -0.00, play*has1 -0.04, play*has2 -0.05
+   best: Pepita - Watchful Alebrije +0.41; Liquidator - Iced Over +0.21; Hades - Looking for a Deal +0.10; Wasabi - Called into Battle +0.09; Luisa Madrigal - Pushing Through +0.07
+   worst: Be King Undisputed -0.24; Mulan - Martial Arts Master -0.29; Merlin's Shop and Smithy - Magical Market -0.29; Cheshire Cat - Inexplicable -0.32; Peter Pan's Shadow - Elusive Prankster -0.38
+amethyst-steel-ccq 18891 CV log loss: opp only 0.6572, pooled hand 0.6445, hand+matchup 0.6426
+== amethyst-steel-ccq: 18891 hands, win 0.415; generic play +0.72, ink<=3 -0.16, ink4 +0.05, ink7 -0.07, has1 +0.33, has2 -0.02, has3 +0.23, has4 +0.15, n5+ +0.17, play*has1 -0.28, play*has2 +0.04
+   best: Pepita - Watchful Alebrije +0.39; Luisa Madrigal - Pushing Through +0.28; Jafar - Royal Vizier +0.22; Rafiki - Mystical Fighter +0.13; Hades - Looking for a Deal +0.13
+   worst: Peter Pan's Shadow - Elusive Prankster -0.07; Mrs. Incredible - Super Stretchy -0.11; Demona - Scourge of the Wyvern Clan -0.15; Benja - Guardian of the Dragon Gem -0.18; Can't Hold It Back Anymore -0.35
+circle-of-life-worlds 18891 CV log loss: opp only 0.5935, pooled hand 0.5864, hand+matchup 0.5847
+== circle-of-life-worlds: 18891 hands, win 0.343; generic play +0.58, ink<=3 -0.34, ink4 -0.05, ink7 +0.10, has1 +0.00, has2 +0.17, has3 +0.15, has4 -0.07, n5+ +0.08, play*has1 +0.00, play*has2 -0.11
+   best: Chernabog - Unnatural Force +0.34; Don Karnage - Debonair Pirate +0.22; Akood et Emuti +0.22; Tod - Clever Fox +0.22; Aladdin - Doing His Part +0.14
+   worst: Malicious, Mean, and Scary -0.06; Prince Phillip - Vanquisher of Foes -0.09; Max Goof - Chart Topper -0.11; Ariel - Ethereal Voice -0.11; Circle of Life -0.33
+detectives-worlds 18891 CV log loss: opp only 0.6013, pooled hand 0.5874, hand+matchup 0.5833
+== detectives-worlds: 18891 hands, win 0.469; generic play +0.68, ink<=3 -0.18, ink4 -0.09, ink7 +0.13, has1 +0.22, has2 +0.16, has3 -0.03, has4 -0.01, n5+ -0.08, play*has1 +0.06, play*has2 +0.01
+   best: Pluto - Friendly Pooch +0.49; Priscilla - Efficient Clerk +0.36; Judy Hopps - Day Camp Instructor +0.34; Judy Hopps - Helpful Officer +0.29; Higgins - Undercover Officer +0.27
+   worst: Dale - Ready for His Shot +0.03; Nick Wilde - Toy Drive Officer +0.02; Judy Hopps - Always Vigilant +0.02; Besties, Assemble! +0.00; Mickey Mouse - Expedition Leader -0.17
+emerald-amethyst-red 18891 CV log loss: opp only 0.5428, pooled hand 0.5325, hand+matchup 0.5298
+== emerald-amethyst-red: 18891 hands, win 0.291; generic play +0.44, ink<=3 -0.54, ink4 -0.08, ink7 -0.06, has1 +0.38, has2 +0.12, has3 -0.11, has4 +0.00, n5+ -0.07, play*has1 -0.13, play*has2 +0.04
+   best: Hades - Looking for a Deal +0.30; Tod - Clever Fox +0.30; Aladdin - Doing His Part +0.25; Junior Woodchuck Guidebook +0.17; Luisa Madrigal - Confident Climber +0.13
+   worst: Piercing Attack -0.07; Everyone Knows Juanita -0.07; Malicious, Mean, and Scary -0.11; Retro Evolution Device -0.14; Buzz Lightyear - Jungle Ranger -0.23
+emerald-steel-mexico 18882 CV log loss: opp only 0.6044, pooled hand 0.5883, hand+matchup 0.5829
+== emerald-steel-mexico: 18882 hands, win 0.572; generic play +0.43, ink<=3 -0.06, ink4 +0.05, ink7 +0.08, has1 +0.11, has2 +0.03, has3 +0.11, has4 +0.11, n5+ -0.04, play*has1 +0.60, play*has2 +0.10
+   best: Woolter & Jesse - Bellwether's Henchmen +0.52; Flash - Efficient Clerk +0.38; Tod - All Alone +0.38; White Rabbit - Late Again +0.29; Vixey - Forest Friend +0.16
+   worst: Angel - Experiment 624 +0.00; Toulouse - Rough and Tumble -0.06; Gaetan Moliere - Clever Burrower -0.08; Angela - Night Warrior -0.08; Bobby Zimuruski - Spray Cheese Kid -0.15
+princess-aggro-worlds 18891 CV log loss: opp only 0.6092, pooled hand 0.6003, hand+matchup 0.5966
+== princess-aggro-worlds: 18891 hands, win 0.575; generic play +0.96, ink<=3 +0.02, ink4 -0.01, ink7 -0.01, has1 +0.33, has2 -0.02, has3 +0.09, has4 +0.19, n5+ -0.02, play*has1 +0.33, play*has2 +0.01
+   best: Dale - Ready for His Shot +0.37; Grandmother Willow - Ancient Advisor +0.30; Mike Wazowski - Heroic Climber +0.28; Thomas - Wide-Eyed Recruit +0.22; Pocahontas - Guiding the Tribe +0.21
+   worst: Pocahontas - Peacekeeper +0.04; Mickey Mouse - Amber Champion +0.03; Nani - Stage Manager +0.03; Aladdin - Doing His Part +0.02; Mickey Mouse - Expedition Leader -0.23
+wrote /tmp/md/model-p100.json

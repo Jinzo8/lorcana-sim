@@ -56,6 +56,14 @@ def short_hash(s):
     return hashlib.sha1(s.encode("utf-8")).hexdigest()[:8] if s else None
 
 
+def sim_unknown(states):
+    """Card ids the overlay sent definitions for (it didn't know them) that the sim doesn't know either."""
+    from advisor.state import STANDINS
+    from lorcana.cards import CARDS
+    ids = {c for s in states for c in (s.get("cards") or {})}
+    return sorted(c for c in ids if canon(c) not in CARDS or STANDINS.get(canon(c)) in ("unknown", "vanilla"))
+
+
 def canon(cid):
     """One id per card: reprints and alternate printings map to the printing the sim implements."""
     from advisor.state import canonical
@@ -206,6 +214,10 @@ def action_from_duels(a):
     elif a.get("cardId") or a.get("cardInstanceId"):
         add(a.get("cardId"), a.get("cardInstanceId"), a.get("cardName"))
     out = {"kind": kind, "seat": seat, "cards": cards, "refs": refs, "names": names, "source": "duels"}
+    if isinstance(a.get("singers"), list) and a["singers"]:
+        # a song sung instead of paid for: the characters that exerted to sing it (instance ids and names only)
+        out["singers"] = [x.get("instanceId") for x in a["singers"] if isinstance(x, dict)]
+        out["singer_names"] = [x.get("cardName") for x in a["singers"] if isinstance(x, dict)]
     extra = {k: a[k] for k in ("loreGained", "damageToDefender", "damageToAttacker", "defenderBanished",
                                  "attackerBanished", "abilityName", "cardType", "source") if k in a}
     if extra:
@@ -286,7 +298,9 @@ _POLICY = None
 
 def _policies(seed):
     from lorcana.ai import GreedyPolicy
-    return [GreedyPolicy(seed), GreedyPolicy(seed + 1)]
+    # LORCANA_REPLAY_FEAT=search_targets,may_rollout checks a policy feature against the human moves
+    feat = tuple(x for x in os.environ.get("LORCANA_REPLAY_FEAT", "").split(",") if x)
+    return [GreedyPolicy(seed, feat=feat), GreedyPolicy(seed + 1, feat=feat)]
 
 
 HIDDEN = "?"
@@ -562,6 +576,9 @@ class _Scripted:
         n = len(self.log)
         self.log.append((kind, options))
         pick = self.script.get(n)
+        if isinstance(pick, bool) and isinstance(options, (list, tuple)) and pick in options \
+                and all(isinstance(o, bool) for o in options):
+            return pick      # a yes/no asked with [True, False] options (choices hoisted out of card code)
         if isinstance(options, (list, tuple)) and options:
             if isinstance(pick, int) and not isinstance(pick, bool) and pick < len(options):
                 return options[pick]
@@ -626,6 +643,23 @@ def is_decoy_game(g):
     return any(r.get("type") == "decoy" or DECOY_RE.search(json.dumps(r)) for r in g["records"])
 
 
+def add_live_discounts(snaps):
+    """Pending "pay N less for the next character" discounts, which a logged state lacks: follow them from the
+    raw duels.ink snapshots' lastAction (advisor.duels.LiveDiscounts) and put them on the states' players."""
+    from advisor.duels import LiveDiscounts
+    t = LiveDiscounts()
+    for r in snaps:
+        raw = r.get("duels")
+        if not isinstance(raw, dict) or not raw.get("currentPlayer"):
+            continue
+        out = t.update(dict(raw))
+        st = r["state"]
+        if out and len(st.get("players") or []) == 2:
+            st = r["state"] = dict(st, players=[dict(p) for p in st["players"]])
+            for pid, d in out.items():
+                st["players"][int(pid) - 1]["discounts"] = list(d)
+
+
 def build_live_game(gid, g, sim=True):
     sources = {s for s in g["sources"] if s}
     snaps, results, pending_flags, info = [], [], 0, None
@@ -646,6 +680,7 @@ def build_live_game(gid, g, sim=True):
             info = r
     if not snaps:
         return None, []
+    add_live_discounts(snaps)
     states = [s["state"] for s in snaps]
     me = next((s.get("me") for s in states if s.get("me") in (0, 1)), 0)
     pov = "spectate" if g["kind"] == "spectate" else ("self" if g["kind"] == "game" else "unknown")
@@ -711,7 +746,7 @@ def build_live_game(gid, g, sim=True):
     if first is None:
         t1 = next((s for s in states if s.get("turn") == 1 and s.get("active") in (0, 1)), None)
         first = t1["active"] if t1 else None
-    unknown = sorted({c for s in states for c in (s.get("cards") or {})})
+    unknown = sim_unknown(states)
     complete = bool(first_turn is not None and first_turn <= 2 and winner is not None)
     for d in decisions:
         if winner is not None and d["seat"] in (0, 1):
@@ -850,7 +885,7 @@ def build_replay_game(path, sim=True, capture=False):
         "first": (rep["baseSnapshot"].get("firstPlayer") or 1) - 1 if rep.get("baseSnapshot") else None,
         "winner": winner, "end_reason": (rep.get("victoryReason") or "").lower() or None,
         "turns": [1, rep.get("turnCount")], "snapshots": len(states),
-        "unknown_cards": sorted({c for s in states for c in (s.get("cards") or {})}),
+        "unknown_cards": sim_unknown(states),
         "quality": {"complete": winner is not None, "from_start": True, "has_result": winner is not None,
                     "result_conflict": False, "exact_moves": True, "decisions": len(decisions),
                     "sim": dict(Counter(d["sim_check"] for d in decisions))},

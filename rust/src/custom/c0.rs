@@ -13,9 +13,18 @@ fn no_none() -> AskInfo<'static> {
     AskInfo { allow_none: Some(false), ..Default::default() }
 }
 
-fn sleight_of_hand(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn sleight_of_hand(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let ink = g.pl(p).inkwell.len() as i32;
-    let bottom: Vec<Uid> = g.pl(p).hand.iter().copied().filter(|&u| g.c(u).d.cost > ink + 3).collect();
+    let rule: Vec<Uid> = g.pl(p).hand.iter().copied().filter(|&u| g.c(u).d.cost > ink + 3).collect();
+    // "any number of cards": one card at a time, until the player stops (the fixed rule's picks are the defaults)
+    let mut bottom: Vec<Uid> = vec![];
+    loop {
+        let opts: Vec<Uid> = g.pl(p).hand.iter().copied().filter(|u| !bottom.contains(u)).collect();
+        let nxt = rule.iter().copied().find(|u| !bottom.contains(u));
+        let info = AskInfo { uid: Some(s), ..Default::default() };
+        let Some(x) = decide(g, p, "bottom_from_hand", &opts, nxt, true, info) else { break };
+        bottom.push(x);
+    }
     if bottom.is_empty() {
         return Ok(());
     }
@@ -23,13 +32,18 @@ fn sleight_of_hand(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         remove_val(&mut g.plm(p).hand, u);
         g.cm(u).zone = Zone::Deck;
         g.plm(p).deck.push(u);
+        g.plm(p).bottomed(u, false);
     }
     g.draw(p, bottom.len() + 1)
 }
 
-fn winter_stockpile(g: &mut Game, _s: Uid, p: u8, c: &mut Ctx) -> Res {
+fn winter_stockpile(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
     for u in c.prev.clone() {
-        if g.c(u).zone == Zone::Discard && g.c(u).owner == p {
+        // "you may put that card into your inkwell": the fixed rule always does
+        if g.c(u).zone == Zone::Discard
+            && g.c(u).owner == p
+            && decide_yes(g, p, "may_ink_card", true, AskInfo { uid: Some(s), ..Default::default() })
+        {
             g.move_to(u, Zone::Inkwell)?;
             g.cm(u).exerted = true;
         }
@@ -39,13 +53,13 @@ fn winter_stockpile(g: &mut Game, _s: Uid, p: u8, c: &mut Ctx) -> Res {
 
 fn hades_deal(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let o = Game::opp(p);
-    let opts = ab::choosable(g, p, g.chars(o));
+    let opts = ab::choosable(g, p, g.chars(o).into_vec());
     if opts.is_empty() {
         return Ok(());
     }
     let Some(t) = g.ask_card(p, "debuff", &opts, true) else { return Ok(()) };
     let dflt = char_val(g, t) > 2.0 * 1.2;
-    if g.decide(o, "hades_tuck", dflt, Some(t)) {
+    if decide_yes(g, o, "hades_tuck", dflt, AskInfo { uid: Some(t), ..Default::default() }) {
         gn::leave_play(g, t, Zone::Deck, true)?;
         g.move_to(t, Zone::Deck)?;
         g.put_bottom(o, &[t]);
@@ -144,7 +158,7 @@ fn its_a_machine(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         return Ok(());
     }
     let o = Game::opp(p);
-    let mut opts = ab::choosable(g, p, g.chars(o));
+    let mut opts = ab::choosable(g, p, g.chars(o).into_vec());
     sort_by_f(&mut opts, |u| -char_val(g, u));
     let mut budget = 10;
     let mut chosen = vec![];

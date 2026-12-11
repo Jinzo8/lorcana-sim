@@ -66,10 +66,10 @@ const GARGOYLE_ENABLERS: &[&str] = &["Demona - Imperious Spellcaster", "Goliath 
     "Demona - Scourge of the Wyvern Clan", "Shere Khan - Khan Industries CEO"];
 
 /// ai._act_name: full name of the card an action uses (played, sung, shifted, activated, questing, challenging)
-fn act_name(g: &Game, a: &Action) -> Option<String> {
+fn act_name(g: &Game, a: &Action) -> Option<&'static str> {
     match a {
         Action::Play(u) | Action::Sing(u, _) | Action::Shift(u, ..) | Action::Ability(u, ..) | Action::GenAbility(u, _)
-        | Action::Quest(u) | Action::Challenge(u, _) => Some(d(g, *u).full_name()),
+        | Action::Quest(u) | Action::Challenge(u, _) => Some(d(g, *u).full()),
         _ => None,
     }
 }
@@ -87,8 +87,8 @@ enum PayTest {
     ChallengeOrQuest,
 }
 
-fn in_set(set: &[&str], name: &Option<String>) -> bool {
-    name.as_deref().is_some_and(|n| set.contains(&n))
+fn in_set(set: &[&str], name: &Option<&'static str>) -> bool {
+    name.is_some_and(|n| set.contains(&n))
 }
 
 impl PayTest {
@@ -121,16 +121,16 @@ fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
     let pl = g.pl(p);
     let u = nets::act_card(a).unwrap();
     let dd = d(g, u);
-    let hand: Vec<String> = pl.hand.iter().filter(|&&x| x != u).map(|&x| d(g, x).full_name()).collect();
-    let board: Vec<String> = pl.play.iter().map(|&x| d(g, x).full_name()).collect();
-    let any = |v: &[String], set: &[&str]| v.iter().any(|n| set.contains(&n.as_str()));
+    let hand: Vec<&'static str> = pl.hand.iter().filter(|&&x| x != u).map(|&x| d(g, x).full()).collect();
+    let board: Vec<&'static str> = pl.play.iter().map(|&x| d(g, x).full()).collect();
+    let any = |v: &[&'static str], set: &[&str]| v.iter().any(|n| set.contains(n));
     let is_play = matches!(a, Action::Play(_) | Action::Shift(..));
-    let n = name.as_str();
+    let n = name;
     let mut tests = vec![];
     if is_play && dd.is_char() && !AFTER_CHAR.contains(&n) && pl.chars_played == 0 && any(&hand, AFTER_CHAR) {
         tests.push(PayTest::Is(AFTER_CHAR));
     }
-    if is_play && dd.is_char() && hand.iter().any(|x| x == RAGING_FIRE) {
+    if is_play && dd.is_char() && hand.iter().any(|&x| x == RAGING_FIRE) {
         tests.push(PayTest::IsOne(RAGING_FIRE));
     }
     if (is_play && PINGERS.contains(&n)) || (matches!(a, Action::Sing(..)) && PINGERS.contains(&n)) {
@@ -139,7 +139,7 @@ fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
     if matches!(a, Action::Challenge(..)) && any(&hand, FINISHERS) {
         tests.push(PayTest::Is(FINISHERS));
     }
-    if is_play && n == "Don Karnage - Khan's Courier" && hand.iter().any(|x| x == "Don Karnage - Debonair Pirate") {
+    if is_play && n == "Don Karnage - Khan's Courier" && hand.iter().any(|&x| x == "Don Karnage - Debonair Pirate") {
         tests.push(PayTest::KarnageShift);
     }
     if REDUCERS.contains(&n) && (matches!(a, Action::Ability(..) | Action::GenAbility(..) | Action::Quest(_)) || is_play) {
@@ -153,7 +153,7 @@ fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
             tests.push(PayTest::SongSinger);
         }
     }
-    if is_play && n == "Max Goof - Karaoke Star" && board.iter().any(|x| x == "Max Goof - Chart Topper") {
+    if is_play && n == "Max Goof - Karaoke Star" && board.iter().any(|&x| x == "Max Goof - Chart Topper") {
         tests.push(PayTest::ChartTopper);
     }
     if DROP_MAKERS.contains(&n) && is_play && any(&hand, DROP_PAYOFF) {
@@ -214,6 +214,148 @@ fn combo_keep_bonus(g: &Game, p: u8, u: Uid, hand: &[Uid]) -> f64 {
     }
     let dup = hand.iter().filter(|&&x| d(g, x).id == dd.id).count() as i32;
     base * if dup <= 1 { 1.0 } else { 1.0 / (2 * dup - 1) as f64 }
+}
+
+// ---------------------------------------------------------------- song engine keep (opt-in, Rust only)
+thread_local! {
+    static SONG_KEEP_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Weight of the song-engine keep bonus in the ink choice on this thread (BotConfig.song_keep; 0 = off).
+pub fn song_keep_w() -> f64 {
+    SONG_KEEP_W.with(|c| c.get())
+}
+
+pub fn set_song_keep_w(w: f64) {
+    SONG_KEEP_W.with(|c| c.set(w));
+}
+
+fn mentions_song(dd: &CardDef) -> bool {
+    !dd.song && dd.text.to_ascii_lowercase().contains("song")
+}
+
+/// Song-engine keep bonus (0 or 1) for card u of player p. Spectated human control decks (results/control-human)
+/// keep their cheap songs and the cards that find, return or reward songs (Max Goof - Rebellious Teen inked 17% by
+/// humans vs 76% by the bot). Applies only when p's own cards hold 6+ songs costing 4 or less and 4+ other cards
+/// whose text mentions songs; read from card text, so no card names.
+pub fn song_keep(g: &Game, p: u8, u: Uid) -> f64 {
+    let dd = d(g, u);
+    let cheap_song = |x: &CardDef| x.song && x.cost <= 4;
+    if !cheap_song(dd) && !mentions_song(dd) {
+        return 0.0;
+    }
+    let pl = g.pl(p);
+    let all = pl.deck.iter().chain(&pl.hand).chain(&pl.play).chain(&pl.inkwell).chain(&pl.discard);
+    let (mut songs, mut payoffs) = (0, 0);
+    for &x in all {
+        let xd = d(g, x);
+        if cheap_song(xd) {
+            songs += 1;
+        } else if mentions_song(xd) {
+            payoffs += 1;
+        }
+    }
+    if songs >= 6 && payoffs >= 4 { 1.0 } else { 0.0 }
+}
+
+// ---------------------------------------------------------------- draw keep (opt-in, Rust only)
+thread_local! {
+    static DRAW_KEEP_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Weight of the draw keep bonus in the ink choice on this thread (BotConfig.draw_keep; 0 = off).
+pub fn draw_keep_w() -> f64 {
+    DRAW_KEEP_W.with(|c| c.get())
+}
+
+pub fn set_draw_keep_w(w: f64) {
+    DRAW_KEEP_W.with(|c| c.set(w));
+}
+
+/// Draw keep bonus (0 or 1): an action or song whose text draws cards or puts a card into your hand. In Hayden's own
+/// replays (full hands, results/spectate-2026-12-10/draw.md) the bot inked Strike a Good Match 2.2x as often as the
+/// human and Ohana Means Family 3x, and cast them far less. Read from card text, so no card names.
+pub fn draw_keep(g: &Game, u: Uid) -> f64 {
+    let dd = d(g, u);
+    if !dd.is(CardType::Action) {
+        return 0.0;
+    }
+    let t = dd.text.to_ascii_lowercase();
+    if t.contains("draw") || t.contains("into your hand") {
+        1.0
+    } else {
+        0.0
+    }
+}
+
+/// Draw play bonus (BotConfig.draw_play): 1 for an action or song that draws or puts a card into your hand, 0.5 for
+/// a character or item that does it when played (Hayden, 2026-12-11: value draw cards higher on every deck).
+pub fn draw_play(g: &Game, u: Uid) -> f64 {
+    if draw_keep(g, u) > 0.0 {
+        return 1.0;
+    }
+    let t = d(g, u).text.to_ascii_lowercase();
+    if t.contains("when you play this") && (t.contains("draw") || t.contains("into your hand")) {
+        0.5
+    } else {
+        0.0
+    }
+}
+
+// ---------------------------------------------------------------- recursion keep (opt-in, Rust only)
+thread_local! {
+    static RECUR_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Weight of the recursion keep value in the ink choice on this thread (BotConfig.recur; 0 = off).
+pub fn recur_w() -> f64 {
+    RECUR_W.with(|c| c.get())
+}
+
+pub fn set_recur_w(w: f64) {
+    RECUR_W.with(|c| c.set(w));
+}
+
+/// What a "return a ... card from your discard to your hand" ability can bring back, read from the card text:
+/// Some((kind, max cost)) with kind "song", "character", "action", "item" or "" (any card). None if it has none.
+fn recur_target(dd: &CardDef) -> Option<(&'static str, i32)> {
+    let t = dd.text.to_ascii_lowercase();
+    let i = t.find("from your discard to your hand")?;
+    let head = &t[..i];
+    let start = head.rfind("return").unwrap_or(0);
+    let clause = &head[start..];
+    let kind = ["song", "character", "action", "item"].into_iter().find(|k| clause.contains(&format!("{k} card"))).unwrap_or("");
+    let max_cost = clause
+        .find("cost ")
+        .and_then(|j| clause[j + 5..].split_whitespace().next())
+        .and_then(|n| n.parse::<i32>().ok())
+        .filter(|_| clause.contains("or less"))
+        .unwrap_or(99);
+    Some((kind, max_cost))
+}
+
+fn recur_fits(x: &CardDef, kind: &str, max_cost: i32) -> bool {
+    let k = match kind {
+        "song" => x.song,
+        "character" => x.is_char(),
+        "action" => x.is(CardType::Action),
+        "item" => x.is(CardType::Item),
+        _ => true,
+    };
+    k && x.cost <= max_cost
+}
+
+/// Recursion keep value of card u for player p: the keep value (ink_card_value + combo bonus) of the best card its
+/// "return ... from your discard to your hand" ability could bring back now, or half of the best one still in the
+/// deck when nothing fits in the discard yet. Humans keep Max Goof - Rebellious Teen (it returns Malicious) and ink
+/// it 17% of the time; the bot inked it 76% (results/control-human). 0 for cards without such an ability.
+pub fn recur_keep(g: &Game, p: u8, u: Uid, hand: &[Uid]) -> f64 {
+    let Some((kind, max_cost)) = recur_target(d(g, u)) else { return 0.0 };
+    let pl = g.pl(p);
+    let val = |x: Uid| ink_card_value(d(g, x)) + combo_keep_bonus(g, p, x, hand);
+    let best = |zone: &[Uid]| zone.iter().copied().filter(|&x| x != u && recur_fits(d(g, x), kind, max_cost)).map(val).fold(0.0, f64::max);
+    let now = best(&pl.discard);
+    if now > 0.0 { now } else { 0.5 * best(&pl.deck) }
 }
 
 /// GreedyPolicy.keep_values(g, p, hand, ink_now, v2): how much we want to keep each card (lowest = ink / discard).
@@ -281,7 +423,22 @@ impl KeepValues<'_> {
     pub fn get(&self, u: Uid) -> f64 {
         let dd = d(self.g, u);
         let copies = self.hand.iter().filter(|&&h| d(self.g, h).id == dd.id).count() as i32;
-        self.base(u) - eval::HUMAN_INK * nets::ink_score(dd.id, dd.cost, copies, self.ink_now)
+        let w = song_keep_w();
+        let mut sk = if w != 0.0 && self.v2 { w * song_keep(self.g, self.p, u) } else { 0.0 };
+        let dw = draw_keep_w();
+        if dw != 0.0 {
+            sk += dw * draw_keep(self.g, u);
+        }
+        let rw = recur_w();
+        if rw != 0.0 {
+            sk += rw * recur_keep(self.g, self.p, u, &self.hand);
+        }
+        // hand-aware human ink model (bot/handink.rs, opt-in BotConfig.hand_ink) in place of the card-only one
+        let (hw, hb) = super::handink::cfg();
+        if hw != 0.0 && self.v2 {
+            return hb * self.base(u) - hw * super::handink::score(self.g, u, &self.hand, self.ink_now) + sk;
+        }
+        self.base(u) - eval::HUMAN_INK * nets::ink_score(dd.id, dd.cost, copies, self.ink_now) + sk
     }
 }
 
@@ -309,6 +466,7 @@ pub enum Pick {
     Card(Uid),
     Bool(bool),
     Int(i32),
+    Str(&'static str),
 }
 
 fn to_index(options: &[Choice], pick: Pick) -> Option<usize> {
@@ -317,6 +475,7 @@ fn to_index(options: &[Choice], pick: Pick) -> Option<usize> {
         Pick::Card(u) => Choice::Card(u),
         Pick::Bool(b) => Choice::Bool(b),
         Pick::Int(i) => Choice::Int(i),
+        Pick::Str(x) => Choice::Str(x),
     };
     options.iter().position(|o| *o == c)
 }
@@ -329,6 +488,9 @@ fn card_pick(u: Option<Uid>) -> Pick {
 pub struct SimPolicy(pub Greedy);
 
 impl Policy for SimPolicy {
+    fn typed_decisions(&self) -> bool {
+        true
+    }
     fn mulligan(&mut self, _g: &Game, _p: u8, _hand: &[Uid]) -> Vec<Uid> {
         vec![]
     }
@@ -459,6 +621,9 @@ impl Greedy {
 
     /// GreedyPolicy._choose
     pub fn choose_pick(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Pick {
+        if let Some(dflt) = info.default {
+            return self.hoisted(g, p, kind, info, dflt);
+        }
         let o = Game::opp(p);
         let may = info.may;
         let opts = Self::cards(options);
@@ -487,9 +652,19 @@ impl Greedy {
                     let kills: Vec<Uid> = theirs
                         .iter()
                         .copied()
-                        .filter(|&u| amt - ab::resist(g, u) >= ab::willpower(g, u) - g.c(u).damage)
+                        .filter(|&u| !ab::shielded(g, u) && amt - ab::resist(g, u) >= ab::willpower(g, u) - g.c(u).damage)
                         .collect();
-                    let pool = if kills.is_empty() { theirs } else { kills };
+                    // no kill: at least hit something the damage lands on (Resist can soak all of it, and
+                    // Lilo - Bundled Up ignores the first damage each opposing turn)
+                    let hurt: Vec<Uid> =
+                        theirs.iter().copied().filter(|&u| !ab::shielded(g, u) && amt > ab::resist(g, u)).collect();
+                    let pool = if !kills.is_empty() {
+                        kills
+                    } else if !hurt.is_empty() {
+                        hurt
+                    } else {
+                        theirs
+                    };
                     return card_pick(kit::max_by(&pool, cv));
                 }
                 return card_pick(kit::max_by(&opts, |u| ab::willpower(g, u) - g.c(u).damage));
@@ -590,15 +765,20 @@ impl Greedy {
             "bounce" => {
                 let theirs: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == o).collect();
                 if theirs.is_empty() {
-                    return Pick::None;
+                    // forced with only our own characters left: give up the least valuable one
+                    return if may { Pick::None } else { card_pick(kit::min_by(&opts, cv)) };
                 }
                 let best =
                     kit::max_by(&theirs, |u| cv(u) + 0.3 * d(g, u).cost as f64 + 0.5 * g.c(u).under.len() as f64).unwrap();
-                return if cv(best) + 0.3 * d(g, best).cost as f64 >= 3.0 { Pick::Card(best) } else { Pick::None };
+                return if !may || cv(best) + 0.3 * d(g, best).cost as f64 >= 3.0 { Pick::Card(best) } else { Pick::None };
             }
             "bounce_own" => {
                 let doomed = doomed_this_turn(g, p, &opts);
-                return card_pick(kit::max_by(&doomed, |u| cv(u) + 0.3 * d(g, u).cost as f64));
+                if !doomed.is_empty() {
+                    return card_pick(kit::max_by(&doomed, |u| cv(u) + 0.3 * d(g, u).cost as f64));
+                }
+                // forced: the cheapest character to replay
+                return if may { Pick::None } else { card_pick(kit::min_by(&opts, |u| (d(g, u).cost, cv(u)))) };
             }
             "shuffle_away" => {
                 let back: Vec<Uid> = g.pl(o).discard.iter().copied().filter(|&u| d(g, u).is_char()).collect();
@@ -703,9 +883,7 @@ impl Greedy {
             "buff" => {
                 let mine: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == p).collect();
                 if !mine.is_empty() {
-                    let ready: Vec<Uid> = mine.iter().copied().filter(|&u| !g.c(u).exerted).collect();
-                    let pool = if ready.is_empty() { mine } else { ready };
-                    return card_pick(kit::max_by(&pool, val));
+                    return card_pick(buff_target(g, p, &mine, info, val));
                 }
                 if may {
                     Pick::None
@@ -737,8 +915,36 @@ impl Greedy {
                 let kv = keep_values(g, p, &hand, g.pl(p).inkwell.len() as i32, false);
                 card_pick(kit::min_by(&opts, |u| kv.get(u)))
             }
-            _ => from_choice(options[0]),
+            _ => choose_by_polarity(g, p, kind, options, info, val),
         }
+    }
+
+    /// GreedyPolicy._hoisted: choices that hand-written cards used to make by a fixed rule (roadmap step 2). The
+    /// rule's answer is the default; kinds with a better answer than the rule get it here.
+    fn hoisted(&mut self, g: &Game, p: u8, kind: &'static str, info: &AskInfo, dflt: Option<Choice>) -> Pick {
+        if crate::decision::effect(kind, info) == Some("exert_inkwell") {
+            // Sulley - Protective Monster: exerting the inkwell gives him Rush (RILED UP). Worth it when the ink
+            // left can't play anything in hand and Rush lets him banish a character now and survive the challenge.
+            let Some(u) = info.src.or(info.uid) else { return Pick::Bool(false) };
+            let ink = g.ink_available(p);
+            if g.pl(p).hand.iter().any(|&x| d(g, x).cost <= ink) {
+                return Pick::Bool(false);
+            }
+            let att = ab::strength(g, u, true);
+            let left = ab::willpower(g, u) - g.c(u).damage;
+            for t in g.chars(Game::opp(p)) {
+                if !g.c(t).exerted {
+                    continue;
+                }
+                if att - ab::resist(g, t) >= ab::willpower(g, t) - g.c(t).damage
+                    && ab::strength(g, t, false) - ab::resist(g, u) < left
+                {
+                    return Pick::Bool(true);
+                }
+            }
+            return Pick::Bool(false);
+        }
+        dflt.map(from_choice).unwrap_or(Pick::None)
     }
 
     /// GreedyPolicy._may_choice: try the optional effect (and its cost) on a copy; take it if the position is better.
@@ -872,11 +1078,86 @@ impl Greedy {
     }
 }
 
+/// GreedyPolicy._buff_target: who gets a helpful "mods" effect, by what the effect changes: +lore on a character
+/// that can still quest this turn, +strength / Challenger on one that can still challenge, +willpower / Resist /
+/// Ward on the one the opponent would banish. Anything else: the most valuable ready character, as before.
+fn buff_target(g: &Game, p: u8, mine: &[Uid], info: &AskInfo, val: impl Fn(Uid) -> f64) -> Option<Uid> {
+    let rd: Vec<Uid> = mine.iter().copied().filter(|&u| !g.c(u).exerted).collect();
+    let ready: &[Uid] = if rd.is_empty() { mine } else { &rd };
+    let changes = match (info.effect, info.changes) {
+        (Some("mods"), Some(c)) => c,
+        _ => return kit::max_by(ready, &val),
+    };
+    let mut keys: Vec<String> = vec![];
+    for ch in changes.list() {
+        keys.push(if ch.at(0).is_str("mod") { ch.at(1).str().to_string() } else { format!("kw:{}", ch.at(1).str()) });
+    }
+    let has = |k: &str| keys.iter().any(|x| x == k);
+    let our_turn = g.active == p;
+    if has("lore") && our_turn {
+        let questers: Vec<Uid> =
+            ready.iter().copied().filter(|&u| !g.c(u).exerted && g.is_dry(u) && ab::can_quest(g, u)).collect();
+        if !questers.is_empty() {
+            return kit::max_by(&questers, |u| (ab::lore_value(g, u), val(u)));
+        }
+    }
+    if (has("str") || has("kw:challenger")) && our_turn {
+        let att: Vec<Uid> = ready
+            .iter()
+            .copied()
+            .filter(|&u| !g.c(u).exerted && g.can_challenge_now(u) && !d(g, u).cant_challenge && ab::can_challenge(g, u))
+            .collect();
+        if !att.is_empty() {
+            return kit::max_by(&att, &val);
+        }
+    }
+    if has("wp") || has("kw:resist") || has("kw:ward") || has("kw:bodyguard") {
+        let danger: Vec<Uid> = mine.iter().copied().filter(|&u| eval::threatened(g, u)).collect();
+        if !danger.is_empty() {
+            return kit::max_by(&danger, &val);
+        }
+    }
+    kit::max_by(ready, &val)
+}
+
+/// GreedyPolicy._choose_by_polarity: a choice no handler knows, answered from the typed decision instead of taking
+/// options[0]. Harmful effects go to the opponent's most valuable card (else our least valuable), helpful ones to
+/// our most valuable card (else the opponent's least valuable).
+fn choose_by_polarity(g: &Game, p: u8, kind: &str, options: &[Choice], info: &AskInfo, val: impl Fn(Uid) -> f64) -> Pick {
+    let optional = crate::decision::optional(info);
+    let all_cards = options.iter().all(|c| matches!(c, Choice::Card(_)));
+    if options.is_empty() || !all_cards {
+        return if optional || options.is_empty() { Pick::None } else { from_choice(options[0]) };
+    }
+    let opts: Vec<Uid> = options.iter().filter_map(|c| if let Choice::Card(u) = c { Some(*u) } else { None }).collect();
+    let theirs: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner != p).collect();
+    let mine: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == p).collect();
+    let pol = crate::decision::polarity(kind, info);
+    if pol < 0 {
+        if !theirs.is_empty() {
+            return card_pick(kit::max_by(&theirs, &val));
+        }
+        return if optional { Pick::None } else { card_pick(kit::min_by(&mine, &val)) };
+    }
+    if pol > 0 {
+        if !mine.is_empty() {
+            return card_pick(kit::max_by(&mine, &val));
+        }
+        return if optional { Pick::None } else { card_pick(kit::min_by(&theirs, &val)) };
+    }
+    if optional {
+        Pick::None
+    } else {
+        from_choice(options[0])
+    }
+}
+
 fn from_choice(c: Choice) -> Pick {
     match c {
         Choice::Card(u) => Pick::Card(u),
         Choice::Bool(b) => Pick::Bool(b),
         Choice::Int(i) => Pick::Int(i),
+        Choice::Str(x) => Pick::Str(x),
     }
 }
 

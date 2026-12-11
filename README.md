@@ -239,10 +239,51 @@ logs plus per-turn snapshots), `python analysis/deep_macro.py results/deep-bo3` 
 matches. Found that Optimus skipped on-board lethal in 23% of such turns (main now fixes this for both AIs with
 `lorcana/hardrules.py`, found independently in the logic review), plus lore-tempo, card-value and inking lessons: [results/deep-bo3/FINDINGS.md](results/deep-bo3/FINDINGS.md).
 
+## Choices inside effects (typed decisions)
+
+Every choice an ability asks (`Game.ask`) reaches the bot as a typed `Decision` in `info["decision"]`
+(`lorcana/decision.py`): its kind (target, optional, mode, order, name_card, scry, discard, distribute), its
+polarity (+1 helps the chosen card's controller, -1 hurts it), the effect being resolved (`"tuck"` vs `"banish"`,
+`"exert"` vs `"cant"`, a `("mods", changes, duration)` stat change), the source card and ability text, and how
+many options may be taken. The old string kind is still passed, so existing bots work unchanged.
+`LORCANA_STRICT_DECISIONS=1` (or `Game.strict_decisions = True`) turns an unknown kind, an unanswered forced
+choice or an answer outside the options into an error; `python tools/decision_fuzz.py --games 10000` plays
+random two-colour decks from the whole card pool in that mode.
+
+## Card scenario tests and drafting help
+
+`lorcana/scenario.py` sets up a board in a few lines and answers each choice by its typed kind:
+`Scenario(p0_hand=["9-0"], p1_play=["9-13"]).answer("name_card", "Mickey Mouse").activate("9-0")`, then check
+`.zone`, `.lore`, `.hand`, `.damage`. Cards whose text is only simple effects (draw, lore, damage, banish, exert,
+bounce) get a generated test each (`tests/test_scenarios_generated.py`). For the long tail,
+`python tools/draft_ir.py --dry-run` shows the prompt for each line the parser can't read (nearest parsed lines and
+their effects); without `--dry-run` it asks Claude (`claude-opus-5-5`, needs `pip install anthropic` and
+`ant auth login` or `ANTHROPIC_API_KEY`) for a rewrite in the parser's dialect, checks that it parses and writes it
+to a review file. Nothing is applied automatically: an accepted line needs an override and a scenario test.
+
+## Ability-aware scoring and search over effect choices (roadmap steps 7 and 8, off by default)
+
+The bots can now read what a card does from its typed effect IR (`lorcana/ir.py` tags) instead of only its printed
+stats. `W["c_abil"]` adds the value of a character's repeating abilities and keywords (draw and lore engines,
+auras, Ward, Bodyguard, Evasive, ...) to its board value; `W["tag_keep"]` keeps removal, draw and cheat cards out
+of the inkwell when `KEY_CARDS` doesn't name them. The GreedyPolicy/LookaheadPolicy feature `search_targets`
+replays the effect being resolved on a copy once per candidate target and keeps the best position;
+`may_rollout` tries "you may" effects both ways inside look-ahead copies too. `lorcana/encode.py: ir_dense` gives a
+net the summed tags of each side (it covers cards the vocabulary has never seen); it is not in `N_DENSE`, so the
+trained nets are unchanged. All of these are off by default until a head-to-head shows a gain.
+
 ## Known gaps
 
-"Bag" triggers resolve immediately. (Items, locations and moving work; every Core card is implemented,
-see `docs/card-coverage.md`.)
+Triggered abilities wait in a bag (`generic.bag_scope`, CR 6.2.3 / 1.8): the triggers one event raises are
+resolved after it, the active player's first, in the order the player chooses (Decision kind `order`; the default
+is the order the engine raised them in), and triggers raised meanwhile join the bag. The Rust port has the same bag
+(`rust/src/generic.rs: bagged`). One gap remains: hand-written cards in `abilities.py` fire their triggers outside
+the bag.
+Every Core card has each ability line parsed or hand-coded, but that is not
+the same as understood: of 997 Core cards with ability text, the parser alone reads 557, 570 run only structured
+effects a bot can inspect (the rest use opaque Python handlers), and 139 are named in a test or pass a generated
+scenario test. See
+`docs/card-coverage.md` (`python tools/card_coverage.py`; `tests/test_coverage.py` fails if a card loses a level).
 
 ## Learned mulligan (default for the look-ahead AI)
 
@@ -520,3 +561,12 @@ and details: [results/rl-policy/README.md](results/rl-policy/README.md).
 Short runs looking for errors: one fixed (the advantage baseline was per snapshot, which shrank or zeroed the signal from pool
 games), new options `--epochs` (PPO) and `--margin` (lore-difference reward), neither better; every setting plateaus
 around 57% vs MOOO after 5 iterations, so the next lever is a value net as a per-decision baseline (step 3).
+
+## Control-deck audit and turn lines (2026-12-10, opt-in)
+
+An audit of how the bots pilot each deck (`rust/src/bin/control_audit.rs`): the three control decks win 3.5 to 24.5%
+without search and 20.6% with it, payoff cards are inked instead of cast (Prince Phillip: inked 62%, cast 8%) and
+sweepers fire without their set-up (Malicious: 0.77 characters per cast). `mooo+search:lines=true` adds a planner
+for set-up-then-payoff lines (`rust/src/bot/lines.rs`, any deck, no card names) that the search plays out whole and
+whose cards it keeps out of the inkwell: control decks 26.8% vs 20.6%, +6.2 ± 4.4 over 384 paired games.
+The gap list, numbers and next steps: [results/control-audit/README.md](results/control-audit/README.md).

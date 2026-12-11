@@ -15,6 +15,7 @@ pub mod replay;
 pub mod cards;
 pub mod game;
 pub mod custom;
+pub mod decision;
 pub mod generic;
 pub mod ids;
 pub mod policy;
@@ -28,3 +29,8 @@ pub mod guess;
 
 pub use game::{Action, Game};
 pub use state::{GameOver, Res, Uid};
+
+/// mimalloc for every binary: search copies whole games thousands of times a move, and the system allocator was
+/// about a quarter of a search bot's time. (Allocation only: results are unchanged.)
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;

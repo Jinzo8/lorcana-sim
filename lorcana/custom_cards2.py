@@ -1,5 +1,5 @@
 """Hand-written abilities, Core sets 10-11. See custom_kit.py for the helpers."""
-from .custom_kit import (A, py, on, act, flag, aflag, stat, cond, NOTHING, prev, choose, choose_char, may,
+from .custom_kit import (A, decide, decide_yes, py, on, act, flag, aflag, stat, cond, NOTHING, prev, choose, choose_char, may,
                          may_pay, tmp, until, draw, lore, lose, ink_top, to_ink, reveal_top, to_hand, to_bottom,
                          shuffle_into_deck, discard_pick, discard_to_hand, discard_own, opp_reveals_discards,
                          play_free, best_free, ready, exert, cant, damage, banish, move_to, locations, items,
@@ -281,7 +281,8 @@ def _what_is_my_path(g, s, p, ctx):
     from .abilities import choosable
     opts = choosable(g, p, opts)
     if opts:
-        lore(g, p, max(g.lore_value(u) for u in opts))
+        t = decide(g, p, "lore_from", opts, max(opts, key=lambda u: g.lore_value(u)), uid=s)
+        lore(g, p, g.lore_value(t))
 
 
 # 11-45 Eeyore - In the Way
@@ -316,7 +317,9 @@ def _just_for_you(g, s, p, ctx):
 def _warm_heart(g, s, p, ctx):
     opts = [u for u in g.players[p].discard if g.cr(u).d.type == "character" and g.cr(u).d.lore]
     if opts:
-        x = max(opts, key=lambda u: g.cr(u).d.lore)
+        x = decide(g, p, "bottom_from_discard", opts, max(opts, key=lambda u: g.cr(u).d.lore), may=True, uid=s)
+        if x is None:
+            return
         lore(g, p, g.cr(x).d.lore)
         to_bottom(g, x)
 
@@ -346,7 +349,9 @@ def _snowman(g, s, p, ctx):
         return
     # the opponent's own AI picks YES! (we gain 3 lore) or NO! (they bottom their least valuable character)
     yes = [("py", lambda g2, s2, q, c: lore(g2, g2.opp(q), 3))]
-    no = [("py", lambda g2, s2, q, c: to_bottom(g2, worst) if g2.cr(worst).zone == "play" else None)]
+    # NO!: the opponent chooses which of their characters goes to the bottom (default: their least valuable)
+    no = [("py", lambda g2, s2, q, c: to_bottom(g2, decide(g2, q, "banish_own", g2.chars(q), worst, effect="tuck"))
+           if g2.cr(worst).zone == "play" else None)]
     i = g.ask(o, "choose_mode", [0, 1], may=False, modes=[yes, no], src=s)
     from .generic import run_effects
     run_effects(g, s, o, no if i == 1 else yes, dict(ctx or {}, prev=[]))
@@ -374,7 +379,9 @@ def _get_him(g, s, p, ctx):
     o = g.opp(p)
     opts = g.chars(o)
     if opts:
-        t = max(opts, key=lambda u: (g.willpower(u) - g.cr(u).damage > 1, -char_val(g, u)))
+        # the opponent chooses which of their characters takes the damage
+        t = decide(g, o, "pick_opp", opts, max(opts, key=lambda u: (g.willpower(u) - g.cr(u).damage > 1,
+                                                                   -char_val(g, u))), uid=s, effect="damage")
         damage(g, t, 1, s)
 
 
@@ -473,7 +480,7 @@ def _haunting_presence(g, s, p, ctx):
     banish(g, t)
     opts = _boost_targets(g, p)
     if opts:
-        g.put_under(max(opts, key=lambda u: g.cr(u).d.cost))
+        g.put_under(decide(g, p, "boost_target", opts, max(opts, key=lambda u: g.cr(u).d.cost), uid=s))
 
 
 # 11-133 Kristoff's Lute
@@ -519,7 +526,7 @@ def _hopping_in(g, s, p, ctx):
     opts = _boost_targets(g, p, exclude=s)
     if not opts:
         return
-    t = max(opts, key=lambda u: g.cr(u).d.cost)
+    t = decide(g, p, "boost_target", opts, max(opts, key=lambda u: g.cr(u).d.cost), uid=s)
     from .generic import _leave_play
     _leave_play(g, s)
     pl = g.players[p]
@@ -546,7 +553,9 @@ def _modern_marvel(g, s, p, ctx):
     its = [u for u in g.players[p].discard if g.cr(u).d.type == "item"]
     if len(its) < 2:
         return
-    cheap = min(its, key=lambda u: g.cr(u).d.cost)
+    cheap = decide(g, p, "bottom_from_discard", its, min(its, key=lambda u: g.cr(u).d.cost), may=True, uid=s)
+    if cheap is None:
+        return
     to_bottom(g, cheap)
     opts = [u for u in g.players[p].discard if g.cr(u).d.type == "item" and g.cr(u).d.cost <= 5]
     x = best_free(g, p, opts)

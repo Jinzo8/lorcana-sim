@@ -112,10 +112,17 @@ pub struct Game {
     pub defer: Option<Vec<(u8, BanishInfo, Deferred)>>,
     /// card def indexes with continuous effects on other cards (Python aura_ids), and with event triggers
     pub aura_ids: Vec<u16>,
+    /// every key the statics of `aura_ids` can add to (generic::static_total is 0 for any other key)
+    pub aura_keys: Vec<&'static str>,
+    /// every "aflag" name of `aura_ids` (generic::aura_flag is false for any other name)
+    pub aura_flags: Vec<&'static str>,
     pub ev_ids: Vec<u16>,
     pub reveal_colors: bool,
     /// colours of each player's deck once revealed (lorcana/matchup.py)
     pub public_colors: Option<[u8; 2]>,
+    /// triggered abilities waiting to resolve (generic::bagged), None when no bag is open
+    pub bag: Option<Vec<crate::generic::BagEntry>>,
+    pub bag_seq: i32,
 }
 
 impl Game {
@@ -175,9 +182,13 @@ impl Game {
             drop_used: 0,
             defer: None,
             aura_ids: Vec::new(),
+            aura_keys: Vec::new(),
+            aura_flags: Vec::new(),
             ev_ids: Vec::new(),
             reveal_colors: false,
             public_colors: None,
+            bag: None,
+            bag_seq: 0,
         };
         g.refresh_auras();
         g.first = match first {
@@ -194,7 +205,7 @@ impl Game {
         Game {
             rng: self.rng.clone(),
             policies: [Some(p0), Some(p1)],
-            cards: self.cards.clone(),
+            cards: crate::state::clone_cards(&self.cards),
             players: self.players.clone(),
             turn: self.turn,
             winner: self.winner,
@@ -213,9 +224,13 @@ impl Game {
             drop_used: self.drop_used,
             defer: None, // a lookahead copy taken mid-batch resolves its own banishes at once
             aura_ids: self.aura_ids.clone(),
+            aura_keys: self.aura_keys.clone(),
+            aura_flags: self.aura_flags.clone(),
             ev_ids: self.ev_ids.clone(),
             reveal_colors: self.reveal_colors,
             public_colors: self.public_colors,
+            bag: None, // ... and its own triggers (abilities still waiting in this game's bag are not copied)
+            bag_seq: self.bag_seq,
         }
     }
 
@@ -233,7 +248,25 @@ impl Game {
                 e.push(i);
             }
         }
+        let mut keys: Vec<&'static str> = Vec::new();
+        for &i in a.iter() {
+            for k in gn::static_keys(i) {
+                if !keys.contains(&k.as_str()) {
+                    keys.push(k.as_str());
+                }
+            }
+        }
+        let mut flags: Vec<&'static str> = Vec::new();
+        for &i in a.iter() {
+            for &f in gn::aflag_names(i) {
+                if !flags.contains(&f) {
+                    flags.push(f);
+                }
+            }
+        }
         self.aura_ids = a;
+        self.aura_keys = keys;
+        self.aura_flags = flags;
         self.ev_ids = e;
     }
 
@@ -282,12 +315,34 @@ impl Game {
         if options.is_empty() && info.allow_none == Some(false) {
             return None;
         }
+        if let Some(dflt) = info.default {
+            if !self.policies[p as usize].as_ref().expect("policy is busy (re-entrant ask)").typed_decisions() {
+                // a choice a hand-written card used to make by a fixed rule (roadmap step 2): bots that don't read
+                // typed decisions keep that rule's answer, so rollouts and random policies play as before
+                return dflt.and_then(|d| options.iter().position(|&o| o == d));
+            }
+        }
         let mut pol = self.policies[p as usize]
             .take()
             .expect("policy is busy (re-entrant ask)");
         let r = pol.choose(self, p, kind, options, info);
         self.policies[p as usize] = Some(pol);
         r
+    }
+
+    /// Policy::typed_decisions of player p's policy.
+    pub fn typed_decisions(&self, p: u8) -> bool {
+        self.policies[p as usize].as_ref().is_some_and(|pol| pol.typed_decisions())
+    }
+
+    /// Policy::has_prefer of player p's policy.
+    pub fn has_prefer(&self, p: u8) -> bool {
+        self.policies[p as usize].as_ref().is_some_and(|pol| pol.has_prefer())
+    }
+
+    /// Policy::has_decide of player p's policy.
+    pub fn has_decide(&self, p: u8) -> bool {
+        self.policies[p as usize].as_ref().is_some_and(|pol| pol.has_decide())
     }
 
     /// ask() over card uids with `may`.
@@ -340,7 +395,21 @@ impl Game {
         r
     }
 
-    pub fn chars(&self, p: u8) -> Vec<Uid> {
+    /// A pick among `options` the sim makes by a fixed rule (default); a policy may answer it instead. An answer
+    /// that is not one of the options is ignored.
+    pub fn prefer(&mut self, p: u8, kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        let mut pol = self.policies[p as usize].take().expect("policy is busy");
+        let r = pol.prefer(self, p, kind, options, default);
+        self.policies[p as usize] = Some(pol);
+        if options.contains(&r) {
+            r
+        } else {
+            default
+        }
+    }
+
+    /// p's characters in play, in play order (inline up to 16: no allocation)
+    pub fn chars(&self, p: u8) -> crate::state::Uids {
         self.pl(p)
             .play
             .iter()
@@ -350,7 +419,7 @@ impl Game {
     }
 
     pub fn all_chars(&self) -> Vec<Uid> {
-        let mut v = self.chars(0);
+        let mut v = self.chars(0).into_vec();
         v.extend(self.chars(1));
         v
     }
@@ -389,6 +458,14 @@ impl Game {
             }
             if old == Zone::Inkwell && zone != Zone::Inkwell {
                 pl.revealed_ink.remove(u);
+            }
+            if old == Zone::Deck {
+                pl.forget_place(u);
+            }
+            // a card moved to the deck lands on the bottom; callers that shuffle empty the list, and
+            // `on_top` moves it
+            if zone == Zone::Deck && old != Zone::Deck {
+                pl.bottomed(u, matches!(old, Zone::Play | Zone::Discard));
             }
             for z in [
                 Zone::Deck,
@@ -512,11 +589,24 @@ impl Game {
         Ok(())
     }
 
+    /// Card u, just moved to its owner's deck from a public zone, was put on top (not on the bottom).
+    pub fn on_top(&mut self, u: Uid) {
+        let owner = self.c(u).owner;
+        let pl = self.plm(owner);
+        pl.forget_place(u);
+        remove_val(&mut pl.deck, u);
+        pl.deck.insert(0, u);
+        pl.known_top.insert(0, u);
+    }
+
     pub fn put_bottom(&mut self, p: u8, uids: &[Uid]) {
         for &u in uids {
             let pl = self.plm(p);
+            let seen = pl.known_bottom.contains(&u);
+            pl.forget_place(u);
             remove_val(&mut pl.deck, u);
             pl.deck.push(u);
+            pl.bottomed(u, seen);
             self.cm(u).zone = Zone::Deck;
         }
     }
@@ -527,7 +617,9 @@ impl Game {
         if self.pl(owner).deck.is_empty() {
             return Ok(());
         }
-        let top = self.plm(owner).deck.remove(0);
+        let top = self.pl(owner).deck[0];
+        self.plm(owner).forget_place(top);
+        self.plm(owner).deck.remove(0);
         self.cm(top).zone = Zone::Under;
         self.cm(u).under.push(top);
         gn::on_boost(self, u)
@@ -827,7 +919,8 @@ impl Game {
                     return self.end_game(Some(p));
                 }
             }
-            let aura = self.has_auras();
+            // willpower only differs from the printed value through auras that touch "wp" (static_total)
+            let aura = self.has_auras() && self.aura_keys.contains(&"wp");
             let mut doomed = Vec::new();
             for p in 0..2u8 {
                 for &u in self.pl(p).play.iter() {
@@ -1094,6 +1187,27 @@ impl Game {
             n += gn::move_mod(self, u, loc);
         }
         n.max(0)
+    }
+
+    /// The Quest actions of `legal_actions`, in the same order, without building the rest (lethal checks quest
+    /// out whole turns inside search rollouts). Keep in step with the quest lines of `legal_actions`.
+    pub fn quest_actions(&self) -> Vec<Action> {
+        let p = self.active;
+        let mut acts = Vec::new();
+        for u in self.chars(p) {
+            let c = self.c(u);
+            if c.exerted {
+                continue;
+            }
+            if !self.is_dry(u) {
+                if !c.d.handwritten && self.flag(u, "quest_fresh") && ab::can_quest(self, u) {
+                    acts.push(Action::Quest(u));
+                }
+            } else if !ab::has_reckless(self, u) && ab::can_quest(self, u) {
+                acts.push(Action::Quest(u));
+            }
+        }
+        acts
     }
 
     pub fn legal_actions(&self) -> Vec<Action> {
@@ -1492,6 +1606,9 @@ impl Game {
                         self.use_discounts(p, u); // a free play doesn't use up discounts
                     }
                     let from_discard = self.c(u).zone == Zone::Discard;
+                    if from_discard {
+                        self.remember_me_lock(p, d.name);
+                    }
                     self.enter_play(u, None)?;
                     if from_discard && self.c(u).zone == Zone::Play {
                         self.cm(u).exerted = true; // The Horned King - Merciless Master
@@ -1528,6 +1645,9 @@ impl Game {
                 }
                 self.pay_ink(p, cost)?;
                 self.use_discounts(p, u);
+                if self.c(u).zone == Zone::Discard {
+                    self.remember_me_lock(p, d.name);
+                }
                 if let Some(t2) = *t2 {
                     self.merge_under(t, t2);
                 }
@@ -1702,6 +1822,15 @@ impl Game {
         b.damage = 0;
     }
 
+    /// Remember Me (14-29): a character played from the discard under its turn effect locks its name for the rest
+    /// of the turn ("you can't play characters with the same name as characters you played this way this turn").
+    /// The lock is kept in turn_fx under seat p + 2 so it clears with the turn and can't match a (seat, effect) key.
+    fn remember_me_lock(&mut self, p: u8, name: &'static str) {
+        if self.turn_fx.contains(&(p, "discard_play")) {
+            self.turn_fx.push((p + 2, name));
+        }
+    }
+
     pub fn enter_play(&mut self, u: Uid, shift_onto: Option<Uid>) -> Res {
         let p = self.c(u).owner;
         if let Some(base) = shift_onto {
@@ -1830,6 +1959,7 @@ impl Game {
         let p = self.c(u).owner;
         {
             let pl = self.plm(p);
+            pl.forget_place(u);
             if !remove_val(&mut pl.hand, u) && !remove_val(&mut pl.discard, u) {
                 remove_val(&mut pl.deck, u);
             }

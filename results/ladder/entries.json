@@ -1,0 +1,290 @@
+{
+  "cody": {
+    "bot": "cody-classic-noerl-nodeep+cfg:mull_model=0,recur=0",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
+  },
+  "cody-2": {
+    "bot": "cody",
+    "commit": "4765677",
+    "added": "2026-12-10",
+    "note": "the default cody and matt since PR 189: one-turn search, fundamentals, mulligan fixes"
+  },
+  "cody-3": {
+    "bot": "cody",
+    "commit": "27d8a1c",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
+  },
+  "cody-4": {
+    "bot": "cody",
+    "commit": "d03a37d",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
+  },
+  "cody-5": {
+    "bot": "cody",
+    "commit": "0f0e7d7",
+    "added": "2026-12-11",
+    "note": "rebrand with mulligan tools 2026-12-11; 8 blocks"
+  },
+  "cody-6": {
+    "bot": "cody",
+    "commit": "52336ff",
+    "added": "2026-12-11",
+    "note": "rebrand final head-to-head"
+  },
+  "cody-deep": {
+    "bot": "cody",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "cody-fund": {
+    "bot": "mooo+search:leaf_fund=0.05",
+    "commit": "0bc1238",
+    "added": "2026-12-11",
+    "note": "rebrand candidates 2026-12-11; 8 blocks"
+  },
+  "cody-tie": {
+    "bot": "mooo+search:quest_cand=true,leaf_tie=0.05",
+    "commit": "0bc1238",
+    "added": "2026-12-11",
+    "note": "rebrand candidates 2026-12-11; 8 blocks"
+  },
+  "human-search": {
+    "bot": "human+search",
+    "commit": "7ac4a48",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "kriston": {
+    "bot": "kriston",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "matt": {
+    "bot": "matt-classic-noerl-nodeep+cfg:mull_model=0,recur=0",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
+  },
+  "matt-2": {
+    "bot": "matt",
+    "commit": "4765677",
+    "added": "2026-12-10",
+    "note": "the default cody and matt since PR 189: one-turn search, fundamentals, mulligan fixes"
+  },
+  "matt-4": {
+    "bot": "matt",
+    "commit": "9ebd793",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
+  },
+  "matt-5": {
+    "bot": "matt",
+    "commit": "0f0e7d7",
+    "added": "2026-12-11",
+    "note": "rebrand with mulligan tools 2026-12-11; 8 blocks"
+  },
+  "matt-6": {
+    "bot": "matt",
+    "commit": "0bc1238",
+    "added": "2026-12-11",
+    "note": "rebrand candidates 2026-12-11; 8 blocks"
+  },
+  "matt-deep": {
+    "bot": "matt",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "mimic": {
+    "bot": "mimic",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "mooo": {
+    "bot": "mooo-noerl-nodeep+cfg:mull_model=0,recur=0",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
+  },
+  "mooo+search": {
+    "bot": "mooo-noerl+search-nodeep+cfg:mull_model=0,recur=0",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
+  },
+  "mooo+turnplan+search": {
+    "bot": "mooo+turnplan+search",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "quick run: 16 blocks against cody, matt and mooo"
+  },
+  "mooo-deep": {
+    "bot": "mooo",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "mooo-evalbase": {
+    "bot": "mooo-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "mooo-turnplan": {
+    "bot": "mooo-turnplan",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "mooo-v5": {
+    "bot": "mooo-v5",
+    "commit": "7b43da2",
+    "added": "2026-12-10",
+    "note": "no search; cody, matt and mooo only"
+  },
+  "mull-base": {
+    "bot": "mooo+search-nodeep+cfg:mull_model=0,recur=0",
+    "commit": "cb32df5+dirty",
+    "added": "2026-12-10",
+    "note": "mooo+search on the old (human keep-rate) mulligan, same build as mull-model; quick run of 16 blocks against cody, matt and mooo"
+  },
+  "mull-model": {
+    "bot": "mooo+search-nodeep+cfg:mull_model=1",
+    "commit": "cb32df5+dirty",
+    "added": "2026-12-10",
+    "note": "learned mulligan (bot/mullmodel.rs, results/mulligan-model); quick run of 16 blocks against cody, matt and mooo"
+  },
+  "search-all": {
+    "bot": "mooo+search:lines=true,leaf=value_noctl",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-deep": {
+    "bot": "mooo+search",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-evalbase": {
+    "bot": "mooo+search-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-expose": {
+    "bot": "mooo+search:expose=0.01",
+    "commit": "44aa461+dirty",
+    "added": "2026-12-11",
+    "note": "quest exposure penalty 0.01"
+  },
+  "search-expose5": {
+    "bot": "mooo+search:expose=0.05",
+    "commit": "44aa461+dirty",
+    "added": "2026-12-11",
+    "note": "quest exposure penalty 0.05"
+  },
+  "search-focus": {
+    "bot": "mooo+search:focus=true",
+    "commit": "claude/focus-fire",
+    "added": "2026-12-10",
+    "note": "focus fire (PR from the spectated-games thread); quick run of 12 blocks vs cody, matt, mooo"
+  },
+  "search-leafx": {
+    "bot": "mooo+search:leaf_expose=0.1,expose=0",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "search-lines": {
+    "bot": "mooo+search:lines=true-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-lines-turnplan": {
+    "bot": "mooo+turnplan+search:lines=true-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-main-1210b": {
+    "bot": "mooo+search",
+    "commit": "21f028a",
+    "added": "2026-12-10",
+    "note": "baseline for search-focus, same build; quick run of 12 blocks vs cody, matt, mooo"
+  },
+  "search-main-1211": {
+    "bot": "mooo+search",
+    "commit": "27d8a1c",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
+  },
+  "search-main-1211c": {
+    "bot": "mooo+search",
+    "commit": "0f0e7d7",
+    "added": "2026-12-11",
+    "note": "rebrand with mulligan tools 2026-12-11; 8 blocks"
+  },
+  "search-noctl": {
+    "bot": "mooo+search:leaf=value_noctl-nodeep",
+    "commit": "local merge",
+    "added": "2026-12-10",
+    "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-noexp-1211": {
+    "bot": "mooo+search:expose=0",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "tp-base": {
+    "bot": "mooo+turnplan",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "tp-x05": {
+    "bot": "mooo+turnplan:expose=0.05",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "tp-x10": {
+    "bot": "mooo+turnplan:expose=0.1",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "tp-x20": {
+    "bot": "mooo+turnplan:expose=0.2",
+    "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "zach-1211": {
+    "bot": "zach",
+    "commit": "7ac4a48",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "zach-3": {
+    "bot": "zach",
+    "commit": "27d8a1c",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
+  },
+  "zach-5": {
+    "bot": "zach",
+    "commit": "0f0e7d7",
+    "added": "2026-12-11",
+    "note": "rebrand with mulligan tools 2026-12-11; 8 blocks"
+  }
+}
