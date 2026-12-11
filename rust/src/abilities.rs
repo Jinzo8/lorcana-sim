@@ -152,6 +152,10 @@ fn has_named(g: &Game, p: u8, name: &str, exclude: Option<Uid>) -> bool {
 }
 
 pub fn can_play_char(g: &Game, p: u8, uid: Uid) -> bool {
+    // Remember Me: no character with the name of one played from the discard with it this turn
+    if !g.turn_fx.is_empty() && g.turn_fx.iter().any(|&(q, n)| q == p + 2 && n == g.c(uid).d.name) {
+        return false;
+    }
     if is(g, uid, C14_15) {
         return g.pl(p).chars_played >= 1; // Clawhauser: only if you played another character this turn
     }

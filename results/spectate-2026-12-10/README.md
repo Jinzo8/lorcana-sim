@@ -207,3 +207,72 @@ Emerald/Ruby 4, Amber/Steel 2.
 - Two more alternate printings now map to their Core cards: Stitch - Carefree Surfer 1-206 and Stitch - Rock Star
   9-DIS-3. Two set-14 ids (14-207, 14-221) still have no name in the logs.
 - `turns-night.jsonl` holds the 473 turns.
+
+## Deep batch (14 games) and an engine check over all 230 games
+
+**14 more spectated games** (ids 01a263d0 to 01a263ff, S14 BO1, average rating 1,930 to 2,320), 2 of them from
+the start to a result. 130 turns were replayed through `mooo+search` (`turns-deep.jsonl`). On top of that, every
+move of all 230 logged games (221 spectated) was checked against our rules engine.
+
+**Engine check: the live overlay lost "pay N less for the next character".** Of 172 moves our engine called
+illegal, 112 were plays the player "couldn't afford", and in 48 of them Grandmother Willow was on the board (also
+Hamm - Piggy Bank, Pluto - Friendly Pooch, Akood et Emuti). duels.ink snapshots don't carry these discounts. Replays
+got them from their log lines, but the live path (`advisor/duels.py to_state`, used by the overlay server and by
+`tools/human_games.py`) had no logs, so the sim and the live advisor thought the player was short on ink.
+`advisor/duels.py LiveDiscounts` now follows them from each snapshot's `lastAction`: Willow (start of turn and when
+played, once a turn), Pluto, Lantern, Hamm ({E}), Akood et Emuti, Mr. Manchas (quest) and Duckburg - Funso's
+Funzone (quest there). A character play spends them; the turn's end clears them. The overlay server and the
+importer both use it. Re-importing the 230 games: illegal moves 172 -> 62, moves the sim agrees with 7,027 ->
+7,119. Most of the 62 left come from spectating (the free play from Retro Evolution Device needs the hidden hand)
+or from prompts still open in the snapshot. Ancestral Guitar 14-207 now maps to 14-31.
+
+**A bot turn that passed with three free quests.** In 01a263e7 turn 4 the human inked Pocahontas, played Elinor
+- Renowned Diplomat and quested with three characters; the bot ended the turn. Its search scored "end" 0.39 and
+"quest" 0.35 even at 2,000 rollouts. Played out to the end with MOOO on both sides, "end" won 200 of 200 and
+"quest" won 2 of 200. The cause was the rollout bot: after playing Pocahontas its hand was one cheap card and an
+uninkable Elinor, and MOOO never inks "the only card it could play", so it sat on 2 ink for the rest of every
+rollout. The hand here is the spectator's partial hand (the cards used that turn), so this exact position is
+partly the replay's doing, but the trap is real for any small hand.
+
+- New opt-in `+cfg:ink_reach=true` (BotConfig `ink_reach`, `HumanPolicy::ink_step`): ink that card anyway when
+  the hand also holds a card above inkwell + 1. With it the rollouts win 200 of 200 after questing, and
+  `mooo+search:roll=mooo+cfg:ink_reach=true` plays the human's exact line (ink, Elinor, three quests).
+- It changes nothing between bots: 492 paired ladder games of MOOO against cody/matt/mooo, 0 differ. Over 2,005
+  spectated turns with it on in the rollouts, 14 plans change and the count gaps to the humans stay the same. So
+  it stays opt-in: it fixes rollouts from small hands, not the bots' games.
+- The other turns where the bot did nothing (11 of 2,005) are importer artifacts (the state was taken after the
+  ink) or positions where every rollout is lost (all candidates 0.0, so "end" wins the tie).
+
+| 2,005 spectated turns, all batches | human | bot |
+| --- | --- | --- |
+| plays (incl. songs, shifts) | 3,469 | 3,306 |
+| quests | 1,943 | 2,355 |
+| challenges | 977 | 991 |
+| inks | 1,113 | 776 (partial hands, see above) |
+| activated abilities | 495 | 381 |
+| moves to a location | 111 | 91 |
+
+The standing gaps are unchanged: the bot quests about 20% more than humans and uses fewer activated abilities.
+
+## Newest batch (20 games, 01a26405 to 01a26444)
+
+**20 more spectated games**, imported with the live-discount fix: 145 turns replayed through `mooo+search`
+(`turns-newest.jsonl`, which also holds the deep batch's games re-replayed, 01a263ff now longer). Our engine
+agrees with 989 of 1,175 checked moves across these 34 games and calls only 9 illegal (0.8%, against 2% before the
+fix). Seats the importer could name: Detectives 6, Porfiry 5, Princess 2, Emerald/Ruby 3, Amber/Steel 2,
+Circle of Life 1.
+
+| 145 turns | human | bot |
+| --- | --- | --- |
+| plays | 239 | 224 |
+| quests | 154 | 193 |
+| challenges | 72 | 79 |
+| inks | 76 | 57 (partial hands) |
+| activated abilities | 31 | 28 |
+
+- The bot quested 25% more again. This time the characters humans held back were no more exposed than the ones
+  they quested with (57% vs 58% open to a free kill), so in this batch it isn't about free kills.
+- Abilities are level here (31 vs 28). Retro Evolution Device is still the card humans use most and the bot least
+  (4 vs 0), and that's partly the replay: its free play needs the hidden hand.
+- Challenges at locations are level over the 34 games (11 vs 10).
+- The bot never passed a whole turn in this batch.

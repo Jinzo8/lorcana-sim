@@ -49,6 +49,35 @@ pub fn zach_search() -> SearchConfig {
     SearchConfig { depth: 3, ..SearchConfig::default() }
 }
 
+/// The 2026-12-11 rebrand (Hayden: "rebrand ZACH, CODY, MATT into the best versions of mooo+search ... split them
+/// so they use different tools so they have some individuality still"): all three are MOOO's instincts under the
+/// roster search (`default_search`: 36 playouts, 3 turns deep, value-model leaf, focus fire, learned mulligan, deep
+/// principles), each with one tool of its own taken from the top of the ladder (results/ladder/LADDER.md):
+/// - ZACH, the punisher: no quest penalty (expose=0); instead every leaf counts the free kills waiting on the board
+///   (leaf_expose=0.1, bot/expose.rs), ours and theirs (ladder entry search-leafx, 1706).
+/// - CODY, the reader: the redeals fill the opponent's hidden hand from the hand guesser (guess=model, src/guess)
+///   instead of uniformly from their unseen cards (league entry MOOO-GUESS). The turn planner under the search
+///   was tried first and lost 7.1 +- 2.3 points to plain mooo+search in the test (ladder entry cody-3).
+/// - MATT, the strategist: plan-level search (bot/plan.rs) picks a goal each turn from race / stabilize / develop
+///   (league entry MOOO-PLAN, top of the deck-rotation fit), plus the lore race layer (bot/race.rs): the deep lethal
+///   finder, and leaves scored as won or lost when a player can quest to 20 with the board alone. The race layer
+///   alone played the 2026-12-11 test move for move as mooo+search, so the plan is MATT's real tool.
+/// The bots before the rebrand: "zach-v1" (96-playout ZACH), "cody-v2" / "matt-v2" (their own instincts, one-turn
+/// search with the planner); "cody-classic" / "matt-classic" are older still.
+pub fn zach_punisher_search() -> SearchConfig {
+    SearchConfig { expose: 0.0, leaf_expose: 0.1, ..default_search() }
+}
+
+/// CODY's search since the 2026-12-11 rebrand (see zach_punisher_search).
+pub fn cody_reader_search() -> SearchConfig {
+    SearchConfig { guess: "model".into(), ..default_search() }
+}
+
+/// MATT's search since the 2026-12-11 rebrand (see zach_punisher_search).
+pub fn matt_strategist_search() -> SearchConfig {
+    SearchConfig { plan: "race/stabilize/develop".into(), ..default_search() }
+}
+
 /// What "+search" turns on when the bot has no search settings of its own (results/rust/search-layer.md): 36
 /// playouts a move, 3 turns deep, MOOO plays the rollouts at temperature 0, the value model (src/value) scores
 /// the leaf (Hayden's default since 2026-12-10: 72.0% vs 70.6% with the learned model over CODY, MATT and MOOO,
@@ -146,15 +175,24 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         return Some(s);
     }
     let (bot, allow_search, search) = match lower.as_str() {
-        "cody" | "matt" => (lower.as_str(), true, Some(one_turn_search())),
+        "cody-v2" => ("cody", true, Some(one_turn_search())),
+        "matt-v2" => ("matt", true, Some(one_turn_search())),
+        // the 2026-12-11 rebrand (see zach_punisher_search): MOOO's instincts under the roster search, one tool each
+        "zach" => ("mooo", true, Some(zach_punisher_search())),
+        "cody" => ("mooo", true, Some(cody_reader_search())),
+        "matt" => ("mooo", true, Some(matt_strategist_search())),
+        "zach-v1" => ("mooo", true, Some(zach_search())),
         "mooo" => (lower.as_str(), true, None),
         // any other bot that bot_config knows (e.g. new model versions) may search too
         other if bot_config(other).is_some() => (other, true, None),
-        "zach" => ("mooo", true, Some(zach_search())),
         "starscreen" => ("mooo", true, Some(starscreen_search())),
         _ => return None,
     };
     let mut cfg = bot_config(bot)?;
+    // MATT the racer: the lore race layer (as "mooo-race"); its search turns `race` on below in `resolve`
+    if lower == "matt" {
+        cfg.lethal = true;
+    }
     // deck notes on, except for the -v4 bots, which stay the Python bots move for move
     cfg.notes = cfg.net != super::human::Net::V4;
     // deep principles (bot/deep.rs) on at weight 1 for the same bots (Hayden, 2026-12-10); "-nodeep" turns them
@@ -163,14 +201,13 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         cfg.deep = super::deep::DeepCfg::all();
     }
     let name: &'static str = match lower.as_str() {
-        "zach" => "zach",
-        "starscreen" => "starscreen",
+        "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" => crate::state::intern(&lower),
         _ => cfg.name,
     };
     // the turn planner on by default (Hayden, 2026-12-10; results/turnplan), except for the -v4 bots (Python-identical)
     // and the bots that search by default (the planner adds nothing under the search)
     let turnplan = (cfg.net != super::human::Net::V4 && search.is_none()).then(TurnPlanConfig::default);
-    let plan_under_search = matches!(lower.as_str(), "cody" | "matt");
+    let plan_under_search = matches!(lower.as_str(), "cody-v2" | "matt-v2");
     let turnplan = if plan_under_search { Some(TurnPlanConfig::default()) } else { turnplan };
     Some(BotSpec { name, cfg, allow_search, search, turnplan, plan_under_search })
 }
@@ -242,7 +279,7 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // only "+search" / "-search" are switches, so bot names may hold a "-" ("mooo-v5")
     let cut = [name.find("+search"), name.find("-search")].into_iter().flatten().min().unwrap_or(name.len());
     let (bot, switch) = (&name[..cut], &name[cut..]);
-    let mut s = spec(bot).ok_or_else(|| format!("unknown bot {bot} (cody, matt, mooo, zach, cody-classic, matt-classic)"))?;
+    let mut s = spec(bot).ok_or_else(|| format!("unknown bot {bot} (cody, matt, mooo, zach, starscreen, zach-v1, cody-v2, matt-v2, cody-classic, matt-classic)"))?;
     if !s.allow_search {
         s.search = None;
     }

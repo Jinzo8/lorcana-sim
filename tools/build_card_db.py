@@ -25,6 +25,7 @@ EXTRA = {}
 # games 2026-12-10: duels.ink id -> the Core id of the same card (name and version checked against the game logs).
 EXTRA_ALT = {
     "14-229": "14-89",    # Max Goof - Karaoke Star
+    "14-207": "14-31",    # Ancestral Guitar
     "14-209": "14-45",    # Tinker Bell - Curious Fairy
     "14-222": "14-171",   # Flash - Efficient Clerk
     "14-205": "14-25",    # Nick Wilde - Providing Backup

@@ -88,6 +88,9 @@ pub struct BotConfig {
     /// look for a winning line this turn with any moves (race::find_lethal), not only quests, before anything
     /// else. Rust only (bot names ending "-race" / "-lethal").
     pub lethal: bool,
+    /// ink the only card we could play when the hand also holds a card we can't reach yet (an uninkable or
+    /// costlier card above our ink): without it a small hand can sit on 2-3 ink for the rest of the game
+    pub ink_reach: bool,
     /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
     /// decks it knows (others keep the human mulligan); 0 = off
     pub mull_model: f64,
@@ -107,6 +110,9 @@ pub struct BotConfig {
     /// human model in the score of each keep ("+cfg:hand_mull=0.05"). Otherwise any non-zero value keeps exactly
     /// the cards the human model keeps more often than not.
     pub hand_mull: f64,
+    /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
+    /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
+    pub recur: f64,
 }
 
 impl BotConfig {
@@ -140,11 +146,13 @@ impl BotConfig {
             "hand_ink_base" => self.hand_ink_base = num()?,
             "hand_ink_pair" => self.hand_ink_pair = num()?,
             "hand_mull" => self.hand_mull = num()?,
+            "recur" => self.recur = num()?,
             "guard" => self.guard = flag()?,
             "policy" => self.policy = flag()?,
             "combo_gate" => self.combo_gate = flag()?,
             "notes" => self.notes = flag()?,
             "lethal" => self.lethal = flag()?,
+            "ink_reach" => self.ink_reach = flag()?,
             _ => return Err(format!("unknown bot setting {key} (see BotConfig::set in bot/human.rs)")),
         }
         Ok(())
@@ -207,6 +215,10 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
     // the learned mulligan (bot/mullmodel.rs; Hayden's default since 2026-12-10, results/mulligan-model): +4.2 +- 1.2
     // points for MOOO over the human keep rates, 2,160 paired games. "+cfg:mull_model=0" turns it off.
     c.mull_model = 1.0;
+    // recursion keep value (greedy.rs `recur_keep`; Hayden's default since 2026-12-11, results/control-human):
+    // Max Goof - Rebellious Teen inked 78% -> 41%, played 12% -> 31%; paired search games flat (28 -> 29 of 128).
+    // "+cfg:recur=0" turns it off.
+    c.recur = 3.0;
     Some(c)
 }
 
@@ -238,12 +250,14 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         race: 0.0,
         deep: super::deep::DeepCfg::default(),
         lethal: false,
+        ink_reach: false,
         mull_model: 0.0,
         song_keep: 0.0,
         hand_ink: 0.0,
         hand_ink_base: 1.0,
         hand_ink_pair: 1.0,
         hand_mull: 0.0,
+        recur: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -376,7 +390,13 @@ impl HumanPolicy {
             })
             .collect();
         let only_play = |u: Uid| playable.contains(&u) && !hand.iter().any(|&v| v != u && g.c(v).d.cost <= avail + 1);
-        let keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
+        let mut keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
+        if keep.is_empty() && self.cfg.ink_reach {
+            let well = g.pl(p).inkwell.len() as i32;
+            if hand.iter().any(|&v| g.c(v).d.cost > well + 1) {
+                keep = inks.clone();
+            }
+        }
         if keep.is_empty() {
             if !rest.is_empty() {
                 return Err(rest);
@@ -403,10 +423,12 @@ impl HumanPolicy {
             inks = super::deep::filter_inks(g, p, inks, &self.cfg.deep);
         }
         super::greedy::set_song_keep_w(self.cfg.song_keep);
+        super::greedy::set_recur_w(self.cfg.recur);
         super::handink::set_cfg(self.cfg.hand_ink, self.cfg.hand_ink_base);
         super::handink::set_pair_w(self.cfg.hand_ink_pair);
         let i = self.gr.ink_pick(g, p, &inks);
         super::greedy::set_song_keep_w(0.0);
+        super::greedy::set_recur_w(0.0);
         super::handink::set_cfg(0.0, 1.0);
         Ok(inks[i].clone())
     }
