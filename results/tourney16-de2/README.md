@@ -26,7 +26,7 @@ Caveat: one best-of-three bracket is mostly deck and luck; three brackets are st
 ## seed-18
 
 Champion **CODY** (cody, Amber/Steel, aggro); runner-up MOOO-NODEEP.
-Control v aggro: series 1-12, games 8-25 (24%); round 1 (aggro on the play in game 1) 1-7. Going first won 51 of 76 games.
+Control v aggro: series 1-12, games 8-25 (24%); round 1 1-7. Going first won 51 of 76 games.
 
 | round | winner | loser | score |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Control v aggro: series 1-12, games 8-25 (24%); round 1 (aggro on the play in ga
 ## seed-19
 
 Champion **MOOO-LEAFX** (mooo+search:leaf_expose=0.1,expose=0, Emerald/Steel, aggro); runner-up MOOO-FOCUS.
-Control v aggro: series 1-12, games 7-24 (23%); round 1 (aggro on the play in game 1) 1-7. Going first won 49 of 80 games.
+Control v aggro: series 1-12, games 7-24 (23%); round 1 1-7. Going first won 49 of 80 games.
 
 | round | winner | loser | score |
 |---|---|---|---|
@@ -103,7 +103,7 @@ Control v aggro: series 1-12, games 7-24 (23%); round 1 (aggro on the play in ga
 ## seed-20
 
 Champion **MOOO-TIE** (mooo+search:quest_cand=true,leaf_tie=0.05, Emerald/Steel, aggro); runner-up MOOO-EXPOSE.
-Control v aggro: series 2-11, games 7-24 (23%); round 1 (aggro on the play in game 1) 2-6. Going first won 52 of 79 games.
+Control v aggro: series 2-11, games 7-24 (23%); round 1 2-6. Going first won 52 of 79 games.
 
 | round | winner | loser | score |
 |---|---|---|---|

@@ -60,7 +60,7 @@ def main():
         print(f"Champion **{champ}** ({E[champ]['bot']}, {SHORT[E[champ]['deck']]}, {kind(champ)}); "
               f"runner-up {', '.join(runner_up)}.")
         print(f"Control v aggro: series {cs[0]}-{cs[1]}, games {cg[0]}-{cg[1]} ({cg[0] / max(1, sum(cg)):.0%}); "
-              f"round 1 (aggro on the play in game 1) {r1[0]}-{r1[1]}. Going first won {fw} of {len(allg)} games.\n")
+              f"round 1 {r1[0]}-{r1[1]}. Going first won {fw} of {len(allg)} games.\n")
         print("| round | winner | loser | score |\n|---|---|---|---|")
         for st, a, b, wa, wb, gs in sorted(S, key=lambda s: order.index(s[0])):
             w, l, sw, sl = (a, b, wa, wb) if wa > wb else (b, a, wb, wa)
