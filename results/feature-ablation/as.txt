@@ -1,0 +1,74 @@
+FULL        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amber-steel-worlds       value 0 policy true
+NO-D1       mooo-v5+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=1 amber-steel-worlds       value 0 policy true
+NO-MULL     mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=0 amber-steel-worlds       value 0 policy true
+NO-DEEP     mooo-nodeep+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amber-steel-worlds       value 0 policy true
+NO-NOTES    mooo-notes+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amber-steel-worlds       value 0 policy true
+NO-FOCUS    mooo-nofocus+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amber-steel-worlds       value 0 policy true
+NO-EXPOSE   mooo-noexpose+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amber-steel-worlds       value 0 policy true
+NO-QCAND    mooo+search:sims=36,cands=6,depth=3,quest_cand=false,leaf_tie=0.01 amber-steel-worlds       value 0 policy true
+NO-TIE      mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0 amber-steel-worlds       value 0 policy true
+[1/40 37s] FULL vs NO-NOTES: 2-1 (FULL)
+[2/40 42s] FULL vs NO-D1: 1-2 (NO-D1)
+[3/40 48s] FULL vs NO-DEEP: 0-2 (NO-DEEP)
+[4/40 59s] FULL vs NO-FOCUS: 1-2 (NO-FOCUS)
+[5/40 68s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[6/40 73s] FULL vs NO-EXPOSE: 1-2 (NO-EXPOSE)
+[7/40 84s] FULL vs NO-MULL: 2-1 (FULL)
+[8/40 88s] FULL vs NO-TIE: 2-0 (FULL)
+[9/40 102s] NO-MULL vs FULL: 2-0 (NO-MULL)
+[10/40 154s] NO-FOCUS vs FULL: 2-0 (NO-FOCUS)
+[11/40 161s] NO-D1 vs FULL: 1-2 (FULL)
+[12/40 168s] NO-EXPOSE vs FULL: 0-2 (FULL)
+[13/40 174s] NO-NOTES vs FULL: 2-1 (NO-NOTES)
+[14/40 190s] FULL vs NO-D1: 2-0 (FULL)
+[15/40 203s] NO-DEEP vs FULL: 2-1 (NO-DEEP)
+[16/40 210s] FULL vs NO-MULL: 1-2 (NO-MULL)
+[17/40 215s] NO-QCAND vs FULL: 1-2 (FULL)
+[18/40 222s] NO-TIE vs FULL: 0-2 (FULL)
+[19/40 240s] FULL vs NO-DEEP: 0-2 (NO-DEEP)
+[20/40 244s] FULL vs NO-NOTES: 2-1 (FULL)
+[21/40 264s] FULL vs NO-QCAND: 0-2 (NO-QCAND)
+[22/40 265s] FULL vs NO-TIE: 0-2 (NO-TIE)
+[23/40 282s] FULL vs NO-FOCUS: 1-2 (NO-FOCUS)
+[24/40 296s] NO-MULL vs FULL: 2-0 (NO-MULL)
+[25/40 298s] NO-D1 vs FULL: 2-1 (NO-D1)
+[26/40 310s] NO-DEEP vs FULL: 0-2 (FULL)
+[27/40 338s] NO-EXPOSE vs FULL: 1-2 (FULL)
+[28/40 338s] NO-NOTES vs FULL: 2-0 (NO-NOTES)
+[29/40 360s] FULL vs NO-EXPOSE: 2-1 (FULL)
+[30/40 424s] NO-TIE vs FULL: 2-1 (NO-TIE)
+[31/40 432s] NO-FOCUS vs FULL: 1-2 (FULL)
+[32/40 442s] FULL vs NO-D1: 2-1 (FULL)
+[33/40 443s] FULL vs NO-MULL: 1-2 (NO-MULL)
+[34/40 478s] FULL vs NO-NOTES: 2-0 (FULL)
+[35/40 520s] NO-QCAND vs FULL: 2-1 (NO-QCAND)
+[36/40 540s] FULL vs NO-DEEP: 2-1 (FULL)
+[37/40 557s] FULL vs NO-EXPOSE: 2-1 (FULL)
+[38/40 559s] FULL vs NO-TIE: 2-1 (FULL)
+[39/40 571s] FULL vs NO-FOCUS: 1-2 (NO-FOCUS)
+[40/40 587s] FULL vs NO-QCAND: 2-1 (FULL)
+
+40 matches in 587.2s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   FULL        amber-steel-worlds          57 19-0-21   51-55
+2   NO-MULL     amber-steel-worlds          12   4-0-1     9-4
+3   NO-FOCUS    amber-steel-worlds          12   4-0-1     9-5
+4   NO-QCAND    amber-steel-worlds           9   3-0-2     8-6
+5   NO-DEEP     amber-steel-worlds           9   3-0-2     7-5
+6   NO-NOTES    amber-steel-worlds           6   2-0-3     6-7
+7   NO-D1       amber-steel-worlds           6   2-0-3     6-8
+8   NO-TIE      amber-steel-worlds           6   2-0-3     5-7
+9   NO-EXPOSE   amber-steel-worlds           3   1-0-4     5-9
+
+games won, row vs column:
+                  FULL    NO-MULL   NO-FOCUS   NO-QCAND    NO-DEEP   NO-NOTES      NO-D1     NO-TIE  NO-EXPOSE
+FULL                 -        4-9        5-9        6-8        5-7        7-6        8-6        7-5        9-5
+NO-MULL            9-4          -        0-0        0-0        0-0        0-0        0-0        0-0        0-0
+NO-FOCUS           9-5        0-0          -        0-0        0-0        0-0        0-0        0-0        0-0
+NO-QCAND           8-6        0-0        0-0          -        0-0        0-0        0-0        0-0        0-0
+NO-DEEP            7-5        0-0        0-0        0-0          -        0-0        0-0        0-0        0-0
+NO-NOTES           6-7        0-0        0-0        0-0        0-0          -        0-0        0-0        0-0
+NO-D1              6-8        0-0        0-0        0-0        0-0        0-0          -        0-0        0-0
+NO-TIE             5-7        0-0        0-0        0-0        0-0        0-0        0-0          -        0-0
+NO-EXPOSE          5-9        0-0        0-0        0-0        0-0        0-0        0-0        0-0          -

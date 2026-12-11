@@ -34,6 +34,9 @@ impl Policy for Shared {
     fn typed_decisions(&self) -> bool {
         self.1.typed_decisions()
     }
+    fn tracks_calls(&self) -> bool {
+        self.1.tracks_calls()
+    }
     fn has_decide(&self) -> bool {
         self.1.has_decide()
     }
@@ -65,6 +68,9 @@ struct SharedPlan(Arc<Mutex<SearchStats>>, TurnPlanPolicy);
 impl Policy for SharedPlan {
     fn typed_decisions(&self) -> bool {
         self.1.typed_decisions()
+    }
+    fn tracks_calls(&self) -> bool {
+        self.1.tracks_calls()
     }
     fn has_decide(&self) -> bool {
         self.1.has_decide()

@@ -1,0 +1,23 @@
+NEW-ZACH-F1 zach+search:leaf=value,sims=96,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2 value 0 policy true
+OLD-ZACH@mickey-minnie-glasgow mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5,sims=96,prior=0.02,margin=0,roll_temp=0.5 ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2 value 0 policy true
+[1/10 9s] OLD-ZACH@mickey-minnie-glasgow vs NEW-ZACH-F1: 2-0 (OLD-ZACH@mickey-minnie-glasgow)
+[2/10 13s] OLD-ZACH@mickey-minnie-glasgow vs NEW-ZACH-F1: 1-2 (NEW-ZACH-F1)
+[3/10 15s] NEW-ZACH-F1 vs OLD-ZACH@mickey-minnie-glasgow: 0-2 (OLD-ZACH@mickey-minnie-glasgow)
+[4/10 16s] NEW-ZACH-F1 vs OLD-ZACH@mickey-minnie-glasgow: 2-1 (NEW-ZACH-F1)
+[5/10 23s] NEW-ZACH-F1 vs OLD-ZACH@mickey-minnie-glasgow: 0-2 (OLD-ZACH@mickey-minnie-glasgow)
+[6/10 23s] OLD-ZACH@mickey-minnie-glasgow vs NEW-ZACH-F1: 0-2 (NEW-ZACH-F1)
+[7/10 24s] OLD-ZACH@mickey-minnie-glasgow vs NEW-ZACH-F1: 1-2 (NEW-ZACH-F1)
+[8/10 25s] NEW-ZACH-F1 vs OLD-ZACH@mickey-minnie-glasgow: 1-2 (OLD-ZACH@mickey-minnie-glasgow)
+[9/10 31s] OLD-ZACH@mickey-minnie-glasgow vs NEW-ZACH-F1: 0-2 (NEW-ZACH-F1)
+[10/10 35s] NEW-ZACH-F1 vs OLD-ZACH@mickey-minnie-glasgow: 1-2 (OLD-ZACH@mickey-minnie-glasgow)
+
+10 matches in 34.5s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   OLD-ZACH@mickey-minnie-glasgow ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2    15   5-0-5   13-12
+2   NEW-ZACH-F1 ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2    15   5-0-5   12-13
+
+games won, row vs column:
+            OLD-ZACH@mickey-minnie-glasgow NEW-ZACH-F1
+OLD-ZACH@mickey-minnie-glasgow          -      13-12
+NEW-ZACH-F1      12-13          -

@@ -1,4 +1,4 @@
-//! The overlay's move choice (src/overlay.rs, what rust/src/bin/advise.rs suggests) playing whole games against the
+//! The overlay's move choice (src/overlay/bench.rs, what rust/src/bin/advise.rs suggests) playing whole games against the
 //! roster bots, for tools/overlay_bench.py. The same jobs and results as src/bin/games.rs; a seat whose bot is
 //! "overlay" or "overlay:<search bot>" (default mooo+search, as LORCANA_ADVISE_BOT) plays as the overlay. Results
 //! also carry "overlay": [calls, calls that planned the turn, calls where info-first changed the move] for that seat.
@@ -16,7 +16,7 @@ use std::io::{BufRead, Write};
 use std::sync::{Arc, Mutex};
 
 use lorcana::bot::roster;
-use lorcana::overlay::OverlayPolicy;
+use lorcana::overlay::bench::OverlayPolicy;
 use lorcana::cards::{by_id, deck};
 use lorcana::policy::Policy;
 use lorcana::Game;

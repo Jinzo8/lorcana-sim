@@ -1,0 +1,23 @@
+NEW-KRISTON-M1 kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15,quest_cand=true emerald-steel-mexico     value 0 policy true
+OLD-KRISTON@emerald-steel-mexico kriston-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5 emerald-steel-mexico     value 0 policy true
+[1/10 99s] NEW-KRISTON-M1 vs OLD-KRISTON@emerald-steel-mexico: 1-2 (OLD-KRISTON@emerald-steel-mexico)
+[2/10 104s] OLD-KRISTON@emerald-steel-mexico vs NEW-KRISTON-M1: 1-2 (NEW-KRISTON-M1)
+[3/10 147s] OLD-KRISTON@emerald-steel-mexico vs NEW-KRISTON-M1: 2-0 (OLD-KRISTON@emerald-steel-mexico)
+[4/10 165s] OLD-KRISTON@emerald-steel-mexico vs NEW-KRISTON-M1: 1-2 (NEW-KRISTON-M1)
+[5/10 170s] NEW-KRISTON-M1 vs OLD-KRISTON@emerald-steel-mexico: 2-1 (NEW-KRISTON-M1)
+[6/10 251s] NEW-KRISTON-M1 vs OLD-KRISTON@emerald-steel-mexico: 2-1 (NEW-KRISTON-M1)
+[7/10 256s] NEW-KRISTON-M1 vs OLD-KRISTON@emerald-steel-mexico: 2-0 (NEW-KRISTON-M1)
+[8/10 311s] NEW-KRISTON-M1 vs OLD-KRISTON@emerald-steel-mexico: 1-2 (OLD-KRISTON@emerald-steel-mexico)
+[9/10 433s] OLD-KRISTON@emerald-steel-mexico vs NEW-KRISTON-M1: 0-2 (NEW-KRISTON-M1)
+[10/10 573s] OLD-KRISTON@emerald-steel-mexico vs NEW-KRISTON-M1: 1-2 (NEW-KRISTON-M1)
+
+10 matches in 573.4s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NEW-KRISTON-M1 emerald-steel-mexico        21   7-0-3   16-11
+2   OLD-KRISTON@emerald-steel-mexico emerald-steel-mexico         9   3-0-7   11-16
+
+games won, row vs column:
+            NEW-KRISTON-M1 OLD-KRISTON@emerald-steel-mexico
+NEW-KRISTON-M1          -      16-11
+OLD-KRISTON@emerald-steel-mexico      11-16          -

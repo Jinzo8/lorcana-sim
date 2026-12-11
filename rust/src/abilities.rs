@@ -484,7 +484,16 @@ fn items_of(g: &Game, ps: [u8; 2]) -> Vec<Uid> {
 }
 
 // -------------------------------------------------------------- on play
+/// The card's hand-written on_play ability, counted by `stats` (generic cards are counted in `generic::run`).
 pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
+    if g.c(uid).d.handwritten {
+        let idx = g.c(uid).d.idx;
+        return crate::stats::around(g, idx, crate::stats::Hook::Play, |g| on_play_0(g, uid, shifted));
+    }
+    on_play_0(g, uid, shifted)
+}
+
+fn on_play_0(g: &mut Game, uid: Uid, shifted: bool) -> Res {
     let p = g.c(uid).owner;
     let o = Game::opp(p);
     if !g.c(uid).d.handwritten {
@@ -916,7 +925,16 @@ pub fn start_of_turn(g: &mut Game, p: u8) {
 }
 
 // -------------------------------------------------------------- on quest
+/// The card's hand-written on_quest ability, counted by `stats` (generic cards are counted in `generic::run`).
 pub fn on_quest(g: &mut Game, uid: Uid) -> Res {
+    if g.c(uid).d.handwritten {
+        let idx = g.c(uid).d.idx;
+        return crate::stats::around(g, idx, crate::stats::Hook::Quest, |g| on_quest_0(g, uid));
+    }
+    on_quest_0(g, uid)
+}
+
+fn on_quest_0(g: &mut Game, uid: Uid) -> Res {
     let p = g.c(uid).owner;
     match g.c(uid).d.idx {
         C10_D23_14 => thorough_investigation(g, p)?,
@@ -1096,7 +1114,16 @@ pub fn activated_abilities(g: &Game, p: u8, acts: &mut Vec<Action>) {
 }
 
 /// After a challenge resolves (attacker may have been banished).
+/// The card's hand-written on_challenge ability, counted by `stats` (generic cards are counted in `generic::run`).
 pub fn on_challenge(g: &mut Game, att: Uid) -> Res {
+    if g.c(att).d.handwritten {
+        let idx = g.c(att).d.idx;
+        return crate::stats::around(g, idx, crate::stats::Hook::Challenge, |g| on_challenge_0(g, att));
+    }
+    on_challenge_0(g, att)
+}
+
+fn on_challenge_0(g: &mut Game, att: Uid) -> Res {
     let c = g.c(att);
     let owner = c.owner;
     if c.tmp.get("medallion_draw") != 0
@@ -1109,6 +1136,12 @@ pub fn on_challenge(g: &mut Game, att: Uid) -> Res {
 }
 
 pub fn use_ability(g: &mut Game, act: &Action) -> Res {
+    let Action::Ability(uid, ..) = *act else { unreachable!() };
+    let idx = g.c(uid).d.idx;
+    crate::stats::around(g, idx, crate::stats::Hook::Activated, |g| use_ability_0(g, act))
+}
+
+fn use_ability_0(g: &mut Game, act: &Action) -> Res {
     let Action::Ability(uid, name, extra) = *act else {
         unreachable!()
     };

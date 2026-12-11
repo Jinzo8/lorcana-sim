@@ -1,0 +1,23 @@
+NEW-MATT-F4 matt+search:sims=4,cands=2,depth=1,quest_cand=true,leaf_tie=0.01 princess-aggro-worlds    value 0 policy true
+OLD-MATT@princess-aggro-worlds matt-v5-noerl-nodeep-notes-turnplan princess-aggro-worlds    value 4 policy false
+[1/10 1s] OLD-MATT@princess-aggro-worlds vs NEW-MATT-F4: 0-2 (NEW-MATT-F4)
+[2/10 2s] NEW-MATT-F4 vs OLD-MATT@princess-aggro-worlds: 2-0 (NEW-MATT-F4)
+[3/10 2s] OLD-MATT@princess-aggro-worlds vs NEW-MATT-F4: 0-2 (NEW-MATT-F4)
+[4/10 3s] NEW-MATT-F4 vs OLD-MATT@princess-aggro-worlds: 2-0 (NEW-MATT-F4)
+[5/10 4s] NEW-MATT-F4 vs OLD-MATT@princess-aggro-worlds: 2-0 (NEW-MATT-F4)
+[6/10 5s] NEW-MATT-F4 vs OLD-MATT@princess-aggro-worlds: 2-0 (NEW-MATT-F4)
+[7/10 5s] OLD-MATT@princess-aggro-worlds vs NEW-MATT-F4: 0-2 (NEW-MATT-F4)
+[8/10 6s] NEW-MATT-F4 vs OLD-MATT@princess-aggro-worlds: 2-0 (NEW-MATT-F4)
+[9/10 8s] OLD-MATT@princess-aggro-worlds vs NEW-MATT-F4: 0-2 (NEW-MATT-F4)
+[10/10 9s] OLD-MATT@princess-aggro-worlds vs NEW-MATT-F4: 0-2 (NEW-MATT-F4)
+
+10 matches in 9.5s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NEW-MATT-F4 princess-aggro-worlds       30  10-0-0    20-0
+2   OLD-MATT@princess-aggro-worlds princess-aggro-worlds        0  0-0-10    0-20
+
+games won, row vs column:
+            NEW-MATT-F4 OLD-MATT@princess-aggro-worlds
+NEW-MATT-F4          -       20-0
+OLD-MATT@princess-aggro-worlds       0-20          -

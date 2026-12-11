@@ -8,6 +8,7 @@
 //! - `abilities` hand-written card abilities and keyword logic (abilities.py)
 //! - `generic`   abilities parsed from card text and the custom Core cards (generic.py, custom*.py)
 //! - `policy`    the `Policy` trait the engine asks for decisions, plus simple policies
+//! - `stats`     per-card ability counters for bulk runs (off unless bin/fastsim turns them on)
 //! - `trace`     the text trace the parity harness compares against Python (parity/py_trace.py)
 pub mod abilities;
 pub mod bot;
@@ -19,14 +20,15 @@ pub mod decision;
 pub mod generic;
 pub mod ids;
 pub mod policy;
-pub mod overlay;
 pub mod rng;
 pub mod state;
+pub mod stats;
 pub mod trace;
 pub mod val;
 pub mod value;
 pub mod learn;
 pub mod guess;
+pub mod overlay;
 
 pub use game::{Action, Game};
 pub use state::{GameOver, Res, Uid};

@@ -358,3 +358,20 @@ pub fn info_move(g: &Game, a: &Action) -> bool {
         _ => false,
     }
 }
+
+#[cfg(test)]
+mod info_tests {
+    use super::info_text;
+
+    #[test]
+    fn info_text_matches_python() {
+        let clues = "THOROUGH INVESTIGATION When you play this character and whenever she quests, look at the top 3 cards \
+                     of your deck. You may reveal a Detective character card and put it into your hand.";
+        assert!(info_text(clues, "quest") && info_text(clues, "char"));
+        assert!(info_text("Look at the top 4 cards of your deck.", "action"));
+        let day_camp = "Support / LEND A PAW When you play this character, if you played another character this turn, \
+                        you may put the top card of your deck into your inkwell facedown and exerted.";
+        assert!(!info_text(day_camp, "char"));
+        assert!(!info_text("Whenever one of your characters quests, gain 1 lore.", "quest"));
+    }
+}

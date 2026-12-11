@@ -1,6 +1,6 @@
 """The overlay's move choice against the best bot on the rating ladder, in one command.
 
-The overlay (rust/src/overlay.rs, what rust/src/bin/advise.rs suggests: MOOO + search with ink search and the
+The overlay (rust/src/overlay/bench.rs: what rust/src/bin/advise.rs suggests: MOOO + search with ink search and the
 information-first turn order) plays whole games against an opponent on the same fixed deals as the earlier test in
 results/advisor-rust (tools/bot_league.py's duplicate format: the 8-deck pool's pairings and mirrors, each side in
 both seats and going first and second once per deal). The plain search bot plays the same deals too, so the two are
@@ -107,7 +107,7 @@ def main():
     out_dir = os.path.join(ROOT, "results", "overlay-bench", a.tag)
     os.makedirs(out_dir, exist_ok=True)
     me = f"overlay:{a.bot}"
-    lines = [f"Overlay = `{me}` (rust/src/overlay.rs). {a.games} games per opponent, seed {a.seed}, "
+    lines = [f"Overlay = `{me}` (rust/src/overlay/bench.rs). {a.games} games per opponent, seed {a.seed}, "
              f"bot_league duplicate deals. Ladder #1 when run: {top[0][0]} (`{top[0][1]}`, {top[0][2]}).", "",
              "| Opponent | Overlay win rate (95%) | Going first | Going second | Plain search bot | Overlay - plain (paired) |",
              "| --- | --- | --- | --- | --- | --- |"]
