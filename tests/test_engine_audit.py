@@ -164,3 +164,34 @@ def test_twin_blades_must_hit_someone():
     n = g.strength(w, challenging=True)
     g.do(("challenge", w, theirs))
     assert g.c(theirs).zone == "discard" and g.c(w).damage == n and g.c(mine).damage == 0
+
+
+REMEMBER, JEBIDIAH, HERCULES, TIME_TO_GO = "14-29", "12-117", "12-123", "10-131"
+
+
+def test_remember_me_plays_from_discard_exerted_once_per_name():
+    g = make_game(p0_hand=[REMEMBER], ink=(12, 7))
+    from lorcana.engine import CardInst
+    pl, uid = g.players[0], max(g.cards) + 1
+    for did in (JEBIDIAH, JEBIDIAH, HERCULES):
+        g.cards[uid] = CardInst(uid, did, 0, zone="discard", entered_turn=0)
+        g._owned.add(uid)
+        pl.discard.append(uid)
+        uid += 1
+    jebs = [u for u in pl.discard if g.cards[u].def_id == JEBIDIAH]
+    herc = find(g, 0, HERCULES, "discard")
+    assert not any(a[0] == "play" and a[1] in jebs for a in g.legal_actions())
+    g.do(("play", find(g, 0, REMEMBER, "hand")))
+    jeb = next(a[1] for a in g.legal_actions() if a[0] == "play" and a[1] in jebs)
+    g.do(("play", jeb))
+    assert g.cards[jeb].zone == "play" and g.cards[jeb].exerted
+    acts = g.legal_actions()
+    assert not any(a[0] in ("play", "shift") and g.cards[a[1]].d.name == "Jebidiah Farnsworth" for a in acts)
+    assert ("play", herc) in acts
+
+
+def test_time_to_go_banishes_own_and_draws_two():
+    g = make_game(p0_play=[JEBIDIAH], p0_hand=[TIME_TO_GO])
+    jeb = find(g, 0, JEBIDIAH)
+    g.do(("play", find(g, 0, TIME_TO_GO, "hand")))
+    assert g.cards[jeb].zone == "discard" and len(g.players[0].hand) == 2

@@ -103,6 +103,8 @@ def _has_named(g, p, name, exclude=None):
 
 def can_play_char(g, p, uid):
     c = g.cr(uid)
+    if g.turn_fx and (p + 2, c.d.name) in g.turn_fx:   # Remember Me: name played from the discard this turn
+        return False
     if c.def_id == "14-15":   # Clawhauser: only if you played another character this turn
         return g.players[p].chars_played >= 1
     return True
