@@ -17,6 +17,7 @@ Each suggested plan is played out again on the sim game the advice was built on 
                         opponent's hand), or a later step plays or uses such a card as if it were known
 - error  order-after    a "when you play this, if you played another character this turn" card (Day Camp Judy,
                         Clawhauser, ...) played first while the plan plays another character after it
+- warn   after-alone    such a card played as the first character while another character fits in the ink before it
 - warn   info-first     a move that draws or looks at cards comes after other moves it could have gone before
                         (not when an earlier step made it cheaper, e.g. Grandmother Willow before a free Bobby)
 - warn   inked-discount the plan inks a character that a later step's discount makes affordable this turn
@@ -44,7 +45,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "replay_cases")
 SOURCES = [CASES, os.path.join(ROOT, "data", "live-games"), os.path.join(ROOT, "data", "flagged", "flags.jsonl"),
            os.path.join(ROOT, "data", "replays")]
-SEVERITY = {"illegal": "error", "hidden-info": "error", "order-after": "error", "info-first": "warn",
+SEVERITY = {"after-alone": "warn", "illegal": "error", "hidden-info": "error", "order-after": "error", "info-first": "warn",
             "missed-ink": "warn", "inked-discount": "warn", "same-name": "warn", "engine-split": "warn", "fallback": "note"}
 
 _INFO = re.compile(r"\bDRAWS?\b|LOOK AT THE TOP|REVEALS? THE TOP")
@@ -93,13 +94,23 @@ def _hidden(g, me):
 
 
 def _where(g, uids):
+    """Where each card is: (player, zone, index from the top, index from the bottom)."""
     pos = {}
     for q, pl in enumerate(g.players):
         for z in ("deck", "hand", "discard", "inkwell", "play"):
-            for i, u in enumerate(getattr(pl, z, None) or []):
+            cards = getattr(pl, z, None) or []
+            for i, u in enumerate(cards):
                 if u in uids:
-                    pos[u] = (q, z, i)
+                    pos[u] = (q, z, i, len(cards) - 1 - i)
     return pos
+
+
+def _moved(a, b):
+    """A card the step touched: it changed zone, or moved within its deck from both ends (a draw above it or a
+    card put under it shifts it from one end only, and doesn't show it)."""
+    if a is None or b is None or a[:2] != b[:2]:
+        return a != b
+    return a[2] != b[2] and a[3] != b[3]
 
 
 def _cost(g, u):
@@ -144,6 +155,14 @@ def check_plan(g, pols, me, raw, shown=None, first_legal=None):
                 any(is_char(h, b) and h.name(b[1]) not in AFTER_CHAR for b in raw[i + 1:] if b[0] != "end"):
             issues.append(_issue("order-after", i, f"'{text}' comes before the other character the plan plays, so "
                                                    "its 'if you played another character this turn' is wasted"))
+        elif is_char(h, a) and h.name(a[1]) in AFTER_CHAR and not h.players[me].chars_played:
+            room = h.ink_available(me) - _cost(h, a[1])
+            setup = [b for b in legal if is_char(h, b) and b[0] == "play" and h.name(b[1]) not in AFTER_CHAR
+                     and _cost(h, b[1]) <= room]
+            if setup:
+                issues.append(_issue("after-alone", i, f"'{text}' is the first character this turn, but "
+                                                       f"{h.name(setup[0][1])} fits in the ink before it and would "
+                                                       "turn on its 'if you played another character' ability"))
         if info_move(h, a):
             cheaper = a[0] == "play" and _cost(h, a[1]) < _cost(g, a[1])    # an earlier step set it up
             if seen_non_info is not None and a in start_legal and not cheaper:
@@ -173,7 +192,7 @@ def check_plan(g, pols, me, raw, shown=None, first_legal=None):
         extra = [l.split(": ", 1)[-1] for l in h.log_lines[n0 + 1:]]
         out_text = shown[i] if shown and i < len(shown) else text + ("  [" + "; ".join(extra) + "]" if extra else "")
         after = _where(h, hidden)
-        touched = {u for u in hidden if before.get(u) != after.get(u)}
+        touched = {u for u in hidden if _moved(before.get(u), after.get(u))}
         own = {h.name(u) for u in _uids(a)}
         # a name we can see in our own hand isn't a leak (Bobby discarding the second Grandmother Willow)
         leaked = sorted({h.name(u) for u in touched if h.name(u) not in own and h.name(u) not in in_hand and
