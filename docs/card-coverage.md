@@ -5,10 +5,10 @@ through Hyperia City (set 14), plus older cards reprinted there.
 
 **1229 Core cards: 232 vanilla (keywords only, always work) and 997 with ability text.** Of those 997:
 
-- **parser:** 557 (55.9%) are read in full by the text parser alone.
+- **parser:** 558 (56.0%) are read in full by the text parser alone.
 - **override:** 997 (100.0%) have every line covered once the hand-written replacements in `custom*.py` are added, with no dropped rider and no handler that does nothing. This is the old "fully working" number; it says the card was parsed or hand-coded, not that it does what it says.
 - **structured:** 570 (57.2%) are covered with structured effects only, which bots can inspect. The rest run opaque Python handlers (`("py", fn)`) or are hand-written in `abilities.py`.
-- **verified:** 139 (13.9%) are named in a test (an upper bound: a card used as filler counts).
+- **verified:** 151 (15.1%) are named in a test (an upper bound: a card used as filler counts).
 
 Keywords (Shift, Evasive, Bodyguard, Ward, Rush, Resist, Challenger, Singer, Sing Together, Support, Reckless, Alert, Boost) work on every card.
 
@@ -16,13 +16,13 @@ Keywords (Shift, Evasive, Bodyguard, Ward, Rush, Resist, Challenger, Singer, Sin
 | --- | --- | --- | --- | --- | --- |
 | 2 | 1 | 0 | 1 | 0 | 0 |
 | 4 | 1 | 0 | 1 | 0 | 0 |
-| 9 | 164 | 126 | 164 | 125 | 28 |
-| 10 | 161 | 96 | 161 | 97 | 20 |
-| 11 | 167 | 86 | 167 | 86 | 27 |
-| 12 | 163 | 88 | 163 | 93 | 17 |
+| 9 | 164 | 126 | 164 | 125 | 30 |
+| 10 | 161 | 96 | 161 | 97 | 23 |
+| 11 | 167 | 86 | 167 | 86 | 29 |
+| 12 | 163 | 88 | 163 | 93 | 19 |
 | 13 | 171 | 74 | 171 | 81 | 23 |
-| 14 | 169 | 87 | 169 | 88 | 24 |
-| all | 997 | 557 | 997 | 570 | 139 |
+| 14 | 169 | 88 | 169 | 88 | 27 |
+| all | 997 | 558 | 997 | 570 | 151 |
 
 ## Parser gaps that block the most cards
 

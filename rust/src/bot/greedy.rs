@@ -419,6 +419,11 @@ impl KeepValues<'_> {
         if rw != 0.0 {
             sk += rw * recur_keep(self.g, self.p, u, &self.hand);
         }
+        // hand-aware human ink model (bot/handink.rs, opt-in BotConfig.hand_ink) in place of the card-only one
+        let (hw, hb) = super::handink::cfg();
+        if hw != 0.0 && self.v2 {
+            return hb * self.base(u) - hw * super::handink::score(self.g, u, &self.hand, self.ink_now) + sk;
+        }
         self.base(u) - eval::HUMAN_INK * nets::ink_score(dd.id, dd.cost, copies, self.ink_now) + sk
     }
 }
