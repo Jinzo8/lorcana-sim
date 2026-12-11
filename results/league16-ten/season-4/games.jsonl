@@ -272,3 +272,8 @@
 {"stage":"semifinal","a":"ZACH","b":"MOOO-TURNPLAN","g":3,"seed":5510003,"a_first":true,"w":1.0,"lore":[21,10],"turns":13,"deck_a":"amber-steel-worlds","deck_b":"emerald-steel-mexico"}
 {"stage":"semifinal","a":"ZACH","b":"MOOO-TURNPLAN","g":4,"seed":5510004,"a_first":false,"w":1.0,"lore":[21,16],"turns":14,"deck_a":"amber-steel-worlds","deck_b":"emerald-steel-mexico"}
 {"stage":"semifinal","a":"ZACH","b":"MOOO-TURNPLAN","g":5,"seed":5510005,"a_first":false,"w":1.0,"lore":[22,12],"turns":14,"deck_a":"amber-steel-worlds","deck_b":"emerald-steel-mexico"}
+{"stage":"final","a":"ZACH","b":"STARSCREEN","g":0,"seed":5520000,"a_first":true,"w":1.0,"lore":[20,7],"turns":11,"deck_a":"amber-steel-worlds","deck_b":"detectives-worlds"}
+{"stage":"final","a":"ZACH","b":"STARSCREEN","g":1,"seed":5520001,"a_first":false,"w":1.0,"lore":[20,14],"turns":24,"deck_a":"amber-steel-worlds","deck_b":"detectives-worlds"}
+{"stage":"final","a":"ZACH","b":"STARSCREEN","g":2,"seed":5520002,"a_first":false,"w":0.0,"lore":[16,20],"turns":13,"deck_a":"amber-steel-worlds","deck_b":"detectives-worlds"}
+{"stage":"final","a":"ZACH","b":"STARSCREEN","g":3,"seed":5520003,"a_first":true,"w":1.0,"lore":[22,4],"turns":13,"deck_a":"amber-steel-worlds","deck_b":"detectives-worlds"}
+{"stage":"final","a":"ZACH","b":"STARSCREEN","g":4,"seed":5520004,"a_first":false,"w":1.0,"lore":[20,3],"turns":14,"deck_a":"amber-steel-worlds","deck_b":"detectives-worlds"}
