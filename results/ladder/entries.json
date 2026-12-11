@@ -107,6 +107,18 @@
     "added": "2026-12-10",
     "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
   },
+  "search-expose": {
+    "bot": "mooo+search:expose=0.01",
+    "commit": "44aa461+dirty",
+    "added": "2026-12-11",
+    "note": "quest exposure penalty 0.01"
+  },
+  "search-expose5": {
+    "bot": "mooo+search:expose=0.05",
+    "commit": "44aa461+dirty",
+    "added": "2026-12-11",
+    "note": "quest exposure penalty 0.05"
+  },
   "search-focus": {
     "bot": "mooo+search:focus=true",
     "commit": "claude/focus-fire",
