@@ -214,6 +214,10 @@ def action_from_duels(a):
     elif a.get("cardId") or a.get("cardInstanceId"):
         add(a.get("cardId"), a.get("cardInstanceId"), a.get("cardName"))
     out = {"kind": kind, "seat": seat, "cards": cards, "refs": refs, "names": names, "source": "duels"}
+    if isinstance(a.get("singers"), list) and a["singers"]:
+        # a song sung instead of paid for: the characters that exerted to sing it (instance ids and names only)
+        out["singers"] = [x.get("instanceId") for x in a["singers"] if isinstance(x, dict)]
+        out["singer_names"] = [x.get("cardName") for x in a["singers"] if isinstance(x, dict)]
     extra = {k: a[k] for k in ("loreGained", "damageToDefender", "damageToAttacker", "defenderBanished",
                                  "attackerBanished", "abilityName", "cardType", "source") if k in a}
     if extra:

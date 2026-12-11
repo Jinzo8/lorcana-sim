@@ -254,3 +254,4 @@ partly the replay's doing, but the trap is real for any small hand.
 
 The standing gaps are unchanged: the bot quests about 20% more than humans and uses fewer activated abilities.
 In this batch humans also attacked locations (Land of the Dead) on turns the bot quested instead.
+
