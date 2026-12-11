@@ -5,6 +5,7 @@
 //!
 //! Overlay only: nothing here changes how the bots play.
 
+pub mod bench;
 pub mod line;
 pub mod mull;
 pub mod text;
