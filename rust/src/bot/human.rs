@@ -120,6 +120,9 @@ pub struct BotConfig {
     /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
     /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
     pub recur: f64,
+    /// mulligan: keep a cheap sweeper ("each opposing", cost <= 4) unless the opponent is shown as slow
+    /// (mullmodel.rs `sweep_bonus`), +0.1 x W win chance; 0 = off. Rust only, opt-in ("+cfg:mull_sweep=1").
+    pub mull_sweep: f64,
     /// HUMAN (Hayden, 2026-12-11): play only what was learned from people. The v5 human move model's top move with
     /// no hand-written lean and no Support plan or challenge-first reordering (see also `ink_human`). The roster also leaves
     /// the deck notes, deep principles and turn planner off for it. The hard rules and the pruning of moves that
@@ -165,6 +168,7 @@ impl BotConfig {
             "hand_ink_pair" => self.hand_ink_pair = num()?,
             "hand_mull" => self.hand_mull = num()?,
             "recur" => self.recur = num()?,
+            "mull_sweep" => self.mull_sweep = num()?,
             "guard" => self.guard = flag()?,
             "policy" => self.policy = flag()?,
             "combo_gate" => self.combo_gate = flag()?,
@@ -309,6 +313,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         hand_ink_pair: 1.0,
         hand_mull: 0.0,
         recur: 0.0,
+        mull_sweep: 0.0,
         pure: false,
         ink_human: false,
     };
@@ -794,10 +799,13 @@ impl Policy for HumanPolicy {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         if self.cfg.mull_model != 0.0 {
             let seed = hand.iter().fold(g.first as u64 * 1_000_003 + p as u64, |a, &u| a.wrapping_mul(31).wrapping_add(u as u64 + 7));
-            let picked = if self.cfg.hand_mull != 0.0 {
-                let w = self.cfg.hand_mull;
-                let logits = super::handink::keep_logits(g, hand, g.first == p);
-                let bonus = move |kept: &[bool]| w * super::handink::keep_loglik(&logits, kept);
+            let (hw, sw) = (self.cfg.hand_mull, self.cfg.mull_sweep);
+            let picked = if hw != 0.0 || sw != 0.0 {
+                let logits = if hw != 0.0 { Some(super::handink::keep_logits(g, hand, g.first == p)) } else { None };
+                let bonus = |kept: &[bool]| {
+                    logits.as_ref().map_or(0.0, |l| hw * super::handink::keep_loglik(l, kept))
+                        + super::mullmodel::sweep_bonus(g, p, hand, kept, sw)
+                };
                 super::mullmodel::choose_with(g, p, hand, seed, Some(&bonus))
             } else {
                 super::mullmodel::choose(g, p, hand, seed)

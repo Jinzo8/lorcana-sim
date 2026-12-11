@@ -155,6 +155,30 @@ fn opp_set(g: &Game, p: u8) -> Vec<usize> {
     }
 }
 
+// ---------------------------------------------------------------- sweeper keep (opt-in, Rust only)
+
+/// A cheap sweeper: costs 4 or less and its text hits "each opposing" character (Malicious, Mean, and Scary;
+/// To Wither a Flower). Read from the text, no card names.
+fn cheap_sweeper(id: &str) -> bool {
+    crate::cards::by_id(id).is_some_and(|d| d.cost <= 4 && d.text.to_ascii_lowercase().contains("each opposing"))
+}
+
+/// The sweeper keep bonus (BotConfig.mull_sweep) for a candidate keep, in win-chance units: 0.1 x w when it keeps
+/// at least one cheap sweeper and the opponent is not shown as a slow deck. Circle of Life vs Amber/Steel and
+/// Princess, keep-7 MOOO games: hands holding Malicious won 29% vs 18% without (668 hands), yet the model sent it
+/// back ~100% of the time (results/control-human).
+pub fn sweep_bonus(g: &Game, p: u8, hand: &[Uid], kept: &[bool], w: f64) -> f64 {
+    if w == 0.0 || !hand.iter().zip(kept).any(|(&u, &k)| k && cheap_sweeper(g.c(u).d.id)) {
+        return 0.0;
+    }
+    if let Some(c) = super::matchup::opp_colors(g, p) {
+        if super::matchup::profile(c).is_some_and(|pr| pr.fast < 0.5) {
+            return 0.0;
+        }
+    }
+    0.1 * w
+}
+
 /// The cards to send back, or None when the model doesn't know this deck.
 pub fn choose(g: &Game, p: u8, hand: &[Uid], seed: u64) -> Option<Vec<Uid>> {
     choose_with(g, p, hand, seed, None)
