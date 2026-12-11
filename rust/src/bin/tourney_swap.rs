@@ -34,6 +34,9 @@ fn main() {
     let n: u64 = arg(&args, "--n").map_or(10, |x| x.parse().unwrap());
     let seed: u64 = arg(&args, "--seed").map_or(7, |x| x.parse().unwrap());
     let out = arg(&args, "--out").unwrap().to_string();
+    // --a-first: the series' first-listed side goes first in every game; --no-swap: only the original decks
+    let a_always = args.iter().any(|a| a == "--a-first");
+    let no_swap = args.iter().any(|a| a == "--no-swap");
     let threads: usize = arg(&args, "--threads").map(|x| x.parse().unwrap()).unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()));
     // the pairings, in the order they first appear
     let mut pairs: Vec<(String, String)> = Vec::new();
@@ -53,6 +56,9 @@ fn main() {
     let mut jobs = Vec::new();
     for (p, (a, b)) in pairs.iter().enumerate() {
         for swapped in [false, true] {
+            if swapped && no_swap {
+                continue;
+            }
             for k in 0..n {
                 if !have.contains(&(a.clone(), b.clone(), swapped, k)) {
                     // same deal seed for the original and the swapped game k: only the decks' owners change
@@ -69,6 +75,7 @@ fn main() {
     let hs: Vec<_> = (0..threads)
         .map(|_| {
             let (jobs, next, file, ent) = (jobs.clone(), next.clone(), file.clone(), ent.clone());
+            let a_always = a_always;
             std::thread::spawn(move || loop {
                 let i = {
                     let mut x = next.lock().unwrap();
@@ -80,7 +87,7 @@ fn main() {
                 let (ea, eb) = (f(&a), f(&b));
                 let (da, db) = if swapped { (eb.2.clone(), ea.2.clone()) } else { (ea.2.clone(), eb.2.clone()) };
                 let (dva, dvb) = (deck(&da).unwrap(), deck(&db).unwrap());
-                let a_first = k % 2 == 0;
+                let a_first = a_always || k % 2 == 0;
                 let pa = roster::build(&ea.1, s * 13 + 1).unwrap();
                 let pb = roster::build(&eb.1, s * 13 + 2).unwrap();
                 let mut g = Game::new([&dva, &dvb], [pa, pb], s, Some(if a_first { 0 } else { 1 }));
