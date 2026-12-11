@@ -389,10 +389,21 @@ pub const CLASSIC_DECKS: [&str; 8] = [
 ];
 
 /// lorcana/decks.py deck_pool: "" or "proven" = PROVEN_DECKS, "classic" = CLASSIC_DECKS, else comma-separated names.
+/// Rust only: "s14" = every named deck with a set 14 card (the set 14 format's decks), sorted by name.
 pub fn deck_pool(spec: &str) -> Vec<String> {
     match spec {
         "" | "proven" => PROVEN_DECKS.iter().map(|s| s.to_string()).collect(),
         "classic" => CLASSIC_DECKS.iter().map(|s| s.to_string()).collect(),
+        "s14" => {
+            let mut v: Vec<String> = db()
+                .decks
+                .iter()
+                .filter(|(n, ids)| !n.starts_with("py:") && ids.iter().any(|i| i.starts_with("14-")))
+                .map(|(n, _)| n.clone())
+                .collect();
+            v.sort();
+            v
+        }
         _ => spec.split(',').filter(|x| !x.is_empty()).map(String::from).collect(),
     }
 }

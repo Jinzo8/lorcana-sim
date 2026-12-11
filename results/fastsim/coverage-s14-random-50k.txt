@@ -1,0 +1,9 @@
+50000 games in 11.32s on 4 thread(s) = 4416 games/s; bots random vs random, decks random:s14
+avg 30.0 turns, first player won 49.8%, 3 with no winner (turn cap), 0 crashed
+
+per-card report: ../results/fastsim/cards-s14-random-50k.csv
+
+ability coverage: 163 cards with a triggered or activated ability were in a deck; 160 changed the game at least once; 163 were played 50+ times, and 3 of those never changed the game:
+  9-36       Rafiki - Mystical Fighter (character): played 7264, hooks ran 3424
+  14-23      Mickey Mouse - Best in Town (character): played 6870, hooks ran 24635
+  11-11      Chief Powhatan - Protective Leader (character): played 4859, hooks ran 11929
