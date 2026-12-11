@@ -207,8 +207,13 @@ keep-or-not deals: hands dealt both now keep both 38 of 44 (v1: 0; old: 0); With
 51 (v1: 40). Same 256 paired games: **27.0% -> 28.9% (+2.0 ± 4.8)**; Amber/Steel -1.6 ± 6.5, Princess +5.5 ± 7.0
 (`col-256/paired-sweep-v2.jsonl`). Same picture as v1: small, positive, not proven.
 
-**Default (Hayden, 2026-12-11):** on for Circle of Life only. Roster bots get `mull_sweep_col` (weight 1 when the
-deck matches the "circle-of-life" deck note), so Emerald/Amethyst and every other deck mulligan as before.
-Check, 1,200 MOOO keeps vs Amber/Steel and Princess: Circle of Life kept Malicious 59 of 59, Emerald/Amethyst 0 of
-62. `+cfg:mull_sweep_col=0` turns it off; `+cfg:mull_sweep=W` turns it on for every deck. The ladder gauntlet is
-pinned with `mull_sweep_col=0`.
+**Default (Hayden, 2026-12-11):** on for any deck holding both Malicious, Mean, and Scary and To Wither a Flower
+(read from card text: a cheap "each opposing" sweeper that deals damage plus one that hits damaged characters).
+Among the proven lists that is Circle of Life; Emerald/Ruby (outside the pool) has both too. Emerald/Amethyst has
+Malicious but no Wither, so it mulligans as before. Roster bots get `mull_sweep_col` (weight 1 for such decks).
+Decks the learned mulligan model doesn't know (Emerald/Ruby) use the keep-rate mulligan, which has no win-chance
+scale to add to, so `mullmodel::sweep_keep` takes a sent-back sweeper out of the mulligan when keeping it raises
+the bonus. Check, 3,000 MOOO mulligans across the 9 proven decks plus Emerald/Ruby, vs Amber/Steel and Princess:
+Circle of Life kept Malicious 18 of 20 and both cards 5 of 6; Emerald/Ruby 0 of 27 before, 26 of 27 after (both
+cards 7 of 8); Emerald/Amethyst 0 of 28. `+cfg:mull_sweep_col=0` turns it off; `+cfg:mull_sweep=W` turns it on
+for every deck. The ladder gauntlet is pinned with `mull_sweep_col=0`. No win-rate test on Emerald/Ruby.
