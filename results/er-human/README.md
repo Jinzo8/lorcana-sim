@@ -48,6 +48,13 @@ hero mooo+search vs mooo+search and CODY, seed 700000; paired differences with 9
 | the human move model as the search's bot (human+search) | roster | -26 ± 19 (stopped at 38 games) |
 | Retro Evolution Device: Prince Phillip instead of The Leviathan when its sweep does more | `erline::choose` | +0.9 ± 1.1 |
 
+| Hayden's plan: Photo turn 1, mill with it every turn to hit The Torn Corner for free; Corner sent back in the mulligan and inked rather than hard-cast | note `want` Photo 3.0, `mull_keep`, `keep` Corner 2.0, `engine_first` Photo "always" | -2.8 ± 4.1 (vs the Phillip build) |
+| the same without forcing the mill every turn | as above, no `engine_first` | +0.1 ± 3.9 |
+
+In the Photo-mill runs the Photo was used 6.2 (4.4) times a game instead of 3.8 and the Corner was hard-cast 0.16
+times instead of 0.69, but the Corner then drew only 1.2 (0.9) times a game instead of 2.1: milling into it didn't
+make up for the copies no longer cast. Photo on turn 1 stayed at ~55% of games (limited by having it in hand).
+
 Files: `bench/<run>.jsonl` (one line per game, events stripped) and `bench/notes-*.json` (the note each run used,
 through `LORCANA_DECK_NOTES`).
 
