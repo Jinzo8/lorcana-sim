@@ -197,6 +197,18 @@
     "added": "2026-12-11",
     "note": ""
   },
+  "temp-off": {
+    "bot": "mooo+search",
+    "commit": "2ecc650+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "temp15": {
+    "bot": "mooo+search:leaf_temp=1.5",
+    "commit": "2ecc650+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
   "tp-base": {
     "bot": "mooo+turnplan",
     "commit": "7be952a+dirty",
