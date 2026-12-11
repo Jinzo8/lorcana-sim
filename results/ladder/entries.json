@@ -53,6 +53,12 @@
     "added": "2026-12-11",
     "note": "rebrand candidates 2026-12-11; 8 blocks"
   },
+  "human-search": {
+    "bot": "human+search",
+    "commit": "7ac4a48",
+    "added": "2026-12-11",
+    "note": ""
+  },
   "kriston": {
     "bot": "kriston",
     "commit": "7b43da2",
@@ -260,6 +266,12 @@
   "tp-x20": {
     "bot": "mooo+turnplan:expose=0.2",
     "commit": "7be952a+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "zach-1211": {
+    "bot": "zach",
+    "commit": "7ac4a48",
     "added": "2026-12-11",
     "note": ""
   },
