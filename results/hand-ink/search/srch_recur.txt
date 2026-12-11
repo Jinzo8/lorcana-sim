@@ -1,0 +1,4 @@
+A = mooo+search   B = mooo+search+cfg:recur=1   opponent mooo+search
+all                                B-A  +0.7 ±  1.5  (A  32.7%  B  33.3%, n=300)
+control hero vs aggro              B-A  +0.7 ±  1.5  (A  32.7%  B  33.3%, n=300)
+  circle-of-life-worlds            B-A  +0.7 ±  1.5  (A  32.7%  B  33.3%, n=300)
