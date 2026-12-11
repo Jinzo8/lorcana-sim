@@ -168,7 +168,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, facts(body["duels"], my_deck, body.get("opp_deck"), body.get("opp_inked")))
             if self.path == "/log":
                 gid = body.pop("game_id", None)
-                if any(isinstance(body.get(k), dict) and has_decoys(body[k]) for k in ("duels", "state", "last_state")):
+                if any(isinstance(body.get(k), (dict, list)) and has_decoys(body[k]) for k in ("duels", "state", "last_state", "entries")):
                     if gid not in _decoy_games:   # one marker per game instead of fake snapshots
                         _decoy_games.add(gid)
                         log_event(gid, {"type": "decoy", "note": "duels.ink sent decoy (fake) game data; not logged"})

@@ -660,9 +660,38 @@ def add_live_discounts(snaps):
                 st["players"][int(pid) - 1]["discounts"] = list(d)
 
 
+# duels.ink game log entries that are bookkeeping, not something a player did or chose
+MOVE_LOG_SKIP = {"TURN_START", "TURN_READY", "TURN_SET", "TURN_DRAW", "CARD_DRAWN", "GAME_START", "GAME_END",
+                 "TIMER_STARTED", "TIMER_INCREMENT", "TIMER_PAUSED", "TIMER_RESUMED", "INITIAL_HAND"}
+
+
+def move_log(entries):
+    """duels.ink's own move log (the overlay's "moves" records, overlay 0.7.5+) in short form, or None.
+    A spectator is sent the whole log, so it also covers the turns before the overlay joined the game.
+    {"entries": n, "turns": [first, last], "first": seat that took turn 1, "mulligans": {seat: cards put back},
+     "moves": [[turn, seat, entry type, [card ids]], ...]} in game order."""
+    if not entries:
+        return None
+    es = sorted(entries, key=lambda e: (e.get("timestamp") or 0, e.get("id") or ""))
+    seat = lambda e: e["player"] - 1 if e.get("player") in (1, 2) else None
+    ids = lambda e: [r.get("id") or r.get("definitionId") or r.get("cardId") for r in e.get("cardRefs") or [] if isinstance(r, dict)]
+    turns = [e["turnNumber"] for e in es if isinstance(e.get("turnNumber"), int)]
+    first = next((seat(e) for e in es if e.get("type") == "TURN_START" and e.get("turnNumber") == 1), None)
+    mull = {}
+    for e in es:
+        if e.get("type") == "MULLIGAN" and seat(e) is not None:
+            m = re.search(r"mulliganed (\d+)", str(e.get("message") or ""))
+            mull[str(seat(e))] = int(m.group(1)) if m else (0 if re.search(r"kept|keep", str(e.get("message") or ""), re.I) else None)
+    moves = [[e.get("turnNumber"), seat(e), e["type"], [c for c in ids(e) if c]]
+             for e in es if e.get("type") and e["type"] not in MOVE_LOG_SKIP]
+    return {"entries": len(es), "turns": [min(turns), max(turns)] if turns else [None, None], "first": first,
+            "mulligans": mull, "moves": moves}
+
+
 def build_live_game(gid, g, sim=True):
     sources = {s for s in g["sources"] if s}
     snaps, results, pending_flags, info = [], [], 0, None
+    move_entries, move_ids = [], set()
     for r in g["records"]:
         t = r.get("type")
         if t == "snapshot" and isinstance(r.get("state"), dict) and r["state"].get("players"):
@@ -678,6 +707,11 @@ def build_live_game(gid, g, sim=True):
             pending_flags += 1
         elif t == "players":
             info = r
+        elif t == "moves":
+            for e in r.get("entries") or []:
+                if isinstance(e, dict) and e.get("id") and e["id"] not in move_ids:
+                    move_ids.add(e["id"])
+                    move_entries.append(e)
     if not snaps:
         return None, []
     add_live_discounts(snaps)
@@ -752,6 +786,19 @@ def build_live_game(gid, g, sim=True):
         if winner is not None and d["seat"] in (0, 1):
             d["won"] = d["seat"] == winner
     played_at = snaps[0].get("t")
+    mlog = move_log(move_entries)
+    if mlog:
+        # cards a player inked or played before we started watching count as seen too: per card, the larger of
+        # the copies seen in the snapshots and the copies the log has them ink or play (at most 4)
+        for p in (0, 1):
+            logged = Counter(cards[0] for _, q, kind, cards in mlog["moves"]
+                             if q == p and kind in ("CARD_INKED", "CARD_PLAYED") and cards)
+            have = Counter(seen[p].values())
+            for cid, n in logged.items():
+                for k in range(have[cid], min(n, 4)):
+                    seen[p][("log", cid, k)] = cid
+        if first is None:
+            first = mlog.get("first")
     rec = {
         "schema": SCHEMA, "game_id": gid, "source": "live", "pov": pov,
         "files": g["files"], "readers": sorted(sources),
@@ -768,6 +815,7 @@ def build_live_game(gid, g, sim=True):
         "first": first, "winner": winner, "end_reason": reason,
         "turns": [first_turn, last_turn], "snapshots": len(states),
         "unknown_cards": unknown, "flags": pending_flags,
+        "move_log": mlog,
         "quality": {"complete": complete, "from_start": bool(first_turn is not None and first_turn <= 2),
                     "has_result": winner is not None, "result_conflict": conflict,
                     "exact_moves": has_exact,

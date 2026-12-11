@@ -11,6 +11,7 @@ Written by `advisor/server.py` to `data/live-games/<game_id>.jsonl` (override wi
 | `result` | `winner`, `me`, `state` | when the game data reports a winner / game over |
 | `end` | `last_state` | a new game started on the same page (game ended without a result message) |
 | `players` | `queue`, `average_elo`, `players` ([{name, mmr, peak, games, wins, losses, inks}] for seats 0 and 1) | spectated games, at the start (from duels.ink's live games list) |
+| `moves` | `entries`: duels.ink's own game log entries (`id`, `turnNumber`, `player` 1/2, `type` such as `CARD_INKED` / `CARD_PLAYED` / `CARD_ATTACK` / `CHOICE_RESOLVED` / `MULLIGAN`, `message`, `cardRefs`, `data`), each entry once | overlay 0.7.5+: whenever duels.ink sends new log entries. A spectator is sent the whole log, so it starts at turn 1 even when the overlay joined later |
 | `flag` | `note` | you pressed "This looks wrong" (the full moment goes to `data/flagged/flags.jsonl`) |
 
 `state` is the advisor format described at the top of `advisor/state.py`, so any snapshot can
@@ -52,6 +53,10 @@ every exactly-logged move in the sim and lists where the sim and duels.ink disag
   so their moves are worked out from snapshot diffs. A move followed by the old position with no move is
   duels.ink's free undo and is dropped.
 - `result.winner` is a seat (0/1) from the duels.ink reader but duels.ink's player id (1/2) from the generic reader.
+- The move log (`moves` records) is kept per game as `move_log` in `games.jsonl`: first player, cards each player
+  put back in the mulligan, and every logged move as `[turn, seat, entry type, [card ids]]`, including the turns before
+  the overlay joined. Cards a player inked or played in those turns count in `deck_seen`. Not yet used to rebuild
+  board positions for the turns that have no snapshot.
 - First run and findings: `results/human-games/FINDINGS.md`.
 - Into the Rust human move model: `rust/target/release/policy_data --decisions data/human-live/decisions.jsonl
   --out data/policy-live` turns the imported decisions into training positions for `policy_train` (flagged as live,
