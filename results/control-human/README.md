@@ -1,0 +1,110 @@
+# Control decks in human games: where the bots differ (2026-12-11)
+
+Hayden asked for every human game where a human pilots a control deck, and for the gaps in bot play, especially
+against aggro. Data: the 230 games imported on 2026-12-10/11 (`/mnt/project-files/spectate-2026-12-10/`: 221
+spectated, 9 Hayden's own), with ~2,070 human turns replayed through `mooo+search` by `tools/spectate_vs_bot.py`.
+Script: `python tools/spectate_control.py <dir>` (full output in `output.txt`).
+
+The 5,990 to 8,476 older duels.ink replays are on Hayden's PC only and are not in this analysis.
+
+## How a deck was labelled control
+
+Per seat, from the distinct cards it showed (seats with fewer than 5 distinct cards are "unknown"):
+
+- **control**: shows 2 or more sweepers / hard removal / inevitability cards (Malicious Mean and Scary, To Wither a
+  Flower, Circle of Life, The Leviathan, Olaf - Snowman of Action, Milo Thatch - Getting His Hands Dirty, Aladdin &
+  Genie, Don Karnage - Debonair Pirate, Chernabog, Raging Storm, Strange Things, Prince Phillip, Three Arrows, He
+  Hurled His Thunderbolt, Windstorm, Red Moon Ritual, Retro Evolution Device), or 1 with an average shown cost of
+  3.4 or more.
+- **aggro**: Amber/Steel, or closest proven list is Amber/Steel or Princess Aggro, or mono Amber / Emerald-Steel
+  with an average shown cost of 2.8 or less.
+- **midrange**: the rest (Detectives, Porfiry, Amethyst/Steel Merlin's Shop, ...).
+
+| Label | Seats | Main decks |
+| --- | --- | --- |
+| control | 139 | Amber/Emerald Circle of Life 54, Emerald/Ruby Leviathan 29, Sapphire/Steel Three Arrows 15, Amethyst/Emerald 15, Amber/Amethyst Raging Storm 11, Amber/Ruby 8 |
+| aggro | 69 | Amber/Steel 24, Princess (Amber/Emerald) 18, Emerald/Steel 15, Amber 7, Amber/Amethyst Princess 5 |
+| midrange | 191 | Detectives/Porfiry 94, Amethyst/Steel 34, ... |
+
+**Sample sizes.** Control seats: 139 (control vs aggro: 19 games with a result). Complete control turns with a bot
+line: 763, of which **76 are against aggro**. The aggro-specific numbers below are thin; most of the evidence comes
+from all control turns.
+
+**Human control vs aggro went 10-9.** In the sim, the same control decks win 18.5% (Circle of Life vs Amber/Steel)
+and 22% (vs Princess) with MOOO (`results/control-audit`), and 20.6% with the search on. 19 games carry a ±23-point
+95% range, so this says "humans do far better", not by how much.
+
+## What is NOT a gap
+
+Turn by turn, on the same position with the same cards, the bot plays control about as well as the humans:
+
+- **Sweepers clear as much as the humans'.** Opposing characters gone per cast (snapshot diff, human / sim audit):
+  Malicious 0.74 / 0.77, To Wither a Flower 1.93 / 2.01. So the audit's "sweepers fire without set-up" is not a
+  gap against people.
+- **Challenge targets match.** Vs aggro, human/bot targets: lore 1.34/1.34, cost 2.10/2.00 (29 vs 32 challenges).
+  Vs other decks: lore 1.38/1.36, cost 3.67/3.54.
+- **Same plays.** Against aggro the bot left 17 of 150 human plays unplayed (neither played nor inked).
+- **Holding back** is the known gap: humans keep 27% of the characters the bot quests ready, exposed 60% vs 45%.
+  Same rate against aggro (15 of 56). `expose=0.01` is already on.
+
+So the gap is across turns, in which cards the bot keeps, not in how it plays a turn.
+
+## Gaps, biggest first
+
+### 1. The bot inks its song engine (all control decks; strongest finding)
+
+Share of used copies that went to the inkwell (inked / (inked + played)), human control seats vs the sim's
+control audit with the same deck (MOOO; the ink pick is the wrapped bot's instinct with or without the search):
+
+| Card | Human | Bot (sim) |
+| --- | --- | --- |
+| Max Goof - Rebellious Teen (returns a song ≤3 from discard) | 5/30 = 17% | 76% |
+| Strike a Good Match (song, draw 2 discard 1) | 7/44 = 16% | 68% |
+| Meilin Lee - Losing Control (digs for a song) | 8/59 = 14% | 41% |
+| Circle of Life | 7/44 = 16% | 41% |
+| Milo Thatch - Getting His Hands Dirty | 4/28 = 14% | 36% |
+| Junior Woodchuck Guidebook (Amethyst/Emerald) | 3/18 = 17% | 70% |
+| Strange Things / Another Tale to Spin / Olaf (Emerald/Ruby) | 11% / 6% / 2% | 89% / 76% / 39% |
+| Angel - Siren Singer (control card, both ink it) | 24/32 = 75% | 70% |
+
+Spectating usually starts mid-game, which lowers human ink shares overall. But Angel - Siren Singer comes out the
+same for both, and after turn 8 Max Goof - Rebellious Teen is still inked 5/28 by humans. Humans keep the cards
+that bring Malicious back and fill the discard for Max Goof - Karaoke Star (+3 lore with 5 songs). Against a wide
+aggro board a second Malicious is the card that turns the game (it removes 1.27 per cast against aggro).
+
+Why: `keep_values` in `rust/src/bot/greedy.rs` uses a per-card human ink model (`lorcana/data/human_ink.json`)
+fitted over all decks. It rates Max Goof - Rebellious Teen +0.24 and Strike a Good Match +0.08 (ink readily).
+Hand-coded `KEY_CARDS` keep Circle of Life, Malicious and Wither but not the cards that recur or find them.
+
+**Piece:** deck-aware keep weight, opt-in `song_keep=W`. In a deck with enough songs and song payoffs, add a keep
+bonus to songs (cost ≤ 4) and to cards whose text fetches, returns or rewards songs. Found from card text, not
+names, so it works for any deck.
+**Test (short):** (a) `control_audit --deck circle-of-life-worlds` 200 games: the ink share of Max Goof and
+Strike should fall toward humans (behaviour check, minutes). (b) `tools/control_paired.py` with the hero on Circle
+of Life and Amethyst/Emerald vs Amber/Steel and Princess, 128 paired deals with the search on (~20 min).
+Earlier ink pieces measured ~0 (PR 173 `ink_search` -1.7 ± 4.1), so (b) can come back flat.
+
+### 2. Malicious cast as set-up, with nothing to kill (control vs all; 25 turns)
+
+In 25 turns a human cast Malicious when the bot, with the same cards, did not. At the start of those turns 0.08
+opposing characters could die to it (0.41 when both cast it). The humans followed with To Wither a Flower the same
+turn, kept the board damaged for Don Karnage - So Suave (-1 lore for each damaged opponent while he is exerted)
+or Prince Phillip, or used it to cut Olaf's cost and fill the discard for Leviathan and Milo. `lines.rs` finds the
+same-turn Malicious + Wither line, but nothing values damage that pays off next turn, or the lore Don Karnage takes
+away. Against aggro this is 3 turns of 76, so it is mostly a general control gap.
+**Piece:** opt-in leaf term `dmg_setup=W`: value per damaged opposing character when we hold or have in play a
+"damaged" payoff (text: "each opposing damaged", "damaged character"). **Test:** control audit (Malicious cast with
+no kill should go up, Wither / Phillip removed-per-cast up), then the same 128 paired deals.
+
+### 3. Singing the cheap songs (weak)
+
+Humans sang Malicious 57 of 92 times (62%), the bot 29 of 76 (38%), with Strike a Good Match at 43% vs 26%. The bot
+in these replays holds only the cards the human used, so its ink is less tight and paying costs it less. That
+makes this number unreliable. Check it in the sim (control audit: ink left unspent on turns a song was paid for)
+before building anything.
+
+## What would make this stronger
+
+Control vs aggro is 19 games here. The older duels.ink replays on Hayden's PC show the owner's full hand and
+decklist. Running the same labels over them would give exact ink choices (no spectating bias) and enough control
+vs aggro games to measure mulligans and the early turns, which the spectated games mostly miss.
