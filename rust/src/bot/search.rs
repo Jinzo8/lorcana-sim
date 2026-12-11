@@ -172,6 +172,23 @@ pub struct SearchConfig {
     /// makes it cheaper and affordable, e.g. Grandmother Willow's "next character costs 1 less" making a 1-cost
     /// character free (unchanged if that would leave no ink move). The overlay turns it on.
     pub discount_hold: bool,
+    /// choices inside a card's effect (which target, which card to discard, "you may", which mode) are answered by
+    /// rollouts instead of the bot's instinct: the move being resolved is replayed from the position before it,
+    /// once per answer, and played out like any searched move (see `SearchPolicy::choice_search`). Off by default.
+    pub choice_search: bool,
+    /// with `choice_search`: answers tried per choice (the bot's own answer first)
+    pub choice_opts: usize,
+    /// with `choice_search`: rollouts per answer
+    pub choice_sims: usize,
+    /// with `choice_search`: another answer must beat the bot's own by this much win chance to replace it
+    pub choice_margin: f64,
+    /// which card to ink is checked by rollouts: when the bot inks, its own pick and the next `ink_opts - 1`
+    /// different cards it would ink are each played out (ink it, the rest of the turn, `depth` more turns) with
+    /// the same deals, and another card replaces the bot's pick when it wins `ink_margin` more often. Off by default.
+    pub ink_choice: bool,
+    pub ink_opts: usize,
+    pub ink_sims: usize,
+    pub ink_margin: f64,
 }
 
 fn focus_on() -> bool {
@@ -230,7 +247,109 @@ impl Default for SearchConfig {
             expose: expose_on(),
             hold: 2,
             discount_hold: false,
+            choice_search: false,
+            choice_opts: 4,
+            choice_sims: 12,
+            choice_margin: 0.02,
+            ink_choice: false,
+            ink_opts: 3,
+            ink_sims: 16,
+            ink_margin: 0.03,
         }
+    }
+}
+
+/// One answer this player gave while a move resolved (`SearchPolicy::choice_search` replays them in order).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Ans {
+    Choose(&'static str, Option<Choice>),
+    Decide(&'static str, bool),
+    Prefer(&'static str, Uid),
+}
+
+/// The move being resolved: the position before it, the move, and the answers given so far.
+pub struct Pending {
+    snap: Game,
+    act: Action,
+    answers: Vec<Ans>,
+}
+
+/// A rollout bot that first gives a fixed list of answers, in order, to the questions it is asked. `bad` is set
+/// when a question doesn't fit its scripted answer (another kind, or the answer isn't among the options): the copy
+/// has left the real game's path.
+struct Scripted {
+    inner: Box<dyn Policy>,
+    script: Vec<Ans>,
+    i: std::rc::Rc<std::cell::Cell<usize>>,
+    bad: std::rc::Rc<std::cell::Cell<bool>>,
+}
+
+impl Scripted {
+    fn next(&mut self) -> Option<Ans> {
+        let i = self.i.get();
+        let a = self.script.get(i).copied();
+        if a.is_some() {
+            self.i.set(i + 1);
+        }
+        a
+    }
+}
+
+impl Policy for Scripted {
+    fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
+        self.inner.mulligan(g, p, hand)
+    }
+    fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
+        self.inner.choose_action(g, p, actions)
+    }
+    fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        match self.next() {
+            None => self.inner.choose(g, p, kind, options, info),
+            Some(Ans::Choose(k, None)) if k == kind && info.noneable() => None,
+            Some(Ans::Choose(k, Some(c))) if k == kind => match options.iter().position(|o| *o == c) {
+                Some(i) => Some(i),
+                None => {
+                    self.bad.set(true);
+                    self.inner.choose(g, p, kind, options, info)
+                }
+            },
+            Some(_) => {
+                self.bad.set(true);
+                self.inner.choose(g, p, kind, options, info)
+            }
+        }
+    }
+    fn decide(&mut self, g: &Game, p: u8, kind: &'static str, default: bool, uid: Option<Uid>) -> bool {
+        match self.next() {
+            None => self.inner.decide(g, p, kind, default, uid),
+            Some(Ans::Decide(k, b)) if k == kind => b,
+            Some(_) => {
+                self.bad.set(true);
+                default
+            }
+        }
+    }
+    fn prefer(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        match self.next() {
+            None => self.inner.prefer(g, p, kind, options, default),
+            Some(Ans::Prefer(k, u)) if k == kind && options.contains(&u) => u,
+            Some(_) => {
+                self.bad.set(true);
+                default
+            }
+        }
+    }
+    fn typed_decisions(&self) -> bool {
+        self.inner.typed_decisions()
+    }
+    fn tracks_calls(&self) -> bool {
+        self.inner.tracks_calls()
+    }
+    fn has_decide(&self) -> bool {
+        self.inner.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.inner.has_prefer()
     }
 }
 
@@ -390,6 +509,13 @@ pub struct SearchPolicy {
     pub last_scores: Vec<(Action, f64, usize)>,
     /// the rest of the line the last move started (the turn it belongs to, the moves still to play)
     pub line: Option<(i32, Vec<Action>)>,
+    /// the move being resolved, for `choice_search`
+    pub pending: Option<Pending>,
+    /// [choices searched, choices where the search replaced the bot's own answer, choices left to the bot because
+    /// the replay left the real game's path]
+    pub choice_stats: [u64; 3],
+    /// [ink picks checked by rollouts, ink picks the rollouts changed]
+    pub ink_stats: [u64; 2],
 }
 
 /// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
@@ -601,6 +727,10 @@ pub(crate) fn infer_hidden(h: &mut Game, p: u8, rng: &mut PyRandom, lists: &[Vec
     h.refresh_auras();
 }
 
+fn pend_fmt(p: &Option<Pending>) -> String {
+    p.as_ref().map_or(String::new(), |x| x.act.fmt())
+}
+
 impl SearchPolicy {
     /// The search on the human-style bot named `cfg.base` (seeded with `seed`, like the plain bot).
     pub fn new(cfg: SearchConfig, seed: u64) -> Self {
@@ -626,6 +756,204 @@ impl SearchPolicy {
             line: None,
             goal: Goal::None,
             goal_at: (-1, 0),
+            pending: None,
+            choice_stats: [0; 3],
+            ink_stats: [0; 2],
+        }
+    }
+
+    /// `ink_choice`: the bot wants to ink `own`; play out its pick and the other cards it would ink next.
+    fn ink_by_rollout(&mut self, g: &Game, seen: &Game, p: u8, own: Action, inks: &[Action]) -> Action {
+        // one ink move per different card, in the bot's order of preference
+        let def = |a: &Action| super::nets::act_card(a).map(|u| seen.c(u).d.id);
+        let mut rest: Vec<Action> = Vec::new();
+        for a in inks {
+            if def(a) != def(&own) && !rest.iter().any(|b| def(b) == def(a)) {
+                rest.push(a.clone());
+            }
+        }
+        let mut cands = vec![own.clone()];
+        let gr = Greedy::default();
+        while !rest.is_empty() && cands.len() < self.cfg.ink_opts.max(2) {
+            let i = gr.ink_pick(seen, p, &rest);
+            cands.push(rest.remove(i));
+        }
+        if cands.len() < 2 {
+            return own;
+        }
+        self.n += 1;
+        let dseed = mix(self.seed ^ mix(self.n ^ ((g.turn as u64) << 32) ^ 0x1A4B_0000));
+        let lists = if self.cfg.infer { fitting_lists(g, p) } else { vec![] };
+        let sims = self.cfg.ink_sims.max(1);
+        let mut sum = vec![0.0f64; cands.len()];
+        for j in 0..sims as u64 {
+            for (i, a) in cands.iter().enumerate() {
+                sum[i] += self.rollout(g, p, Some(a), &[], dseed ^ mix(j + 1), &lists, self.goal);
+            }
+        }
+        let mut best = 0;
+        for i in 1..cands.len() {
+            if sum[i] > sum[best] {
+                best = i;
+            }
+        }
+        if best != 0 && (sum[best] - sum[0]) / (sims as f64) < self.cfg.ink_margin {
+            best = 0;
+        }
+        self.ink_stats[0] += 1;
+        if best != 0 {
+            self.ink_stats[1] += 1;
+        }
+        if std::env::var_os("LORCANA_SEARCH_LOG").is_some() {
+            let sc: Vec<String> = cands.iter().zip(&sum).map(|(a, x)| format!("{}={:.3}", a.fmt(), x / sims as f64)).collect();
+            eprintln!("INK p{p} t{} -> {} [{}]", g.turn, cands[best].fmt(), sc.join(" "));
+        }
+        cands[best].clone()
+    }
+
+    /// One rollout of the pending move with `script` as our answers: the position before the move, redealt as we
+    /// could know it now (what the move has shown since stays where it is), the move with those answers, then the
+    /// rest of the turn and `depth` more turns as in `rollout`. None when the copy asked different questions than
+    /// the real game did (a random effect, or a hidden card, came out differently).
+    fn choice_rollout(&self, g: &Game, p: u8, pend: &Pending, script: &[Ans], s: u64) -> Option<f64> {
+        let o = Game::opp(p);
+        let bad = std::rc::Rc::new(std::cell::Cell::new(false));
+        let used = std::rc::Rc::new(std::cell::Cell::new(0usize));
+        let [a0, a1] = self.roll_pols(s);
+        let wrap = |inner: Box<dyn Policy>| -> Box<dyn Policy> {
+            Box::new(Scripted { inner, script: script.to_vec(), i: used.clone(), bad: bad.clone() })
+        };
+        let pols: [Box<dyn Policy>; 2] = if p == 0 { [wrap(a0), a1] } else { [a0, wrap(a1)] };
+        let mut h = pend.snap.clone_with(pols);
+        // what the move has shown us of their hand since
+        let shown: Vec<Uid> = h.pl(o).hand.iter().copied().filter(|&u| g.pl(o).known_hand.contains(u)).collect();
+        for u in shown {
+            h.plm(o).known_hand.add(u);
+        }
+        // the real top of each deck, as far down as the move has taken cards from it
+        let tops: Vec<Vec<Uid>> = [0u8, 1u8]
+            .iter()
+            .map(|&q| {
+                let deck = &pend.snap.pl(q).deck;
+                let k = deck.iter().rposition(|&u| g.c(u).zone != Zone::Deck || g.c(u).owner != q).map_or(0, |i| i + 1);
+                // the opponent's own draws stay hidden from us
+                let k = if q == o && deck[..k].iter().any(|&u| g.c(u).zone == Zone::Hand && !g.pl(o).known_hand.contains(u)) { 0 } else { k };
+                deck[..k].to_vec()
+            })
+            .collect();
+        let mut rng = PyRandom::new(mix(s) >> 11);
+        self.guess.redeal(&mut h, p, &mut rng);
+        for q in [0u8, 1u8] {
+            let top = &tops[q as usize];
+            if top.is_empty() {
+                continue;
+            }
+            // put those cards back on top in order; a card the redeal dealt to their hand trades places with
+            // the deck card that took its spot
+            for (i, &u) in top.iter().enumerate() {
+                if let Some(j) = h.pl(q).deck.iter().position(|&x| x == u) {
+                    h.plm(q).deck.swap(i, j);
+                } else if let Some(j) = h.pl(q).hand.iter().position(|&x| x == u) {
+                    if i >= h.pl(q).deck.len() {
+                        return None;
+                    }
+                    let other = h.pl(q).deck[i];
+                    h.plm(q).deck[i] = u;
+                    h.plm(q).hand[j] = other;
+                    h.cm(u).zone = Zone::Deck;
+                    h.cm(other).zone = Zone::Hand;
+                } else {
+                    return None;
+                }
+            }
+        }
+        h.rng = PyRandom::new(mix(s ^ 0xABCD) >> 11);
+        let r = (|| -> crate::state::Res {
+            h.do_action(&pend.act)?;
+            if bad.get() || used.get() < script.len() {
+                return Ok(());
+            }
+            loop {
+                if h.ended {
+                    return Ok(());
+                }
+                let acts = h.legal_actions();
+                let q = h.active;
+                let mut pol = h.policies[q as usize].take().unwrap();
+                let i = pol.choose_action(&h, q, &acts);
+                h.policies[q as usize] = Some(pol);
+                if acts[i] == Action::End {
+                    break;
+                }
+                h.do_action(&acts[i])?;
+            }
+            h.end_turn()?;
+            let mut t = 0;
+            while !h.ended && t < self.cfg.depth {
+                h.take_turn()?;
+                t += 1;
+            }
+            Ok(())
+        })();
+        let _ = r;
+        if bad.get() || used.get() < script.len() {
+            return None;
+        }
+        Some(leaf_value(&h, p, &self.cfg))
+    }
+
+    /// Answer a choice inside the pending move by rollouts. `cands` are the answers to try, the bot's own first.
+    /// Returns the index into `cands` of the best one, or None to leave the choice to the bot.
+    fn choice_search(&mut self, g: &Game, p: u8, cands: &[Ans]) -> Option<usize> {
+        let pend = self.pending.take()?;
+        let sims = self.cfg.choice_sims.max(1);
+        let mut sum = vec![0.0f64; cands.len()];
+        let mut ok = true;
+        self.n += 1;
+        let base = mix(self.seed ^ mix(self.n ^ 0xC401_CE00_0000));
+        'outer: for j in 0..sims {
+            let s = mix(base ^ j as u64);
+            for (i, c) in cands.iter().enumerate() {
+                let mut script = pend.answers.clone();
+                script.push(*c);
+                match self.choice_rollout(g, p, &pend, &script, s) {
+                    Some(v) => sum[i] += v,
+                    None => {
+                        ok = false;
+                        break 'outer;
+                    }
+                }
+            }
+        }
+        self.pending = Some(pend);
+        if !ok {
+            self.choice_stats[2] += 1;
+            return None;
+        }
+        self.choice_stats[0] += 1;
+        let mean: Vec<f64> = sum.iter().map(|x| x / sims as f64).collect();
+        let mut best = 0;
+        for i in 1..mean.len() {
+            if mean[i] > mean[best] {
+                best = i;
+            }
+        }
+        if best != 0 && mean[best] - mean[0] < self.cfg.choice_margin {
+            best = 0;
+        }
+        if best != 0 {
+            self.choice_stats[1] += 1;
+        }
+        if std::env::var_os("LORCANA_SEARCH_LOG").is_some() {
+            let sc: Vec<String> = cands.iter().zip(&mean).map(|(c, m)| format!("{c:?}={m:.3}")).collect();
+            eprintln!("CHOICE p{p} t{} after {} -> {} [{}]", g.turn, pend_fmt(&self.pending), best, sc.join(" "));
+        }
+        Some(best)
+    }
+
+    fn note_answer(&mut self, a: Ans) {
+        if let Some(pd) = self.pending.as_mut() {
+            pd.answers.push(a);
         }
     }
 
@@ -1044,6 +1372,9 @@ impl SearchPolicy {
             match self.base.ink_move(seen, p, inks.clone(), &acts) {
                 Ok(a) => {
                     self.last_how = "ink";
+                    if self.cfg.ink_choice {
+                        return self.ink_by_rollout(g, seen, p, a, &inks);
+                    }
                     return a;
                 }
                 // the bot would not ink, but this ink brings a turn line online: ink its least useful card
@@ -1159,6 +1490,7 @@ impl Policy for SearchPolicy {
     }
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
         self.stats.decisions += 1;
+        self.pending = None;
         if actions.len() == 1 {
             self.base.note_move(g, p, &actions[0]);
             self.ctx.record(g, &actions[0]);
@@ -1171,6 +1503,11 @@ impl Policy for SearchPolicy {
         }
         self.base.note_move(g, p, &a);
         self.ctx.record(g, &a);
+        self.pending = if self.cfg.choice_search && a != Action::End && !matches!(a, Action::Ink(_)) {
+            Some(Pending { snap: g.clone_with(self.roll_pols(0)), act: a.clone(), answers: Vec::new() })
+        } else {
+            None
+        };
         actions.iter().position(|b| *b == a).expect("search picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
@@ -1178,10 +1515,69 @@ impl Policy for SearchPolicy {
         // effect has shown us that hand, and redealing it would remove the very cards on offer)
         let o = Game::opp(p);
         let shown = options.iter().any(|c| matches!(c, Choice::Card(u) if g.pl(o).hand.contains(u)));
-        if !self.cfg.hide || shown {
-            return self.base.choose(g, p, kind, options, info);
+        let own = if !self.cfg.hide || shown {
+            self.base.choose(g, p, kind, options, info)
+        } else {
+            let h = self.hidden_copy(g, p);
+            self.base.choose(&h, p, kind, options, info)
+        };
+        let n_ans = options.len() + info.noneable() as usize;
+        if self.pending.is_none() || g.active != p || n_ans < 2 {
+            self.note_answer(Ans::Choose(kind, own.map(|i| options[i])));
+            return own;
         }
-        let h = self.hidden_copy(g, p);
-        self.base.choose(&h, p, kind, options, info)
+        // the answers to try: the bot's own first, then the others in the order offered, then "no"
+        let mut cands: Vec<Ans> = vec![Ans::Choose(kind, own.map(|i| options[i]))];
+        for (i, c) in options.iter().enumerate() {
+            if Some(i) != own && !cands.contains(&Ans::Choose(kind, Some(*c))) {
+                cands.push(Ans::Choose(kind, Some(*c)));
+            }
+        }
+        if info.noneable() && own.is_some() {
+            cands.push(Ans::Choose(kind, None));
+        }
+        cands.truncate(self.cfg.choice_opts.max(2));
+        let pick = match self.choice_search(g, p, &cands) {
+            Some(i) => cands[i],
+            None => cands[0],
+        };
+        self.note_answer(pick);
+        match pick {
+            Ans::Choose(_, Some(c)) => options.iter().position(|x| *x == c),
+            _ => None,
+        }
+    }
+    fn decide(&mut self, g: &Game, p: u8, kind: &'static str, default: bool, uid: Option<Uid>) -> bool {
+        let own = self.base.decide(g, p, kind, default, uid);
+        if self.pending.is_none() || g.active != p {
+            self.note_answer(Ans::Decide(kind, own));
+            return own;
+        }
+        let cands = [Ans::Decide(kind, own), Ans::Decide(kind, !own)];
+        let pick = match self.choice_search(g, p, &cands) {
+            Some(i) => cands[i],
+            None => cands[0],
+        };
+        self.note_answer(pick);
+        matches!(pick, Ans::Decide(_, true))
+    }
+    fn prefer(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        let own = self.base.prefer(g, p, kind, options, default);
+        if self.pending.is_none() || g.active != p || options.len() < 2 {
+            self.note_answer(Ans::Prefer(kind, own));
+            return own;
+        }
+        let mut cands: Vec<Ans> = vec![Ans::Prefer(kind, own)];
+        cands.extend(options.iter().filter(|&&u| u != own).map(|&u| Ans::Prefer(kind, u)));
+        cands.truncate(self.cfg.choice_opts.max(2));
+        let pick = match self.choice_search(g, p, &cands) {
+            Some(i) => cands[i],
+            None => cands[0],
+        };
+        self.note_answer(pick);
+        match pick {
+            Ans::Prefer(_, u) => u,
+            _ => own,
+        }
     }
 }
