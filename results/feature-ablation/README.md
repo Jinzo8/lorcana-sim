@@ -20,5 +20,5 @@ Per-deck counts: summary.md (`python3 report.py`). Entries: entries-TAG.json, ru
 
 - **The free-kill penalty (expose) is the one clear gain**: the bot without it won 38%, so it is worth about +12
   points here, outside the noise. The earlier ladder test of expose alone had found no gain.
-- **Deck notes may hurt** (57% without them), but this is inside the noise (the interval reaches 47.6%).
+- Deck notes: the 57% is noise. Notes exist only for Circle of Life and Emerald/Ruby, so on the other decks both bots were identical. The focused test (../notes-test) shows they help Emerald/Ruby a lot (30% vs 14.5%) and do nothing measurable on Circle of Life.
 - Everything else is within ±4 points of even at this sample size: no measurable effect.
