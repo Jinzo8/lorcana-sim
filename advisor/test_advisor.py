@@ -351,3 +351,34 @@ def test_plan_hides_unrevealed_cards():
     assert stop and not any(t in text for t in tops), text
     assert "unknown until you see it" in text
     assert all(g.c(u).zone == "hand" for u in g.players[me].hand[-1:])   # the step itself still resolved
+
+
+def test_shown_discount_from_duels_play_blocks():
+    """Hayden 2026-12-11, turn 2: Pluto - Friendly Pooch's GOOD DOG used (pay 1 less for the next character), 1 ink
+    left. A played game's snapshot has no lastAction, so the discount was lost and the overlay offered Mickey Mouse -
+    Best in Town for 1 ink, then end turn. duels.ink's own "Need N ink" shows it: Grandmother Willow for 1, then Mickey
+    free (her SMOOTH THE WAY)."""
+    from .duels import to_state, shown_discount
+    hand = [_card("14-23"), _card("11-13"), _card("14-15"), _card("11-20")]
+    snap = {
+        "id": "test-gooddog", "currentPlayer": 2, "firstPlayer": 1, "turnNumber": 2, "viewingAs": 2,
+        "status": "playing", "hasInkedThisTurn": True, "pendingPrompts": [], "winner": None,
+        "myPlayer": {"hand": hand, "field": [_card("9-21", exerted=True), _card("9-78", justPlayed=True)],
+                     "items": [], "discard": [], "lore": 0, "inkDrops": 0, "deckCount": 51,
+                     "inkwell": [{"hidden": True, "exerted": True}, {"hidden": True, "exerted": False}]},
+        "opponent": {"handCount": 6, "deckCount": 52, "items": [], "discard": [], "lore": 0, "inkDrops": 0,
+                     "field": [_card("99-T2", justPlayed=True)], "inkwell": [{"hidden": True, "exerted": True}]},
+        "availableActions": {"availableInk": 1, "inkDrops": 0, "cards": {
+            "i-14-23": {"canPlay": True}, "i-11-13": {"canPlay": True},
+            "i-14-15": {"canPlay": False, "playBlockedReason": "Need 2 ink"},
+            "i-11-20": {"canPlay": False, "playBlockedReason": "Need 2 ink"}}},
+    }
+    assert shown_discount(snap) == 1
+    st = to_state(snap)
+    assert st["players"][1]["discounts"] == [1]
+    plays = [s.split("  [")[0] for s in advise(st)["plan"] if s.startswith("Play")]
+    assert any(p.startswith("Play Grandmother Willow") for p in plays) and \
+        any(p.startswith("Play Mickey Mouse - Best in Town") for p in plays), plays
+    # nothing blocked by ink: duels.ink shows no discount, the tracked ones stand
+    snap["availableActions"]["cards"] = {}
+    assert shown_discount(snap) is None

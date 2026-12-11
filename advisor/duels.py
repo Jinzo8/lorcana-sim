@@ -187,6 +187,16 @@ def to_state(snap):
         d = (snap.get("_discounts") or {}).get(str(pid))
         if d:
             side["discounts"] = list(d)
+    if current == me_id:
+        shown = shown_discount(snap)
+        if shown is not None:
+            had = sum(mine.get("discounts") or [])
+            if shown > had:
+                mine["discounts"] = list(mine.get("discounts") or []) + [shown - had]
+            elif shown < had:
+                mine["discounts"] = [shown] if shown else []
+            if not mine.get("discounts"):
+                mine.pop("discounts", None)
     players = [None, None]
     players[idx[me_id]] = mine
     players[idx[opp_id]] = theirs
@@ -233,6 +243,32 @@ def _canon_id(cid):
         return canon(canonical(cid))
     except Exception:
         return cid
+
+
+_NEED = re.compile(r"Need (\d+) ink")
+
+
+def shown_discount(snap):
+    """The pending "next character costs N less" that duels.ink itself shows on our turn, or None if it shows nothing.
+
+    duels.ink marks each hand card it can't play with "Need N ink", N the cost after every reduction. A pending
+    next-character discount (Pluto - Friendly Pooch's GOOD DOG, Hamm, Lantern, Grandmother Willow) lowers every
+    character alike, so it is the smallest printed-cost-minus-N over those characters. In a played game the snapshot
+    carries no lastAction, so LiveDiscounts never saw an activated ability (2026-12-11: Pluto's GOOD DOG used, 1 ink
+    left, the overlay offered Mickey Mouse - Best in Town for 1 and missed Grandmother Willow for 1, then Mickey free)."""
+    cards = ((snap.get("availableActions") or {}).get("cards")) or {}
+    hand = {c.get("instanceId"): c for c in (snap.get("myPlayer") or {}).get("hand") or [] if isinstance(c, dict)}
+    gaps = []
+    for ref, info in cards.items():
+        c = hand.get(ref)
+        if c is None or not isinstance(info, dict):
+            continue
+        m = _NEED.fullmatch(str(info.get("playBlockedReason") or "").strip())
+        d = CARDS.get(_canon_id(card_id(c)))
+        if m is None or d is None or d.type != "character":
+            continue
+        gaps.append(max(0, d.cost - int(m.group(1))))
+    return min(gaps) if gaps else None
 
 
 class LiveDiscounts:
