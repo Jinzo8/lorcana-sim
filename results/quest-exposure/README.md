@@ -33,3 +33,32 @@ turn, which matches the human.
 **Likely reason:** the ladder bots don't punish an exposed quester the way humans do, so staying home mostly gives up
 lore. The gap is real against people (the overlay's advice and the advisor) but does not show bot-vs-bot. A version worth trying later would charge only for threats the opponent's own bot would take, so that it
 learns from what the opponent actually does.
+
+## Second try: free kills in the position score (2026-12-11)
+
+**Do the bots punish?** Yes, as often as people do. `rust/src/bin/punish.rs` counts, at the start of each turn, the
+opposing characters that are exerted and could be banished for free, and how many of them the bot challenges.
+MOOO took 43% of them (671 exposed over 162 games against MOOO). Humans in the spectated games took 38% by the same
+count with printed stats (855 exposed). So the bots do not undervalue free kills because they never see them punished.
+
+**What was built:** `expose::leaf_term`, the free kills waiting in a position, in lore. It is + for the side to move,
+which can take them now, and - for the side whose exerted characters are open. Each killer is counted once. It is
+added to the leaf's win logit:
+- Turn planner (plain MOOO's own turn): `mooo+turnplan:expose=W`. The planner judges a turn at its end, with the
+  opponent to move, so open free kills count against the line that left them.
+- Search: `mooo+search:leaf_expose=W`.
+
+Both are off by default.
+
+**Ladder (paired, against cody, matt and mooo; same build):**
+
+| bot | weight | games | played differently | difference vs off |
+| --- | --- | --- | --- | --- |
+| mooo turn planner | 0.05 | 300 | 73 | -0.3 ± 3.1 |
+| mooo turn planner | 0.1 | 300 | 98 | -0.7 ± 3.6 |
+| mooo turn planner | 0.2 | 300 | 119 | -1.0 ± 4.7 |
+| mooo+search | 0.1 (`expose=0`) | 120 | 39 | +0.0 ± 6.0 |
+
+**Verdict:** no gain anywhere. The bots already trade free kills at about the human rate, and the value model's
+judgement of a board seems to price exposure in already. The questing gap against humans is real, but it does not
+cost the bots games against each other. Whether it costs them against people needs games against people.
