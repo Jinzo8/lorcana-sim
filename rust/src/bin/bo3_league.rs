@@ -133,6 +133,15 @@ struct Counting {
 }
 
 impl Policy for Counting {
+    fn typed_decisions(&self) -> bool {
+        self.inner.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.inner.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.inner.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[lorcana::Uid]) -> Vec<lorcana::Uid> {
         self.inner.mulligan(g, p, hand)
     }

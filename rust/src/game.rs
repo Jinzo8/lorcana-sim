@@ -116,6 +116,9 @@ pub struct Game {
     pub reveal_colors: bool,
     /// colours of each player's deck once revealed (lorcana/matchup.py)
     pub public_colors: Option<[u8; 2]>,
+    /// triggered abilities waiting to resolve (generic::bagged), None when no bag is open
+    pub bag: Option<Vec<crate::generic::BagEntry>>,
+    pub bag_seq: i32,
 }
 
 impl Game {
@@ -178,6 +181,8 @@ impl Game {
             ev_ids: Vec::new(),
             reveal_colors: false,
             public_colors: None,
+            bag: None,
+            bag_seq: 0,
         };
         g.refresh_auras();
         g.first = match first {
@@ -216,6 +221,8 @@ impl Game {
             ev_ids: self.ev_ids.clone(),
             reveal_colors: self.reveal_colors,
             public_colors: self.public_colors,
+            bag: None, // ... and its own triggers (abilities still waiting in this game's bag are not copied)
+            bag_seq: self.bag_seq,
         }
     }
 
@@ -282,12 +289,34 @@ impl Game {
         if options.is_empty() && info.allow_none == Some(false) {
             return None;
         }
+        if let Some(dflt) = info.default {
+            if !self.policies[p as usize].as_ref().expect("policy is busy (re-entrant ask)").typed_decisions() {
+                // a choice a hand-written card used to make by a fixed rule (roadmap step 2): bots that don't read
+                // typed decisions keep that rule's answer, so rollouts and random policies play as before
+                return dflt.and_then(|d| options.iter().position(|&o| o == d));
+            }
+        }
         let mut pol = self.policies[p as usize]
             .take()
             .expect("policy is busy (re-entrant ask)");
         let r = pol.choose(self, p, kind, options, info);
         self.policies[p as usize] = Some(pol);
         r
+    }
+
+    /// Policy::typed_decisions of player p's policy.
+    pub fn typed_decisions(&self, p: u8) -> bool {
+        self.policies[p as usize].as_ref().is_some_and(|pol| pol.typed_decisions())
+    }
+
+    /// Policy::has_prefer of player p's policy.
+    pub fn has_prefer(&self, p: u8) -> bool {
+        self.policies[p as usize].as_ref().is_some_and(|pol| pol.has_prefer())
+    }
+
+    /// Policy::has_decide of player p's policy.
+    pub fn has_decide(&self, p: u8) -> bool {
+        self.policies[p as usize].as_ref().is_some_and(|pol| pol.has_decide())
     }
 
     /// ask() over card uids with `may`.

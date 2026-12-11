@@ -924,6 +924,15 @@ impl SearchPolicy {
 }
 
 impl Policy for SearchPolicy {
+    fn typed_decisions(&self) -> bool {
+        self.base.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.base.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.base.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         self.base.mulligan(g, p, hand)
     }

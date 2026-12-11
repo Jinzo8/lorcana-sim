@@ -645,6 +645,9 @@ pub fn human_logp(gr: &Greedy, g: &Game, p: u8, acts: &[Action], gains: Option<&
 }
 
 impl Policy for HumanPolicy {
+    fn typed_decisions(&self) -> bool {
+        true
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         if self.cfg.mull_model != 0.0 {
             let seed = hand.iter().fold(g.first as u64 * 1_000_003 + p as u64, |a, &u| a.wrapping_mul(31).wrapping_add(u as u64 + 7));
@@ -673,6 +676,10 @@ impl Policy for HumanPolicy {
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
         super::deep::set_engine_w(self.cfg.deep.engine);
+        if info.default.is_some() {
+            // a hoisted choice (roadmap step 2): GreedyPolicy._hoisted answers it, before any other rule
+            return self.gr.choose(g, p, kind, options, info);
+        }
         if self.cfg.er_line != 0.0 {
             if let Some(j) = super::erline::choose(g, kind, options) {
                 return Some(j);

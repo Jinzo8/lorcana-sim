@@ -48,7 +48,9 @@ fn giving_heart(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     if opts.is_empty() {
         return Ok(());
     }
-    let t = max_by(&opts, |u| (is_char(g, u), g.c(u).d.cost)).unwrap();
+    let dflt = max_by(&opts, |u| (is_char(g, u), g.c(u).d.cost));
+    let info = AskInfo { uid: Some(s), effect: Some("put_under"), ..Default::default() };
+    let t = decide(g, p, "pick_own", &opts, dflt, false, info).unwrap();
     for x in under {
         if g.c(x).zone == Zone::Discard {
             remove_val(&mut g.plm(p).discard, x);
@@ -222,7 +224,8 @@ fn evil_vanquished(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
     }
     let opts: Vec<Uid> = here(g, s).into_iter().filter(|&x| g.c(x).exerted).collect();
     if !opts.is_empty() {
-        let t = max_by(&opts, |x| strength(g, x)).unwrap();
+        let dflt = max_by(&opts, |x| strength(g, x));
+        let t = decide(g, p, "ready_target", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         ready(g, t);
         cant(g, t, "quest", None);
     }
@@ -347,7 +350,8 @@ fn clarion_call(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
         .filter(|&u| u != s && ab::has_class(g, u, "Seven Dwarfs") && g.c(u).exerted)
         .collect();
     if !opts.is_empty() {
-        let t = min_by(&opts, |u| g.c(u).d.cost).unwrap();
+        let dflt = min_by(&opts, |u| g.c(u).d.cost);
+        let t = decide(g, p, "bounce_own", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         to_hand(g, t)?;
         draw(g, p, 1)?;
     }
@@ -389,9 +393,9 @@ fn thats_enough(g: &mut Game, _s: Uid, p: u8, c: &mut Ctx) -> Res {
 fn i_can_take_it(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != s && g.c(u).damage != 0).collect();
     if !opts.is_empty() {
-        // by default from her most valuable damaged ally; a policy may pick another
-        let dflt = max_by(&opts, |u| char_val(g, u)).unwrap();
-        let t = g.prefer(p, "luisa_from", &opts, dflt);
+        let dflt = max_by(&opts, |u| char_val(g, u));
+        let info = AskInfo { uid: Some(s), effect: Some("move_damage_from"), ..Default::default() };
+        let t = decide(g, p, "heal", &opts, dflt, false, info).unwrap();
         g.cm(t).damage -= 1;
         g.put_damage(s, 1);
     }
@@ -599,7 +603,9 @@ fn the_claw(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 
 fn claw_pay(g: &mut Game, s: Uid) -> Res<i32> {
     let p = g.c(s).owner;
-    let u = min_by(&g.chars(p), |x| char_val(g, x)).expect("min() of an empty list");
+    let mine = g.chars(p);
+    let dflt = min_by(&mine, |x| char_val(g, x)).expect("min() of an empty list");
+    let u = decide(g, p, "banish_own", &mine, Some(dflt), false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     banish(g, u)?;
     Ok(0)
 }
@@ -646,10 +652,11 @@ fn toy_in_discard(g: &Game, p: u8) -> Vec<Uid> {
 }
 
 // 12-114 Hand-in-the-Box
-fn spring_loaded_pay(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn spring_loaded_pay(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts = toy_in_discard(g, p);
     if !opts.is_empty() {
-        let x = min_by(&opts, |x| g.c(x).d.cost).unwrap();
+        let dflt = min_by(&opts, |x| g.c(x).d.cost);
+        let x = decide(g, p, "bottom_from_discard", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         to_bottom(g, x)?;
     }
     Ok(())
