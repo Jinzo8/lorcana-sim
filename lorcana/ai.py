@@ -74,6 +74,9 @@ DAMAGED_PAYOFF = {"Prince Phillip - Vanquisher of Foes", "To Wither a Flower", "
                   "Mim's Malice", "Shere Khan - Fearsome Tiger"}
 FINISHERS = {"Air Drop", "Horace - Clumsy Clod", "Berlioz - Tiny Rascal", "Pirate Plane", "Mim's Malice",
              "Jousting Match", "Angel - Experiment 624"}   # finish a character a challenge left damaged
+# ink the only playable card when the hand holds a card above our ink + 1 (Rust BotConfig ink_reach)
+INK_REACH = True
+
 REDUCERS = {"Pluto - Friendly Pooch", "Grandmother Willow - Ancient Advisor", "Aurora - Holding Court"}
 DROP_MAKERS = {"Shere Khan - Opportunistic Tycoon", "Merlin - Ink Drop Tinkerer", "Baymax - Lab Assistant",
                "Fred - Awesome Boss", "Meilin Lee - Ecstatic Fan", "Mickey Mouse - Best in Town"}
@@ -973,6 +976,10 @@ class GreedyPolicy:
             def only_play(u):
                 return u in playable and not any(v != u and g.c(v).d.cost <= avail + 1 for v in hand)
             keep = [a for a in inks if not only_play(a[1])]
+            if not keep and INK_REACH and any(g.c(v).d.cost > ink_now + 1 for v in hand):
+                # ink it anyway when the hand also holds a card we can't reach yet: a small hand can otherwise sit
+                # on 2-3 ink for the rest of the game (Rust BotConfig ink_reach, on by default)
+                keep = list(inks)
             if not keep:
                 rest = [a for a in actions if a[0] != "ink"]
                 if rest:
