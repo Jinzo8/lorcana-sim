@@ -589,7 +589,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
         "boost_free" => {
             let opts: Vec<Uid> = g.pl(p).play.iter().copied().filter(|&u| g.c(u).d.boost.is_some()).collect();
             if !opts.is_empty() && !g.pl(p).deck.is_empty() {
-                if let Some(x) = g.ask_card(p, "buff", &opts, true) {
+                if let Some(x) = g.ask_card_i(p, "buff", &opts, &AskInfo { may: true, effect: Some("boost_free"), ..Default::default() }) {
                     g.put_under(x)?;
                 }
             }
@@ -666,7 +666,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
         }
         "ink_target" => {
             let kind = if a(1).get("side").is_str("own") { "ink_own" } else { "debuff" };
-            for u in targets(g, p, a(1), src, ctx, kind, AskInfo::default())? {
+            for u in targets(g, p, a(1), src, ctx, kind, AskInfo { effect: Some("ink_target"), ..Default::default() })? {
                 leave_play(g, u, Zone::Inkwell, true)?;
                 g.move_to(u, Zone::Inkwell)?;
                 g.cm(u).exerted = e.len() < 3 || a(2).truthy();
@@ -766,7 +766,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
         }
         "damage" => {
             let (spec, n) = (a(1), a(2).int());
-            let ts = targets(g, p, spec, src, ctx, "damage", AskInfo { amount: Some(n), ..Default::default() })?;
+            let ts = targets(g, p, spec, src, ctx, "damage", AskInfo { amount: Some(n), effect: Some("damage"), ..Default::default() })?;
             let ignore = if e.len() > 3 { a(3).truthy() } else { false };
             for &u in ts.iter() {
                 g.deal_damage(u, n, Some(src), ignore)?;
@@ -776,7 +776,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
         }
         "put_damage" => {
             let n = a(2).int();
-            let ts = targets(g, p, a(1), src, ctx, "damage", AskInfo { amount: Some(n), ..Default::default() })?;
+            let ts = targets(g, p, a(1), src, ctx, "damage", AskInfo { amount: Some(n), effect: Some("put_damage"), ..Default::default() })?;
             for &u in ts.iter() {
                 g.put_damage(u, n);
             }
@@ -800,7 +800,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
             ctx.prev = ts;
         }
         "tuck" => {
-            let ts = targets(g, p, a(1), src, ctx, "banish", AskInfo::default())?;
+            let ts = targets(g, p, a(1), src, ctx, "banish", AskInfo { effect: Some("tuck"), ..Default::default() })?;
             for &u in ts.iter() {
                 let owner = g.c(u).owner;
                 leave_play(g, u, Zone::Deck, true)?;
@@ -822,7 +822,7 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
             ctx.prev = ts;
         }
         "exert" => {
-            let ts = targets(g, p, a(1), src, ctx, "debuff", AskInfo { exert: true, ..Default::default() })?;
+            let ts = targets(g, p, a(1), src, ctx, "debuff", AskInfo { exert: true, effect: Some("exert"), ..Default::default() })?;
             for &u in ts.iter() {
                 if !g.c(u).exerted {
                     g.cm(u).exerted = true;
@@ -843,10 +843,10 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
         }
         "move_damage" => {
             let n0 = a(3).int();
-            let aa = targets(g, p, a(1), src, ctx, "heal", AskInfo { amount: Some(n0), ..Default::default() })?;
+            let aa = targets(g, p, a(1), src, ctx, "heal", AskInfo { amount: Some(n0), effect: Some("move_damage_from"), ..Default::default() })?;
             if !aa.is_empty() {
                 let n = n0.min(g.c(aa[0]).damage);
-                let bb = targets(g, p, a(2), src, ctx, "damage", AskInfo { amount: Some(n), ..Default::default() })?;
+                let bb = targets(g, p, a(2), src, ctx, "damage", AskInfo { amount: Some(n), effect: Some("move_damage_to"), ..Default::default() })?;
                 if !bb.is_empty() && n != 0 {
                     g.heal(aa[0], n)?;
                     g.put_damage(bb[0], n);
@@ -859,14 +859,20 @@ fn effect(g: &mut Game, src: Uid, p: u8, e: &Val, ctx: &mut Ctx) -> Res {
             let good = changes.list().iter().all(|ch| {
                 (ch.at(0).is_str("grant") && !ch.at(1).is_str("reckless")) || (ch.at(0).is_str("mod") && ch.at(2).int() > 0)
             });
-            let ts = targets(g, p, spec, src, ctx, if good { "buff" } else { "debuff" }, AskInfo::default())?;
+            let info = AskInfo {
+                effect: Some("mods"),
+                changes: Some(changes),
+                polarity: Some(crate::decision::changes_polarity(changes)),
+                ..Default::default()
+            };
+            let ts = targets(g, p, spec, src, ctx, if good { "buff" } else { "debuff" }, info)?;
             for &u in ts.iter() {
                 apply_changes(g, u, changes, dur.str(), p);
             }
             ctx.prev = ts;
         }
         "cant" => {
-            let ts = targets(g, p, a(1), src, ctx, "debuff", AskInfo { cant: Some(a(2)), ..Default::default() })?;
+            let ts = targets(g, p, a(1), src, ctx, "debuff", AskInfo { cant: Some(a(2)), effect: Some("cant"), ..Default::default() })?;
             for &u in ts.iter() {
                 for w in a(2).list() {
                     let key = intern(&format!("cant_{}", w.str()));
@@ -988,18 +994,42 @@ fn look(g: &mut Game, p: u8, n: usize, f: &Val, take: i32) -> Res {
 // =========================================================================== events
 /// Engine event: run every 'ev:<ev>' ability of cards in play.
 pub fn emit(g: &mut Game, ev: &str, ctx: Ctx) -> Res {
-    let key = format!("ev:{ev}");
-    for q in [g.active, 1 - g.active] {
-        for u in g.pl(q).play.clone() {
-            let c = g.c(u);
-            if g.ev_ids.contains(&c.d.idx) && c.zone == Zone::Play {
-                for a in abil(c.d.idx).unwrap().trig(&key) {
-                    run(g, u, a, &ctx)?;
+    bagged(g, |g| {
+        let key = format!("ev:{ev}");
+        for q in [g.active, 1 - g.active] {
+            for u in g.pl(q).play.clone() {
+                let c = g.c(u);
+                if g.ev_ids.contains(&c.d.idx) && c.zone == Zone::Play {
+                    for a in abil(c.d.idx).unwrap().trig(&key) {
+                        if a.trigger.len() < 2 || ev_ok(g, u, a.trigger.at(1), &ctx) {
+                            trigger(g, u, a, &ctx)?;
+                        }
+                    }
                 }
             }
         }
+        Ok(())
+    })
+}
+
+/// Filter of a parsed event trigger: "self" (the event is about this card), "here" (a character moved to this
+/// location), "own" / "opp" (the event's player, or the controller of the card it is about).
+fn ev_ok(g: &Game, u: Uid, who: &Val, ctx: &Ctx) -> bool {
+    if who.is_str("self") {
+        return ctx.prev.contains(&u);
     }
-    Ok(())
+    if who.is_str("here") {
+        return ctx.loc == Some(u);
+    }
+    let owner = g.c(u).owner;
+    let pl = ctx.player.or_else(|| ctx.prev.first().map(|&x| g.c(x).owner));
+    if who.is_str("own") {
+        return pl == Some(owner);
+    }
+    if who.is_str("opp") {
+        return pl.is_some_and(|x| x != owner);
+    }
+    true
 }
 
 /// Continuous rule effects from cards in play: statics ("aflag", name, fn(g, src, u, ctx) -> bool).
@@ -1026,27 +1056,150 @@ pub fn aura_flag(g: &Game, u: Uid, name: &str, ctx: Option<AuraCtx>) -> bool {
     false
 }
 
-// =========================================================================== hooks
-pub fn fire(g: &mut Game, uid: Uid, trig: &str, ctx: Ctx) -> Res {
-    let Some(a) = abil(g.c(uid).d.idx) else { return Ok(()) };
-    for x in a.trig(trig) {
-        run(g, uid, x, &ctx)?;
+
+// =========================================================================== the bag
+// Triggered abilities raised by one event wait in the bag (CR 6.2.3) and are resolved after it: the active player
+// resolves all of theirs first, choosing the order when they have more than one (ask kind "order", options the
+// entries' ids), then the other player. Triggers raised while the bag resolves join it, so the active player again
+// picks among everything waiting. "If" conditions are checked when an ability resolves (run -> cond_ok), and a
+// game state check follows every resolution (CR 1.8). Actions and activated abilities resolve at once; only these
+// trigger hooks use the bag. Hand-written cards in abilities.rs fire their own triggers outside the bag.
+
+/// engine globals an ability may read when it resolves; kept as they were when it triggered (Python _BAG_STATE)
+#[derive(Clone, Debug)]
+pub struct BagState {
+    banish_info: crate::game::BanishInfo,
+    challenge_ctx: Option<(Uid, Uid)>,
+    banish_batch: Vec<Uid>,
+    singers: Vec<Uid>,
+}
+
+impl BagState {
+    fn take(g: &Game) -> BagState {
+        BagState {
+            banish_info: g.banish_info.clone(),
+            challenge_ctx: g.challenge_ctx,
+            banish_batch: g.banish_batch.clone(),
+            singers: g.singers.clone(),
+        }
+    }
+    fn put(self, g: &mut Game) {
+        g.banish_info = self.banish_info;
+        g.challenge_ctx = self.challenge_ctx;
+        g.banish_batch = self.banish_batch;
+        g.singers = self.singers;
+    }
+}
+
+#[derive(Clone)]
+pub struct BagEntry {
+    pub id: i32,
+    pub controller: u8,
+    pub source: Uid,
+    pub ability: &'static Ability,
+    pub ctx: Ctx,
+    state: BagState,
+}
+
+/// A triggered ability of card u: into the bag while one is open, else resolved at once.
+pub fn trigger(g: &mut Game, u: Uid, ab: &'static Ability, ctx: &Ctx) -> Res {
+    if g.bag.is_none() {
+        return run(g, u, ab, ctx);
+    }
+    let p = ctx.controller.unwrap_or(g.c(u).owner);
+    g.bag_seq += 1;
+    let e = BagEntry { id: g.bag_seq, controller: p, source: u, ability: ab, ctx: ctx.clone(), state: BagState::take(g) };
+    g.bag.as_mut().unwrap().push(e);
+    Ok(())
+}
+
+/// Python `with bag_scope(g):` (and the @_bagged hooks): the triggers `f` raises wait in the bag, and are resolved
+/// when the outermost scope closes.
+pub fn bagged<T>(g: &mut Game, f: impl FnOnce(&mut Game) -> Res<T>) -> Res<T> {
+    let outer = g.bag.is_none();
+    if outer {
+        g.bag = Some(vec![]);
+    }
+    let r = f(g);
+    if !outer {
+        return r;
+    }
+    let r = match r {
+        Ok(x) => resolve_bag(g).map(|_| x),
+        Err(e) => Err(e),
+    };
+    g.bag = None;
+    r
+}
+
+fn resolve_bag(g: &mut Game) -> Res {
+    loop {
+        if g.ended {
+            return Ok(());
+        }
+        let bag = g.bag.as_ref().unwrap();
+        if bag.is_empty() {
+            return Ok(());
+        }
+        let a = g.active;
+        let mut group: Vec<usize> = (0..bag.len()).filter(|&i| bag[i].controller == a).collect();
+        if group.is_empty() {
+            group = (0..bag.len()).filter(|&i| bag[i].controller != a).collect();
+        }
+        let pick = if group.len() > 1 {
+            let p = bag[group[0]].controller;
+            let opts: Vec<Choice> = group.iter().map(|&i| Choice::Int(bag[i].id)).collect();
+            // default: the order the engine raised them in (what the sim always did)
+            let info = AskInfo { default: Some(Some(opts[0])), ..Default::default() };
+            let j = g.ask(p, "order", &opts, &info).unwrap_or(0);
+            group[j]
+        } else {
+            group[0]
+        };
+        let e = g.bag.as_mut().unwrap().remove(pick);
+        resolve_entry(g, e)?;
+    }
+}
+
+fn resolve_entry(g: &mut Game, e: BagEntry) -> Res {
+    let saved = BagState::take(g);
+    e.state.put(g);
+    let r = run(g, e.source, e.ability, &e.ctx);
+    saved.put(g);
+    r?;
+    if !g.ended {
+        g.state_check()?;
     }
     Ok(())
 }
 
+// =========================================================================== hooks
+pub fn fire(g: &mut Game, uid: Uid, trig: &str, ctx: Ctx) -> Res {
+    let Some(a) = abil(g.c(uid).d.idx) else { return Ok(()) };
+    bagged(g, |g| {
+        for x in a.trig(trig) {
+            trigger(g, uid, x, &ctx)?;
+        }
+        Ok(())
+    })
+}
+
 pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
+    bagged(g, |g| on_play_1(g, uid, shifted))
+}
+
+fn on_play_1(g: &mut Game, uid: Uid, shifted: bool) -> Res {
     let d = g.c(uid).d;
     let Some(a) = abil(d.idx) else { return Ok(()) };
     if d.is(CardType::Action) {
         let ctx = Ctx { self_type: Some(if d.song { "song" } else { "action" }), ..Default::default() };
         for x in a.trig("action") {
-            run(g, uid, x, &ctx)?;
+            run(g, uid, x, &ctx)?; // an action resolves at once
         }
     } else {
         let ctx = Ctx { shifted, self_type: Some(d.type_str()), ..Default::default() };
         for x in a.trig("play") {
-            run(g, uid, x, &ctx)?;
+            trigger(g, uid, x, &ctx)?;
         }
     }
     Ok(())
@@ -1054,13 +1207,17 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
 
 /// 'Whenever you play a ...' triggers on the player's other cards.
 pub fn after_play_any(g: &mut Game, uid: Uid) -> Res {
+    bagged(g, |g| after_play_any_1(g, uid))
+}
+
+fn after_play_any_1(g: &mut Game, uid: Uid) -> Res {
     let p = g.c(uid).owner;
     let d = g.c(uid).d;
     for u in g.pl(Game::opp(p)).play.clone() {
         if let Some(a) = abil(g.c(u).d.idx) {
             for x in a.trig("opp_play") {
                 if type_ok(d, x.trigger.at(1).opt_str()) {
-                    run(g, u, x, &Ctx { played: Some(uid), ..Default::default() })?;
+                    trigger(g, u, x, &Ctx { played: Some(uid), ..Default::default() })?;
                 }
             }
         }
@@ -1079,13 +1236,17 @@ pub fn after_play_any(g: &mut Game, uid: Uid) -> Res {
                 continue;
             }
             let prev = if g.c(uid).zone == Zone::Play { vec![uid] } else { vec![] };
-            run(g, u, x, &Ctx { prev, played: Some(uid), ..Default::default() })?;
+            trigger(g, u, x, &Ctx { prev, played: Some(uid), ..Default::default() })?;
         }
     }
     Ok(())
 }
 
 pub fn on_quest(g: &mut Game, uid: Uid) -> Res {
+    bagged(g, |g| on_quest_1(g, uid))
+}
+
+fn on_quest_1(g: &mut Game, uid: Uid) -> Res {
     fire(g, uid, "quest", Ctx::default())?;
     on_quest_here(g, uid)?;
     let p = g.c(uid).owner;
@@ -1099,20 +1260,24 @@ pub fn on_quest(g: &mut Game, uid: Uid) -> Res {
             if cls.truthy() && !ab::has_class(g, uid, cls.str()) {
                 continue;
             }
-            run(g, u, x, &Ctx { prev: vec![uid], ..Default::default() })?;
+            trigger(g, u, x, &Ctx { prev: vec![uid], ..Default::default() })?;
         }
     }
     Ok(())
 }
 
 fn fire_others(g: &mut Game, p: u8, trig: &str, ctx: &Ctx, check: &dyn Fn(&Game, Uid, &Ability) -> bool) -> Res {
+    bagged(g, |g| fire_others_1(g, p, trig, ctx, check))
+}
+
+fn fire_others_1(g: &mut Game, p: u8, trig: &str, ctx: &Ctx, check: &dyn Fn(&Game, Uid, &Ability) -> bool) -> Res {
     for u in g.pl(p).play.clone() {
         let Some(a) = abil(g.c(u).d.idx) else { continue };
         for x in a.trig(trig) {
             if !check(g, u, x) {
                 continue;
             }
-            run(g, u, x, ctx)?;
+            trigger(g, u, x, ctx)?;
         }
     }
     Ok(())
@@ -1127,6 +1292,10 @@ fn always(_g: &Game, _u: Uid, _x: &Ability) -> bool {
 }
 
 pub fn on_challenge(g: &mut Game, att: Uid, dfn: Uid) -> Res {
+    bagged(g, |g| on_challenge_1(g, att, dfn))
+}
+
+fn on_challenge_1(g: &mut Game, att: Uid, dfn: Uid) -> Res {
     fire(g, att, "challenges", Ctx { prev: vec![dfn], ..Default::default() })?;
     let owner = g.c(att).owner;
     fire_others(g, owner, "your_challenges", &Ctx { prev: vec![dfn], ..Default::default() }, &cls_ok(att))?;
@@ -1135,12 +1304,20 @@ pub fn on_challenge(g: &mut Game, att: Uid, dfn: Uid) -> Res {
 
 /// A card was put under uid.
 pub fn on_boost(g: &mut Game, uid: Uid) -> Res {
+    bagged(g, |g| on_boost_1(g, uid))
+}
+
+fn on_boost_1(g: &mut Game, uid: Uid) -> Res {
     fire(g, uid, "boosted", Ctx::default())?;
     let owner = g.c(uid).owner;
     fire_others(g, owner, "you_boost", &Ctx { prev: vec![uid], ..Default::default() }, &always)
 }
 
 pub fn on_quest_here(g: &mut Game, uid: Uid) -> Res {
+    bagged(g, |g| on_quest_here_1(g, uid))
+}
+
+fn on_quest_here_1(g: &mut Game, uid: Uid) -> Res {
     let loc = g.c(uid).at;
     if loc >= 0 && g.c(loc as Uid).zone == Zone::Play {
         fire(g, loc as Uid, "here_quests", Ctx { prev: vec![uid], ..Default::default() })?;
@@ -1150,20 +1327,24 @@ pub fn on_quest_here(g: &mut Game, uid: Uid) -> Res {
 
 /// uid has just been banished (it is in the discard now).
 pub fn on_banished(g: &mut Game, uid: Uid, in_challenge: bool, by: Option<Uid>) -> Res {
+    bagged(g, |g| on_banished_1(g, uid, in_challenge, by))
+}
+
+fn on_banished_1(g: &mut Game, uid: Uid, in_challenge: bool, by: Option<Uid>) -> Res {
     let owner = g.c(uid).owner;
     let d = g.c(uid).d;
     if let Some(a) = abil(d.idx) {
         let cctx = Ctx { controller: Some(owner), ..Default::default() };
         for x in a.trig("banished") {
-            run(g, uid, x, &cctx)?;
+            trigger(g, uid, x, &cctx)?;
         }
         if in_challenge {
             for x in a.trig("banished_challenge") {
-                run(g, uid, x, &cctx)?;
+                trigger(g, uid, x, &cctx)?;
             }
             if g.challenge_ctx.map_or(false, |c| c.1 == uid) {
                 for x in a.trig("banished_challenged") {
-                    run(g, uid, x, &cctx)?;
+                    trigger(g, uid, x, &cctx)?;
                 }
             }
         }
@@ -1193,7 +1374,7 @@ pub fn on_banished(g: &mut Game, uid: Uid, in_challenge: bool, by: Option<Uid>) 
             for u in g.pl(Game::opp(owner)).play.clone() {
                 if let Some(a2) = abil(g.c(u).d.idx) {
                     for x in a2.trig("opp_banished_challenge") {
-                        run(g, u, x, &pctx)?;
+                        trigger(g, u, x, &pctx)?;
                     }
                 }
             }
@@ -1211,12 +1392,16 @@ pub fn sees_own_banish(ab: &Ability) -> bool {
 
 /// Character uid was just banished: its owner's "whenever one of your characters is banished" abilities.
 pub fn your_banished(g: &mut Game, uid: Uid) -> Res {
+    bagged(g, |g| your_banished_1(g, uid))
+}
+
+fn your_banished_1(g: &mut Game, uid: Uid) -> Res {
     let owner = g.c(uid).owner;
     let pctx = Ctx { prev: vec![uid], ..Default::default() };
     for u in g.pl(owner).play.clone() {
         if let Some(a2) = abil(g.c(u).d.idx) {
             for x in a2.trig("your_banished") {
-                run(g, u, x, &pctx)?;
+                trigger(g, u, x, &pctx)?;
             }
         }
     }
@@ -1234,7 +1419,7 @@ pub fn your_banished(g: &mut Game, uid: Uid) -> Res {
         if let Some(a2) = abil(x.d.idx) {
             for ab2 in a2.trig("your_banished") {
                 if sees_own_banish(ab2) {
-                    run(g, u, ab2, &pctx)?;
+                    trigger(g, u, ab2, &pctx)?;
                 }
             }
         }
@@ -1243,6 +1428,10 @@ pub fn your_banished(g: &mut Game, uid: Uid) -> Res {
 }
 
 pub fn start_of_turn(g: &mut Game, p: u8) -> Res {
+    bagged(g, |g| start_of_turn_1(g, p))
+}
+
+fn start_of_turn_1(g: &mut Game, p: u8) -> Res {
     for u in g.pl(p).play.clone() {
         fire(g, u, "start", Ctx::default())?;
     }
@@ -1251,6 +1440,10 @@ pub fn start_of_turn(g: &mut Game, p: u8) -> Res {
 
 /// 'At the end of your turn' triggers of p's cards, with a game state check after each one resolves.
 pub fn end_of_turn(g: &mut Game, p: u8) -> Res {
+    bagged(g, |g| end_of_turn_1(g, p))
+}
+
+fn end_of_turn_1(g: &mut Game, p: u8) -> Res {
     for u in g.pl(p).play.clone() {
         if g.c(u).zone != Zone::Play {
             continue;

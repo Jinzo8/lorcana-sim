@@ -36,6 +36,15 @@ fn deck_of(v: &Value) -> Result<Vec<u16>, String> {
 struct Watch { pol: Box<dyn Policy>, first: std::rc::Rc<std::cell::Cell<i32>> }
 impl Watch { fn look(&self, g: &Game) { if self.first.get() < 0 && g.players[0].play.iter().any(|&u| g.c(u).d.id == "12-125") { self.first.set(g.turn); } } }
 impl Policy for Watch {
+    fn typed_decisions(&self) -> bool {
+        self.pol.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.pol.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.pol.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[lorcana::Uid]) -> Vec<lorcana::Uid> { self.pol.mulligan(g, p, hand) }
     fn choose_action(&mut self, g: &Game, p: u8, actions: &[lorcana::game::Action]) -> usize { self.look(g); self.pol.choose_action(g, p, actions) }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[lorcana::policy::Choice], info: &lorcana::policy::AskInfo) -> Option<usize> { self.look(g); self.pol.choose(g, p, kind, options, info) }

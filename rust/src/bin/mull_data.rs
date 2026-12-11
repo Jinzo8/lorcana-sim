@@ -28,6 +28,15 @@ struct Hero {
     rec: Arc<Mutex<(Vec<&'static str>, Vec<&'static str>)>>,
 }
 impl Policy for Hero {
+    fn typed_decisions(&self) -> bool {
+        self.inner.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.inner.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.inner.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         let back = if self.keep7 { vec![] } else { self.inner.mulligan(g, p, hand) };
         *self.rec.lock().unwrap() = (hand.iter().map(|&u| g.c(u).d.id).collect(), back.iter().map(|&u| g.c(u).d.id).collect());

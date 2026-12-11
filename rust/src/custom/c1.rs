@@ -14,7 +14,7 @@ fn is_char(g: &Game, u: Uid) -> bool {
 }
 
 // 9-0 Bruno Madrigal
-fn bruno(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn bruno(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     if g.pl(p).deck.is_empty() {
         return Ok(());
     }
@@ -32,8 +32,13 @@ fn bruno(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
             best = i;
         }
     }
+    // "name a card": any name is legal, but only names left in the deck can hit; default: the likeliest card
+    let mut names: Vec<&'static str> = counts.iter().map(|x| crate::state::intern(&x.0)).collect();
+    names.sort();
+    let dflt = crate::state::intern(&counts[best].0);
+    let name = decide_name(g, p, "name_card", &names, dflt, AskInfo { uid: Some(s), ..Default::default() });
     let top = g.pl(p).deck[0];
-    if g.c(top).d.full_name() == counts[best].0 {
+    if g.c(top).d.full_name() == name {
         g.move_to(top, Zone::Hand)?;
         lore(g, p, 3);
     }
@@ -41,7 +46,7 @@ fn bruno(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 }
 
 // 9-1 The Queen - Conceited Ruler
-fn royal_summons(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn royal_summons(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let fodder: Vec<Uid> = g
         .pl(p)
         .hand
@@ -55,9 +60,12 @@ fn royal_summons(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     }
     let x = min_by(&fodder, |u| g.c(u).d.cost).unwrap();
     let best = max_by(&back, |u| g.c(u).d.cost).unwrap();
-    if g.c(best).d.cost <= g.c(x).d.cost {
+    // "you may discard a Princess or Queen character card": the fixed rule discards the cheapest one, and only
+    // when the discard holds a costlier character to return
+    let dflt = if g.c(best).d.cost > g.c(x).d.cost { Some(x) } else { None };
+    let Some(x) = decide(g, p, "discard_cost", &fodder, dflt, true, AskInfo { uid: Some(s), ..Default::default() }) else {
         return Ok(());
-    }
+    };
     g.move_to(x, Zone::Discard)?;
     discard_to_hand(g, p, |d| d.ctype == CardType::Character)?;
     Ok(())
@@ -179,7 +187,8 @@ fn family_vacation(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
         return Ok(());
     }
     g.cm(s).used.add("once:famvac");
-    let u = max_by(&others, |x| g.c(x).d.lore).unwrap();
+    let dflt = max_by(&others, |x| g.c(x).d.lore);
+    let u = decide(g, p, "move_to_location", &others, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     move_to_loc(g, u, loc.unwrap())?;
     draw(g, p, 1)
 }
@@ -259,7 +268,9 @@ fn on_a_roll(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     move_to_loc(g, s, loc)?;
     let others: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != s).collect();
     if !others.is_empty() {
-        let u = max_by(&others, |x| (!g.c(x).exerted, strength(g, x))).unwrap();
+        let dflt = max_by(&others, |x| (!g.c(x).exerted, strength(g, x)));
+        let info = AskInfo { uid: Some(s), effect: Some("mods"), ..Default::default() };
+        let u = decide(g, p, "move_to_location", &others, dflt, false, info).unwrap();
         move_to_loc(g, u, loc)?;
         tmp(g, u, "str", 2);
     }
@@ -377,7 +388,8 @@ fn stick_with_me(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     if allies.is_empty() {
         return Ok(());
     }
-    let t = max_by(&allies, |u| strength(g, u) as f64 - char_val(g, u)).unwrap();
+    let dflt = max_by(&allies, |u| strength(g, u) as f64 - char_val(g, u));
+    let t = decide(g, p, "pick_own", &allies, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     let n = strength(g, t);
     if n < 3 {
         return Ok(());
@@ -478,7 +490,9 @@ fn rise_and_join(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
         if opts.is_empty() {
             return Ok(());
         }
-        let u = max_by(&opts, |x| g.c(x).d.cost).unwrap();
+        let dflt = max_by(&opts, |x| g.c(x).d.cost);
+        let info = AskInfo { uid: Some(s), ..Default::default() };
+        let Some(u) = decide(g, p, "play_from_under", &opts, dflt, true, info) else { return Ok(()) };
         let cost = g.char_cost(p, u, g.c(u).d.cost);
         g.pay_ink(p, cost)?;
         play_free(g, p, Some(u))?;
@@ -553,12 +567,13 @@ fn cant_hold_it_back(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 }
 
 // 10-64 Performance Review
-fn performance_review(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn performance_review(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts: Vec<Uid> = g.chars(p).into_iter().filter(|&u| !g.c(u).exerted).collect();
     if opts.is_empty() {
         return Ok(());
     }
-    let t = max_by(&opts, |u| ab::lore_value(g, u)).unwrap();
+    let dflt = max_by(&opts, |u| ab::lore_value(g, u));
+    let t = decide(g, p, "ready_exert_own", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     let n = ab::lore_value(g, t);
     exert(g, t)?;
     draw(g, p, n.max(0) as usize)
