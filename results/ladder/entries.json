@@ -29,11 +29,29 @@
     "added": "2026-12-11",
     "note": "rebrand with mulligan tools 2026-12-11; 8 blocks"
   },
+  "cody-6": {
+    "bot": "cody",
+    "commit": "52336ff",
+    "added": "2026-12-11",
+    "note": "rebrand final head-to-head"
+  },
   "cody-deep": {
     "bot": "cody",
     "commit": "local merge",
     "added": "2026-12-10",
     "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "cody-fund": {
+    "bot": "mooo+search:leaf_fund=0.05",
+    "commit": "0bc1238",
+    "added": "2026-12-11",
+    "note": "rebrand candidates 2026-12-11; 8 blocks"
+  },
+  "cody-tie": {
+    "bot": "mooo+search:quest_cand=true,leaf_tie=0.05",
+    "commit": "0bc1238",
+    "added": "2026-12-11",
+    "note": "rebrand candidates 2026-12-11; 8 blocks"
   },
   "kriston": {
     "bot": "kriston",
@@ -64,6 +82,12 @@
     "commit": "0f0e7d7",
     "added": "2026-12-11",
     "note": "rebrand with mulligan tools 2026-12-11; 8 blocks"
+  },
+  "matt-6": {
+    "bot": "matt",
+    "commit": "0bc1238",
+    "added": "2026-12-11",
+    "note": "rebrand candidates 2026-12-11; 8 blocks"
   },
   "matt-deep": {
     "bot": "matt",
