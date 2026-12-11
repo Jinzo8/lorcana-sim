@@ -248,6 +248,14 @@ class Game:
         f = getattr(self.policies[p], "decide", None)
         return default if f is None else f(self, p, kind, default, info)
 
+    def prefer(self, p, kind, options, default):
+        """A pick among options the sim makes by a fixed rule (default); a policy with a prefer() method may answer
+        it instead. Kinds: "luisa_from" (I CAN TAKE IT: whose damage to take), "twin_blades_own" (Wasabi with no
+        opposing character to hit)."""
+        f = getattr(self.policies[p], "prefer", None)
+        x = default if f is None else f(self, p, kind, options, default)
+        return x if x in options else default
+
     def chars(self, p):
         cards = self.cards
         return [u for u in self.players[p].play if cards[u].d.type == "character"]

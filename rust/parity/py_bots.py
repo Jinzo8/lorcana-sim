@@ -23,6 +23,7 @@ from lorcana import ai, humannet, nets  # noqa: E402
 from lorcana import encode as E  # noqa: E402
 from lorcana.bots import bot_config  # noqa: E402
 from lorcana.engine import Game  # noqa: E402
+from lorcana.fundamentals import logits as fund_logits  # noqa: E402
 
 
 def _lists(obj, keys):
@@ -151,6 +152,8 @@ def pick(self, g, p, actions):
         lp = [x + self.gain * gv for x, gv in zip(lp, gains)]
     if self.trade:
         lp = [x + self._trade_logit(g, a) for x, a in zip(lp, actions)]
+    if self.fund:
+        lp = [x + f for x, f in zip(lp, fund_logits(g, p, actions, self.fund, self.fund_parts))]
     if self.temp > 0:
         lmax = max(lp)
         z = [x / self.temp if not (self.floor > 0 and not (x >= lmax + math.log(self.floor))) else -math.inf

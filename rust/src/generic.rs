@@ -1202,6 +1202,13 @@ pub fn on_banished(g: &mut Game, uid: Uid, in_challenge: bool, by: Option<Uid>) 
     Ok(())
 }
 
+/// Does this "whenever one of your characters is banished" ability also trigger for its own card? Yes unless it
+/// says "your other characters". Read from the ability text: tests/rules.rs lists every such card with the
+/// answer its printed text gives, so a new card (or one whose text is only an ability name) gets looked at.
+pub fn sees_own_banish(ab: &Ability) -> bool {
+    !format!(" {} ", ab.text.to_lowercase()).contains(" other ")
+}
+
 /// Character uid was just banished: its owner's "whenever one of your characters is banished" abilities.
 pub fn your_banished(g: &mut Game, uid: Uid) -> Res {
     let owner = g.c(uid).owner;
@@ -1226,7 +1233,7 @@ pub fn your_banished(g: &mut Game, uid: Uid) -> Res {
         }
         if let Some(a2) = abil(x.d.idx) {
             for ab2 in a2.trig("your_banished") {
-                if !format!(" {} ", ab2.text.to_lowercase()).contains(" other ") {
+                if sees_own_banish(ab2) {
                     run(g, u, ab2, &pctx)?;
                 }
             }

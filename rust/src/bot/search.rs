@@ -45,7 +45,7 @@ use super::sanity;
 use crate::game::{Action, Game};
 use crate::policy::{AskInfo, Choice, Policy};
 use crate::rng::PyRandom;
-use crate::state::{Uid, Zone};
+use crate::state::{Uid, Zone, HIDDEN};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
@@ -405,6 +405,54 @@ pub fn determinize(h: &mut Game, p: u8, rng: &mut PyRandom) {
     let mut mine = std::mem::take(&mut h.plm(p).deck);
     rng.shuffle(&mut mine);
     h.plm(p).deck = mine;
+    pin_bottom(h, p, rng);
+}
+
+/// After a redeal: the cards both players saw go to the bottom of a deck (`PlayerState::known_bottom`: tucked by
+/// Hades or Above the Crowd, put back from the discard) or to its top (`known_top`) are still there, in order. One that the redeal put in the
+/// opponent's hand trades places with a random hidden card of their deck. Uses the RNG only when there is such a card.
+pub fn pin_bottom(h: &mut Game, p: u8, rng: &mut PyRandom) {
+    for q in [Game::opp(p), p] {
+        if h.pl(q).known_bottom.is_empty() && h.pl(q).known_top.is_empty() {
+            continue;
+        }
+        let mut kb = h.pl(q).known_bottom.clone();
+        kb.extend(h.pl(q).known_top.iter().copied());
+        if q != p {
+            for &u in &kb {
+                if u == HIDDEN || h.c(u).zone != Zone::Hand {
+                    continue;
+                }
+                let hidden: Vec<Uid> = h.pl(q).deck.iter().copied().filter(|x| !kb.contains(x)).collect();
+                if hidden.is_empty() {
+                    continue;
+                }
+                let x = hidden[rng.randbelow(hidden.len())];
+                let pl = h.plm(q);
+                let (i, j) = (pl.hand.iter().position(|&y| y == u).unwrap(), pl.deck.iter().position(|&y| y == x).unwrap());
+                pl.hand[i] = x;
+                pl.deck[j] = u;
+                h.cm(x).zone = Zone::Hand;
+                h.cm(u).zone = Zone::Deck;
+            }
+        }
+        let pl = h.plm(q);
+        let (n, k) = (pl.deck.len(), pl.known_bottom.len());
+        let kb = pl.known_bottom.clone();
+        pl.deck.retain(|x| !kb.contains(x));
+        for (i, &u) in kb.iter().enumerate() {
+            if u != HIDDEN && !pl.hand.contains(&u) {
+                let at = (n + i).saturating_sub(k).min(pl.deck.len());
+                pl.deck.insert(at, u);
+            }
+        }
+        for &u in pl.known_top.clone().iter().rev() {
+            if !pl.hand.contains(&u) {
+                pl.deck.retain(|&x| x != u);
+                pl.deck.insert(0, u);
+            }
+        }
+    }
 }
 
 /// The known lists (matchup.META_DECKS) the opponent of p could be playing: their colours match the revealed ones
@@ -415,7 +463,10 @@ pub(crate) fn fitting_lists(g: &Game, p: u8) -> Vec<Vec<u16>> {
     let o = Game::opp(p);
     let op = g.pl(o);
     let seen: Vec<u16> = (0..g.cards.len() as Uid)
-        .filter(|&u| g.c(u).owner == o && !matches!(g.c(u).zone, Zone::Deck | Zone::Hand) || op.known_hand.contains(u) && g.c(u).owner == o)
+        .filter(|&u| {
+            g.c(u).owner == o
+                && (!matches!(g.c(u).zone, Zone::Deck | Zone::Hand) || op.known_hand.contains(u) || op.known_bottom.contains(&u) || op.known_top.contains(&u))
+        })
         .map(|u| g.c(u).d.idx)
         .collect();
     let cols = opp_colors(g, p);
@@ -458,7 +509,13 @@ pub(crate) fn infer_hidden(h: &mut Game, p: u8, rng: &mut PyRandom, lists: &[Vec
     let o = Game::opp(p);
     let mut rest = lists[rng.randbelow(lists.len())].clone();
     let op = h.pl(o);
-    let unseen: Vec<Uid> = op.hand.iter().filter(|&&u| !op.known_hand.contains(u)).chain(op.deck.iter()).copied().collect();
+    let unseen: Vec<Uid> = op
+        .hand
+        .iter()
+        .filter(|&&u| !op.known_hand.contains(u))
+        .chain(op.deck.iter().filter(|u| !op.known_bottom.contains(u) && !op.known_top.contains(u)))
+        .copied()
+        .collect();
     if unseen.len() != rest.len() {
         return;
     }

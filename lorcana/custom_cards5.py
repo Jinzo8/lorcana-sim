@@ -476,9 +476,19 @@ def _twin_blades(g, s, p, ctx):
     hit = prev(ctx)
     if hit is None or g.cr(hit).d.type != "character":
         return   # "deals damage to another character": not a location
+    n = g.strength(s)
     t = choose_char(g, p, "opp", lambda u: u != hit)
     if t is not None:
-        damage(g, t, g.strength(s), None)
+        damage(g, t, n, None)
+        return
+    # "another chosen character" is not optional: with no opposing character to choose, one of ours takes it
+    # (Wasabi included). By default the least valuable one that survives, else the least valuable.
+    mine = [u for u in g.chars(p) if u != hit]
+    if not mine:
+        return
+    lives = [u for u in mine if n - g.resist(u) < g.willpower(u) - g.cr(u).damage]
+    t = g.prefer(p, "twin_blades_own", mine, min(lives or mine, key=lambda u: char_val(g, u)))
+    damage(g, t, n, None)
 
 
 # 14-126 Lady Tremaine - Scornful Snob

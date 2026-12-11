@@ -99,6 +99,12 @@ pub trait Policy {
     ) -> bool {
         default
     }
+    /// A pick the sim makes by a fixed rule (`default`, one of `options`) unless the policy overrides it
+    /// (Python Game.prefer). Kinds: "luisa_from" (I CAN TAKE IT: whose damage to take), "twin_blades_own"
+    /// (Wasabi with no opposing character to hit).
+    fn prefer(&mut self, _g: &Game, _p: u8, _kind: &'static str, _options: &[Uid], default: Uid) -> Uid {
+        default
+    }
     /// For policies that log the questions they are asked (the replay check's scripted answers): the number of
     /// the last one.
     fn last_ask(&self) -> Option<usize> {

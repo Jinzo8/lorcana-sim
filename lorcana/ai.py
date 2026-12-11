@@ -8,7 +8,7 @@ import math
 import random
 
 from .engine import WIN_LORE, GameOver, Game
-from .abilities import challenge_damage
+from .abilities import challenge_damage, shielded
 
 
 # --------------------------------------------------------------- evaluation
@@ -1070,9 +1070,11 @@ class GreedyPolicy:
             amt = info.get("amount", 0)
             theirs = [u for u in options if g.c(u).owner == o]
             if theirs:
-                kills = [u for u in theirs if amt - g.resist(u) >= g.willpower(u) - g.c(u).damage]
-                # no kill: at least hit something the damage lands on (Resist can soak all of it)
-                pool = kills or [u for u in theirs if amt > g.resist(u)] or theirs
+                open_ = [u for u in theirs if not shielded(g, u)]
+                kills = [u for u in open_ if amt - g.resist(u) >= g.willpower(u) - g.c(u).damage]
+                # no kill: at least hit something the damage lands on (Resist can soak all of it, and
+                # Lilo - Bundled Up ignores the first damage each opposing turn)
+                pool = kills or [u for u in open_ if amt > g.resist(u)] or theirs
                 return max(pool, key=lambda u: char_value(g, u))
             return max(options, key=lambda u: g.willpower(u) - g.c(u).damage)
         if kind == "heal":

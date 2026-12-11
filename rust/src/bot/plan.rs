@@ -82,7 +82,13 @@ fn is_payoff(g: &Game, u: crate::state::Uid) -> bool {
 }
 
 pub fn digs(g: &Game, u: crate::state::Uid) -> bool {
-    let t = g.c(u).d.text.to_ascii_lowercase();
+    digs_text(g.c(u).d.text)
+}
+
+/// Does this card text give its owner cards? A draw that only an opponent makes doesn't count (Goliath - Clan
+/// Leader, Ink Amplifier).
+pub fn digs_text(text: &str) -> bool {
+    let t = text.to_ascii_lowercase().replace("an opponent draws", "").replace("they draw", "").replace("they've drawn", "");
     t.contains("draw") || t.contains("look at the top") || t.contains("search your deck") || t.contains("into your hand")
 }
 
