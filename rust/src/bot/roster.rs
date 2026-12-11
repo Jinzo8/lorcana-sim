@@ -112,7 +112,8 @@ pub fn starscreen_search() -> SearchConfig {
 /// SEGHER's search, the control-deck specialist (Hayden, 2026-12-11; results/segher/README.md): the roster search
 /// (`default_search`: 3 turns deep, value-model leaf) with turn lines on (bot/lines.rs: set-up + payoff lines as
 /// extra candidates, played out whole in their rollouts, and the best line's cards kept out of the inkwell) and 96
-/// rollouts a decision instead of 36. MOOO's instincts. Built for Circle of Life / Emerald/Amethyst style decks.
+/// rollouts a decision instead of 36. MOOO's instincts, with the hand-aware ink choice and mulligan on (see `spec`).
+/// Built for Circle of Life / Emerald/Amethyst style decks.
 pub fn segher_search() -> SearchConfig {
     SearchConfig { lines: true, sims: 96, ..default_search() }
 }
@@ -198,6 +199,12 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         _ => return None,
     };
     let mut cfg = bot_config(bot)?;
+    // SEGHER: the hand-aware ink choice and mulligan (bot/human.rs hand_ink / hand_mull, PR 232) on by default
+    // (Hayden, 2026-12-11; results/segher: +2.5 +- 3.1 on the control bench, and closer to what people do)
+    if lower == "segher" {
+        cfg.hand_ink = 16.0;
+        cfg.hand_mull = 0.05;
+    }
     // MATT the racer: the lore race layer (as "mooo-race"); its search turns `race` on below in `resolve`
     if lower == "matt" {
         cfg.lethal = true;

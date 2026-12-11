@@ -45,7 +45,7 @@ candidates). ZACH, the league's best entry, is worse than `mooo+search` on contr
 |---|---|---|
 | `mooo+search` | 39.4 | |
 | `segher` | **47.8** | **+8.4 ± 2.7** |
-| `segher+cfg:hand_ink=16,hand_mull=0.05` (PR 232's hand-aware ink and mulligan) | 50.3 | +10.9 ± 3.2 (+2.5 ± 3.1 over `segher`) |
+| `segher+cfg:hand_ink=16,hand_mull=0.05` (PR 232's hand-aware ink and mulligan; SEGHER's default since Hayden's call, 2026-12-11) | 50.3 | +10.9 ± 3.2 (+2.5 ± 3.1 over `segher`) |
 
 Per matchup (both runs pooled, ~80 games a cell, ±6): SEGHER's Circle of Life is near 50% against Amber/Steel,
 Princess and Detectives (people: 47%, 51%, 50%); Emerald/Amethyst ~48% v Amber/Steel (people 38%) but ~35% v
