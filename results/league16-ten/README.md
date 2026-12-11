@@ -46,3 +46,10 @@ game. A backtrace of one shows the time going into `bot::hardrules::lethal_defen
 `generic::granted`, which builds a `String` with `format!` on every keyword check, all inside the search's rollouts.
 The lethal-defense DFS runs for every rollout move on wide boards. Caching keywords or skipping the DFS inside
 rollouts would make search much cheaper on these boards.
+
+Update (2026-12-11): keyword and aura lookups no longer build strings or walk every card in play when no aura can
+touch the key, the lethal checks quest out from a quest-only move list, and game copies skip empty lists. Same seeds
+give the same games (parity suite, plus 24 league games over all 16 entries compared move for move). ZACH v
+ZACH-MCTS seed 2000016 (ZACH-MCTS first): 342 s -> 136 s; the 24-game slice: 841 -> 577 core-seconds. What is left is
+the lethal-defense search itself (~650 positions per call, about a third of calls repeat a position already solved).
+`onegame` times one league game and prints a fingerprint to compare builds.

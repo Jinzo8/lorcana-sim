@@ -120,7 +120,7 @@ fn quests(g: &Game, actions: &[Action]) -> Vec<Action> {
 
 fn quest_out(h: &mut Game) -> crate::Res {
     for _ in 0..40 {
-        let nxt = quests(h, &h.legal_actions());
+        let nxt = quests(h, &h.quest_actions());
         if nxt.is_empty() {
             break;
         }
@@ -238,10 +238,16 @@ impl Search<'_> {
         (a, b, h.pl(p).hand.len(), h.ink_available(p))
     }
 
-    fn dfs(&mut self, h: &Game, first: Option<&Action>) {
+    fn dfs(&mut self, h: &Game, first: Option<&Action>, known: Option<i32>) {
         let (p, o) = (self.p, 1 - self.p);
         self.nodes += 1;
-        let th = if !h.ended { threat(h, p) } else if h.winner == Some(o) { WIN_LORE } else { -1 };
+        let th = if !h.ended {
+            known.unwrap_or_else(|| threat(h, p))
+        } else if h.winner == Some(o) {
+            WIN_LORE
+        } else {
+            -1
+        };
         let mine: i32 = if !h.ended {
             h.chars(p).iter().filter(|&&u| !h.c(u).exerted).map(|&u| lore(h, u).max(0)).sum()
         } else {
@@ -283,7 +289,7 @@ impl Search<'_> {
                 continue;
             }
             let f = first.cloned().unwrap_or_else(|| a.clone());
-            self.dfs(&x, Some(&f));
+            self.dfs(&x, Some(&f), None);
             if self.nodes >= BUDGET {
                 return;
             }
@@ -296,12 +302,14 @@ pub fn lethal_defense(g: &Game, p: u8, actions: &[Action]) -> Option<Action> {
     if !actions.iter().any(|a| matches!(a, Action::Challenge(..)) || removal(g, a)) {
         return None;
     }
-    if threat(g, p) < WIN_LORE {
+    let th = threat(g, p);
+    if th < WIN_LORE {
         return None;
     }
     let mut s = Search { p, allowed: actions, nodes: 0, best: None, seen: HashMap::new() };
     let root = trial_copy(g);
-    s.dfs(&root, None);
+    // the root's threat is the one just computed (a copy plays the same next turn: sim_threat copies again)
+    s.dfs(&root, None, Some(th));
     s.best.map(|b| b.1)
 }
 
