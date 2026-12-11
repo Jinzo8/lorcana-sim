@@ -8,8 +8,8 @@ both sides quested with.
 **What it does:** `rust/src/bot/expose.rs` scores the risk of a quest, in lore.
 - The risk is the character's `control::worth`, less the lore the quest gains, less the lore the cheapest killer
   gives up by challenging.
-- The risk is 0 when no opposing character can banish the character and survive the hit back, after Evasive, Ward
-  and "can't challenge" effects.
+- The risk is 0 when no opposing character can banish the character and survive the hit back, after Evasive and
+  "can't challenge" / "can't be challenged" effects.
 - The risk is also 0 when a ready Bodyguard of ours stays home.
 
 With `mooo+search:expose=W`, the search subtracts `W x risk` (chance to win) from that quest's score. A quest with
