@@ -406,3 +406,44 @@ fn twin_blades_must_hit_someone() {
     g.do_action(&Action::Challenge(wasabi, theirs)).unwrap();
     assert_eq!((g.c(wasabi).damage, g.c(other).zone), (0, Zone::Discard));
 }
+
+const REMEMBER: &str = "14-29"; // Remember Me: play characters from your discard this turn, exerted, one per name
+const JEBIDIAH: &str = "12-117"; // Jebidiah Farnsworth - Cookie, cost 2
+const HERCULES: &str = "12-123"; // Hercules - Young Rescuer, cost 2
+const TIME_TO_GO: &str = "10-131"; // Time to Go!: banish a character of yours, draw 2 (3 with a card under it)
+
+#[test]
+fn remember_me_plays_from_discard_exerted_once_per_name() {
+    let mut g = table(&[REMEMBER, JEBIDIAH, HERCULES]);
+    let rm = put(&mut g, 0, REMEMBER, Zone::Hand);
+    let j1 = put(&mut g, 0, JEBIDIAH, Zone::Discard);
+    let j2 = put(&mut g, 0, JEBIDIAH, Zone::Discard);
+    let herc = put(&mut g, 0, HERCULES, Zone::Discard);
+    ink(&mut g, 0, 12);
+    assert!(!g.legal_actions().iter().any(|a| matches!(a, Action::Play(u) if *u == j1 || *u == j2)));
+    g.do_action(&Action::Play(rm)).unwrap();
+    let acts = g.legal_actions();
+    let jeb = [j1, j2].into_iter().find(|&u| acts.contains(&Action::Play(u))).expect("Jebidiah playable from discard");
+    g.do_action(&Action::Play(jeb)).unwrap();
+    assert_eq!(g.c(jeb).zone, Zone::Play);
+    assert!(g.c(jeb).exerted, "played from the discard: enters exerted");
+    let acts = g.legal_actions();
+    assert!(!acts.iter().any(|a| matches!(a, Action::Play(u) if g.c(*u).d.name == "Jebidiah Farnsworth")),
+        "no second Jebidiah this turn");
+    assert!(acts.contains(&Action::Play(herc)), "another name is still playable");
+    // the lock ends with the turn
+    g.end_turn().unwrap();
+    g.begin_turn().unwrap();
+    assert!(!g.turn_fx.iter().any(|&(q, _)| q == 2));
+}
+
+#[test]
+fn time_to_go_banishes_own_and_draws_two() {
+    let mut g = table(&[TIME_TO_GO, JEBIDIAH]);
+    let jeb = put(&mut g, 0, JEBIDIAH, Zone::Play);
+    let ttg = put(&mut g, 0, TIME_TO_GO, Zone::Hand);
+    ink(&mut g, 0, 3);
+    g.do_action(&Action::Play(ttg)).unwrap();
+    assert_eq!(g.c(jeb).zone, Zone::Discard);
+    assert_eq!(g.pl(0).hand.len(), 2);
+}
