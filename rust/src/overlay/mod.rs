@@ -25,6 +25,9 @@ use crate::replay::registry as reg;
 use crate::rng::PyRandom;
 use crate::state::Uid;
 
+/// advise.REPLAN: ends a plan cut short at a card the game hasn't shown yet
+pub const REPLAN: &str = "(then ask again once you see the card: the rest of the turn depends on it)";
+
 /// A position: the game and the player we advise.
 pub type Pos<'a> = (&'a Game, u8);
 
@@ -325,6 +328,8 @@ pub fn advise(req: &Value) -> Result<Value, String> {
     }
     if ln.end == "won" {
         plan.push("(wins the game)".into());
+    } else if ln.end == "replan" {
+        plan.push(REPLAN.into());
     }
     out.insert("plan".into(), json!(plan));
     out.insert("plan_actions".into(), json!(plan_acts));

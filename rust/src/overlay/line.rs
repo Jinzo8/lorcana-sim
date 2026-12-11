@@ -122,7 +122,7 @@ pub struct Line {
     pub notes: Vec<Vec<String>>,
     /// after the plan (before its final "end turn")
     pub after: Game,
-    /// "end" | "won" | "steps"
+    /// "end" | "won" | "steps" | "replan" (a step found a card the game hasn't shown: plan again once it has)
     pub end: String,
     pub how: &'static str,
     /// the searched candidates (move, mean rollout win chance, rollouts) at plan step `scored_step`
@@ -135,9 +135,22 @@ fn bare(g: &Game) -> Game {
     g.clone_with([Box::new(RandomPolicy::new(0, None)), Box::new(RandomPolicy::new(0, None))])
 }
 
-/// What a move did besides itself, read from the positions before and after it: cards that left play (banished,
-/// to hand or into the inkwell), cards discarded from hand, cards drawn, and cards put into play for free.
-fn effects(before: &Game, after: &Game, a: &Action, picks: Vec<(String, Option<Uid>)>) -> Vec<String> {
+/// advise._unseen: the cards nobody at the table has seen (both decks, in order, and the opponent's unshown hand),
+/// which the advisor fills with sampled guesses.
+fn unseen(g: &Game, me: u8) -> [Vec<Uid>; 3] {
+    let op = g.pl(Game::opp(me));
+    [g.pl(0).deck.clone(), g.pl(1).deck.clone(), op.hand.iter().copied().filter(|&u| !op.known_hand.contains(u)).collect()]
+}
+
+pub const UNKNOWN_NOTE: &str = "what it reveals or draws from a hidden deck is unknown until you see it";
+
+/// What a move did besides itself, read from the positions before and after it: the picks its effects made,
+/// cards that left play (banished, to hand or into the inkwell), cards discarded from hand, cards drawn (as a count)
+/// and cards put into play for free. Like advise._play_step, a card that came out of a hidden zone (a deck, their
+/// unshown hand) isn't named, since the game hasn't shown it yet, and a note says so; `stop` (the second value) is
+/// set when such a card lands on our side or our deck's order changes, because the moves after it were chosen
+/// around the sim's guess.
+fn effects(before: &Game, after: &Game, me: u8, a: &Action, picks: Vec<(String, Option<Uid>)>) -> (Vec<String>, bool) {
     let picked: Vec<Uid> = picks.iter().filter_map(|x| x.1).collect();
     let mut out: Vec<String> = picks.into_iter().map(|x| x.0).collect();
     for p in 0..2u8 {
@@ -157,8 +170,7 @@ fn effects(before: &Game, after: &Game, a: &Action, picks: Vec<(String, Option<U
                 out.push(format!("P{p} discards {}", after.c(u).d.full_name()));
             }
         }
-        // drawn cards by count only (their names come from the sim's guess of the deck order); a card picked from
-        // the top of the deck is named by its pick already
+        // drawn cards by count only; a card picked from the top of the deck is counted by its pick already
         let drawn = after.pl(p).hand.iter().filter(|&&u| before.c(u).zone == Zone::Deck && !picked.contains(&u)).count();
         if drawn > 0 {
             out.push(format!("P{p} draws {drawn}"));
@@ -169,7 +181,18 @@ fn effects(before: &Game, after: &Game, a: &Action, picks: Vec<(String, Option<U
             }
         }
     }
-    out
+    let (b, n) = (unseen(before, me), unseen(after, me));
+    let hidden: Vec<Uid> = b.iter().flatten().copied().collect();
+    let moved: Vec<Uid> = hidden.iter().copied().filter(|&u| after.c(u).zone != before.c(u).zone).collect();
+    let reordered: Vec<bool> = (0..2).map(|i| n[i].iter().copied().filter(|u| hidden.contains(u)).collect::<Vec<_>>() != b[i]).collect();
+    let touched = !moved.is_empty() || reordered.iter().any(|&r| r);
+    let stop = reordered[me as usize] || moved.iter().any(|&u| after.c(u).owner == me);
+    let names: Vec<&str> = moved.iter().map(|&u| after.c(u).d.full()).collect();
+    out.retain(|l| !names.iter().any(|nm| l.contains(nm)));
+    if touched {
+        out.push(UNKNOWN_NOTE.to_string());
+    }
+    (out, stop)
 }
 
 /// The search's move in `g` and the rest of our turn (at most `steps` moves), each later move asked of the same
@@ -207,9 +230,14 @@ pub fn search_line_ex(g: &Game, bot: &str, seed: u64, me: u8, steps: usize, excl
         notes.borrow_mut().clear();
         let res = h.do_action(&a);
         let picks = std::mem::take(&mut *notes.borrow_mut());
-        line.notes.push(effects(line.games.last().unwrap(), &h, &a, picks));
+        let (ns, stop) = effects(line.games.last().unwrap(), &h, me, &a, picks);
+        line.notes.push(ns);
         if res.is_err() || h.ended {
             line.end = "won".into();
+            break;
+        }
+        if stop {
+            line.end = "replan".into();
             break;
         }
         if h.active != me || k + 1 == steps {
