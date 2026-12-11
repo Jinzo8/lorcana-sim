@@ -27,6 +27,11 @@ ap.add_argument('--no-ability-discards',action='store_true',
     help="don't add the cards discarded from hand to pay for an ability (Angel - Experiment 624's GOOD AIM: \"choose "
          "and discard a card to ...\"). By default they go in the partial hand, read from the next turn's discard, "
          "since a hand of only the played and inked cards often leaves the bot nothing to discard")
+ap.add_argument('--human-ink',action='store_true',
+    help='the bot may ink only the card the human inked that turn (nothing when they inked nothing). The partial '
+         'hand holds only cards the human used, so any other ink spends a card they played')
+ap.add_argument('--scores',action='store_true',
+    help="also write the search's win chance for each candidate at the scored step (scores, scored_step, how)")
 ap.add_argument('--free-plays',action='store_true',
     help='also put in the hand the characters that entered play that turn without a logged play (played for free '
          'by an effect such as Retro Evolution Device), read from the next turn\'s first position')
@@ -67,7 +72,7 @@ done=set()
 import os
 if os.path.exists(OUT):
     for l in open(OUT):
-        r=json.loads(l); done.add((r['game'],r['turn'],r['seat']))
+        r=json.loads(l); done.add((r.get('gid') or r['game'],r['turn'],r['seat']))
 out=open(OUT,'a')
 def ask(req):
     try:
@@ -76,7 +81,7 @@ def ask(req):
     except Exception as e: return {'error':'timeout/'+type(e).__name__}
 jobs=[]
 for (gid,turn,seat),ds in groups:
-    if (gid[:8],turn,seat) in done: continue
+    if (gid,turn,seat) in done or (gid[:8],turn,seat) in done: continue
     acts=[d['action'] for d in ds if d['action']['kind']!='end']
     if not acts: continue
     st=copy.deepcopy(ds[0]['state'])
@@ -100,13 +105,14 @@ for (gid,turn,seat),ds in groups:
         st['players'][seat]['hand']=[{'id':c} for c in hand]
         st['players'][seat].pop('hand_count',None)
     req={'state':st,'bot':BOT,'seed':1,'plan_steps':25}
+    if A.human_ink: req['ink_allow']=[canon(a['cards'][0]) for a in acts if a['kind']=='ink' and a['cards']][:1]
     jobs.append((gid,turn,seat,acts,hand,req))
 from concurrent.futures import ThreadPoolExecutor
 ex=ThreadPoolExecutor(A.threads)
 futs=[(j,ex.submit(ask,j[5])) for j in jobs]
 for (gid,turn,seat,acts,hand,req),f in futs:
     r=f.result()
-    rec={'game':gid[:8],'complete':any(d['action']['kind']=='end' for d in groups_by[(gid,turn,seat)]),'turn':turn,'seat':seat,'human':[(a['kind'],[canon(c) for c in a['cards']]) for a in acts],'hand':hand}
+    rec={'game':gid[:8],'gid':gid,'complete':any(d['action']['kind']=='end' for d in groups_by[(gid,turn,seat)]),'turn':turn,'seat':seat,'human':[(a['kind'],[canon(c) for c in a['cards']]) for a in acts],'hand':hand}
     if 'error' in r: rec['error']=r['error']
     else:
         ids=r['ids']; bp=[]
@@ -118,5 +124,15 @@ for (gid,turn,seat,acts,hand,req),f in futs:
                     elif not y.isdigit(): cs.append(y)
             bp.append((kind,cs))
         rec['bot']=bp; rec['ms']=r.get('ms')
+        if A.scores:
+            sc=[]
+            for t,v,n in r.get('scores') or []:
+                w=t.split(); cs=[]
+                for x in w[1:]:
+                    for y in x.split(','):
+                        if y.isdigit() and int(y)<len(ids): cs.append(canon(ids[int(y)]))
+                        elif not y.isdigit(): cs.append(y)
+                sc.append((w[0],cs,round(v,3),n))
+            rec['scores']=sc; rec['scored_step']=r.get('scored_step'); rec['how']=r.get('how')
     out.write(json.dumps(rec)+'\n'); out.flush()
     print(rec['game'],turn,seat,rec.get('error') or len(rec['bot']), rec.get('ms'),file=sys.stderr)

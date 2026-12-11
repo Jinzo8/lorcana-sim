@@ -288,6 +288,18 @@ fn leviathan_keep(g: &Game, p: u8, u: Uid) -> f64 {
         TORN => if has(&pl.play, TORN) || nth > 0 { 1.5 } else { 7.5 },
         _ => 4.0 + 0.2 * g.c(u).d.cost as f64,
     };
+    // the sweeper pair (opt-in BotConfig.sweep_keep, greedy.rs `sweep_keep`): Malicious and To Wither a Flower are
+    // worth more, and more again with opposing characters in play that the two together would banish
+    let sw = super::greedy::sweep_keep_w();
+    if sw != 0.0 {
+        v += sw * super::greedy::sweep_keep(g, p, u);
+    }
+    // discount fuel (opt-in BotConfig.fuel_keep, greedy.rs `fuel_keep`; set for the ink choice only): cheap actions
+    // are worth more than their line above while an Olaf is still to come
+    let fw = super::greedy::fuel_keep_w();
+    if fw != 0.0 {
+        v += fw * super::greedy::fuel_keep(g, p, u);
+    }
     // a card that uses this turn's ink well is worth more now
     let c = real_cost(g, p, u);
     if c <= ink_now + 1 && c >= ink_now {
