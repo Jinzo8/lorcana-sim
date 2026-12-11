@@ -123,7 +123,7 @@ inked, nothing when they inked nothing. Rerun on the same 516 turns (`turns-huma
 ## Singing, looked at again with real hands (Hayden: "look harder into 1")
 
 The spectator replay can't settle it (hidden hands), so: the 150 replays above, mover's real hand, every song in hand
-at the start of a turn (`songs_full.py calib-turns.jsonl calib-decisions.jsonl`). Replays rarely name the singers, so
+at the start of a turn (`songs_full.py calib-turns.jsonl decisions.jsonl`; the 25 MB decisions file that `tools/human_games.py` writes for those replays is not kept here). Replays rarely name the singers, so
 a song that left the ready ink untouched counts as sung. 1,379 turns; the bot's plan stops at a draw on 442.
 
 | Song in hand, a singer ready (190) | human | bot | bot, sing_keep + sing_draw |
