@@ -1,0 +1,12 @@
+A = mooo   B = mooo+cfg:hand_ink=16,hand_mull=0.05   opponent mooo
+all                                B-A  -0.3 ±  0.9  (A  49.8%  B  49.5%, n=3240)
+control hero vs aggro              B-A  +1.4 ±  2.7  (A  44.4%  B  45.8%, n=360)
+  amber-steel-worlds               B-A  +3.1 ±  2.8  (A  58.9%  B  61.9%, n=360)
+  circle-of-life-worlds            B-A  +5.0 ±  2.8  (A  36.9%  B  41.9%, n=360)
+  detectives-worlds                B-A  -2.5 ±  2.7  (A  51.4%  B  48.9%, n=360)
+  princess-aggro-worlds            B-A  +8.6 ±  2.6  (A  51.1%  B  59.7%, n=360)
+  emerald-amethyst-red             B-A  -2.8 ±  2.9  (A  35.3%  B  32.5%, n=360)
+  amethyst-steel-ccq               B-A  -3.3 ±  3.0  (A  46.7%  B  43.3%, n=360)
+  amethyst-ruby-glasgow            B-A  -2.5 ±  2.8  (A  50.0%  B  47.5%, n=360)
+  emerald-steel-mexico             B-A  -2.2 ±  2.4  (A  53.3%  B  51.1%, n=360)
+  amber-amethyst-glasgow           B-A  -5.8 ±  2.6  (A  64.7%  B  58.9%, n=360)
