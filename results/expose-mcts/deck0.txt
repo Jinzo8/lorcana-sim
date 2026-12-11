@@ -1,0 +1,23 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true emerald-steel-mexico     value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true emerald-steel-mexico     value 0 policy true
+[1/10 11s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[2/10 13s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[3/10 16s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[4/10 21s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[5/10 24s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[6/10 29s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[7/10 33s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[8/10 36s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[9/10 52s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[10/10 70s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+
+10 matches in 69.5s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NOEXPOSE    emerald-steel-mexico        18   6-0-4   15-12
+2   EXPOSE      emerald-steel-mexico        12   4-0-6   12-15
+
+games won, row vs column:
+              NOEXPOSE     EXPOSE
+NOEXPOSE             -      15-12
+EXPOSE           12-15          -

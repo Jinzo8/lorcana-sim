@@ -336,8 +336,11 @@ impl SearchPolicy {
         };
         let n_root = nodes[0].edges.len();
         let lmax_ = lmax;
-        // the bot's own preference, as the flat search adds it
-        let bonus = |e: &Edge| cfg.prior * (lp[e.key as usize] - lmax_);
+        // questing into a free kill (bot/expose.rs, `expose`): the same penalty the flat search takes off a quest
+        let risk = if cfg.expose > 0.0 { super::expose::quest_risks(seen, acts) } else { vec![0.0; acts.len()] };
+        let exposed = risk.iter().any(|&r| r > 0.0);
+        // the bot's own preference, as the flat search adds it, less the free-kill penalty
+        let bonus = |e: &Edge| cfg.prior * (lp[e.key as usize] - lmax_) - cfg.expose * risk[e.key as usize];
         let mean = |e: &Edge| if e.n > 0 { e.w / e.n as f64 } else { -1.0 };
         let mut walks = 0u64;
         let best_edge: usize = if cfg.root == "halving" {
@@ -377,6 +380,9 @@ impl SearchPolicy {
                 .unwrap()
         };
         self.stats.rollouts += walks;
+        if exposed {
+            self.stats.exposed += 1;
+        }
         let root = &nodes[0];
         let be = best_edge;
         let mut best = root.edges[be].key as usize;

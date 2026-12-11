@@ -1,0 +1,9 @@
+emerald-steel-mexico         EXPOSE 12-15
+amber-steel-worlds           EXPOSE 13-13
+detectives-worlds            EXPOSE 7-19
+amethyst-steel-ccq           EXPOSE 12-15
+princess-aggro-worlds        EXPOSE 15-11
+circle-of-life-worlds        EXPOSE 12-12
+ids:14-23*4,9-36*4,10-19*3,1 EXPOSE 16-9
+ids:13-87*4,12-159*4,11-159* EXPOSE 8-14
+all: EXPOSE 95-108 = 46.8% ±6.9

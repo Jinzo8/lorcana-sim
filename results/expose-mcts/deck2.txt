@@ -1,0 +1,23 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true detectives-worlds        value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true detectives-worlds        value 0 policy true
+[1/10 10s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[2/10 13s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[3/10 21s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[4/10 29s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[5/10 32s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[6/10 49s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[7/10 55s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[8/10 64s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[9/10 69s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[10/10 187s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+
+10 matches in 186.6s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NOEXPOSE    detectives-worlds           27   9-0-1    19-7
+2   EXPOSE      detectives-worlds            3   1-0-9    7-19
+
+games won, row vs column:
+              NOEXPOSE     EXPOSE
+NOEXPOSE             -       19-7
+EXPOSE            7-19          -

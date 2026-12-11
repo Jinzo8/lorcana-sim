@@ -1,0 +1,23 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true circle-of-life-worlds    value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true circle-of-life-worlds    value 0 policy true
+[1/10 6s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[2/10 8s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[3/10 11s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[4/10 11s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[5/10 16s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[6/10 18s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[7/10 18s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[8/10 22s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[9/10 25s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[10/10 28s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+
+10 matches in 27.8s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   EXPOSE      circle-of-life-worlds       15   5-0-5   12-12
+2   NOEXPOSE    circle-of-life-worlds       15   5-0-5   12-12
+
+games won, row vs column:
+                EXPOSE   NOEXPOSE
+EXPOSE               -      12-12
+NOEXPOSE         12-12          -
