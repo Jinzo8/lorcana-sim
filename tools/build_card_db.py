@@ -39,6 +39,8 @@ EXTRA_ALT = {
     "13-247": "13-176",   # Violet Parr - Super Resilient
     "3-D23-3": "9-90",    # Ursula - Deceiver
     "1-216": "9-188",     # Tinker Bell - Giant Fairy
+    "1-206": "9-24",      # Stitch - Carefree Surfer
+    "9-DIS-3": "9-3",     # Stitch - Rock Star
 }
 OUT = Path(__file__).resolve().parent.parent / "lorcana" / "data" / "core_cards.json"
 LEGACY_OUT = OUT.with_name("legacy_cards.json")

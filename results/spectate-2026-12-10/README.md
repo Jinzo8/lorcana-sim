@@ -182,3 +182,28 @@ Emerald/Ruby 18, Detectives 18, Porfiry 33, Princess 7. The importer could not n
   to 4,124 of 5,014, and illegal moves from 184 to 109. Four ids are still unknown (14-216, 14-225, 14-226, 1-C1-2).
   The report's "cards the sim doesn't implement" now lists only cards the sim really lacks.
 - `turns-evening.jsonl` holds the 1,218 turns, in the same format as `turns.jsonl`.
+
+## Night batch (50 games, focus fire and the free-kill penalty on)
+
+**50 more spectated games**, recorded late on 10 Dec. 6 run from the start to a result, which leaves 422 complete
+turns. The bot is `mooo+search` from main after #198 and #211: focus fire and `expose=0.01` are on, and this PR's
+alt-printing fix is in. Seats the importer could name: Circle of Life 14, Porfiry 18, Detectives 9, Princess 5,
+Emerald/Ruby 4, Amber/Steel 2.
+
+| 422 complete turns | human | bot |
+| --- | --- | --- |
+| quests | 371 | 446 |
+| challenges | 208 | 207 |
+| activated abilities | 79 | 52 |
+| turns with 2+ challenges on one target | 20 | 19 (11 of them the same turns) |
+
+- **Challenges are level.** Focus fire holds up: 19 gang turns against the humans' 20.
+- **The bot still quests more (446 vs 371).** Humans kept home 68 characters that the bot quested with, about the
+  same rate per turn as the evening batch (0.16 vs 0.17). 66% of those were exposed to a free kill, against 55% for
+  characters both quested with. At `expose=0.01` the penalty is too light to change this. It is the weight that cost
+  nothing on the ladder, and heavier weights lost a little against the bots.
+- **Abilities still trail (79 vs 52).** The usual cards again: Retro Evolution Device 10 vs 3, Pluto - Friendly
+  Pooch 10 vs 5, Junior Woodchuck Guidebook 5 vs 1, Demona 8 vs 5.
+- Two more alternate printings now map to their Core cards: Stitch - Carefree Surfer 1-206 and Stitch - Rock Star
+  9-DIS-3. Two set-14 ids (14-207, 14-221) still have no name in the logs.
+- `turns-night.jsonl` holds the 473 turns.
