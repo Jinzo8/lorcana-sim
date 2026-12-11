@@ -366,14 +366,25 @@ pub fn advise(req: &Value) -> Result<Value, String> {
     if matches!(best, Action::Ink(_)) {
         why.push(text::Why::Ink(text::describe(g, best)));
     }
-    for r in ranking.iter().take(2) {
+    // the move shown first, then the best-scored other one: the pick need not be the top score (the AI's own move
+    // stands unless another beats it by the search's margin), and the text must not read as if the top were played
+    let mut shown: Vec<&Value> = ranking.iter().filter(|r| r["text"] == best_j["text"]).take(1).collect();
+    shown.extend(ranking.iter().filter(|r| r["text"] != best_j["text"]).take(2 - shown.len()));
+    for r in shown {
         why.push(text::Why::Score(r["score"].as_f64().unwrap(), r["text"].as_str().unwrap().to_string()));
     }
     if why.is_empty() && crate::bot::sanity::info_move(g, best) {
         // information first, and the plan stops at what it finds: the search's scores are for a later step
         why.push(text::Why::Info(text::describe(g, best)));
     }
-    out.insert("thinking".into(), json!(text::thinking(g, me, opp_known, true, Some(&ln.after), &why)));
+    let mut thinking = text::thinking(g, me, opp_known, true, Some(&ln.after), &why);
+    if let Some(card) = &ln.refit {
+        let at = thinking.iter().position(|t| t["topic"] == "Why this move").map_or(0, |i| i + 1);
+        thinking.insert(at, json!({"topic": "Why this order", "text": format!(
+            "{card} is moved earlier: in the search's own order the turn left ink unused; this order fits more of \
+             your hand into this turn's ink (cost reductions apply to the next card).")}));
+    }
+    out.insert("thinking".into(), json!(thinking));
     let mut held: Vec<String> = g.legal_actions().iter().filter(|a| line::blind(g, a)).map(|a| text::name(g, line::main_card(a).unwrap())).collect();
     held.sort();
     held.dedup();

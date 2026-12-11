@@ -196,7 +196,13 @@ fn move_choice(ranking: &[Why]) -> Option<Value> {
     }
     let ((s1, a1), (s2, a2)) = (sc(&r[0]), sc(&r[1]));
     let gap = s1 - s2;
-    let close = if gap.abs() < 2.0 { " Close call: the rollouts can't really separate these." } else { "" };
+    let close = if gap < 0.0 {
+        " The AI's own pick stands unless another move beats it by 3 points in the rollouts."
+    } else if gap.abs() < 2.0 {
+        " Close call: the rollouts can't really separate these."
+    } else {
+        ""
+    };
     Some(tip("Why this move", format!("{pre}Win chance in the search's rollouts: {a1} {s1:.0}% vs {a2} {s2:.0}% ({gap:+.1} points).{close}")))
 }
 
