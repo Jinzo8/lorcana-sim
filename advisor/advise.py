@@ -26,6 +26,11 @@ PLAYBOOK_HEADINGS = {"porfiry": "## Porfiry (", "porfiry-v1": "## Porfiry v1", "
                      "circle-of-life-worlds": "## Circle of Life"}
 
 
+# the overlay's search bot (LORCANA_ADVISE_BOT overrides it): MOOO + search with the turn planner under it and 100
+# rollouts a decision (Hayden, 2026-12-11: the planner orders the turn's plays, e.g. Grandmother Willow before the
+# character she discounts; overlay bench vs mooo+search 46/96 against 50/96 for plain mooo+search, paired -4 +- 9)
+ADVISE_BOT = "mooo+turnplan+search:sims=100"
+
 def _paid(g, u):
     """What playing card u costs now ("N ink", or "free" when a discount such as Grandmother Willow's covers it)."""
     c = g.c(u)
@@ -164,7 +169,7 @@ def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True, rust_full=True,
     around the same Rust moves (rust/parity/advise_full.py checks the two agree)."""
     if use_rust and rust_full and not keep_game:
         from lorcana import rust
-        ans = rust.advise({"full": True, "state": state, "bot": os.environ.get("LORCANA_ADVISE_BOT", "mooo+search"),
+        ans = rust.advise({"full": True, "state": state, "bot": os.environ.get("LORCANA_ADVISE_BOT", ADVISE_BOT),
                            "seed": seed, "plan_steps": plan_steps, "root": ROOT})
         if ans and ans.get("best"):
             return ans
@@ -456,7 +461,7 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
     match this position, so the caller falls back to the Python AI."""
     from lorcana import rust
     exclude = [_fmt(a) for a in all_actions if a not in actions]   # cards the sim doesn't know at all
-    ans = rust.advise({"state": state, "bot": os.environ.get("LORCANA_ADVISE_BOT", "mooo+search"), "seed": seed,
+    ans = rust.advise({"state": state, "bot": os.environ.get("LORCANA_ADVISE_BOT", ADVISE_BOT), "seed": seed,
                        "plan_steps": plan_steps, "exclude": exclude})
     if not ans or not ans.get("plan"):
         return None
