@@ -1,5 +1,10 @@
 # Value model (2026-12-10)
 
+> **2026-12-11: the shipped model is now trained on Hayden's replays only** (no bot games; Hayden: the rules-only
+> bots are too weak to learn from, add bot games back once the bots are better). The previous replays + 80k bot
+> games model is kept as `rust/data/value_model_botmix.json` (`leaf=value@data/value_model_botmix.json` or
+> `LORCANA_VALUE_MODEL` to use it). Details: `replays-only/README.md`.
+
 A Rust-native model of **a player's chance to win from what that player can see**, built as the evaluation
 function for the look-ahead search (`leaf: "value"`). First layer of the AlphaGo-style stack (value, then hand
 guesser, policy, MCTS).
