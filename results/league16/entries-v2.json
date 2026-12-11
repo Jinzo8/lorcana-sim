@@ -1,0 +1,82 @@
+[
+ {
+  "name": "ZACH",
+  "bot": "zach+cfg:mull_model=0",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "ZACH-2",
+  "bot": "zach",
+  "deck": "amber-ruby-actions-glasgow"
+ },
+ {
+  "name": "STARSCREEN",
+  "bot": "starscreen+cfg:mull_model=0",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "KRISTON-MCTS",
+  "bot": "kriston+search:algo=mcts,iters=100+cfg:mull_model=0",
+  "deck": "merida-ink-inc-5k"
+ },
+ {
+  "name": "MOOO-RACE",
+  "bot": "mooo-race+search+cfg:mull_model=0",
+  "deck": "mickey-minnie-glasgow"
+ },
+ {
+  "name": "KRISTON-MCTS-2",
+  "bot": "kriston+search:algo=mcts,iters=100",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "MOOO-TURNPLAN",
+  "bot": "mooo+turnplan+search+cfg:mull_model=0",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "MOOO-PLAN",
+  "bot": "mooo+search:plan=race/stabilize/develop+cfg:mull_model=0",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "MATT-CLASSIC-2",
+  "bot": "matt-classic+search+cfg:mull_model=1",
+  "deck": "amber-emerald-songs-barcelona"
+ },
+ {
+  "name": "ZACH-MCTS",
+  "bot": "zach+search:algo=mcts,iters=300+cfg:mull_model=0",
+  "deck": "steelsong-barcelona"
+ },
+ {
+  "name": "MOOO-LINES",
+  "bot": "mooo+search:lines=true+cfg:mull_model=0",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "STARSCREEN-2",
+  "bot": "starscreen",
+  "deck": "shere-khan-top-deck-keep"
+ },
+ {
+  "name": "MOOO-TURNPLAN-2",
+  "bot": "mooo+turnplan+search",
+  "deck": "princesses-barcelona"
+ },
+ {
+  "name": "MATT",
+  "bot": "matt+cfg:mull_model=0",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "MOOO-2",
+  "bot": "mooo+search",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "MATT-CLASSIC",
+  "bot": "matt-classic+search+cfg:mull_model=0",
+  "deck": "princess-aggro-worlds"
+ }
+]
