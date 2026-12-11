@@ -49,7 +49,9 @@ BOTS = {
     # ability-aware scoring (step 7: W c_abil, tag_keep) and search over effect choices (step 8: search_targets
     # without boost targets, may_rollout). Everything else is Optimus as it is on main.
     "deven": {"ai": "optimus", "kw": {"feat": ["search_targets", "may_rollout"]},
-                "w": {"c_abil": 0.25, "tag_keep": 1.0}},
+                "w": {"c_abil": 0.0, "tag_keep": 1.0}},
+    # 2026-12-11 retune (results/deven/tuning.md): every c_abil tried (0.05-0.25, board only, own characters only)
+    # scored 47-48% against Optimus over 200 games; with c_abil off DEVEN plays Optimus even (49.5% +/- 1.7).
 }
 
 # How each bot uses the opponent's ink colours at the mulligan when a runner shows them (Game.reveal_colors,
