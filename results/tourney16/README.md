@@ -15,3 +15,16 @@ once on each control deck; all proven decks plus Emerald/Ruby, extra slots going
   6 seed) champion**, beat MATT (Princess) 2-1 in the final. Going first won 25 of 38.
 - Same bracket on seed 6 (`../tourney16-seed6/`): MOOO-NOEXPOSE champion again, beat MOOO-SEARCH (Detectives) 2-1.
   Amber/Steel won the title on both seeds, which says more about the deck than the bot.
+
+## Finding answers (Hayden's follow-up, short version)
+
+- `swap.jsonl` (`rust/src/bin/tourney_swap.rs`): every one of the 15 seed-16 matches replayed 10 games on its own
+  decks and 10 with the decks swapped (same deals, each bot first in half). `seeds/seed-101..106`: the same bracket
+  on 6 more seeds. `answers.md` (`python tools/tourney_report.py results/tourney16`) has both tables.
+- Bot or deck: 6 of 15 series went to the better deck, 5 were close, 4 went to the side that lost the 20-game replay
+  (2 had the worse deck, 2 the worse bot). A best-of-three tells you very little about which bot is better.
+- SEGHER beat CODY 19-1 over the 20 replays on Emerald/Amethyst vs Emerald/Ruby, both ways round; DEVEN beat MATT
+  15-5. Both lost their bracket series.
+- Over 8 brackets (seeds 16, 6, 101-106): MOOO-NOEXPOSE on Amber/Steel 5 titles, MATT (Princess), DEVEN
+  (Emerald/Steel), MOOO-TURNPLAN (Emerald/Amethyst) 1 each. MOOO-SEARCH (1 seed, Detectives) reached 7 semis but
+  won no title. 10-game replays are noisy (about +-15 points), so read single matches as leads, not proof.
