@@ -109,6 +109,14 @@ pub fn starscreen_search() -> SearchConfig {
     SearchConfig { leaf: "value".into(), leaf_fund: 0.05, ..default_search() }
 }
 
+/// SEGHER's search, the control-deck specialist (Hayden, 2026-12-11; results/segher/README.md): the roster search
+/// (`default_search`: 3 turns deep, value-model leaf) with turn lines on (bot/lines.rs: set-up + payoff lines as
+/// extra candidates, played out whole in their rollouts, and the best line's cards kept out of the inkwell) and 96
+/// rollouts a decision instead of 36. MOOO's instincts. Built for Circle of Life / Emerald/Amethyst style decks.
+pub fn segher_search() -> SearchConfig {
+    SearchConfig { lines: true, sims: 96, ..default_search() }
+}
+
 /// The roster. MOOO plays without search by default and may be given it; ZACH is MOOO with the search on. CODY and
 /// MATT search one turn ahead by default since 2026-12-10 (`one_turn_search`; "cody-search" turns it off, and
 /// "cody-classic" / "matt-classic" are the bots from before that day, without search).
@@ -185,6 +193,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "mooo" => (lower.as_str(), true, None),
         // any other bot that bot_config knows (e.g. new model versions) may search too
         other if bot_config(other).is_some() => (other, true, None),
+        "segher" => ("mooo", true, Some(segher_search())),
         "starscreen" => ("mooo", true, Some(starscreen_search())),
         _ => return None,
     };
@@ -201,7 +210,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         cfg.deep = super::deep::DeepCfg::all();
     }
     let name: &'static str = match lower.as_str() {
-        "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" => crate::state::intern(&lower),
+        "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" | "segher" => crate::state::intern(&lower),
         _ => cfg.name,
     };
     // the turn planner on by default (Hayden, 2026-12-10; results/turnplan), except for the -v4 bots (Python-identical)
