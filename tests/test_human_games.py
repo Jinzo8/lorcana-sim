@@ -337,3 +337,12 @@ def test_item_ability_that_logs_only_draws_is_named_by_the_item_that_left_play(t
     rec, ds = hg.build_replay_game(_replay_file(tmp_path, frames), sim=False)
     (d,) = ds
     assert d["action"]["cards"] == ["1-200"] and d["action"]["refs"] == ["i1"]
+
+
+def test_alternate_printings_map_to_the_core_card():
+    """duels.ink's enchanted / alt-art ids (missing from the catalogue dump) play as the real card, not a stand-in."""
+    from lorcana.cards import canon, CARDS
+    assert canon("14-229") == "14-89" and CARDS["14-229"].name == "Max Goof"
+    assert canon("1-216") == "9-188" and canon("3-D23-3") == "9-90"
+    states = [{"cards": {"14-229": {"name": "Max Goof - Karaoke Star"}, "99-999": {"name": "Nobody"}}}]
+    assert hg.sim_unknown(states) == ["99-999"]

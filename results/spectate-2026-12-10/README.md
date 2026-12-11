@@ -147,3 +147,38 @@ Emerald/Steel (4 seats, 2-2) and more Amber/Sapphire (3-1). No Merlin's Shop app
   `mooo+search:ink_search=true` against `mooo+search` (same build, 12 ladder blocks against cody, matt and mooo, 120
   paired games). The result was 66.7% vs 68.3%, **-1.7 ± 4.1 points**. It changed play in 45 games but flipped only 4
   results. Inking more does not decide bot-vs-bot games. The port was not committed.
+
+## Evening batch (128 games, focus fire on)
+
+**128 more spectated games** from the evening of 10 Dec (Core S14 BO1). Most were joined mid-game: 10 run from turn 1 or 2
+to a result, and 27 show how they ended. That leaves 1,090 complete turns to compare. The bot is `mooo+search` built from
+PR 198, so focus fire is on. Seats seen (where the importer could name the deck): Circle of Life 22, Amber/Steel 21,
+Emerald/Ruby 18, Detectives 18, Porfiry 33, Princess 7. The importer could not name 134 seats. Too few known results to rate decks.
+
+| 1,090 complete turns | human | bot | earlier 252 turns (human / bot) |
+| --- | --- | --- | --- |
+| quests | 1,040 | 1,226 | 211 / 259 |
+| challenges | 510 | 465 | 175 / 145 |
+| activated abilities | 330 | 227 | 41 / 25 |
+| turns with 2+ challenges on one target | 52 | 39 (28 of them the same turns) | 17 / 7 |
+
+- **Focus fire mostly closed.** The bot now gangs up in 39 turns against the humans' 52, and in 28 of the humans' 52.
+  That was 7 against 17 before PR 198. Challenges went from 83% to 91% of the human count.
+- **Questing into a free kill is the next gap.** In 184 cases the bot quested with a character the human left ready.
+  63% of those characters could have been killed for free on the opponent's next turn: an opposing character hits for
+  their remaining willpower and survives. That compares with 47% for characters both sides quested with. Humans keep the
+  exposed ones home, and the bot sends them anyway. `tools/spectate_holdback.py` repeats the count. It uses printed
+  stats and ignores Evasive, Bodyguard and Resist.
+- **Activated abilities still trail (330 vs 227).** Retro Evolution Device accounts for most of the gap (53 vs 17).
+  Humans fire it to replay Olaf for a second "lose 2 lore", while the bot pays for both Olafs, so this may not cost
+  much. Angel - Experiment 624's discard-for-2-damage was used 12 vs 1, and Junior Woodchuck Guidebook 16 vs 8.
+- **Cards the bot held that humans played:** Nick Wilde - Toy Drive Officer 23 of 56, Malicious, Mean, and Scary
+  19 of 68, Judy Hopps - Day Camp Instructor 15 of 50, Merlin's Shop 13 of 29 (gap 2 again). Most of these come from
+  the known caveat: the bot's hand is only the cards the human used, so it stops inking early and runs out of ink.
+- **Fixed in the same PR: 15 alternate printings the sim played as blank stand-ins.** These are set 14 enchanted or
+  alt-art ids (Max Goof - Karaoke Star 14-229 in 15 games, Tinker Bell - Curious Fairy 14-209 in 10, Flash 14-222 in 8,
+  ...). The catalogue dump lacks them, so the sim gave them 3-cost 2/3/1 stats. `tools/build_card_db.py` now has an
+  `EXTRA_ALT` table that maps each to its Core card. Re-importing this batch, moves the sim agrees with went from 3,986
+  to 4,124 of 5,014, and illegal moves from 184 to 109. Four ids are still unknown (14-216, 14-225, 14-226, 1-C1-2).
+  The report's "cards the sim doesn't implement" now lists only cards the sim really lacks.
+- `turns-evening.jsonl` holds the 1,218 turns, in the same format as `turns.jsonl`.
