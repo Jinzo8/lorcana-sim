@@ -173,10 +173,28 @@ deals: about 1.9 standard errors, so likely real but not proven. The recursion v
 bot thread (PR 235) saw the same shape: its hand-model switch was +1.5 without the search and +10.4 ± 9.2 with it
 (144 games). Not separated here: how much is the ink choice and how much the mulligan.
 
+### All nine proven decks under the search
+
+`mooo+search` on every proven deck against `mooo+search` on every proven deck, both seats, 4 deals per pairing,
+same deals per arm: 648 paired games per arm, one shared baseline (47.5%), main at a617ffb
+(`results/hand-ink/search9/`).
+
+| B (A = mooo+search) | win rate | change |
+|---|---|---|
+| `+cfg:hand_ink=16,hand_mull=0.05` | 52.2% | **+4.6 ± 2.1** |
+| `+cfg:hand_ink=16` | 50.3% | +2.8 ± 1.9 |
+| `+cfg:hand_mull=0.05` | 49.5% | +2.0 ± 1.6 |
+
+The two pieces add up (2.8 + 2.0 against 4.6 together). With both on, eight of the nine decks are at or above
+zero (Emerald/Steel -1.4 ± 6.1); the largest are Circle of Life +15.3 ± 7.0, Emerald/Amethyst +11.1 ± 7.0 and
+Princess +9.7 ± 6.3, but at 72 games a deck those are not reliable one by one. The three arms share one baseline,
+so they are not independent of each other; the independent evidence is this run plus the two Circle of Life runs
+above (+4.0, +4.0, +4.6).
+
 ## Recommendation
 
-- Land both as opt-in (this PR). Without the search neither moves the win rate; under the search with a control
-  deck they lean +4 points. A default for the search bots is Hayden's call.
+- Without the search neither piece moves the win rate. Under the search they are worth about 4 points together,
+  on three independent tests. Making them the default for the search bots is Hayden's call.
 - `hand_mull` is worth turning on for decks outside the nine proven lists (the overlay, new decks): it replaces
   "keep nearly all 7" with a human-like mulligan. That is Hayden's call.
 - The value of `hand_ink` is as the keep-side half of the control fixes that make the bot *play* its engine cards
