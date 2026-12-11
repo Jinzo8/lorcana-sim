@@ -1,0 +1,18 @@
+[
+ {"name": "ZACH", "bot": "zach", "deck": "amber-steel-worlds"},
+ {"name": "STARSCREEN", "bot": "starscreen", "deck": "amethyst-steel-ccq"},
+ {"name": "KRISTON", "bot": "kriston+search", "deck": "emerald-steel-mexico"},
+ {"name": "MOOO", "bot": "mooo+search", "deck": "detectives-worlds"},
+ {"name": "MATT", "bot": "matt", "deck": "amber-amethyst-glasgow"},
+ {"name": "CODY", "bot": "cody", "deck": "princess-aggro-worlds"},
+ {"name": "SEGHER", "bot": "segher", "deck": "emerald-amethyst-red"},
+ {"name": "DEVEN", "bot": "deven", "deck": "amethyst-ruby-glasgow"},
+ {"name": "ZACH-MCTS", "bot": "zach+search:algo=mcts,iters=300", "deck": "amber-steel-worlds"},
+ {"name": "STARSCREEN-LEAFTIE", "bot": "starscreen+search:leaf_tie=0.01", "deck": "amethyst-steel-ccq"},
+ {"name": "KRISTON-DEVEN", "bot": "kriston-deven+search", "deck": "emerald-steel-mexico"},
+ {"name": "MOOO-HANDINK", "bot": "mooo+search+cfg:hand_ink=16,hand_mull=0.05", "deck": "detectives-worlds"},
+ {"name": "MATT-HANDINK", "bot": "matt+cfg:hand_ink=16,hand_mull=0.05", "deck": "amber-amethyst-glasgow"},
+ {"name": "CODY-LEAFTIE", "bot": "cody+search:leaf_tie=0.01", "deck": "princess-aggro-worlds"},
+ {"name": "HUMAN-SEARCH", "bot": "human+search", "deck": "emerald-amethyst-red"},
+ {"name": "ZACH-V1", "bot": "zach-v1", "deck": "amethyst-ruby-glasgow"}
+]
