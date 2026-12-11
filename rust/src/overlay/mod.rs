@@ -36,7 +36,7 @@ pub type Pos<'a> = (&'a Game, u8);
 /// The overlay's search bot when the request names none (as advisor/advise.py ADVISE_BOT): MOOO + search with the turn
 /// planner under it and 100 rollouts a decision (Hayden, 2026-12-11), with SEGHER's set-up lines (bot/lines.rs) as
 /// extra candidates (Hayden, 2026-12-11; results/overlay-lines: +4.2 +- 2.5 over 288 paired control-deck games).
-pub const DEFAULT_BOT: &str = "mooo+turnplan+search:sims=100,lines=true";
+pub const DEFAULT_BOT: &str = "mooo+turnplan+search:sims=100,lines=true,info_first=0.01,punish=1";
 
 pub fn card_def(cid: &str) -> Option<&'static CardDef> {
     reg::get(&reg::canon(cid))

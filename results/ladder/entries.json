@@ -53,6 +53,24 @@
     "added": "2026-12-11",
     "note": "rebrand candidates 2026-12-11; 8 blocks"
   },
+  "hb-base": {
+    "bot": "mooo+search",
+    "commit": "fedf9f2+dirty",
+    "added": "2026-12-11",
+    "note": "hold-back / info-first test 2026-12-11"
+  },
+  "hb-info": {
+    "bot": "mooo+search:info_first=0.01",
+    "commit": "fedf9f2+dirty",
+    "added": "2026-12-11",
+    "note": "hold-back / info-first test 2026-12-11"
+  },
+  "hb-punish": {
+    "bot": "mooo+search:punish=1",
+    "commit": "fedf9f2+dirty",
+    "added": "2026-12-11",
+    "note": "hold-back / info-first test 2026-12-11"
+  },
   "human-search": {
     "bot": "human+search",
     "commit": "7ac4a48",

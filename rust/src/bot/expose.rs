@@ -36,6 +36,30 @@ pub fn killers(g: &Game, u: Uid) -> Vec<Uid> {
         .collect()
 }
 
+/// Opposing characters that could challenge `u` (once exerted) next turn and banish it, whether or not they survive
+/// (a trade counts), cheapest first: the replies `SearchConfig::punish` tests. None when a ready Bodyguard shields it.
+pub fn punishers(g: &Game, u: Uid) -> Vec<Uid> {
+    if g.c(u).zone != crate::state::Zone::Play || guarded(g, u) {
+        return vec![];
+    }
+    let o = Game::opp(g.c(u).owner);
+    let mut v: Vec<Uid> = g
+        .pl(o)
+        .play
+        .iter()
+        .copied()
+        .filter(|&a| {
+            g.c(a).d.is_char()
+                && ab::can_challenge(g, a)
+                && ab::can_be_challenged(g, u, Some(a))
+                && (!ab::has_evasive(g, u) || ab::has_evasive(g, a))
+                && control::kills(g, a, u)
+        })
+        .collect();
+    v.sort_by_key(|&a| (g.c(a).d.cost, a));
+    v
+}
+
 /// A ready character of ours with Bodyguard that stays home shields the others: it must be challenged first.
 fn guarded(g: &Game, u: Uid) -> bool {
     let me = g.c(u).owner;
