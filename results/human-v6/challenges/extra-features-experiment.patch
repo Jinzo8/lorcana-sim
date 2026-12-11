@@ -1,0 +1,384 @@
+diff --git a/rust/src/bin/policy_train.rs b/rust/src/bin/policy_train.rs
+index 07a8394..17744ca 100644
+--- a/rust/src/bin/policy_train.rs
++++ b/rust/src/bin/policy_train.rs
+@@ -25,7 +25,7 @@ use std::path::{Path, PathBuf};
+ use std::time::Instant;
+ 
+ use lorcana::learn::data::{Data, F_LIVE, F_PARTIAL, F_S14};
+-use lorcana::learn::policy::{EncMove, PolicyNet, N_CTX, N_KINDS, N_ZONES};
++use lorcana::learn::policy::{EncMove, PolicyNet, N_CTX, N_KINDS, N_PHI_ALL, N_ZONES};
+ use lorcana::learn::train::{backward, forward, init, set_xent, Adam, Cache, Dims, Lcg};
+ use lorcana::bot::nets::{KINDS, N_PHI};
+ use serde_json::{json, Value};
+@@ -159,7 +159,7 @@ fn evaluate(w: &[f32], e: &Enc, data: &Data, idx: &[usize], threads: usize) -> S
+                             &e.dense[p.dense..p.dense + e.dims.nd],
+                             &e.cards[p.cards.0..p.cards.1],
+                             &e.moves[m0..m1],
+-                            &e.phi[m0 * N_PHI..m1 * N_PHI],
++                            &e.phi[m0 * e.dims.np..m1 * e.dims.np],
+                             &mut c,
+                         );
+                         let mut s = s;
+@@ -194,6 +194,45 @@ fn evaluate(w: &[f32], e: &Enc, data: &Data, idx: &[usize], threads: usize) -> S
+     total
+ }
+ 
++/// Mean and spread of the first `np` move features over the moves of positions `idx`.
++fn phi_norm(data: &Data, idx: &[usize], np: usize) -> (Vec<f32>, Vec<f32>) {
++    let (mut pm, mut ps, mut nm) = (vec![0f64; np], vec![0f64; np], 0f64);
++    for &i in idx {
++        let p = &data.pos[i];
++        for m in p.moves.0..p.moves.1 {
++            for j in 0..np {
++                let x = data.phi[m * N_PHI_ALL + j] as f64;
++                pm[j] += x;
++                ps[j] += x * x;
++            }
++            nm += 1.0;
++        }
++    }
++    let nm = nm.max(1.0);
++    let pmean = pm.iter().map(|m| (m / nm) as f32).collect();
++    let pstd = (0..np).map(|j| ((ps[j] / nm - (pm[j] / nm).powi(2)).max(0.0).sqrt()) as f32).map(|s| if s < 1e-2 { 1.0 } else { s }).collect();
++    (pmean, pstd)
++}
++
++/// Widens a model's parameters from `old.np` move features to `np` (new inputs after the old ones, zero weights).
++fn widen(w: &[f32], old: &Dims, np: usize) -> Vec<f32> {
++    let new = Dims { np, ..*old };
++    let (o, n) = (old.off(), new.off());
++    let (mo, mn) = (old.m(), new.m());
++    let mut out = vec![0f32; new.n_params()];
++    out[..o.w2m].copy_from_slice(&w[..o.w2m]);
++    for r in 0..old.h2 {
++        let (a, b) = (o.w2m + r * mo, n.w2m + r * mn);
++        out[b..b + old.np].copy_from_slice(&w[a..a + old.np]);
++        out[b + np..b + mn].copy_from_slice(&w[a + old.np..a + mo]);
++    }
++    out[n.b2..n.wl].copy_from_slice(&w[o.b2..o.wl]);
++    out[n.wl..n.wl + old.np].copy_from_slice(&w[o.wl..o.wl + old.np]);
++    out[n.wl + np..n.bk].copy_from_slice(&w[o.wl + old.np..o.bk]);
++    out[n.bk..].copy_from_slice(&w[o.bk..]);
++    out
++}
++
+ fn main() {
+     let args: Vec<String> = std::env::args().skip(1).collect();
+     let data_dir = PathBuf::from(arg(&args, "--data").unwrap_or("data/policy"));
+@@ -264,10 +303,23 @@ fn main() {
+     }
+ 
+     // ---------------------------------------------------------------- vocabulary and normalisation
++    // move features the model reads: N_PHI (v5/v6), or N_PHI_ALL with --extra (v7: nets::move_features_x too).
++    // --extra with --init on an N_PHI model widens it, the new inputs starting at zero weight.
++    let extra = args.iter().any(|a| a == "--extra");
++    let start_np = (eval_model.as_ref().or(init_model.as_ref()))
++        .map(|m| serde_json::from_str::<Value>(&std::fs::read_to_string(m).unwrap()).unwrap()["dims"]["np"].as_u64().unwrap() as usize);
++    let np = if extra || start_np == Some(N_PHI_ALL) { N_PHI_ALL } else { N_PHI };
+     let start_model = eval_model.as_ref().or(init_model.as_ref());
+     let (vocab, dmean, dstd, pmean, pstd, gain) = if let Some(m) = start_model {
+         let net = PolicyNet::from_json(&serde_json::from_str(&std::fs::read_to_string(m).unwrap()).unwrap());
+-        (net.vocab.clone(), net.dmean.clone(), net.dstd.clone(), net.pmean.clone(), net.pstd.clone(), net.gain)
++        let (mut pmean, mut pstd) = (net.pmean.clone(), net.pstd.clone());
++        if np > pmean.len() {
++            // widened: the extra features' normalisation from the data
++            let (m, sd) = phi_norm(&data, &train, np);
++            pmean.extend_from_slice(&m[pmean.len()..]);
++            pstd.extend_from_slice(&sd[pstd.len()..]);
++        }
++        (net.vocab.clone(), net.dmean.clone(), net.dstd.clone(), pmean, pstd, net.gain)
+     } else {
+         let mut cnt: HashMap<u32, u64> = HashMap::new();
+         for &i in &train {
+@@ -300,29 +352,21 @@ fn main() {
+         let n = train.len() as f64;
+         let dmean: Vec<f32> = ms.iter().map(|m| (m / n) as f32).collect();
+         let dstd: Vec<f32> = (0..nd).map(|j| ((ss[j] / n - (ms[j] / n).powi(2)).max(0.0).sqrt()).max(1e-3) as f32).map(|s| if s < 1e-2 { 1.0 } else { s }).collect();
+-        let mut pm = vec![0f64; N_PHI];
+-        let mut ps = vec![0f64; N_PHI];
+-        let mut nm = 0f64;
+-        for &i in &train {
+-            let p = &data.pos[i];
+-            for m in p.moves.0..p.moves.1 {
+-                for j in 0..N_PHI {
+-                    let x = data.phi[m * N_PHI + j] as f64;
+-                    pm[j] += x;
+-                    ps[j] += x * x;
+-                }
+-                nm += 1.0;
+-            }
+-        }
+-        let pmean: Vec<f32> = pm.iter().map(|m| (m / nm) as f32).collect();
+-        let pstd: Vec<f32> = (0..N_PHI).map(|j| ((ps[j] / nm - (pm[j] / nm).powi(2)).max(0.0).sqrt()) as f32).map(|s| if s < 1e-2 { 1.0 } else { s }).collect();
++        let (pmean, pstd) = phi_norm(&data, &train, np);
+         (vocab, dmean, dstd, pmean, pstd, !no_gain)
+     };
+     let vidx: HashMap<&str, u32> = vocab.iter().enumerate().map(|(i, s)| (s.as_str(), i as u32)).collect();
+     let smap: Vec<u32> = data.strings.iter().map(|s| vidx.get(s.as_str()).copied().unwrap_or(1)).collect();
+     let cmap = |x: u32| if x == u32::MAX { 0 } else { smap[x as usize] };
+     let ctx0 = nd - N_CTX;
+-    let init_net = init_model.as_ref().map(|m| PolicyNet::from_json(&serde_json::from_str(&std::fs::read_to_string(m).unwrap()).unwrap()));
++    let init_net = init_model.as_ref().map(|m| {
++        let mut n = PolicyNet::from_json(&serde_json::from_str(&std::fs::read_to_string(m).unwrap()).unwrap());
++        if np > n.dims.np {
++            n.params = widen(&n.params, &n.dims, np);
++            n.dims.np = np;
++        }
++        n
++    });
+     let (dim, hidden) = match start_model {
+         Some(m) => {
+             let n = PolicyNet::from_json(&serde_json::from_str(&std::fs::read_to_string(m).unwrap()).unwrap());
+@@ -331,7 +375,7 @@ fn main() {
+         None => (dim, hidden),
+     };
+     let e = Enc {
+-        dims: Dims { nd, z: N_ZONES, d: dim, v: vocab.len(), np: N_PHI, k: N_KINDS, h1: hidden[0], h2: hidden[1] },
++        dims: Dims { nd, z: N_ZONES, d: dim, v: vocab.len(), np, k: N_KINDS, h1: hidden[0], h2: hidden[1] },
+         off,
+         cand: vec![],
+         sharp,
+@@ -342,10 +386,9 @@ fn main() {
+         cards: data.cards.iter().map(|&(z, c)| (z, cmap(c))).collect(),
+         moves: data.moves.iter().map(|&(k, c, t)| EncMove { kind: k & 0x7f, card: cmap(c), tgt: cmap(t) }).collect(),
+         target: data.moves.iter().map(|&(k, _, _)| k & 0x80 != 0).collect(),
+-        phi: data.phi.iter().enumerate().map(|(i, &x)| {
+-            let j = i % N_PHI;
++        phi: data.phi.chunks(N_PHI_ALL).flat_map(|row| row[..np].iter().enumerate().map(|(j, &x)| {
+             if !gain && j < 4 { 0.0 } else { (x - pmean[j]) / pstd[j] }
+-        }).collect(),
++        }).collect::<Vec<f32>>()).collect(),
+     };
+     // the dense block was already normalised per position by index; positions start at multiples of nd
+     debug_assert!(data.pos.iter().all(|p| p.dense % nd == 0));
+@@ -359,7 +402,7 @@ fn main() {
+         let mut c = Cache::default();
+         for p in &data.pos {
+             let (m0, m1) = p.moves;
+-            let s = forward(&n.params, &dims, &e.dense[p.dense..p.dense + nd], &e.cards[p.cards.0..p.cards.1], &e.moves[m0..m1], &e.phi[m0 * N_PHI..m1 * N_PHI], &mut c);
++            let s = forward(&n.params, &dims, &e.dense[p.dense..p.dense + nd], &e.cards[p.cards.0..p.cards.1], &e.moves[m0..m1], &e.phi[m0 * np..m1 * np], &mut c);
+             let s: Vec<f32> = s.iter().zip(&e.off[m0..m1]).map(|(a, b)| a + b).collect();
+             let mut order: Vec<usize> = (0..s.len()).collect();
+             order.sort_by(|&a, &b| s[b].partial_cmp(&s[a]).unwrap().then(a.cmp(&b)));
+@@ -406,16 +449,20 @@ fn main() {
+         let net = PolicyNet::from_json(&serde_json::from_str(&std::fs::read_to_string(m).unwrap()).unwrap());
+         assert_eq!(net.dims, dims);
+         println!("{}", serde_json::to_string_pretty(&sets(&net.params, &e, &data)).unwrap());
+-        // --dump PATH: one line per scored live-log position (rank of the human's move, its probability, the
++        // --dump PATH: one line per held-out position (live log, full hand, rebuilt hand) (rank of the human's move, its probability, the
+         // model's top move), for breakdowns by game, deck and move kind
+         if let Some(path) = arg(&args, "--dump") {
+             let mut f = std::io::BufWriter::new(std::fs::File::create(path).unwrap());
+             let mut c = Cache::default();
+-            for &i in &test_live {
++            let held: Vec<(usize, &str)> = test_live.iter().map(|&i| (i, "live"))
++                .chain(test_full.iter().filter(|&&i| data.pos[i].flags & F_LIVE == 0).map(|&i| (i, "full")))
++                .chain(test_part.iter().filter(|&&i| data.pos[i].flags & F_LIVE == 0).map(|&i| (i, "rebuilt")))
++                .collect();
++            for &(i, set) in &held {
+                 let p = &data.pos[i];
+                 let (m0, m1) = p.moves;
+                 let s = forward(&net.params, &e.dims, &e.dense[p.dense..p.dense + e.dims.nd], &e.cards[p.cards.0..p.cards.1],
+-                                &e.moves[m0..m1], &e.phi[m0 * N_PHI..m1 * N_PHI], &mut c);
++                                &e.moves[m0..m1], &e.phi[m0 * np..m1 * np], &mut c);
+                 let t = &e.target[m0..m1];
+                 let (loss, _) = set_xent(&s, t);
+                 let mut order: Vec<usize> = (0..s.len()).collect();
+@@ -423,7 +470,7 @@ fn main() {
+                 let rank = order.iter().position(|&j| t[j]).unwrap();
+                 let hum = order[rank];
+                 let mv = |j: usize| { let m = &e.moves[m0 + j]; json!({"kind": KINDS[m.kind as usize], "card": vocab[m.card as usize], "tgt": vocab[m.tgt as usize]}) };
+-                writeln!(f, "{}", json!({"gid": p.gid.to_string(), "seat": p.seat, "turn": p.turn, "n_moves": m1 - m0, "rank": rank,
++                writeln!(f, "{}", json!({"set": set, "gid": p.gid.to_string(), "seat": p.seat, "turn": p.turn, "n_moves": m1 - m0, "rank": rank,
+                     "p": (-loss).exp(), "human": mv(hum), "top": mv(order[0]), "v4_rank": p.v4_rank, "greedy_hit": t[p.greedy_top as usize]})).unwrap();
+             }
+         }
+@@ -496,7 +543,7 @@ fn main() {
+                                     &e_ref.dense[p.dense..p.dense + nd],
+                                     &e_ref.cards[p.cards.0..p.cards.1],
+                                     &e_ref.moves[m0..m1],
+-                                    &e_ref.phi[m0 * N_PHI..m1 * N_PHI],
++                                    &e_ref.phi[m0 * np..m1 * np],
+                                     &mut c,
+                                 );
+                                 let mut s = s;
+diff --git a/rust/src/bot/nets.rs b/rust/src/bot/nets.rs
+index 56a7d11..5932db8 100644
+--- a/rust/src/bot/nets.rs
++++ b/rust/src/bot/nets.rs
+@@ -197,6 +197,8 @@ pub fn ink_score(card_id: &str, cost: i32, copies: i32, ink: i32) -> f64 {
+ 
+ // ---------------------------------------------------------------- humannet.py
+ pub const N_PHI: usize = 37;
++/// extra move features (move_features_x) that only v7+ policy models read, after the N_PHI ones
++pub const N_PHI_X: usize = 8;
+ 
+ pub struct HumanNet {
+     vmap: HashMap<&'static str, usize>,
+@@ -453,3 +455,37 @@ impl HumanNet {
+         out
+     }
+ }
++
++
++/// Extra move features for the v7+ policy model (challenges: how good the trade is and what else could make it;
++/// quests: whether this character could kill something instead). Older models read move_features only.
++pub fn move_features_x(g: &Game, p: u8, actions: &[Action]) -> Vec<[f64; N_PHI_X]> {
++    let kills = |att: Uid, t: Uid| ab::challenge_damage(g, att, true) >= ab::willpower(g, t) - g.c(t).damage;
++    let op_best_lore = g.chars(1 - p).iter().map(|&q| ab::lore_value(g, q)).max().unwrap_or(0);
++    let mut out = vec![];
++    for a in actions {
++        let mut f = [0.0f64; N_PHI_X];
++        match a {
++            Action::Challenge(att, t) => {
++                let (att, t) = (*att, *t);
++                let tc = g.c(t);
++                let left = ab::willpower(g, t) - tc.damage;
++                f[0] = ab::strength(g, t, false) as f64 / 5.0;
++                f[1] = ((ab::challenge_damage(g, att, true) - left) as f64 / 5.0).clamp(-2.0, 2.0);
++                f[2] = ((ab::willpower(g, att) - g.c(att).damage - ab::challenge_damage(g, t, false)) as f64 / 5.0).clamp(-2.0, 2.0);
++                f[3] = b2f(exposed(g, att));
++                f[4] = b2f(tc.d.is_char() && ab::lore_value(g, t) >= op_best_lore && op_best_lore > 0);
++                f[5] = actions.iter().filter(|b| matches!(b, Action::Challenge(a2, t2) if *t2 == t && *a2 != att && kills(*a2, t))).count() as f64 / 3.0;
++                f[6] = b2f(tc.d.ctype == CardType::Location);
++                f[7] = b2f(tc.d.is_char() && ab::has_evasive(g, t));
++            }
++            Action::Quest(q) => {
++                let q = *q;
++                f[5] = actions.iter().filter(|b| matches!(b, Action::Challenge(a2, t2) if *a2 == q && kills(q, *t2))).count() as f64 / 3.0;
++            }
++            _ => {}
++        }
++        out.push(f);
++    }
++    out
++}
+diff --git a/rust/src/learn/data.rs b/rust/src/learn/data.rs
+index 587df84..6c007e9 100644
+--- a/rust/src/learn/data.rs
++++ b/rust/src/learn/data.rs
+@@ -21,6 +21,7 @@ use super::policy::{move_inputs, observe, Ctx, MoveIn};
+ use crate::bot::greedy::{quick, Greedy};
+ use crate::bot::human::human_logp;
+ use crate::bot::nets::{KINDS, N_PHI};
++use crate::learn::policy::N_PHI_ALL;
+ use crate::game::{Action, Game};
+ use crate::replay::advisor::build_game;
+ use crate::replay::check::{apply_history, build_replay_game};
+@@ -415,7 +416,7 @@ pub fn write_shard(path: &Path, pos: &[RawPos]) {
+     let f = std::fs::File::create(path).expect("create shard");
+     let mut w = W(flate2::write::GzEncoder::new(std::io::BufWriter::new(f), flate2::Compression::fast()));
+     w.0.write_all(MAGIC).unwrap();
+-    w.u32(N_PHI as u32);
++    w.u32(N_PHI_ALL as u32);
+     w.u32(strings.len() as u32);
+     for s in &strings {
+         w.u16(s.len() as u16);
+@@ -488,7 +489,9 @@ impl Data {
+         flate2::read::GzDecoder::new(std::fs::File::open(path).expect("open shard")).read_to_end(&mut buf).expect("read shard");
+         let mut r = R(&buf, 0);
+         assert_eq!(r.take(4), MAGIC, "not a policy data shard: {}", path.display());
+-        assert_eq!(r.u32() as usize, N_PHI, "shard has another move feature count");
++        // shards written before the extra features (N_PHI per move) still load, with the extra ones zero
++        let nphi = r.u32() as usize;
++        assert!(nphi == N_PHI || nphi == N_PHI_ALL, "shard has another move feature count");
+         let ns = r.u32() as usize;
+         let mut local: Vec<u32> = Vec::with_capacity(ns);
+         let mut gidx: HashMap<String, u32> = self.strings.iter().enumerate().map(|(i, s)| (s.clone(), i as u32)).collect();
+@@ -538,10 +541,13 @@ impl Data {
+                 let c = map(r.u32());
+                 let t = map(r.u32());
+                 self.moves.push((k, c, t));
+-                for _ in 0..N_PHI {
++                for _ in 0..nphi {
+                     let x = r.f32();
+                     self.phi.push(x);
+                 }
++                for _ in nphi..N_PHI_ALL {
++                    self.phi.push(0.0);
++                }
+             }
+             self.pos.push(Pos {
+                 gid,
+diff --git a/rust/src/learn/policy.rs b/rust/src/learn/policy.rs
+index fd435fe..898d20e 100644
+--- a/rust/src/learn/policy.rs
++++ b/rust/src/learn/policy.rs
+@@ -26,7 +26,9 @@ use serde_json::{json, Value};
+ use super::train::Dims;
+ use crate::bot::eval::evaluate;
+ use crate::bot::greedy::Greedy;
+-use crate::bot::nets::{self, act_card, action_kind, KINDS, N_PHI};
++use crate::bot::nets::{self, act_card, action_kind, KINDS, N_PHI, N_PHI_X};
++/// move features stored per move: move_features then move_features_x (v5/v6 models read the first N_PHI)
++pub const N_PHI_ALL: usize = N_PHI + N_PHI_X;
+ use crate::game::{Action, Game};
+ use crate::state::{intern, Uid};
+ 
+@@ -157,19 +159,28 @@ pub struct MoveIn {
+     pub kind: u8,
+     pub card: Option<&'static str>,
+     pub target: Option<&'static str>,
+-    pub phi: [f32; N_PHI],
++    pub phi: [f32; N_PHI_ALL],
+ }
+ 
+ /// Inputs for every move in `acts` (v4's move features, with the one-step greedy gains if given).
+ pub fn move_inputs(g: &Game, p: u8, acts: &[Action], gains: Option<&[f64]>) -> Vec<MoveIn> {
++    move_inputs_ex(g, p, acts, gains, true)
++}
++
++/// move_inputs, with the extra (v7) features left zero unless `extra` (models that don't read them skip the cost).
++pub fn move_inputs_ex(g: &Game, p: u8, acts: &[Action], gains: Option<&[f64]>, extra: bool) -> Vec<MoveIn> {
+     let phi = nets::move_features(g, p, acts, gains);
++    let phx = if extra { nets::move_features_x(g, p, acts) } else { vec![[0.0; N_PHI_X]; acts.len()] };
+     acts.iter()
+-        .zip(phi)
+-        .map(|(a, f)| {
+-            let mut ph = [0f32; N_PHI];
++        .zip(phi.into_iter().zip(phx))
++        .map(|(a, (f, fx))| {
++            let mut ph = [0f32; N_PHI_ALL];
+             for i in 0..N_PHI {
+                 ph[i] = f[i] as f32;
+             }
++            for i in 0..N_PHI_X {
++                ph[N_PHI + i] = fx[i] as f32;
++            }
+             MoveIn {
+                 kind: action_kind(a) as u8,
+                 card: act_card(a).map(|u| card_key(g, u)),
+@@ -235,7 +246,7 @@ impl PolicyNet {
+         );
+         assert_eq!(net.params.len(), net.dims.n_params(), "policy model: parameter count does not match its dims");
+         assert_eq!(net.dims.z, N_ZONES, "policy model: zone count differs from this build");
+-        assert_eq!(net.dims.np, N_PHI, "policy model: move feature count differs from this build");
++        assert!(net.dims.np == N_PHI || net.dims.np == N_PHI_ALL, "policy model: move feature count differs from this build");
+         net
+     }
+ 
+@@ -271,11 +282,12 @@ impl PolicyNet {
+     }
+ 
+     pub fn enc_moves(&self, ms: &[MoveIn]) -> (Vec<EncMove>, Vec<f32>) {
+-        let mut phi = Vec::with_capacity(ms.len() * N_PHI);
++        let np = self.dims.np;
++        let mut phi = Vec::with_capacity(ms.len() * np);
+         let enc = ms
+             .iter()
+             .map(|m| {
+-                for i in 0..N_PHI {
++                for i in 0..np {
+                     phi.push(if !self.gain && i < 4 { 0.0 } else { (m.phi[i] - self.pmean[i]) / self.pstd[i] });
+                 }
+                 EncMove { kind: m.kind, card: self.idx(m.card), tgt: self.idx(m.target) }
+@@ -290,7 +302,7 @@ impl PolicyNet {
+         let obs = observe(g, p);
+         let (dense, cards) = self.enc_pos(&obs, ctx);
+         let gains = if self.gain { gains } else { None };
+-        let (moves, phi) = self.enc_moves(&move_inputs(g, p, acts, gains));
++        let (moves, phi) = self.enc_moves(&move_inputs_ex(g, p, acts, gains, self.dims.np > N_PHI));
+         let wt = self.wt.get_or_init(|| super::train::transpose_hidden(&self.params, &self.dims));
+         super::train::forward_t(&self.params, wt, &self.dims, &dense, &cards, &moves, &phi).into_iter().map(|x| x as f64).collect()
+     }
