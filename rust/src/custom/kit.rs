@@ -170,6 +170,8 @@ pub fn shuffle_into_deck(g: &mut Game, u: Uid) -> Res {
     let o = g.c(u).owner as usize;
     let Game { rng, players, .. } = g;
     rng.shuffle(&mut players[o].deck);
+            players[o].known_bottom.clear();
+            players[o].known_top.clear();
     Ok(())
 }
 
@@ -241,6 +243,7 @@ pub fn play_free(g: &mut Game, p: u8, u: Option<Uid>) -> Res<bool> {
     let z = g.c(u).zone;
     if matches!(z, Zone::Hand | Zone::Discard | Zone::Deck | Zone::Under | Zone::Inkwell) {
         if z == Zone::Deck {
+            g.plm(p).forget_place(u);
             crate::state::remove_val(&mut g.plm(p).deck, u);
             g.cm(u).zone = Zone::Hand;
             g.plm(p).hand.push(u);

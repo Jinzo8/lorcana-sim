@@ -35,7 +35,8 @@ under a new label, commit the games file.
 - **Gauntlet** (`ladder.json`): cody, matt, mooo and mooo+search, as they played when they were rated. When a
   new feature becomes a default for every bot, pin the gauntlet to the old behaviour in `ladder.json`, so the
   games on file stay true. The pins so far: `-nodeep` (deep principles), `-noerl` (Emerald/Ruby combo line) and
-  `-classic` (cody and matt before they got a search of their own). The labels `cody` and `matt` on the ladder
+  `-classic` (cody and matt before they got a search of their own) and `+cfg:mull_model=0` (the learned mulligan,
+  results/mulligan-model). The labels `cody` and `matt` on the ladder
   therefore mean the classic bots; rate today's defaults under new labels. Replaying a sample after the pins
   reproduced 430 of 432 recorded games. On a branch where a feature is on but the pin is not in `ladder.json`
   yet, `--opp-suffix` adds it for one run.

@@ -18,9 +18,19 @@ def py(fn):
 def _sleight_of_hand(g, src, p, ctx):
     """Put any number of cards from hand on the bottom, draw that many plus 1. AI: bottom uninkable cards
     it can't cast soon and extra copies of expensive cards."""
+    from .custom_kit import decide
     pl = g.players[p]
     ink = len(pl.inkwell)
-    bottom = [u for u in pl.hand if g.cr(u).d.cost > ink + 3]
+    rule = [u for u in pl.hand if g.cr(u).d.cost > ink + 3]
+    # "any number of cards": one card at a time, until the player stops (the fixed rule's picks are the defaults)
+    bottom = []
+    while True:
+        opts = [u for u in pl.hand if u not in bottom]
+        nxt = next((u for u in rule if u not in bottom), None)
+        x = decide(g, p, "bottom_from_hand", opts, nxt, may=True, uid=src)
+        if x is None:
+            break
+        bottom.append(x)
     if not bottom:
         return      # "If you do": putting no cards on the bottom draws nothing (CR 6.1.5.1)
     for u in bottom:
@@ -32,8 +42,12 @@ def _sleight_of_hand(g, src, p, ctx):
 
 # ---------------------------------------------------------------- Belle - Snowfield Strategist
 def _winter_stockpile(g, src, p, ctx):
+    from .custom_kit import decide_yes
     for u in ctx.get("prev", []):
         if g.cr(u).zone == "discard" and g.cr(u).owner == p:
+            # "you may put that card into your inkwell": the fixed rule always does
+            if not decide_yes(g, p, "may_ink_card", True, uid=src, card=u):
+                continue
             g.move(u, "inkwell")
             g.c(u).exerted = True
 
@@ -50,7 +64,10 @@ def _hades_deal(g, src, p, ctx):
         return
     from .ai import char_value
     # opponent tucks it if it's worth more than 2 of our cards
-    if g.decide(o, "hades_tuck", char_value(g, t) > 2 * 1.2, uid=t):
+    # the opponent's answer, now asked of the opponent's policy; the fixed rule (default): tuck it if it's worth
+    # more than 2 of our cards
+    from .custom_kit import decide_yes
+    if decide_yes(g, o, "hades_tuck", char_value(g, t) > 2 * 1.2, uid=t):
         from .generic import _leave_play
         _leave_play(g, t, "deck")     # the whole stack goes to the bottom (CR 5.1.1.7)
         g.move(t, "deck")
@@ -194,3 +211,20 @@ from .custom_cards4 import CARDS4  # noqa: E402
 _merge(CARDS4)
 from .custom_cards5 import CARDS5  # noqa: E402
 _merge(CARDS5)
+
+# Overrides retired once the text parser read their line (roadmap step 5): the parsed, structured ability runs
+# instead of the Python handler, so bots can inspect it. Each was checked against the replay check
+# (tools/human_games.py) and the card tests before it was retired.
+RETIRED = {
+    "9-126": "STRAIGHT SHOOTER", "9-150": "ANCIENT INSIGHT", "10-67": "DOCTRINA ADDUCERE",
+    "10-168": "ONLY TILL MIDNIGHT", "10-203": "NEW INFORMATION", "11-51": "STROKE OF LUCK", "11-85": "FOUND YA",
+    "11-160": "BAH, HUMBUG", "11-187": "SHADOW POWER", "12-56": "SILVER LINING", "12-58": "THAT'S ENOUGH",
+    "12-68": "PART THE VEIL", "13-25": "MIRACULOUS PROTECTION", "13-30": "FAMILY BLESSINGS",
+    "13-63": "RAVEN'S CALL", "13-125": "KARAOKE QUEEN", "14-10": "Crowd Pleaser", "14-59": "BAUBLE GAME",
+    "14-68": "Open for Business", "14-71": "TURBO THRUSTERS", "14-90": "Hyperia City Tips",
+    "14-100": "Insider Info", "14-172": "Arcane Deliveries", "14-203": "Free Souvenir",
+}
+for _id, _key in RETIRED.items():
+    CUSTOM.get(_id, {}).pop(_key, None)
+    if _id in CUSTOM and not CUSTOM[_id]:
+        del CUSTOM[_id]

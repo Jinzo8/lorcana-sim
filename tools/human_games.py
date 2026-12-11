@@ -286,7 +286,9 @@ _POLICY = None
 
 def _policies(seed):
     from lorcana.ai import GreedyPolicy
-    return [GreedyPolicy(seed), GreedyPolicy(seed + 1)]
+    # LORCANA_REPLAY_FEAT=search_targets,may_rollout checks a policy feature against the human moves
+    feat = tuple(x for x in os.environ.get("LORCANA_REPLAY_FEAT", "").split(",") if x)
+    return [GreedyPolicy(seed, feat=feat), GreedyPolicy(seed + 1, feat=feat)]
 
 
 HIDDEN = "?"
@@ -562,6 +564,9 @@ class _Scripted:
         n = len(self.log)
         self.log.append((kind, options))
         pick = self.script.get(n)
+        if isinstance(pick, bool) and isinstance(options, (list, tuple)) and pick in options \
+                and all(isinstance(o, bool) for o in options):
+            return pick      # a yes/no asked with [True, False] options (choices hoisted out of card code)
         if isinstance(options, (list, tuple)) and options:
             if isinstance(pick, int) and not isinstance(pick, bool) and pick < len(options):
                 return options[pick]

@@ -175,6 +175,8 @@ fn lets_get_dangerous(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         {
             let Game { rng, players, .. } = &mut *g;
             rng.shuffle(&mut players[q as usize].deck);
+            players[q as usize].known_bottom.clear();
+            players[q as usize].known_top.clear();
         }
         let Some(top) = reveal_top(g, q) else { continue };
         if is_char(g, top) {
@@ -318,9 +320,7 @@ fn need_help(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 fn grab_hold(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     if let Some(x) = discard_pick(g, p, |d| d.ctype == CardType::Character, "play_from_discard", true, None) {
         g.move_to(x, Zone::Deck)?;
-        let deck = &mut g.plm(p).deck;
-        remove_val(deck, x);
-        deck.insert(0, x);
+        g.on_top(x);
     }
     Ok(())
 }
@@ -389,7 +389,9 @@ fn thats_enough(g: &mut Game, _s: Uid, p: u8, c: &mut Ctx) -> Res {
 fn i_can_take_it(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != s && g.c(u).damage != 0).collect();
     if !opts.is_empty() {
-        let t = max_by(&opts, |u| char_val(g, u)).unwrap();
+        // by default from her most valuable damaged ally; a policy may pick another
+        let dflt = max_by(&opts, |u| char_val(g, u)).unwrap();
+        let t = g.prefer(p, "luisa_from", &opts, dflt);
         g.cm(t).damage -= 1;
         g.put_damage(s, 1);
     }
@@ -435,6 +437,8 @@ fn mend_the_bond(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         }
         let Game { rng, players, .. } = &mut *g;
         rng.shuffle(&mut players[q as usize].deck);
+            players[q as usize].known_bottom.clear();
+            players[q as usize].known_top.clear();
     }
     Ok(())
 }
@@ -580,9 +584,7 @@ fn family_scattered(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     if mine.len() > 2 {
         gn::leave_play(g, mine[1], Zone::Deck, true)?;
         g.move_to(mine[1], Zone::Deck)?;
-        let deck = &mut g.plm(o).deck;
-        remove_val(deck, mine[1]);
-        deck.insert(0, mine[1]);
+        g.on_top(mine[1]);
     }
     Ok(())
 }

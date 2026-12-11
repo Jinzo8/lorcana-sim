@@ -77,3 +77,90 @@ def test_damage_goes_where_resist_does_not_soak_it():
     g = make_game(p0_play=[THOMAS], p0_hand=[fire], p1_play=[flash, THOMAS])
     g.do(("play", find(g, 0, fire, "hand")))
     assert (g.c(find(g, 1, flash)).damage, g.c(find(g, 1, THOMAS)).damage) == (0, 1)
+
+
+def test_damage_skips_lilos_extra_layers():
+    from lorcana.abilities import shielded
+    lilo, fire = "11-195", "9-P3-8"      # Lilo - Bundled Up: takes no damage the first time each opposing turn
+    g = make_game(p0_play=[THOMAS], p0_hand=[fire], p1_play=[lilo, THOMAS])
+    assert shielded(g, find(g, 1, lilo)) and not shielded(g, find(g, 1, THOMAS))
+    g.do(("play", find(g, 0, fire, "hand")))
+    assert (g.c(find(g, 1, lilo)).damage, g.c(find(g, 1, THOMAS)).damage) == (0, 1)
+    assert shielded(g, find(g, 1, lilo))
+
+
+def test_own_banish_abilities_are_pinned():
+    """Every "whenever one of your characters is banished" ability, with whether its printed text also covers the
+    card itself. A new card fails here and gets read by a person (the engine decides it from the ability text)."""
+    from lorcana.cards import CARDS
+    from lorcana.generic import abil, sees_own_banish
+    got = sorted((cid, sees_own_banish(ab)) for cid in CARDS for a in [abil(cid)] if a is not None
+                 for ab in a.by_trigger.get("your_banished", ()))
+    assert got == sorted([("10-116", True), ("11-158", True), ("12-119", False), ("3-78", False), ("5-100", True),
+                          ("7-12", False), ("7-27", False), ("8-194", False), ("8-22", True)])
+
+
+def test_thunderbolt_gives_deities_challenger():
+    bolt, hermes = "10-197", "10-112"    # He Hurled His Thunderbolt; Hermes is a Deity
+    g = make_game(p0_play=[MILO, hermes, THOMAS], p0_hand=[bolt], p1_play=[hermes, THOMAS])   # Milo takes the 4
+    theirs = find(g, 1, hermes)
+    g.do(("play", find(g, 0, bolt, "hand")))
+    assert g.c(find(g, 0, hermes)).tmp.get("challenger", 0) == 2
+    assert g.c(find(g, 0, THOMAS)).tmp.get("challenger", 0) == 0
+    assert g.c(theirs).tmp.get("challenger", 0) == 0
+
+
+def test_hand_written_cards_match_the_printed_data():
+    """The hand-written cards carry their numbers and keywords in code (lorcana/cards.py), not from the card file:
+    each must agree with the printed card in lorcana/data/core_cards.json."""
+    import json
+    import os
+    path = os.path.join(os.path.dirname(__file__), "..", "lorcana", "data", "core_cards.json")
+    printed = {}
+    for c in json.load(open(path, encoding="utf-8"))["cards"]:
+        for cid in [c["id"]] + c.get("alt", []):
+            printed.setdefault(cid, c)
+    checked, wrong = 0, []
+    for cid, d in CARDS.items():
+        c = printed.get(cid)
+        if not d.handwritten or c is None:
+            continue
+        checked += 1
+        want = {"cost": c["cost"], "strength": c.get("s") or 0, "willpower": c.get("w") or 0, "lore": c.get("l") or 0,
+                "inkable": c["inkable"], "type": c["type"]}
+        lines = [a.lower() for a in c.get("abilities", [])]
+        for kw in ("support", "evasive", "ward", "rush", "bodyguard", "reckless", "alert"):
+            want[kw] = any(a == kw or a.startswith(kw + " ") or a.startswith(kw + " /") for a in lines)
+        wrong += [(cid, d.full_name, k, getattr(d, k), v) for k, v in want.items() if getattr(d, k) != v]
+    assert checked >= 60 and not wrong, wrong
+
+
+def test_fixed_rule_choices_reach_the_policy():
+    """Belle's "you may" and Luisa's source pass through Game.decide / Game.prefer: the default is the old fixed
+    rule, a policy with decide()/prefer() may answer differently."""
+    belle, luisa = "11-158", "12-60"
+    for contrary in (False, True):
+        g = make_game(p0_play=[belle, THOMAS, luisa, THOMAS, MILO])
+        if contrary:
+            g.policies[0].decide = lambda g, p, kind, default, info: not default
+            g.policies[0].prefer = lambda g, p, kind, opts, default: next(u for u in opts if u != default)
+        thomas = find(g, 0, THOMAS)
+        g.banish(thomas)
+        assert g.c(thomas).zone == ("discard" if contrary else "inkwell")
+        a, b = find(g, 0, THOMAS), find(g, 0, MILO)
+        g.c(a).damage = g.c(b).damage = 1
+        lu = find(g, 0, luisa)
+        act = next(x for x in g.legal_actions() if x[0] in ("ability", "gen_ability") and x[1] == lu)
+        g.do(act)
+        assert g.c(lu).damage == 1
+        assert (g.c(a).damage, g.c(b).damage) == ((0, 1) if contrary else (1, 0))
+
+
+def test_twin_blades_must_hit_someone():
+    wasabi = "14-125"     # Called into Battle 4/5: "deal damage ... to another chosen character", no "may"
+    g = make_game(p0_play=[wasabi, THOMAS], p1_play=[THOMAS])
+    w, mine, theirs = find(g, 0, wasabi), find(g, 0, THOMAS), find(g, 1, THOMAS)
+    g.c(theirs).exerted = True
+    n = g.strength(w, challenging=True)
+    g.do(("challenge", w, theirs))
+    assert g.c(theirs).zone == "discard" and g.c(w).damage == n and g.c(mine).damage == 0

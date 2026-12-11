@@ -211,6 +211,13 @@ pub struct PlayerState {
     pub discarded_turn: i32,
     pub hand_discarded_turn: i32,
     pub known_hand: UidSet,
+    /// The bottom of this player's deck as both players know it, in deck order (last = bottom card): cards they
+    /// saw go there (tucked from play, put back from the discard, revealed and bottomed), with `HIDDEN` standing
+    /// for a facedown card put below one of those. Starts with a known card. Emptied when the deck is shuffled.
+    /// Rust only: the search's redeals keep them there (bot/search.rs `pin_bottom`).
+    pub known_bottom: Vec<Uid>,
+    /// The same for the top of the deck (a card put there from play or the discard), top card first.
+    pub known_top: Vec<Uid>,
     pub unspent_last: i32,
     pub revealed_ink: UidSet,
     pub ink_log: Vec<(i32, u16, usize)>,
@@ -245,6 +252,8 @@ impl PlayerState {
             discarded_turn: 0,
             hand_discarded_turn: 0,
             known_hand: UidSet::default(),
+            known_bottom: vec![],
+            known_top: vec![],
             unspent_last: 0,
             revealed_ink: UidSet::default(),
             ink_log: vec![],
@@ -275,6 +284,41 @@ impl PlayerState {
             Zone::Inkwell => Some(&mut self.inkwell),
             Zone::Discard => Some(&mut self.discard),
             _ => None,
+        }
+    }
+}
+
+/// A facedown card in `PlayerState::known_bottom`.
+pub const HIDDEN: Uid = Uid::MAX;
+
+impl PlayerState {
+    /// Card u is leaving the deck or moving inside it: drop what was known about its place. Call before the
+    /// deck list changes where possible (a card already taken off the top needs no more than this).
+    pub fn forget_place(&mut self, u: Uid) {
+        if !self.known_top.is_empty() {
+            self.known_top.retain(|&x| x != u);
+        }
+        if self.known_bottom.is_empty() {
+            return;
+        }
+        if let Some(i) = self.known_bottom.iter().position(|&x| x == u) {
+            self.known_bottom.remove(i);
+        } else if let Some(i) = self.deck.iter().position(|&x| x == u) {
+            let (n, k) = (self.deck.len(), self.known_bottom.len());
+            if i + k >= n {
+                self.known_bottom.remove(i + k - n);
+            }
+        }
+        let lead = self.known_bottom.iter().take_while(|&&x| x == HIDDEN).count();
+        self.known_bottom.drain(..lead);
+    }
+
+    /// A card was just put on the bottom of the deck: `seen` if both players know which.
+    pub fn bottomed(&mut self, u: Uid, seen: bool) {
+        if seen {
+            self.known_bottom.push(u);
+        } else if !self.known_bottom.is_empty() {
+            self.known_bottom.push(HIDDEN);
         }
     }
 }
