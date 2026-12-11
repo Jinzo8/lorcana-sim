@@ -4,7 +4,7 @@ use crate::abilities as ab;
 use crate::cards::{CardDef, CardType};
 use crate::game::Game;
 use crate::generic::{self as gn, Ctx};
-use crate::policy::AskInfo;
+use crate::policy::{AskInfo, Choice};
 use crate::state::{Res, Uid, Zone};
 
 pub fn owner(g: &Game, u: Uid) -> u8 {
@@ -355,8 +355,58 @@ pub fn sort_by_f(v: &mut [Uid], key: impl Fn(Uid) -> f64) {
     v.sort_by(|&a, &b| key(a).partial_cmp(&key(b)).unwrap());
 }
 
-pub fn best_location(g: &Game, p: u8) -> Option<Uid> {
-    max_by(&locations(g, p), |x| g.c(x).d.lore)
+/// The location a "move ... to a location" effect uses: asked (default: the one with the most lore).
+pub fn best_location(g: &mut Game, p: u8) -> Option<Uid> {
+    let locs = locations(g, p);
+    let dflt = max_by(&locs, |x| g.c(x).d.lore)?;
+    decide(g, p, "which_location", &locs, Some(dflt), false, AskInfo::default())
+}
+
+/// custom_kit.decide: a choice a hand-written card used to make by a fixed rule, asked as a typed decision
+/// (roadmap step 2). `default` is that rule's answer: policies without typed_decisions() get it without being
+/// asked, and the greedy bots answer with it too. Returns one of opts, or None only when `may` and declined.
+/// A forced pick goes to a policy's prefer() hook first, when it has one (Policy::has_prefer).
+pub fn decide(g: &mut Game, p: u8, kind: &'static str, opts: &[Uid], default: Option<Uid>, may: bool, info: AskInfo) -> Option<Uid> {
+    if opts.is_empty() {
+        return None;
+    }
+    if opts.len() == 1 && !may {
+        return Some(opts[0]);
+    }
+    let default = if default.is_none() && !may { Some(opts[0]) } else { default };
+    if !may && g.has_prefer(p) {
+        // a policy with Game.prefer's hook answers it directly
+        return Some(g.prefer(p, kind, opts, default.unwrap()));
+    }
+    let info = AskInfo { may, default: Some(default.map(Choice::Card)), ..info };
+    let x = g.ask_card_i(p, kind, opts, &info);
+    if x.is_none() && !may {
+        return default;
+    }
+    x
+}
+
+/// custom_kit.decide over card names ("name a card"): options and default are names.
+pub fn decide_name(g: &mut Game, p: u8, kind: &'static str, opts: &[&'static str], default: &'static str, info: AskInfo) -> &'static str {
+    if opts.len() == 1 {
+        return opts[0];
+    }
+    let ch: Vec<Choice> = opts.iter().map(|&s| Choice::Str(s)).collect();
+    let info = AskInfo { default: Some(Some(Choice::Str(default))), ..info };
+    match g.ask(p, kind, &ch, &info) {
+        Some(i) => opts[i],
+        None => default,
+    }
+}
+
+/// custom_kit.decide_yes: a yes/no a hand-written card used to answer by a fixed rule (see decide). A policy with
+/// a decide() hook (the replay check) answers it directly.
+pub fn decide_yes(g: &mut Game, p: u8, kind: &'static str, default: bool, info: AskInfo) -> bool {
+    if g.has_decide(p) {
+        return g.decide(p, kind, default, info.uid);
+    }
+    let info = AskInfo { may: false, default: Some(Some(Choice::Bool(default))), ..info };
+    g.ask_yes_no(p, kind, &info) == Some(true)
 }
 
 pub fn at(g: &Game, u: Uid) -> Option<Uid> {

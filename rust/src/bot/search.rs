@@ -76,6 +76,14 @@ pub struct SearchConfig {
     pub sure: f64,
     /// keep the bot's own move unless another candidate's score beats it by at least this much (chance to win)
     pub margin: f64,
+    /// always search a quest: when a quest is legal and none made the `cands` cut, the bot's best-ranked quest is
+    /// added as one more candidate (de16-1 replays: the instinct ranked quests out of the top 6, so the search
+    /// never tried them and STARSCREEN-F1 ended turns with a ready quester); false = off
+    pub quest_cand: bool,
+    /// flat search tie-break: add this x the candidate's mean leaf win logit (clamped to +-9.2) to its score, so
+    /// candidates still differ when every rollout ends near 0% or 100% (de16-1 replays: 37% of STARSCREEN-F1's
+    /// searched decisions had every candidate within 1%, leaving the pick to the instinct prior); 0 = off
+    pub leaf_tie: f64,
     /// leaf score: "value" (default: the value model, src/value, judged only from what the searching player can
     /// see), "value_noctl" (the candidate value model trained without bot control-deck games), "value@<path>" (the
     /// value model in that file, so two bots in one league can run different models), "eval" (win_prob of
@@ -134,9 +142,25 @@ pub struct SearchConfig {
     /// turn lines (bot/lines.rs): add the planner's multi-move lines (a set-up move, then its payoff) as extra
     /// candidates, played out whole in their rollouts. Flat search only.
     pub lines: bool,
+    /// focus fire (bot/focus.rs, on by default; `-nofocus` or `focus=false` turns it off): offer two challenges on
+    /// one target that neither banishes alone as a two-move line
+    #[serde(default = "focus_on")]
+    pub focus: bool,
+    /// questing into a free kill (bot/expose.rs; on by default at 0.01, `-noexpose` or `expose=0` turns it off): a quest's score loses this x the lore it stands to lose
+    /// (the character's worth, less the lore gained) when an opposing character could banish it next turn and survive
+    #[serde(default = "expose_on")]
+    pub expose: f64,
     /// with `lines`: keep the cards of the best line available now or with this many more ink out of the inkwell
     /// while another card can be inked (0 = only this turn's line)
     pub hold: i32,
+}
+
+fn focus_on() -> bool {
+    true
+}
+
+fn expose_on() -> f64 {
+    0.01
 }
 
 impl Default for SearchConfig {
@@ -154,6 +178,8 @@ impl Default for SearchConfig {
             infer: false,
             roll_gain: None,
             margin: 0.0,
+            quest_cand: false,
+            leaf_tie: 0.0,
             leaf: "value".into(),
             leaf_fund: 0.0,
             leaf_combo: 0.0,
@@ -177,6 +203,8 @@ impl Default for SearchConfig {
             leaf_turns: 2,
             fpu: 0.05,
             lines: false,
+            focus: true,
+            expose: expose_on(),
             hold: 2,
         }
     }
@@ -191,6 +219,8 @@ pub struct SearchStats {
     /// searched decisions where the planner offered a line, and where the line was the move played
     pub lines_offered: u64,
     pub lines_played: u64,
+    /// with `expose`: searched decisions where a quest on offer risked a free kill
+    pub exposed: u64,
     /// ink decisions where the planner kept a card out of the inkwell
     pub held: u64,
     /// turns planned, per goal (Goal::ALL order)
@@ -699,13 +729,27 @@ impl SearchPolicy {
         let mut order: Vec<usize> = (0..acts.len()).collect();
         order.sort_by(|&i, &j| lp[j].partial_cmp(&lp[i]).unwrap().then(i.cmp(&j)));
         let top = order[0];
+        let risk = if self.cfg.expose > 0.0 { super::expose::quest_risks(seen, acts) } else { vec![0.0; acts.len()] };
         if self.cfg.sims == 0
-            || (plan.is_none() && self.cfg.sure > 0.0 && order.len() > 1 && lp[top] - lp[order[1]] > self.cfg.sure)
+            || (plan.is_none()
+                && self.cfg.sure > 0.0
+                && order.len() > 1
+                && lp[top] - lp[order[1]] > self.cfg.sure
+                && risk[top] == 0.0)
         {
             self.last_how = "sure";
             return top;
         }
         order.truncate(self.cfg.cands.max(1));
+        if self.cfg.quest_cand && !order.iter().any(|&i| matches!(acts[i], Action::Quest(_))) {
+            // the quest the instinct ranks highest
+            if let Some(k) = (0..acts.len())
+                .filter(|&i| matches!(acts[i], Action::Quest(_)))
+                .max_by(|&i, &j| lp[i].partial_cmp(&lp[j]).unwrap().then(j.cmp(&i)))
+            {
+                order.push(k);
+            }
+        }
         if let Some(k) = plan {
             if !order.contains(&k) {
                 order.push(k);
@@ -713,7 +757,7 @@ impl SearchPolicy {
         }
         // turn lines: (first move, the moves after it)
         let mut lines: Vec<(usize, Vec<Action>)> = vec![];
-        if self.cfg.lines && self.cfg.algo != "mcts" {
+        if (self.cfg.lines || self.cfg.focus) && self.cfg.algo != "mcts" {
             // the line the last move started comes first, then what the planner finds from here
             if let Some((t, rest)) = self.line.take() {
                 if t == g.turn {
@@ -722,7 +766,17 @@ impl SearchPolicy {
                     }
                 }
             }
-            for l in super::lines::plan(seen, p, &super::lines::Plan::default()) {
+            if self.cfg.focus {
+                for (a, b) in super::focus::gangs(seen, p, acts, 2) {
+                    if let Some(k) = acts.iter().position(|x| *x == a) {
+                        if !lines.iter().any(|x| x.0 == k && x.1 == [b.clone()]) {
+                            lines.push((k, vec![b]));
+                        }
+                    }
+                }
+            }
+            let planned = if self.cfg.lines { super::lines::plan(seen, p, &super::lines::Plan::default()) } else { vec![] };
+            for l in planned {
                 if let Some(k) = acts.iter().position(|a| *a == l.steps[0]) {
                     let rest = l.steps[1..].to_vec();
                     if !lines.iter().any(|x| x.0 == k && x.1 == rest) {
@@ -754,7 +808,15 @@ impl SearchPolicy {
         for k in 0..lines.len() {
             order.push(n + k);
         }
-        let score = |sum: f64, cnt: usize, i: usize| sum / cnt.max(1) as f64 + self.cfg.prior * (lp[act_of[i]] - lmax);
+        if risk.iter().any(|&r| r > 0.0) {
+            self.stats.exposed += 1;
+        }
+        let pen = |i: usize| self.cfg.expose * risk[act_of[i]];
+        let mut zsum = vec![0.0f64; act_of.len()];
+        let tie = self.cfg.leaf_tie;
+        let score = |sum: f64, cnt: usize, i: usize, zs: &[f64]| {
+            sum / cnt.max(1) as f64 + tie * zs[i] / cnt.max(1) as f64 + self.cfg.prior * (lp[act_of[i]] - lmax) - pen(i)
+        };
         let mut sum = vec![0.0f64; act_of.len()];
         let mut cnt = vec![0usize; act_of.len()];
         let lists = if self.cfg.infer { fitting_lists(g, p) } else { vec![] };
@@ -768,25 +830,30 @@ impl SearchPolicy {
                 let rest: &[Action] = if i >= n { &lines[i - n].1 } else { &[] };
                 for _ in 0..per {
                     let j = cnt[i] as u64;
-                    sum[i] += self.rollout(g, p, Some(&acts[act_of[i]]), rest, dseed ^ mix(j + 1), &lists, self.goal);
+                    let v = self.rollout(g, p, Some(&acts[act_of[i]]), rest, dseed ^ mix(j + 1), &lists, self.goal);
+                    sum[i] += v;
+                    if tie != 0.0 {
+                        let c = v.clamp(1e-4, 1.0 - 1e-4);
+                        zsum[i] += (c / (1.0 - c)).ln();
+                    }
                     cnt[i] += 1;
                     self.stats.rollouts += 1;
                 }
             }
             if r + 1 < rounds {
-                alive.sort_by(|&a, &b| score(sum[b], cnt[b], b).partial_cmp(&score(sum[a], cnt[a], a)).unwrap());
+                alive.sort_by(|&a, &b| score(sum[b], cnt[b], b, &zsum).partial_cmp(&score(sum[a], cnt[a], a, &zsum)).unwrap());
                 alive.truncate((alive.len() + 1) / 2);
             }
         }
         let mut best = *alive
             .iter()
-            .max_by(|&&a, &&b| score(sum[a], cnt[a], a).partial_cmp(&score(sum[b], cnt[b], b)).unwrap().then(b.cmp(&a)))
+            .max_by(|&&a, &&b| score(sum[a], cnt[a], a, &zsum).partial_cmp(&score(sum[b], cnt[b], b, &zsum)).unwrap().then(b.cmp(&a)))
             .unwrap();
         // the bot's own move stands unless another move beats it by `margin` (a line that starts with the bot's
         // own move is that move)
         if self.cfg.margin > 0.0
             && act_of[best] != top
-            && score(sum[best], cnt[best], best) - score(sum[top], cnt[top], top) < self.cfg.margin
+            && score(sum[best], cnt[best], best, &zsum) - score(sum[top], cnt[top], top, &zsum) < self.cfg.margin
         {
             best = top;
         }
@@ -924,6 +991,15 @@ impl SearchPolicy {
 }
 
 impl Policy for SearchPolicy {
+    fn typed_decisions(&self) -> bool {
+        self.base.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.base.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.base.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         self.base.mulligan(g, p, hand)
     }
@@ -935,6 +1011,10 @@ impl Policy for SearchPolicy {
             return 0;
         }
         let a = self.pick(g, p, actions);
+        if std::env::var_os("LORCANA_SEARCH_LOG").is_some() {
+            let sc: Vec<String> = self.last_scores.iter().map(|(x, m, c)| format!("{}={m:.3}/{c}", x.fmt())).collect();
+            eprintln!("SEARCH p{p} t{} lore {}-{} {} -> {} [{}]", g.turn, g.pl(p).lore, g.pl(Game::opp(p)).lore, self.last_how, a.fmt(), sc.join(" "));
+        }
         self.base.note_move(g, p, &a);
         self.ctx.record(g, &a);
         actions.iter().position(|b| *b == a).expect("search picked an illegal action")

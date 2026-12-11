@@ -190,7 +190,8 @@ def patch():
 
 
 def _opt(o):
-    return str(o)
+    # a waiting trigger of the bag (an "order" choice) prints as its id, which Rust passes as the option
+    return str(getattr(o, "id", o)) if type(o).__name__ == "BagEntry" else str(o)
 
 
 class Logged:
@@ -198,6 +199,11 @@ class Logged:
 
     def __init__(self, pol, trace):
         self.pol, self.trace = pol, trace
+
+    @property
+    def typed_decisions(self):
+        # the bot answers hoisted choices itself (Game.ask checks the policy it holds, which is this wrapper)
+        return getattr(self.pol, "typed_decisions", False)
 
     def mulligan(self, g, p, hand):
         back = self.pol.mulligan(g, p, hand)
@@ -212,7 +218,7 @@ class Logged:
 
     def choose(self, g, p, kind, options, info):
         x = self.pol.choose(g, p, kind, options, info)
-        self.trace.append(f"  ask P{p} {kind} [{','.join(_opt(o) for o in options)}] -> {x}")
+        self.trace.append(f"  ask P{p} {kind} [{','.join(_opt(o) for o in options)}] -> {_opt(x)}")
         return x
 
 

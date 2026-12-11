@@ -309,6 +309,7 @@ pub enum Pick {
     Card(Uid),
     Bool(bool),
     Int(i32),
+    Str(&'static str),
 }
 
 fn to_index(options: &[Choice], pick: Pick) -> Option<usize> {
@@ -317,6 +318,7 @@ fn to_index(options: &[Choice], pick: Pick) -> Option<usize> {
         Pick::Card(u) => Choice::Card(u),
         Pick::Bool(b) => Choice::Bool(b),
         Pick::Int(i) => Choice::Int(i),
+        Pick::Str(x) => Choice::Str(x),
     };
     options.iter().position(|o| *o == c)
 }
@@ -329,6 +331,9 @@ fn card_pick(u: Option<Uid>) -> Pick {
 pub struct SimPolicy(pub Greedy);
 
 impl Policy for SimPolicy {
+    fn typed_decisions(&self) -> bool {
+        true
+    }
     fn mulligan(&mut self, _g: &Game, _p: u8, _hand: &[Uid]) -> Vec<Uid> {
         vec![]
     }
@@ -459,6 +464,9 @@ impl Greedy {
 
     /// GreedyPolicy._choose
     pub fn choose_pick(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Pick {
+        if let Some(dflt) = info.default {
+            return self.hoisted(g, p, kind, info, dflt);
+        }
         let o = Game::opp(p);
         let may = info.may;
         let opts = Self::cards(options);
@@ -600,15 +608,20 @@ impl Greedy {
             "bounce" => {
                 let theirs: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == o).collect();
                 if theirs.is_empty() {
-                    return Pick::None;
+                    // forced with only our own characters left: give up the least valuable one
+                    return if may { Pick::None } else { card_pick(kit::min_by(&opts, cv)) };
                 }
                 let best =
                     kit::max_by(&theirs, |u| cv(u) + 0.3 * d(g, u).cost as f64 + 0.5 * g.c(u).under.len() as f64).unwrap();
-                return if cv(best) + 0.3 * d(g, best).cost as f64 >= 3.0 { Pick::Card(best) } else { Pick::None };
+                return if !may || cv(best) + 0.3 * d(g, best).cost as f64 >= 3.0 { Pick::Card(best) } else { Pick::None };
             }
             "bounce_own" => {
                 let doomed = doomed_this_turn(g, p, &opts);
-                return card_pick(kit::max_by(&doomed, |u| cv(u) + 0.3 * d(g, u).cost as f64));
+                if !doomed.is_empty() {
+                    return card_pick(kit::max_by(&doomed, |u| cv(u) + 0.3 * d(g, u).cost as f64));
+                }
+                // forced: the cheapest character to replay
+                return if may { Pick::None } else { card_pick(kit::min_by(&opts, |u| (d(g, u).cost, cv(u)))) };
             }
             "shuffle_away" => {
                 let back: Vec<Uid> = g.pl(o).discard.iter().copied().filter(|&u| d(g, u).is_char()).collect();
@@ -713,9 +726,7 @@ impl Greedy {
             "buff" => {
                 let mine: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == p).collect();
                 if !mine.is_empty() {
-                    let ready: Vec<Uid> = mine.iter().copied().filter(|&u| !g.c(u).exerted).collect();
-                    let pool = if ready.is_empty() { mine } else { ready };
-                    return card_pick(kit::max_by(&pool, val));
+                    return card_pick(buff_target(g, p, &mine, info, val));
                 }
                 if may {
                     Pick::None
@@ -747,8 +758,36 @@ impl Greedy {
                 let kv = keep_values(g, p, &hand, g.pl(p).inkwell.len() as i32, false);
                 card_pick(kit::min_by(&opts, |u| kv.get(u)))
             }
-            _ => from_choice(options[0]),
+            _ => choose_by_polarity(g, p, kind, options, info, val),
         }
+    }
+
+    /// GreedyPolicy._hoisted: choices that hand-written cards used to make by a fixed rule (roadmap step 2). The
+    /// rule's answer is the default; kinds with a better answer than the rule get it here.
+    fn hoisted(&mut self, g: &Game, p: u8, kind: &'static str, info: &AskInfo, dflt: Option<Choice>) -> Pick {
+        if crate::decision::effect(kind, info) == Some("exert_inkwell") {
+            // Sulley - Protective Monster: exerting the inkwell gives him Rush (RILED UP). Worth it when the ink
+            // left can't play anything in hand and Rush lets him banish a character now and survive the challenge.
+            let Some(u) = info.src.or(info.uid) else { return Pick::Bool(false) };
+            let ink = g.ink_available(p);
+            if g.pl(p).hand.iter().any(|&x| d(g, x).cost <= ink) {
+                return Pick::Bool(false);
+            }
+            let att = ab::strength(g, u, true);
+            let left = ab::willpower(g, u) - g.c(u).damage;
+            for t in g.chars(Game::opp(p)) {
+                if !g.c(t).exerted {
+                    continue;
+                }
+                if att - ab::resist(g, t) >= ab::willpower(g, t) - g.c(t).damage
+                    && ab::strength(g, t, false) - ab::resist(g, u) < left
+                {
+                    return Pick::Bool(true);
+                }
+            }
+            return Pick::Bool(false);
+        }
+        dflt.map(from_choice).unwrap_or(Pick::None)
     }
 
     /// GreedyPolicy._may_choice: try the optional effect (and its cost) on a copy; take it if the position is better.
@@ -882,11 +921,86 @@ impl Greedy {
     }
 }
 
+/// GreedyPolicy._buff_target: who gets a helpful "mods" effect, by what the effect changes: +lore on a character
+/// that can still quest this turn, +strength / Challenger on one that can still challenge, +willpower / Resist /
+/// Ward on the one the opponent would banish. Anything else: the most valuable ready character, as before.
+fn buff_target(g: &Game, p: u8, mine: &[Uid], info: &AskInfo, val: impl Fn(Uid) -> f64) -> Option<Uid> {
+    let rd: Vec<Uid> = mine.iter().copied().filter(|&u| !g.c(u).exerted).collect();
+    let ready: &[Uid] = if rd.is_empty() { mine } else { &rd };
+    let changes = match (info.effect, info.changes) {
+        (Some("mods"), Some(c)) => c,
+        _ => return kit::max_by(ready, &val),
+    };
+    let mut keys: Vec<String> = vec![];
+    for ch in changes.list() {
+        keys.push(if ch.at(0).is_str("mod") { ch.at(1).str().to_string() } else { format!("kw:{}", ch.at(1).str()) });
+    }
+    let has = |k: &str| keys.iter().any(|x| x == k);
+    let our_turn = g.active == p;
+    if has("lore") && our_turn {
+        let questers: Vec<Uid> =
+            ready.iter().copied().filter(|&u| !g.c(u).exerted && g.is_dry(u) && ab::can_quest(g, u)).collect();
+        if !questers.is_empty() {
+            return kit::max_by(&questers, |u| (ab::lore_value(g, u), val(u)));
+        }
+    }
+    if (has("str") || has("kw:challenger")) && our_turn {
+        let att: Vec<Uid> = ready
+            .iter()
+            .copied()
+            .filter(|&u| !g.c(u).exerted && g.can_challenge_now(u) && !d(g, u).cant_challenge && ab::can_challenge(g, u))
+            .collect();
+        if !att.is_empty() {
+            return kit::max_by(&att, &val);
+        }
+    }
+    if has("wp") || has("kw:resist") || has("kw:ward") || has("kw:bodyguard") {
+        let danger: Vec<Uid> = mine.iter().copied().filter(|&u| eval::threatened(g, u)).collect();
+        if !danger.is_empty() {
+            return kit::max_by(&danger, &val);
+        }
+    }
+    kit::max_by(ready, &val)
+}
+
+/// GreedyPolicy._choose_by_polarity: a choice no handler knows, answered from the typed decision instead of taking
+/// options[0]. Harmful effects go to the opponent's most valuable card (else our least valuable), helpful ones to
+/// our most valuable card (else the opponent's least valuable).
+fn choose_by_polarity(g: &Game, p: u8, kind: &str, options: &[Choice], info: &AskInfo, val: impl Fn(Uid) -> f64) -> Pick {
+    let optional = crate::decision::optional(info);
+    let all_cards = options.iter().all(|c| matches!(c, Choice::Card(_)));
+    if options.is_empty() || !all_cards {
+        return if optional || options.is_empty() { Pick::None } else { from_choice(options[0]) };
+    }
+    let opts: Vec<Uid> = options.iter().filter_map(|c| if let Choice::Card(u) = c { Some(*u) } else { None }).collect();
+    let theirs: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner != p).collect();
+    let mine: Vec<Uid> = opts.iter().copied().filter(|&u| g.c(u).owner == p).collect();
+    let pol = crate::decision::polarity(kind, info);
+    if pol < 0 {
+        if !theirs.is_empty() {
+            return card_pick(kit::max_by(&theirs, &val));
+        }
+        return if optional { Pick::None } else { card_pick(kit::min_by(&mine, &val)) };
+    }
+    if pol > 0 {
+        if !mine.is_empty() {
+            return card_pick(kit::max_by(&mine, &val));
+        }
+        return if optional { Pick::None } else { card_pick(kit::min_by(&theirs, &val)) };
+    }
+    if optional {
+        Pick::None
+    } else {
+        from_choice(options[0])
+    }
+}
+
 fn from_choice(c: Choice) -> Pick {
     match c {
         Choice::Card(u) => Pick::Card(u),
         Choice::Bool(b) => Pick::Bool(b),
         Choice::Int(i) => Pick::Int(i),
+        Choice::Str(x) => Pick::Str(x),
     }
 }
 

@@ -276,8 +276,9 @@ trained nets are unchanged. All of these are off by default until a head-to-head
 
 Triggered abilities wait in a bag (`generic.bag_scope`, CR 6.2.3 / 1.8): the triggers one event raises are
 resolved after it, the active player's first, in the order the player chooses (Decision kind `order`; the default
-is the order the engine raised them in), and triggers raised meanwhile join the bag. Two gaps remain: hand-written
-cards in `abilities.py` fire their triggers outside the bag, and the Rust port still resolves triggers at once.
+is the order the engine raised them in), and triggers raised meanwhile join the bag. The Rust port has the same bag
+(`rust/src/generic.rs: bagged`). One gap remains: hand-written cards in `abilities.py` fire their triggers outside
+the bag.
 Every Core card has each ability line parsed or hand-coded, but that is not
 the same as understood: of 997 Core cards with ability text, the parser alone reads 557, 570 run only structured
 effects a bot can inspect (the rest use opaque Python handlers), and 139 are named in a test or pass a generated

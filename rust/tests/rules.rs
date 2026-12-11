@@ -308,6 +308,15 @@ fn thunderbolt_gives_deities_challenger() {
 /// `prefer` gets an option other than the default.
 struct Contrary;
 impl Policy for Contrary {
+    fn typed_decisions(&self) -> bool {
+        true
+    }
+    fn has_decide(&self) -> bool {
+        true
+    }
+    fn has_prefer(&self) -> bool {
+        true
+    }
     fn mulligan(&mut self, _g: &Game, _p: u8, _hand: &[Uid]) -> Vec<Uid> {
         vec![]
     }

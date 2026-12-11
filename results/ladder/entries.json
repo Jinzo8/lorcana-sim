@@ -107,6 +107,24 @@
     "added": "2026-12-10",
     "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
   },
+  "search-expose": {
+    "bot": "mooo+search:expose=0.01",
+    "commit": "44aa461+dirty",
+    "added": "2026-12-11",
+    "note": "quest exposure penalty 0.01"
+  },
+  "search-expose5": {
+    "bot": "mooo+search:expose=0.05",
+    "commit": "44aa461+dirty",
+    "added": "2026-12-11",
+    "note": "quest exposure penalty 0.05"
+  },
+  "search-focus": {
+    "bot": "mooo+search:focus=true",
+    "commit": "claude/focus-fire",
+    "added": "2026-12-10",
+    "note": "focus fire (PR from the spectated-games thread); quick run of 12 blocks vs cody, matt, mooo"
+  },
   "search-lines": {
     "bot": "mooo+search:lines=true-nodeep",
     "commit": "local merge",
@@ -118,6 +136,12 @@
     "commit": "local merge",
     "added": "2026-12-10",
     "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "search-main-1210b": {
+    "bot": "mooo+search",
+    "commit": "21f028a",
+    "added": "2026-12-10",
+    "note": "baseline for search-focus, same build; quick run of 12 blocks vs cody, matt, mooo"
   },
   "search-noctl": {
     "bot": "mooo+search:leaf=value_noctl-nodeep",

@@ -22,6 +22,8 @@ pub mod erline;
 pub mod leviathan;
 pub mod notes;
 pub mod control;
+pub mod expose;
+pub mod focus;
 pub mod lines;
 pub mod race;
 pub mod deep;
