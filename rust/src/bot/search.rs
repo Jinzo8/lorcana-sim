@@ -102,6 +102,12 @@ pub struct SearchConfig {
     /// - for the ones the opponent can take on our exerted characters) to the leaf's win logit; 0 = off
     #[serde(default)]
     pub leaf_expose: f64,
+    /// multiply the leaf's win logit by this (0 = off, same as 1). The value model is trained on bot games; on 2,412
+    /// positions from spectated human games its logit predicts the result with a slope of about 1.4-1.6 (humans turn
+    /// a lead into a win more surely than bots do, results/human-principles). >1 makes the search see leads as
+    /// more decisive. Opt-in ("mooo+search:leaf_temp=1.4").
+    #[serde(default)]
+    pub leaf_temp: f64,
     pub deep: super::deep::DeepCfg,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
@@ -189,6 +195,7 @@ impl Default for SearchConfig {
             leaf_combo: 0.0,
             leaf_deep: 0.0,
             leaf_expose: 0.0,
+            leaf_temp: 0.0,
             deep: super::deep::DeepCfg::default(),
             hide: true,
             guess: "uniform".into(),
@@ -380,11 +387,12 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
         l if l.starts_with("value@") => crate::value::model_at(&l["value@".len()..]).win_prob(h, p),
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
     };
-    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 && cfg.leaf_deep == 0.0 && cfg.leaf_expose == 0.0 {
+    let temp = if cfg.leaf_temp > 0.0 { cfg.leaf_temp } else { 1.0 };
+    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 && cfg.leaf_deep == 0.0 && cfg.leaf_expose == 0.0 && temp == 1.0 {
         return v;
     }
     let v = v.clamp(1e-6, 1.0 - 1e-6);
-    let mut z = (v / (1.0 - v)).ln();
+    let mut z = (v / (1.0 - v)).ln() * temp;
     if cfg.leaf_fund != 0.0 {
         z += cfg.leaf_fund * super::fundamentals::position(h, p, Some(h.active));
     }
