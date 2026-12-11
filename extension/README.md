@@ -16,7 +16,7 @@ shows up in the overlay without touching the extension.
 options" (shown as %). Everything else stays in Python: the mulligan call, matchup tips, "What I'm thinking", hover
 info and warnings. Build it once with `cd rust && cargo build --release`. If the build is missing or out of date,
 or `LORCANA_ENGINE=python` is set, the overlay uses the Python AI (Optimus, `LookaheadPolicy`) as before.
-`LORCANA_ADVISE_BOT=zach` picks another roster bot with a search. Why: on the same 96 deals against the same
+The overlay's bot is `mooo+turnplan+search:sims=100` (MOOO + search with the turn planner under it, 100 rollouts a decision, about 0.5 s on early turns; since 2026-12-11). `LORCANA_ADVISE_BOT=mooo+search` gives the old one; `LORCANA_ADVISE_BOT=zach` picks another roster bot with a search. Why: on the same 96 deals against the same
 opponent (MOOO v4), MOOO + search won 69.8% and Optimus 60.4% (`results/advisor-rust/`), and it answers in
 about 0.3 to 5 s instead of 7 to 12 s.
 

@@ -31,7 +31,7 @@ fn answer(req: &Value) -> Result<Value, String> {
         return overlay::advise(req);
     }
     let state = req.get("state").ok_or("needs a state")?;
-    let bot = req.get("bot").and_then(|v| v.as_str()).unwrap_or("mooo+search");
+    let bot = req.get("bot").and_then(|v| v.as_str()).unwrap_or(lorcana::overlay::DEFAULT_BOT);
     let seed = req.get("seed").and_then(|v| v.as_u64()).unwrap_or(1);
     let steps = req.get("plan_steps").and_then(|v| v.as_u64()).unwrap_or(12) as usize;
     let exclude: Vec<String> = req

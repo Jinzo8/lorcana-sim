@@ -43,7 +43,7 @@ fn play(job: &Value) -> Result<Value, String> {
         let name = job["bots"][seat].as_str().ok_or("bots: two names")?;
         let seed = job["pol_seeds"][seat].as_u64().ok_or("pol_seeds: two non-negative integers")?;
         if name == "overlay" || name.starts_with("overlay:") {
-            let bot = name.strip_prefix("overlay:").unwrap_or("mooo+search");
+            let bot = name.strip_prefix("overlay:").unwrap_or(lorcana::overlay::DEFAULT_BOT);
             let p = OverlayPolicy::new(bot, seed)?;
             ov = Some((seat, p.stats.clone()));
             pols.push(Box::new(p));
