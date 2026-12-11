@@ -8,7 +8,7 @@ from .demo import sample_state
 def test_main_phase():
     st = sample_state(7, 3)
     out = advise(st)
-    assert out["best"]["text"] and out["plan"] and out["plan"][-1].startswith(("End turn", "(wins"))
+    assert out["best"]["text"] and out["plan"] and out["plan"][-1].startswith(("End turn", "(wins", "(then ask again"))
     assert not out["unknown_cards"]
 
 
@@ -293,3 +293,30 @@ def test_day_camp_judy_after_another_character():
         plays = [s for s in plan if s.startswith("Play")]
         assert plays.index("Play Higgins - Undercover Officer (1 ink)") < \
             plays.index("Play Judy Hopps - Day Camp Instructor (2 ink)"), (use_rust, plan)
+
+
+
+def test_plan_hides_unrevealed_cards():
+    """A plan step that reveals or draws from a deck (Mike Wazowski - Heroic Climber's FIND A FRIEND: each player
+    reveals their top card and may take a character) must not name the card it finds, since the game hasn't
+    revealed it yet; the plan stops there and the overlay plans again from the real card."""
+    from lorcana.ai import GreedyPolicy
+    from .advise import _play_step, describe
+    from .state import build_game
+    st = sample_state(7, 3)
+    me = st["me"]
+    st["players"][me]["hand"].append("13-18")
+    g, _, _ = build_game(st, [GreedyPolicy(1), GreedyPolicy(2)])
+    g.logging = True
+    for q in (0, 1):     # a character on top of each deck, so both players take one
+        d = g.players[q].deck
+        top = next(u for u in d if g.c(u).d.type == "character")
+        d.remove(top)
+        d.insert(0, top)
+    tops = [g.name(g.players[q].deck[0]) for q in (0, 1)]
+    mike = next(u for u in g.players[me].hand if g.c(u).def_id == "13-18")
+    a = ("play", mike)
+    text, stop = _play_step(g, a, me, describe(g, a))
+    assert stop and not any(t in text for t in tops), text
+    assert "unknown until you see it" in text
+    assert all(g.c(u).zone == "hand" for u in g.players[me].hand[-1:])   # the step itself still resolved
