@@ -311,7 +311,7 @@ pub fn cond_ok(g: &Game, src: Uid, cond: &Val, ctx: Option<&Ctx>) -> bool {
 
 /// Python _named: name, one of a dual name, or the full name.
 pub fn named(d: &CardDef, name: &str) -> bool {
-    d.name == name || d.name_parts.iter().any(|n| *n == name) || d.full_name() == name
+    d.name == name || d.name_parts.iter().any(|n| *n == name) || d.full() == name
 }
 
 pub fn type_ok(d: &CardDef, typ: Option<&str>) -> bool {
