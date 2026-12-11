@@ -1,0 +1,128 @@
+{
+ "name": "Uncovering Clues quests first, plan inks, 'the other' Day Camp Judy",
+ "pr": 173,
+ "note": "Hayden 2026-12-10: turn 5, 6 ink, 3 cards in hand, no ink this turn. The plan skipped ink, quested Uncovering Clues at step 5 and named the second Day Camp Judy like the first.",
+ "expect_clean": [
+  "info-first",
+  "missed-ink",
+  "same-name",
+  "illegal",
+  "hidden-info"
+ ],
+ "open_fix": "PR 173",
+ "state": {
+  "me": 0,
+  "active": 0,
+  "turn": 9,
+  "phase": "main",
+  "my_deck": "porfiry",
+  "players": [
+   {
+    "lore": 3,
+    "inked": false,
+    "hand": [
+     "13-15",
+     "14-9",
+     "14-16"
+    ],
+    "deck_count": 40,
+    "inkwell": [
+     {
+      "id": "10-5",
+      "exerted": false
+     },
+     {
+      "id": "10-5",
+      "exerted": false
+     },
+     {
+      "id": "10-5",
+      "exerted": false
+     },
+     {
+      "id": "10-5",
+      "exerted": false
+     },
+     {
+      "id": "10-5",
+      "exerted": false
+     },
+     {
+      "id": "10-5",
+      "exerted": false
+     }
+    ],
+    "play": [
+     {
+      "id": "12-11",
+      "exerted": false,
+      "dry": true
+     },
+     {
+      "id": "14-9",
+      "exerted": false,
+      "dry": true
+     },
+     {
+      "id": "14-PD1-13",
+      "exerted": false,
+      "dry": true
+     },
+     {
+      "id": "10-D23-14",
+      "exerted": false,
+      "dry": true
+     },
+     {
+      "id": "14-PD1-13",
+      "exerted": false,
+      "dry": true
+     }
+    ],
+    "discard": []
+   },
+   {
+    "lore": 12,
+    "inked": true,
+    "hand_count": 6,
+    "deck_count": 42,
+    "inkwell": [
+     {
+      "id": "9-109",
+      "exerted": true
+     },
+     {
+      "id": "9-109",
+      "exerted": true
+     },
+     {
+      "id": "9-109",
+      "exerted": true
+     },
+     {
+      "id": "9-109",
+      "exerted": true
+     }
+    ],
+    "play": [
+     {
+      "id": "9-110",
+      "exerted": true,
+      "dry": true
+     },
+     {
+      "id": "9-109",
+      "exerted": true,
+      "dry": true
+     },
+     {
+      "id": "11-25",
+      "exerted": false,
+      "dry": false
+     }
+    ],
+    "discard": []
+   }
+  ]
+ }
+}

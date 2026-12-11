@@ -1,0 +1,151 @@
+{
+ "name": "Mike Wazowski's reveal shown as a known card",
+ "pr": 184,
+ "note": "Hayden 2026-12-10: the plan said 'Play Mike Wazowski - Heroic Climber [P0 takes revealed Pluto]' and then played the Pluto. The top of each deck is a sampled guess in live games. Position from advisor.demo.sample_state(7, 6) plus Mike in hand; the Python AI plays Mike here.",
+ "expect_clean": [
+  "hidden-info",
+  "illegal"
+ ],
+ "open_fix": "PR 184",
+ "state": {
+  "me": 0,
+  "active": 0,
+  "first": 0,
+  "turn": 7,
+  "phase": "main",
+  "players": [
+   {
+    "lore": 2,
+    "inked": false,
+    "deck_count": 50,
+    "inkwell": [
+     {
+      "id": "10-235",
+      "exerted": false,
+      "ref": "c58"
+     },
+     {
+      "id": "14-9",
+      "exerted": false,
+      "ref": "c4"
+     },
+     {
+      "id": "10-D23-14",
+      "exerted": false,
+      "ref": "c38"
+     }
+    ],
+    "play": [
+     {
+      "id": "14-RPH-5",
+      "exerted": false,
+      "damage": 0,
+      "dry": true,
+      "ref": "c24",
+      "under": [],
+      "str_mod": 0
+     },
+     {
+      "id": "14-206",
+      "exerted": false,
+      "damage": 0,
+      "dry": true,
+      "ref": "c43",
+      "under": [],
+      "str_mod": 0
+     }
+    ],
+    "chars_played": 0,
+    "discard": [
+     "10-7"
+    ],
+    "hand": [
+     {
+      "id": "14-14",
+      "ref": "c47"
+     },
+     {
+      "id": "10-207",
+      "ref": "c33"
+     },
+     {
+      "id": "11-10",
+      "ref": "c51"
+     },
+     {
+      "id": "9-21",
+      "ref": "c15"
+     },
+     "13-18"
+    ]
+   },
+   {
+    "lore": 2,
+    "inked": true,
+    "deck_count": 50,
+    "inkwell": [
+     {
+      "id": "11-20",
+      "exerted": true,
+      "ref": "c99"
+     },
+     {
+      "id": "14-182",
+      "exerted": true,
+      "ref": "c91"
+     },
+     {
+      "id": "11-2",
+      "exerted": true,
+      "ref": "c63"
+     }
+    ],
+    "play": [
+     {
+      "id": "11-3",
+      "exerted": true,
+      "damage": 2,
+      "dry": true,
+      "ref": "c88",
+      "under": [],
+      "str_mod": 0
+     },
+     {
+      "id": "11-13",
+      "exerted": false,
+      "damage": 0,
+      "dry": true,
+      "ref": "c76",
+      "under": [],
+      "str_mod": 0
+     },
+     {
+      "id": "11-13",
+      "exerted": false,
+      "damage": 0,
+      "dry": true,
+      "ref": "c78",
+      "under": [],
+      "str_mod": 0
+     },
+     {
+      "id": "14-182",
+      "exerted": false,
+      "damage": 0,
+      "dry": true,
+      "ref": "c93",
+      "under": [],
+      "str_mod": 0
+     }
+    ],
+    "chars_played": 0,
+    "discard": [
+     "14-23"
+    ],
+    "hand_count": 2
+   }
+  ],
+  "my_deck": "porfiry",
+  "opp_deck": "amber-steel-worlds"
+ }
+}
