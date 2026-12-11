@@ -1,0 +1,43 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true emerald-steel-mexico     value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true emerald-steel-mexico     value 0 policy true
+[1/30 10s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[2/30 12s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[3/30 15s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[4/30 22s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[5/30 22s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[6/30 33s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[7/30 34s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[8/30 36s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[9/30 45s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[10/30 46s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[11/30 50s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[12/30 54s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[13/30 56s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[14/30 62s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[15/30 64s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[16/30 69s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[17/30 70s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[18/30 71s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[19/30 73s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[20/30 87s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[21/30 88s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[22/30 91s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[23/30 97s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[24/30 103s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[25/30 104s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[26/30 111s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[27/30 111s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[28/30 118s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[29/30 123s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[30/30 129s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+
+30 matches in 128.8s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NOEXPOSE    emerald-steel-mexico        48 16-0-14   42-33
+2   EXPOSE      emerald-steel-mexico        42 14-0-16   33-42
+
+games won, row vs column:
+              NOEXPOSE     EXPOSE
+NOEXPOSE             -      42-33
+EXPOSE           33-42          -
