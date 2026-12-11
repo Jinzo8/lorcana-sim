@@ -7,6 +7,12 @@
 //! subset of the double round robin's games. --legs 0: no regular season; the bracket is seeded by entry order (a
 //! straight knockout tournament, e.g. --legs 0 --playoff 16 --best-of 3).
 //!
+//! --double: the playoff bracket is double elimination instead (opt-in). Winners bracket as above; a first series
+//! loss drops an entry into the losers bracket, a second loss ends its run. Losers-bracket drop-ins are crossed
+//! (reverse order) so first-round rematches are avoided. The winners-bracket champion meets the losers-bracket
+//! champion in the grand final; if the losers-bracket side wins it, a second (reset) final decides the title.
+//! The higher original seed goes first in game 1 of every series.
+//!
 //! Entries: a JSON list of {"name", "bot" (roster name, any search switch), "deck" (a deck name, an "ids:" list, or
 //! a key of decks.json next to the entries file)}.
 //!
@@ -215,6 +221,119 @@ fn series(es: &[Entry], log: &Log, stage: &str, hi: usize, lo: usize, base_seed:
     (if whi >= need { hi } else { lo }, whi, wlo)
 }
 
+/// Plays one round of series in parallel. Each match: (stage, round id, index, x, y) with x, y = (seed, entry).
+/// Returns (hi, lo, winner entry, hi wins, lo wins) per match, hi = the better (lower) seed.
+#[allow(clippy::type_complexity)]
+fn run_round(
+    es: &Arc<Vec<Entry>>,
+    log: &Arc<Log>,
+    seed: u64,
+    best_of: u32,
+    matches: Vec<(String, u64, usize, (usize, usize), (usize, usize))>,
+) -> Vec<((usize, usize), (usize, usize), usize, u32, u32)> {
+    let hs: Vec<_> = matches
+        .into_iter()
+        .map(|(stage, round, k, x, y)| {
+            let (hi, lo) = if x.0 < y.0 { (x, y) } else { (y, x) };
+            let (es, log) = (es.clone(), log.clone());
+            let base = seed * 1_000_000 + 500_000 + round * 10_000 + k as u64 * 100;
+            std::thread::spawn(move || {
+                let (w, a, b) = series(&es, &log, &stage, hi.1, lo.1, base, best_of);
+                eprintln!("  {stage}: ({}) {} {a}-{b} ({}) {}", hi.0, es[hi.1].name, lo.0, es[lo.1].name);
+                (hi, lo, w, a, b)
+            })
+        })
+        .collect();
+    hs.into_iter().map(|h| h.join().unwrap()).collect()
+}
+
+/// Double-elimination bracket over `first` (bracket order, (seed, entry) pairs). Returns the champion's entry.
+/// Rounds are run in phases so the winners and losers brackets share the cores: [W1] [W2 L1] [W3 L2] ... .
+#[allow(clippy::type_complexity)]
+fn double_elim(
+    es: &Arc<Vec<Entry>>,
+    log: &Arc<Log>,
+    first: Vec<(usize, usize)>,
+    seed: u64,
+    best_of: u32,
+    rounds: &mut Vec<Vec<(usize, usize, usize, u32, u32)>>,
+    names: &mut Vec<String>,
+) -> usize {
+    type S = (usize, usize);
+    type R = ((usize, usize), (usize, usize), usize, u32, u32);
+    let split = |r: &R| -> (S, S) { if r.2 == r.0 .1 { (r.0, r.1) } else { (r.1, r.0) } };
+    let mut record = |res: &[R], name: String, rounds: &mut Vec<Vec<(usize, usize, usize, u32, u32)>>| {
+        rounds.push(res.iter().map(|r| (r.0 .1, r.1 .1, r.2, r.3, r.4)).collect());
+        names.push(name);
+    };
+    let mut wb: Vec<S> = first; // alive in the winners bracket, bracket order
+    let mut lb: Vec<S> = Vec::new(); // alive in the losers bracket
+    let mut queue: std::collections::VecDeque<Vec<S>> = Default::default(); // winners-round losers waiting to drop in
+    let (mut wr, mut lr) = (0u64, 0u64);
+    let wb_name = |n: usize| -> String {
+        match n {
+            2 => "Winners final".into(),
+            4 => "Winners semifinals".into(),
+            8 => "Winners quarterfinals".into(),
+            n => format!("Winners round of {n}"),
+        }
+    };
+    loop {
+        let mut matches = Vec::new();
+        let wb_go = wb.len() > 1;
+        if wb_go {
+            for (k, c) in wb.chunks(2).enumerate() {
+                matches.push((format!("wb{}", wr + 1), wr, k, c[0], c[1]));
+            }
+        }
+        // losers round: the first (pairs of winners-round-1 losers), a drop-in round when the survivors match the
+        // next drop-ins in number (crossed, so early rematches are avoided), else survivors pair up
+        let lb_pairs: Vec<(S, S)> = if lr == 0 {
+            queue.pop_front().map(|d| d.chunks(2).map(|c| (c[0], c[1])).collect()).unwrap_or_default()
+        } else if queue.front().is_some_and(|d| d.len() == lb.len()) {
+            let d = queue.pop_front().unwrap();
+            let n = d.len();
+            lb.iter().enumerate().map(|(k, &s)| (s, d[n - 1 - k])).collect()
+        } else if lb.len() > 1 {
+            lb.chunks(2).map(|c| (c[0], c[1])).collect()
+        } else {
+            vec![]
+        };
+        let n_w = matches.len();
+        let last_lb = !wb_go && queue.is_empty() && lb_pairs.len() == 1;
+        for (k, &(x, y)) in lb_pairs.iter().enumerate() {
+            matches.push((format!("lb{}", lr + 1), 100 + lr, k, x, y));
+        }
+        if matches.is_empty() {
+            break;
+        }
+        let res = run_round(es, log, seed, best_of, matches);
+        let (wres, lres) = res.split_at(n_w);
+        if !lres.is_empty() {
+            record(lres, if last_lb { "Losers final".into() } else { format!("Losers round {}", lr + 1) }, rounds);
+            lb = lres.iter().map(|r| split(r).0).collect();
+            lr += 1;
+        }
+        if wb_go {
+            record(wres, wb_name(wb.len()), rounds);
+            wb = wres.iter().map(|r| split(r).0).collect();
+            queue.push_back(wres.iter().map(|r| split(r).1).collect());
+            wr += 1;
+        }
+    }
+    assert!(wb.len() == 1 && lb.len() == 1 && queue.is_empty(), "bracket did not resolve");
+    // grand final: winners champion vs losers champion; a losers-side win forces a reset
+    let (w, l) = (wb[0], lb[0]);
+    let gf = run_round(es, log, seed, best_of, vec![("grand-final".into(), 200, 0, w, l)]);
+    record(&gf, "Grand final".into(), rounds);
+    if gf[0].2 == w.1 {
+        return w.1;
+    }
+    let gf2 = run_round(es, log, seed, best_of, vec![("grand-final-reset".into(), 201, 0, w, l)]);
+    record(&gf2, "Grand final reset".into(), rounds);
+    gf2[0].2
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let entries_path = PathBuf::from(arg(&args, "--entries").unwrap_or("../results/league16/entries.json"));
@@ -312,40 +431,49 @@ fn main() {
     }
     let seeds: Vec<usize> = table.iter().take(n_playoff).map(|t| t.0).collect();
     let mut alive: Vec<(usize, usize)> = bracket(n_playoff).into_iter().map(|s| (s, seeds[s - 1])).collect();
+    let double = args.iter().any(|a| a == "--double");
     let mut rounds: Vec<Vec<(usize, usize, usize, u32, u32)>> = Vec::new(); // (hi entry, lo entry, winner, hi wins, lo wins)
-    let mut round = 0u64;
-    while alive.len() > 1 {
-        let stage = match alive.len() {
-            2 => "final".to_string(),
-            4 => "semifinal".to_string(),
-            8 => "quarterfinal".to_string(),
-            n => format!("round-of-{n}"),
-        };
-        eprintln!("{stage}");
-        let matches: Vec<((usize, usize), (usize, usize))> = alive.chunks(2).map(|c| (c[0], c[1])).collect();
-        let hs: Vec<_> = matches
-            .iter()
-            .enumerate()
-            .map(|(k, &(x, y))| {
-                let (hi, lo) = if x.0 < y.0 { (x, y) } else { (y, x) };
-                let (es, log, stage) = (es.clone(), log.clone(), stage.clone());
-                let base = seed * 1_000_000 + 500_000 + round * 10_000 + k as u64 * 100;
-                std::thread::spawn(move || {
-                    let (w, a, b) = series(&es, &log, &stage, hi.1, lo.1, base, best_of);
-                    (hi, lo, w, a, b)
+    let mut round_names: Vec<String> = Vec::new();
+    let champion;
+    if double {
+        assert!(n_playoff >= 4, "--double needs at least 4 playoff spots");
+        champion = double_elim(&es, &log, alive, seed, best_of, &mut rounds, &mut round_names);
+    } else {
+        let mut round = 0u64;
+        while alive.len() > 1 {
+            let stage = match alive.len() {
+                2 => "final".to_string(),
+                4 => "semifinal".to_string(),
+                8 => "quarterfinal".to_string(),
+                n => format!("round-of-{n}"),
+            };
+            eprintln!("{stage}");
+            let matches: Vec<((usize, usize), (usize, usize))> = alive.chunks(2).map(|c| (c[0], c[1])).collect();
+            let hs: Vec<_> = matches
+                .iter()
+                .enumerate()
+                .map(|(k, &(x, y))| {
+                    let (hi, lo) = if x.0 < y.0 { (x, y) } else { (y, x) };
+                    let (es, log, stage) = (es.clone(), log.clone(), stage.clone());
+                    let base = seed * 1_000_000 + 500_000 + round * 10_000 + k as u64 * 100;
+                    std::thread::spawn(move || {
+                        let (w, a, b) = series(&es, &log, &stage, hi.1, lo.1, base, best_of);
+                        (hi, lo, w, a, b)
+                    })
                 })
-            })
-            .collect();
-        let res: Vec<_> = hs.into_iter().map(|h| h.join().unwrap()).collect();
-        for (hi, lo, w, a, b) in &res {
-            eprintln!("  ({}) {} {a}-{b} ({}) {}", hi.0, es[hi.1].name, lo.0, es[lo.1].name);
-            let _ = w;
+                .collect();
+            let res: Vec<_> = hs.into_iter().map(|h| h.join().unwrap()).collect();
+            for (hi, lo, w, a, b) in &res {
+                eprintln!("  ({}) {} {a}-{b} ({}) {}", hi.0, es[hi.1].name, lo.0, es[lo.1].name);
+                let _ = w;
+            }
+            rounds.push(res.iter().map(|&(hi, lo, w, a, b)| (hi.1, lo.1, w, a, b)).collect());
+            round_names.push(match res.len() { 1 => "Final", 2 => "Semifinals", 4 => "Quarterfinals", 8 => "Round of 16", _ => "Round" }.to_string());
+            alive = res.iter().map(|&(hi, lo, w, _, _)| if w == hi.1 { hi } else { lo }).collect();
+            round += 1;
         }
-        rounds.push(res.iter().map(|&(hi, lo, w, a, b)| (hi.1, lo.1, w, a, b)).collect());
-        alive = res.iter().map(|&(hi, lo, w, _, _)| if w == hi.1 { hi } else { lo }).collect();
-        round += 1;
+        champion = alive[0].1;
     }
-    let champion = alive[0].1;
 
     // report
     let recs = log.recs.lock().unwrap().clone();
@@ -378,14 +506,10 @@ fn main() {
         }
     }
     md += &format!("\n## Playoffs (best of {best_of})\n\n");
-    for res in &rounds {
-        let stage = match res.len() {
-            1 => "Final",
-            2 => "Semifinals",
-            4 => "Quarterfinals",
-            8 => "Round of 16",
-            _ => "Round",
-        };
+    if double {
+        md += "Double elimination: a second series loss ends an entry's run.\n\n";
+    }
+    for (res, stage) in rounds.iter().zip(&round_names) {
         md += &format!("**{stage}**\n\n");
         for &(hi, lo, w, a, b) in res {
             let (wn, ln, ws, ls) = if w == hi { (hi, lo, a, b) } else { (lo, hi, b, a) };
