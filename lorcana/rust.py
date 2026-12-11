@@ -156,22 +156,81 @@ def turns(r):
     return sum(len(t) for t in r["turn_stats"])
 
 
+class _Advisor:
+    """One long-running rust/target/release/advise process: card data and models load once, not per call.
+    Restarted when the binary is rebuilt, dies or times out."""
+
+    def __init__(self):
+        import threading
+        self.lock = threading.Lock()
+        self.proc = None
+        self.exe = None
+        self.mtime = None
+        self.lines = None
+
+    def _start(self, exe):
+        import queue
+        import threading
+        self.stop()
+        self.proc = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                                     encoding="utf-8", bufsize=1)
+        self.exe, self.mtime = exe, os.path.getmtime(exe)
+        self.lines = queue.Queue()
+        out, q = self.proc.stdout, self.lines
+
+        def pump():
+            for line in out:
+                q.put(line)
+            q.put(None)
+        threading.Thread(target=pump, daemon=True).start()
+
+    def stop(self):
+        if self.proc is not None:
+            try:
+                self.proc.kill()
+            except OSError:
+                pass
+        self.proc = None
+
+    def ask(self, exe, req, timeout):
+        import queue
+        with self.lock:
+            if (self.proc is None or self.proc.poll() is not None or exe != self.exe
+                    or os.path.getmtime(exe) != self.mtime):
+                self._start(exe)
+            try:
+                self.proc.stdin.write(json.dumps(req) + "\n")
+                self.proc.stdin.flush()
+                line = self.lines.get(timeout=timeout)
+            except (OSError, queue.Empty) as e:
+                self.stop()
+                raise RuntimeError(f"no answer ({type(e).__name__})")
+            if line is None:
+                self.stop()
+                raise RuntimeError("the process exited")
+            return json.loads(line)
+
+
+_ADVISOR = _Advisor()
+
+
 def advise(req, timeout=60):
-    """The overlay's move choice from the Rust search (rust/src/bin/advise.rs): req is {"state", "bot", "seed",
-    "plan_steps", "exclude"}; returns its answer dict, or None (with a warning) when the engine is python, the
-    binary is missing or stale, or it fails, so advisor/advise.py falls back to the Python AI."""
+    """The overlay's advice from Rust (rust/src/bin/advise.rs, kept running between calls). req is
+    {"full": True, "state", "bot", "seed", "plan_steps"} for the whole advice (advisor/advise.py advise()'s dict), or
+    {"state", "bot", "seed", "plan_steps", "exclude"} for the move and plan only. Returns its answer dict, or None
+    (with a warning) when the engine is python, the binary is missing or stale, or it fails, so advisor/advise.py
+    falls back to Python."""
     if engine() != "rust":
         return None
     exe = binary("advise")
     if exe is None:
         return None
     try:
-        r = subprocess.run([exe], input=json.dumps(req) + "\n", capture_output=True, text=True, timeout=timeout)
-        out = json.loads(r.stdout.strip().splitlines()[-1])
+        out = _ADVISOR.ask(exe, req, timeout)
     except Exception as e:   # crash, timeout or no output
-        _warn(f"advise failed ({e}); using the Python AI")
+        _warn(f"advise failed ({e}); using Python")
         return None
     if "error" in out:
-        _warn(f"advise: {out['error']}; using the Python AI")
+        _warn(f"advise: {out['error']}; using Python")
         return None
     return out

@@ -484,6 +484,11 @@ pub fn pick(g: &mut Game, p: u8, kind: &'static str, opts: Vec<Uid>, may: bool, 
 // =========================================================================== effects
 /// Resolve ability ab of card src.
 pub fn run(g: &mut Game, src: Uid, ab: &'static Ability, ctx: &Ctx) -> Res {
+    let idx = g.c(src).d.idx;
+    crate::stats::around(g, idx, crate::stats::Hook::Trigger, |g| run_0(g, src, ab, ctx))
+}
+
+fn run_0(g: &mut Game, src: Uid, ab: &'static Ability, ctx: &Ctx) -> Res {
     let mut ctx = ctx.clone();
     let p = ctx.controller.unwrap_or(g.c(src).owner);
     if ab.once {
@@ -1605,6 +1610,11 @@ fn users(g: &Game, src: Uid, pred: &Val) -> Vec<Uid> {
 }
 
 pub fn use_activated(g: &mut Game, u: Uid, i: usize) -> Res {
+    let idx = g.c(u).d.idx;
+    crate::stats::around(g, idx, crate::stats::Hook::Activated, |g| use_activated_0(g, u, i))
+}
+
+fn use_activated_0(g: &mut Game, u: Uid, i: usize) -> Res {
     let p = g.c(u).owner;
     let x = &abil(g.c(u).d.idx).unwrap().activated[i];
     let cost = &x.cost;

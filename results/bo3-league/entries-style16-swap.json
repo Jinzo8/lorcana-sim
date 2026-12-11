@@ -1,0 +1,82 @@
+[
+ {
+  "name": "ZACH",
+  "bot": "zach",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "STARSCREEN",
+  "bot": "starscreen",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "KRISTON",
+  "bot": "kriston+search",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "MOOO",
+  "bot": "mooo+search",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "MATT",
+  "bot": "matt",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "CODY",
+  "bot": "cody",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "MOOO-QUESTCAND",
+  "bot": "mooo+search:quest_cand=true",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "ZACH-RACE",
+  "bot": "zach+search:race=true",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "ZACH-MCTS",
+  "bot": "zach+search:algo=mcts,iters=100",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "STARSCREEN-LEAFTIE",
+  "bot": "starscreen+search:leaf_tie=0.01",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "KRISTON-LEAFFUND",
+  "bot": "kriston+search:leaf_fund=0.15",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "MOOO-PLAN",
+  "bot": "mooo+search:plan=race/stabilize/develop",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "MATT-COMBOPLAN",
+  "bot": "matt+search:plan=race/stabilize/develop/assemble/combo",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "CODY-LINES",
+  "bot": "cody+search:lines=true",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "KRISTON-LEAFDEEP",
+  "bot": "kriston+search:leaf_deep=0.05",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "CODY-INKREACH",
+  "bot": "cody+cfg:ink_reach=true",
+  "deck": "amber-steel-worlds"
+ }
+]

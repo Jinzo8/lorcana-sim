@@ -120,6 +120,13 @@ pub struct BotConfig {
     /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
     /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
     pub recur: f64,
+    /// mulligan: keep a cheap sweeper ("each opposing", cost <= 4) unless the opponent is shown as slow
+    /// (mullmodel.rs `sweep_bonus`), +0.1 x W win chance; 0 = off. Rust only, opt-in ("+cfg:mull_sweep=1").
+    pub mull_sweep: f64,
+    /// the same sweeper keep at weight 1, but only when our deck holds both halves of the opening combo
+    /// (mullmodel.rs `deck_has_combo`: Malicious and To Wither a Flower, read from card text); `mull_sweep` above wins
+    /// when non-zero. On for roster bots (Hayden, 2026-12-11: "any deck that has both of the cards").
+    pub mull_sweep_col: bool,
     /// DEVEN (lorcana/bots.py "deven", roadmap step 7): weight of a character's ability value (bot/irtags.rs, from
     /// its IR tags) in its board value, Python W["c_abil"]; 0 = off. "+cfg:c_abil=0.25"
     pub c_abil: f64,
@@ -175,6 +182,8 @@ impl BotConfig {
             "hand_ink_pair" => self.hand_ink_pair = num()?,
             "hand_mull" => self.hand_mull = num()?,
             "recur" => self.recur = num()?,
+            "mull_sweep" => self.mull_sweep = num()?,
+            "mull_sweep_col" => self.mull_sweep_col = flag()?,
             "c_abil" => self.c_abil = num()?,
             "tag_keep" => self.tag_keep = num()?,
             "search_targets" => self.search_targets = flag()?,
@@ -282,6 +291,11 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
     // Max Goof - Rebellious Teen inked 78% -> 41%, played 12% -> 31%; paired search games flat (28 -> 29 of 128).
     // "+cfg:recur=0" turns it off.
     c.recur = 3.0;
+    // cheap-sweeper mulligan (mullmodel.rs `sweep_bonus`; Hayden's default since 2026-12-11, results/control-human):
+    // keep Malicious, and Wither with a damage source, double for the pair, unless the opponent is shown as slow.
+    // Circle of Life vs aggro under search: +3.1 ± 5.3 (v1), +2.0 ± 4.8 (v2). On for decks holding both Malicious
+    // and Wither; "+cfg:mull_sweep_col=0" turns it off, "+cfg:mull_sweep=1" turns it on for every deck.
+    c.mull_sweep_col = true;
     Some(c)
 }
 
@@ -331,6 +345,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         hand_ink_pair: 1.0,
         hand_mull: 0.0,
         recur: 0.0,
+        mull_sweep: 0.0,
+        mull_sweep_col: false,
         c_abil: 0.0,
         tag_keep: 0.0,
         search_targets: false,
@@ -842,12 +858,22 @@ impl Policy for HumanPolicy {
         true
     }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
+        let sw = if self.cfg.mull_sweep != 0.0 {
+            self.cfg.mull_sweep
+        } else if self.cfg.mull_sweep_col && super::mullmodel::deck_has_combo(g, p) {
+            1.0
+        } else {
+            0.0
+        };
         if self.cfg.mull_model != 0.0 {
             let seed = hand.iter().fold(g.first as u64 * 1_000_003 + p as u64, |a, &u| a.wrapping_mul(31).wrapping_add(u as u64 + 7));
-            let picked = if self.cfg.hand_mull != 0.0 {
-                let w = self.cfg.hand_mull;
-                let logits = super::handink::keep_logits(g, hand, g.first == p);
-                let bonus = move |kept: &[bool]| w * super::handink::keep_loglik(&logits, kept);
+            let hw = self.cfg.hand_mull;
+            let picked = if hw != 0.0 || sw != 0.0 {
+                let logits = if hw != 0.0 { Some(super::handink::keep_logits(g, hand, g.first == p)) } else { None };
+                let bonus = |kept: &[bool]| {
+                    logits.as_ref().map_or(0.0, |l| hw * super::handink::keep_loglik(l, kept))
+                        + super::mullmodel::sweep_bonus(g, p, hand, kept, sw)
+                };
                 super::mullmodel::choose_with(g, p, hand, seed, Some(&bonus))
             } else {
                 super::mullmodel::choose(g, p, hand, seed)
@@ -861,6 +887,7 @@ impl Policy for HumanPolicy {
         }
         if self.cfg.hand_mull != 0.0 {
             let back = super::handink::human_back(g, hand, g.first == p);
+            let back = super::mullmodel::sweep_keep(g, p, hand, back, sw);
             return match self.deck_note(g, p) {
                 Some(n) => super::notes::plan_mulligan(n, g, hand, back),
                 None => back,
@@ -872,6 +899,7 @@ impl Policy for HumanPolicy {
             Some(st) => super::matchup::adjust(g, p, hand, back, st),
             None => back,
         };
+        let back = super::mullmodel::sweep_keep(g, p, hand, back, sw);
         match self.deck_note(g, p) {
             Some(n) => super::notes::plan_mulligan(n, g, hand, back),
             None => back,

@@ -155,6 +155,86 @@ fn opp_set(g: &Game, p: u8) -> Vec<usize> {
     }
 }
 
+// ---------------------------------------------------------------- sweeper keep (opt-in, Rust only)
+
+/// A cheap sweeper: costs 4 or less and its text hits "each opposing" character (Malicious, Mean, and Scary;
+/// To Wither a Flower). Read from the text, no card names.
+fn cheap_sweeper(id: &str) -> bool {
+    crate::cards::by_id(id).is_some_and(|d| d.cost <= 4 && d.text.to_ascii_lowercase().contains("each opposing"))
+}
+
+/// A sweeper that only hits damaged characters (To Wither a Flower: "each opposing damaged character").
+fn needs_damage(id: &str) -> bool {
+    crate::cards::by_id(id).is_some_and(|d| d.text.to_ascii_lowercase().contains("damaged"))
+}
+
+/// A card that puts damage on opposing characters by itself (Malicious, Mean, and Scary; Don Karnage - Debonair
+/// Pirate; Three Arrows): its text deals damage or puts damage counters, and it is not itself a sweeper that needs
+/// damaged targets.
+fn deals_damage(id: &str) -> bool {
+    crate::cards::by_id(id).is_some_and(|d| {
+        let t = d.text.to_ascii_lowercase();
+        (t.contains("damage counter") || (t.contains("deal ") && t.contains(" damage")))
+            && !(d.cost <= 4 && t.contains("each opposing") && t.contains("damaged"))
+    })
+}
+
+/// Our deck holds the opening combo: a cheap sweeper that deals damage by itself (Malicious) and a cheap sweeper
+/// that hits damaged characters (To Wither a Flower). Read from card text over all of p's cards.
+pub fn deck_has_combo(g: &Game, p: u8) -> bool {
+    let ids: Vec<&str> = g.cards.iter().filter(|c| c.owner == p).map(|c| c.d.id).collect();
+    ids.iter().any(|id| cheap_sweeper(id) && !needs_damage(id) && deals_damage(id))
+        && ids.iter().any(|id| cheap_sweeper(id) && needs_damage(id))
+}
+
+/// The sweeper keep bonus (BotConfig.mull_sweep) for a candidate keep, in win-chance units: 0.1 x w when it keeps
+/// a cheap sweeper that works on its own (Malicious), or one that needs damaged targets (To Wither a Flower) together
+/// with a kept card that deals damage; another 0.1 x w for the opening combo, a cheap damage sweeper plus a cheap
+/// damaged-only sweeper (Malicious + Wither: 1 damage to everything, then 2 more to every damaged character);
+/// nothing when the opponent is shown as a slow deck. Circle of Life vs
+/// Amber/Steel and Princess, keep-7 MOOO games: hands holding Malicious won 29% vs 18% without (668 hands), yet the
+/// model sent it back ~100% of the time (results/control-human).
+pub fn sweep_bonus(g: &Game, p: u8, hand: &[Uid], kept: &[bool], w: f64) -> f64 {
+    if w == 0.0 {
+        return 0.0;
+    }
+    let ids: Vec<&str> = hand.iter().zip(kept).filter(|(_, &k)| k).map(|(&u, _)| g.c(u).d.id).collect();
+    let works = ids.iter().enumerate().any(|(i, id)| {
+        cheap_sweeper(id) && (!needs_damage(id) || ids.iter().enumerate().any(|(j, o)| j != i && deals_damage(o)))
+    });
+    if !works {
+        return 0.0;
+    }
+    let combo = ids.iter().any(|id| cheap_sweeper(id) && !needs_damage(id) && deals_damage(id))
+        && ids.iter().any(|id| cheap_sweeper(id) && needs_damage(id));
+    if let Some(c) = super::matchup::opp_colors(g, p) {
+        if super::matchup::profile(c).is_some_and(|pr| pr.fast < 0.5) {
+            return 0.0;
+        }
+    }
+    0.1 * w * if combo { 2.0 } else { 1.0 }
+}
+
+/// For decks the learned model doesn't know (no win-chance scale to add a bonus to, e.g. Emerald/Ruby): take each
+/// cheap sweeper the keep-rate mulligan sent back out of `back` when keeping it raises `sweep_bonus`, Malicious
+/// first so Wither then sees it as its damage source. Nothing changes vs slow decks or with w = 0.
+pub fn sweep_keep(g: &Game, p: u8, hand: &[Uid], back: Vec<Uid>, w: f64) -> Vec<Uid> {
+    if w == 0.0 {
+        return back;
+    }
+    let mut kept: Vec<bool> = hand.iter().map(|u| !back.contains(u)).collect();
+    let mut order: Vec<usize> = (0..hand.len()).filter(|&i| !kept[i] && cheap_sweeper(g.c(hand[i]).d.id)).collect();
+    order.sort_by_key(|&i| needs_damage(g.c(hand[i]).d.id));
+    for i in order {
+        let before = sweep_bonus(g, p, hand, &kept, w);
+        kept[i] = true;
+        if sweep_bonus(g, p, hand, &kept, w) <= before {
+            kept[i] = false;
+        }
+    }
+    hand.iter().zip(&kept).filter(|(_, &k)| !k).map(|(&u, _)| u).collect()
+}
+
 /// The cards to send back, or None when the model doesn't know this deck.
 pub fn choose(g: &Game, p: u8, hand: &[Uid], seed: u64) -> Option<Vec<Uid>> {
     choose_with(g, p, hand, seed, None)

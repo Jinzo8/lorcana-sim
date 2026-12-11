@@ -1,0 +1,43 @@
+50000 games in 9.41s on 4 thread(s) = 5314 games/s; bots random vs random, decks random
+avg 30.1 turns, first player won 50.2%, 3 with no winner (turn cap), 0 crashed
+
+per-card report: ../results/fastsim/cards-random-50k.csv
+
+ability coverage: 856 cards with a triggered or activated ability were in a deck; 819 changed the game at least once; 856 were played 50+ times, and 37 of those never changed the game:
+  10-58      Merlin - Completing His Research (character): played 1595, hooks ran 1004
+  14-14      Nick Wilde - Toy Drive Officer (character): played 1503, hooks ran 3922
+  11-66      Mystical Inkcaster -  (item): played 1502, hooks ran 10864
+  11-1       Thomas - Wide-Eyed Recruit (character): played 1235, hooks ran 4078
+  11-85      Copper - Hound Pup (character): played 1160, hooks ran 1178
+  10-92      Little John - Impermanent Outlaw (character): played 1144, hooks ran 1043
+  11-2       Lilo - Snow Artist (character): played 1139, hooks ran 3284
+  12-140     Fauna - Good-Natured Fairy (character): played 1133, hooks ran 3094
+  12-47      Will o' the Wisp - Forest Spirit (character): played 1132, hooks ran 764
+  12-44      Sleepy - Deep Sleeper (character): played 1131, hooks ran 862
+  9-36       Rafiki - Mystical Fighter (character): played 1084, hooks ran 534
+  11-25      Angel - Siren Singer (character): played 1040, hooks ran 2842
+  11-3       Pudge - Controls the Weather (character): played 997, hooks ran 2754
+  14-23      Mickey Mouse - Best in Town (character): played 995, hooks ran 3702
+  12-5       Pedro Madrigal - Family Patriarch (character): played 994, hooks ran 1006
+  9-138      Huey - Savvy Nephew (character): played 979, hooks ran 1056
+  10-217     Daisy Duck - Ghost Finder (character): played 973, hooks ran 2837
+  14-RPH-5   Nick Wilde - Providing Backup (character): played 948, hooks ran 2475
+  13-10      Lilo - Patient Weaver (character): played 931, hooks ran 2679
+  13-128     Sulley - Protective Monster (character): played 825, hooks ran 842
+  11-11      Chief Powhatan - Protective Leader (character): played 738, hooks ran 1908
+  12-53      Mirage - Super Recruiter (character): played 706, hooks ran 716
+  10-48      Nibs - Lost Boy (character): played 697, hooks ran 378
+  10-17      Ariel - Ethereal Voice (character): played 694, hooks ran 1800
+  12-40      Doc - Taking Notes (character): played 684, hooks ran 696
+  12-22      Dale - Ready for His Shot (character): played 676, hooks ran 1735
+  12-26      Mickey Mouse - Expedition Leader (character): played 651, hooks ran 1447
+  10-15      Taran - Pig Keeper (character): played 625, hooks ran 636
+  13-31      Lilo & Stitch - Fun-Loving Friends (character): played 615, hooks ran 1539
+  12-65      Don't Be Nervous -  (action): played 580, hooks ran 583
+  12-9       Dolores Madrigal - Hears Everything (character): played 564, hooks ran 573
+  10-158     Daisy Duck - Sapphire Champion (character): played 556, hooks ran 2073
+  14-146     Madam Mim - Nosy Neighbor (character): played 533, hooks ran 549
+  10-235     Judy Hopps - Lead Detective (character): played 468, hooks ran 1119
+  14-158     Baymax - Amped Up (character): played 388, hooks ran 392
+  9-24       Stitch - Carefree Surfer (character): played 377, hooks ran 380
+  14-15      Clawhauser - Safety Officer (character): played 229, hooks ran 581

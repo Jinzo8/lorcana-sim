@@ -1,0 +1,204 @@
+id,name,version,type,ability_kind,unparsed,deck_games,deck_win_rate,played,quested,challenged,activated,play_fired,play_changed,quest_fired,quest_changed,challenge_fired,challenge_changed,activated_fired,activated_changed,trigger_fired,trigger_changed,changed_total
+10-12,Bagheera,Cautious Explorer,Character,hooks,0,7142,0.5269,5423,6971,3230,0,5491,0,6756,0,3230,2,0,0,0,0,2
+10-137,Judy Hopps,On the Case,Character,hooks,0,7238,0.5140,5600,6049,3048,0,5718,177,5852,0,3047,6,0,0,0,0,183
+10-17,Ariel,Ethereal Voice,Character,hooks,0,7173,0.5208,4639,4816,2470,0,4731,0,4449,0,2470,5,0,0,0,0,5
+10-173,Goliath,Clan Leader,Character,hooks,0,7047,0.5138,3447,3114,1632,0,3492,0,2800,0,1632,7,0,0,0,0,7
+10-19,Mowgli,Man Cub,Character,hooks,0,6980,0.4865,6292,6779,3101,0,6392,2670,6612,0,3101,7,0,0,0,0,2677
+10-207,The Horseman Strikes!,,Action,hooks,0,7106,0.4706,5471,0,0,0,5471,5471,0,0,0,0,0,0,0,0,5471
+10-217,Daisy Duck,Ghost Finder,Character,hooks,0,7080,0.5124,6398,7936,3673,0,6482,0,7738,0,3673,8,0,0,0,0,8
+10-235,Judy Hopps,Lead Detective,Character,hooks,0,7165,0.5140,3892,3443,1919,0,3943,0,3099,0,1919,8,0,0,0,0,8
+10-5,Higgins,Undercover Officer,Character,hooks,0,6957,0.5054,7297,9347,3715,0,7424,0,9154,0,3715,7,0,0,0,0,7
+10-7,Eilonwy,Princess of Llyr,Character,hooks,0,7161,0.5058,7345,8744,3378,0,7490,0,8590,0,3378,8,0,0,0,0,8
+10-97,"Malicious, Mean, and Scary",,Action,hooks,0,7040,0.4774,6474,0,0,0,6531,5730,0,0,0,0,0,0,0,0,5730
+10-D23-14,Judy Hopps,Uncovering Clues,Character,hooks,0,7236,0.4967,5093,4872,2427,0,5178,5177,4696,4693,2427,6,0,0,0,0,9876
+10-DIS-6,Mickey Mouse,Amber Champion,Character,hooks,0,7120,0.5135,4807,5744,3129,0,4867,0,5537,0,3129,11,0,0,0,0,11
+11-1,Thomas,Wide-Eyed Recruit,Character,hooks,0,7075,0.4738,7294,10972,5485,0,7401,0,10738,0,5485,9,0,0,0,0,9
+11-10,Fangmeyer,Icy Officer,Character,hooks,0,7197,0.5356,9235,8494,4306,0,9406,2191,7661,0,4306,14,0,0,0,0,2205
+11-11,Chief Powhatan,Protective Leader,Character,hooks,0,7204,0.5260,4859,7265,0,0,4936,0,6993,0,0,0,0,0,0,0,0
+11-13,Grandmother Willow,Ancient Advisor,Character,hooks,0,7126,0.4924,10440,10819,5216,0,10595,10595,10510,0,5215,12,0,0,0,0,10607
+11-18,Pleakley,Arctic Naturalist,Character,hooks,0,7166,0.5165,5674,6872,3372,0,5752,1170,6661,0,3372,14,0,0,0,0,1184
+11-191,Angel,Experiment 624,Character,hooks,0,7180,0.4570,4712,5335,2664,6494,4779,0,5139,0,2664,8,6494,6494,0,0,6502
+11-195,Lilo,Bundled Up,Character,hooks,0,7259,0.5232,10434,12344,6881,0,10566,0,11554,0,6881,13,0,0,0,0,13
+11-2,Lilo,Snow Artist,Character,hooks,0,7158,0.4781,7375,8959,3813,0,7482,0,8794,0,3813,15,0,0,0,0,15
+11-20,Nani,Stage Manager,Character,hooks,0,7165,0.5315,5707,6412,3056,0,5802,5799,6219,0,3056,6,0,0,0,0,5805
+11-25,Angel,Siren Singer,Character,hooks,0,7122,0.4935,6377,7119,3201,0,6481,0,6972,0,3201,4,0,0,0,0,4
+11-29,Akood et Emuti,,Action,hooks,0,7090,0.4684,10990,0,0,0,11067,11067,0,0,0,0,0,0,0,0,11067
+11-3,Pudge,Controls the Weather,Character,hooks,0,7122,0.4869,6262,7461,3789,0,6354,0,7280,0,3789,10,0,0,0,0,10
+11-7,Stitch,Carefree Snowboarder,Character,hooks,0,7176,0.5290,4098,4398,2204,0,4167,0,3981,1415,2204,10,0,0,0,0,1425
+11-77,Chernabog,Unnatural Force,Character,hooks,0,7049,0.5636,8340,8144,3707,0,8462,5248,7365,0,3707,11,0,0,0,0,5259
+11-94,Strike a Good Match,,Action,hooks,0,7325,0.4694,8131,0,0,0,8174,8174,0,0,0,0,0,0,0,0,8174
+12-11,Hamm,Piggy Bank,Character,hooks,0,7113,0.5189,6593,5828,2976,5864,6707,0,5693,0,2976,6,5864,5864,0,0,5870
+12-140,Fauna,Good-Natured Fairy,Character,hooks,0,7229,0.4958,7529,8673,3423,0,7665,0,8493,0,3423,9,0,0,0,0,9
+12-22,Dale,Ready for His Shot,Character,hooks,0,7247,0.5295,4777,5180,2304,0,4856,0,4769,0,2304,4,0,0,0,0,4
+12-26,Mickey Mouse,Expedition Leader,Character,hooks,0,7293,0.5167,4815,4195,2161,0,4912,0,3846,0,2161,6,0,0,0,0,6
+12-79,Lenny,Toy Binoculars,Character,hooks,0,7082,0.4578,5427,5184,2941,0,5517,1731,5044,0,2941,2,0,0,0,0,1733
+12-82,Milo Thatch,Getting His Hands Dirty,Character,hooks,0,7137,0.5109,2763,2499,1298,0,2792,1873,2087,0,1298,3,0,0,0,0,1876
+13-101,To Wither a Flower,,Action,hooks,0,7132,0.4124,10061,0,0,0,10133,3165,0,0,0,0,0,0,0,0,3165
+13-15,Gaston,Superior Archer,Character,hooks,0,7149,0.5054,4175,4377,2232,0,4243,805,4191,0,2232,5,0,0,0,0,810
+13-16,Meilin Lee,Losing Control,Character,hooks,0,7145,0.4963,5713,6030,3138,0,5827,5824,5839,0,3138,9,0,0,0,0,5833
+13-18,Mike Wazowski,Heroic Climber,Character,hooks,0,7012,0.4445,10560,11887,7066,0,10678,10678,11589,11589,7066,14,0,0,0,0,22281
+13-180,Stitch,Protector of Frogs,Character,hooks,0,7066,0.5051,7292,10353,4566,0,7415,0,10127,0,4566,11,0,0,0,0,11
+13-31,Lilo & Stitch,Fun-Loving Friends,Character,hooks,0,7235,0.5372,4528,4700,2563,0,4597,0,4057,0,2563,6,0,0,0,0,6
+13-34,"Besties, Assemble!",,Action,hooks,0,7083,0.4610,7016,0,0,0,7016,7015,0,0,0,0,0,0,0,0,7015
+13-81,Tod,Clever Fox,Character,hooks,0,7143,0.5050,5662,5272,2711,0,5768,5767,5123,0,2711,5,0,0,0,0,5772
+13-85,Aladdin,Doing His Part,Character,hooks,0,7059,0.5135,6332,6798,3104,0,6417,651,6605,0,3104,11,0,0,0,0,662
+14-14,Nick Wilde,Toy Drive Officer,Character,hooks,0,7167,0.5171,9710,10099,5133,0,9890,0,9697,0,5133,17,0,0,0,0,17
+14-15,Clawhauser,Safety Officer,Character,hooks,0,7177,0.4859,1956,1881,919,0,2038,0,1806,0,919,3,0,0,0,0,3
+14-16,Elisa Maza,Hardworking Detective,Character,hooks,0,7057,0.5192,4781,5400,2638,0,4851,449,5191,0,2638,13,0,0,0,0,462
+14-182,Toulouse,Rough and Tumble,Character,hooks,0,7330,0.4576,6477,6734,3437,0,6557,6400,6581,0,3437,4,0,0,0,0,6404
+14-206,Judy Hopps,Always Vigilant,Character,hooks,0,7225,0.5161,5259,5280,2673,0,5342,212,5093,0,2673,5,0,0,0,0,217
+14-23,Mickey Mouse,Best in Town,Character,hooks,0,7140,0.6345,6870,18910,0,0,6960,0,17675,0,0,0,0,0,0,0,0
+14-88,Don Karnage,Debonair Pirate,Character,hooks,0,7121,0.5752,8375,8222,3343,0,8476,7754,7363,0,3343,14,0,0,0,0,7768
+14-89,Max Goof,Karaoke Star,Character,hooks,0,7155,0.4860,5560,5932,3062,0,5655,703,5732,0,3062,2,0,0,0,0,705
+14-9,Judy Hopps,Helpful Officer,Character,hooks,0,7108,0.4972,7545,8436,3469,0,7663,2658,8268,0,3469,8,0,0,0,0,2666
+14-PD1-13,Judy Hopps,Day Camp Instructor,Character,hooks,0,7176,0.5088,10768,10976,5122,0,10919,1434,10689,0,5122,7,0,0,0,0,1441
+14-RPH-5,Nick Wilde,Providing Backup,Character,hooks,0,7097,0.5139,6361,7073,3156,0,6474,0,6890,0,3156,10,0,0,0,0,10
+2-31,World's Greatest Criminal Mind,,Action,hooks,0,7106,0.4320,6552,0,0,0,6594,1878,0,0,0,0,0,0,0,0,1878
+4-25,Ursula,Vanessa,Character,hooks,0,7161,0.4960,6379,8069,4133,0,6472,0,7866,0,4133,11,0,0,0,0,11
+9-134,Medallion Weights,,Item,hooks,0,7016,0.4460,6333,0,0,7889,6333,0,0,0,0,0,7889,7889,0,0,7889
+9-21,Pluto,Friendly Pooch,Character,hooks,0,7121,0.4388,10756,8701,4399,8537,10903,0,8535,0,4399,7,8537,8537,0,0,8544
+9-26,Circle of Life,,Action,hooks,0,7194,0.4689,3158,0,0,0,3161,2230,0,0,0,0,0,0,0,0,2230
+9-73,Prince Phillip,Vanquisher of Foes,Character,hooks,0,7203,0.4990,1637,1321,756,0,1649,647,1030,0,756,3,0,0,0,0,650
+9-75,Max Goof,Rebellious Teen,Character,hooks,0,7263,0.4911,5517,5036,2581,0,5596,739,4901,0,2581,13,0,0,0,0,752
+9-77,Max Goof,Chart Topper,Character,hooks,0,7245,0.5161,3660,3478,1627,0,3719,0,3103,939,1627,6,0,0,0,0,945
+9-P3-8,Strength of a Raging Fire,,Action,hooks,0,7220,0.4278,6497,0,0,0,6549,5605,0,0,0,0,0,0,0,0,5605
+10-131,Time to Go!,,Action,hooks,0,7081,0.4248,5549,0,0,0,0,0,0,0,0,0,0,0,5549,4509,4509
+10-147,Scuttle,Birdbrained,Character,none,0,7100,0.5249,4059,4368,2245,0,0,0,0,0,0,0,0,0,0,0,0
+10-163,Might Solve a Mystery,,Action,hooks,0,7187,0.4544,5506,0,0,0,0,0,0,0,0,0,0,0,5555,5554,5554
+10-183,Lexington,Small in Stature,Character,static,0,7127,0.5231,5495,5670,2950,0,0,0,0,0,0,0,0,0,0,0,0
+10-190,Broadway,Sturdy and Strong,Character,static,0,7286,0.5335,4160,3509,1504,0,0,0,0,0,0,0,0,0,0,0,0
+10-28,Della's Moon Lullaby,,Action,hooks,0,6933,0.4877,7575,0,0,0,0,0,0,0,0,0,0,0,7621,7621,7621
+10-40,Demona,Betrayer of the Clan,Character,static,0,7244,0.5382,4765,5726,2606,0,0,0,0,0,0,0,0,0,0,0,0
+10-43,Iago,Stompin' Mad,Character,none,0,7086,0.4904,6396,6755,3104,0,0,0,0,0,0,0,0,0,0,0,0
+10-45,Elsa,Exploring the Unknown,Character,hooks,0,7205,0.4912,5558,5752,2997,0,0,0,0,0,0,0,0,0,5651,2863,2863
+10-55,Demona,Scourge of the Wyvern Clan,Character,hooks,0,6989,0.5072,3414,2890,1533,0,0,0,0,0,0,0,0,0,3472,3361,3361
+10-56,Hades,Looking for a Deal,Character,hooks,0,7231,0.5270,4237,4733,2044,0,0,0,0,0,0,0,0,0,4319,2687,2687
+10-60,Cheshire Cat,Inexplicable,Character,hooks,0,7068,0.5207,5443,6833,3300,0,0,0,0,0,0,0,0,0,8357,367,367
+10-62,Can't Hold It Back Anymore,,Action,hooks,0,7132,0.4160,9807,0,0,0,0,0,0,0,0,0,0,0,9891,7220,7220
+10-66,Junior Woodchuck Guidebook,,Item,hooks,0,7167,0.4999,6711,0,0,6041,0,0,0,0,0,0,6041,6041,6041,6040,12081
+10-74,Finnick,Tiny Terror,Character,hooks,0,7114,0.4788,7446,9418,3911,0,0,0,0,0,0,0,0,0,7565,1958,1958
+10-81,Flynn Rider,Spectral Scoundrel,Character,static,0,7094,0.5120,7325,8899,3591,0,0,0,0,0,0,0,0,0,0,0,0
+11-100,Retro Evolution Device,,Item,hooks,0,7164,0.3713,5324,0,0,8442,0,0,0,0,0,0,8442,8442,8442,8442,16884
+11-111,Liquidator,Iced Over,Character,static,0,7036,0.5328,6732,0,6137,0,0,0,0,0,0,0,0,0,0,0,0
+11-118,Beast,Snowfield Troublemaker,Character,hooks,0,7010,0.4953,6351,5475,3735,0,0,0,0,0,0,0,0,0,3338,62,62
+11-122,Olaf,Snowman of Action,Character,hooks,0,7155,0.4976,2514,2098,1132,0,0,0,0,0,0,0,0,0,2539,2478,2478
+11-123,Elsa,Ice Artisan,Character,hooks,0,7251,0.5059,3745,3547,1780,0,0,0,0,0,0,0,0,0,3953,1564,1564
+11-134,Scrooge's Counting House,Ebenezer's Office,Location,static,0,7098,0.5368,5800,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+11-145,Darkwing Duck,Drake Mallard,Character,none,0,6956,0.5132,6216,6500,2906,0,0,0,0,0,0,0,0,0,0,0,0
+11-158,Belle,Snowfield Strategist,Character,hooks,0,7120,0.5087,4651,4207,2328,0,0,0,0,0,0,0,0,0,9135,8395,8395
+11-159,Mickey Mouse,Bob Cratchit,Character,hooks,0,7203,0.5156,6462,7028,3212,0,0,0,0,0,0,0,0,0,11210,9458,9458
+11-174,Darkwing Duck,Crime Fighter,Character,none,0,7118,0.5208,7494,9553,3764,0,0,0,0,0,0,0,0,0,0,0,0
+11-176,Gantu,Hamsterviel's Accomplice,Character,hooks,0,7097,0.5081,7187,11222,4321,0,0,0,0,0,0,0,0,0,7284,6523,6523
+11-187,Angela,Night Warrior,Character,hooks,0,7120,0.4954,5461,5929,3070,0,0,0,0,0,0,0,0,0,5537,2223,2223
+11-197,The Terror That Flaps in the Night,,Action,hooks,0,7197,0.4680,6256,0,0,0,0,0,0,0,0,0,0,0,6256,5085,5085
+11-22,Pocahontas,Peacekeeper,Character,hooks,0,7284,0.5129,4377,4421,2360,0,0,0,0,0,0,0,0,0,4454,402,402
+11-24,Bambi,Ethereal Fawn,Character,hooks,0,7067,0.5496,4905,5825,2930,0,0,0,0,0,0,0,0,0,59042,6179,6179
+11-32,Ohana Means Family,,Action,hooks,0,7255,0.4504,5485,0,0,0,0,0,0,0,0,0,0,0,5485,1513,1513
+11-37,Tigger,Bouncing All the Way,Character,hooks,0,7093,0.5164,4756,4922,2420,0,0,0,0,0,0,0,0,0,4831,1505,1505
+11-38,Isis Vanderchill,Ice Queen of St. Canard,Character,hooks,0,7186,0.5292,9688,10958,5252,0,0,0,0,0,0,0,0,0,9841,5795,5795
+11-44,Taran,Magically Armed,Character,hooks,0,7175,0.5526,8894,9480,6129,0,0,0,0,0,0,0,0,0,9064,7834,7834
+11-60,Sven,Leaping Reindeer,Character,none,0,7227,0.5248,9822,10032,8617,0,0,0,0,0,0,0,0,0,0,0,0
+11-79,Stegmutt,Clumsy Dinosaur,Character,hooks,0,7096,0.4987,2186,2024,995,0,0,0,0,0,0,0,0,0,2210,6,6
+11-86,Vixey,Forest Friend,Character,static,0,7310,0.5000,5554,6605,4390,0,0,0,0,0,0,0,0,0,0,0,0
+11-87,Tod,All Alone,Character,none,0,7186,0.5068,7292,9585,3754,0,0,0,0,0,0,0,0,0,0,0,0
+11-89,White Rabbit,Late Again,Character,static,0,7164,0.4932,6498,8554,4840,0,0,0,0,0,0,0,0,0,0,0,0
+11-93,Donald Duck,Fred Honeywell,Character,hooks,0,7231,0.5139,4731,5400,2666,0,0,0,0,0,0,0,0,0,19206,618,618
+12-10,Rex,Protective Dinosaur,Character,hooks,0,6974,0.5152,6194,4938,2039,0,0,0,0,0,0,0,0,0,5083,3393,3393
+12-112,Wind-Up Frog,Sid's Toy,Character,static,0,7134,0.5056,6502,6093,2810,0,0,0,0,0,0,0,0,0,0,0,0
+12-113,Roller Bob,Sid's Toy,Character,hooks,0,7204,0.5244,5482,5855,3520,0,0,0,0,0,0,0,0,0,5565,2643,2643
+12-117,Jebidiah Farnsworth,Cookie,Character,none,0,7123,0.5401,6394,0,7682,0,0,0,0,0,0,0,0,0,0,0,0
+12-123,Hercules,Young Rescuer,Character,hooks,0,7142,0.4828,10756,10111,4868,0,0,0,0,0,0,0,0,0,10908,2494,2494
+12-124,Vincenzo Santorini,On the Run,Character,static,0,7202,0.5008,4833,4471,3091,0,0,0,0,0,0,0,0,0,0,0,0
+12-125,The Leviathan,Guardian of Atlantis,Character,hooks,0,7124,0.4711,2866,2287,1074,0,0,0,0,0,0,0,0,0,2895,111,111
+12-129,Inner Strength,,Action,hooks,0,7125,0.4831,7562,0,0,0,0,0,0,0,0,0,0,0,7562,7562,7562
+12-133,Dangerous Plan,,Action,hooks,0,7081,0.4896,7410,0,0,0,0,0,0,0,0,0,0,0,7410,7410,7410
+12-170,Casa Madrigal,Courtyard,Location,hooks,0,7149,0.5385,4318,0,0,0,0,0,0,0,0,0,0,0,3787,1081,1081
+12-194,Fergus,Outpost Builder,Character,hooks,0,7083,0.5153,3428,3739,1809,0,0,0,0,0,0,0,0,0,49996,266,266
+12-20,Jessie,Lively Cowgirl,Character,hooks,0,7065,0.5197,5598,6410,3042,0,0,0,0,0,0,0,0,0,42035,4951,4951
+12-203,Fat Cat's Club,Seedy Headquarters,Location,none,0,7313,0.5396,5255,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+12-49,Mrs. Incredible,Super Stretchy,Character,hooks,0,7224,0.5260,4119,5043,2801,0,0,0,0,0,0,0,0,0,14233,14233,14233
+12-60,Luisa Madrigal,Confident Climber,Character,hooks,0,7138,0.5102,4357,4026,2003,3247,0,0,0,0,0,0,3247,3247,3247,3244,6491
+12-62,Luisa Madrigal,Pushing Through,Character,none,0,7074,0.5033,7213,10437,4519,0,0,0,0,0,0,0,0,0,0,0,0
+12-80,Gaetan Moliere,Clever Burrower,Character,hooks,0,6886,0.4935,4552,6363,4199,0,0,0,0,0,0,0,0,0,6126,3065,3065
+12-86,Elinor,Renowned Diplomat,Character,hooks,0,7089,0.5623,9452,9478,4600,0,0,0,0,0,0,0,0,0,30554,7322,7322
+12-87,Lyle Tiberius Rourke,Adventurer for Hire,Character,hooks,0,7023,0.5029,6377,6759,3206,0,0,0,0,0,0,0,0,0,27100,5440,5440
+12-90,The Queen,Devious Disguise,Character,hooks,0,7144,0.5274,4780,4441,2215,0,0,0,0,0,0,0,0,0,4887,3996,3996
+12-91,Buzz Lightyear,Jungle Ranger,Character,hooks,0,7122,0.5044,7178,5321,2640,0,0,0,0,0,0,0,0,0,10571,4965,4965
+12-95,Strange Things,,Action,hooks,0,7042,0.4720,5530,0,0,0,0,0,0,0,0,0,0,0,5581,5581,5581
+13-102,Piercing Attack,,Action,hooks,0,7094,0.4617,6111,0,0,0,0,0,0,0,0,0,0,0,6111,4954,4954
+13-12,Pocahontas,Guiding the Tribe,Character,hooks,0,7064,0.5125,6264,7691,3638,0,0,0,0,0,0,0,0,0,6346,566,566
+13-13,Woody,Town Sheriff,Character,hooks,0,7026,0.4714,5336,4423,2722,0,0,0,0,0,0,0,0,0,5426,4766,4766
+13-135,Red Alert,,Action,hooks,0,7272,0.4343,4659,0,0,0,0,0,0,0,0,0,0,0,4659,4496,4496
+13-156,Hades,Meticulous Schemer,Character,none,0,7139,0.5191,3309,3148,1598,0,0,0,0,0,0,0,0,0,0,0,0
+13-168,We've Got a Lot to Do!,,Action,hooks,0,7267,0.4291,6393,0,0,0,0,0,0,0,0,0,0,0,6467,1839,1839
+13-176,Violet Parr,Super Resilient,Character,hooks,0,7314,0.5174,4334,4523,2325,0,0,0,0,0,0,0,0,0,8543,8543,8543
+13-183,Violet Parr,Force Field Practice,Character,none,0,7003,0.5403,6324,8439,3623,0,0,0,0,0,0,0,0,0,0,0,0
+13-39,Maleficent,Exultant Spellcaster,Character,none,0,7212,0.5164,7522,9680,3891,0,0,0,0,0,0,0,0,0,0,0,0
+13-59,Aladdin & Genie,Mischievous Pals,Character,hooks,0,7096,0.5078,4198,3293,1800,0,0,0,0,0,0,0,0,0,4266,128,128
+13-60,Peter Pan & Tinker Bell,Fast Friends,Character,static,0,7206,0.4928,3588,3148,2047,0,0,0,0,0,0,0,0,0,0,0,0
+13-87,Minnie Mouse,Curious Adventurer,Character,none,0,7166,0.5124,7415,9649,3843,0,0,0,0,0,0,0,0,0,0,0,0
+13-97,Mushu,Stealthy Dragon,Character,hooks,0,7016,0.4960,5440,5823,3680,0,0,0,0,0,0,0,0,0,5663,1285,1285
+13-99,Mickey Mouse & Minnie Mouse,Adventuring Duo,Character,static,0,7130,0.5313,2798,2114,1140,0,0,0,0,0,0,0,0,0,0,0,0
+14-106,Héctor Rivera,Worldwide Sensation,Character,hooks,0,7135,0.5096,3599,3118,1633,0,0,0,0,0,0,0,0,0,4080,3211,3211
+14-109,Pepita,Sweet Kitty,Character,none,0,7098,0.4996,7207,10318,4504,0,0,0,0,0,0,0,0,0,0,0,0
+14-115,Peg,Late-Night Vocalist,Character,none,0,7193,0.5109,6430,7940,3586,0,0,0,0,0,0,0,0,0,0,0,0
+14-119,Pepita,Imelda's Right Hand,Character,static,0,7019,0.5253,4415,4880,2417,0,0,0,0,0,0,0,0,0,0,0,0
+14-122,Tramp,Quick on His Feet,Character,hooks,0,7164,0.4898,6522,6495,3697,0,0,0,0,0,0,0,0,0,6607,4610,4610
+14-125,Wasabi,Called into Battle,Character,hooks,0,7081,0.5930,8521,9412,4278,0,0,0,0,0,0,0,0,0,58386,3797,3797
+14-127,Mulan,Martial Arts Master,Character,hooks,0,6998,0.4990,4573,4327,2241,0,0,0,0,0,0,0,0,0,8624,8624,8624
+14-130,If She Doesn't Scare You,,Action,hooks,0,7115,0.3876,5454,0,0,0,0,0,0,0,0,0,0,0,5491,4710,4710
+14-132,Rivera Family Photo,,Item,hooks,0,7144,0.4429,7216,0,0,27083,0,0,0,0,0,0,27083,27083,27083,19211,46294
+14-133,The Torn Corner,,Item,hooks,0,7229,0.4439,5549,0,0,18915,0,0,0,0,0,0,18915,18915,19101,5157,24072
+14-135,Land of the Dead,Marigold Bridge,Location,static,0,7237,0.5111,4548,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+14-148,Priscilla,Efficient Clerk,Character,hooks,0,7260,0.5156,5591,4767,2777,0,0,0,0,0,0,0,0,0,4461,4459,4459
+14-155,Minnie Mouse,Urban Visionary,Character,hooks,0,7001,0.5046,2269,1920,920,0,0,0,0,0,0,0,0,0,6280,851,851
+14-157,Cinderella,Unintentional Icon,Character,hooks,0,7015,0.5232,2957,2401,1222,0,0,0,0,0,0,0,0,0,7688,7687,7687
+14-163,Everything Else Is Obsolete,,Action,hooks,0,7105,0.4535,6407,0,0,0,0,0,0,0,0,0,0,0,6466,6464,6464
+14-171,Flash,Efficient Clerk,Character,static,0,7207,0.5918,10536,12533,5786,0,0,0,0,0,0,0,0,0,0,0,0
+14-178,Woolter & Jesse,Bellwether's Henchmen,Character,none,0,6987,0.5884,9657,10539,4379,0,0,0,0,0,0,0,0,0,0,0,0
+14-18,Lionheart,Incumbent Mayor,Character,hooks,0,7093,0.5277,3323,3295,1598,0,0,0,0,0,0,0,0,0,3369,2808,2808
+14-180,Wildcat,Unconventional Mechanic,Character,hooks,0,7306,0.5281,5672,6636,2970,0,0,0,0,0,0,0,0,0,5764,366,366
+14-187,Marie,Caught in the Act,Character,hooks,0,7154,0.4954,7464,8629,3405,0,0,0,0,0,0,0,0,0,8469,1227,1227
+14-19,Aurora,Delightful Musician,Character,hooks,0,7184,0.4943,5464,5927,2962,0,0,0,0,0,0,0,0,0,23923,2099,2099
+14-195,Shere Khan,Khan Industries CEO,Character,hooks,0,7058,0.4994,9411,8231,4183,0,0,0,0,0,0,0,0,0,22244,20502,20502
+14-21,Miguel Rivera,Street Musician,Character,static,0,7049,0.5006,7337,8829,3850,0,0,0,0,0,0,0,0,0,0,0,0
+14-29,Remember Me,,Action,hooks,0,7210,0.4716,4538,0,0,0,0,0,0,0,0,0,0,0,4544,4544,4544
+14-31,Ancestral Guitar,,Item,hooks,0,7178,0.4613,6418,0,0,22497,0,0,0,0,0,0,22497,22497,28915,26386,48883
+14-35,Owen Burnett,Xanatos's Assistant,Character,hooks,0,7260,0.4777,5725,5420,2743,0,0,0,0,0,0,0,0,0,5821,1847,1847
+14-38,Lexington,Fearless Flier,Character,static,0,7131,0.5165,6308,5669,3304,0,0,0,0,0,0,0,0,0,0,0,0
+14-40,Pepita,Watchful Alebrije,Character,none,0,7136,0.5230,6335,8195,3493,0,0,0,0,0,0,0,0,0,0,0,0
+14-47,Peter Pan's Shadow,Elusive Prankster,Character,hooks,0,7159,0.4728,10012,10963,6826,0,0,0,0,0,0,0,0,0,10164,2035,2035
+14-53,Goliath,Transformed Warrior,Character,hooks,0,7010,0.5342,4633,5732,2450,1985,0,0,0,0,0,0,1985,1985,1985,1966,3951
+14-55,Rapunzel,Outgoing Artist,Character,hooks,0,7197,0.4687,7459,8329,3539,0,0,0,0,0,0,0,0,0,8177,2128,2128
+14-56,Demona,Imperious Spellcaster,Character,hooks,0,7070,0.4620,5231,5696,3527,7971,0,0,0,0,0,0,7971,7971,7971,7971,15942
+14-59,Madam Mim,Resourceful Trickster,Character,hooks,0,7223,0.4925,2242,1732,893,0,0,0,0,0,0,0,0,0,2385,250,250
+14-60,Everyone Knows Juanita,,Action,hooks,0,7233,0.4811,9625,0,0,0,0,0,0,0,0,0,0,0,9630,9627,9627
+14-65,Creative Inspiration,,Action,hooks,0,7085,0.5039,2874,0,0,0,0,0,0,0,0,0,0,0,2874,2874,2874
+14-68,Merlin's Shop and Smithy,Magical Market,Location,hooks,0,7042,0.5031,6234,0,0,0,0,0,0,0,0,0,0,0,13875,10588,10588
+14-70,Don Karnage,Khan's Courier,Character,none,0,7171,0.5147,7374,9430,3749,0,0,0,0,0,0,0,0,0,0,0,0
+14-75,Belle,Reflective Writer,Character,hooks,0,7139,0.5211,6409,7868,3593,0,0,0,0,0,0,0,0,0,6497,6496,6496
+14-95,Above the Crowd,,Action,hooks,0,7071,0.4813,4334,0,0,0,0,0,0,0,0,0,0,0,4338,3485,3485
+14-96,Another Tale to Spin,,Action,hooks,0,7269,0.4781,8061,0,0,0,0,0,0,0,0,0,0,0,8131,8131,8131
+9-108,Maleficent,Monstrous Dragon,Character,hooks,0,7144,0.4798,1605,1200,565,0,0,0,0,0,0,0,0,0,1620,715,715
+9-109,Powerline,Taking the Stage,Character,none,0,7132,0.5122,6444,6665,3072,0,0,0,0,0,0,0,0,0,0,0,0
+9-11,Daisy Duck,Musketeer Spy,Character,hooks,0,7297,0.5019,4730,4877,2403,0,0,0,0,0,0,0,0,0,4811,4038,4038
+9-110,Powerline,World's Greatest Rock Star,Character,hooks,0,7078,0.5024,3567,2844,1503,0,0,0,0,0,0,0,0,0,1012,303,303
+9-111,Mickey Mouse,Brave Little Prince,Character,static,0,7155,0.4915,5595,5749,3677,0,0,0,0,0,0,0,0,0,0,0,0
+9-118,Sisu,Emboldened Warrior,Character,static,0,7245,0.5398,5420,6229,2987,0,0,0,0,0,0,0,0,0,0,0,0
+9-126,Mulan,Elite Archer,Character,hooks,0,7122,0.5110,3588,3409,1873,0,0,0,0,0,0,0,0,0,27522,1336,1336
+9-132,A Pirate's Life,,Action,hooks,0,7096,0.4776,4336,0,0,0,0,0,0,0,0,0,0,0,4337,4337,4337
+9-133,Be King Undisputed,,Action,hooks,0,7192,0.4992,10333,0,0,0,0,0,0,0,0,0,0,0,10417,9341,9341
+9-141,Alice,Accidentally Adrift,Character,hooks,0,7203,0.4997,4725,4257,2336,0,0,0,0,0,0,0,0,0,8723,3776,3776
+9-178,Jasmine,Fearless Princess,Character,hooks,0,7172,0.4975,3984,4650,2858,5883,0,0,0,0,0,0,5883,5883,5883,5883,11766
+9-180,Benja,Guardian of the Dragon Gem,Character,hooks,0,7202,0.5192,5424,5655,2861,0,0,0,0,0,0,0,0,0,5519,363,363
+9-181,Jafar,Royal Vizier,Character,static,0,7103,0.5089,6447,6771,3474,0,0,0,0,0,0,0,0,0,0,0,0
+9-28,Lost in the Woods,,Action,hooks,0,7223,0.4490,5463,0,0,0,0,0,0,0,0,0,0,0,5508,5050,5050
+9-36,Rafiki,Mystical Fighter,Character,hooks,0,7030,0.4956,7264,9300,3825,0,0,0,0,0,0,0,0,0,3424,0,0
+9-45,Dumbo,Ninth Wonder of the Universe,Character,hooks,0,7218,0.5152,4917,3889,2957,5267,0,0,0,0,0,0,5267,5267,5267,5267,10534
+9-46,Dumbo,The Flying Elephant,Character,hooks,0,7166,0.4848,5542,5922,3882,0,0,0,0,0,0,0,0,0,5659,5659,5659
+9-6,Aurora,Holding Court,Character,hooks,0,7020,0.4798,7105,8964,3791,0,0,0,0,0,0,0,0,0,8805,8805,8805
+9-78,Bobby Zimuruski,Spray Cheese Kid,Character,hooks,0,7074,0.4764,7281,8965,3793,0,0,0,0,0,0,0,0,0,7385,3756,3756
+9-84,Pegasus,Gift for Hercules,Character,none,0,7118,0.4768,7294,9749,5039,0,0,0,0,0,0,0,0,0,0,0,0
+9-90,Ursula,Deceiver,Character,hooks,0,7078,0.4955,6254,7699,3967,0,0,0,0,0,0,0,0,0,6345,1762,1762
+9-95,Sudden Chill,,Action,hooks,0,7197,0.4744,7423,0,0,0,0,0,0,0,0,0,0,0,7473,6507,6507
+9-96,Improvise,,Action,hooks,0,7153,0.4840,7498,0,0,0,0,0,0,0,0,0,0,0,7498,7498,7498

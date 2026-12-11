@@ -34,6 +34,32 @@ a missing or out-of-date build falls back to Python with a warning.
 **The Python engine is frozen as the reference.** A rules or card change must land in both engines, and the
 parity checks in [rust/README.md](rust/README.md) must pass, before it is merged.
 
+### Fast games without search: `fastsim`
+
+`rust/target/release/fastsim` plays bulk games with no search, on all cores, for quick card-ability checks and for
+bot or training runs where search is too slow. Speeds on 4 threads: random bots ~5,000 games/s with the ability
+counters (~15,000 without), `mooo-turnplan` ~180 games/s, `mooo` ~18 games/s (search bots: ~0.5).
+
+```
+fastsim --games 50000 --cards cards.csv                       # random bots, random decks: ability coverage of every card
+fastsim --include 9-24,12-65 --games 5000 --cards cards.csv    # put 4 of each into every random deck to test them
+fastsim --bots mooo-turnplan,mooo --decks proven --games 2000 --out games.jsonl   # bot vs bot, win rates by bot/seat/deck
+fastsim --decks random:s14 --games 50000 --cards cards.csv    # ability coverage of the cards in the set 14 decks
+fastsim --bots mooo-turnplan --decks s14 --games 20000 --log data/fastsim-s14   # training positions, set 14 decks
+```
+
+`--decks s14` is every named deck with a set 14 card (`cards::deck_pool("s14")`, also taken by `valuedata selfplay
+--decks s14`). `--log DIR` writes every non-ink decision with 2+ legal moves as a training position in the
+`learn::data` shard format that `policy_train` reads (what the mover saw, the move the bot picked, and flag `F_WON`
+when the mover went on to win); `mooo-turnplan` logs ~60 positions a game at ~200 games/s. For value-model rows
+use `valuedata selfplay --bots mooo-turnplan --decks s14`.
+
+It prints speed, win rates by bot, seat and deck, game length, crashes with their seeds (each game is caught), and
+the cards whose triggered or activated abilities never changed the game in `--min-plays` plays. `--cards` writes
+per-card counts (games in a deck and that deck's win rate, plays, quests, challenges, how often each ability hook
+fired and changed the state). The counters live in `rust/src/stats.rs`, are off unless fastsim turns them on, and
+leave games unchanged (parity checks pass). First run and the card bugs it found: `results/fastsim/FINDINGS.md`.
+
 PyPy also works (`pypy3 batch.py ...`) and gives identical games, but it was not faster in testing
 (`results/pypy-benchmark/`), so plain Python is the recommended way to run.
 
