@@ -101,7 +101,16 @@ Without search (the planner on, as the plain bots play), 4,000 games vs `mooo` (
 | 75% v6 | 49.1% |
 | 100% v6 (a straight switch) | 48.6% |
 
-With the search, 384 games vs `mooo+search` (ladder #1), seed 6001, ± 5.0: **50% v6 51.0%**, 100% v6 49.5%.
+With the search, vs `mooo+search` on d1 alone (ladder #1):
+
+| Run | Games | 50% v6 | 100% v6 |
+| --- | --- | --- | --- |
+| seed 6001 (before rebasing onto main at 0e10f7c) | 384 | 51.0% ± 5.0 | 49.5% ± 5.0 |
+| seed 7001, on main | 256 | 46.1% ± 6.1 | |
+| seed 8001, on main | 512 | 51.0% ± 4.3 | |
+| **all three** | **1,152** | **49.9% ± 2.9** | |
+
+Without search on main (seed 4001 again, 4,000 games): 49.8% ± 1.5.
 
 A straight switch to v6 costs about a point and a half without search; the half-and-half blend costs nothing
 measurable either way. So since 2026-12-11:
@@ -110,8 +119,8 @@ measurable either way. So since 2026-12-11:
   50/50 blend. `+cfg:human_mix=0` is the old d1-only bot; `-d1`, `-v5`, `-v6`, `-v4` names are unblended;
 - HUMAN and MIMIC read v6 itself (`human-v5` is the old one).
 
-Check that the default is the tested bot: `mooo` vs `mooo+cfg:human_mix=0` on seed 4001 gives the same 1998-2002 as
-`mooo+cfg:human_mix=0.5` vs the old `mooo`. Game lines and summaries: `blend/`. Not done: a new distillation round
+Check that the default is the tested bot: before the rebase, `mooo` vs `mooo+cfg:human_mix=0` on seed 4001 gave the
+same 1998-2002 as `mooo+cfg:human_mix=0.5` vs the old `mooo`. Game lines and summaries: `blend/`. Not done: a new distillation round
 with v6 as the starting model (100 minutes of search games), which would bake the blend into one model.
 
 ## Redo it

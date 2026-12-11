@@ -1,0 +1,1 @@
+  vs mooo+cfg:human_mix=0: 1992-2008-0  win 49.8% +- 1.5  (0.30 s/game, 27 searched moves/game, 11 ms/search, overruled 15%)

@@ -1,0 +1,1 @@
+  vs mooo+search+cfg:human_mix=0: 261-251-0  win 51.0% +- 4.3  (9.52 s/game, 27 searched moves/game, 357 ms/search, overruled 11%)
