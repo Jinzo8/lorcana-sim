@@ -55,9 +55,11 @@ pub fn zach_search() -> SearchConfig {
 /// principles), each with one tool of its own taken from the top of the ladder (results/ladder/LADDER.md):
 /// - ZACH, the punisher: no quest penalty (expose=0); instead every leaf counts the free kills waiting on the board
 ///   (leaf_expose=0.1, bot/expose.rs), ours and theirs (ladder entry search-leafx, 1706).
-/// - CODY: for now the roster search with no tool of his own (tool under test). Tried and dropped: the hand
-///   guesser (guess=model, 9-19 vs mooo+search, ladder cody-4), the turn planner under the search (-7.1 +- 2.3,
-///   cody-3), duels.ink keep rates with the "steady" mulligan lean (-19 +- 19, cody-5).
+/// - CODY, the fundamentalist: the six fundamentals' position score (bot/fundamentals.rs) added to every leaf at
+///   0.05 per lore (+1.2 +- 7.5 vs mooo+search, ladder cody-fund; the same search as STARSCREEN, whose instincts are
+///   also MOOO's). Tried and dropped: the hand guesser (guess=model, 9-19 vs mooo+search, cody-4), the turn planner
+///   under the search (-7.1 +- 2.3, cody-3), duels.ink keep rates with the "steady" mulligan lean (-19 +- 19,
+///   cody-5), always searching a quest plus a leaf tie-break (-3.6 +- 3.3, cody-tie).
 /// - MATT, the strategist: plan-level search (bot/plan.rs) picks a goal each turn from race / stabilize / develop
 ///   (league entry MOOO-PLAN, top of the deck-rotation fit), plus the lore race layer (bot/race.rs): the deep lethal
 ///   finder, and leaves scored as won or lost when a player can quest to 20 with the board alone. The race layer
@@ -179,7 +181,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "matt-v2" => ("matt", true, Some(one_turn_search())),
         // the 2026-12-11 rebrand (see zach_punisher_search): MOOO's instincts under the roster search, one tool each
         "zach" => ("mooo", true, Some(zach_punisher_search())),
-        "cody" => ("mooo", true, Some(default_search())),
+        "cody" => ("mooo", true, Some(starscreen_search())),
         "matt" => ("mooo", true, Some(matt_strategist_search())),
         "zach-v1" => ("mooo", true, Some(zach_search())),
         "mooo" => (lower.as_str(), true, None),
