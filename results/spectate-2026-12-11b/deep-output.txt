@@ -1,0 +1,246 @@
+human sung plays 102
+games 52 with result 49 from start 11 complete 11
+avg elo [1840, 2036, 2080, 2126, 2201, 2250, 2389]
+turns 516 errors 4 full plans 292
+sim {'ok': 1776, 'skipped': 512, 'diverged': 368, 'illegal': 19}
+
+## decks
+Circle of Life     seats  26  15-10
+Leviathan          seats  17  9-8
+Demona/Shop        seats  16  6-7
+other              seats  13  4-7
+Detectives         seats  12  5-7
+Princess aggro     seats  10  5-5
+Ruby aggro         seats   8  4-4
+Aladdin & Genie    seats   2  1-1
+matchups (3+ games):
+  Demona/Shop 2-4 Leviathan
+  Circle of Life 4-1 Detectives
+  Circle of Life 2-1 Princess aggro
+  Circle of Life 2-1 Ruby aggro
+  Circle of Life 2-1 Leviathan
+first player wins 23 of 49
+higher rated wins 27 of 46
+
+## human/bot totals on full-plan turns
+
+### all: 292 turns, identical 56 (19%)
+  play 455/418  sing 38/21  shift 0/7  ink 174/205  quest 299/357  challenge 108/116  chal_char 99/108  chal_loc 9/8  ability 42/23  move 4/0  gang 7/10  gang3 0/0  pass 9/11
+
+### player turns 1-3: 55 turns, identical 17 (31%)
+  play 62/51  sing 4/2  shift 0/3  ink 49/50  quest 38/45  challenge 14/13  chal_char 14/13  chal_loc 0/0  ability 4/2  move 0/0  gang 0/0  gang3 0/0  pass 3/8
+
+### 4-6: 108 turns, identical 14 (13%)
+  play 170/153  sing 20/8  shift 0/2  ink 70/85  quest 135/157  challenge 44/53  chal_char 42/53  chal_loc 2/0  ability 14/9  move 0/0  gang 5/4  gang3 0/0  pass 2/2
+
+### 7-9: 87 turns, identical 13 (15%)
+  play 148/136  sing 13/10  shift 0/2  ink 41/51  quest 90/106  challenge 38/31  chal_char 35/30  chal_loc 3/1  ability 12/9  move 2/0  gang 1/1  gang3 0/0  pass 3/1
+
+### 10+: 42 turns, identical 12 (29%)
+  play 75/78  sing 1/1  shift 0/0  ink 14/19  quest 36/49  challenge 12/19  chal_char 8/12  chal_loc 4/7  ability 12/3  move 2/0  gang 1/5  gang3 0/0  pass 1/0
+
+## by deck (mover)
+
+### Circle of Life: 77 turns, identical 20 (26%)
+  play 111/95  sing 27/15  shift 0/2  ink 45/53  quest 93/121  challenge 12/20  chal_char 12/19  chal_loc 0/1  ability 0/0  move 0/0  gang 1/2  gang3 0/0  pass 7/4
+
+### Leviathan: 31 turns, identical 3 (10%)
+  play 56/44  sing 3/2  shift 0/0  ink 21/29  quest 14/14  challenge 14/11  chal_char 10/10  chal_loc 4/1  ability 22/6  move 0/0  gang 1/0  gang3 0/0  pass 1/4
+
+### Demona/Shop: 77 turns, identical 10 (13%)
+  play 129/129  sing 3/3  shift 0/2  ink 47/56  quest 72/93  challenge 42/28  chal_char 39/23  chal_loc 3/5  ability 12/9  move 3/0  gang 2/2  gang3 0/0  pass 0/0
+
+### other: 16 turns, identical 2 (12%)
+  play 25/17  sing 2/0  shift 0/0  ink 11/12  quest 5/9  challenge 4/6  chal_char 2/5  chal_loc 2/1  ability 1/0  move 1/0  gang 0/1  gang3 0/0  pass 0/3
+
+### Detectives: 33 turns, identical 6 (18%)
+  play 52/56  sing 0/0  shift 0/2  ink 21/19  quest 19/27  challenge 21/21  chal_char 21/21  chal_loc 0/0  ability 3/1  move 0/0  gang 2/1  gang3 0/0  pass 1/0
+
+### Princess aggro: 22 turns, identical 6 (27%)
+  play 36/34  sing 0/0  shift 0/1  ink 9/14  quest 45/46  challenge 9/18  chal_char 9/18  chal_loc 0/0  ability 0/1  move 0/0  gang 1/2  gang3 0/0  pass 0/0
+
+### Ruby aggro: 30 turns, identical 7 (23%)
+  play 37/37  sing 1/0  shift 0/0  ink 15/19  quest 46/41  challenge 5/11  chal_char 5/11  chal_loc 0/0  ability 3/6  move 0/0  gang 0/2  gang3 0/0  pass 0/0
+
+## winners vs losers (mover)
+
+### winner: 124 turns, identical 25 (20%)
+  play 218/180  sing 31/14  shift 0/3  ink 72/90  quest 179/203  challenge 34/40  chal_char 29/36  chal_loc 5/4  ability 25/11  move 0/0  gang 1/2  gang3 0/0  pass 1/6
+
+### loser: 139 turns, identical 29 (21%)
+  play 192/190  sing 5/6  shift 0/2  ink 85/94  quest 109/128  challenge 54/63  chal_char 53/62  chal_loc 1/1  ability 13/10  move 3/0  gang 4/7  gang3 0/0  pass 8/5
+
+## by rating of mover
+
+### 2200+: 118 turns, identical 24 (20%)
+  play 178/164  sing 15/10  shift 0/0  ink 74/88  quest 123/145  challenge 37/30  chal_char 35/29  chal_loc 2/1  ability 18/11  move 1/0  gang 1/1  gang3 0/0  pass 4/7
+
+### <2200: 174 turns, identical 32 (18%)
+  play 277/254  sing 23/11  shift 0/7  ink 100/117  quest 176/212  challenge 71/86  chal_char 64/79  chal_loc 7/7  ability 24/12  move 3/0  gang 6/9  gang3 0/0  pass 5/4
+
+## ink
+both inked 156 same card 86 human only 17 bot only 49
+ human inked instead: Prince Phillip - Vanquisher of Foes x3, Max Goof - Rebellious Teen x3, 14-206 x3, Malicious, Mean, and Scary x3, Circle of Life x3, Max Goof - Karaoke Star x2, Hades - Looking for a Deal x2, 2-201 x2
+ bot inked instead: 4-25 x5, Max Goof - Karaoke Star x5, Improvise x3, Lenny - Toy Binoculars x3, Higgins - Undercover Officer x3, Rafiki - Mystical Fighter x3, Wildcat - Unconventional Mechanic x3, Belle - Snowfield Strategist x3
+
+## card usage differences (human - bot), full turns
+play | humans more: Strike A Good Match 9/0, Max Goof - Karaoke Star 11/5, Tod - Clever Fox 6/0, Akood et Emuti 5/0, Lenny - Toy Binoculars 7/2, Malicious, Mean, and Scary 19/15, 2-201 6/3
+play | bot more: Grandmother Willow - Ancient Advisor 19/25, Merlin's Shop and Smithy - Magical Market 4/7, Roller Bob - Sid's Toy 2/5, Olaf - Snowman of Action 16/19, Max Goof - Rebellious Teen 3/6, Woolter & Jesse - Bellwether's Henchmen 5/8, Max Goof - Chart Topper 6/9
+quest | humans more: Wildcat - Unconventional Mechanic 10/7, Aurora - Holding Court 3/1, Bobby Zimuruski - Spray Cheese Kid 3/1, Tod - All Alone 8/6, Elinor - Renowned Diplomat 3/1, Lilo - Bundled Up 3/2, Pluto - Friendly Pooch 2/1
+quest | bot more: Chernabog - Unnatural Force 8/14, Pepita - Watchful Alebrije 7/13, 14-RPH-5 0/4, Milo Thatch - Getting His Hands Dirty 9/13, Peter Pan's Shadow - Elusive Prankster 14/17, Angel - Siren Singer 9/12, Mickey Mouse - Expedition Leader 0/3
+challenge | humans more: Isis Vanderchill - Ice Queen of St. Canard 5/2, Black Heron - Real Bad Egg 2/0, Rafiki - Mystical Fighter 6/4, Angela - Night Warrior 4/2, Pepita - Watchful Alebrije 7/5, Hades - Looking for a Deal 1/0, Max Goof - Karaoke Star 1/0
+challenge | bot more: Elinor - Renowned Diplomat 1/7, David - Protective Snowboarder 1/3, 4-25 0/2, Wildcat - Unconventional Mechanic 1/3, Ursula - Deceiver 0/2, Angel - Siren Singer 2/4, Ariel - Ethereal Voice 0/1
+ability | humans more: The Torn Corner 8/0, Retro Evolution Device 12/4, Hamm - Piggy Bank 4/1, Junior Woodchuck Guidebook 2/0, Peter Pan's Shadow - Elusive Prankster 1/0, Dumbo - Ninth Wonder of the Universe 1/0, Rivera Family Photo 3/2
+ability | bot more: Angel - Experiment 624 5/7, Luisa Madrigal - Confident Climber 0/2, Rapunzel - Escaping the Tower 0/1
+move | humans more: Peter Pan's Shadow - Elusive Prankster 1/0, Shere Khan - Khan Industries CEO 1/0, Cursed Merfolk - Ursula's Handiwork 1/0, Black Heron - Real Bad Egg 1/0
+move | bot more: 
+
+## challenge targets
+humans more: Hamm - Piggy Bank 3/1, Mowgli - Man Cub 2/0, The Leviathan - Guardian of Atlantis 3/1, Woolter & Jesse - Bellwether's Henchmen 2/0, Mickey Mouse - Expedition Leader 2/1, Max Goof - Karaoke Star 4/3, Ariel - Ethereal Voice 1/0, Gaston - Superior Archer 1/0, Cinderella - Dream Come True 1/0, 14-RPH-5 1/0
+bot more: Grandmother Willow - Ancient Advisor 7/11, Mulan - Martial Arts Master 0/3, Milo Thatch - Getting His Hands Dirty 1/4, Lilo - Bundled Up 0/2, Nick Wilde - Toy Drive Officer 1/3, Ursula - Whisper of Vanessa 0/2, Lilo - Snow Artist 1/3, Pepita - Watchful Alebrije 2/4, David - Protective Snowboarder 0/1, Thomas - Wide-Eyed Recruit 0/1
+
+## search score of the human choice
+turns scored 485
+all     n=485 mean gap 0.021  gap>=0.10: 37 (8%)  gap>=0.25: 5  mean best 0.46
+winner  n=224 mean gap 0.020  gap>=0.10: 18 (8%)  gap>=0.25: 4  mean best 0.57
+loser   n=221 mean gap 0.018  gap>=0.10: 13 (6%)  gap>=0.25: 0  mean best 0.34
+
+## calibration of the search win chance (best score at turn start, mover)
+  0-20%: n=154 mover won 32%
+  20-40%: n=63 mover won 46%
+  40-60%: n=50 mover won 52%
+  60-80%: n=66 mover won 62%
+  80-100%: n=112 mover won 71%
+
+## biggest disagreements where the human went on to win
+- 01a2656c turn 13 seat 1 (Circle of Life vs Detectives) gap 0.39 (best 0.71, human 0.33)
+    human: play Strike A Good Match; sing Circle of Life > 01a2656c-16f0-7817-8e73-03716734aad3 > 01a2656c-16f0-7817-8e73-0399b2d6a284; challenge Meilin Lee - Losing Control > Nick Wilde - Toy Drive Officer
+    bot:   ink Strike A Good Match; play Max Goof - Chart Topper; challenge Tod - Clever Fox > Nick Wilde - Toy Drive Officer; sing Circle of Life > Chernabog - Unnatural Force > Meilin Lee - Losing Control; end 
+- 01a265a8 turn 10 seat 1 (Ruby aggro vs Leviathan) gap 0.35 (best 0.62, human 0.27)
+    human: ink Mushu - Stealthy Dragon; play Vixey - Forest Friend
+    bot:   ink Pegasus - Gift for Hercules; play Tod - All Alone; play Flash - Efficient Clerk; play Vixey - Forest Friend; end 
+- 01a26587 turn 23 seat 0 (Leviathan vs Demona/Shop) gap 0.31 (best 0.56, human 0.25)
+    human: ability The Torn Corner; ability Rivera Family Photo; play The Leviathan - Guardian of Atlantis; ink Improvise; ability The Torn Corner
+    bot:   play Lyle Tiberius Rourke - Adventurer for Hire
+- 01a265bf turn 6 seat 1 (Circle of Life vs other) gap 0.25 (best 0.72, human 0.47)
+    human: ink Max Goof - Karaoke Star; play Max Goof - Chart Topper; sing Malicious, Mean, and Scary > 01a265bf-a4f4-736b-9811-b4fc2050d430; sing To Wither a Flower > 01a265bf-a4f4-736b-9811-b4f47afe7773
+    bot:   ink Max Goof - Karaoke Star; shift Max Goof - Chart Topper > Max Goof - Rebellious Teen; sing Malicious, Mean, and Scary > Angel - Siren Singer; quest Max Goof - Chart Topper; end 
+- 01a265c0 turn 16 seat 1 (Demona/Shop vs Demona/Shop) gap 0.20 (best 0.74, human 0.54)
+    human: ink Rafiki - Mystical Fighter; play Demona - Scourge of the Wyvern Clan; play Cheshire Cat - Inexplicable; challenge Hades - Looking for a Deal > Angel - Experiment 624; challenge Demona - Scourge of the Wyvern Clan > Shere Khan - Khan Industries CEO
+    bot:   ink Cheshire Cat - Inexplicable; play Grandmother Willow - Ancient Advisor; play Demona - Scourge of the Wyvern Clan
+- 01a26587 turn 9 seat 0 (Leviathan vs Demona/Shop) gap 0.18 (best 0.37, human 0.19)
+    human: ability Rivera Family Photo; ink Malicious, Mean, and Scary; play Roller Bob - Sid's Toy; play Improvise; challenge Roller Bob - Sid's Toy > Pepita - Watchful Alebrije
+    bot:   play Improvise
+- 01a26581 turn 9 seat 0 (Detectives vs Ruby aggro) gap 0.16 (best 0.88, human 0.72)
+    human: play Judy Hopps - Uncovering Clues
+    bot:   ink Judy Hopps - Uncovering Clues; play Judy Hopps - Uncovering Clues
+- 01a2656d turn 6 seat 1 (Princess aggro vs Princess aggro) gap 0.15 (best 0.23, human 0.08)
+    human: play Pocahontas - Guiding the Tribe; ink Lilo & Stitch - Fun-Loving Friends; play Pocahontas - Peacekeeper; quest Lilo - Snow Artist; quest Pudge - Controls the Weather; quest Grandmother Willow - Ancient Advisor; quest Lilo - Bundled Up
+    bot:   ink Pocahontas - Guiding the Tribe; shift Lilo & Stitch - Fun-Loving Friends > Lilo - Snow Artist; quest Lilo & Stitch - Fun-Loving Friends; challenge Pudge - Controls the Weather > David - Protective Snowboarder; end 
+- 01a26567 turn 12 seat 1 (Leviathan vs Demona/Shop) gap 0.14 (best 0.63, human 0.49)
+    human: ability The Torn Corner; sing Another Tale to Spin > 01a26567-1fd2-7b22-9f16-0715249dc17a; play Retro Evolution Device; play Olaf - Snowman of Action; ability Retro Evolution Device; play Olaf - Snowman of Action
+    bot:   ink Another Tale to Spin; play Retro Evolution Device; gen_ability The Torn Corner > advisor-ink
+- 01a2659f turn 15 seat 0 (Demona/Shop vs Leviathan) gap 0.14 (best 0.57, human 0.43)
+    human: play Wildcat - Unconventional Mechanic; ink Tinker Bell - Giant Fairy; play Dumbo - Ninth Wonder of the Universe
+    bot:   play Merlin's Shop and Smithy - Magical Market; ink Wildcat - Unconventional Mechanic; play Hades - Looking for a Deal; quest Pepita - Watchful Alebrije; end 
+- 01a265aa turn 9 seat 0 (other vs other) gap 0.14 (best 0.53, human 0.39)
+    human: play Meilin Lee - Losing Control; sing Malicious, Mean, and Scary > 01a265aa-e691-736c-8813-5b24fd6e5ff3; sing To Wither a Flower > 01a265aa-e691-736c-8813-5b19784c76b5; quest 4-25
+    bot:   ink Meilin Lee - Losing Control; end 
+- 01a265a0 turn 8 seat 1 (Detectives vs Princess aggro) gap 0.13 (best 0.54, human 0.41)
+    human: quest Judy Hopps - Uncovering Clues; play Grandmother Willow - Ancient Advisor; ability Hamm - Piggy Bank; play Nick Wilde - Toy Drive Officer; play Higgins - Undercover Officer
+    bot:   quest Judy Hopps - Uncovering Clues
+- 01a26586 turn 25 seat 0 (Demona/Shop vs Circle of Life) gap 0.12 (best 0.87, human 0.75)
+    human: ink Tinker Bell - Giant Fairy; play Demona - Scourge of the Wyvern Clan; ability Dumbo - Ninth Wonder of the Universe; play Demona - Imperious Spellcaster; ability Demona - Imperious Spellcaster; challenge Demona - Scourge of the Wyvern Clan > Don Karnage - Debonair Pirate; challenge Peter Pan's Shadow - Elusive Prankster > Don Karnage - Debonair Pirate; ability Dumbo - Ninth Wonder of the Universe; quest Shere Khan - Khan Industries CEO
+    bot:   ink Tinker Bell - Curious Fairy; gen_ability Dumbo - Ninth Wonder of the Universe > Tinker Bell - Giant Fairy
+- 01a26587 turn 13 seat 0 (Leviathan vs Demona/Shop) gap 0.11 (best 0.56, human 0.44)
+    human: play Inner Strength; ability The Torn Corner; play Max Goof - Karaoke Star; play Inner Strength; ink Prince Phillip - Vanquisher of Foes
+    bot:   ink Inner Strength; play Retro Evolution Device; gen_ability The Torn Corner > Inner Strength
+
+## biggest disagreements where the human lost
+- 01a2656d turn 7 seat 0 (Princess aggro vs Princess aggro) gap 0.22 (best 0.59, human 0.36)
+    human: ink Pocahontas - Peacekeeper; play Dale - Ready for His Shot; challenge David - Protective Snowboarder > Mike Wazowski - Heroic Climber; quest Ursula - Deceiver
+    bot:   ink Pocahontas - Peacekeeper; gen_ability Rapunzel - Escaping the Tower > Pocahontas - Peacekeeper; play Dale - Ready for His Shot; challenge David - Protective Snowboarder > Mike Wazowski - Heroic Climber; quest Rapunzel - Escaping the Tower; quest Grandmother Willow - Ancient Advisor; quest Ursula - Deceiver; end 
+- 01a2656f turn 6 seat 1 (Demona/Shop vs Ruby aggro) gap 0.19 (best 0.57, human 0.38)
+    human: ink Pepita - Watchful Alebrije; play Cheshire Cat - Inexplicable; quest Lexington - Fearless Flier
+    bot:   ink Pepita - Watchful Alebrije; play Cheshire Cat - Inexplicable; quest Lexington - Fearless Flier; quest Brooklyn - Full Throttle; quest Angela - Night Warrior; end 
+- 01a26586 turn 12 seat 1 (Circle of Life vs Demona/Shop) gap 0.18 (best 0.29, human 0.10)
+    human: play Meilin Lee - Losing Control
+    bot:   play Meilin Lee - Losing Control
+- 01a265b9 turn 14 seat 1 (Circle of Life vs Aladdin & Genie) gap 0.18 (best 0.41, human 0.23)
+    human: play Akood et Emuti; ink Malicious, Mean, and Scary; play Milo Thatch - Getting His Hands Dirty; quest Don Karnage - Debonair Pirate; quest Milo Thatch - Getting His Hands Dirty
+    bot:   sing Akood et Emuti > Milo Thatch - Getting His Hands Dirty
+- 01a265b9 turn 18 seat 1 (Circle of Life vs Aladdin & Genie) gap 0.15 (best 0.80, human 0.65)
+    human: play Ariel - Ethereal Voice; play Max Goof - Chart Topper; quest Max Goof - Chart Topper; quest Milo Thatch - Getting His Hands Dirty; ink Max Goof - Chart Topper
+    bot:   shift Max Goof - Chart Topper > Max Goof - Rebellious Teen; quest Max Goof - Chart Topper
+- 01a26587 turn 22 seat 1 (Demona/Shop vs Leviathan) gap 0.14 (best 0.62, human 0.47)
+    human: play Goliath - Clan Leader; move Goliath - Clan Leader > Merlin's Shop and Smithy - Magical Market; ink 2-201
+    bot:   ink Black Heron - Real Bad Egg; play Goliath - Clan Leader; move Goliath - Clan Leader > Merlin's Shop and Smithy - Magical Market
+- 01a265b2 turn 15 seat 0 (Detectives vs Leviathan) gap 0.14 (best 0.74, human 0.60)
+    human: play Fangmeyer - Icy Officer; play 14-206
+    bot:   play Judy Hopps - Uncovering Clues
+- 01a265c0 turn 17 seat 0 (Demona/Shop vs Demona/Shop) gap 0.14 (best 0.51, human 0.37)
+    human: ability Angel - Experiment 624; play Goliath - Clan Leader
+    bot:   play Merlin's Shop and Smithy - Magical Market; ink Angela - Night Warrior; play Hades - Looking for a Deal; ability Angel - Experiment 624 > good_aim; quest Shere Khan - Khan Industries CEO; quest Angel - Experiment 624; end 
+
+## bot passes / human passes
+- 01a265aa t9 s0 other: human play Meilin Lee - Losing Control; sing Malicious, Mean, and Scary > 01a265aa-e691-736c-8813-5b24fd6e5ff3; sing To Wither a Flower > 01a265aa-e691-736c-8813-5b19784c76b5; quest 4-25 | bot ink Meilin Lee - Losing Control; end 
+
+## songs the human sang: what the bot did with the song (full turns)
+{'sang': 15, 'unused': 10, 'inked it': 12, 'paid ink': 1}
+   Malicious, Mean, and Scary {'sang': 6, 'paid ink': 1, 'unused': 3, 'inked it': 4}
+   To Wither a Flower {'sang': 4, 'unused': 2}
+   Strike A Good Match {'inked it': 4, 'unused': 1}
+   Circle of Life {'sang': 2, 'inked it': 2}
+   2-201 {'inked it': 2, 'sang': 1, 'unused': 1}
+   Akood et Emuti {'unused': 3}
+   Mother Knows Best {'sang': 1}
+   Under the Sea {'sang': 1}
+songs paid with ink: human 21 bot 15
+
+## same, all turns (bot plans that stop at a draw included)
+{'inked it': 17, 'not reached (plan stopped)': 38, 'sang': 31, 'unused': 10, 'paid ink': 6}
+   Strike A Good Match {'sang': 2, 'not reached (plan stopped)': 11, 'inked it': 8, 'paid ink': 2, 'unused': 1}
+   Akood et Emuti {'sang': 12, 'not reached (plan stopped)': 7, 'unused': 3, 'paid ink': 1}
+   Malicious, Mean, and Scary {'not reached (plan stopped)': 7, 'sang': 7, 'paid ink': 1, 'unused': 3, 'inked it': 4}
+   To Wither a Flower {'not reached (plan stopped)': 6, 'sang': 4, 'unused': 2}
+   Circle of Life {'sang': 2, 'inked it': 2, 'not reached (plan stopped)': 1}
+   2-201 {'sang': 2, 'inked it': 2, 'unused': 1}
+   Another Tale to Spin {'inked it': 1, 'not reached (plan stopped)': 2, 'paid ink': 1}
+   Under the Sea {'not reached (plan stopped)': 2, 'sang': 1}
+   Mother Knows Best {'sang': 1, 'paid ink': 1}
+   Strange Things {'not reached (plan stopped)': 1}
+   Everyone Knows Juanita {'not reached (plan stopped)': 1}
+all ok turns 512 play 899/651 sing 102/43 shift 0/9 ink 313/283 quest 490/403 challenge 183/136 chal_char 166/126 chal_loc 17/10 ability 167/59 move 22/16 gang 14/11 gang3 1/0 pass 10/11
+ability all turns:
+The Torn Corner 50/11, Rivera Family Photo 32/11, Retro Evolution Device 34/4, Dumbo - Ninth Wonder of the Universe 13/12, Angel - Experiment 624 5/7, Peter Pan's Shadow - Elusive Prankster 11/0, Hamm - Piggy Bank 9/2, Broken Pod 6/5, Junior Woodchuck Guidebook 4/2, Demona - Imperious Spellcaster 3/1, Luisa Madrigal - Confident Climber 0/3, Rapunzel - Escaping the Tower 0/1
+
+## bot inked a song the human sang: did the human ink that turn?
+   01a2656c 5 human inked Malicious, Mean, and Scary | bot inked Strike A Good Match | bot line: ink Strike A Good Match; play Tod - Clever Fox
+   01a2656d 4 human inked Milo Thatch - Getting His Hands Dirty | bot inked Strike A Good Match | bot line: ink Strike A Good Match; sing Strike A Good Match > Meilin Lee - Losing Control
+   01a26585 12 human inked Circle of Life | bot inked Circle of Life | bot line: ink Circle of Life; sing Circle of Life > Chernabog - Unnatural Force > Meilin Lee - Losing Control; quest Max Goof - Karaoke Star; quest 4-25; play Don Karnage - Debonair Pirate; end 
+   01a2659f 9 human inked Cheshire Cat - Inexplicable | bot inked 2-201 | bot line: ink 2-201; play Dumbo - Ninth Wonder of the Universe; quest Pepita - Watchful Alebrije; quest Peter Pan's Shadow - Elusive Prankster; quest Rafiki - Mystical Fighter; end 
+   01a265ad 9 human inked Strike A Good Match | bot inked Strike A Good Match | bot line: ink Strike A Good Match; play Grandmother Willow - Ancient Advisor; play Lenny - Toy Binoculars; play Meilin Lee - Lead Vocalist; quest Meilin Lee - Lead Vocalist; quest Meilin Lee - Lead Vocalist; qu
+   01a265b9 11 human inked Malicious, Mean, and Scary | bot inked Malicious, Mean, and Scary | bot line: ink Malicious, Mean, and Scary; sing Malicious, Mean, and Scary > Tod - Clever Fox; play To Wither a Flower; quest Aladdin - Doing His Part; quest Don Karnage - Khan's Courier; end 
+   01a265b9 17 human inked Above the Crowd | bot inked Strike A Good Match | bot line: ink Strike A Good Match; play Milo Thatch - Getting His Hands Dirty; quest Tod - Clever Fox; end 
+{'human inked nothing': 8, 'human inked another card': 7}
+Peter Pan's Shadow 14-47 ["Evasive", "Favorite Trick When you play this character, you may exert chosen opposing character."]
+Dumbo 9-45 ["Evasive", "BREAKING RECORDS {E}, 1 {I} \u2014 Draw a card and gain 1 lore.", "MAKING HISTORY Your other characters with Evasive gain \"{E}, 1 {I} \u2014 Draw a card and gain 1 lore.\""]
+Hamm 12-11 ["LOOSE CHANGE {E} \u2014 You pay 1 {I} less for the next character you play this turn."]
+
+## Retro Evolution Device turns (human used, bot full line)
+- 01a26567 8 H: challenge White Rabbit - Late Again > Merlin's Shop and Smithy - Magical Market; play Retro Evolution Device; ability Retro Evolution Device; challenge Roller Bob - Sid's Toy > Merlin's Shop and Smithy - Magical Market
+    B: challenge White Rabbit - Late Again > Rafiki - Mystical Fighter; play Retro Evolution Device; end  | hand ['Retro Evolution Device']
+- 01a26567 12 H: ability The Torn Corner; sing Another Tale to Spin > 01a26567-1fd2-7b22-9f16-0715249dc17a; play Retro Evolution Device; play Olaf - Snowman of Action; ability Retro Evolution Device; play Olaf - Snowman of Action
+    B: ink Another Tale to Spin; play Retro Evolution Device; gen_ability The Torn Corner > advisor-ink | hand ['Another Tale to Spin', 'Retro Evolution Device', 'Olaf - Snowman of Action', 'Olaf - Snowman of Action', 'Olaf - Snowman of Action']
+- 01a26567 16 H: ability The Torn Corner; ability The Torn Corner; quest The Leviathan - Guardian of Atlantis; play Max Goof - Karaoke Star; play Olaf - Snowman of Action; ability Retro Evolution Device; ink Improvise; play Inner Strength
+    B: play Improvise | hand ['Max Goof - Karaoke Star', 'Olaf - Snowman of Action', '2-99', 'Inner Strength', 'White Rabbit - Late Again', 'Olaf - Snowman of Action']
+- 01a26583 8 H: sing Strike A Good Match > 01a26583-b469-7710-a211-c027a54ec7d2; play Retro Evolution Device; ability Retro Evolution Device
+    B: ink Strike A Good Match; challenge Tod - Clever Fox > Rafiki - Mystical Fighter; play Retro Evolution Device; end  | hand ['Strike a Good Match', 'Retro Evolution Device']
+- 01a26583 10 H: play Malicious, Mean, and Scary; ink Liquidator - Iced Over; play Olaf - Snowman of Action; ability Retro Evolution Device
+    B: ink Liquidator - Iced Over; play Malicious, Mean, and Scary; play Olaf - Snowman of Action; gen_ability Retro Evolution Device > advisor-ink; end  | hand ['Malicious, Mean, and Scary', 'Liquidator - Iced Over', 'Olaf - Snowman of Action', 'Max Goof - Karaoke Star']
+- 01a26583 14 H: ink Piercing Attack; play Strike A Good Match; play Olaf - Snowman of Action; ability Retro Evolution Device; play The Torn Corner; ability The Torn Corner; quest Prince Phillip - Vanquisher of Foes
+    B: ink Piercing Attack; play Olaf - Snowman of Action; quest Prince Phillip - Vanquisher of Foes; play Strike A Good Match | hand ['Piercing Attack', 'Strike a Good Match', 'Olaf - Snowman of Action', 'The Torn Corner']
+- 01a26587 15 H: play Olaf - Snowman of Action; ability The Torn Corner; play Mother Knows Best; play Olaf - Snowman of Action; ink Strange Things; play Retro Evolution Device; ability Retro Evolution Device
+    B: play Strange Things | hand ['Olaf - Snowman of Action', '1-95', 'Olaf - Snowman of Action', 'Strange Things', 'Retro Evolution Device', 'Tod - Clever Fox', 'The Leviathan - Guardian of Atlantis', 'The Torn Corner']
+- 01a26587 17 H: ability The Torn Corner; play The Torn Corner; ability The Torn Corner; play Tod - Clever Fox; ink Rivera Family Photo; challenge The Leviathan - Guardian of Atlantis > Demona - Imperious Spellcaster; ability Retro Evolution Device
+    B: play Tod - Clever Fox | hand ['The Torn Corner', 'Tod - Clever Fox', 'Rivera Family Photo', 'The Leviathan - Guardian of Atlantis', 'Tod - Clever Fox', 'Rivera Family Photo', 'Retro Evolution Device']

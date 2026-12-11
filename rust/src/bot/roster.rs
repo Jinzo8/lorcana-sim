@@ -20,6 +20,7 @@
 //!                                          ink_reach, on by default)
 //!   "zach-nodeckout"                       without the deck-out guard in evaluate (BotConfig deck_out, on by default)
 //!   "zach-nomovefirst"                     without moving into a paying location first (sanity::move_first)
+//!   "zach-nosingdraw"                      without singing a free draw song before the ink drop (BotConfig sing_draw)
 //!   "zach-noexpose"                        the search without the free-kill quest penalty (bot/expose.rs), on by
 //!                                          default (expose=0.01)
 //!   "mooo+cfg:principles=1,race=0.5"       any numeric or on/off BotConfig field set by name (BotConfig::set);
@@ -243,6 +244,8 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         // the deck-out guard and "move into a paying location first" (spectated games, 2026-12-11)
         cfg.deck_out = super::eval::DECK_OUT;
         cfg.move_first = true;
+        // sing a free draw song before the ink drop (real-hand replays, results/spectate-2026-12-11b)
+        cfg.sing_draw = true;
     }
     let name: &'static str = match lower.as_str() {
         "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" | "segher" | "deven" => crate::state::intern(&lower),
@@ -315,6 +318,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-nomovefirst": no "move into a paying location first" (BotConfig move_first, on by default); its rollouts too
     let no_movefirst = name.contains("-nomovefirst");
     let name = &name.replace("-nomovefirst", "");
+    // "-nosingdraw": ink before singing a free draw song (BotConfig sing_draw, on by default); its rollouts too
+    let no_singdraw = name.contains("-nosingdraw");
+    let name = &name.replace("-nosingdraw", "");
     // "-noexpose": the search without the free-kill quest penalty (bot/expose.rs), on by default
     let no_expose = name.contains("-noexpose");
     let name = &name.replace("-noexpose", "");
@@ -420,14 +426,16 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             }
         }
     }
-    for (off, key) in [(no_deckout, "deck_out=0"), (no_movefirst, "move_first=false")] {
+    for (off, key) in [(no_deckout, "deck_out=0"), (no_movefirst, "move_first=false"), (no_singdraw, "sing_draw=false")] {
         if !off {
             continue;
         }
         if key.starts_with("deck_out") {
             s.cfg.deck_out = 0.0;
-        } else {
+        } else if key.starts_with("move_first") {
             s.cfg.move_first = false;
+        } else {
+            s.cfg.sing_draw = false;
         }
         if let Some(c) = s.search.as_mut() {
             let k = key.split('=').next().unwrap();

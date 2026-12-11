@@ -102,6 +102,15 @@ pub struct BotConfig {
     /// move into one of our locations whose "moves here" trigger pays now (Merlin's Shop and Smithy). Spectated
     /// games 2026-12-11. On in the roster except for the -v4 bots; "-nomovefirst" (or `+cfg:move_first=false`) turns it off
     pub move_first: bool,
+    /// don't ink a song a ready character could sing for free right now, when another card can be inked. With real
+    /// hands (150 replays, results/spectate-2026-12-11b) the bot inked 38 such songs to the human's 13.
+    /// Opt-in ("+cfg:sing_keep=true")
+    pub sing_keep: bool,
+    /// sing a free song that draws (Strike a Good Match, Akood et Emuti) before inking, so the ink choice sees the
+    /// new cards; the cheapest singers sing. Humans sang 11 of 22 Strike a Good Match with a singer ready, the bot 2
+    /// and inked 9. Ladder +1.9 +- 1.8 over 324 paired games (+10 on control). On in the roster except for the -v4
+    /// bots; "-nosingdraw" (or `+cfg:sing_draw=false`) turns it off
+    pub sing_draw: bool,
     /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
     /// decks it knows (others keep the human mulligan); 0 = off
     pub mull_model: f64,
@@ -134,6 +143,14 @@ pub struct BotConfig {
     /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
     /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
     pub recur: f64,
+    /// sweeper-pair keep value in the ink and discard choices (greedy.rs `sweep_keep`: Malicious, Mean, and Scary
+    /// and To Wither a Flower in a deck that holds both, more with opposing characters the pair would banish), in
+    /// keep-value points; 0 = off. Rust only, opt-in ("+cfg:sweep_keep=3").
+    pub sweep_keep: f64,
+    /// discount-fuel keep value in the ink choice (greedy.rs `fuel_keep`: actions costing 3 or less while a
+    /// character that gets cheaper per action in the discard is still to come), in keep-value points; 0 = off.
+    /// Rust only, opt-in ("+cfg:fuel_keep=1").
+    pub fuel_keep: f64,
     /// mulligan: keep a cheap sweeper ("each opposing", cost <= 4) unless the opponent is shown as slow
     /// (mullmodel.rs `sweep_bonus`), +0.1 x W win chance; 0 = off. Rust only, opt-in ("+cfg:mull_sweep=1").
     pub mull_sweep: f64,
@@ -198,6 +215,8 @@ impl BotConfig {
             "hand_mull" => self.hand_mull = num()?,
             "mull_near" => self.mull_near = num()? as usize,
             "recur" => self.recur = num()?,
+            "sweep_keep" => self.sweep_keep = num()?,
+            "fuel_keep" => self.fuel_keep = num()?,
             "mull_sweep" => self.mull_sweep = num()?,
             "mull_sweep_col" => self.mull_sweep_col = flag()?,
             "c_abil" => self.c_abil = num()?,
@@ -211,6 +230,8 @@ impl BotConfig {
             "lethal" => self.lethal = flag()?,
             "ink_reach" => self.ink_reach = flag()?,
             "move_first" => self.move_first = flag()?,
+            "sing_keep" => self.sing_keep = flag()?,
+            "sing_draw" => self.sing_draw = flag()?,
             "pure" => self.pure = flag()?,
             "ink_human" => self.ink_human = flag()?,
             _ => return Err(format!("unknown bot setting {key} (see BotConfig::set in bot/human.rs)")),
@@ -356,6 +377,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         ink_reach: true,
         deck_out: 0.0,
         move_first: false,
+        sing_keep: false,
+        sing_draw: false,
         mull_model: 0.0,
         song_keep: 0.0,
         draw_keep: 0.0,
@@ -366,6 +389,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         hand_mull: 0.0,
         mull_near: 0,
         recur: 0.0,
+        sweep_keep: 0.0,
+        fuel_keep: 0.0,
         mull_sweep: 0.0,
         mull_sweep_col: false,
         c_abil: 0.0,
@@ -498,7 +523,17 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_ink's decision: Ok(the ink move), or Err(the other moves) when it would not ink now.
-    pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+    pub fn ink_step(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        // the sweeper-pair keep value also counts in a deck note's own inking (notes.rs leviathan_keep)
+        super::greedy::set_sweep_keep_w(self.cfg.sweep_keep);
+        super::greedy::set_fuel_keep_w(self.cfg.fuel_keep);
+        let r = self.ink_step_inner(g, p, inks, actions);
+        super::greedy::set_sweep_keep_w(0.0);
+        super::greedy::set_fuel_keep_w(0.0);
+        r
+    }
+
+    fn ink_step_inner(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
         super::deep::set_engine_w(self.cfg.deep.engine);
         super::eval::set_deck_w(self.cfg.deck_out);
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
@@ -516,6 +551,20 @@ impl HumanPolicy {
                     Some(a) => Ok(a),
                     None => Err(rest),
                 };
+            }
+        }
+        if self.cfg.sing_draw {
+            // a free song that draws goes before the ink drop
+            let sings: Vec<&Action> = rest
+                .iter()
+                .filter(|a| matches!(a, Action::Sing(u, _) if super::greedy::draw_keep(g, *u) > 0.0))
+                .collect();
+            let cost = |a: &Action| match a {
+                Action::Sing(_, s) => s.iter().map(|&x| (ab::lore_value(g, x) * 10 + g.c(x).d.cost) as i64).sum::<i64>(),
+                _ => 0,
+            };
+            if let Some(a) = sings.into_iter().min_by_key(|a| cost(a)) {
+                return Err(vec![a.clone()]);
             }
         }
         if self.gr.ink_stop(g, p) && !rest.is_empty() {
@@ -552,6 +601,13 @@ impl HumanPolicy {
         } else if keep.len() < inks.len() {
             inks = keep;
         }
+        if self.cfg.sing_keep {
+            let singable = |u: Uid| actions.iter().any(|a| matches!(a, Action::Sing(v, _) if *v == u));
+            let other: Vec<Action> = inks.iter().filter(|a| !singable(nets::act_card(a).unwrap())).cloned().collect();
+            if !other.is_empty() {
+                inks = other;
+            }
+        }
         if self.cfg.er_plan != 0.0 {
             let other: Vec<Action> = inks.iter().filter(|a| !is_er_piece(g, nets::act_card(a).unwrap())).cloned().collect();
             if !other.is_empty() {
@@ -578,6 +634,7 @@ impl HumanPolicy {
         }
         super::greedy::set_song_keep_w(self.cfg.song_keep);
         super::greedy::set_recur_w(self.cfg.recur);
+        super::greedy::set_sweep_keep_w(self.cfg.sweep_keep);
         super::greedy::set_draw_keep_w(self.cfg.draw_keep);
         super::handink::set_cfg(self.cfg.hand_ink, self.cfg.hand_ink_base);
         super::handink::set_pair_w(self.cfg.hand_ink_pair);
@@ -585,6 +642,7 @@ impl HumanPolicy {
         super::greedy::set_draw_keep_w(0.0);
         super::greedy::set_song_keep_w(0.0);
         super::greedy::set_recur_w(0.0);
+        super::greedy::set_sweep_keep_w(0.0);
         super::handink::set_cfg(0.0, 1.0);
         Ok(inks[i].clone())
     }
@@ -946,7 +1004,11 @@ impl Policy for HumanPolicy {
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
         // GreedyPolicy.choose runs under the policy's own weights (_with_w)
         let w = self.gr.w;
-        super::irtags::with_w(w, || self.choose_inner(g, p, kind, options, info))
+        // the sweeper-pair keep value counts in the discard choices too (greedy.rs "discard_own" reads keep values)
+        super::greedy::set_sweep_keep_w(self.cfg.sweep_keep);
+        let j = super::irtags::with_w(w, || self.choose_inner(g, p, kind, options, info));
+        super::greedy::set_sweep_keep_w(0.0);
+        j
     }
 }
 
