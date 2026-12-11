@@ -100,6 +100,9 @@ pub struct BotConfig {
     /// draw keep bonus in the ink choice (greedy.rs `draw_keep`: actions and songs that draw or add a card to the
     /// hand), in keep-value points; 0 = off. Rust only, opt-in ("+cfg:draw_keep=2").
     pub draw_keep: f64,
+    /// move-logit bonus for playing a card that draws or puts cards into your hand (greedy.rs `draw_play`: 1 for
+    /// such an action or song, 0.5 for a character or item that does it when played); 0 = off. Rust only.
+    pub draw_play: f64,
     /// hand-aware human ink model (bot/handink.rs) in the ink choice, in keep-value points per logit (the card-only
     /// model it replaces weighs 8); 0 = off. Rust only, opt-in ("+cfg:hand_ink=8").
     pub hand_ink: f64,
@@ -146,6 +149,7 @@ impl BotConfig {
             "mull_model" => self.mull_model = num()?,
             "song_keep" => self.song_keep = num()?,
             "draw_keep" => self.draw_keep = num()?,
+            "draw_play" => self.draw_play = num()?,
             "hand_ink" => self.hand_ink = num()?,
             "hand_ink_base" => self.hand_ink_base = num()?,
             "hand_ink_pair" => self.hand_ink_pair = num()?,
@@ -258,6 +262,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         mull_model: 0.0,
         song_keep: 0.0,
         draw_keep: 0.0,
+        draw_play: 0.0,
         hand_ink: 0.0,
         hand_ink_base: 1.0,
         hand_ink_pair: 1.0,
@@ -494,6 +499,13 @@ impl HumanPolicy {
         if self.cfg.trade != 0.0 {
             for (i, a) in actions.iter().enumerate() {
                 lp[i] += self.trade_logit(g, a);
+            }
+        }
+        if self.cfg.draw_play != 0.0 {
+            for (i, a) in actions.iter().enumerate() {
+                if let Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) = a {
+                    lp[i] += self.cfg.draw_play * super::greedy::draw_play(g, *u);
+                }
             }
         }
         if self.cfg.fund != 0.0 {
@@ -750,6 +762,12 @@ impl Policy for HumanPolicy {
         actions.iter().position(|b| *b == a).expect("bot picked an illegal action")
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        self.choose_inner(g, p, kind, options, info)
+    }
+}
+
+impl HumanPolicy {
+    fn choose_inner(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
         super::deep::set_engine_w(self.cfg.deep.engine);
         if info.default.is_some() {
             // a hoisted choice (roadmap step 2): GreedyPolicy._hoisted answers it, before any other rule

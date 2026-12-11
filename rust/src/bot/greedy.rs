@@ -288,6 +288,20 @@ pub fn draw_keep(g: &Game, u: Uid) -> f64 {
     }
 }
 
+/// Draw play bonus (BotConfig.draw_play): 1 for an action or song that draws or puts a card into your hand, 0.5 for
+/// a character or item that does it when played (Hayden, 2026-12-11: value draw cards higher on every deck).
+pub fn draw_play(g: &Game, u: Uid) -> f64 {
+    if draw_keep(g, u) > 0.0 {
+        return 1.0;
+    }
+    let t = d(g, u).text.to_ascii_lowercase();
+    if t.contains("when you play this") && (t.contains("draw") || t.contains("into your hand")) {
+        0.5
+    } else {
+        0.0
+    }
+}
+
 // ---------------------------------------------------------------- recursion keep (opt-in, Rust only)
 thread_local! {
     static RECUR_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
