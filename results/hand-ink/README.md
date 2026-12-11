@@ -75,8 +75,7 @@ So the other cards in hand carry real information about what a human does, for b
 
 ## In the bot (opt-in, Rust only)
 
-`rust/src/bot/handink.rs`. Nothing changes unless a setting is given (180 of 180 games identical to main without
-them).
+`rust/src/bot/handink.rs`. Opt-in for bots without the search; on by default for search bots (see Recommendation).
 
 | setting | what it does |
 |---|---|
@@ -193,8 +192,10 @@ above (+4.0, +4.0, +4.6).
 
 ## Recommendation
 
-- Without the search neither piece moves the win rate. Under the search they are worth about 4 points together,
-  on three independent tests. Making them the default for the search bots is Hayden's call.
+- **On by default for every search bot since 2026-12-11 (Hayden's choice):** `hand_ink=16`, `hand_mull=0.05`
+  (`roster.rs resolve`). `-nohand` in the name, or `+cfg:hand_ink=0,hand_mull=0`, turns them off. Bots without the
+  search are unchanged (no gain measured there), and the ladder gauntlet is pinned with `-nohand`. The search's
+  rollout bots play as before.
 - `hand_mull` is worth turning on for decks outside the nine proven lists (the overlay, new decks): it replaces
   "keep nearly all 7" with a human-like mulligan. That is Hayden's call.
 - The value of `hand_ink` is as the keep-side half of the control fixes that make the bot *play* its engine cards

@@ -644,7 +644,14 @@ impl SearchPolicy {
     /// The rollout bots; with `goal` = Some((p, goal)), p's side follows the goal.
     fn roll_pols_goal(&self, s: u64, goal: Option<(u8, Goal)>) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
-            let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown rollout bot");
+            // the rollout bot's name may carry "+cfg:key=value,.." (roster::resolve adds "+cfg:ink_reach=false" for
+            // "-noreach"), which roster::spec doesn't read
+            let (roll, opts) = self.cfg.roll.split_once("+cfg:").unwrap_or((self.cfg.roll.as_str(), ""));
+            let mut c = super::roster::spec(roll).map(|x| x.cfg).or_else(|| bot_config(roll)).expect("unknown rollout bot");
+            for kv in opts.split(',').filter(|kv| !kv.is_empty()) {
+                let (k, v) = kv.split_once('=').expect("rollout bot setting: expected key=value");
+                c.set(k.trim(), v.trim()).expect("rollout bot setting");
+            }
             // rollouts stay light: the deep principles only when the rollout bot's name asks for them
             if !self.cfg.roll.contains("-deep") {
                 c.deep = super::deep::DeepCfg::default();

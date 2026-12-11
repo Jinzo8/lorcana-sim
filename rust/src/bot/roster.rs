@@ -14,6 +14,8 @@
 //!   "mooo+info", "cody+info"               with information first (bot/infofirst.rs); off by default: no gain
 //!                                          for CODY/MATT/MOOO, a loss for the search bots (results/info-first)
 //!   "zach-nofocus"                         the search without focus fire (bot/focus.rs), on by default
+//!   "zach-nohand"                          the search bot without the hand-aware ink choice and mulligan
+//!                                          (bot/handink.rs), on by default for search bots
 //!   "zach-noreach"                         never ink the only playable card, even below an unreachable one (BotConfig
 //!                                          ink_reach, on by default)
 //!   "zach-noexpose"                        the search without the free-kill quest penalty (bot/expose.rs), on by
@@ -308,6 +310,10 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-nodraw": a search bot without the draw value (draw_play=1, draw_keep=3), on by default for search bots
     let no_draw = name.contains("-nodraw");
     let name = &name.replace("-nodraw", "");
+    // "-nohand": a search bot without the hand-aware ink choice and mulligan (hand_ink=16, hand_mull=0.05), on by
+    // default for search bots
+    let no_hand = name.contains("-nohand");
+    let name = &name.replace("-nohand", "");
     // "-turnplan": play without the turn planner, which the plain roster bots use by default
     let no_plan = name.contains("-turnplan");
     let name = &name.replace("-turnplan", "");
@@ -428,6 +434,18 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
         s.cfg.draw_play = 1.0;
         s.cfg.draw_keep = 3.0;
     }
+    // hand-aware ink choice and mulligan (bot/handink.rs) on for every search bot (Hayden, 2026-12-11;
+    // results/hand-ink: +4.6 +- 2.1 over 648 paired searched games on the nine proven decks, +4.0 twice on Circle of
+    // Life; no gain without the search, so the plain bots stay as they were). Its rollouts play as before.
+    // "-nohand" or "+cfg:hand_ink=0,hand_mull=0" turns them off.
+    if s.search.is_some() && !no_hand {
+        if s.cfg.hand_ink == 0.0 {
+            s.cfg.hand_ink = 16.0;
+        }
+        if s.cfg.hand_mull == 0.0 {
+            s.cfg.hand_mull = 0.05;
+        }
+    }
     for kv in cfg_opts.iter().flat_map(|o| o.split(',')).filter(|kv| !kv.is_empty()) {
         let (k, v) = kv.split_once('=').ok_or_else(|| format!("bot setting {kv}: expected key=value"))?;
         s.cfg.set(k.trim(), v.trim())?;
@@ -474,4 +492,24 @@ pub fn build_spec(s: &BotSpec, seed: u64) -> Box<dyn Policy> {
 /// A policy for the bot name (with its search switch).
 pub fn build(name: &str, seed: u64) -> Result<Box<dyn Policy>, String> {
     Ok(build_spec(&resolve(name)?, seed))
+}
+
+#[cfg(test)]
+mod hand_default_tests {
+    use super::resolve;
+
+    #[test]
+    fn hand_aware_ink_and_mulligan_are_on_for_search_bots_only() {
+        let on = resolve("mooo+search").unwrap().cfg;
+        assert_eq!((on.hand_ink, on.hand_mull), (16.0, 0.05));
+        assert_eq!(resolve("zach").unwrap().cfg.hand_ink, 16.0);
+        let plain = resolve("mooo").unwrap().cfg;
+        assert_eq!((plain.hand_ink, plain.hand_mull), (0.0, 0.0));
+        let off = resolve("mooo+search-nohand").unwrap().cfg;
+        assert_eq!((off.hand_ink, off.hand_mull), (0.0, 0.0));
+        let set = resolve("mooo+search+cfg:hand_ink=0,hand_mull=0").unwrap().cfg;
+        assert_eq!((set.hand_ink, set.hand_mull), (0.0, 0.0));
+        // "-noreach" on a search bot gives its rollout bot a "+cfg:" suffix, which the search must be able to read
+        assert!(resolve("mooo+search-noreach").unwrap().search.unwrap().roll.contains("+cfg:ink_reach=false"));
+    }
 }
