@@ -35,7 +35,7 @@ pub type Pos<'a> = (&'a Game, u8);
 /// Python CARDS.get(cid) (stand-ins included)
 /// The overlay's search bot when the request names none (as advisor/advise.py ADVISE_BOT): MOOO + search with the turn
 /// planner under it and 100 rollouts a decision (Hayden, 2026-12-11).
-pub const DEFAULT_BOT: &str = "mooo+turnplan+search:sims=100";
+pub const DEFAULT_BOT: &str = "mooo+turnplan+search:sims=100,info_first=0.01,punish=1";
 
 pub fn card_def(cid: &str) -> Option<&'static CardDef> {
     reg::get(&reg::canon(cid))
