@@ -5,6 +5,7 @@ Entry points are called from engine.py / abilities.py:
     activated_actions / use_activated, and the static helpers (stat_bonus, granted, flag, cost_mod).
 """
 from .cards import CARDS
+from . import decision as _decision
 from .textparse import parse_card, STATS
 
 _CACHE = {}
@@ -307,10 +308,10 @@ def pick(g, p, kind, opts, may, n=1, **info):
     for i in range(n):
         if not opts:
             break
-        x = g.ask(p, kind, opts, may=may or i > 0, **info)
+        x = g.ask(p, kind, opts, may=may or i > 0, max=n - i, **info)
         if x is None:
             if not (may or i > 0) and opts:
-                x = opts[0]
+                x = opts[0]     # a forced choice left unanswered (strict mode raises in Game.ask instead)
             else:
                 break
         out.append(x)
@@ -348,7 +349,12 @@ def run(g, src, ab, ctx=None):
             x = g.ask(p, "discard_own", list(hand), may=False) or hand[0]
             g.move(x, "discard")
     g.log(f"  {g.name(src)}: {ab.name or 'effect'}")
-    run_effects(g, src, p, ab.effects, ctx)
+    was = g.resolving
+    g.resolving = was + ((src, ab.text),)
+    try:
+        run_effects(g, src, p, ab.effects, ctx)
+    finally:
+        g.resolving = was
 
 
 def run_effects(g, src, p, effects, ctx):
@@ -391,7 +397,7 @@ def _effect(g, src, p, e, ctx):
     elif k == "boost_free":
         opts = [u for u in pl.play if g.cr(u).d.boost is not None]
         if opts and pl.deck:
-            x = g.ask(p, "buff", opts, may=True)
+            x = g.ask(p, "buff", opts, may=True, effect="boost_free")
             if x is not None:
                 g.put_under(x)
     elif k == "discard_hand":
@@ -442,7 +448,7 @@ def _effect(g, src, p, e, ctx):
     elif k == "ink_target":
         # "put chosen character into their player's inkwell facedown [and exerted]": optional only under "you may"
         kind = "ink_own" if e[1].get("side") == "own" else "debuff"
-        for u in _targets(g, p, e[1], src, ctx, kind):
+        for u in _targets(g, p, e[1], src, ctx, kind, effect="ink_target"):
             _leave_play(g, u, "inkwell")
             g.move(u, "inkwell")
             g.c(u).exerted = len(e) < 3 or bool(e[2])
@@ -509,13 +515,13 @@ def _effect(g, src, p, e, ctx):
                 ctx["prev"] = [x]
     elif k == "damage":
         spec, n = e[1], e[2]
-        targets = _targets(g, p, spec, src, ctx, "damage", amount=n)
+        targets = _targets(g, p, spec, src, ctx, "damage", amount=n, effect="damage")
         for u in targets:
             g.deal_damage(u, n, source=src, ignore_resist=e[3] if len(e) > 3 else False)
         ctx["prev"] = targets
         g.state_check()
     elif k == "put_damage":
-        targets = _targets(g, p, e[1], src, ctx, "damage", amount=e[2])
+        targets = _targets(g, p, e[1], src, ctx, "damage", amount=e[2], effect="put_damage")
         for u in targets:
             g.put_damage(u, e[2])
         ctx["prev"] = targets
@@ -537,7 +543,7 @@ def _effect(g, src, p, e, ctx):
             g.log(f"  returns {g.name(u)} to hand")
         ctx["prev"] = targets
     elif k == "tuck":
-        targets = _targets(g, p, e[1], src, ctx, "banish")
+        targets = _targets(g, p, e[1], src, ctx, "banish", effect="tuck")
         for u in targets:
             owner = g.cr(u).owner
             _leave_play(g, u, "deck")
@@ -554,7 +560,7 @@ def _effect(g, src, p, e, ctx):
         ctx["did"] = healed > 0
         ctx["prev"] = targets
     elif k == "exert":
-        targets = _targets(g, p, e[1], src, ctx, "debuff", exert=True)
+        targets = _targets(g, p, e[1], src, ctx, "debuff", exert=True, effect="exert")
         for u in targets:
             if not g.cr(u).exerted:
                 g.c(u).exerted = True
@@ -567,10 +573,10 @@ def _effect(g, src, p, e, ctx):
             g.c(u).exerted = False
         ctx["prev"] = targets
     elif k == "move_damage":
-        a = _targets(g, p, e[1], src, ctx, "heal", amount=e[3])
+        a = _targets(g, p, e[1], src, ctx, "heal", amount=e[3], effect="move_damage_from")
         if a:
             n = min(e[3], g.cr(a[0]).damage)
-            b = _targets(g, p, e[2], src, ctx, "damage", amount=n)
+            b = _targets(g, p, e[2], src, ctx, "damage", amount=n, effect="move_damage_to")
             if b and n:
                 g.heal(a[0], n)
                 g.put_damage(b[0], n)
@@ -579,12 +585,13 @@ def _effect(g, src, p, e, ctx):
         spec, changes, dur = e[1], e[2], e[3]
         good = all((ch[0] == "grant" and ch[1] not in ("reckless",)) or (ch[0] == "mod" and ch[2] > 0)
                    for ch in changes)
-        targets = _targets(g, p, spec, src, ctx, "buff" if good else "debuff", changes=changes)
+        targets = _targets(g, p, spec, src, ctx, "buff" if good else "debuff", changes=changes,
+                           effect=("mods", tuple(changes), dur), polarity=_decision.changes_polarity(changes))
         for u in targets:
             apply_changes(g, u, changes, dur, p)
         ctx["prev"] = targets
     elif k == "cant":
-        targets = _targets(g, p, e[1], src, ctx, "debuff", cant=tuple(e[2]))
+        targets = _targets(g, p, e[1], src, ctx, "debuff", cant=tuple(e[2]), effect=("cant", tuple(e[2]), e[3]))
         for u in targets:
             for w in e[2]:
                 if e[3] == "turn":
