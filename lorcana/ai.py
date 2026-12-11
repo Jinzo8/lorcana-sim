@@ -1377,6 +1377,10 @@ class GreedyPolicy:
         valuable cards first; helpful ones: ours) and only the first `top` are tried. Only single-card picks of an
         effect the copy can replay are searched; anything else falls through to the normal handlers."""
         call = g.cur_call
+        # boost targets are left out: searching them matched people less often (replay check: boost first-try
+        # 82.4% -> 71.1%), the static evaluation can't see what the card under the character will do later
+        if d.legacy_kind in ("boost_target",) or d.effect in ("boost", "boost_free"):
+            return _NO_SEARCH
         if call is None or d.kind != "target" or d.max != 1 or not 2 <= len(options) <= 12 or d.polarity == 0 \
                 or not all(isinstance(u, int) and not isinstance(u, bool) and u in g.cards for u in options):
             return _NO_SEARCH
