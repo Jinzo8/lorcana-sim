@@ -144,6 +144,122 @@ pub fn forward(w: &[f32], dm: &Dims, dense: &[f32], cards: &[(u8, u32)], moves: 
     s
 }
 
+/// The hidden layers' weights transposed (input-major), for `forward_t`: W1 as [p][h1], W2h as [h1][h2], W2m as
+/// [m][h2].
+pub fn transpose_hidden(w: &[f32], dm: &Dims) -> Vec<f32> {
+    let o = dm.off();
+    let (p, m, h1, h2) = (dm.p(), dm.m(), dm.h1, dm.h2);
+    let mut t = vec![0f32; p * h1 + h1 * h2 + m * h2];
+    for i in 0..h1 {
+        for k in 0..p {
+            t[k * h1 + i] = w[o.w1 + i * p + k];
+        }
+    }
+    let b = p * h1;
+    for i in 0..h2 {
+        for k in 0..h1 {
+            t[b + k * h2 + i] = w[o.w2h + i * h1 + k];
+        }
+    }
+    let b = b + h1 * h2;
+    for i in 0..h2 {
+        for k in 0..m {
+            t[b + k * h2 + i] = w[o.w2m + i * m + k];
+        }
+    }
+    t
+}
+
+/// out[i] += x[k] * wt[k][i] for k in order, skipping the zero inputs. Every output keeps `dot`'s summation order
+/// (input 0 first, no fused multiply-add), so the sums are bit-for-bit those of `dot`; the outputs are independent,
+/// so this loop vectorises across them. (A skipped zero input adds +-0, which changes no sum.)
+#[inline]
+fn acc_cols(out: &mut [f32], wt: &[f32], x: &[f32]) {
+    #[cfg(target_arch = "x86_64")]
+    {
+        use std::sync::atomic::{AtomicU8, Ordering::Relaxed};
+        static AVX2: AtomicU8 = AtomicU8::new(0);
+        let mut f = AVX2.load(Relaxed);
+        if f == 0 {
+            f = if std::is_x86_feature_detected!("avx2") { 1 } else { 2 };
+            AVX2.store(f, Relaxed);
+        }
+        if f == 1 {
+            // SAFETY: the CPU has AVX2 (checked above)
+            return unsafe { acc_cols_avx2(out, wt, x) };
+        }
+    }
+    acc_cols_plain(out, wt, x)
+}
+
+/// acc_cols compiled for AVX2 (8 lanes): the same additions in the same order, so the same bits.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn acc_cols_avx2(out: &mut [f32], wt: &[f32], x: &[f32]) {
+    acc_cols_plain(out, wt, x)
+}
+
+#[inline(always)]
+fn acc_cols_plain(out: &mut [f32], wt: &[f32], x: &[f32]) {
+    let n = out.len();
+    for (k, &xk) in x.iter().enumerate() {
+        if xk == 0.0 {
+            continue;
+        }
+        let row = &wt[k * n..(k + 1) * n];
+        for (o, &wv) in out.iter_mut().zip(row) {
+            *o += wv * xk;
+        }
+    }
+}
+
+/// `forward` for inference, with `wt` = transpose_hidden(w): the same scores, bit for bit, several times faster.
+pub fn forward_t(w: &[f32], wt: &[f32], dm: &Dims, dense: &[f32], cards: &[(u8, u32)], moves: &[EncMove], phi: &[f32]) -> Vec<f32> {
+    let o = dm.off();
+    let (p, m, d, h1, h2) = (dm.p(), dm.m(), dm.d, dm.h1, dm.h2);
+    let (w1t, rest) = wt.split_at(p * h1);
+    let (w2ht, w2mt) = rest.split_at(h1 * h2);
+    let mut pin = vec![0f32; p];
+    pin[..dense.len()].copy_from_slice(dense);
+    for &(z, card) in cards {
+        let at = dm.nd + z as usize * d;
+        let e = o.e + card as usize * d;
+        for i in 0..d {
+            pin[at + i] += w[e + i];
+        }
+    }
+    let mut h = vec![0f32; h1];
+    acc_cols(&mut h, w1t, &pin);
+    for i in 0..h1 {
+        h[i] = (h[i] + w[o.b1 + i]).max(0.0);
+    }
+    let mut hw = vec![0f32; h2];
+    acc_cols(&mut hw, w2ht, &h);
+    for i in 0..h2 {
+        hw[i] += w[o.b2 + i];
+    }
+    let n = moves.len();
+    let mut s = vec![0f32; n];
+    let mut mi = vec![0f32; m];
+    let mut u = vec![0f32; h2];
+    for j in 0..n {
+        move_in(w, dm, &o, &moves[j], &phi[j * dm.np..(j + 1) * dm.np], &mut mi);
+        for x in u.iter_mut() {
+            *x = 0.0;
+        }
+        acc_cols(&mut u, w2mt, &mi);
+        let mut sj = 0f32;
+        for i in 0..h2 {
+            let a = (u[i] + hw[i]).max(0.0);
+            sj += w[o.w3 + i] * a;
+        }
+        sj += dot(&w[o.wl..o.wl + m], &mi);
+        sj += w[o.bk + moves[j].kind as usize * dm.v + moves[j].card as usize];
+        s[j] = sj;
+    }
+    s
+}
+
 /// Adds d(loss)/d(params) to `gr`, given d(loss)/d(score) for every move and the forward's cache.
 pub fn backward(w: &[f32], dm: &Dims, cards: &[(u8, u32)], moves: &[EncMove], ds: &[f32], c: &Cache, gr: &mut [f32], scratch: &mut Vec<f32>) {
     let o = dm.off();

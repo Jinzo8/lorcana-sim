@@ -66,10 +66,10 @@ const GARGOYLE_ENABLERS: &[&str] = &["Demona - Imperious Spellcaster", "Goliath 
     "Demona - Scourge of the Wyvern Clan", "Shere Khan - Khan Industries CEO"];
 
 /// ai._act_name: full name of the card an action uses (played, sung, shifted, activated, questing, challenging)
-fn act_name(g: &Game, a: &Action) -> Option<String> {
+fn act_name(g: &Game, a: &Action) -> Option<&'static str> {
     match a {
         Action::Play(u) | Action::Sing(u, _) | Action::Shift(u, ..) | Action::Ability(u, ..) | Action::GenAbility(u, _)
-        | Action::Quest(u) | Action::Challenge(u, _) => Some(d(g, *u).full_name()),
+        | Action::Quest(u) | Action::Challenge(u, _) => Some(d(g, *u).full()),
         _ => None,
     }
 }
@@ -87,8 +87,8 @@ enum PayTest {
     ChallengeOrQuest,
 }
 
-fn in_set(set: &[&str], name: &Option<String>) -> bool {
-    name.as_deref().is_some_and(|n| set.contains(&n))
+fn in_set(set: &[&str], name: &Option<&'static str>) -> bool {
+    name.is_some_and(|n| set.contains(&n))
 }
 
 impl PayTest {
@@ -121,16 +121,16 @@ fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
     let pl = g.pl(p);
     let u = nets::act_card(a).unwrap();
     let dd = d(g, u);
-    let hand: Vec<String> = pl.hand.iter().filter(|&&x| x != u).map(|&x| d(g, x).full_name()).collect();
-    let board: Vec<String> = pl.play.iter().map(|&x| d(g, x).full_name()).collect();
-    let any = |v: &[String], set: &[&str]| v.iter().any(|n| set.contains(&n.as_str()));
+    let hand: Vec<&'static str> = pl.hand.iter().filter(|&&x| x != u).map(|&x| d(g, x).full()).collect();
+    let board: Vec<&'static str> = pl.play.iter().map(|&x| d(g, x).full()).collect();
+    let any = |v: &[&'static str], set: &[&str]| v.iter().any(|n| set.contains(n));
     let is_play = matches!(a, Action::Play(_) | Action::Shift(..));
-    let n = name.as_str();
+    let n = name;
     let mut tests = vec![];
     if is_play && dd.is_char() && !AFTER_CHAR.contains(&n) && pl.chars_played == 0 && any(&hand, AFTER_CHAR) {
         tests.push(PayTest::Is(AFTER_CHAR));
     }
-    if is_play && dd.is_char() && hand.iter().any(|x| x == RAGING_FIRE) {
+    if is_play && dd.is_char() && hand.iter().any(|&x| x == RAGING_FIRE) {
         tests.push(PayTest::IsOne(RAGING_FIRE));
     }
     if (is_play && PINGERS.contains(&n)) || (matches!(a, Action::Sing(..)) && PINGERS.contains(&n)) {
@@ -139,7 +139,7 @@ fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
     if matches!(a, Action::Challenge(..)) && any(&hand, FINISHERS) {
         tests.push(PayTest::Is(FINISHERS));
     }
-    if is_play && n == "Don Karnage - Khan's Courier" && hand.iter().any(|x| x == "Don Karnage - Debonair Pirate") {
+    if is_play && n == "Don Karnage - Khan's Courier" && hand.iter().any(|&x| x == "Don Karnage - Debonair Pirate") {
         tests.push(PayTest::KarnageShift);
     }
     if REDUCERS.contains(&n) && (matches!(a, Action::Ability(..) | Action::GenAbility(..) | Action::Quest(_)) || is_play) {
@@ -153,7 +153,7 @@ fn combo14_payoff(g: &Game, p: u8, a: &Action) -> Option<Vec<PayTest>> {
             tests.push(PayTest::SongSinger);
         }
     }
-    if is_play && n == "Max Goof - Karaoke Star" && board.iter().any(|x| x == "Max Goof - Chart Topper") {
+    if is_play && n == "Max Goof - Karaoke Star" && board.iter().any(|&x| x == "Max Goof - Chart Topper") {
         tests.push(PayTest::ChartTopper);
     }
     if DROP_MAKERS.contains(&n) && is_play && any(&hand, DROP_PAYOFF) {

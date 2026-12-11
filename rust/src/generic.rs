@@ -278,7 +278,7 @@ pub fn cond_ok(g: &Game, src: Uid, cond: &Val, ctx: Option<&Ctx>) -> bool {
         "own_has" => g.chars(p).iter().any(|&u| u != src && match_simple(g, u, a(1))),
         "opp_count" => g.chars(o).iter().filter(|&&u| match_simple(g, u, a(1))).count() as i32 >= a(2).int(),
         "any_in_play" => {
-            let pool = if a(2).truthy() { g.chars(o) } else { g.all_chars() };
+            let pool = if a(2).truthy() { g.chars(o).into_vec() } else { g.all_chars() };
             pool.iter().any(|&u| match_simple(g, u, a(1)))
         }
         "banished_this_turn" => match a(1).opt_str() {
@@ -311,7 +311,7 @@ pub fn cond_ok(g: &Game, src: Uid, cond: &Val, ctx: Option<&Ctx>) -> bool {
 
 /// Python _named: name, one of a dual name, or the full name.
 pub fn named(d: &CardDef, name: &str) -> bool {
-    d.name == name || d.name_parts.iter().any(|n| *n == name) || d.full_name() == name
+    d.name == name || d.name_parts.iter().any(|n| *n == name) || d.full() == name
 }
 
 pub fn type_ok(d: &CardDef, typ: Option<&str>) -> bool {

@@ -417,7 +417,7 @@ fn i_can_take_it_can(g: &Game, u: Uid) -> bool {
 
 // 12-63 Super Relocation Program
 fn super_relocation(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
-    let opts = g.chars(p);
+    let opts = g.chars(p).into_vec();
     if opts.is_empty() {
         return Ok(());
     }
