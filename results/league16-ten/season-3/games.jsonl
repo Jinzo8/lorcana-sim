@@ -263,3 +263,17 @@
 {"stage":"semifinal","a":"MATT-CLASSIC","b":"STARSCREEN","g":0,"seed":4510100,"a_first":true,"w":0.0,"lore":[15,20],"turns":20,"deck_a":"princess-aggro-worlds","deck_b":"detectives-worlds"}
 {"stage":"semifinal","a":"ZACH","b":"MATT","g":0,"seed":4510000,"a_first":true,"w":0.0,"lore":[19,20],"turns":20,"deck_a":"amber-steel-worlds","deck_b":"amber-amethyst-glasgow"}
 {"stage":"semifinal","a":"MATT-CLASSIC","b":"STARSCREEN","g":1,"seed":4510101,"a_first":true,"w":1.0,"lore":[21,10],"turns":13,"deck_a":"princess-aggro-worlds","deck_b":"detectives-worlds"}
+{"stage":"semifinal","a":"MATT-CLASSIC","b":"STARSCREEN","g":2,"seed":4510102,"a_first":false,"w":0.0,"lore":[10,21],"turns":17,"deck_a":"princess-aggro-worlds","deck_b":"detectives-worlds"}
+{"stage":"semifinal","a":"MATT-CLASSIC","b":"STARSCREEN","g":3,"seed":4510103,"a_first":true,"w":0.0,"lore":[15,20],"turns":18,"deck_a":"princess-aggro-worlds","deck_b":"detectives-worlds"}
+{"stage":"semifinal","a":"MATT-CLASSIC","b":"STARSCREEN","g":4,"seed":4510104,"a_first":true,"w":1.0,"lore":[20,0],"turns":11,"deck_a":"princess-aggro-worlds","deck_b":"detectives-worlds"}
+{"stage":"semifinal","a":"MATT-CLASSIC","b":"STARSCREEN","g":5,"seed":4510105,"a_first":false,"w":0.0,"lore":[9,20],"turns":19,"deck_a":"princess-aggro-worlds","deck_b":"detectives-worlds"}
+{"stage":"semifinal","a":"ZACH","b":"MATT","g":1,"seed":4510001,"a_first":true,"w":1.0,"lore":[20,1],"turns":15,"deck_a":"amber-steel-worlds","deck_b":"amber-amethyst-glasgow"}
+{"stage":"semifinal","a":"ZACH","b":"MATT","g":2,"seed":4510002,"a_first":false,"w":0.0,"lore":[13,20],"turns":15,"deck_a":"amber-steel-worlds","deck_b":"amber-amethyst-glasgow"}
+{"stage":"semifinal","a":"ZACH","b":"MATT","g":3,"seed":4510003,"a_first":true,"w":0.0,"lore":[6,20],"turns":22,"deck_a":"amber-steel-worlds","deck_b":"amber-amethyst-glasgow"}
+{"stage":"semifinal","a":"ZACH","b":"MATT","g":4,"seed":4510004,"a_first":true,"w":1.0,"lore":[20,1],"turns":11,"deck_a":"amber-steel-worlds","deck_b":"amber-amethyst-glasgow"}
+{"stage":"semifinal","a":"ZACH","b":"MATT","g":5,"seed":4510005,"a_first":false,"w":0.0,"lore":[19,20],"turns":19,"deck_a":"amber-steel-worlds","deck_b":"amber-amethyst-glasgow"}
+{"stage":"final","a":"MATT","b":"STARSCREEN","g":0,"seed":4520000,"a_first":true,"w":0.0,"lore":[1,20],"turns":22,"deck_a":"amber-amethyst-glasgow","deck_b":"detectives-worlds"}
+{"stage":"final","a":"MATT","b":"STARSCREEN","g":1,"seed":4520001,"a_first":true,"w":0.0,"lore":[13,20],"turns":26,"deck_a":"amber-amethyst-glasgow","deck_b":"detectives-worlds"}
+{"stage":"final","a":"MATT","b":"STARSCREEN","g":2,"seed":4520002,"a_first":true,"w":0.0,"lore":[9,21],"turns":24,"deck_a":"amber-amethyst-glasgow","deck_b":"detectives-worlds"}
+{"stage":"final","a":"MATT","b":"STARSCREEN","g":3,"seed":4520003,"a_first":true,"w":1.0,"lore":[20,1],"turns":23,"deck_a":"amber-amethyst-glasgow","deck_b":"detectives-worlds"}
+{"stage":"final","a":"MATT","b":"STARSCREEN","g":4,"seed":4520004,"a_first":false,"w":0.0,"lore":[13,21],"turns":31,"deck_a":"amber-amethyst-glasgow","deck_b":"detectives-worlds"}
