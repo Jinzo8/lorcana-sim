@@ -23,3 +23,7 @@ data/human-all/
 data/human-s14/
 data/policy/
 data/distill/
+data/human-live/
+data/policy-live/
+data/policy-live-ts/
+data/train-*/
