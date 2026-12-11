@@ -157,9 +157,26 @@ bot inks Merlin's Shop 21% instead of 33% and plays it more (45% -> 54%), but it
 Deal 51% instead of 36% and casts it less (58% -> 43%), as humans on that deck do; the bot does not turn the Shop
 into the value humans get from it.
 
+## Under the search (added later the same day)
+
+`mooo+search` piloting Circle of Life against `mooo+search` on Amber/Steel, Princess and Emerald/Steel, both seats,
+same deals per arm, 300 paired games per set of deals (`results/hand-ink/search/`).
+
+| B (A = mooo+search) | deals 710000 | deals 720000 | pooled |
+|---|---|---|---|
+| `+cfg:hand_ink=16,hand_mull=0.05` | +4.0 ± 2.9 (32.7% -> 36.7%) | +4.0 ± 3.1 (33.0% -> 37.0%) | **+4.0 ± 2.1** (600 games) |
+| `+cfg:hand_ink=16,hand_mull=0.05,recur=1` | +3.3 ± 2.9 | | |
+| `+cfg:recur=1` | +0.7 ± 1.5 | | |
+
+Unlike the no-search tests, the hand-aware pieces lean positive here and the same on two independent sets of
+deals: about 1.9 standard errors, so likely real but not proven. The recursion value adds nothing on top. The HUMAN
+bot thread (PR 235) saw the same shape: its hand-model switch was +1.5 without the search and +10.4 ± 9.2 with it
+(144 games). Not separated here: how much is the ink choice and how much the mulligan.
+
 ## Recommendation
 
-- Land both as opt-in (this PR). Neither should become a default on sim win rate alone.
+- Land both as opt-in (this PR). Without the search neither moves the win rate; under the search with a control
+  deck they lean +4 points. A default for the search bots is Hayden's call.
 - `hand_mull` is worth turning on for decks outside the nine proven lists (the overlay, new decks): it replaces
   "keep nearly all 7" with a human-like mulligan. That is Hayden's call.
 - The value of `hand_ink` is as the keep-side half of the control fixes that make the bot *play* its engine cards

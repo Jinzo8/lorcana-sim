@@ -127,6 +127,15 @@ AMBER_AMETHYST_GLASGOW = (
     ["14-68"] * 4
 )
 
+# Amber/Steel as Hayden's opponents play it (2026-12-11): the 15 cards seen most often in 377 games against
+# Amber/Steel in his own replays (results/amber-steel/README.md), 4 copies each. Not a recorded tournament list, so
+# it stays out of PROVEN_DECKS and EXTRA_DECKS (the matchup guesser reads those); the sims play it by name.
+AMBER_STEEL_ANGEL = (
+    ["11-25"] * 4 + ["11-29"] * 4 + ["10-197"] * 4 + ["2-201"] * 4 + ["11-191"] * 4 + ["13-180"] * 4 +
+    ["11-7"] * 4 + ["11-13"] * 4 + ["13-31"] * 4 + ["10-17"] * 4 + ["10-19"] * 4 + ["4-25"] * 4 +
+    ["13-16"] * 4 + ["2-31"] * 4 + ["11-20"] * 4
+)
+
 EXTRA_DECKS = {"emerald-ruby-portugal": EMERALD_RUBY_PORTUGAL, "emerald-ruby-sky": EMERALD_RUBY_SKY,
                "amethyst-steel-ccq": AMETHYST_STEEL_CCQ, "amethyst-ruby-glasgow": AMETHYST_RUBY_GLASGOW,
                "emerald-steel-mexico": EMERALD_STEEL_MEXICO,
@@ -154,6 +163,9 @@ REVIEW_DECKS = {
     "emerald-misc": _x4("14-75", "11-93", "12-90", "13-99", "10-81", "9-78", "11-89", "9-95", "11-86", "13-97",
                         "9-84", "13-87", "14-70", "11-87", "10-163"),
 }
+
+# Decks built from human game data for studies, playable by name only (not in any pool or the matchup guesser).
+STUDY_DECKS = {"amber-steel-angel": AMBER_STEEL_ANGEL}
 
 DECKS = {"porfiry": PORFIRY, "porfiry-v1": PORFIRY_V1, "amber-steel-worlds": AMBER_STEEL_WORLDS,
          "circle-of-life-worlds": CIRCLE_OF_LIFE_WORLDS,

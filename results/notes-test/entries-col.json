@@ -1,0 +1,47 @@
+[
+ {
+  "name": "NOTES-col",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "NONOTES-col",
+  "bot": "mooo-notes+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "OPP0",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "OPP1",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "OPP2",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "OPP3",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "OPP4",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "OPP6",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3"
+ },
+ {
+  "name": "OPP7",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2"
+ }
+]

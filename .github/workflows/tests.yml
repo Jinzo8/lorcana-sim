@@ -1,10 +1,28 @@
-# Runs on every pull request and every push to main, so a merge that breaks the code shows a red X on the PR
-# before it is merged, not when the next sim crashes. The Python job takes about a minute, the engine job several.
+# Python checks. Runs on every pull request and every push to main, so a merge that breaks the code shows a red X
+# on the PR before it is merged, not when the next sim crashes. About 4 minutes.
+# To save Actions minutes (the repo is private, so they are metered):
+#   - changes that touch only results/ write-ups or Markdown files skip it (results/baseline/ is compiled into the
+#     engine, so it still counts as code);
+#   - a newer push to the same pull request, or a newer merge to main, cancels the run still in progress.
+# The Rust engine checks are in engine.yml and run only when engine files change.
 name: tests
 on:
   pull_request:
+    paths:
+      - "**"
+      - "!results/**"
+      - "results/baseline/**"
+      - "!**/*.md"
   push:
     branches: [main]
+    paths:
+      - "**"
+      - "!results/**"
+      - "results/baseline/**"
+      - "!**/*.md"
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -21,31 +39,3 @@ jobs:
         run: "! git grep -nE '^(<<<<<<<|>>>>>>>) ' -- '*.py' '*.json' '*.md'"
       - name: Test suite
         run: python -m pytest -q tests
-  # The Rust engine: its own tests, then the safety nets in rust/parity/ci.sh (rules fuzzer, Python-vs-Rust engine
-  # parity, Python-vs-Rust bot parity). Built without LTO: the checks need correct binaries, not the fastest ones.
-  engine:
-    runs-on: ubuntu-latest
-    env:
-      CARGO_PROFILE_RELEASE_LTO: "off"
-      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - run: pip install numpy
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            rust/target
-          key: engine-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock') }}
-      - name: Build
-        run: cargo build --release
-        working-directory: rust
-      - name: Rust tests
-        run: cargo test --release --tests
-        working-directory: rust
-      - name: Rules fuzzer and parity
-        run: rust/parity/ci.sh

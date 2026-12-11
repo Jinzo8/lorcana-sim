@@ -20,7 +20,8 @@ from .thinking import mulligan_thinking, thinking
 
 # more samples than in batch sims: we only need one decision, so accuracy beats speed
 DEFAULT_AI = {"top_k": 6, "samples": 6, "all_challenges": True}
-PLAYBOOK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "playbook.md")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLAYBOOK = os.path.join(ROOT, "docs", "playbook.md")
 PLAYBOOK_HEADINGS = {"porfiry": "## Porfiry (", "porfiry-v1": "## Porfiry v1", "amber-steel-worlds": "## Amber/Steel",
                      "circle-of-life-worlds": "## Circle of Life"}
 
@@ -37,22 +38,35 @@ def describe(g, a):
     if k == "sing":
         return f"Sing {n(a[1])} with {', '.join(n(s) for s in a[2])}"
     if k == "quest":
-        return f"Quest with {n(a[1])} (+{g.lore_value(a[1])} lore)"
+        return f"Quest with {_which(g, a[1])} (+{g.lore_value(a[1])} lore)"
     if k == "challenge":
-        return f"Challenge {n(a[2])} with {n(a[1])}"
+        return f"Challenge {n(a[2])} with {_which(g, a[1])}"
     if k == "boost":
         return f"Boost {n(a[1])}"
     if k == "ability":
         on = f" on {n(a[3])}" if len(a) > 3 else ""
         return f"Use {n(a[1])}: {a[2].replace('_', ' ').upper()}{on}"
+    if k == "gen_ability":
+        return f"Use {n(a[1])}'s ability"
+    if k == "move":
+        return f"Move {n(a[1])} to {n(a[2])}"
     if k == "end":
         return "End turn"
     return str(a)
 
 
+def _which(g, u):
+    """The card's name, as "the other <name>" when another copy of it in play is already exerted (two Day Camp
+    Judys: one quested, the other challenges)."""
+    c = g.c(u)
+    other = any(v != u and g.name(v) == g.name(u) and g.c(v).exerted for v in g.players[c.owner].play) \
+        if not c.exerted else False
+    return ("the other " if other else "") + g.name(u)
+
+
 def _act_json(g, a, refs):
     out = {"kind": a[0], "text": describe(g, a)}
-    cards = [x for x in a[1:] if isinstance(x, int)]
+    cards = [x for x in a[1:] if isinstance(x, int)] if a[0] != "gen_ability" else [a[1]]   # not its ability number
     if a[0] == "sing":
         cards = [a[1]] + list(a[2])
     out["cards"] = [{"id": g.c(u).def_id, "name": g.name(u), "ref": refs.get(u)} for u in cards]
@@ -133,7 +147,19 @@ def _race(g, me):
                     f"they do in {fmt(t_op)}: {lead}."}
 
 
-def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True):
+def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True, rust_full=True, keep_game=False):
+    """use_rust: the move and plan come from the Rust search. rust_full: the whole answer comes from Rust
+    (rust/src/overlay: move text, plan, options, race, thinking, tips, mulligan); this Python code answers only
+    when that isn't available (binary missing or stale, LORCANA_ENGINE=python, a mulligan without a learned model)
+    or with keep_game. keep_game: also return the sim game the advice was built on and the plan's raw moves under
+    "_game", "_pols" and "_plan_raw" (not JSON; for advisor/replay_check.py), so it builds the answer in Python
+    around the same Rust moves (rust/parity/advise_full.py checks the two agree)."""
+    if use_rust and rust_full and not keep_game:
+        from lorcana import rust
+        ans = rust.advise({"full": True, "state": state, "bot": os.environ.get("LORCANA_ADVISE_BOT", "mooo+search"),
+                           "seed": seed, "plan_steps": plan_steps, "root": ROOT})
+        if ans and ans.get("best"):
+            return ans
     t0 = time.time()
     state = dict(state)
     me = state.get("me", 0)
@@ -237,6 +263,10 @@ def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True):
     out["warnings"] = _standin_warnings(g, me, plan_acts, all_actions, blind)
     out["confidence"] = "low" if out["warnings"] else "normal"
     out["ms"] = int((time.time() - t0) * 1000)
+    if keep_game:
+        out["_game"], out["_pols"] = g, pols
+    else:
+        out.pop("_plan_raw", None)
     return out
 
 
@@ -291,20 +321,22 @@ def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
     best_j = _act_json(g, best, refs)
     out["best"] = {**best_j, "score": None}
 
-    # suggested rest of turn: keep asking the look-ahead AI on a copy of the game
-    plan, plan_acts, raw = [], [], []
+    # suggested rest of turn: keep asking the look-ahead AI on a copy of the game, information first
+    line = _line(pol, pols, g, me, [best], plan_steps, known_only)
+    line = _info_first(g, me, line, lambda pre, must: _line(pol, pols, g, me, pre, plan_steps, known_only, must))
+    raw = line[0]
+    if raw[0] != best:
+        best = raw[0]
+        best_j = _act_json(g, best, refs)
+        out["best"] = {**best_j, "score": None}
+    plan, plan_acts = [], []
     h = g.clone()
     h.policies = pols
     h.logging = True
-    first = True
     try:
-        for _ in range(plan_steps):
-            acts = h.legal_actions()
-            a = best if first else pol.choose_action(h, me, known_only(h, acts))
-            first = False
+        for a in raw:
             plan.append(describe(h, a))
             plan_acts.append(_act_json(h, a, refs))
-            raw.append(a)
             if a[0] == "end":
                 break
             plan[-1], stop = _play_step(h, a, me, plan[-1])
@@ -315,6 +347,7 @@ def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
         plan.append("(wins the game)")
     out["plan"] = plan
     out["plan_actions"] = plan_acts
+    out["_plan_raw"] = raw
     out["lore_after_plan"] = [h.players[me].lore, h.players[1 - me].lore]
     # Other options and "why this move": rollout scores of the candidates. The AI always inks first and
     # picks the ink card by a separate rule, so after an ink suggestion score the decision that follows it.
@@ -335,6 +368,71 @@ def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
         why = [("ink", describe(g, best))] + why
     out["_why"] = why
     return best, h
+
+
+def _line(pol, pols, g, me, prefix, plan_steps, known_only, must=1):
+    """Play `prefix`, then keep asking the AI until our turn ends, on a copy: (moves, won, game after). None if one of
+    the first `must` prefix moves isn't legal; the prefix moves after those are followed while they stay legal."""
+    h = g.clone()
+    h.policies = pols
+    raw = []
+    follow = len(prefix)
+    try:
+        for k in range(plan_steps):
+            if k < follow and prefix[k] not in h.legal_actions():
+                if k < must:
+                    return None
+                follow = k
+            if k < follow:
+                a = prefix[k]
+            else:
+                a = pol.choose_action(h, me, known_only(h, h.legal_actions()))
+            raw.append(a)
+            if a[0] == "end":
+                break
+            h.do(a)
+            if h.active != me:
+                break
+    except GameOver:
+        return raw, True, h
+    return raw, False, h
+
+
+def _outcome(h, me):
+    """What a plan leaves for us (lore, ink, our characters, minus theirs), to compare two orders of a turn."""
+    return h.players[me].lore, len(h.players[me].inkwell), len(h.chars(me)), -len(h.chars(1 - me))
+
+
+def _info_first(g, me, line, replan):
+    """Information first (Hayden 2026-12-10): a move that draws or looks at cards (lorcana.sanity.info_move: Judy
+    Hopps - Uncovering Clues' quest, a draw song, ...) goes to the front of the turn when the plan makes it anyway,
+    then the turn's ink (so the ink choice sees what was found), then the rest in the plan's order (the overlay plans
+    again after every real move, so from what the card finds). Each change is kept only if the turn ends no worse
+    (_outcome); up to two information moves. rust/src/bin/advise.rs info_first does the same for the Rust search."""
+    from lorcana.sanity import info_move
+    fixed, infos = 0, 0
+    while not line[1]:
+        raw = line[0]
+        want = (lambda a: info_move(g, me, a)) if infos < 2 else (lambda a: a[0] == "ink")
+        i = next((i for i in range(fixed, len(raw)) if want(raw[i])), None)
+        if i is None:
+            if infos < 2:
+                infos = 2   # no (more) information moves: on to the ink
+                continue
+            break
+        if i > fixed:
+            alt = replan(raw[:fixed] + [raw[i]] + [a for j, a in enumerate(raw) if j >= fixed and j != i], fixed + 1)
+            if alt is None or not (alt[1] or _outcome(alt[2], me) >= _outcome(line[2], me)):
+                if infos >= 2:
+                    break
+                infos = 2
+                continue
+            line = alt
+        fixed += 1
+        if infos >= 2:
+            break   # the ink is placed
+        infos += 1
+    return line
 
 
 def _fmt(a):
@@ -359,7 +457,8 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
         rust._warn(f"advise: Rust's move {ans['plan'][0]} isn't legal in the Python game; using the Python AI")
         return None
     best = by[ans["plan"][0]]
-    plan, plan_acts, games = [], [], []
+    plan, plan_acts, games, raw = [], [], [], []
+    cut = None
     h = g.clone()
     h.policies = pols
     h.logging = True
@@ -367,8 +466,10 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
         for t in ans["plan"]:
             legal = {_fmt(a): a for a in h.legal_actions()}
             if t not in legal:
+                cut = t
                 break   # the copies drifted apart (a random effect): stop the plan here
             a = legal[t]
+            raw.append(a)
             games.append(h.clone())
             plan.append(describe(h, a))
             plan_acts.append(_act_json(h, a, refs))
@@ -383,7 +484,7 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
                 plan.append("(wins the game)")
     except GameOver:
         plan.append("(wins the game)")
-    out = {"plan": plan, "plan_actions": plan_acts, "lore_after_plan": [h.players[me].lore, h.players[1 - me].lore]}
+    out = {"plan": plan, "plan_actions": plan_acts, "_plan_raw": raw, "lore_after_plan": [h.players[me].lore, h.players[1 - me].lore]}
     best_j = _act_json(g, best, refs)
     out["best"] = {**best_j, "score": None}
     # other options: the search's mean rollout win chance for each candidate it played out
@@ -399,8 +500,15 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
     why = [(r["score"], r["text"]) for r in ranking][:2]
     if best[0] == "ink":
         why = [("ink", describe(g, best))] + why
+    elif not why:
+        from lorcana.sanity import info_move
+        if info_move(g, me, best):
+            # information first, and the plan stops at what it finds: the search's scores are for a later step
+            why = [("info", describe(g, best))]
     out["score_kind"] = "win chance %"
     out["rust_ms"] = ans.get("ms")
+    if cut is not None:
+        out["plan_cut"] = cut    # Rust's next move that the Python game doesn't allow (the shown plan stops before it)
     return {"out": out, "best": best, "after": h, "why": why}
 
 

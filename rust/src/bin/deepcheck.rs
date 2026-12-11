@@ -33,6 +33,9 @@ impl Policy for Rec {
     fn typed_decisions(&self) -> bool {
         self.inner.typed_decisions()
     }
+    fn tracks_calls(&self) -> bool {
+        self.inner.tracks_calls()
+    }
     fn has_decide(&self) -> bool {
         self.inner.has_decide()
     }

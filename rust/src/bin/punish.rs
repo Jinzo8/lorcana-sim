@@ -45,6 +45,9 @@ impl Policy for Watch {
     fn typed_decisions(&self) -> bool {
         self.pol.typed_decisions()
     }
+    fn tracks_calls(&self) -> bool {
+        self.pol.tracks_calls()
+    }
     fn has_decide(&self) -> bool {
         self.pol.has_decide()
     }

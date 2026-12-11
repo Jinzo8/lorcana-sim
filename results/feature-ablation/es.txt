@@ -1,0 +1,74 @@
+FULL        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 emerald-steel-mexico     value 0 policy true
+NO-D1       mooo-v5+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=1 emerald-steel-mexico     value 0 policy true
+NO-MULL     mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=0 emerald-steel-mexico     value 0 policy true
+NO-DEEP     mooo-nodeep+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 emerald-steel-mexico     value 0 policy true
+NO-NOTES    mooo-notes+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 emerald-steel-mexico     value 0 policy true
+NO-FOCUS    mooo-nofocus+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 emerald-steel-mexico     value 0 policy true
+NO-EXPOSE   mooo-noexpose+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 emerald-steel-mexico     value 0 policy true
+NO-QCAND    mooo+search:sims=36,cands=6,depth=3,quest_cand=false,leaf_tie=0.01 emerald-steel-mexico     value 0 policy true
+NO-TIE      mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0 emerald-steel-mexico     value 0 policy true
+[1/40 16s] FULL vs NO-D1: 2-0 (FULL)
+[2/40 24s] FULL vs NO-DEEP: 0-2 (NO-DEEP)
+[3/40 37s] FULL vs NO-NOTES: 1-2 (NO-NOTES)
+[4/40 39s] FULL vs NO-FOCUS: 2-1 (FULL)
+[5/40 43s] FULL vs NO-MULL: 0-2 (NO-MULL)
+[6/40 58s] FULL vs NO-EXPOSE: 1-2 (NO-EXPOSE)
+[7/40 80s] NO-MULL vs FULL: 1-2 (FULL)
+[8/40 88s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[9/40 94s] FULL vs NO-TIE: 2-0 (FULL)
+[10/40 101s] NO-DEEP vs FULL: 1-2 (FULL)
+[11/40 102s] NO-NOTES vs FULL: 2-0 (NO-NOTES)
+[12/40 107s] NO-D1 vs FULL: 2-0 (NO-D1)
+[13/40 117s] NO-FOCUS vs FULL: 0-2 (FULL)
+[14/40 119s] NO-EXPOSE vs FULL: 0-2 (FULL)
+[15/40 124s] NO-QCAND vs FULL: 1-2 (FULL)
+[16/40 132s] NO-TIE vs FULL: 0-2 (FULL)
+[17/40 135s] FULL vs NO-MULL: 1-2 (NO-MULL)
+[18/40 156s] FULL vs NO-DEEP: 2-1 (FULL)
+[19/40 156s] FULL vs NO-NOTES: 0-2 (NO-NOTES)
+[20/40 168s] FULL vs NO-FOCUS: 1-2 (NO-FOCUS)
+[21/40 171s] FULL vs NO-D1: 2-1 (FULL)
+[22/40 181s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[23/40 185s] FULL vs NO-EXPOSE: 2-0 (FULL)
+[24/40 190s] FULL vs NO-TIE: 0-2 (NO-TIE)
+[25/40 196s] NO-MULL vs FULL: 2-1 (NO-MULL)
+[26/40 208s] NO-NOTES vs FULL: 1-2 (FULL)
+[27/40 211s] NO-FOCUS vs FULL: 1-2 (FULL)
+[28/40 218s] NO-DEEP vs FULL: 2-1 (NO-DEEP)
+[29/40 227s] NO-D1 vs FULL: 0-2 (FULL)
+[30/40 231s] NO-EXPOSE vs FULL: 2-1 (NO-EXPOSE)
+[31/40 236s] NO-QCAND vs FULL: 1-2 (FULL)
+[32/40 242s] FULL vs NO-MULL: 2-0 (FULL)
+[33/40 246s] NO-TIE vs FULL: 2-1 (NO-TIE)
+[34/40 258s] FULL vs NO-NOTES: 2-1 (FULL)
+[35/40 261s] FULL vs NO-D1: 2-1 (FULL)
+[36/40 265s] FULL vs NO-FOCUS: 1-2 (NO-FOCUS)
+[37/40 273s] FULL vs NO-EXPOSE: 2-0 (FULL)
+[38/40 281s] FULL vs NO-TIE: 0-2 (NO-TIE)
+[39/40 296s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[40/40 304s] FULL vs NO-DEEP: 2-1 (FULL)
+
+40 matches in 303.8s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   FULL        emerald-steel-mexico        63 21-0-19   54-50
+2   NO-NOTES    emerald-steel-mexico         9   3-0-2     8-5
+3   NO-QCAND    emerald-steel-mexico         9   3-0-2     8-7
+4   NO-MULL     emerald-steel-mexico         9   3-0-2     7-6
+5   NO-TIE      emerald-steel-mexico         9   3-0-2     6-5
+6   NO-DEEP     emerald-steel-mexico         6   2-0-3     7-7
+7   NO-FOCUS    emerald-steel-mexico         6   2-0-3     6-8
+8   NO-EXPOSE   emerald-steel-mexico         6   2-0-3     4-8
+9   NO-D1       emerald-steel-mexico         3   1-0-4     4-8
+
+games won, row vs column:
+                  FULL   NO-NOTES   NO-QCAND    NO-MULL     NO-TIE    NO-DEEP   NO-FOCUS  NO-EXPOSE      NO-D1
+FULL                 -        5-8        7-8        6-7        5-6        7-7        8-6        8-4        8-4
+NO-NOTES           8-5          -        0-0        0-0        0-0        0-0        0-0        0-0        0-0
+NO-QCAND           8-7        0-0          -        0-0        0-0        0-0        0-0        0-0        0-0
+NO-MULL            7-6        0-0        0-0          -        0-0        0-0        0-0        0-0        0-0
+NO-TIE             6-5        0-0        0-0        0-0          -        0-0        0-0        0-0        0-0
+NO-DEEP            7-7        0-0        0-0        0-0        0-0          -        0-0        0-0        0-0
+NO-FOCUS           6-8        0-0        0-0        0-0        0-0        0-0          -        0-0        0-0
+NO-EXPOSE          4-8        0-0        0-0        0-0        0-0        0-0        0-0          -        0-0
+NO-D1              4-8        0-0        0-0        0-0        0-0        0-0        0-0        0-0          -

@@ -206,3 +206,9 @@ A keep holding a damage sweeper and a damaged-only sweeper (Malicious + Wither) 
 keep-or-not deals: hands dealt both now keep both 38 of 44 (v1: 0; old: 0); Wither without Malicious is kept 17 of
 51 (v1: 40). Same 256 paired games: **27.0% -> 28.9% (+2.0 ± 4.8)**; Amber/Steel -1.6 ± 6.5, Princess +5.5 ± 7.0
 (`col-256/paired-sweep-v2.jsonl`). Same picture as v1: small, positive, not proven.
+
+**Default (Hayden, 2026-12-11):** on for Circle of Life only. Roster bots get `mull_sweep_col` (weight 1 when the
+deck matches the "circle-of-life" deck note), so Emerald/Amethyst and every other deck mulligan as before.
+Check, 1,200 MOOO keeps vs Amber/Steel and Princess: Circle of Life kept Malicious 59 of 59, Emerald/Amethyst 0 of
+62. `+cfg:mull_sweep_col=0` turns it off; `+cfg:mull_sweep=W` turns it on for every deck. The ladder gauntlet is
+pinned with `mull_sweep_col=0`.
