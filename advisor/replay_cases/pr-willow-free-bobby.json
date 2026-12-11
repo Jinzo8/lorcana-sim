@@ -1,0 +1,142 @@
+{
+ "name": "Grandmother Willow makes Bobby Zimuruski free: ink something else",
+ "pr": null,
+ "note": "Hayden 2026-12-11: turn 2, 1 ink, Willow x2 + Bobby Zimuruski - Spray Cheese Kid in hand. The overlay said ink Bobby, play Willow, quest; Willow's SMOOTH THE WAY makes Bobby cost 0, so ink another card, play Willow, then Bobby for free.",
+ "expect_clean": [
+  "inked-discount",
+  "illegal",
+  "hidden-info"
+ ],
+ "state": {
+  "me": 1,
+  "active": 1,
+  "first": 1,
+  "turn": 3,
+  "phase": "main",
+  "players": [
+   {
+    "lore": 0,
+    "inked": false,
+    "ink_drops": 0,
+    "hand_count": 6,
+    "deck_count": 52,
+    "play": [
+     {
+      "id": "14-23",
+      "exerted": false,
+      "damage": 0,
+      "dry": false,
+      "under": [],
+      "str_mod": 0
+     }
+    ],
+    "discard": [],
+    "inkwell_count": 1,
+    "ink_ready": 0
+   },
+   {
+    "lore": 0,
+    "inked": false,
+    "ink_drops": 0,
+    "hand": [
+     {
+      "id": "11-206"
+     },
+     {
+      "id": "13-80"
+     },
+     {
+      "id": "14-15"
+     },
+     {
+      "id": "11-206"
+     },
+     {
+      "id": "11-9"
+     },
+     {
+      "id": "9-78"
+     }
+    ],
+    "deck_count": 52,
+    "play": [
+     {
+      "id": "2-27",
+      "exerted": false,
+      "damage": 0,
+      "dry": true,
+      "under": [],
+      "str_mod": 0
+     }
+    ],
+    "discard": [],
+    "inkwell_count": 1,
+    "ink_ready": 1,
+    "chars_played": 0
+   }
+  ],
+  "cards": {},
+  "my_deck": [
+   "3-18",
+   "3-18",
+   "3-18",
+   "3-18",
+   "9-78",
+   "9-78",
+   "9-78",
+   "3-90",
+   "3-90",
+   "9-6",
+   "9-6",
+   "9-6",
+   "9-6",
+   "11-9",
+   "11-9",
+   "11-20",
+   "11-20",
+   "11-206",
+   "11-206",
+   "11-206",
+   "11-206",
+   "12-86",
+   "12-86",
+   "12-86",
+   "12-86",
+   "12-22",
+   "12-22",
+   "12-22",
+   "13-18",
+   "13-18",
+   "13-18",
+   "13-18",
+   "13-80",
+   "13-80",
+   "14-15",
+   "14-15",
+   "14-15",
+   "14-15",
+   "14-92",
+   "14-92",
+   "14-92",
+   "14-241",
+   "14-241",
+   "14-241",
+   "14-241",
+   "14-18",
+   "14-18",
+   "12-22",
+   "11-20",
+   "11-20",
+   "14-92",
+   "3-90",
+   "11-9",
+   "11-9",
+   "2-27",
+   "2-27",
+   "12-26",
+   "12-26",
+   "12-26",
+   "9-78"
+  ]
+ }
+}
