@@ -11,14 +11,14 @@ only from the first game of round 1 onward.
 | 18 | CODY (Amber/Steel) | CODY (Amber/Steel) | 2-11 vs 1-12 | 27% vs 24% | 2-6 vs 1-7 | ZACH 5th-6th vs SEGHER-CIRCLE 7th-8th |
 | 19 | MOOO-TIE (Emerald/Steel) | MOOO-LEAFX (Emerald/Steel) | 3-12 vs 1-12 | 32% vs 23% | 2-6 vs 1-7 | SEGHER-ER 7th-8th both |
 | 20 | MOOO-NOEXPOSE (Princess) | MOOO-TIE (Emerald/Steel) | 8-14 vs 2-11 | 39% vs 23% | 5-3 vs 2-6 | SEGHER-EA **3rd** vs 5th-6th |
-| all | aggro 3/3 | aggro 3/3 | 13-37 vs 4-35 | 33% vs 23% | 9-15 vs 4-20 | |
+| all | aggro 3/3 | aggro 3/3 | 13-37 vs 4-35 | 34% vs 23% | 9-15 vs 4-20 | |
 
 - Round 1, game 1 (the only game whose seat was forced): control won 12 of 24 on the play, 5 of 24 on the draw.
   All round-1 games: control 24 of 59 vs 14 of 57.
 - Seed 20: SEGHER on Emerald/Amethyst won its first three series in the winners bracket (MOOO-FUND, MOOO-FOCUS,
   MOOO-LEAFX), lost the winners final 0-2 to MOOO-NOEXPOSE and the losers final 1-2 to MOOO-LEAFX: 3rd place, the
   best control finish in any of the seven brackets so far.
-- Aggro still won every title. Going first is worth a lot in the sim (it won 62-71% of games per bracket), so who
+- Aggro still won every title. Going first is worth a lot in the sim (it won 57-71% of games per bracket), so who
   starts round 1 moves control's results more than any bot difference seen in these brackets.
 
 Caveat: three Bo3 brackets per side are a small sample; the round-1 game-1 split (12/24 vs 5/24) is the cleanest
