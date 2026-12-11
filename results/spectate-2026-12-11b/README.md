@@ -119,3 +119,46 @@ inked, nothing when they inked nothing. Rerun on the same 516 turns (`turns-huma
   Fit p' = sigmoid(0.91 logit(p) + 0.30); log loss 0.518 raw, 0.509 fitted, and on held-out games 0.534 to 0.531.
   The steady +3 to +8 points is this player winning 52% of the turns sampled. The flat curve in finding 6 came from
   the spectator's hidden hands, so the overlay's numbers were left alone.
+
+## Singing, looked at again with real hands (Hayden: "look harder into 1")
+
+The spectator replay can't settle it (hidden hands), so: the 150 replays above, mover's real hand, every song in hand
+at the start of a turn (`songs_full.py calib-turns.jsonl calib-decisions.jsonl`). Replays rarely name the singers, so
+a song that left the ready ink untouched counts as sung. 1,379 turns; the bot's plan stops at a draw on 442.
+
+| Song in hand, a singer ready (190) | human | bot | bot, sing_keep + sing_draw |
+| --- | --- | --- | --- |
+| sang it | 75 | 37 | 70 |
+| paid ink for it | 25 | 27 | 24 |
+| inked it | 13 | 38 | 7 |
+| kept it | 79 | 39 | 36 |
+| (plan stopped at a draw before it) | | 51 | 55 |
+
+All songs: sung 145 / 91 / 130, songs inked 58 / 88 / 53. So the gap is real: of the 75 songs the human sang with a
+singer ready, the bot sang 22, paid for 14, inked 14 and kept 11. Strike a Good Match: human sang 11 and inked 4,
+bot sang 2 and inked 9. Della's Moon Lullaby: 4 sung to 0, 3 inked to 7.
+
+**Cause.** The ink drop is decided before the search runs (`HumanPolicy::ink_step`, "how: ink"), from keep values
+that don't know a ready character can sing the song for free. Humans do it the other way round: sing the draw song
+first, then choose the ink with the new cards in hand (01a19d45 turn 7, 01a1cc13 turn 4, 01a0175d turn 5).
+
+**Two switches** (`BotConfig`, rust/src/bot/human.rs):
+- `sing_draw`: when a free song that draws is singable (card text, `greedy::draw_keep`), sing it before the ink
+  step, cheapest singers first. **On by default** for the roster bots except -v4; `-nosingdraw` turns it off, its
+  rollouts too. The gauntlet in `results/ladder/ladder.json` is pinned with `-nosingdraw`.
+- `sing_keep`: don't ink a song a ready character could sing right now when another card can be inked. Opt-in
+  (`+cfg:sing_keep=true`).
+
+**Ladder**, paired, cody/matt/mooo, 324 shared games each (`ladder-sing-*.txt`), against `mooo+search` at 71.9%:
+
+| | score | change |
+| --- | --- | --- |
+| sing_draw (search bot only) | 73.8% | +1.9 ± 1.8, control decks +10.0 ± 8.1 |
+| sing_keep | 71.0% | -0.9 ± 2.4 |
+| both | 71.9% | +0.0 ± 2.5 |
+| sing_draw as the default (rollouts too) vs the same build with `-nosingdraw` | 72.8% both | +0.0 ± 1.2 |
+
+Read with care: the `-nosingdraw` build should replay the first baseline game for game and scored 72.8% to its
+71.9%, so about a point of run-to-run noise sits under all of these. sing_draw is somewhere between no change and
++2 on this ladder, and it is what the human does; sing_keep shows nothing and stays off.
+`cargo test --release --tests` passes. The Python-parity (-v4) bots keep both off; the parity diff was not rerun.
