@@ -219,7 +219,7 @@ pub fn resist(g: &Game, uid: Uid) -> i32 {
 /// Python _kw: has keyword `kw` (a CardDef field name).
 fn kw(g: &Game, uid: Uid, kw: &str, base: bool) -> bool {
     let c = g.c(uid);
-    if g.has_auras() && gn::aura_flag(g, uid, &format!("no_kw:{kw}"), None) {
+    if g.has_auras() && gn::aura_flag(g, uid, &gn::kw_key("no_kw:", kw), None) {
         return false;
     }
     if base {

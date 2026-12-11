@@ -112,6 +112,10 @@ pub struct Game {
     pub defer: Option<Vec<(u8, BanishInfo, Deferred)>>,
     /// card def indexes with continuous effects on other cards (Python aura_ids), and with event triggers
     pub aura_ids: Vec<u16>,
+    /// every key the statics of `aura_ids` can add to (generic::static_total is 0 for any other key)
+    pub aura_keys: Vec<&'static str>,
+    /// every "aflag" name of `aura_ids` (generic::aura_flag is false for any other name)
+    pub aura_flags: Vec<&'static str>,
     pub ev_ids: Vec<u16>,
     pub reveal_colors: bool,
     /// colours of each player's deck once revealed (lorcana/matchup.py)
@@ -178,6 +182,8 @@ impl Game {
             drop_used: 0,
             defer: None,
             aura_ids: Vec::new(),
+            aura_keys: Vec::new(),
+            aura_flags: Vec::new(),
             ev_ids: Vec::new(),
             reveal_colors: false,
             public_colors: None,
@@ -218,6 +224,8 @@ impl Game {
             drop_used: self.drop_used,
             defer: None, // a lookahead copy taken mid-batch resolves its own banishes at once
             aura_ids: self.aura_ids.clone(),
+            aura_keys: self.aura_keys.clone(),
+            aura_flags: self.aura_flags.clone(),
             ev_ids: self.ev_ids.clone(),
             reveal_colors: self.reveal_colors,
             public_colors: self.public_colors,
@@ -240,7 +248,25 @@ impl Game {
                 e.push(i);
             }
         }
+        let mut keys: Vec<&'static str> = Vec::new();
+        for &i in a.iter() {
+            for k in gn::static_keys(i) {
+                if !keys.contains(&k.as_str()) {
+                    keys.push(k.as_str());
+                }
+            }
+        }
+        let mut flags: Vec<&'static str> = Vec::new();
+        for &i in a.iter() {
+            for &f in gn::aflag_names(i) {
+                if !flags.contains(&f) {
+                    flags.push(f);
+                }
+            }
+        }
         self.aura_ids = a;
+        self.aura_keys = keys;
+        self.aura_flags = flags;
         self.ev_ids = e;
     }
 
@@ -892,7 +918,8 @@ impl Game {
                     return self.end_game(Some(p));
                 }
             }
-            let aura = self.has_auras();
+            // willpower only differs from the printed value through auras that touch "wp" (static_total)
+            let aura = self.has_auras() && self.aura_keys.contains(&"wp");
             let mut doomed = Vec::new();
             for p in 0..2u8 {
                 for &u in self.pl(p).play.iter() {
@@ -1159,6 +1186,27 @@ impl Game {
             n += gn::move_mod(self, u, loc);
         }
         n.max(0)
+    }
+
+    /// The Quest actions of `legal_actions`, in the same order, without building the rest (lethal checks quest
+    /// out whole turns inside search rollouts). Keep in step with the quest lines of `legal_actions`.
+    pub fn quest_actions(&self) -> Vec<Action> {
+        let p = self.active;
+        let mut acts = Vec::new();
+        for u in self.chars(p) {
+            let c = self.c(u);
+            if c.exerted {
+                continue;
+            }
+            if !self.is_dry(u) {
+                if !c.d.handwritten && self.flag(u, "quest_fresh") && ab::can_quest(self, u) {
+                    acts.push(Action::Quest(u));
+                }
+            } else if !ab::has_reckless(self, u) && ab::can_quest(self, u) {
+                acts.push(Action::Quest(u));
+            }
+        }
+        acts
     }
 
     pub fn legal_actions(&self) -> Vec<Action> {

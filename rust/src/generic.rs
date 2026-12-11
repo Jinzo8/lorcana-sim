@@ -1033,14 +1033,33 @@ fn ev_ok(g: &Game, u: Uid, who: &Val, ctx: &Ctx) -> bool {
 }
 
 /// Continuous rule effects from cards in play: statics ("aflag", name, fn(g, src, u, ctx) -> bool).
+/// Per card def: the names of its "aflag" statics (`aura_flag` skips cards without the name asked for).
+pub(crate) fn aflag_names(idx: u16) -> &'static [&'static str] {
+    static T: OnceLock<Vec<Vec<&'static str>>> = OnceLock::new();
+    let t = T.get_or_init(|| {
+        (0..db().cards.len())
+            .map(|i| {
+                abil(i as u16)
+                    .map(|a| &a.statics[..])
+                    .unwrap_or(&[])
+                    .iter()
+                    .filter(|st| st.at(0).is_str("aflag"))
+                    .map(|st| st.at(1).str())
+                    .collect()
+            })
+            .collect()
+    });
+    t.get(idx as usize).map(|v| &v[..]).unwrap_or(&[])
+}
+
 pub fn aura_flag(g: &Game, u: Uid, name: &str, ctx: Option<AuraCtx>) -> bool {
-    if !g.has_auras() {
+    if !g.has_auras() || !g.aura_flags.contains(&name) {
         return false;
     }
     for q in 0..2u8 {
         for &s in g.pl(q).play.iter() {
             let sd = g.c(s).d.idx;
-            if g.aura_ids.contains(&sd) {
+            if g.aura_ids.contains(&sd) && aflag_names(sd).contains(&name) {
                 for st in abil(sd).unwrap().statics.iter() {
                     if st.at(0).is_str("aflag") && st.at(1).is_str(name) {
                         if let Native::AFlag(f) = st.at(2).native() {
@@ -1618,15 +1637,47 @@ fn who_ok(g: &Game, src: Uid, who: &Val, u: Uid) -> bool {
 }
 
 /// Sum of static (aura) bonuses for card u: key is 'str'/'wp'/'lore'/'sing' or 'kw:<keyword>'.
+/// Per card def: the keys its statics can add to in `static_total` ("aura" changes, "stat_fn", "aura_per").
+/// A card whose list lacks the key adds nothing to it, so `static_total` skips it without walking its statics.
+pub(crate) fn static_keys(idx: u16) -> &'static [String] {
+    static T: OnceLock<Vec<Vec<String>>> = OnceLock::new();
+    let t = T.get_or_init(|| {
+        (0..db().cards.len())
+            .map(|i| {
+                let mut keys: Vec<String> = Vec::new();
+                let mut add = |k: String| {
+                    if !keys.contains(&k) {
+                        keys.push(k)
+                    }
+                };
+                for st in abil(i as u16).map(|a| &a.statics[..]).unwrap_or(&[]) {
+                    match st.at(0).str() {
+                        "aura" => {
+                            for ch in st.at(2).list() {
+                                add(if ch.at(0).is_str("mod") { ch.at(1).str().to_string() } else { format!("kw:{}", ch.at(1).str()) });
+                            }
+                        }
+                        "stat_fn" => add(st.at(1).str().to_string()),
+                        "aura_per" => add(st.at(2).str().to_string()),
+                        _ => {}
+                    }
+                }
+                keys
+            })
+            .collect()
+    });
+    t.get(idx as usize).map(|v| &v[..]).unwrap_or(&[])
+}
+
 pub fn static_total(g: &Game, u: Uid, key: &str) -> i32 {
-    if !g.has_auras() {
+    if !g.has_auras() || !g.aura_keys.iter().any(|k| *k == key) {
         return 0;
     }
     let mut total = 0;
     for q in 0..2u8 {
         for &s in g.pl(q).play.iter() {
             let sd = g.c(s).d.idx;
-            if !g.aura_ids.contains(&sd) {
+            if !static_keys(sd).iter().any(|k| k == key) || !g.aura_ids.contains(&sd) {
                 continue;
             }
             for st in abil(sd).unwrap().statics.iter() {
@@ -1719,6 +1770,21 @@ pub fn temp_total(c: &CardInst, key: &str) -> i32 {
     n
 }
 
+/// `prefix` + `kw` ("kw:evasive", "no_kw:ward"), without building a String for the keywords the engine checks
+/// on every move (keyword checks run inside every search rollout).
+pub fn kw_key(prefix: &'static str, kw: &str) -> std::borrow::Cow<'static, str> {
+    macro_rules! keys {
+        ($($k:literal),*) => {
+            match (prefix, kw) {
+                $(("kw:", $k) => return concat!("kw:", $k).into(), ("no_kw:", $k) => return concat!("no_kw:", $k).into(),)*
+                _ => {}
+            }
+        };
+    }
+    keys!("support", "alert", "evasive", "rush", "ward", "bodyguard", "reckless", "vanish", "resist", "challenger", "singer");
+    format!("{prefix}{kw}").into()
+}
+
 /// Does u currently have keyword kw (lower case) from its card, a temporary effect, or an aura?
 pub fn granted(g: &Game, u: Uid, kw: &str) -> bool {
     let c = g.c(u);
@@ -1740,7 +1806,7 @@ pub fn granted(g: &Game, u: Uid, kw: &str) -> bool {
     if base {
         return true;
     }
-    let key = format!("kw:{kw}");
+    let key = kw_key("kw:", kw);
     if temp_total(c, &key) > 0 {
         return true;
     }
