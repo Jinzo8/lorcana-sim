@@ -18,6 +18,8 @@
 //!                                          (bot/handink.rs), on by default for search bots
 //!   "zach-noreach"                         never ink the only playable card, even below an unreachable one (BotConfig
 //!                                          ink_reach, on by default)
+//!   "zach-nodeckout"                       without the deck-out guard in evaluate (BotConfig deck_out, on by default)
+//!   "zach-nomovefirst"                     without moving into a paying location first (sanity::move_first)
 //!   "zach-noexpose"                        the search without the free-kill quest penalty (bot/expose.rs), on by
 //!                                          default (expose=0.01)
 //!   "mooo+cfg:principles=1,race=0.5"       any numeric or on/off BotConfig field set by name (BotConfig::set);
@@ -238,6 +240,9 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     // off, "-deep@..." sets the pieces and weights
     if cfg.net != super::human::Net::V4 && !cfg.pure {
         cfg.deep = super::deep::DeepCfg::all();
+        // the deck-out guard and "move into a paying location first" (spectated games, 2026-12-11)
+        cfg.deck_out = super::eval::DECK_OUT;
+        cfg.move_first = true;
     }
     let name: &'static str = match lower.as_str() {
         "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" | "segher" | "deven" => crate::state::intern(&lower),
@@ -304,6 +309,12 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // ink_reach, on by default); its search's rollout bot too
     let no_reach = name.contains("-noreach");
     let name = &name.replace("-noreach", "");
+    // "-nodeckout": no deck-out guard in evaluate (BotConfig deck_out, on by default); its rollouts too
+    let no_deckout = name.contains("-nodeckout");
+    let name = &name.replace("-nodeckout", "");
+    // "-nomovefirst": no "move into a paying location first" (BotConfig move_first, on by default); its rollouts too
+    let no_movefirst = name.contains("-nomovefirst");
+    let name = &name.replace("-nomovefirst", "");
     // "-noexpose": the search without the free-kill quest penalty (bot/expose.rs), on by default
     let no_expose = name.contains("-noexpose");
     let name = &name.replace("-noexpose", "");
@@ -406,6 +417,22 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
         if let Some(c) = s.search.as_mut() {
             if !c.roll.contains("ink_reach") {
                 c.roll = if c.roll.contains("+cfg:") { format!("{},ink_reach=false", c.roll) } else { format!("{}+cfg:ink_reach=false", c.roll) };
+            }
+        }
+    }
+    for (off, key) in [(no_deckout, "deck_out=0"), (no_movefirst, "move_first=false")] {
+        if !off {
+            continue;
+        }
+        if key.starts_with("deck_out") {
+            s.cfg.deck_out = 0.0;
+        } else {
+            s.cfg.move_first = false;
+        }
+        if let Some(c) = s.search.as_mut() {
+            let k = key.split('=').next().unwrap();
+            if !c.roll.contains(k) {
+                c.roll = if c.roll.contains("+cfg:") { format!("{},{key}", c.roll) } else { format!("{}+cfg:{key}", c.roll) };
             }
         }
     }

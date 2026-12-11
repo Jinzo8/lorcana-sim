@@ -92,6 +92,14 @@ pub struct BotConfig {
     /// costlier card above our ink): without it a small hand can sit on 2-3 ink for the rest of the game.
     /// On by default; bot names ending "-noreach" (or `+cfg:ink_reach=false`) turn it off
     pub ink_reach: bool,
+    /// deck-out guard (eval::deck_short): weight per card the deck is short of one draw per turn left plus a margin,
+    /// so optional draws and self-mill stop when the deck runs low. Spectated games 2026-12-11. Off here (the
+    /// -v4 bots stay the Python bots); the roster turns it on at eval::DECK_OUT for the others, and bot names with "-nodeckout" (or `+cfg:deck_out=0`) turn it off, for their rollouts too
+    pub deck_out: f64,
+    /// move first (sanity::move_first): before a quest or challenge with a character, or before ending the turn,
+    /// move into one of our locations whose "moves here" trigger pays now (Merlin's Shop and Smithy). Spectated
+    /// games 2026-12-11. On in the roster except for the -v4 bots; "-nomovefirst" (or `+cfg:move_first=false`) turns it off
+    pub move_first: bool,
     /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
     /// decks it knows (others keep the human mulligan); 0 = off
     pub mull_model: f64,
@@ -173,6 +181,7 @@ impl BotConfig {
             "er_line" => self.er_line = num()?,
             "goal_w" => self.goal_w = num()?,
             "race" => self.race = num()?,
+            "deck_out" => self.deck_out = num()?,
             "mull_model" => self.mull_model = num()?,
             "song_keep" => self.song_keep = num()?,
             "draw_keep" => self.draw_keep = num()?,
@@ -194,6 +203,7 @@ impl BotConfig {
             "notes" => self.notes = flag()?,
             "lethal" => self.lethal = flag()?,
             "ink_reach" => self.ink_reach = flag()?,
+            "move_first" => self.move_first = flag()?,
             "pure" => self.pure = flag()?,
             "ink_human" => self.ink_human = flag()?,
             _ => return Err(format!("unknown bot setting {key} (see BotConfig::set in bot/human.rs)")),
@@ -336,6 +346,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         deep: super::deep::DeepCfg::default(),
         lethal: false,
         ink_reach: true,
+        deck_out: 0.0,
+        move_first: false,
         mull_model: 0.0,
         song_keep: 0.0,
         draw_keep: 0.0,
@@ -434,6 +446,7 @@ impl HumanPolicy {
     /// GreedyPolicy.choose_action: prune moves that can't help, pick, then the Support plan and challenge-first
     pub fn choose_action_py(&mut self, g: &Game, p: u8, actions: &[Action]) -> Action {
         super::deep::set_engine_w(self.cfg.deep.engine);
+        super::eval::set_deck_w(self.cfg.deck_out);
         let actions = if actions.len() > 1 { sanity::prune(g, p, actions, !self.gr.simulating) } else { actions.to_vec() };
         // GreedyPolicy.choose_action: _with_w around _choose_action only (not the pruning or the checks after it)
         let w = self.gr.w;
@@ -444,6 +457,11 @@ impl HumanPolicy {
             }
             if let Some(b) = sanity::challenge_first(g, p, &a, &actions) {
                 a = b;
+            }
+            if self.cfg.move_first {
+                if let Some(b) = sanity::move_first(g, p, &a, &actions) {
+                    a = b;
+                }
             }
         }
         a
@@ -472,6 +490,7 @@ impl HumanPolicy {
     /// GreedyPolicy.choose_ink's decision: Ok(the ink move), or Err(the other moves) when it would not ink now.
     pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
         super::deep::set_engine_w(self.cfg.deep.engine);
+        super::eval::set_deck_w(self.cfg.deck_out);
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
         if self.cfg.er_line != 0.0 {
             match super::erline::ink(g, p, actions) {
@@ -583,6 +602,7 @@ impl HumanPolicy {
     /// The bot's move logits (log P_human + lean + gain + trade + fundamentals) and the human model's own top move.
     pub fn instinct(&self, g: &Game, p: u8, actions: &[Action]) -> (Vec<f64>, usize) {
         super::deep::set_engine_w(self.cfg.deep.engine);
+        super::eval::set_deck_w(self.cfg.deck_out);
         if !self.cfg.policy {
             let w = if self.cfg.value != 0.0 { self.cfg.value } else { 1.0 };
             let lp: Vec<f64> = value_nudge(g, p, actions).into_iter().map(|x| w * x).collect();
@@ -923,6 +943,7 @@ impl Policy for HumanPolicy {
 impl HumanPolicy {
     fn choose_inner(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
         super::deep::set_engine_w(self.cfg.deep.engine);
+        super::eval::set_deck_w(self.cfg.deck_out);
         if info.default.is_some() {
             // a hoisted choice (roadmap step 2): GreedyPolicy._hoisted answers it, before any other rule
             return self.gr.choose(g, p, kind, options, info);

@@ -27,6 +27,31 @@ pub const C_STR: f64 = 0.35;
 pub const C_WP: f64 = 0.3;
 pub const C_COST: f64 = 0.25;
 pub const INK_DROP: f64 = 0.4;
+/// Default weight (BotConfig `deck_out`) per card our deck is short of the draws the game still needs (see `deck_short`). Above HAND, so an optional
+/// draw or a self-mill that eats into that reserve scores as a loss. Spectated game 01a2644c turn 28: with 10
+/// cards left, MOOO rollouts kept drawing with The Torn Corner, decked out, and the search passed a won turn.
+pub const DECK_OUT: f64 = 5.0;
+
+thread_local! {
+    static DECK_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+/// The weight of the deck-out term in `evaluate` on this thread (BotConfig `deck_out`): each bot sets its own before
+/// it decides, as with deep::set_engine_w. 0 = off (the classic bots and the ladder gauntlet).
+pub fn set_deck_w(w: f64) {
+    DECK_W.with(|c| c.set(w));
+}
+pub fn deck_w() -> f64 {
+    DECK_W.with(|c| c.get())
+}
+/// Cards to keep in the deck on top of one per turn the race clock says is left.
+pub const DECK_MARGIN: f64 = 3.0;
+
+/// How many cards the deck is short of one draw per turn left (`turns`, the faster race clock, capped at 12) plus
+/// DECK_MARGIN. We lose at the end of a turn with an empty deck.
+pub fn deck_short(deck: usize, turns: f64) -> f64 {
+    let turns = if turns.is_finite() { turns.clamp(1.0, 12.0) } else { 12.0 };
+    (turns.ceil() + DECK_MARGIN - deck as f64).max(0.0)
+}
 pub const INK_OVER7: f64 = 0.15;
 pub const COMBO14: f64 = 1.0;
 pub const COMBO_VALUE: f64 = 0.5;
@@ -279,6 +304,10 @@ pub fn evaluate(g: &Game, p: u8) -> f64 {
                 s += sign * (0.5 + 0.25 * d.cost as f64);
             }
         }
+    }
+    let dw = deck_w();
+    if dw != 0.0 {
+        s -= dw * deck_short(me.deck.len(), t_me.min(t_op));
     }
     s += INK_DROP * (me.ink_drops - op.ink_drops) as f64;
     s += HAND * me.hand.len() as f64 - HAND * op.hand.len() as f64;
