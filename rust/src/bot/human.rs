@@ -100,6 +100,14 @@ pub struct BotConfig {
     /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
     /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
     pub recur: f64,
+    /// HUMAN (Hayden, 2026-12-11): play only what was learned from people. The v5 human move model's top move with
+    /// no hand-written lean and no Support plan or challenge-first reordering (see also `ink_human`). The roster also leaves
+    /// the deck notes, deep principles and turn planner off for it. The hard rules and the pruning of moves that
+    /// can't help stay on as guards. Rust only.
+    pub pure: bool,
+    /// pick the ink card by the human ink model alone (`human_ink_pick`) instead of GreedyPolicy's keep values.
+    /// On for HUMAN; "+cfg:ink_human=0" gives HUMAN the greedy ink choice. Rust only.
+    pub ink_human: bool,
 }
 
 impl BotConfig {
@@ -136,6 +144,8 @@ impl BotConfig {
             "notes" => self.notes = flag()?,
             "lethal" => self.lethal = flag()?,
             "ink_reach" => self.ink_reach = flag()?,
+            "pure" => self.pure = flag()?,
+            "ink_human" => self.ink_human = flag()?,
             _ => return Err(format!("unknown bot setting {key} (see BotConfig::set in bot/human.rs)")),
         }
         Ok(())
@@ -156,6 +166,33 @@ impl BotConfig {
 ///   1, no style lean, no gain nudge, no trade term), with the hard rules on and the human mulligan model.
 pub fn bot_config(name: &str) -> Option<BotConfig> {
     let lower = name.to_ascii_lowercase();
+    // HUMAN (Hayden, 2026-12-11: "play as close to a strong human as possible", from the human games and apart from
+    // the other bots): the v5 human move model (not d1, which learned from MOOO+search), its top move (a strong
+    // player plays their read, they don't roll for it; "+cfg:temp=1" samples like MIMIC), the human ink model for
+    // the ink card and the duels.ink keep rates for the mulligan (temperature 0: keep what people mostly keep).
+    // Nothing from MOOO: no style lean, gain nudge, trade term, fundamentals, recursion keep or learned mulligan.
+    // "human-v4" reads the v4 model. (No "human-d1": the d1 model only makes sense with MOOO's additions on top,
+    // which it was trained around; alone it won 1.8% against MOOO.)
+    if let Some(net) = match lower.as_str() {
+        "human" => Some(Net::V5),
+        "human-v4" => Some(Net::V4),
+        _ => None,
+    } {
+        let mut c = bot_config_v4("cody")?;
+        c.name = crate::state::intern(&lower);
+        c.temp = 0.0;
+        c.gain = 0.0;
+        c.trade = 0.0;
+        c.bias = vec![];
+        c.fund = 0.0;
+        c.mull_human = Some(0.0);
+        c.mull_style = None;
+        c.er_line = 0.0;
+        c.net = net;
+        c.pure = true;
+        c.ink_human = true;
+        return Some(c);
+    }
     for (suffix, net) in [("-v5fast", Net::V5Fast), ("-v5", Net::V5), ("-v4", Net::V4), ("-d1", Net::D1), ("-d2", Net::D2)] {
         if let Some(base) = lower.strip_suffix(suffix) {
             let mut c = bot_config_v4(base)?;
@@ -237,6 +274,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         mull_model: 0.0,
         song_keep: 0.0,
         recur: 0.0,
+        pure: false,
+        ink_human: false,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -305,7 +344,7 @@ impl HumanPolicy {
         super::deep::set_engine_w(self.cfg.deep.engine);
         let actions = if actions.len() > 1 { sanity::prune(g, p, actions, !self.gr.simulating) } else { actions.to_vec() };
         let mut a = self.choose_action_inner(g, p, &actions);
-        if !self.gr.simulating && actions.len() > 1 {
+        if !self.gr.simulating && actions.len() > 1 && !self.cfg.pure {
             if let Some(b) = self.gr.follow_support_plan(g, p, &actions) {
                 a = b;
             }
@@ -400,6 +439,9 @@ impl HumanPolicy {
         }
         if self.cfg.deep.par != 0.0 {
             inks = super::deep::filter_inks(g, p, inks, &self.cfg.deep);
+        }
+        if self.cfg.ink_human {
+            return Ok(inks[human_ink_pick(g, p, &inks)].clone());
         }
         super::greedy::set_song_keep_w(self.cfg.song_keep);
         super::greedy::set_recur_w(self.cfg.recur);
@@ -614,6 +656,22 @@ impl HumanPolicy {
         }
         actions[j].clone()
     }
+}
+
+/// The card people would ink (HUMAN): the highest human ink model score (lorcana/data/human_ink.json: a per-card
+/// preference plus copies in hand and cost against the ink we'd have), as an index into `inks`.
+pub fn human_ink_pick(g: &Game, p: u8, inks: &[Action]) -> usize {
+    let hand = &g.pl(p).hand;
+    let ink_now = g.pl(p).inkwell.len() as i32;
+    let sc: Vec<f64> = inks
+        .iter()
+        .map(|a| {
+            let dd = &g.c(nets::act_card(a).unwrap()).d;
+            let copies = hand.iter().filter(|&&h| g.c(h).d.id == dd.id).count() as i32;
+            nets::ink_score(dd.id, dd.cost, copies, ink_now)
+        })
+        .collect();
+    argmax(&sc)
 }
 
 /// np.argmax: the first largest
