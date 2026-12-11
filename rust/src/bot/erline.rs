@@ -143,12 +143,52 @@ pub fn ink(g: &Game, p: u8, actions: &[Action]) -> Option<Option<Action>> {
     fire(g, p, actions).map(|a| matches!(a, Action::Ink(_)).then_some(a))
 }
 
-/// The Device's two choices: banish Olaf, play The Leviathan.
+/// The Device's two choices: banish Olaf, play The Leviathan. With Prince Phillip also on offer, the one whose
+/// arrival does more (results/er-human, 2026-12-11: human Emerald/Ruby players turned Olaf into Prince Phillip about
+/// three times as often as into The Leviathan; our bots nearly always took The Leviathan, whose sweep needs 2+
+/// cards put into the discard this turn): body plus the characters its trigger banishes, by char_value_static.
 pub fn choose(g: &Game, kind: &str, options: &[Choice]) -> Option<usize> {
     let want = match kind {
         "dino_banish" => OLAF,
         "dino_play" => LEVIATHAN,
         _ => return None,
     };
-    options.iter().position(|o| matches!(o, Choice::Card(u) if g.c(*u).d.id == want))
+    let lev = options.iter().position(|o| matches!(o, Choice::Card(u) if g.c(*u).d.id == want));
+    if kind == "dino_play" && phillip_check() {
+        let phil = options.iter().position(|o| matches!(o, Choice::Card(u) if crate::replay::registry::canon(g.c(*u).d.id) == PHILLIP));
+        if let (Some(l), Some(ph)) = (lev, phil) {
+            let (lu, pu) = match (&options[l], &options[ph]) {
+                (Choice::Card(a), Choice::Card(b)) => (*a, *b),
+                _ => return lev,
+            };
+            let p = g.c(lu).owner;
+            let opp = g.chars(1 - p);
+            let sv = |u: Uid| super::eval::char_value_static(g.c(u).d);
+            let phillip = sv(pu) + opp.iter().filter(|&&u| g.c(u).damage > 0).map(|&u| sv(u)).sum::<f64>();
+            let mut leviathan = sv(lu);
+            if g.pl(p).discarded_turn >= 2 {
+                // the best set with total strength 10 or less, most valuable first
+                let mut xs: Vec<Uid> = opp.iter().copied().collect();
+                xs.sort_by(|&a, &b| sv(b).partial_cmp(&sv(a)).unwrap());
+                let mut left = 10;
+                for u in xs {
+                    let st = crate::abilities::strength(g, u, false).max(0);
+                    if st <= left {
+                        left -= st;
+                        leviathan += sv(u);
+                    }
+                }
+            }
+            return Some(if phillip > leviathan { ph } else { l });
+        }
+    }
+    lev
+}
+
+const PHILLIP: &str = "9-73";
+
+/// LORCANA_ER_PHILLIP=0 turns the Phillip comparison off (the old always-Leviathan answer), for A/B runs.
+fn phillip_check() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("LORCANA_ER_PHILLIP").map_or(true, |v| v != "0"))
 }

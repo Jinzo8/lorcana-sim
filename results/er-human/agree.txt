@@ -1,0 +1,6 @@
+5840 candidate positions
+skipped: 0 not rebuilt, 767 human move not legal in the sim, 894 only one move
+human                        all 55.2% (4179)  play 55.5% (1678)  quest 47.9% (434)  challenge 51.4% (245)  end 21.0% (357)  ability 65.9% (1465)  move -
+mooo                         all 42.5% (4179)  play 52.1% (1678)  quest 56.9% (434)  challenge 33.1% (245)  end 17.4% (357)  ability 34.8% (1465)  move -
+mooo-notes                   all 41.9% (4179)  play 52.0% (1678)  quest 58.1% (434)  challenge 32.2% (245)  end 17.6% (357)  ability 33.2% (1465)  move -
+mooo+search                  all 41.9% (4179)  play 51.4% (1678)  quest 50.9% (434)  challenge 44.1% (245)  end 22.4% (357)  ability 32.7% (1465)  move -

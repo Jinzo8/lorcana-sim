@@ -4,7 +4,8 @@
 //! move, the index of the move played, plus who won. Train on it, put the new net back in the bots, play again.
 //!
 //! Usage: circle --out DIR [--secs 300] [--games N] [--seed 500000] [--threads 4]
-//!               [--hero mooo] [--opps cody,matt] [--hero-deck <deck>] [--record all|hero] [--events]
+//!               [--hero mooo] [--opps cody,matt] [--hero-deck <deck>] [--opp-decks proven|classic|a,b]
+//!               [--record all|hero] [--events]
 //! Bots are roster names (bot/roster.rs), so "mooo+search" or "mooo-mmsw2+search:depth=3" give the hero the search.
 //!
 //! Games: hero vs each opponent in turn, seats alternating, both decks drawn at random from the league pool (or the
@@ -31,7 +32,7 @@ use lorcana::bot::eval::evaluate;
 use lorcana::bot::greedy::Greedy;
 use lorcana::bot::roster;
 use lorcana::bot::nets::{act_card, action_kind, dense, human_net, move_features};
-use lorcana::cards::deck;
+use lorcana::cards::{deck, deck_pool};
 use lorcana::policy::{AskInfo, Choice, Policy};
 use lorcana::rng::PyRandom;
 use lorcana::{Action, Game, Uid};
@@ -150,10 +151,11 @@ struct Job {
     seed: u64,
 }
 
-fn play(job: &Job, hero_deck: Option<&str>, record_all: bool, events: bool) -> (String, Vec<String>) {
+fn play(job: &Job, hero_deck: Option<&str>, opp_pool: Option<&[&'static str]>, record_all: bool, events: bool) -> (String, Vec<String>) {
     let s = job.seed;
     let mut rng = PyRandom::new(s * 7919 + 17);
-    let mut decks = [*rng.choice(&POOL), *rng.choice(&POOL)];
+    let pool: &[&str] = opp_pool.unwrap_or(&POOL);
+    let mut decks = [*rng.choice(pool), *rng.choice(pool)];
     let first = rng.randbelow(2) as u8;
     if let Some(hd) = hero_deck {
         decks[job.hero as usize] = hd;
@@ -218,6 +220,16 @@ fn main() {
         deck(s).expect("unknown --hero-deck");
         s
     });
+    // --opp-decks proven|classic|a,b: the pool both decks are drawn from (the hero's is then replaced by --hero-deck)
+    let opp_pool: Option<Vec<&'static str>> = get("--opp-decks").map(|spec| {
+        deck_pool(&spec)
+            .into_iter()
+            .map(|d| {
+                deck(&d).expect("unknown deck in --opp-decks");
+                &*Box::leak(d.into_boxed_str())
+            })
+            .collect()
+    });
     let record_all = get("--record").map_or(true, |r| r != "hero");
     let events = args.iter().any(|a| a == "--events");
 
@@ -242,6 +254,7 @@ fn main() {
         .map(|_| {
             let (games_f, dec_f, next, done, rows_n, hero, opps) =
                 (games_f.clone(), dec_f.clone(), next.clone(), done.clone(), rows_n.clone(), hero.clone(), opps.clone());
+            let opp_pool = opp_pool.clone();
             std::thread::spawn(move || loop {
                 if Instant::now() >= deadline {
                     break;
@@ -255,7 +268,7 @@ fn main() {
                 let hs = ((k / opps.len()) % 2) as u8;
                 let bots = if hs == 0 { [hero.clone(), opp.clone()] } else { [opp.clone(), hero.clone()] };
                 let job = Job { bots, hero: hs, seed: seed + k as u64 };
-                let (game, lines) = play(&job, hero_deck, record_all, events);
+                let (game, lines) = play(&job, hero_deck, opp_pool.as_deref(), record_all, events);
                 {
                     let mut f = dec_f.lock().unwrap();
                     for l in &lines {
