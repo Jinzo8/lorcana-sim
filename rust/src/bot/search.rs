@@ -146,6 +146,10 @@ pub struct SearchConfig {
     /// one target that neither banishes alone as a two-move line
     #[serde(default = "focus_on")]
     pub focus: bool,
+    /// questing into a free kill (bot/expose.rs; on by default at 0.01, `-noexpose` or `expose=0` turns it off): a quest's score loses this x the lore it stands to lose
+    /// (the character's worth, less the lore gained) when an opposing character could banish it next turn and survive
+    #[serde(default = "expose_on")]
+    pub expose: f64,
     /// with `lines`: keep the cards of the best line available now or with this many more ink out of the inkwell
     /// while another card can be inked (0 = only this turn's line)
     pub hold: i32,
@@ -153,6 +157,10 @@ pub struct SearchConfig {
 
 fn focus_on() -> bool {
     true
+}
+
+fn expose_on() -> f64 {
+    0.01
 }
 
 impl Default for SearchConfig {
@@ -196,6 +204,7 @@ impl Default for SearchConfig {
             fpu: 0.05,
             lines: false,
             focus: true,
+            expose: expose_on(),
             hold: 2,
         }
     }
@@ -210,6 +219,8 @@ pub struct SearchStats {
     /// searched decisions where the planner offered a line, and where the line was the move played
     pub lines_offered: u64,
     pub lines_played: u64,
+    /// with `expose`: searched decisions where a quest on offer risked a free kill
+    pub exposed: u64,
     /// ink decisions where the planner kept a card out of the inkwell
     pub held: u64,
     /// turns planned, per goal (Goal::ALL order)
@@ -718,8 +729,13 @@ impl SearchPolicy {
         let mut order: Vec<usize> = (0..acts.len()).collect();
         order.sort_by(|&i, &j| lp[j].partial_cmp(&lp[i]).unwrap().then(i.cmp(&j)));
         let top = order[0];
+        let risk = if self.cfg.expose > 0.0 { super::expose::quest_risks(seen, acts) } else { vec![0.0; acts.len()] };
         if self.cfg.sims == 0
-            || (plan.is_none() && self.cfg.sure > 0.0 && order.len() > 1 && lp[top] - lp[order[1]] > self.cfg.sure)
+            || (plan.is_none()
+                && self.cfg.sure > 0.0
+                && order.len() > 1
+                && lp[top] - lp[order[1]] > self.cfg.sure
+                && risk[top] == 0.0)
         {
             self.last_how = "sure";
             return top;
@@ -792,10 +808,14 @@ impl SearchPolicy {
         for k in 0..lines.len() {
             order.push(n + k);
         }
+        if risk.iter().any(|&r| r > 0.0) {
+            self.stats.exposed += 1;
+        }
+        let pen = |i: usize| self.cfg.expose * risk[act_of[i]];
         let mut zsum = vec![0.0f64; act_of.len()];
         let tie = self.cfg.leaf_tie;
         let score = |sum: f64, cnt: usize, i: usize, zs: &[f64]| {
-            sum / cnt.max(1) as f64 + tie * zs[i] / cnt.max(1) as f64 + self.cfg.prior * (lp[act_of[i]] - lmax)
+            sum / cnt.max(1) as f64 + tie * zs[i] / cnt.max(1) as f64 + self.cfg.prior * (lp[act_of[i]] - lmax) - pen(i)
         };
         let mut sum = vec![0.0f64; act_of.len()];
         let mut cnt = vec![0usize; act_of.len()];
