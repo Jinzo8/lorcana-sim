@@ -1,0 +1,59 @@
+ZACH-F1     zach+search:leaf=value,sims=96,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-ruby-glasgow    value 0 policy true
+STARSCREEN-F1 starscreen+search:sims=96,cands=6,depth=3,leaf_fund=0.15,quest_cand=true,leaf_tie=0.01 circle-of-life-worlds    value 0 policy true
+KRISTON-M1  kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15,quest_cand=true emerald-steel-mexico     value 0 policy true
+ZACH-M1     zach+search:algo=mcts,iters=300,cands=6,depth=3,quest_cand=true detectives-worlds        value 0 policy true
+STARSCREEN-M2 starscreen+search:algo=mcts,iters=100,cands=6,depth=3,leaf_fund=0.15,quest_cand=true amber-amethyst-glasgow   value 0 policy true
+MOOO-M2     mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amber-steel-worlds       value 0 policy true
+KRISTON-F2  kriston+search:sims=36,cands=6,depth=3,leaf_fund=0.15,quest_cand=true,leaf_tie=0.01 emerald-ruby-sky         value 0 policy true
+MOOO-F2     mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+CODY-M3     cody+search:algo=mcts,iters=30,cands=3,depth=1,quest_cand=true princess-aggro-worlds    value 0 policy true
+MATT-M3     matt+search:algo=mcts,iters=30,cands=3,depth=1,quest_cand=true emerald-amethyst-red     value 0 policy true
+MATT-F3     matt+search:sims=12,cands=3,depth=1,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+MOOO-F3     mooo+search:sims=12,cands=3,depth=1,quest_cand=true,leaf_tie=0.01 emerald-ruby-portugal    value 0 policy true
+CODY-M4     cody+search:algo=mcts,iters=10,cands=3,depth=1,quest_cand=true circle-of-life-worlds    value 0 policy true
+KRISTON-M4  kriston+search:algo=mcts,iters=10,cands=3,depth=1,quest_cand=true amber-amethyst-glasgow   value 0 policy true
+MATT-F4     matt+search:sims=4,cands=2,depth=1,quest_cand=true,leaf_tie=0.01 detectives-worlds        value 0 policy true
+CODY        cody                         amethyst-ruby-glasgow    value 0 policy true
+seeds: 1 ZACH-F1, 2 STARSCREEN-F1, 3 KRISTON-M1, 4 ZACH-M1, 5 STARSCREEN-M2, 6 MOOO-M2, 7 KRISTON-F2, 8 MOOO-F2, 9 CODY-M3, 10 MATT-M3, 11 MATT-F3, 12 MOOO-F3, 13 CODY-M4, 14 KRISTON-M4, 15 MATT-F4, 16 CODY
+[25s] W1 7v10: (7) KRISTON-F2 0-2 MATT-M3 (10) -> MATT-M3   games: MATT-M3 (MATT-M3 first, 23 turns); MATT-M3 (KRISTON-F2 first, 20 turns)
+[41s] W1 2v15: (2) STARSCREEN-F1 1-2 MATT-F4 (15) -> MATT-F4   games: STARSCREEN-F1 (STARSCREEN-F1 first, 23 turns); MATT-F4 (MATT-F4 first, 17 turns); MATT-F4 (STARSCREEN-F1 first, 18 turns)
+[52s] W1 5v12: (5) STARSCREEN-M2 2-0 MOOO-F3 (12) -> STARSCREEN-M2   games: STARSCREEN-M2 (STARSCREEN-M2 first, 13 turns); STARSCREEN-M2 (MOOO-F3 first, 14 turns)
+[87s] W1 6v11: (6) MOOO-M2 2-1 MATT-F3 (11) -> MOOO-M2   games: MOOO-M2 (MATT-F3 first, 20 turns); MATT-F3 (MATT-F3 first, 25 turns); MOOO-M2 (MOOO-M2 first, 23 turns)
+[96s] W1 8v9: (8) MOOO-F2 2-1 CODY-M3 (9) -> MOOO-F2   games: MOOO-F2 (MOOO-F2 first, 21 turns); CODY-M3 (CODY-M3 first, 19 turns); MOOO-F2 (MOOO-F2 first, 17 turns)
+[108s] W1 1v16: (1) ZACH-F1 2-1 CODY (16) -> ZACH-F1   games: CODY (CODY first, 33 turns); ZACH-F1 (ZACH-F1 first, 21 turns); ZACH-F1 (CODY first, 20 turns)
+[115s] W1 4v13: (4) ZACH-M1 2-1 CODY-M4 (13) -> ZACH-M1   games: ZACH-M1 (CODY-M4 first, 22 turns); CODY-M4 (CODY-M4 first, 23 turns); ZACH-M1 (ZACH-M1 first, 13 turns)
+[228s] W1 3v14: (3) KRISTON-M1 0-2 KRISTON-M4 (14) -> KRISTON-M4   games: KRISTON-M4 (KRISTON-M1 first, 26 turns); KRISTON-M4 (KRISTON-M1 first, 26 turns)
+[232s] L1 b: (12) MOOO-F3 2-0 CODY-M4 (13) -> MOOO-F3   games: MOOO-F3 (MOOO-F3 first, 23 turns); MOOO-F3 (CODY-M4 first, 18 turns)
+[237s] W2 c: (10) MATT-M3 2-1 MATT-F4 (15) -> MATT-M3   games: MATT-M3 (MATT-M3 first, 19 turns); MATT-F4 (MATT-F4 first, 13 turns); MATT-M3 (MATT-M3 first, 23 turns)
+[259s] W2 d: (6) MOOO-M2 2-0 KRISTON-M4 (14) -> MOOO-M2   games: MOOO-M2 (KRISTON-M4 first, 18 turns); MOOO-M2 (KRISTON-M4 first, 16 turns)
+[272s] L1 a: (9) CODY-M3 1-2 CODY (16) -> CODY   games: CODY-M3 (CODY-M3 first, 15 turns); CODY (CODY first, 23 turns); CODY (CODY-M3 first, 22 turns)
+[287s] W2 a: (1) ZACH-F1 1-2 MOOO-F2 (8) -> MOOO-F2   games: ZACH-F1 (ZACH-F1 first, 33 turns); MOOO-F2 (MOOO-F2 first, 17 turns); MOOO-F2 (ZACH-F1 first, 30 turns)
+[293s] L1 c: (2) STARSCREEN-F1 2-1 KRISTON-F2 (7) -> STARSCREEN-F1   games: KRISTON-F2 (KRISTON-F2 first, 23 turns); STARSCREEN-F1 (STARSCREEN-F1 first, 17 turns); STARSCREEN-F1 (KRISTON-F2 first, 18 turns)
+[328s] W2 b: (4) ZACH-M1 2-0 STARSCREEN-M2 (5) -> ZACH-M1   games: ZACH-M1 (ZACH-M1 first, 17 turns); ZACH-M1 (STARSCREEN-M2 first, 20 turns)
+[366s] L1 d: (3) KRISTON-M1 2-1 MATT-F3 (11) -> KRISTON-M1   games: KRISTON-M1 (KRISTON-M1 first, 15 turns); MATT-F3 (MATT-F3 first, 19 turns); KRISTON-M1 (KRISTON-M1 first, 15 turns)
+[369s] L2 b: (12) MOOO-F3 0-2 MATT-F4 (15) -> MATT-F4   games: MATT-F4 (MATT-F4 first, 13 turns); MATT-F4 (MOOO-F3 first, 14 turns)
+[373s] L2 a: (14) KRISTON-M4 2-1 CODY (16) -> KRISTON-M4   games: CODY (KRISTON-M4 first, 20 turns); KRISTON-M4 (KRISTON-M4 first, 23 turns); KRISTON-M4 (CODY first, 36 turns)
+[376s] W semi 2: (6) MOOO-M2 2-0 MATT-M3 (10) -> MOOO-M2   games: MOOO-M2 (MATT-M3 first, 14 turns); MOOO-M2 (MATT-M3 first, 12 turns)
+[398s] L2 c: (2) STARSCREEN-F1 1-2 STARSCREEN-M2 (5) -> STARSCREEN-M2   games: STARSCREEN-M2 (STARSCREEN-F1 first, 28 turns); STARSCREEN-F1 (STARSCREEN-F1 first, 19 turns); STARSCREEN-M2 (STARSCREEN-M2 first, 23 turns)
+[428s] L2 d: (1) ZACH-F1 0-2 KRISTON-M1 (3) -> KRISTON-M1   games: KRISTON-M1 (KRISTON-M1 first, 15 turns); KRISTON-M1 (ZACH-F1 first, 14 turns)
+[498s] W semi 1: (4) ZACH-M1 2-1 MOOO-F2 (8) -> ZACH-M1   games: MOOO-F2 (MOOO-F2 first, 21 turns); ZACH-M1 (ZACH-M1 first, 17 turns); ZACH-M1 (MOOO-F2 first, 24 turns)
+[501s] L3 a: (14) KRISTON-M4 0-2 MATT-F4 (15) -> MATT-F4   games: MATT-F4 (MATT-F4 first, 15 turns); MATT-F4 (KRISTON-M4 first, 22 turns)
+[823s] L3 b: (3) KRISTON-M1 2-1 STARSCREEN-M2 (5) -> KRISTON-M1   games: STARSCREEN-M2 (STARSCREEN-M2 first, 15 turns); KRISTON-M1 (KRISTON-M1 first, 15 turns); KRISTON-M1 (STARSCREEN-M2 first, 22 turns)
+[895s] W final: (4) ZACH-M1 1-2 MOOO-M2 (6) -> MOOO-M2   games: MOOO-M2 (ZACH-M1 first, 14 turns); ZACH-M1 (ZACH-M1 first, 15 turns); MOOO-M2 (MOOO-M2 first, 13 turns)
+[898s] L4 a: (10) MATT-M3 0-2 MATT-F4 (15) -> MATT-F4   games: MATT-F4 (MATT-F4 first, 15 turns); MATT-F4 (MATT-M3 first, 26 turns)
+[973s] L4 b: (3) KRISTON-M1 2-0 MOOO-F2 (8) -> KRISTON-M1   games: KRISTON-M1 (MOOO-F2 first, 16 turns); KRISTON-M1 (MOOO-F2 first, 24 turns)
+[1084s] L5: (3) KRISTON-M1 2-1 MATT-F4 (15) -> KRISTON-M1   games: KRISTON-M1 (MATT-F4 first, 16 turns); MATT-F4 (MATT-F4 first, 13 turns); KRISTON-M1 (KRISTON-M1 first, 13 turns)
+[1285s] L final: (3) KRISTON-M1 2-0 ZACH-M1 (4) -> KRISTON-M1   games: KRISTON-M1 (ZACH-M1 first, 14 turns); KRISTON-M1 (ZACH-M1 first, 16 turns)
+[2205s] Grand final: (3) KRISTON-M1 2-1 MOOO-M2 (6) -> KRISTON-M1   games: MOOO-M2 (MOOO-M2 first, 13 turns); KRISTON-M1 (KRISTON-M1 first, 13 turns); KRISTON-M1 (MOOO-M2 first, 16 turns)
+[2654s] Grand final reset: (3) KRISTON-M1 2-1 MOOO-M2 (6) -> KRISTON-M1   games: MOOO-M2 (KRISTON-M1 first, 22 turns); KRISTON-M1 (KRISTON-M1 first, 13 turns); KRISTON-M1 (MOOO-M2 first, 18 turns)
+
+31 matches in 2654.2s
+
+1     KRISTON-M1
+2     MOOO-M2
+3     ZACH-M1
+4     MATT-F4
+5-6   MATT-M3, MOOO-F2
+7-8   KRISTON-M4, STARSCREEN-M2
+9-12  CODY, MOOO-F3, STARSCREEN-F1, ZACH-F1
+13-16 CODY-M3, CODY-M4, KRISTON-F2, MATT-F3
