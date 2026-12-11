@@ -3,7 +3,7 @@
 //!
 //!     fastsim [--bots random|mooo-turnplan|mooo|a,b] [--decks proven|classic|random|a,b,..] [--games 10000]
 //!             [--seed 1] [--threads 4] [--include id,id,..] [--out games.jsonl] [--cards cards.csv]
-//!             [--min-plays 20] [--no-stats]
+//!             [--min-plays 20] [--no-stats] [--matchup]
 //!
 //! --bots     one name for both seats, or two names (they swap seats every other game). "random" plays uniformly
 //!            random legal moves (~25,000 games/s on 4 threads); any roster name works (bot/roster.rs):
@@ -12,6 +12,8 @@
 //! --decks    a deck pool (cards::deck_pool, or "s14": every named deck with a set 14 card), or "random": every game
 //!            both players get 15 random non-legacy cards x4, so every card in the pool gets played; "random:POOL"
 //!            draws those cards only from that deck pool's cards (e.g. random:s14). Default: random.
+//! --matchup  with exactly two named decks: every game is deck A vs deck B (no mirrors); the decks swap seats every
+//!            fourth game, so each deck plays first and second, and with each bot, equally often.
 //! --include  card ids (e.g. "C14_16") put into every random deck as 4 copies each, to test those cards' abilities.
 //! --out      one JSON line per game (seed, bots, decks, first, winner, turns, lore, crash).
 //! --cards    per-card CSV: games in a deck, win rate of the deck holding it, times played / quested / challenged /
@@ -167,6 +169,7 @@ struct Cfg {
     bots: [String; 2],
     decks: Vec<String>,
     random_decks: bool,
+    matchup: bool,
     include: Vec<u16>,
     pool: Vec<u16>,
     seed: u64,
@@ -207,6 +210,11 @@ fn play(cfg: &Cfg, i: u64, moves: &Moves, agg: &mut Agg, log: Option<&mut Vec<Ra
         let a = random_pile(&mut rng, &cfg.pool, &cfg.include);
         let b = random_pile(&mut rng, &cfg.pool, &cfg.include);
         (["random".into(), "random".into()], [a, b])
+    } else if cfg.matchup {
+        let sw = (i / 4) % 2 == 1;
+        let (a, b) = if sw { (cfg.decks[1].clone(), cfg.decks[0].clone()) } else { (cfg.decks[0].clone(), cfg.decks[1].clone()) };
+        let (da, db) = (deck(&a).unwrap(), deck(&b).unwrap());
+        ([a, b], [da, db])
     } else {
         let a = rng.choice(&cfg.decks).clone();
         let b = rng.choice(&cfg.decks).clone();
@@ -337,6 +345,10 @@ fn main() {
     if !include.is_empty() && !random_decks {
         panic!("--include needs --decks random");
     }
+    let matchup = has("--matchup");
+    if matchup && decks.len() != 2 {
+        panic!("--matchup needs exactly two named decks");
+    }
     let pool: Vec<u16> = match &card_pool {
         None => db().cards.iter().filter(|c| !c.legacy).map(|c| c.idx).collect(),
         Some(spec) => {
@@ -352,7 +364,17 @@ fn main() {
     }
     let log_every: u64 = get("--log-every").map(|x| x.parse().expect("--log-every")).unwrap_or(1).max(1);
     let per_shard: u64 = get("--per-shard").map(|x| x.parse().expect("--per-shard")).unwrap_or(500).max(1);
-    let cfg = Arc::new(Cfg { bots, decks, random_decks, include, pool, seed, stats: !has("--no-stats"), log_every });
+    let cfg = Arc::new(Cfg {
+        bots,
+        decks,
+        random_decks,
+        matchup,
+        include,
+        pool,
+        seed,
+        stats: !has("--no-stats"),
+        log_every,
+    });
 
     // engine panics are caught per game and reported in the summary; keep stderr quiet
     std::panic::set_hook(Box::new(|_| {}));

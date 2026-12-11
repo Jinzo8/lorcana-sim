@@ -1,0 +1,34 @@
+id,name,version,type,ability_kind,unparsed,deck_games,deck_win_rate,played,quested,challenged,activated,play_fired,play_changed,quest_fired,quest_changed,challenge_fired,challenge_changed,activated_fired,activated_changed,trigger_fired,trigger_changed,changed_total
+10-97,"Malicious, Mean, and Scary",,Action,hooks,0,50000,0.0660,32853,0,0,0,32853,31669,0,0,0,0,0,0,0,0,31669
+10-DIS-6,Mickey Mouse,Amber Champion,Character,hooks,0,50000,0.9340,10765,12643,2771,0,10765,0,11941,0,2771,0,0,0,0,0,0
+11-1,Thomas,Wide-Eyed Recruit,Character,hooks,0,50000,0.9340,38312,76544,12628,0,38312,0,74147,0,12628,0,0,0,0,0,0
+11-11,Chief Powhatan,Protective Leader,Character,hooks,0,50000,0.9340,10695,14391,0,0,10695,0,13568,0,0,0,0,0,0,0,0
+11-13,Grandmother Willow,Ancient Advisor,Character,hooks,0,50000,0.9340,55404,70672,12943,0,55404,55404,67666,0,12943,0,0,0,0,0,55404
+11-195,Lilo,Bundled Up,Character,hooks,0,50000,0.9340,42275,52321,11026,0,42275,0,47376,0,11026,0,0,0,0,0,0
+11-2,Lilo,Snow Artist,Character,hooks,0,50000,0.9340,38409,57562,8194,0,38409,0,54833,0,8194,0,0,0,0,0,0
+11-20,Nani,Stage Manager,Character,hooks,0,50000,0.9340,25838,31342,6482,0,25838,25838,29726,0,6482,0,0,0,0,0,25838
+11-3,Pudge,Controls the Weather,Character,hooks,0,50000,0.9340,35033,57150,9929,0,35033,0,55106,0,9929,0,0,0,0,0,0
+11-94,Strike a Good Match,,Action,hooks,0,50000,0.0660,40208,0,0,0,40208,40199,0,0,0,0,0,0,0,0,40199
+12-22,Dale,Ready for His Shot,Character,hooks,0,50000,0.9340,22217,25386,2693,0,22217,0,22321,0,2693,0,0,0,0,0,0
+12-26,Mickey Mouse,Expedition Leader,Character,hooks,0,50000,0.9340,22077,22041,5146,0,22077,0,19438,0,5146,0,0,0,0,0,0
+13-101,To Wither a Flower,,Action,hooks,0,50000,0.0660,31574,0,0,0,31574,17501,0,0,0,0,0,0,0,0,17501
+13-18,Mike Wazowski,Heroic Climber,Character,hooks,0,50000,0.9340,54998,80220,16304,0,54998,54998,76768,76768,16304,0,0,0,0,0,131766
+13-180,Stitch,Protector of Frogs,Character,hooks,0,50000,0.9340,38362,63191,9533,0,38362,0,61295,0,9533,0,0,0,0,0,0
+13-31,Lilo & Stitch,Fun-Loving Friends,Character,hooks,0,50000,0.9340,28586,37225,7763,0,28586,0,31310,0,7763,0,0,0,0,0,0
+13-81,Tod,Clever Fox,Character,hooks,0,50000,0.0660,31094,15937,19038,0,35972,35966,15773,0,19038,0,0,0,0,0,35966
+14-15,Clawhauser,Safety Officer,Character,hooks,0,50000,0.9340,2939,3174,646,0,2939,0,2975,0,646,0,0,0,0,0,0
+14-182,Toulouse,Rough and Tumble,Character,hooks,0,50000,0.9340,31699,44022,7964,0,31699,30970,42388,0,7964,0,0,0,0,0,30970
+14-23,Mickey Mouse,Best in Town,Character,hooks,0,50000,0.9340,39263,107113,0,0,39263,0,98624,0,0,0,0,0,0,0,0
+14-89,Max Goof,Karaoke Star,Character,hooks,0,50000,0.0660,31542,18611,22160,0,36561,14913,17700,0,22160,0,0,0,0,0,14913
+9-73,Prince Phillip,Vanquisher of Foes,Character,hooks,0,50000,0.0660,3938,2865,1846,0,5749,3376,2543,0,1846,0,0,0,0,0,3376
+9-P3-8,Strength of a Raging Fire,,Action,hooks,0,50000,0.9340,26670,0,0,0,26670,25840,0,0,0,0,0,0,0,0,25840
+11-100,Retro Evolution Device,,Item,hooks,0,50000,0.0660,32650,0,0,24206,0,0,0,0,0,0,24206,24206,24206,24206,48412
+11-122,Olaf,Snowman of Action,Character,hooks,0,50000,0.0660,21766,10141,10816,0,0,0,0,0,0,0,0,0,23060,22505,22505
+12-125,The Leviathan,Guardian of Atlantis,Character,hooks,0,50000,0.0660,6177,7654,3724,0,0,0,0,0,0,0,0,0,13106,3844,3844
+12-129,Inner Strength,,Action,hooks,0,50000,0.0660,46278,0,0,0,0,0,0,0,0,0,0,0,46278,46278,46278
+12-87,Lyle Tiberius Rourke,Adventurer for Hire,Character,hooks,0,50000,0.0660,39033,25708,27187,0,0,0,0,0,0,0,0,0,156636,60434,60434
+12-95,Strange Things,,Action,hooks,0,50000,0.0660,18381,0,0,0,0,0,0,0,0,0,0,0,18381,18369,18369
+14-132,Rivera Family Photo,,Item,hooks,0,50000,0.0660,48632,0,0,121696,0,0,0,0,0,0,121696,121696,121696,85929,207625
+14-133,The Torn Corner,,Item,hooks,0,50000,0.0660,32227,0,0,78730,0,0,0,0,0,0,78730,78730,86967,47958,126688
+14-96,Another Tale to Spin,,Action,hooks,0,50000,0.0660,29825,0,0,0,0,0,0,0,0,0,0,0,29825,29825,29825
+9-96,Improvise,,Action,hooks,0,50000,0.0660,45582,0,0,0,0,0,0,0,0,0,0,0,45582,45582,45582
