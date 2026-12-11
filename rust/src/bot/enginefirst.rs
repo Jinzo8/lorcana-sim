@@ -30,8 +30,20 @@ impl EngineFirst {
 
     fn pick(&mut self, g: &Game, p: u8, actions: &[Action]) -> Option<usize> {
         let note = *self.note.get_or_insert_with(|| notes::for_player(g, p));
-        let r = note?.rules.iter().find(|r| r.kind == "engine_first" && notes::applies(g, p, &r.vs))?;
         let pl = g.pl(p);
+        // play_first: the first copy of a listed card goes down as soon as it can be played (Hayden: strong players
+        // put Rivera Family Photo down on turn 1, then mill The Torn Corner into play with it for free)
+        if let Some(r) = note?.rules.iter().find(|r| r.kind == "play_first" && notes::applies(g, p, &r.vs)) {
+            for id in &r.cards {
+                if pl.play.iter().any(|&u| notes::id_is(g, u, id)) {
+                    continue;
+                }
+                if let Some(i) = actions.iter().position(|a| matches!(a, Action::Play(u) if notes::id_is(g, *u, id))) {
+                    return Some(i);
+                }
+            }
+        }
+        let r = note?.rules.iter().find(|r| r.kind == "engine_first" && notes::applies(g, p, &r.vs))?;
         let cands: Vec<usize> = (0..actions.len())
             .filter(|&i| match &actions[i] {
                 Action::GenAbility(u, _) => {

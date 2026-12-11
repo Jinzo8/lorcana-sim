@@ -51,6 +51,9 @@ pub struct Rule {
     /// ink_plan: the cards the opening hand keeps one copy of (plan_mulligan)
     #[serde(default)]
     pub mull_keep: Option<Vec<String>>,
+    /// ink_plan: cards the opening hand always sends back (every copy), e.g. The Torn Corner, to mill it off the Photo
+    #[serde(default)]
+    pub mull_send: Option<Vec<String>>,
     /// ink_plan "leviathan": keep values (leviathan_keep) for the first copy of these cards, in place of the built-in ones
     #[serde(default)]
     pub keep: Option<std::collections::HashMap<String, f64>>,
@@ -232,6 +235,13 @@ pub fn plan_mulligan(n: &DeckNote, g: &Game, hand: &[Uid], back: Vec<Uid>) -> Ve
         None => vec![RIVERA, TORN, RETRO, "13-81"],
     };
     let mut out = back.clone();
+    if let Some(send) = &r.mull_send {
+        for &u in hand {
+            if !out.contains(&u) && send.iter().any(|id| id_is(g, u, id)) {
+                out.push(u);
+            }
+        }
+    }
     for id in keep {
         let kept = hand.iter().any(|&u| id_is(g, u, id) && !back.contains(&u));
         if !kept {
