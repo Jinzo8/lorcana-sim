@@ -9,7 +9,8 @@
 //!      "matchup_tips", "mulligan", ...), or {"error": ..} when Python should answer instead.
 //!
 //! Move only (the older protocol, still used when Python builds the rest itself):
-//!   request: {"state": .., "bot": "mooo+search", "seed": 1, "plan_steps": 12, "exclude": ["play 12", ..]}
+//!   request: {"state": .., "bot": "mooo+search", "seed": 1, "plan_steps": 12, "exclude": ["play 12", ..],
+//!             "ink_allow": ["14-68"]}   (optional: the only card ids it may ink; [] = no ink)
 //!            `exclude`: moves (Action::fmt text) the search must not pick, e.g. playing a card the sim doesn't know
 //!   answer:  {"best": "play 12", "how": "search", "scores": [["play 12", 0.61, 16], ..], "scored_step": 0,
 //!             "plan": ["play 12", ..], "plan_end": "end" | "won" | "steps"}
@@ -42,6 +43,17 @@ fn answer(req: &Value) -> Result<Value, String> {
     let me = state.get("me").and_then(|v| v.as_u64()).unwrap_or(0) as u8;
     let built = build_game(state, line::policies(bot, seed, me)?, seed)?;
     let g = built.game;
+    // `ink_allow`: the only card ids the search may ink this turn ([] = no ink at all). For replays of a human turn
+    // from a partial hand (tools/spectate_vs_bot.py --human-ink), where any other ink would spend a card they played
+    let mut exclude = exclude;
+    if let Some(allow) = req.get("ink_allow").and_then(|v| v.as_array()) {
+        let allow: Vec<&str> = allow.iter().filter_map(|x| x.as_str()).collect();
+        for &u in &g.pl(me).hand {
+            if !allow.contains(&g.c(u).d.id) {
+                exclude.push(lorcana::Action::Ink(u).fmt());
+            }
+        }
+    }
     let ln = line::search_line_ex(&g, bot, seed, me, steps, &exclude)?;
     let fmt = |v: &[lorcana::Action]| v.iter().map(|a| a.fmt()).collect::<Vec<_>>();
     let scores: Vec<Value> = ln.scores.iter().map(|(a, m, n)| json!([a.fmt(), m, n])).collect();

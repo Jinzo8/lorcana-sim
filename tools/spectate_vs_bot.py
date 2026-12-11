@@ -27,6 +27,9 @@ ap.add_argument('--no-ability-discards',action='store_true',
     help="don't add the cards discarded from hand to pay for an ability (Angel - Experiment 624's GOOD AIM: \"choose "
          "and discard a card to ...\"). By default they go in the partial hand, read from the next turn's discard, "
          "since a hand of only the played and inked cards often leaves the bot nothing to discard")
+ap.add_argument('--human-ink',action='store_true',
+    help='the bot may ink only the card the human inked that turn (nothing when they inked nothing). The partial '
+         'hand holds only cards the human used, so any other ink spends a card they played')
 ap.add_argument('--scores',action='store_true',
     help="also write the search's win chance for each candidate at the scored step (scores, scored_step, how)")
 ap.add_argument('--free-plays',action='store_true',
@@ -102,6 +105,7 @@ for (gid,turn,seat),ds in groups:
         st['players'][seat]['hand']=[{'id':c} for c in hand]
         st['players'][seat].pop('hand_count',None)
     req={'state':st,'bot':BOT,'seed':1,'plan_steps':25}
+    if A.human_ink: req['ink_allow']=[canon(a['cards'][0]) for a in acts if a['kind']=='ink' and a['cards']][:1]
     jobs.append((gid,turn,seat,acts,hand,req))
 from concurrent.futures import ThreadPoolExecutor
 ex=ThreadPoolExecutor(A.threads)

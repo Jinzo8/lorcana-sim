@@ -77,3 +77,45 @@ Princess aggro 45/46, 9/18. Ruby aggro 46/41, 5/11. Leviathan 14/14, 14/11 (only
    with the cards the human actually drew (they are in the next snapshot's plays).
 9. **Timeouts.** 01a265a0 (Detectives v Princess) turns 10-13 all ran past 40 s; every other turn answered.
 10. **Sim check:** 1,776 of 2,163 checked moves ok, 368 diverged, 19 illegal. 14-226 and 1-C1-2 aren't implemented.
+
+## Follow-up, same day: which of these are real? (Hayden: "work on all 4")
+
+Findings 2, 3, 4 and 6 were each checked before changing the bot. Three were the replay, one did not survive the
+ladder. No bot change came out of it; the replay tool did change.
+
+**The replay was handing the bot an ink the human never had.** The partial hand holds only the cards the human
+used that turn, so whenever the bot inked, it spent a card the human played (often the song). New option
+`tools/spectate_vs_bot.py --human-ink` (advise request field `ink_allow`): the bot may ink only the card the human
+inked, nothing when they inked nothing. Rerun on the same 516 turns (`turns-human-ink.jsonl`,
+`deep-output-human-ink.txt`), 285 fully planned turns, human / bot:
+
+| | default replay | `--human-ink` |
+| --- | --- | --- |
+| identical lines | 19% | 33% (winners 39%, losers 34%) |
+| songs sung | 38 / 21 | 33 / 27 |
+| human-sung songs the bot inked or left unused | 22 of 38 | 9 of 33 |
+| quests | 299 / 357 | 293 / 349 |
+| challenges | 108 / 116 | 107 / 118 |
+| passes | 9 / 11 | 9 / 4 |
+| human choice 0.10+ below the bot's best | 8% | 5% |
+
+- **Singing (finding 2): mostly the replay.** 27 to 33 with the ink matched. What is left: Akood et Emuti unused
+  twice, Malicious, Mean, and Scary unused twice. The bad pass in finding 7 was the same thing (the bot had inked
+  the Meilin Lee the human played).
+- **Quests and challenges (findings 3 and 4): the bot uses more of its board.** On 247 complete turns that are not
+  the game's last, quests are 285 to 248 (+15%). `idle.py`: of 490 characters ready at the start of a turn, humans
+  left 102 unused (21%) and the bot 71 (14%). Attackers the bot challenged with: the human made the same challenge
+  49 times, another 15, quested 19, did nothing 20. Characters the bot quested with: the human challenged 19, kept
+  16 ready. So it is one gap, not two: humans hold more characters back, most of all when ahead on lore against 3+
+  opposing characters (24% unused to the bot's 2%, 54 characters). But winners left 12% unused and losers 26%
+  (the bot: 8% and 17% on the same turns), so holding back is not what wins these games.
+- **Ladder test of more hold-back** (`expose`, the search's free-kill quest penalty, 0.01 by default), paired,
+  cody/matt/mooo, 324 shared games each (`ladder-expose-*.txt`): 0.06 scores 70.7% to the default's 71.9%
+  (-1.2 ± 4.2), 0.10 scores 68.2% (-3.7 ± 4.1). On aggro decks it loses 10 to 13 points (outside the noise); on
+  midrange and control it is +0.6 to +3.3, inside the noise. A first run of 120 games had it at +3.3 and +5.0,
+  also inside the noise. Left at 0.01.
+- **Win chance (finding 6): accurate with real hands.** 150 of the friend's replays (their seat, full hand,
+  1,298 turns, `calib-turns.jsonl`, `calib.py`): the bot's 0-10% bucket won 7%, 40-50% won 57%, 90-100% won 97%.
+  Fit p' = sigmoid(0.91 logit(p) + 0.30); log loss 0.518 raw, 0.509 fitted, and on held-out games 0.534 to 0.531.
+  The steady +3 to +8 points is this player winning 52% of the turns sampled. The flat curve in finding 6 came from
+  the spectator's hidden hands, so the overlay's numbers were left alone.
