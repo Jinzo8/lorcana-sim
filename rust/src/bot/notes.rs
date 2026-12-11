@@ -51,6 +51,9 @@ pub struct Rule {
     /// ink_plan: the cards the opening hand keeps one copy of (plan_mulligan)
     #[serde(default)]
     pub mull_keep: Option<Vec<String>>,
+    /// ink_plan "leviathan": keep values (leviathan_keep) for the first copy of these cards, in place of the built-in ones
+    #[serde(default)]
+    pub keep: Option<std::collections::HashMap<String, f64>>,
 }
 
 fn any() -> String {
@@ -97,7 +100,7 @@ pub fn for_player(g: &Game, p: u8) -> Option<&'static DeckNote> {
         .map(|(n, _)| n)
 }
 
-fn applies(g: &Game, p: u8, vs: &str) -> bool {
+pub fn applies(g: &Game, p: u8, vs: &str) -> bool {
     match vs {
         "any" => true,
         "fast" | "slow" | "not_slow" => match opp_colors(g, p).and_then(profile) {
@@ -112,7 +115,7 @@ fn applies(g: &Game, p: u8, vs: &str) -> bool {
     }
 }
 
-fn id_is(g: &Game, u: Uid, id: &str) -> bool {
+pub fn id_is(g: &Game, u: Uid, id: &str) -> bool {
     g.c(u).d.id == id
 }
 
@@ -251,13 +254,21 @@ pub fn ink_plan(n: &DeckNote, g: &Game, p: u8, inks: &[Action]) -> Option<Option
 }
 
 /// What a card of ours costs to play now (Olaf and Stegmutt get cheaper off the discard).
-fn real_cost(g: &Game, p: u8, u: Uid) -> i32 {
+pub fn real_cost(g: &Game, p: u8, u: Uid) -> i32 {
     let d = g.c(u).d;
     if d.ctype == crate::cards::CardType::Character {
         g.char_cost(p, u, d.cost)
     } else {
         g.other_cost(p, u)
     }
+}
+
+/// The leviathan ink plan's `keep` overrides (deck_notes.json), if any.
+fn leviathan_overrides() -> Option<&'static std::collections::HashMap<String, f64>> {
+    static K: OnceLock<Option<&'static std::collections::HashMap<String, f64>>> = OnceLock::new();
+    *K.get_or_init(|| {
+        all().iter().flat_map(|n| n.rules.iter()).find(|r| r.kind == "ink_plan" && r.plan.as_deref() == Some("leviathan")).and_then(|r| r.keep.as_ref())
+    })
 }
 
 /// Emerald/Ruby (Olaf, Retro Evolution Device, The Leviathan): how much the plan wants to keep a card in hand.
@@ -302,6 +313,12 @@ fn leviathan_keep(g: &Game, p: u8, u: Uid) -> f64 {
         TORN => if has(&pl.play, TORN) || nth > 0 { 1.5 } else { 7.5 },
         _ => 4.0 + 0.2 * g.c(u).d.cost as f64,
     };
+    // the overrides are for a first copy: a spare, or a second copy of an item already in play, keeps the built-in value
+    if nth == 0 && !has(&pl.play, id) {
+        if let Some(&k) = leviathan_overrides().and_then(|m| m.get(id)) {
+            v = k;
+        }
+    }
     // a card that uses this turn's ink well is worth more now
     let c = real_cost(g, p, u);
     if c <= ink_now + 1 && c >= ink_now {

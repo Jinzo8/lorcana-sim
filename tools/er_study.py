@@ -128,6 +128,25 @@ def human_games(folder):
                    "rating": pl.get("rating"), "focus": pl.get("focus"), "game_id": gid, "queue": r.get("queue")}
 
 
+def dump_games(path, from_start=True):
+    """tools/er_dump.py's name-free dump (results/er-human/er-moves.jsonl.gz)."""
+    for line in gzip.open(path, "rt"):
+        r = json.loads(line)
+        if from_start and not (r.get("quality") or {}).get("from_start"):
+            continue
+        moves, mull = [], None
+        for m in r["moves"]:
+            k = KIND.get(m["k"], m["k"])
+            cards = [canon(c) if c else None for c in (m.get("c") or [])]
+            if k == "mulligan":
+                hand = [canon(c) for c in (m.get("hand") or [])]
+                mull = (hand, (mull[1] if mull else []) + cards) if hand or mull else None
+                continue
+            moves.append((own_turn(m["t"]), k, cards[0] if cards else None, cards[1] if len(cards) > 1 else None))
+        yield {"won": r["won"], "first": r["first"], "moves": moves, "mull": mull, "opp": r.get("opp_label") or "?",
+               "who": "human", "rating": r.get("rating"), "game_id": r["game_id"], "queue": r.get("queue")}
+
+
 def _hand(state, p):
     try:
         return [canon(c.get("id") or c.get("cardId")) for c in state["players"][p]["hand"] if isinstance(c, dict)]
@@ -276,6 +295,7 @@ def report(cols, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--human", action="append", default=[], help="folder with games.jsonl + decisions.jsonl")
+    ap.add_argument("--dump", action="append", default=[], help="tools/er_dump.py output (from-start games only)")
     ap.add_argument("--bots", action="append", default=[], help="circle games.jsonl (with --events)")
     ap.add_argument("--min-rating", type=float, default=0)
     ap.add_argument("--md")
@@ -286,6 +306,11 @@ def main():
         if a.min_rating:
             gs = [g for g in gs if isinstance(g.get("rating"), (int, float)) and g["rating"] >= a.min_rating]
         cols.append((f"humans ({os.path.basename(h.rstrip('/'))})", stats(gs)))
+    for h in a.dump:
+        gs = list(dump_games(h))
+        if a.min_rating:
+            gs = [g for g in gs if isinstance(g.get("rating"), (int, float)) and g["rating"] >= a.min_rating]
+        cols.append(("humans", stats(gs)))
     for b in a.bots:
         gs = list(bot_games(b))
         cols.append((f"{gs[0]['who'] if gs else '?'} ({os.path.basename(os.path.dirname(b))})", stats(gs)))

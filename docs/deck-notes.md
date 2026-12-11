@@ -24,6 +24,11 @@ bot they wrap (move ranking, inking, effect choices); the rollouts inside the se
 | `prefer` | `choice`, `cards` | for this effect choice (e.g. `play_from_discard`), take the first of these cards on offer |
 | `want` | `cards`, `logit` | +logit to play one of these cards while no copy is in play, half of it to use its ability |
 | `ink_plan` | `plan` | the deck's own inking and "choose and discard" answers, in place of the general ones (`leviathan`: `notes.rs` `leviathan_keep`) |
+| `engine_first` | `cards`, `plan` | use these items' activated abilities before the rest of the turn (`always`, or `spare`: only while the biggest castable card stays castable; The Torn Corner only with 10+ in the discard). `bot/enginefirst.rs`; not on for any deck (results/er-human: no gain) |
+
+`ink_plan` also takes `mull_keep` (the cards the opening hand keeps one copy of; default Photo, Corner, Device, Tod)
+and `keep` (card id -> keep value for a first copy, in place of `leviathan_keep`'s built-in one).
+`LORCANA_DECK_NOTES=path` reads the notes from another file, so a changed note can be A/B tested without a rebuild.
 
 Each rule carries a `why` with its evidence, and each deck a `left_out` list of what was tried and didn't help.
 

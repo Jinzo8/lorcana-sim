@@ -463,6 +463,8 @@ pub fn build_spec(s: &BotSpec, seed: u64) -> Box<dyn Policy> {
         None => make_bot(s, seed),
         Some(c) => Box::new(SearchPolicy::wrap(make_bot(s, seed), c.clone(), seed)),
     };
+    // a deck note's engine_first rule (bot/enginefirst.rs); does nothing for decks without one
+    let bot: Box<dyn Policy> = if s.cfg.notes { Box::new(super::enginefirst::EngineFirst::new(bot)) } else { bot };
     if !s.info_first {
         return bot;
     }
