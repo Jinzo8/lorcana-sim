@@ -19,6 +19,7 @@ pub mod decision;
 pub mod generic;
 pub mod ids;
 pub mod policy;
+pub mod overlay;
 pub mod rng;
 pub mod state;
 pub mod trace;
