@@ -66,3 +66,21 @@ proven decks 840 paired games, draw_keep=2 changed 4 results (+2 wins), draw_kee
 
 - Activated draw abilities: 24 human vs 19 bot.
 - Akood and the other draw songs are level once singing is counted.
+
+## Draw value on by default for search bots (Hayden, 2026-12-11)
+
+Hayden: "We should be valuing draw cards higher across all decks". Tried, paired on the proven-deck ladder
+(vs cody, matt, mooo; /tmp scratch ladder, same build):
+
+| change | bot | games | diff (pts of win rate) | results changed |
+| --- | --- | --- | --- | --- |
+| +0.4 / +0.8 per card in hand in `evaluate` | mooo | 840 | 0.0 | 0 |
+| `+cfg:draw_play=1` (move-logit bonus for draw plays) | mooo | 840 | -0.6 +- 0.7 | 9 |
+| `+cfg:draw_play=2` | mooo | 840 | -1.8 +- 1.0 | 19 |
+| `draw_play=2,draw_keep=3` | mooo | 840 | -1.4 +- 1.1 | 24 |
+| `+search:leaf_cards=0.15` (hand difference at the leaves) | mooo+search | 132 | -2.3 +- 6.1 | 17 |
+| `+cfg:draw_play=1,draw_keep=3` | mooo+search | 132 | +2.3 +- 2.6 | 3 |
+
+The position score's hand weight barely reaches the move choice (gain weight 0.3, and every play spends a card).
+Hayden chose the last row ON BY DEFAULT for every search bot (rust/src/bot/roster.rs); `-nodraw` turns it off,
+and the ladder gauntlets are pinned `-nodraw`. Rollouts play as before. Plain bots and `leaf_cards` stay off.

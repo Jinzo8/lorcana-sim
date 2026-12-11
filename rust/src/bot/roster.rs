@@ -261,6 +261,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-noexpose": the search without the free-kill quest penalty (bot/expose.rs), on by default
     let no_expose = name.contains("-noexpose");
     let name = &name.replace("-noexpose", "");
+    // "-nodraw": a search bot without the draw value (draw_play=1, draw_keep=3), on by default for search bots
+    let no_draw = name.contains("-nodraw");
+    let name = &name.replace("-nodraw", "");
     // "-turnplan": play without the turn planner, which the plain roster bots use by default
     let no_plan = name.contains("-turnplan");
     let name = &name.replace("-turnplan", "");
@@ -359,6 +362,13 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     }
     if no_notes {
         s.cfg.notes = false;
+    }
+    // draw value on for every search bot (Hayden, 2026-12-11: value draw cards higher on every deck;
+    // results/spectate-2026-12-10/draw.md): its own move choice favours draw plays and keeps draw spells out of
+    // the inkwell; its rollouts play as before
+    if s.search.is_some() && !no_draw {
+        s.cfg.draw_play = 1.0;
+        s.cfg.draw_keep = 3.0;
     }
     for kv in cfg_opts.iter().flat_map(|o| o.split(',')).filter(|kv| !kv.is_empty()) {
         let (k, v) = kv.split_once('=').ok_or_else(|| format!("bot setting {kv}: expected key=value"))?;

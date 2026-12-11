@@ -18,7 +18,7 @@
     },
     {
       "label": "mooo+search",
-      "bot": "mooo-noerl+search-nodeep-nofocus-noexpose+cfg:mull_model=0,recur=0"
+      "bot": "mooo-noerl+search-nodeep-nofocus-noexpose-nodraw+cfg:mull_model=0,recur=0"
     }
   ],
   "decks": [
