@@ -139,7 +139,6 @@ pub struct Mod {
     pub until: i8,
 }
 
-#[derive(Clone)]
 pub struct CardInst {
     pub d: &'static CardDef,
     pub owner: u8,
@@ -152,6 +151,36 @@ pub struct CardInst {
     pub used: KSet,
     pub mods: Vec<Mod>,
     pub at: i16,
+}
+
+/// Clone of an empty Vec without the call into the allocator's clone path: lookahead copies a whole game
+/// (120 cards, four lists each, nearly all empty) many times per search rollout.
+#[inline]
+fn clone_vec<T: Clone>(v: &Vec<T>) -> Vec<T> {
+    if v.is_empty() {
+        Vec::new()
+    } else {
+        v.clone()
+    }
+}
+
+impl Clone for CardInst {
+    #[inline]
+    fn clone(&self) -> Self {
+        CardInst {
+            d: self.d,
+            owner: self.owner,
+            zone: self.zone,
+            exerted: self.exerted,
+            damage: self.damage,
+            entered_turn: self.entered_turn,
+            under: clone_vec(&self.under),
+            tmp: KMap(clone_vec(&self.tmp.0)),
+            used: KSet(clone_vec(&self.used.0)),
+            mods: clone_vec(&self.mods),
+            at: self.at,
+        }
+    }
 }
 
 impl CardInst {

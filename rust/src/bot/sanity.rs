@@ -30,7 +30,9 @@ impl Policy for Quiet {
 
 fn copy(g: &Game) -> Game {
     let mut h = g.clone_with([Box::new(Quiet), Box::new(Quiet)]);
-    h.rng = PyRandom::new(0);
+    // a fresh seed-0 generator, cloned from one made once (seeding a Mersenne twister is not cheap)
+    static ZERO: std::sync::OnceLock<PyRandom> = std::sync::OnceLock::new();
+    h.rng = ZERO.get_or_init(|| PyRandom::new(0)).clone();
     h
 }
 
