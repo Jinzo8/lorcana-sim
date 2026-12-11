@@ -24,6 +24,10 @@ EXTRA = {}
 # Printings duels.ink uses that the catalogue dump lacks (enchanted / alternate art / promos), seen in spectated
 # games 2026-12-10: duels.ink id -> the Core id of the same card (name and version checked against the game logs).
 EXTRA_ALT = {
+    # older printings that are also legacy cards of their own: the same card, so they map to the Core printing
+    "3-96": "11-94",      # Strike a Good Match (set 3) = Strike A Good Match (set 11)
+    "2-43": "11-58",      # HeiHei - Persistent Presence
+    "4-75": "9-86",       # HeiHei - Bumbling Rooster
     "14-229": "14-89",    # Max Goof - Karaoke Star
     "14-207": "14-31",    # Ancestral Guitar
     "14-209": "14-45",    # Tinker Bell - Curious Fairy
