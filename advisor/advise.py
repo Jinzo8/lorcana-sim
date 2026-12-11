@@ -28,8 +28,9 @@ PLAYBOOK_HEADINGS = {"porfiry": "## Porfiry (", "porfiry-v1": "## Porfiry v1", "
 
 # the overlay's search bot (LORCANA_ADVISE_BOT overrides it): MOOO + search with the turn planner under it and 100
 # rollouts a decision (Hayden, 2026-12-11: the planner orders the turn's plays, e.g. Grandmother Willow before the
-# character she discounts; overlay bench vs mooo+search 46/96 against 50/96 for plain mooo+search, paired -4 +- 9)
-ADVISE_BOT = "mooo+turnplan+search:sims=100"
+# character she discounts; overlay bench vs mooo+search 46/96 against 50/96 for plain mooo+search, paired -4 +- 9), with SEGHER's set-up lines (Hayden, 2026-12-11; results/overlay-lines: +4.2 +- 2.5 over 288 paired
+# control-deck games, about the same thinking time)
+ADVISE_BOT = "mooo+turnplan+search:sims=100,lines=true"
 
 def _paid(g, u):
     """What playing card u costs now ("N ink", or "free" when a discount such as Grandmother Willow's covers it)."""

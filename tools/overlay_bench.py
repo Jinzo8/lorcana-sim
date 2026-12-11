@@ -92,7 +92,7 @@ def rate(w):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--opp", action="append", help="opponent bot (roster name); default: the ladder's #1")
-    ap.add_argument("--bot", default=os.environ.get("LORCANA_ADVISE_BOT", "mooo+turnplan+search:sims=100"),
+    ap.add_argument("--bot", default=os.environ.get("LORCANA_ADVISE_BOT", "mooo+turnplan+search:sims=100,lines=true"),
                     help="the overlay's search bot (as LORCANA_ADVISE_BOT)")
     ap.add_argument("--games", type=int, default=96, help="games per opponent (4 per deal; 96 = the earlier test)")
     ap.add_argument("--seed", type=int, default=9100)
