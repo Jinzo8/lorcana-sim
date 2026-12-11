@@ -48,6 +48,9 @@ pub struct Rule {
     pub choice: Option<String>,
     #[serde(default)]
     pub plan: Option<String>,
+    /// ink_plan: the cards the opening hand keeps one copy of (plan_mulligan)
+    #[serde(default)]
+    pub mull_keep: Option<Vec<String>>,
 }
 
 fn any() -> String {
@@ -70,7 +73,13 @@ struct File {
 pub fn all() -> &'static Vec<DeckNote> {
     static N: OnceLock<Vec<DeckNote>> = OnceLock::new();
     N.get_or_init(|| {
-        let f: File = serde_json::from_str(include_str!("../../data/deck_notes.json")).expect("deck_notes.json");
+        // LORCANA_DECK_NOTES=path: read the notes from that file instead (A/B tests of a changed note, no rebuild)
+        let f: File = match std::env::var("LORCANA_DECK_NOTES") {
+            Ok(path) if !path.is_empty() => {
+                serde_json::from_str(&std::fs::read_to_string(&path).expect("LORCANA_DECK_NOTES")).expect("deck notes file")
+            }
+            _ => serde_json::from_str(include_str!("../../data/deck_notes.json")).expect("deck_notes.json"),
+        };
         f.decks
     })
 }
@@ -209,13 +218,18 @@ pub fn prefer(n: &DeckNote, g: &Game, p: u8, kind: &str, options: &[Choice]) -> 
 }
 
 /// The cards the plan keeps in the opening hand (one copy each): taken out of the cards the mulligan sends back.
+/// The ink_plan rule's `cards` name them (`mull_keep` in the file); without it, the leviathan plan's old list.
 pub fn plan_mulligan(n: &DeckNote, g: &Game, hand: &[Uid], back: Vec<Uid>) -> Vec<Uid> {
     use super::leviathan::{RETRO, RIVERA, TORN};
-    if !n.rules.iter().any(|r| r.kind == "ink_plan" && r.plan.as_deref() == Some("leviathan")) {
+    let Some(r) = n.rules.iter().find(|r| r.kind == "ink_plan" && r.plan.as_deref() == Some("leviathan")) else {
         return back;
-    }
+    };
+    let keep: Vec<&str> = match &r.mull_keep {
+        Some(ids) => ids.iter().map(|s| s.as_str()).collect(),
+        None => vec![RIVERA, TORN, RETRO, "13-81"],
+    };
     let mut out = back.clone();
-    for id in [RIVERA, TORN, RETRO, "13-81"] {
+    for id in keep {
         let kept = hand.iter().any(|&u| id_is(g, u, id) && !back.contains(&u));
         if !kept {
             if let Some(i) = out.iter().position(|&u| id_is(g, u, id)) {
