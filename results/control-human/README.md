@@ -158,3 +158,6 @@ arm differs only in the bot name): **28/128 -> 29/128 (+0.8 points, about ±5)**
 The bot now keeps and plays Max Goof the way humans do, but it doesn't win more. One extra Malicious a game doesn't
 swing these matchups for the bot. The control decks lose to aggro by turn 5 (opponent at ~11 lore), before a
 recurred sweeper matters.
+
+**Default (Hayden, 2026-12-11):** `recur=3` is on for every roster bot (`bot_config`); `+cfg:recur=0` turns it off.
+The ladder gauntlet entries are pinned with `+cfg:mull_model=0,recur=0` so they play as rated.

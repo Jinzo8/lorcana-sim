@@ -152,6 +152,10 @@ fn has_named(g: &Game, p: u8, name: &str, exclude: Option<Uid>) -> bool {
 }
 
 pub fn can_play_char(g: &Game, p: u8, uid: Uid) -> bool {
+    // Remember Me: no character with the name of one played from the discard with it this turn
+    if !g.turn_fx.is_empty() && g.turn_fx.iter().any(|&(q, n)| q == p + 2 && n == g.c(uid).d.name) {
+        return false;
+    }
     if is(g, uid, C14_15) {
         return g.pl(p).chars_played >= 1; // Clawhauser: only if you played another character this turn
     }
@@ -723,7 +727,7 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
         }
         C11_77 => {
             // Chernabog: DARK DANCE
-            let opts = choosable(g, p, g.chars(o));
+            let opts = choosable(g, p, g.chars(o).into_vec());
             if !opts.is_empty() {
                 if let Some(pick) = g.ask_card(p, "shuffle_away", &opts, true) {
                     gn::leave_play(g, pick, Zone::Deck, true)?; // the whole stack goes into the deck
@@ -865,7 +869,7 @@ pub fn on_other_quest(g: &mut Game, uid: Uid) -> Res {
     for u in g.chars(p) {
         if u != uid && is(g, u, C12_26) && g.c(u).exerted {
             // Mickey Mouse - Expedition Leader: SECRET PATH
-            let opts = choosable(g, p, g.chars(o));
+            let opts = choosable(g, p, g.chars(o).into_vec());
             if !opts.is_empty() {
                 let pick = py_or_first(
                     g.ask_card_i(

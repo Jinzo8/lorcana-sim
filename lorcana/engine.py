@@ -994,6 +994,8 @@ class Game:
                     self._use_discounts(pl, u)
                 self.log(f"plays {d.full_name} for {cost}")
                 from_discard = self.cards[u].zone == "discard"
+                if from_discard:
+                    self._remember_me_lock(p, d.name)
                 self.enter_play(u)
                 if from_discard and self.cards[u].zone == "play":
                     self.c(u).exerted = True     # The Horned King - Merciless Master
@@ -1023,6 +1025,8 @@ class Game:
                 cost -= 1        # Belle - Always Reading: DREAMING OF MORE
             self.pay_ink(p, cost)
             self._use_discounts(pl, u)
+            if self.cards[u].zone == "discard":
+                self._remember_me_lock(p, d.name)
             t2 = act[3] if len(act) > 3 else None
             self.log(f"shifts {d.full_name} onto {self.name(t)}" + (f" and {self.name(t2)}" if t2 is not None else "")
                      + f" for {cost}")
@@ -1204,6 +1208,12 @@ class Game:
             pt["cls:" + cl] = pt.get("cls:" + cl, 0) + 1
         if d.type == "character" and d.cost >= 5:
             pt["char5"] = pt.get("char5", 0) + 1
+
+    def _remember_me_lock(self, p, name):
+        # Remember Me (14-29): "you can't play characters with the same name as characters you played this way this
+        # turn". Kept in turn_fx under seat p + 2 so it clears with the turn (same encoding as the Rust engine).
+        if (p, "discard_play") in self.turn_fx:
+            self.turn_fx = self.turn_fx + ((p + 2, name),)
 
     def play_for_free(self, p, u):
         """Play card u (from hand or discard) without paying its cost."""

@@ -53,7 +53,7 @@ fn winter_stockpile(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
 
 fn hades_deal(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let o = Game::opp(p);
-    let opts = ab::choosable(g, p, g.chars(o));
+    let opts = ab::choosable(g, p, g.chars(o).into_vec());
     if opts.is_empty() {
         return Ok(());
     }
@@ -158,7 +158,7 @@ fn its_a_machine(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         return Ok(());
     }
     let o = Game::opp(p);
-    let mut opts = ab::choosable(g, p, g.chars(o));
+    let mut opts = ab::choosable(g, p, g.chars(o).into_vec());
     sort_by_f(&mut opts, |u| -char_val(g, u));
     let mut budget = 10;
     let mut chosen = vec![];

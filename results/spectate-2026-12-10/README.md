@@ -255,3 +255,26 @@ partly the replay's doing, but the trap is real for any small hand.
 The standing gaps are unchanged: the bot quests about 20% more than humans and uses fewer activated abilities.
 In this batch humans also attacked locations (Land of the Dead) on turns the bot quested instead.
 
+
+## Newest batch (20 games, 01a26405 to 01a26444)
+
+**20 more spectated games**, imported with the live-discount fix: 145 turns replayed through `mooo+search`
+(`turns-newest.jsonl`, which also holds the deep batch's games re-replayed, 01a263ff now longer). Our engine
+agrees with 989 of 1,175 checked moves across these 34 games and calls only 9 illegal (0.8%, against 2% before the
+fix). Seats the importer could name: Detectives 6, Porfiry 5, Princess 2, Emerald/Ruby 3, Amber/Steel 2,
+Circle of Life 1.
+
+| 145 turns | human | bot |
+| --- | --- | --- |
+| plays | 239 | 224 |
+| quests | 154 | 193 |
+| challenges | 72 | 79 |
+| inks | 76 | 57 (partial hands) |
+| activated abilities | 31 | 28 |
+
+- The bot quested 25% more again. This time the characters humans held back were no more exposed than the ones
+  they quested with (57% vs 58% open to a free kill), so in this batch it isn't about free kills.
+- Abilities are level here (31 vs 28). Retro Evolution Device is still the card humans use most and the bot least
+  (4 vs 0), and that's partly the replay: its free play needs the hidden hand.
+- Challenges at locations are level over the 34 games (11 vs 10).
+- The bot never passed a whole turn in this batch.

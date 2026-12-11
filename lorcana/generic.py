@@ -496,6 +496,13 @@ def _effect1(g, src, p, e, ctx):
         pl.type_discounts[e[2]] = pl.type_discounts.get(e[2], 0) + e[1]
     elif k == "look":
         _look(g, p, e[1], e[2], e[3])
+    elif k == "look_ink":
+        _look_ink(g, p, e[1], e[2])
+    elif k == "loot_per":
+        n = _count_for_each(g, src, e[1])
+        if n > 0:
+            _effect1(g, src, p, ("draw", "you", n), ctx)
+            _effect1(g, src, p, ("discard", "you", n), ctx)
     elif k == "scry":
         n = e[1]
         top = pl.deck[:n]
@@ -690,6 +697,21 @@ def _look(g, p, n, f, take):
     for u in taken:
         g.move(u, "hand")
     g.put_bottom(p, [u for u in top if u not in taken])
+
+
+def _look_ink(g, p, n, exerted):
+    """How Far I'll Go: one of the top n into your hand, the rest into your inkwell facedown."""
+    top = g.players[p].deck[:n]
+    if not top:
+        return
+    x = g.ask(p, "look_take", list(top))
+    if x is None:
+        x = top[0]
+    g.move(x, "hand")
+    for u in top:
+        if u != x:
+            g.move(u, "inkwell")
+            g.c(u).exerted = exerted
 
 
 # =========================================================================== events

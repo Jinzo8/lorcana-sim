@@ -4563,10 +4563,10 @@
   ]
  },
  "14-30": {
-  "abilities": [],
-  "unparsed": [
-   "Return up to 2 character cards with cost 2 or less each from your discard to your hand."
-  ]
+  "abilities": [
+   "Ability(name='', trigger=('action',), effects=[('from_discard', {'any': [{'cls': None, 'type': 'character', 'name': None}], 'cost_max': 2}, 2)], cond=None, once=False, may=False, cost=None, text='Return up to 2 character cards with cost 2 or less each from your discard to your hand.', partial=False)"
+  ],
+  "unparsed": []
  },
  "14-31": {
   "abilities": [
