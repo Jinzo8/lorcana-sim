@@ -417,6 +417,36 @@ pub fn info_move(g: &Game, a: &Action) -> bool {
     }
 }
 
+/// `info_move`, or a move whose conditional trigger would draw or look at cards if made right now (Mushu - Stealthy
+/// Dragon's quest while the opponent holds more cards; Day Camp Judy only after another character). The text says
+/// only that a draw is possible, so the move is played on a copy (greedy choices) and counts when our deck shrinks.
+/// What the copy draws is never used. A move that is not legal in `g` is judged by `info_move` alone.
+pub fn info_now(g: &Game, a: &Action) -> bool {
+    if info_move(g, a) {
+        return true;
+    }
+    let (u, kind) = match a {
+        Action::Quest(u) => (*u, "quest"),
+        Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) => (*u, if g.c(*u).d.is_char() { "char" } else { "action" }),
+        _ => return false,
+    };
+    // the same text test without its " IF " veto
+    let up = g.c(u).d.text.to_uppercase();
+    let maybe = up.split(" / ").any(|seg| {
+        INFO_WORDS.iter().any(|w| seg.contains(w))
+            && (kind == "action"
+                || (kind == "quest" && QUEST_WORDS.iter().any(|w| seg.contains(w)))
+                || (kind == "char" && seg.contains("WHEN YOU PLAY THIS CHARACTER")))
+    });
+    if !maybe {
+        return false;
+    }
+    let p = g.c(u).owner;
+    let mut h = g.clone_with([super::greedy::quick(), super::greedy::quick()]);
+    let before = h.pl(p).deck.len();
+    h.legal_actions().contains(a) && h.do_action(a).is_ok() && h.pl(p).deck.len() < before
+}
+
 #[cfg(test)]
 mod info_tests {
     use super::info_text;

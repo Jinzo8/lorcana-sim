@@ -273,7 +273,7 @@ fn info_first(g: &Game, bot: &str, seed: u64, me: u8, pol: &mut SearchPolicy, mu
         if line.1 == "won" {
             break;
         }
-        let want = |a: &Action| if infos < 2 { crate::bot::sanity::info_move(g, a) } else { matches!(a, Action::Ink(_)) };
+        let want = |a: &Action| if infos < 2 { crate::bot::sanity::info_now(g, a) } else { matches!(a, Action::Ink(_)) };
         let Some(i) = (fixed..line.0.len()).find(|&i| want(&line.0[i])) else {
             if infos < 2 {
                 infos = 2; // no (more) information moves: on to the ink
