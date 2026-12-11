@@ -17,6 +17,8 @@ results/bank/*.parts/
 results/expert/gen*/data/
 data/human/
 data/replays/
+data/duels-api/
+duels_api_key.txt
 results/long-sim-500/*.partial
 results/long-sim-500/*-progress.txt
 data/human-all/
