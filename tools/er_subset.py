@@ -2,7 +2,7 @@
 
     python tools/er_subset.py data/human data/human-er          # games.jsonl + decisions.jsonl of those games only
 
-Every decision of a game with an Emerald/Ruby seat is kept (both seats), and games.jsonl gets "er_seats": [..].
+Only the Emerald/Ruby seat's decisions are kept, and games.jsonl gets "er_seats": [..].
 """
 import json
 import os
@@ -27,7 +27,8 @@ def main():
     n = 0
     with open(os.path.join(dst, "decisions.jsonl"), "w") as out:
         for line in open(os.path.join(src, "decisions.jsonl")):
-            if '"game_id"' in line and json.loads(line)["game_id"] in keep:
+            d = json.loads(line) if '"game_id"' in line else None
+            if d and d["game_id"] in keep and d.get("seat") in keep[d["game_id"]]:
                 out.write(line if line.endswith("\n") else line + "\n")
                 n += 1
     print(f"{len(keep)} games with an Emerald/Ruby seat, {n} decisions -> {dst}")
