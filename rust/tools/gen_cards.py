@@ -30,7 +30,7 @@ def all_decks():
     for k, v in vars(D).items():
         if k.isupper() and isinstance(v, list) and v and all(isinstance(x, str) for x in v):
             out["py:" + k] = v
-    for table in ("DECKS", "EXTRA_DECKS", "REVIEW_DECKS"):
+    for table in ("DECKS", "EXTRA_DECKS", "REVIEW_DECKS", "STUDY_DECKS"):
         for name, v in getattr(D, table, {}).items():
             out[name] = v
     return out
