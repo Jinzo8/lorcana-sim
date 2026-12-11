@@ -55,6 +55,9 @@ def positions(n, seed):
 
 
 def mulligans():
+    # the overlay answers mulligans with the search bot's own mulligan; the old Python per-deck model, which this
+    # compares, only with LORCANA_OLD_MULL=1 (the Rust binary inherits it)
+    os.environ["LORCANA_OLD_MULL"] = "1"
     from advisor.demo import sample_mulligan_snapshot
     from advisor.duels import to_state
     from lorcana import mulligan as M

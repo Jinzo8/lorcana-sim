@@ -64,3 +64,28 @@ fn close_variant_uses_the_proven_lists_model() {
         );
     }
 }
+
+/// Hayden 2026-12-11, Circle of Life on the draw: the overlay's old Python per-deck model sent back Angel - Siren
+/// Singer (1 ink on turn 1 on the draw, UNDERDOG) and both To Wither a Flower, keeping Don Karnage and Circle of
+/// Life. The bots' learned win model, which the overlay now uses, keeps Angel.
+#[test]
+fn circle_keeps_angel_on_the_draw() {
+    let list = deck("circle-of-life-worlds").unwrap();
+    let other = deck("amber-steel-worlds").unwrap();
+    let mut g = Game::new([&list, &other], [roster::build("mooo", 1).unwrap(), roster::build("mooo", 2).unwrap()], 3, Some(1));
+    g.setup().unwrap();
+    for u in g.pl(0).hand.clone() {
+        g.move_to(u, Zone::Deck).unwrap();
+    }
+    let mut hand = vec![];
+    for id in ["13-101", "11-25", "14-88", "13-16", "9-26", "13-101", "4-25"] {
+        let want = by_id(id).unwrap().id;
+        let u = *g.pl(0).deck.iter().find(|&&u| g.c(u).d.id == want && !hand.contains(&u)).unwrap();
+        g.move_to(u, Zone::Hand).unwrap();
+        hand.push(u);
+    }
+    let back = roster::build(lorcana::overlay::DEFAULT_BOT, 1).unwrap().mulligan(&g, 0, &hand);
+    let names: Vec<_> = back.iter().map(|&u| g.c(u).d.full()).collect();
+    eprintln!("circle on the draw sends back {names:?}");
+    assert!(!names.contains(&"Angel - Siren Singer"));
+}
