@@ -94,6 +94,19 @@ pub struct BotConfig {
     /// song-engine keep bonus in the ink choice (greedy.rs `song_keep`), in keep-value points; 0 = off.
     /// Rust only, opt-in ("+cfg:song_keep=2").
     pub song_keep: f64,
+    /// hand-aware human ink model (bot/handink.rs) in the ink choice, in keep-value points per logit (the card-only
+    /// model it replaces weighs 8); 0 = off. Rust only, opt-in ("+cfg:hand_ink=8").
+    pub hand_ink: f64,
+    /// with hand_ink: the weight of the hand-written keep value (greedy.rs KeepValues::base); 0 = the human model
+    /// alone. Default 1.
+    pub hand_ink_base: f64,
+    /// with hand_ink: scale of the model's pair terms (1 = as fit; 0 = no hand context, for the ablation)
+    pub hand_ink_pair: f64,
+    /// hand-aware human mulligan model (bot/handink.rs keep_logits); 0 = off. Rust only, opt-in. With the learned
+    /// mulligan (mull_model) on a deck it knows: the weight, in win chance per nat of mean log-likelihood, of the
+    /// human model in the score of each keep ("+cfg:hand_mull=0.05"). Otherwise any non-zero value keeps exactly
+    /// the cards the human model keeps more often than not.
+    pub hand_mull: f64,
 }
 
 impl BotConfig {
@@ -123,6 +136,10 @@ impl BotConfig {
             "race" => self.race = num()?,
             "mull_model" => self.mull_model = num()?,
             "song_keep" => self.song_keep = num()?,
+            "hand_ink" => self.hand_ink = num()?,
+            "hand_ink_base" => self.hand_ink_base = num()?,
+            "hand_ink_pair" => self.hand_ink_pair = num()?,
+            "hand_mull" => self.hand_mull = num()?,
             "guard" => self.guard = flag()?,
             "policy" => self.policy = flag()?,
             "combo_gate" => self.combo_gate = flag()?,
@@ -223,6 +240,10 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         lethal: false,
         mull_model: 0.0,
         song_keep: 0.0,
+        hand_ink: 0.0,
+        hand_ink_base: 1.0,
+        hand_ink_pair: 1.0,
+        hand_mull: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -382,8 +403,11 @@ impl HumanPolicy {
             inks = super::deep::filter_inks(g, p, inks, &self.cfg.deep);
         }
         super::greedy::set_song_keep_w(self.cfg.song_keep);
+        super::handink::set_cfg(self.cfg.hand_ink, self.cfg.hand_ink_base);
+        super::handink::set_pair_w(self.cfg.hand_ink_pair);
         let i = self.gr.ink_pick(g, p, &inks);
         super::greedy::set_song_keep_w(0.0);
+        super::handink::set_cfg(0.0, 1.0);
         Ok(inks[i].clone())
     }
 
@@ -658,12 +682,27 @@ impl Policy for HumanPolicy {
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         if self.cfg.mull_model != 0.0 {
             let seed = hand.iter().fold(g.first as u64 * 1_000_003 + p as u64, |a, &u| a.wrapping_mul(31).wrapping_add(u as u64 + 7));
-            if let Some(back) = super::mullmodel::choose(g, p, hand, seed) {
+            let picked = if self.cfg.hand_mull != 0.0 {
+                let w = self.cfg.hand_mull;
+                let logits = super::handink::keep_logits(g, hand, g.first == p);
+                let bonus = move |kept: &[bool]| w * super::handink::keep_loglik(&logits, kept);
+                super::mullmodel::choose_with(g, p, hand, seed, Some(&bonus))
+            } else {
+                super::mullmodel::choose(g, p, hand, seed)
+            };
+            if let Some(back) = picked {
                 return match self.deck_note(g, p) {
                     Some(n) => super::notes::plan_mulligan(n, g, hand, back),
                     None => back,
                 };
             }
+        }
+        if self.cfg.hand_mull != 0.0 {
+            let back = super::handink::human_back(g, hand, g.first == p);
+            return match self.deck_note(g, p) {
+                Some(n) => super::notes::plan_mulligan(n, g, hand, back),
+                None => back,
+            };
         }
         let temp = self.cfg.mull_human.expect("bot without mull_human");
         let back = mulligan::human_mulligan(g, p, hand, &mut self.rng, temp);
