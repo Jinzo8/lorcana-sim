@@ -55,15 +55,17 @@ pub fn zach_search() -> SearchConfig {
 /// principles), each with one tool of its own taken from the top of the ladder (results/ladder/LADDER.md):
 /// - ZACH, the punisher: no quest penalty (expose=0); instead every leaf counts the free kills waiting on the board
 ///   (leaf_expose=0.1, bot/expose.rs), ours and theirs (ladder entry search-leafx, 1706).
-/// - CODY, the reader: the redeals fill the opponent's hidden hand from the hand guesser (guess=model, src/guess)
-///   instead of uniformly from their unseen cards (league entry MOOO-GUESS). The turn planner under the search
-///   was tried first and lost 7.1 +- 2.3 points to plain mooo+search in the test (ladder entry cody-3).
+/// - CODY, the fundamentalist: the six fundamentals' position score (bot/fundamentals.rs) added to every leaf at
+///   0.05 per lore (+1.2 +- 7.5 vs mooo+search, ladder cody-fund; the same search as STARSCREEN, whose instincts are
+///   also MOOO's). Tried and dropped: the hand guesser (guess=model, 9-19 vs mooo+search, cody-4), the turn planner
+///   under the search (-7.1 +- 2.3, cody-3), duels.ink keep rates with the "steady" mulligan lean (-19 +- 19,
+///   cody-5), always searching a quest plus a leaf tie-break (-3.6 +- 3.3, cody-tie).
 /// - MATT, the strategist: plan-level search (bot/plan.rs) picks a goal each turn from race / stabilize / develop
 ///   (league entry MOOO-PLAN, top of the deck-rotation fit), plus the lore race layer (bot/race.rs): the deep lethal
 ///   finder, and leaves scored as won or lost when a player can quest to 20 with the board alone. The race layer
-///   alone played the 2026-12-11 test move for move as mooo+search, so the plan is MATT's real tool.
-/// The bots before the rebrand: "zach-v1" (96-playout ZACH), "cody-v2" / "matt-v2" (their own instincts, one-turn
-/// search with the planner); "cody-classic" / "matt-classic" are older still.
+///   alone played the 2026-12-11 test move for move as mooo+search, so the plan is MATT's real tool. The "racer"
+///   mulligan lean on duels.ink keep rates was tried and cost about 18 points (matt-5).
+/// All three keep the learned mulligan (bot/mullmodel.rs), the roster default.
 pub fn zach_punisher_search() -> SearchConfig {
     SearchConfig { expose: 0.0, leaf_expose: 0.1, ..default_search() }
 }
@@ -179,7 +181,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "matt-v2" => ("matt", true, Some(one_turn_search())),
         // the 2026-12-11 rebrand (see zach_punisher_search): MOOO's instincts under the roster search, one tool each
         "zach" => ("mooo", true, Some(zach_punisher_search())),
-        "cody" => ("mooo", true, Some(cody_reader_search())),
+        "cody" => ("mooo", true, Some(starscreen_search())),
         "matt" => ("mooo", true, Some(matt_strategist_search())),
         "zach-v1" => ("mooo", true, Some(zach_search())),
         "mooo" => (lower.as_str(), true, None),
@@ -194,10 +196,10 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         cfg.lethal = true;
     }
     // deck notes on, except for the -v4 bots, which stay the Python bots move for move
-    cfg.notes = cfg.net != super::human::Net::V4;
+    cfg.notes = cfg.net != super::human::Net::V4 && !cfg.pure;
     // deep principles (bot/deep.rs) on at weight 1 for the same bots (Hayden, 2026-12-10); "-nodeep" turns them
     // off, "-deep@..." sets the pieces and weights
-    if cfg.net != super::human::Net::V4 {
+    if cfg.net != super::human::Net::V4 && !cfg.pure {
         cfg.deep = super::deep::DeepCfg::all();
     }
     let name: &'static str = match lower.as_str() {
@@ -206,7 +208,8 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     };
     // the turn planner on by default (Hayden, 2026-12-10; results/turnplan), except for the -v4 bots (Python-identical)
     // and the bots that search by default (the planner adds nothing under the search)
-    let turnplan = (cfg.net != super::human::Net::V4 && search.is_none()).then(TurnPlanConfig::default);
+    // (HUMAN neither: it plays the human move model's own pick)
+    let turnplan = (cfg.net != super::human::Net::V4 && search.is_none() && !cfg.pure).then(TurnPlanConfig::default);
     let plan_under_search = matches!(lower.as_str(), "cody-v2" | "matt-v2");
     let turnplan = if plan_under_search { Some(TurnPlanConfig::default()) } else { turnplan };
     Some(BotSpec { name, cfg, allow_search, search, turnplan, plan_under_search })
@@ -261,6 +264,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-noexpose": the search without the free-kill quest penalty (bot/expose.rs), on by default
     let no_expose = name.contains("-noexpose");
     let name = &name.replace("-noexpose", "");
+    // "-nodraw": a search bot without the draw value (draw_play=1, draw_keep=3), on by default for search bots
+    let no_draw = name.contains("-nodraw");
+    let name = &name.replace("-nodraw", "");
     // "-turnplan": play without the turn planner, which the plain roster bots use by default
     let no_plan = name.contains("-turnplan");
     let name = &name.replace("-turnplan", "");
@@ -291,6 +297,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
                 return Err(format!("{bot} is not allowed to use the search"));
             }
             let opts = sw["+search".len()..].trim_start_matches(':');
+            // HUMAN's search ("human+search") is the default search: HUMAN's instincts rank the moves and make the
+            // ink, effect and mulligan choices, MOOO plays out the rollouts (results/human-bot: 54% vs MOOO and
+            // 63.6% human agreement, against 45% and 62.3% with HUMAN in the rollouts, "human+search:roll=human")
             s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
@@ -360,6 +369,13 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     if no_notes {
         s.cfg.notes = false;
     }
+    // draw value on for every search bot (Hayden, 2026-12-11: value draw cards higher on every deck;
+    // results/spectate-2026-12-10/draw.md): its own move choice favours draw plays and keeps draw spells out of
+    // the inkwell; its rollouts play as before
+    if s.search.is_some() && !no_draw {
+        s.cfg.draw_play = 1.0;
+        s.cfg.draw_keep = 3.0;
+    }
     for kv in cfg_opts.iter().flat_map(|o| o.split(',')).filter(|kv| !kv.is_empty()) {
         let (k, v) = kv.split_once('=').ok_or_else(|| format!("bot setting {kv}: expected key=value"))?;
         s.cfg.set(k.trim(), v.trim())?;
@@ -367,8 +383,8 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // with the search on, the planner only when the name asks for it ("+turnplan+search"); without it, on for every
     // bot but the -v4 ones ("zach-search" plays as "mooo")
     // nor for the "-race" / "-lethal" bots, whose lethal finder runs inside the bot's own move choice, which the
-    // planner replaces ("+turnplan" still turns it on)
-    s.turnplan = ((s.search.is_none() || s.plan_under_search) && s.cfg.net != super::human::Net::V4 && !s.cfg.lethal && s.cfg.race == 0.0)
+    // planner replaces ("+turnplan" still turns it on); nor for HUMAN (`pure`), which plays the human model's pick
+    s.turnplan = ((s.search.is_none() || s.plan_under_search) && s.cfg.net != super::human::Net::V4 && !s.cfg.lethal && s.cfg.race == 0.0 && !s.cfg.pure)
         .then(TurnPlanConfig::default);
     if plan.is_some() {
         s.turnplan = plan;

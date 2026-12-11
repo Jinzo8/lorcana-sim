@@ -21,12 +21,15 @@ ap.add_argument('--bot',default='mooo+search')
 ap.add_argument('--out',required=True)
 ap.add_argument('--threads',type=int,default=4)
 ap.add_argument('--timeout',type=int,default=40)
+ap.add_argument('--full-hand',action='store_true',
+    help='own games (replays seen from your seat): replay only your turns, with your real hand from the position')
 ap.add_argument('--free-plays',action='store_true',
     help='also put in the hand the characters that entered play that turn without a logged play (played for free '
          'by an effect such as Retro Evolution Device), read from the next turn\'s first position')
 A=ap.parse_args(); BOT=A.bot; OUT=A.out
 ADVISE=os.environ.get('ADVISE','/tmp/tgt/release/advise')
-spec={json.loads(l)['game_id'] for l in open(A.games) if json.loads(l)['pov']=='spectate'}
+POV='replay' if A.full_hand else 'spectate'
+spec={json.loads(l)['game_id'] for l in open(A.games) if json.loads(l)['pov']==POV}
 dec=[json.loads(l) for l in open(A.decisions)]
 dec=[d for d in dec if d['game_id'] in spec]
 groups=[];cur=None;groups_by={}
@@ -62,9 +65,13 @@ for (gid,turn,seat),ds in groups:
         free=[c['id'] for c in nxt[0]['state']['players'][seat]['play']
               if c.get('ref') and c['ref'] not in before and c['ref'] not in logged]
         hand+=free
-    st['me']=seat
-    st['players'][seat]['hand']=[{'id':c} for c in hand]
-    st['players'][seat].pop('hand_count',None)
+    if A.full_hand:
+        if st.get('me')!=seat or not isinstance(st['players'][seat].get('hand'),list): continue
+        hand=[c['id'] for c in st['players'][seat]['hand']]
+    else:
+        st['me']=seat
+        st['players'][seat]['hand']=[{'id':c} for c in hand]
+        st['players'][seat].pop('hand_count',None)
     req={'state':st,'bot':BOT,'seed':1,'plan_steps':25}
     jobs.append((gid,turn,seat,acts,hand,req))
 from concurrent.futures import ThreadPoolExecutor

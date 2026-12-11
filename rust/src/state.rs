@@ -5,6 +5,8 @@ use std::sync::{Mutex, OnceLock};
 
 use crate::cards::CardDef;
 
+/// A short list of card uids kept inline (Game::chars).
+pub type Uids = smallvec::SmallVec<[Uid; 16]>;
 pub type Uid = u8;
 /// Python uses -1 for "no location" (CardInst.at).
 pub const NO_LOC: i16 = -1;
@@ -181,6 +183,37 @@ impl Clone for CardInst {
             at: self.at,
         }
     }
+}
+
+/// `cards.clone()` for a whole game's cards, faster: one bulk copy, then a real clone only of the lists that own
+/// an allocation (a card's lists are nearly always empty). Same result as `.clone()`.
+pub fn clone_cards(src: &[CardInst]) -> Vec<CardInst> {
+    let n = src.len();
+    let mut v: Vec<CardInst> = Vec::with_capacity(n);
+    // SAFETY: the bytes of every card are copied, then each list that owns heap memory (capacity > 0) is replaced,
+    // with ptr::write so that nothing is dropped, by its own clone; a list with no capacity owns nothing, so its
+    // bitwise copy is a valid empty Vec. All other fields are Copy (`d` is a &'static).
+    unsafe {
+        std::ptr::copy_nonoverlapping(src.as_ptr(), v.as_mut_ptr(), n);
+        let dst = v.as_mut_ptr();
+        for (i, c) in src.iter().enumerate() {
+            let d = dst.add(i);
+            if c.under.capacity() != 0 {
+                std::ptr::addr_of_mut!((*d).under).write(clone_vec(&c.under));
+            }
+            if c.tmp.0.capacity() != 0 {
+                std::ptr::addr_of_mut!((*d).tmp).write(KMap(clone_vec(&c.tmp.0)));
+            }
+            if c.used.0.capacity() != 0 {
+                std::ptr::addr_of_mut!((*d).used).write(KSet(clone_vec(&c.used.0)));
+            }
+            if c.mods.capacity() != 0 {
+                std::ptr::addr_of_mut!((*d).mods).write(clone_vec(&c.mods));
+            }
+        }
+        v.set_len(n);
+    }
+    v
 }
 
 impl CardInst {

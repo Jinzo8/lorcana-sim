@@ -23,7 +23,7 @@ use std::sync::OnceLock;
 
 use serde_json::{json, Value};
 
-use super::train::{forward, Cache, Dims};
+use super::train::Dims;
 use crate::bot::eval::evaluate;
 use crate::bot::greedy::Greedy;
 use crate::bot::nets::{self, act_card, action_kind, KINDS, N_PHI};
@@ -207,6 +207,8 @@ pub struct PolicyNet {
     /// trained with the greedy gain features (else they are zero and need not be computed)
     pub gain: bool,
     pub meta: Value,
+    /// the hidden weights transposed for the fast forward (built on first use)
+    wt: std::sync::OnceLock<Vec<f32>>,
 }
 
 fn arr(v: &Value) -> Vec<f32> {
@@ -217,7 +219,7 @@ impl PolicyNet {
     pub fn new(dims: Dims, params: Vec<f32>, vocab: Vec<String>, norm: [Vec<f32>; 4], gain: bool, meta: Value) -> Self {
         let vmap = vocab.iter().enumerate().map(|(i, s)| (s.clone(), i as u32)).collect();
         let [dmean, dstd, pmean, pstd] = norm;
-        PolicyNet { dims, params, vocab, vmap, dmean, dstd, pmean, pstd, gain, meta }
+        PolicyNet { dims, params, vocab, vmap, dmean, dstd, pmean, pstd, gain, meta, wt: Default::default() }
     }
 
     pub fn from_json(d: &Value) -> Self {
@@ -289,8 +291,8 @@ impl PolicyNet {
         let (dense, cards) = self.enc_pos(&obs, ctx);
         let gains = if self.gain { gains } else { None };
         let (moves, phi) = self.enc_moves(&move_inputs(g, p, acts, gains));
-        let mut cache = Cache::default();
-        forward(&self.params, &self.dims, &dense, &cards, &moves, &phi, &mut cache).into_iter().map(|x| x as f64).collect()
+        let wt = self.wt.get_or_init(|| super::train::transpose_hidden(&self.params, &self.dims));
+        super::train::forward_t(&self.params, wt, &self.dims, &dense, &cards, &moves, &phi).into_iter().map(|x| x as f64).collect()
     }
 }
 

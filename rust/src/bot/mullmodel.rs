@@ -157,6 +157,12 @@ fn opp_set(g: &Game, p: u8) -> Vec<usize> {
 
 /// The cards to send back, or None when the model doesn't know this deck.
 pub fn choose(g: &Game, p: u8, hand: &[Uid], seed: u64) -> Option<Vec<Uid>> {
+    choose_with(g, p, hand, seed, None)
+}
+
+/// `choose` with a bonus (in win-chance units) added to each candidate, given which hand positions it keeps
+/// (e.g. the hand-aware human keep model, bot/handink.rs).
+pub fn choose_with(g: &Game, p: u8, hand: &[Uid], seed: u64, bonus: Option<&dyn Fn(&[bool]) -> f64>) -> Option<Vec<Uid>> {
     let m = model();
     let dm = deck_model(g, p, hand)?;
     let opps = opp_set(g, p);
@@ -206,6 +212,18 @@ pub fn choose(g: &Game, p: u8, hand: &[Uid], seed: u64) -> Option<Vec<Uid>> {
                 s += win(m, dm, &h, play, &opps);
             }
             s / orders.len() as f64
+        };
+        let v = match bonus {
+            Some(f) => {
+                let mut mask = vec![false; hand.len()];
+                for (gr, &k) in groups.iter().zip(keep.iter()) {
+                    for &i in &gr.1[..k] {
+                        mask[i] = true;
+                    }
+                }
+                v + f(&mask)
+            }
+            None => v,
         };
         // ties: keep more cards
         if v > best.0 + 1e-12 || (v > best.0 - 1e-12 && kept.len() > 7 - best.1.len()) {

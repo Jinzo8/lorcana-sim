@@ -727,7 +727,7 @@ pub fn on_play(g: &mut Game, uid: Uid, shifted: bool) -> Res {
         }
         C11_77 => {
             // Chernabog: DARK DANCE
-            let opts = choosable(g, p, g.chars(o));
+            let opts = choosable(g, p, g.chars(o).into_vec());
             if !opts.is_empty() {
                 if let Some(pick) = g.ask_card(p, "shuffle_away", &opts, true) {
                     gn::leave_play(g, pick, Zone::Deck, true)?; // the whole stack goes into the deck
@@ -869,7 +869,7 @@ pub fn on_other_quest(g: &mut Game, uid: Uid) -> Res {
     for u in g.chars(p) {
         if u != uid && is(g, u, C12_26) && g.c(u).exerted {
             // Mickey Mouse - Expedition Leader: SECRET PATH
-            let opts = choosable(g, p, g.chars(o));
+            let opts = choosable(g, p, g.chars(o).into_vec());
             if !opts.is_empty() {
                 let pick = py_or_first(
                     g.ask_card_i(
