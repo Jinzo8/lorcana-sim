@@ -406,12 +406,16 @@ fn main() {
         let net = PolicyNet::from_json(&serde_json::from_str(&std::fs::read_to_string(m).unwrap()).unwrap());
         assert_eq!(net.dims, dims);
         println!("{}", serde_json::to_string_pretty(&sets(&net.params, &e, &data)).unwrap());
-        // --dump PATH: one line per scored live-log position (rank of the human's move, its probability, the
-        // model's top move), for breakdowns by game, deck and move kind
+        // --dump PATH: one line per held-out position (set live / full / rebuilt): rank of the human's move, its
+        // probability and the model's top move, for breakdowns by game, deck and move kind
         if let Some(path) = arg(&args, "--dump") {
             let mut f = std::io::BufWriter::new(std::fs::File::create(path).unwrap());
             let mut c = Cache::default();
-            for &i in &test_live {
+            let held: Vec<(usize, &str)> = test_live.iter().map(|&i| (i, "live"))
+                .chain(test_full.iter().filter(|&&i| data.pos[i].flags & F_LIVE == 0).map(|&i| (i, "full")))
+                .chain(test_part.iter().filter(|&&i| data.pos[i].flags & F_LIVE == 0).map(|&i| (i, "rebuilt")))
+                .collect();
+            for &(i, set) in &held {
                 let p = &data.pos[i];
                 let (m0, m1) = p.moves;
                 let s = forward(&net.params, &e.dims, &e.dense[p.dense..p.dense + e.dims.nd], &e.cards[p.cards.0..p.cards.1],
@@ -423,7 +427,7 @@ fn main() {
                 let rank = order.iter().position(|&j| t[j]).unwrap();
                 let hum = order[rank];
                 let mv = |j: usize| { let m = &e.moves[m0 + j]; json!({"kind": KINDS[m.kind as usize], "card": vocab[m.card as usize], "tgt": vocab[m.tgt as usize]}) };
-                writeln!(f, "{}", json!({"gid": p.gid.to_string(), "seat": p.seat, "turn": p.turn, "n_moves": m1 - m0, "rank": rank,
+                writeln!(f, "{}", json!({"set": set, "gid": p.gid.to_string(), "seat": p.seat, "turn": p.turn, "n_moves": m1 - m0, "rank": rank,
                     "p": (-loss).exp(), "human": mv(hum), "top": mv(order[0]), "v4_rank": p.v4_rank, "greedy_hit": t[p.greedy_top as usize]})).unwrap();
             }
         }
