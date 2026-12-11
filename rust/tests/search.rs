@@ -23,8 +23,8 @@ fn search_switches() {
     let zs = z.search.unwrap();
     assert_eq!((zs.sims, zs.depth, zs.expose, zs.leaf_expose), (36, 3, 0.0, 0.1));
     assert!(z.turnplan.is_none());
-    assert_eq!(c.search.unwrap().sims, 36);
-    assert!(c.turnplan.is_some());
+    assert_eq!(c.search.unwrap().guess, "model");
+    assert!(c.turnplan.is_none());
     let ms = m.search.unwrap();
     assert!(ms.race && ms.plan == "race/stabilize/develop" && m.cfg.lethal && m.turnplan.is_none());
     assert_eq!(resolve("zach-v1").unwrap().search.unwrap().sims, 96);

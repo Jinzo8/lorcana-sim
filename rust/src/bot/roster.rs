@@ -55,8 +55,9 @@ pub fn zach_search() -> SearchConfig {
 /// principles), each with one tool of its own taken from the top of the ladder (results/ladder/LADDER.md):
 /// - ZACH, the punisher: no quest penalty (expose=0); instead every leaf counts the free kills waiting on the board
 ///   (leaf_expose=0.1, bot/expose.rs), ours and theirs (ladder entry search-leafx, 1706).
-/// - CODY, the planner: the turn planner (bot/turnplan.rs) kept on under the search, so the candidates are whole
-///   planned turns' first moves (ladder entry mooo+turnplan+search).
+/// - CODY, the reader: the redeals fill the opponent's hidden hand from the hand guesser (guess=model, src/guess)
+///   instead of uniformly from their unseen cards (league entry MOOO-GUESS). The turn planner under the search
+///   was tried first and lost 7.1 +- 2.3 points to plain mooo+search in the test (ladder entry cody-3).
 /// - MATT, the strategist: plan-level search (bot/plan.rs) picks a goal each turn from race / stabilize / develop
 ///   (league entry MOOO-PLAN, top of the deck-rotation fit), plus the lore race layer (bot/race.rs): the deep lethal
 ///   finder, and leaves scored as won or lost when a player can quest to 20 with the board alone. The race layer
@@ -65,6 +66,11 @@ pub fn zach_search() -> SearchConfig {
 /// search with the planner); "cody-classic" / "matt-classic" are older still.
 pub fn zach_punisher_search() -> SearchConfig {
     SearchConfig { expose: 0.0, leaf_expose: 0.1, ..default_search() }
+}
+
+/// CODY's search since the 2026-12-11 rebrand (see zach_punisher_search).
+pub fn cody_reader_search() -> SearchConfig {
+    SearchConfig { guess: "model".into(), ..default_search() }
 }
 
 /// MATT's search since the 2026-12-11 rebrand (see zach_punisher_search).
@@ -173,7 +179,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "matt-v2" => ("matt", true, Some(one_turn_search())),
         // the 2026-12-11 rebrand (see zach_punisher_search): MOOO's instincts under the roster search, one tool each
         "zach" => ("mooo", true, Some(zach_punisher_search())),
-        "cody" => ("mooo", true, Some(default_search())),
+        "cody" => ("mooo", true, Some(cody_reader_search())),
         "matt" => ("mooo", true, Some(matt_strategist_search())),
         "zach-v1" => ("mooo", true, Some(zach_search())),
         "mooo" => (lower.as_str(), true, None),
@@ -201,7 +207,7 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     // the turn planner on by default (Hayden, 2026-12-10; results/turnplan), except for the -v4 bots (Python-identical)
     // and the bots that search by default (the planner adds nothing under the search)
     let turnplan = (cfg.net != super::human::Net::V4 && search.is_none()).then(TurnPlanConfig::default);
-    let plan_under_search = matches!(lower.as_str(), "cody" | "cody-v2" | "matt-v2");
+    let plan_under_search = matches!(lower.as_str(), "cody-v2" | "matt-v2");
     let turnplan = if plan_under_search { Some(TurnPlanConfig::default()) } else { turnplan };
     Some(BotSpec { name, cfg, allow_search, search, turnplan, plan_under_search })
 }
