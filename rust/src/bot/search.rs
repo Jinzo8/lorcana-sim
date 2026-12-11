@@ -653,6 +653,8 @@ impl SearchPolicy {
             // "-noreach"), which roster::spec doesn't read
             let (roll, opts) = self.cfg.roll.split_once("+cfg:").unwrap_or((self.cfg.roll.as_str(), ""));
             let mut c = super::roster::spec(roll).map(|x| x.cfg).or_else(|| bot_config(roll)).expect("unknown rollout bot");
+            // playouts stay on the bot's own model (d1): the human blend (human_mix) is for the real move choice only
+            c.human_mix = 0.0;
             for kv in opts.split(',').filter(|kv| !kv.is_empty()) {
                 let (k, v) = kv.split_once('=').expect("rollout bot setting: expected key=value");
                 c.set(k.trim(), v.trim()).expect("rollout bot setting");

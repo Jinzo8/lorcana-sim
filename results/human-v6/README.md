@@ -65,9 +65,10 @@ split. Held-out (`reports/policy_v6.report.json`):
 | Full hand, every format | 22,818 | 65.9% | **66.2%** | 0.863 | **0.860** |
 | Full hand, Set 14 | 4,019 | 64.9% | **65.3%** | 0.889 | 0.889 |
 
-Bot names: `mooo-v6`, `cody-v6`, `matt-v6`, `human-v6` (anything with `-v6`). No default changed.
+Bot names: `mooo-v6`, `cody-v6`, `matt-v6`, `human-v6` (anything with `-v6`). See "The default" below for what the
+plain names play on.
 
-## Do the bots get stronger? No.
+## Do the bots get stronger on v6 instead of v5? No.
 
 `search_league`, duplicate deals, both seats:
 
@@ -80,6 +81,38 @@ Bot names: `mooo-v6`, `cody-v6`, `matt-v6`, `human-v6` (anything with `-v6`). No
 Predicting people a point better does not make a bot win more: v5 over v4 (+7 points top-1) was also only about
 +1 point of win rate. The strength of the default bots comes from d1 (the search's choices) and the search itself.
 v6 is for what needs to be human-like: the HUMAN/MIMIC bots and modelling the opponent.
+
+## The default: half human (v6), half search-taught (d1)
+
+Hayden's follow-up: "can we use v6 as default for all bots, and somehow blend the human choice with the search
+moves?" The plain bots read d1, which is v5 retrained on the moves MOOO+search chose
+([results/distill](../distill/README.md)). New setting `human_mix` (`+cfg:human_mix=x`): the bot's model score for a
+move is (1 - x) x log P_d1 + x x log P_v6. Everything the bot adds on top (style lean, gain, trade, fundamentals,
+the planner, the search and its `prior` on this score) is unchanged, so with the search on the pick is the search's
+win estimate plus a nudge toward what d1 and real players would both do. Playouts inside the search and the planner
+stay on d1 (same speed, and the playout bot is not the thing being made human-like).
+
+Without search (the planner on, as the plain bots play), 4,000 games vs `mooo` (d1), seed 4001, ± 1.5:
+
+| MOOO's model | Win rate vs MOOO on d1 |
+| --- | --- |
+| 25% v6 | 49.8% |
+| **50% v6** | **50.0%** |
+| 75% v6 | 49.1% |
+| 100% v6 (a straight switch) | 48.6% |
+
+With the search, 384 games vs `mooo+search` (ladder #1), seed 6001, ± 5.0: **50% v6 51.0%**, 100% v6 49.5%.
+
+A straight switch to v6 costs about a point and a half without search; the half-and-half blend costs nothing
+measurable either way. So since 2026-12-11:
+
+- every plain bot (`mooo`, `cody`, `matt`, `zach`, the `+search` bots, the overlay's `mooo+search`) plays on the
+  50/50 blend. `+cfg:human_mix=0` is the old d1-only bot; `-d1`, `-v5`, `-v6`, `-v4` names are unblended;
+- HUMAN and MIMIC read v6 itself (`human-v5` is the old one).
+
+Check that the default is the tested bot: `mooo` vs `mooo+cfg:human_mix=0` on seed 4001 gives the same 1998-2002 as
+`mooo+cfg:human_mix=0.5` vs the old `mooo`. Game lines and summaries: `blend/`. Not done: a new distillation round
+with v6 as the starting model (100 minutes of search games), which would bake the blend into one model.
 
 ## Redo it
 

@@ -192,6 +192,8 @@ impl Planner {
     fn pols(&self, s: u64) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
             let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown plan bot");
+            // playouts stay on the bot's own model (d1): the human blend (human_mix) is for the real move choice only
+            c.human_mix = 0.0;
             c.temp = 0.0;
             let mut pol = HumanPolicy::new(c, mix(s ^ k) >> 11);
             pol.gr.simulating = true;

@@ -49,6 +49,9 @@ pub struct BotConfig {
     pub fund: f64,
     /// the human move model
     pub net: Net,
+    /// blend with the human move model v6 (results/human-v6): the bot's model score becomes
+    /// (1 - human_mix) x log P_net + human_mix x log P_v6. 0 = the bot's own model only, 1 = v6 only.
+    pub human_mix: f64,
     /// Circle of Life combo plan (Malicious, Mean, and Scary then To Wither a Flower the same turn): logit weight,
     /// 0 = off. Also keeps both cards out of the inkwell and the discard. Rust only (bot "mooo-mmsw").
     pub combo: f64,
@@ -193,6 +196,7 @@ impl BotConfig {
             "hand_ink_pair" => self.hand_ink_pair = num()?,
             "hand_mull" => self.hand_mull = num()?,
             "recur" => self.recur = num()?,
+            "human_mix" => self.human_mix = num()?,
             "mull_sweep" => self.mull_sweep = num()?,
             "mull_sweep_col" => self.mull_sweep_col = flag()?,
             "c_abil" => self.c_abil = num()?,
@@ -233,10 +237,11 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
     // player plays their read, they don't roll for it; "+cfg:temp=1" samples like MIMIC), the human ink model for
     // the ink card and the duels.ink keep rates for the mulligan (temperature 0: keep what people mostly keep).
     // Nothing from MOOO: no style lean, gain nudge, trade term, fundamentals, recursion keep or learned mulligan.
-    // "human-v4" reads the v4 model, "human-v6" the v6 model (results/human-v6). (No "human-d1": the d1 model only makes sense with MOOO's additions on top,
+    // "human-v4" reads the v4 model, "human-v5" v5; since 2026-12-11 HUMAN and MIMIC read v6 (results/human-v6). (No "human-d1": the d1 model only makes sense with MOOO's additions on top,
     // which it was trained around; alone it won 1.8% against MOOO.)
     if let Some(net) = match lower.as_str() {
-        "human" => Some(Net::V5),
+        "human" => Some(Net::V6),
+        "human-v5" => Some(Net::V5),
         "human-v4" => Some(Net::V4),
         "human-v6" => Some(Net::V6),
         _ => None,
@@ -275,7 +280,7 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         c.bias = vec![];
         c.fund = 0.0;
         c.mull_style = None;
-        c.net = if lower == "mimic" { Net::V5 } else { Net::V5Fast };
+        c.net = if lower == "mimic" { Net::V6 } else { Net::V5Fast };
         return Some(c);
     }
     // "cody-classic" / "matt-classic": CODY and MATT as they were before the 2026-12-10 upgrade below
@@ -289,6 +294,11 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
     }
     let mut c = bot_config_v4(&lower)?;
     c.net = Net::D1;
+    // half human, half search-taught (Hayden, 2026-12-11: "use v6 as default for all bots and blend the human
+    // choice with the search moves"; results/human-v6): the model score is the mean of d1's and v6's log P.
+    // Same strength as d1 alone (50.0% +- 1.5 over 4,000 games; with the search 51.0% +- 5.0 over 384), pure v6
+    // was 48.6%. Playouts inside the search and the planner stay on d1. "+cfg:human_mix=0" is d1 alone.
+    c.human_mix = 0.5;
     // CODY and MATT upgrade (Hayden, 2026-12-10: "make them better overall"; results/bots/cody-matt-upgrade.md):
     // the six fundamentals at MOOO's weight, and mulligans that keep what people mostly keep (temperature 0)
     // instead of sampling. Their styles stay: CODY's challenge lean and casual colour read, MATT's quest/develop
@@ -333,6 +343,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         mull_style: Some(style),
         fund,
         net: Net::V4,
+        human_mix: 0.0,
         combo: 0.0,
         principles: 0.0,
         value: 0.0,
@@ -434,7 +445,14 @@ impl HumanPolicy {
                     Net::V6 => v5::policy_net_v6(),
                     _ => v5::policy_net_fast(),
                 };
-                v5::logp_with(net, &self.gr, g, p, acts, &ctx, gains)
+                let lp = v5::logp_with(net, &self.gr, g, p, acts, &ctx, gains);
+                let w = self.cfg.human_mix;
+                if w > 0.0 && self.cfg.net != Net::V6 {
+                    let h = v5::logp_with(v5::policy_net_v6(), &self.gr, g, p, acts, &ctx, gains);
+                    lp.iter().zip(&h).map(|(a, b)| (1.0 - w) * a + w * b).collect()
+                } else {
+                    lp
+                }
             }
         }
     }
