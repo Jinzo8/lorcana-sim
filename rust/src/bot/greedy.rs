@@ -258,6 +258,36 @@ pub fn song_keep(g: &Game, p: u8, u: Uid) -> f64 {
     if songs >= 6 && payoffs >= 4 { 1.0 } else { 0.0 }
 }
 
+// ---------------------------------------------------------------- draw keep (opt-in, Rust only)
+thread_local! {
+    static DRAW_KEEP_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Weight of the draw keep bonus in the ink choice on this thread (BotConfig.draw_keep; 0 = off).
+pub fn draw_keep_w() -> f64 {
+    DRAW_KEEP_W.with(|c| c.get())
+}
+
+pub fn set_draw_keep_w(w: f64) {
+    DRAW_KEEP_W.with(|c| c.set(w));
+}
+
+/// Draw keep bonus (0 or 1): an action or song whose text draws cards or puts a card into your hand. In Hayden's own
+/// replays (full hands, results/spectate-2026-12-10/draw.md) the bot inked Strike a Good Match 2.2x as often as the
+/// human and Ohana Means Family 3x, and cast them far less. Read from card text, so no card names.
+pub fn draw_keep(g: &Game, u: Uid) -> f64 {
+    let dd = d(g, u);
+    if !dd.is(CardType::Action) {
+        return 0.0;
+    }
+    let t = dd.text.to_ascii_lowercase();
+    if t.contains("draw") || t.contains("into your hand") {
+        1.0
+    } else {
+        0.0
+    }
+}
+
 // ---------------------------------------------------------------- recursion keep (opt-in, Rust only)
 thread_local! {
     static RECUR_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
@@ -381,6 +411,10 @@ impl KeepValues<'_> {
         let copies = self.hand.iter().filter(|&&h| d(self.g, h).id == dd.id).count() as i32;
         let w = song_keep_w();
         let mut sk = if w != 0.0 && self.v2 { w * song_keep(self.g, self.p, u) } else { 0.0 };
+        let dw = draw_keep_w();
+        if dw != 0.0 {
+            sk += dw * draw_keep(self.g, u);
+        }
         let rw = recur_w();
         if rw != 0.0 {
             sk += rw * recur_keep(self.g, self.p, u, &self.hand);

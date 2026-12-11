@@ -97,6 +97,9 @@ pub struct BotConfig {
     /// song-engine keep bonus in the ink choice (greedy.rs `song_keep`), in keep-value points; 0 = off.
     /// Rust only, opt-in ("+cfg:song_keep=2").
     pub song_keep: f64,
+    /// draw keep bonus in the ink choice (greedy.rs `draw_keep`: actions and songs that draw or add a card to the
+    /// hand), in keep-value points; 0 = off. Rust only, opt-in ("+cfg:draw_keep=2").
+    pub draw_keep: f64,
     /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
     /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
     pub recur: f64,
@@ -129,6 +132,7 @@ impl BotConfig {
             "race" => self.race = num()?,
             "mull_model" => self.mull_model = num()?,
             "song_keep" => self.song_keep = num()?,
+            "draw_keep" => self.draw_keep = num()?,
             "recur" => self.recur = num()?,
             "guard" => self.guard = flag()?,
             "policy" => self.policy = flag()?,
@@ -236,6 +240,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         ink_reach: false,
         mull_model: 0.0,
         song_keep: 0.0,
+        draw_keep: 0.0,
         recur: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
@@ -403,7 +408,9 @@ impl HumanPolicy {
         }
         super::greedy::set_song_keep_w(self.cfg.song_keep);
         super::greedy::set_recur_w(self.cfg.recur);
+        super::greedy::set_draw_keep_w(self.cfg.draw_keep);
         let i = self.gr.ink_pick(g, p, &inks);
+        super::greedy::set_draw_keep_w(0.0);
         super::greedy::set_song_keep_w(0.0);
         super::greedy::set_recur_w(0.0);
         Ok(inks[i].clone())
