@@ -108,6 +108,11 @@ pub struct SearchConfig {
     /// more decisive. Opt-in ("mooo+search:leaf_temp=1.4").
     #[serde(default)]
     pub leaf_temp: f64,
+    /// subtract this x the cards we are behind in hand beyond the first (capped at 2) from the leaf's win logit; 0 = off.
+    /// On spectated human games, being 2+ cards down cost people 11-13 points of win chance beyond what the value
+    /// model sees (results/human-principles). Opt-in ("mooo+search:leaf_cards=0.3").
+    #[serde(default)]
+    pub leaf_cards: f64,
     pub deep: super::deep::DeepCfg,
     /// rank moves, ink, answer effect choices and test the hard rules on a redealt copy, never the real game
     pub hide: bool,
@@ -196,6 +201,7 @@ impl Default for SearchConfig {
             leaf_deep: 0.0,
             leaf_expose: 0.0,
             leaf_temp: 0.0,
+            leaf_cards: 0.0,
             deep: super::deep::DeepCfg::default(),
             hide: true,
             guess: "uniform".into(),
@@ -366,6 +372,12 @@ pub struct SearchPolicy {
     pub line: Option<(i32, Vec<Action>)>,
 }
 
+/// Cards p is behind in hand beyond the first, capped at 2 (the `leaf_cards` term).
+pub fn cards_behind(h: &Game, p: u8) -> f64 {
+    let d = h.pl(1 - p).hand.len() as f64 - h.pl(p).hand.len() as f64;
+    (d - 1.0).clamp(0.0, 2.0)
+}
+
 /// The rollout leaf, scored for p as a chance to win. The one place a leaf is judged.
 pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     if h.ended {
@@ -388,7 +400,7 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
         _ => win_prob(evaluate(h, p), cfg.wp_t, 0.0),
     };
     let temp = if cfg.leaf_temp > 0.0 { cfg.leaf_temp } else { 1.0 };
-    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 && cfg.leaf_deep == 0.0 && cfg.leaf_expose == 0.0 && temp == 1.0 {
+    if cfg.leaf_fund == 0.0 && cfg.leaf_combo == 0.0 && cfg.leaf_deep == 0.0 && cfg.leaf_expose == 0.0 && temp == 1.0 && cfg.leaf_cards == 0.0 {
         return v;
     }
     let v = v.clamp(1e-6, 1.0 - 1e-6);
@@ -404,6 +416,9 @@ pub fn leaf_value(h: &Game, p: u8, cfg: &SearchConfig) -> f64 {
     }
     if cfg.leaf_expose != 0.0 {
         z += cfg.leaf_expose * super::expose::leaf_term(h, p);
+    }
+    if cfg.leaf_cards != 0.0 {
+        z -= cfg.leaf_cards * cards_behind(h, p);
     }
     1.0 / (1.0 + (-z.clamp(-50.0, 50.0)).exp())
 }

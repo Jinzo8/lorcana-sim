@@ -1,4 +1,16 @@
 {
+  "cards03": {
+    "bot": "mooo+search:leaf_cards=0.3",
+    "commit": "79cc336+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
+  "cards08": {
+    "bot": "mooo+search:leaf_cards=0.8",
+    "commit": "79cc336+dirty",
+    "added": "2026-12-11",
+    "note": ""
+  },
   "cody": {
     "bot": "cody-classic-noerl-nodeep+cfg:mull_model=0,recur=0",
     "commit": "7b43da2",

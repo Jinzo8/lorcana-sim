@@ -72,9 +72,20 @@ Board width, board lore and lore score show no leftover once recalibrated; ink i
 win chance beyond what the model sees. (The early turns, 0-5, also lean -6: fewer positions, mostly games watched from
 the start.)
 
-Proposed piece (not built): a leaf term on the hand difference when we are behind (`leaf_cards=W`, e.g. 0.1-0.2
-logit per card below even), and the matching nudge for the moves that cause it: dumping the hand into a board the
-opponent can wipe, and trading a card for nothing (set-up spells with no kill; see control-human gap 2).
+**Engine piece built (opt-in): `leaf_cards`.** `SearchConfig.leaf_cards` subtracts W x the cards we are behind in
+hand beyond the first (capped at 2) from the leaf's win logit (`mooo+search:leaf_cards=0.3`). 0 = off.
+
+Ladder vs cody / matt / mooo, paired with `temp-off` (plain `mooo+search`, same seeds):
+
+| W | games | difference |
+|---|---|---|
+| 0.3 | 144 | -2.1 ± 2.9 pts |
+| 0.8 | 84 | -3.6 ± 8.6 pts |
+
+At 0.3 it changes the game in 10 of 84 games and the result in 2. Within noise, leaning slightly negative, so it stays
+off. Inside the search's three-turn horizon the bot rarely has a way to stay level on cards that it isn't already
+taking, and the sim's opponents don't punish a card deficit the way people do. A test against human-like play (the
+HUMAN imitation bot, when it lands) is the fairer check.
 
 ## 3. Information before commitment (already built, PR 173, open)
 
