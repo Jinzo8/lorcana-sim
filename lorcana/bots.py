@@ -69,7 +69,7 @@ ABOUT = {
     "mooo": "steady: most common human move + fundamentals",
     "matt": "racer: human model, slight lean to quests",
     "zach": "thinker: small look-ahead + human instincts",
-    "deven": "Optimus + card-text roadmap (ability scoring, effect-choice search)",
+    "deven": "Optimus + card-text roadmap (effect-choice search, IR keep values)",
 }
 
 
