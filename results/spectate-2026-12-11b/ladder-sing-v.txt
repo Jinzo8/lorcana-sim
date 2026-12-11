@@ -1,0 +1,10 @@
+v-off minus v-on, on the games they share (same opponent, deck, seat, turn order and seed)
+                                    games    v-off     v-on       difference
+all                                   324    72.8%    72.8%    +0.0 ± 1.2 pts
+on aggro                              102    75.5%    75.5%    +0.0 ± 0.0 pts
+on control                             60    61.7%    61.7%    +0.0 ± 4.9 pts
+on midrange                           162    75.3%    75.3%    +0.0 ± 1.8 pts
+vs cody                               108    75.9%    73.1%    +2.8 ± 3.0 pts
+vs matt                               108    73.1%    74.1%    -0.9 ± 4.9 pts
+vs mooo                               108    69.4%    71.3%    -1.9 ± 3.6 pts
+± is a 95% range from the spread between seed blocks; * marks a difference outside it.

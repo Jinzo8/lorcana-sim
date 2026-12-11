@@ -1,0 +1,10 @@
+u-base minus s-both, on the games they share (same opponent, deck, seat, turn order and seed)
+                                    games   u-base   s-both       difference
+all                                   324    71.9%    71.9%    +0.0 ± 2.5 pts
+on aggro                              102    75.5%    75.5%    +0.0 ± 0.0 pts
+on control                             60    58.3%    65.0%    -6.7 ± 7.8 pts
+on midrange                           162    74.7%    72.2%    +2.5 ± 3.6 pts
+vs cody                               108    75.0%    74.1%    +0.9 ± 3.2 pts
+vs matt                               108    71.3%    73.1%    -1.9 ± 3.6 pts
+vs mooo                               108    69.4%    68.5%    +0.9 ± 4.1 pts
+± is a 95% range from the spread between seed blocks; * marks a difference outside it.

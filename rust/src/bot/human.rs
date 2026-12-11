@@ -102,6 +102,15 @@ pub struct BotConfig {
     /// move into one of our locations whose "moves here" trigger pays now (Merlin's Shop and Smithy). Spectated
     /// games 2026-12-11. On in the roster except for the -v4 bots; "-nomovefirst" (or `+cfg:move_first=false`) turns it off
     pub move_first: bool,
+    /// don't ink a song a ready character could sing for free right now, when another card can be inked. With real
+    /// hands (150 replays, results/spectate-2026-12-11b) the bot inked 38 such songs to the human's 13.
+    /// Opt-in ("+cfg:sing_keep=true")
+    pub sing_keep: bool,
+    /// sing a free song that draws (Strike a Good Match, Akood et Emuti) before inking, so the ink choice sees the
+    /// new cards; the cheapest singers sing. Humans sang 11 of 22 Strike a Good Match with a singer ready, the bot 2
+    /// and inked 9. Ladder +1.9 +- 1.8 over 324 paired games (+10 on control). On in the roster except for the -v4
+    /// bots; "-nosingdraw" (or `+cfg:sing_draw=false`) turns it off
+    pub sing_draw: bool,
     /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
     /// decks it knows (others keep the human mulligan); 0 = off
     pub mull_model: f64,
@@ -221,6 +230,8 @@ impl BotConfig {
             "lethal" => self.lethal = flag()?,
             "ink_reach" => self.ink_reach = flag()?,
             "move_first" => self.move_first = flag()?,
+            "sing_keep" => self.sing_keep = flag()?,
+            "sing_draw" => self.sing_draw = flag()?,
             "pure" => self.pure = flag()?,
             "ink_human" => self.ink_human = flag()?,
             _ => return Err(format!("unknown bot setting {key} (see BotConfig::set in bot/human.rs)")),
@@ -366,6 +377,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         ink_reach: true,
         deck_out: 0.0,
         move_first: false,
+        sing_keep: false,
+        sing_draw: false,
         mull_model: 0.0,
         song_keep: 0.0,
         draw_keep: 0.0,
@@ -540,6 +553,20 @@ impl HumanPolicy {
                 };
             }
         }
+        if self.cfg.sing_draw {
+            // a free song that draws goes before the ink drop
+            let sings: Vec<&Action> = rest
+                .iter()
+                .filter(|a| matches!(a, Action::Sing(u, _) if super::greedy::draw_keep(g, *u) > 0.0))
+                .collect();
+            let cost = |a: &Action| match a {
+                Action::Sing(_, s) => s.iter().map(|&x| (ab::lore_value(g, x) * 10 + g.c(x).d.cost) as i64).sum::<i64>(),
+                _ => 0,
+            };
+            if let Some(a) = sings.into_iter().min_by_key(|a| cost(a)) {
+                return Err(vec![a.clone()]);
+            }
+        }
         if self.gr.ink_stop(g, p) && !rest.is_empty() {
             return Err(rest);
         }
@@ -573,6 +600,13 @@ impl HumanPolicy {
             }
         } else if keep.len() < inks.len() {
             inks = keep;
+        }
+        if self.cfg.sing_keep {
+            let singable = |u: Uid| actions.iter().any(|a| matches!(a, Action::Sing(v, _) if *v == u));
+            let other: Vec<Action> = inks.iter().filter(|a| !singable(nets::act_card(a).unwrap())).cloned().collect();
+            if !other.is_empty() {
+                inks = other;
+            }
         }
         if self.cfg.er_plan != 0.0 {
             let other: Vec<Action> = inks.iter().filter(|a| !is_er_piece(g, nets::act_card(a).unwrap())).cloned().collect();
