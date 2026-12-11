@@ -167,6 +167,9 @@ overlay logs and `report.md` are not ported). Without `--out` it prints one JSON
 
 ## Parity checks (run from the repo root after `cargo build --release`)
 
+`rust/parity/ci.sh` runs the rules fuzzer, the engine check on nine deck pairs and the bot check on five in about
+two minutes; CI runs it on every pull request (`.github/workflows/tests.yml`, job `engine`).
+
 | Check | Command | Compares |
 |---|---|---|
 | Engine + cards | `python rust/parity/check.py --games 200 --deck-a <deck> --deck-b <deck>` (any named deck, or a `pools.py` spec) | full state at every decision, legal actions in order, every ability choice, result |
@@ -208,6 +211,35 @@ rust/target/release/rulecheck plays 1000 900 proven mooo,matt,cody  # bots on th
   Rust 196 s). The alias fix also lifted Python's sim-check "ok" moves from 471,134 to 476,631.
 - **Tools switched (2026-12-10):** `bot_league`, `deck_league`, `random_league --no-reveal`, `bot_tournament` and
   `human_games` give byte-identical output with `LORCANA_ENGINE=python` and with Rust.
+
+## Card-text roadmap in Rust (2026-12-11)
+
+The Python roadmap steps that change play are ported, with parity holding:
+
+- **Typed decisions** (`src/decision.rs`, `lorcana/decision.py`): `AskInfo` carries the decision's overrides
+  (`effect`, `changes` of a stat change, `polarity`, `default`). The greedy bots use them as Python does: buff
+  targets by what the change does (`buff_target`), a polarity-based answer for any kind without a handler
+  (`choose_by_polarity`), forced bounces.
+- **Hoisted choices**: the ~45 choices hand-written cards made by a fixed rule are asked (`kit::decide`,
+  `decide_yes`, `decide_name`) with the rule's answer as `default`. Policies without `typed_decisions()` (random
+  play, the quiet look-ahead stand-ins) get the default without being asked; `HumanPolicy` and `SimPolicy` answer
+  them (`Greedy::hoisted`: the default, or Sulley's FEARSOME GLARE when Rush wins a challenge). Wrappers forward
+  `typed_decisions`, `has_decide` and `has_prefer`.
+- **The bag** (`generic::bagged`, `trigger`, `resolve_bag`): every trigger hook collects its triggers and resolves
+  them when the outermost hook ends, the active player's first, in the order they choose (ask kind `order`, options
+  the entries' ids, default the first raised), with a state check after each.
+- **Parser triggers and riders**: `ev:` triggers with a "self" / "here" / "own" / "opp" filter (`ev_ok`),
+  `unsupported` rider nodes (skipped), and the 24 overrides retired in `custom.RETIRED` all come through
+  `data/abilities.json` (`python rust/tools/gen_abilities.py`).
+
+Not ported (off by default in Python, used only by the Optimus-based DEVEN bot, which Rust doesn't have): the effect
+IR (`lorcana/ir.py`), ability-aware scoring (`c_abil`, `tag_keep`), `search_targets`, `may_rollout`, `ir_dense`.
+
+Checked: the CI set (`parity/ci.sh`), engine parity on all 441 pairings of the 21 named decks (10 games each) and on
+the 262 pools that hold every hand-written, text-parsed, custom, Core and legacy card (40 games each), all
+identical. Bots (`mooo` vs `cody`, 2 games a pairing): 335 of 441 pairings identical; the other 106 already
+differed before the roadmap merge (pre-merge Python vs pre-merge Rust diverge on the same pairings), nearly all with
+one of the three Emerald/Ruby decks.
 
 ## Python quirks copied for parity
 

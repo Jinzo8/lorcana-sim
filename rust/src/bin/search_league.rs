@@ -31,6 +31,15 @@ fn arg<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
 /// Wraps the searcher so its stats can be read after the game took ownership of the box.
 struct Shared(Arc<Mutex<SearchStats>>, SearchPolicy);
 impl Policy for Shared {
+    fn typed_decisions(&self) -> bool {
+        self.1.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.1.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.1.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[lorcana::Uid]) -> Vec<lorcana::Uid> {
         self.1.mulligan(g, p, hand)
     }
@@ -54,6 +63,15 @@ impl Policy for Shared {
 /// The planner alone: its plans count as searched decisions, its changed moves as overruled.
 struct SharedPlan(Arc<Mutex<SearchStats>>, TurnPlanPolicy);
 impl Policy for SharedPlan {
+    fn typed_decisions(&self) -> bool {
+        self.1.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.1.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.1.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[lorcana::Uid]) -> Vec<lorcana::Uid> {
         self.1.mulligan(g, p, hand)
     }

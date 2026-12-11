@@ -68,8 +68,12 @@ fn no_charge_when_the_attacker_would_die_too() {
 }
 
 #[test]
-fn off_by_default_and_set_by_name() {
+fn on_by_default_and_noexpose_turns_it_off() {
     use lorcana::bot::roster::resolve;
-    assert_eq!(resolve("mooo+search").unwrap().search.unwrap().expose, 0.0);
+    for name in ["mooo+search", "zach"] {
+        assert_eq!(resolve(name).unwrap().search.unwrap().expose, 0.01, "{name}");
+        assert_eq!(resolve(&format!("{name}-noexpose")).unwrap().search.unwrap().expose, 0.0, "{name}-noexpose");
+    }
     assert_eq!(resolve("mooo+search:expose=0.02").unwrap().search.unwrap().expose, 0.02);
+    assert_eq!(resolve("mooo+search-nofocus-noexpose+cfg:mull_model=0").unwrap().search.unwrap().expose, 0.0);
 }

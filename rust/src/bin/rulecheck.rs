@@ -87,6 +87,18 @@ fn check_state(g: &Game, r: &mut Report) {
                 }
             }
         }
+        // what the search believes about a deck's ends has to be true
+        let (kb, kt) = (&pl.known_bottom, &pl.known_top);
+        let tail = &pl.deck[pl.deck.len() - kb.len().min(pl.deck.len())..];
+        if kb.len() > pl.deck.len()
+            || kb.first() == Some(&lorcana::state::HIDDEN)
+            || kb.iter().zip(tail).any(|(&k, &d)| k != lorcana::state::HIDDEN && k != d)
+        {
+            r.hit("known_bottom is not the bottom of the deck", g, format!("{kb:?} vs deck tail {tail:?}"));
+        }
+        if kt.len() > pl.deck.len() || pl.deck[..kt.len().min(pl.deck.len())] != kt[..] {
+            r.hit("known_top is not the top of the deck", g, format!("{kt:?} vs deck top {:?}", &pl.deck[..kt.len().min(pl.deck.len())]));
+        }
         for &u in pl.play.iter() {
             let c = g.c(u);
             for &x in c.under.iter() {
@@ -354,6 +366,15 @@ fn judge_choice(g: &Game, p: u8, kind: &'static str, options: &[Choice], pick: O
 }
 
 impl Policy for Checked {
+    fn typed_decisions(&self) -> bool {
+        self.pol.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.pol.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.pol.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         self.pol.mulligan(g, p, hand)
     }
@@ -405,6 +426,9 @@ impl Policy for Checked {
     }
     fn decide(&mut self, g: &Game, p: u8, kind: &'static str, default: bool, uid: Option<Uid>) -> bool {
         self.pol.decide(g, p, kind, default, uid)
+    }
+    fn prefer(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        self.pol.prefer(g, p, kind, options, default)
     }
     fn last_ask(&self) -> Option<usize> {
         self.pol.last_ask()

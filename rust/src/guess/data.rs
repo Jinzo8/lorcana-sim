@@ -174,6 +174,15 @@ struct Recorder {
 }
 
 impl Policy for Recorder {
+    fn typed_decisions(&self) -> bool {
+        self.inner.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.inner.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.inner.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         self.inner.mulligan(g, p, hand)
     }

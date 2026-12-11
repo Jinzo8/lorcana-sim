@@ -14,7 +14,8 @@ both sides quested with.
 
 With `mooo+search:expose=W`, the search subtracts `W x risk` (chance to win) from that quest's score. A quest with
 risk is also never skipped as a "sure" move. This is a soft weight, not a rule: a quest that is worth more than the
-risk still happens. It is off by default (`expose=0`).
+risk still happens. Hayden (2026-12-11) turned it **on by default at 0.01**, the weight that cost nothing on the ladder. `-noexpose` or
+`expose=0` turns it off, and the ladder gauntlet is pinned `-noexpose` so old ratings stay comparable.
 
 **Does it play like the humans?** Take spectated turn 01a261d2 turn 21 as an example. The human quested once and
 kept Tod and Elinor home. `mooo+search` quests with all three. With `expose=0.05` the bot quests once and ends the
@@ -30,6 +31,5 @@ turn, which matches the human.
 **Verdict:** no gain against the bots. The heavier weight leans negative, but within noise.
 
 **Likely reason:** the ladder bots don't punish an exposed quester the way humans do, so staying home mostly gives up
-lore. The gap is real against people (the overlay's advice and the advisor) but does not show bot-vs-bot. It stays
-opt-in. A version worth trying later would charge only for threats the opponent's own bot would take, so that it
+lore. The gap is real against people (the overlay's advice and the advisor) but does not show bot-vs-bot. A version worth trying later would charge only for threats the opponent's own bot would take, so that it
 learns from what the opponent actually does.
