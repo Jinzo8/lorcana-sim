@@ -11,6 +11,18 @@
     "added": "2026-12-10",
     "note": "the default cody and matt since PR 189: one-turn search, fundamentals, mulligan fixes"
   },
+  "cody-3": {
+    "bot": "cody",
+    "commit": "27d8a1c",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
+  },
+  "cody-4": {
+    "bot": "cody",
+    "commit": "d03a37d",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
+  },
   "cody-deep": {
     "bot": "cody",
     "commit": "local merge",
@@ -34,6 +46,12 @@
     "commit": "4765677",
     "added": "2026-12-10",
     "note": "the default cody and matt since PR 189: one-turn search, fundamentals, mulligan fixes"
+  },
+  "matt-4": {
+    "bot": "matt",
+    "commit": "9ebd793",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
   },
   "matt-deep": {
     "bot": "matt",
@@ -161,6 +179,12 @@
     "added": "2026-12-10",
     "note": "baseline for search-focus, same build; quick run of 12 blocks vs cody, matt, mooo"
   },
+  "search-main-1211": {
+    "bot": "mooo+search",
+    "commit": "27d8a1c",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
+  },
   "search-noctl": {
     "bot": "mooo+search:leaf=value_noctl-nodeep",
     "commit": "local merge",
@@ -196,5 +220,11 @@
     "commit": "7be952a+dirty",
     "added": "2026-12-11",
     "note": ""
+  },
+  "zach-3": {
+    "bot": "zach",
+    "commit": "27d8a1c",
+    "added": "2026-12-11",
+    "note": "rebrand test 2026-12-11; 8 blocks vs cody, matt, mooo"
   }
 }
