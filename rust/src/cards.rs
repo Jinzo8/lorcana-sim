@@ -105,11 +105,30 @@ impl CardDef {
         self.name == name || self.name_parts.iter().any(|n| *n == name)
     }
     pub fn full_name(&self) -> String {
-        if self.version.is_empty() {
-            self.name.to_string()
-        } else {
-            format!("{} - {}", self.name, self.version)
+        self.full().to_string()
+    }
+    /// full_name without the allocation: "Name - Version" (or the name), built once per card.
+    pub fn full(&self) -> &'static str {
+        static T: OnceLock<Vec<&'static str>> = OnceLock::new();
+        static X: std::sync::Mutex<Vec<(u16, &'static str)>> = std::sync::Mutex::new(Vec::new());
+        let make = |d: &CardDef| -> &'static str {
+            if d.version.is_empty() {
+                d.name
+            } else {
+                leak(format!("{} - {}", d.name, d.version))
+            }
+        };
+        let t = T.get_or_init(|| db().cards.iter().map(make).collect());
+        if let Some(&f) = t.get(self.idx as usize) {
+            return f;
         }
+        let mut x = X.lock().unwrap();
+        if let Some(&(_, f)) = x.iter().find(|e| e.0 == self.idx) {
+            return f;
+        }
+        let f = make(self);
+        x.push((self.idx, f));
+        f
     }
     /// Python d.type as a string.
     pub fn type_str(&self) -> &'static str {

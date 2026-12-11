@@ -144,6 +144,8 @@ SCHEMA = {
     "ink_self": ((), HELP),
     "ink_from_hand": (("card_type", "exerted"), HELP),
     "look": (("amount", "filter", "take"), HELP),
+    "look_ink": (("amount", "exerted"), HELP),
+    "loot_per": (("per",), HELP),
     "scry": (("amount",), HELP),
     "from_discard": (("filter", "amount"), HELP),
     "play_free": (("zone", "filter"), HELP),
@@ -358,8 +360,12 @@ def tags(ir):
                 add("draw", amt)
                 if repeat:
                     add("engine", amt)
-            elif k in ("look", "scry", "from_discard"):
+            elif k == "loot_per":
+                add("draw", 2)
+            elif k in ("look", "look_ink", "scry", "from_discard"):
                 add("card_advantage", 1)
+                if k == "look_ink":
+                    add("ramp", 1)
                 if k == "from_discard":
                     add("recursion", 1)
             elif k == "lore":

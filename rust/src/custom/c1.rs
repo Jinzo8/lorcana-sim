@@ -96,7 +96,7 @@ fn adoring_fans(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
 
 // 9-18 Julieta
 fn signature_recipe(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
-    let mut pool = g.chars(p);
+    let mut pool = g.chars(p).into_vec();
     pool.extend(g.chars(Game::opp(p)));
     pool.retain(|&u| g.c(u).damage != 0);
     if let Some(t) = choose(g, p, pool, "heal", true)? {
@@ -762,7 +762,7 @@ fn get_to_safety(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 
 // 10-131 Time to Go!
 fn time_to_go(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
-    let opts = g.chars(p);
+    let opts = g.chars(p).into_vec();
     let Some(t) = choose(g, p, opts, "banish_own", false)? else { return Ok(()) };
     let n = if g.c(t).under.is_empty() { 2 } else { 3 };
     banish(g, t)?;

@@ -199,6 +199,10 @@ def parse_effect(s):
 
 
 def _parse_effect(s):
+    # Tramp - Street-Smart Dog: one effect, the discard count is the draw count
+    m = re.match(r"[Dd]raw a card for each (.+?), then choose and discard that many cards$", s)
+    if m and m.group(1).startswith(FOR_EACH):
+        return [("loot_per", m.group(1))]
     # ---- split compound sentences
     m = re.match(r"(.*?),? then,? (.*)$", s)
     if m and not s.startswith("Look"):
@@ -314,12 +318,15 @@ def _parse_effect(s):
         take = int(m.group(3)) if m.group(3) else 1
         filt = _card_filter(m.group(4))
         return [("look", n, filt, take)]
+    m = re.match(r"Look at the top (\d+) cards of your deck\. Put (?:one|1) into your hand and the (?:other|rest) into your inkwell facedown( and exerted)?$", s)
+    if m:   # How Far I'll Go
+        return [("look_ink", int(m.group(1)), bool(m.group(2)))]
     m = re.match(r"Look at the top (\d+) cards of your deck\. Put (\w+) into your hand and the (?:rest|other) on the bottom of your deck(?: in any order)?$", s)
     if m:
         return [("look", int(m.group(1)), {}, num(m.group(2)))]
 
     # ---- discard pile
-    m = re.match(r"Return (?:a|an|up to (\d+)) (.*?) cards? (?:with cost (\d+) or less |named (.+?) )?from your discard to your hand$", s)
+    m = re.match(r"Return (?:a|an|up to (\d+)) (.*?) cards? (?:with cost (\d+) or less (?:each )?|named (.+?) )?from your discard to your hand$", s)
     if m:
         f = _card_filter(m.group(2) + (" named " + m.group(4) if m.group(4) else ""))
         if m.group(3):
