@@ -142,7 +142,9 @@ def _race(g, me):
                     f"they do in {fmt(t_op)}: {lead}."}
 
 
-def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True):
+def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True, keep_game=False):
+    """keep_game: also return the sim game the advice was built on and the plan's raw moves under "_game",
+    "_pols" and "_plan_raw" (not JSON; for advisor/replay_check.py)."""
     t0 = time.time()
     state = dict(state)
     me = state.get("me", 0)
@@ -246,6 +248,10 @@ def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True):
     out["warnings"] = _standin_warnings(g, me, plan_acts, all_actions, blind)
     out["confidence"] = "low" if out["warnings"] else "normal"
     out["ms"] = int((time.time() - t0) * 1000)
+    if keep_game:
+        out["_game"], out["_pols"] = g, pols
+    else:
+        out.pop("_plan_raw", None)
     return out
 
 
@@ -326,6 +332,7 @@ def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
         plan.append("(wins the game)")
     out["plan"] = plan
     out["plan_actions"] = plan_acts
+    out["_plan_raw"] = raw
     out["lore_after_plan"] = [h.players[me].lore, h.players[1 - me].lore]
     # Other options and "why this move": rollout scores of the candidates. The AI always inks first and
     # picks the ink card by a separate rule, so after an ink suggestion score the decision that follows it.
@@ -435,7 +442,8 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
         rust._warn(f"advise: Rust's move {ans['plan'][0]} isn't legal in the Python game; using the Python AI")
         return None
     best = by[ans["plan"][0]]
-    plan, plan_acts, games = [], [], []
+    plan, plan_acts, games, raw = [], [], [], []
+    cut = None
     h = g.clone()
     h.policies = pols
     h.logging = True
@@ -443,8 +451,10 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
         for t in ans["plan"]:
             legal = {_fmt(a): a for a in h.legal_actions()}
             if t not in legal:
+                cut = t
                 break   # the copies drifted apart (a random effect): stop the plan here
             a = legal[t]
+            raw.append(a)
             games.append(h.clone())
             plan.append(describe(h, a))
             plan_acts.append(_act_json(h, a, refs))
@@ -459,7 +469,7 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
                 plan.append("(wins the game)")
     except GameOver:
         plan.append("(wins the game)")
-    out = {"plan": plan, "plan_actions": plan_acts, "lore_after_plan": [h.players[me].lore, h.players[1 - me].lore]}
+    out = {"plan": plan, "plan_actions": plan_acts, "_plan_raw": raw, "lore_after_plan": [h.players[me].lore, h.players[1 - me].lore]}
     best_j = _act_json(g, best, refs)
     out["best"] = {**best_j, "score": None}
     # other options: the search's mean rollout win chance for each candidate it played out
@@ -482,6 +492,8 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
             why = [("info", describe(g, best))]
     out["score_kind"] = "win chance %"
     out["rust_ms"] = ans.get("ms")
+    if cut is not None:
+        out["plan_cut"] = cut    # Rust's next move that the Python game doesn't allow (the shown plan stops before it)
     return {"out": out, "best": best, "after": h, "why": why}
 
 

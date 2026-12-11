@@ -1,0 +1,72 @@
+{
+ "name": "Day Camp Judy needs another character first",
+ "pr": 170,
+ "note": "Hayden 2026-12-10: overlay said Ink Gaston, Judy, then Higgins. LEND A PAW only inks the top card if another character was played this turn.",
+ "expect_clean": [
+  "order-after",
+  "illegal",
+  "hidden-info"
+ ],
+ "state": {
+  "me": 0,
+  "active": 0,
+  "turn": 5,
+  "phase": "main",
+  "my_deck": "porfiry",
+  "opp_deck": "porfiry",
+  "players": [
+   {
+    "lore": 2,
+    "inked": false,
+    "hand": [
+     "13-15",
+     "14-PD1-13",
+     "10-5",
+     "14-206",
+     "11-10"
+    ],
+    "deck_count": 40,
+    "inkwell": [
+     {
+      "id": "10-5",
+      "exerted": false
+     },
+     {
+      "id": "14-9",
+      "exerted": false
+     }
+    ],
+    "play": [],
+    "discard": []
+   },
+   {
+    "lore": 2,
+    "inked": true,
+    "hand_count": 6,
+    "deck_count": 40,
+    "inkwell": [
+     {
+      "id": "10-5",
+      "exerted": true
+     },
+     {
+      "id": "10-5",
+      "exerted": true
+     },
+     {
+      "id": "10-5",
+      "exerted": true
+     }
+    ],
+    "play": [
+     {
+      "id": "14-9",
+      "exerted": true,
+      "dry": true
+     }
+    ],
+    "discard": []
+   }
+  ]
+ }
+}

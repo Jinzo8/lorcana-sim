@@ -53,3 +53,14 @@ every exactly-logged move in the sim and lists where the sim and duels.ink disag
   duels.ink's free undo and is dropped.
 - `result.winner` is a seat (0/1) from the duels.ink reader but duels.ink's player id (1/2) from the generic reader.
 - First run and findings: `results/human-games/FINDINGS.md`.
+
+## Replay test (checking the overlay's suggestions)
+
+`python -m advisor.replay_check` feeds saved positions through the advisor (Python AI and the Rust search) and flags
+odd suggestions: illegal steps, plan text that names or plays a card nobody has seen yet (top of a deck, a drawn
+card), a Day Camp Judy-style card played before the other character, information moves after other moves, a plan
+that never inks, and a second same-name card acting without "the other". It reads the regression cases in
+`advisor/replay_cases/` (past overlay bugs: PR 170, 173, 184), the `advice` records and flags in these logs
+(spectated games skipped), and duels.ink replays in `data/replays/`. Pass files or folders to check only those,
+`--cases-only` for just the cases, `--json` for machine-readable results. It exits 1 on any error (a case can carry
+`open_fix` while its fix waits in an open PR).
