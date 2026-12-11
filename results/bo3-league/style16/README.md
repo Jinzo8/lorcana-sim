@@ -24,3 +24,13 @@ Field: the six roster bots at their defaults (ZACH, STARSCREEN, MATT, CODY; KRIS
 | 13-16 | CODY-LINES | lines=true | princess-aggro-worlds | 0-4 |
 
 Same-deck base vs variant, by placing: variant ahead for ZACH-MCTS, STARSCREEN-LEAFTIE. Base ahead for KRISTON, MOOO, CODY, MATT (MATT beat MATT-COMBOPLAN 2-1 in the losers' final). Decks by games: Emerald/Steel 14-7, Amber/Amethyst 21-13, Amethyst/Ruby 13-12, Am/Steel 8-8, Amber/Steel 7-9, Detectives 5-8, Princess 5-10, RED 3-9. One bracket is 76 games: every tool read here is noise-level.
+
+# style16-swap: same bots, decks rotated one step (seed 850000)
+
+`entries-style16-swap.json`: each base/variant pair moved to the next deck in the list (pairs still share a deck). 311 s.
+
+Placings: 1 ZACH-RACE (Amber/Steel, 10-4), 2 STARSCREEN-LEAFTIE (Emerald/Steel, 9-5), 3 MOOO-QUESTCAND (Amethyst/Ruby, 11-6), 4 STARSCREEN (Emerald/Steel), 5-6 CODY, MOOO-PLAN, 7-8 CODY-LINES, CODY-INKREACH, 9-12 ZACH-MCTS, MOOO, MATT-COMBOPLAN, KRISTON, 13-16 ZACH, MATT, KRISTON-LEAFDEEP, KRISTON-LEAFFUND.
+
+Decks by games: Amber/Steel 16-9, Emerald/Steel 17-11, Amethyst/Ruby 13-10, Amber/Amethyst 9-8, RED 9-12, Am/Steel 5-8, Detectives 4-8, Princess 2-9.
+
+Across both runs, variant vs its base on the same deck: leaf_tie (STARSCREEN) and MCTS (ZACH) ahead both times; KRISTON's leaf_fund behind both times; plan goals (MOOO), combo goals (MATT), lines (CODY) flipped between runs. Emerald/Steel strong and Princess, Detectives weak under every bot that played them.
