@@ -258,6 +258,62 @@ pub fn song_keep(g: &Game, p: u8, u: Uid) -> f64 {
     if songs >= 6 && payoffs >= 4 { 1.0 } else { 0.0 }
 }
 
+// ---------------------------------------------------------------- recursion keep (opt-in, Rust only)
+thread_local! {
+    static RECUR_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Weight of the recursion keep value in the ink choice on this thread (BotConfig.recur; 0 = off).
+pub fn recur_w() -> f64 {
+    RECUR_W.with(|c| c.get())
+}
+
+pub fn set_recur_w(w: f64) {
+    RECUR_W.with(|c| c.set(w));
+}
+
+/// What a "return a ... card from your discard to your hand" ability can bring back, read from the card text:
+/// Some((kind, max cost)) with kind "song", "character", "action", "item" or "" (any card). None if it has none.
+fn recur_target(dd: &CardDef) -> Option<(&'static str, i32)> {
+    let t = dd.text.to_ascii_lowercase();
+    let i = t.find("from your discard to your hand")?;
+    let head = &t[..i];
+    let start = head.rfind("return").unwrap_or(0);
+    let clause = &head[start..];
+    let kind = ["song", "character", "action", "item"].into_iter().find(|k| clause.contains(&format!("{k} card"))).unwrap_or("");
+    let max_cost = clause
+        .find("cost ")
+        .and_then(|j| clause[j + 5..].split_whitespace().next())
+        .and_then(|n| n.parse::<i32>().ok())
+        .filter(|_| clause.contains("or less"))
+        .unwrap_or(99);
+    Some((kind, max_cost))
+}
+
+fn recur_fits(x: &CardDef, kind: &str, max_cost: i32) -> bool {
+    let k = match kind {
+        "song" => x.song,
+        "character" => x.is_char(),
+        "action" => x.is(CardType::Action),
+        "item" => x.is(CardType::Item),
+        _ => true,
+    };
+    k && x.cost <= max_cost
+}
+
+/// Recursion keep value of card u for player p: the keep value (ink_card_value + combo bonus) of the best card its
+/// "return ... from your discard to your hand" ability could bring back now, or half of the best one still in the
+/// deck when nothing fits in the discard yet. Humans keep Max Goof - Rebellious Teen (it returns Malicious) and ink
+/// it 17% of the time; the bot inked it 76% (results/control-human). 0 for cards without such an ability.
+pub fn recur_keep(g: &Game, p: u8, u: Uid, hand: &[Uid]) -> f64 {
+    let Some((kind, max_cost)) = recur_target(d(g, u)) else { return 0.0 };
+    let pl = g.pl(p);
+    let val = |x: Uid| ink_card_value(d(g, x)) + combo_keep_bonus(g, p, x, hand);
+    let best = |zone: &[Uid]| zone.iter().copied().filter(|&x| x != u && recur_fits(d(g, x), kind, max_cost)).map(val).fold(0.0, f64::max);
+    let now = best(&pl.discard);
+    if now > 0.0 { now } else { 0.5 * best(&pl.deck) }
+}
+
 /// GreedyPolicy.keep_values(g, p, hand, ink_now, v2): how much we want to keep each card (lowest = ink / discard).
 pub struct KeepValues<'a> {
     g: &'a Game,
@@ -324,7 +380,11 @@ impl KeepValues<'_> {
         let dd = d(self.g, u);
         let copies = self.hand.iter().filter(|&&h| d(self.g, h).id == dd.id).count() as i32;
         let w = song_keep_w();
-        let sk = if w != 0.0 && self.v2 { w * song_keep(self.g, self.p, u) } else { 0.0 };
+        let mut sk = if w != 0.0 && self.v2 { w * song_keep(self.g, self.p, u) } else { 0.0 };
+        let rw = recur_w();
+        if rw != 0.0 {
+            sk += rw * recur_keep(self.g, self.p, u, &self.hand);
+        }
         self.base(u) - eval::HUMAN_INK * nets::ink_score(dd.id, dd.cost, copies, self.ink_now) + sk
     }
 }

@@ -129,3 +129,32 @@ mostly end up stuck in hand: the bot plays it 11-14% of the time it sees it, whe
 uses. So the gap is in what the bot plays as well as what it inks. It does not value playing a 2/2 whose effect
 returns Malicious from the discard. A next try would add that value to the move choice (the song in the discard,
 weighted by how many opposing characters it would kill), not only to the ink choice.
+
+## Second try: `recur` (opt-in, 2026-12-11)
+
+Why the bot inks Max Goof - Rebellious Teen: in `ink_pick`, the learned ink net term (`INK_VNET`) rates inking him
+5 to 7 keep points better than any other card, on top of his low keep value as a 2/2. That outweighs a flat bonus.
+
+`recur_keep` (`rust/src/bot/greedy.rs`, `+cfg:recur=W`): a card whose text says "return a ... card from your discard
+to your hand" gets W x the keep value of the best card it could return now (kind and cost limit read from the
+text), or half of the best one still in the deck before one is in the discard. Used in the ink and the discard
+choices. In the proven lists it fires on Max Goof - Rebellious Teen, Fangmeyer - Icy Officer (the Detective
+restriction is not read), Buzz Lightyear - Jungle Ranger and Hercules - Young Rescuer.
+
+Behaviour, same control audit as above (200 MOOO games):
+
+| | win | Max Goof - Rebellious Teen ink / play / discard / stuck |
+| --- | --- | --- |
+| mooo | 26.5% | 78 / 12 / 6 / 5 |
+| recur=1 | 26.5% | 67 / 16 / 10 / 8 |
+| recur=2 | 26.0% | 56 / 20 / 13 / 11 |
+| recur=3 | 27.5% | 41 / 31 / 16 / 12 |
+
+Paired test with the search on: Circle of Life (`mooo+search` vs `mooo+search+cfg:recur=3`) against `mooo+search`
+on Amber/Steel and Princess Aggro, 32 deals each, both seats, same seeds (`recur/`, jobs `base-*.jsonl`, the recur
+arm differs only in the bot name): **28/128 -> 29/128 (+0.8 points, about ±5)**, 11 games changed result
+(Amber/Steel 10 -> 11, Princess 18 -> 18).
+
+The bot now keeps and plays Max Goof the way humans do, but it doesn't win more. One extra Malicious a game doesn't
+swing these matchups for the bot. The control decks lose to aggro by turn 5 (opponent at ~11 lore), before a
+recurred sweeper matters.
