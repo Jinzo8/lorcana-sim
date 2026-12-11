@@ -4,6 +4,7 @@
 #   1. the rules fuzzer: random games over every Core card, and bot games, checked after every action
 #   2. engine parity: Python and Rust play the same random games, every decision compared
 #   3. bot parity: CODY, MATT and MOOO (v4) pick the same move in Python and Rust
+#   4. overlay advice parity: the overlay's whole answer from Rust matches the Python one (rust/parity/advise_full.py)
 # Needs the release binaries: cd rust && cargo build --release (CI builds without LTO to save time).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -41,4 +42,7 @@ bots mooo matt detectives-worlds amethyst-steel-ccq
 bots matt cody princess-aggro-worlds emerald-amethyst-red
 bots mooo mooo amethyst-ruby-glasgow emerald-steel-mexico
 bots cody matt amber-amethyst-glasgow amber-steel-worlds
+
+echo "== overlay advice parity"
+python3 rust/parity/advise_full.py --n 20
 echo "all checks passed"

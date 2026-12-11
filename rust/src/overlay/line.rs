@@ -1,0 +1,235 @@
+//! The Rust search's move and rest-of-turn plan for the overlay (what rust/src/bin/advise.rs answered before the
+//! whole advice moved here), with each step's position and what its effects did, for the plan text.
+
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::time::Instant;
+
+use crate::bot::human::HumanPolicy;
+use crate::bot::roster;
+use crate::bot::search::SearchPolicy;
+use crate::game::{Action, Game};
+use crate::policy::{AskInfo, Choice, Policy, RandomPolicy};
+use crate::replay::registry::{self as reg, Standin};
+use crate::state::{Uid, Zone};
+
+pub fn searcher(bot: &str, seed: u64) -> Result<SearchPolicy, String> {
+    let s = roster::resolve(bot)?;
+    let cfg = s.search.clone().ok_or_else(|| format!("{bot} has no search (try zach or mooo+search)"))?;
+    Ok(SearchPolicy::wrap(Box::new(HumanPolicy::new(s.cfg.clone(), seed)), cfg, seed))
+}
+
+/// The game's own policies, which answer effect choices: our bot for us, MOOO for them.
+pub fn policies(bot: &str, seed: u64, me: u8) -> Result<[Box<dyn Policy>; 2], String> {
+    let mine = roster::build(bot, seed)?;
+    let theirs = roster::build("mooo", seed + 1)?;
+    Ok(if me == 0 { [mine, theirs] } else { [theirs, mine] })
+}
+
+/// The card a move puts into play or the inkwell (ink, play, shift, sing: the card itself, or the song).
+pub fn main_card(a: &Action) -> Option<Uid> {
+    match a {
+        Action::Ink(u) | Action::Play(u) | Action::Shift(u, ..) | Action::Sing(u, _) => Some(*u),
+        _ => None,
+    }
+}
+
+/// advise.py's `blind`: inking or playing a card the sim doesn't know at all (no stats, no text).
+pub fn blind(g: &Game, a: &Action) -> bool {
+    main_card(a).is_some_and(|u| reg::standin(g.c(u).d.id) == Some(Standin::Unknown))
+}
+
+/// advise.py's `known_only`: the moves that don't rest on a blind guess (all of them if none is left).
+pub fn known_only(g: &Game, acts: Vec<Action>) -> Vec<Action> {
+    let keep: Vec<Action> = acts.iter().filter(|a| !blind(g, a)).cloned().collect();
+    if keep.is_empty() {
+        acts
+    } else {
+        keep
+    }
+}
+
+/// Moves (Action::fmt text) the caller ruled out, on top of the blind ones.
+fn allowed(g: &Game, acts: Vec<Action>, exclude: &[String]) -> Vec<Action> {
+    let acts = known_only(g, acts);
+    let keep: Vec<Action> = acts.iter().filter(|a| !exclude.contains(&a.fmt())).cloned().collect();
+    if keep.is_empty() {
+        acts
+    } else {
+        keep
+    }
+}
+
+/// the picks so far: (note, the card picked)
+type Notes = Rc<RefCell<Vec<(String, Option<Uid>)>>>;
+
+/// Passes every question on to the wrapped policy and notes which cards a choice picked, like the Python engine's
+/// log ("P0 picks X [kind]"), so the plan can say what an effect targeted.
+struct Recorder {
+    inner: Box<dyn Policy>,
+    notes: Notes,
+}
+
+impl Policy for Recorder {
+    fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
+        self.inner.mulligan(g, p, hand)
+    }
+    fn choose_action(&mut self, g: &Game, p: u8, actions: &[Action]) -> usize {
+        self.inner.choose_action(g, p, actions)
+    }
+    fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
+        let r = self.inner.choose(g, p, kind, options, info);
+        match r.map(|i| options[i]) {
+            Some(Choice::Int(i)) if kind == "choose_mode" => self.notes.borrow_mut().push((format!("P{p} chooses mode {}", i + 1), None)),
+            Some(Choice::Card(u)) if (u as usize) < g.cards.len() => {
+                let c = g.c(u);
+                let whose = if c.owner == p { String::new() } else { format!(" (P{}'s)", c.owner) };
+                self.notes.borrow_mut().push((format!("P{p} picks {}{whose} [{kind}]", c.d.full_name()), Some(u)));
+            }
+            _ => {}
+        }
+        r
+    }
+    fn decide(&mut self, g: &Game, p: u8, kind: &'static str, default: bool, uid: Option<Uid>) -> bool {
+        self.inner.decide(g, p, kind, default, uid)
+    }
+    fn prefer(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        self.inner.prefer(g, p, kind, options, default)
+    }
+    fn typed_decisions(&self) -> bool {
+        self.inner.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.inner.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.inner.has_prefer()
+    }
+    fn last_ask(&self) -> Option<usize> {
+        self.inner.last_ask()
+    }
+    fn options_shrunk(&mut self, asks: &[usize], len: usize) {
+        self.inner.options_shrunk(asks, len)
+    }
+}
+
+pub struct Line {
+    /// our moves, best first
+    pub plan: Vec<Action>,
+    /// the position before each move of the plan
+    pub games: Vec<Game>,
+    /// what each move's effects did (picks, banishes, free plays)
+    pub notes: Vec<Vec<String>>,
+    /// after the plan (before its final "end turn")
+    pub after: Game,
+    /// "end" | "won" | "steps"
+    pub end: String,
+    pub how: &'static str,
+    /// the searched candidates (move, mean rollout win chance, rollouts) at plan step `scored_step`
+    pub scores: Vec<(Action, f64, usize)>,
+    pub scored_step: usize,
+    pub ms: u64,
+}
+
+fn bare(g: &Game) -> Game {
+    g.clone_with([Box::new(RandomPolicy::new(0, None)), Box::new(RandomPolicy::new(0, None))])
+}
+
+/// What a move did besides itself, read from the positions before and after it: cards that left play (banished,
+/// to hand or into the inkwell), cards discarded from hand, cards drawn, and cards put into play for free.
+fn effects(before: &Game, after: &Game, a: &Action, picks: Vec<(String, Option<Uid>)>) -> Vec<String> {
+    let picked: Vec<Uid> = picks.iter().filter_map(|x| x.1).collect();
+    let mut out: Vec<String> = picks.into_iter().map(|x| x.0).collect();
+    for p in 0..2u8 {
+        for &u in &before.pl(p).play {
+            if after.cards.len() <= u as usize {
+                continue;
+            }
+            match after.c(u).zone {
+                Zone::Discard => out.push(format!("{} is banished", after.c(u).d.full_name())),
+                Zone::Inkwell => out.push(format!("{} goes to the inkwell", after.c(u).d.full_name())),
+                Zone::Hand => out.push(format!("returns {} to hand", after.c(u).d.full_name())),
+                _ => {}
+            }
+        }
+        for &u in &before.pl(p).hand {
+            if after.c(u).zone == Zone::Discard && Some(u) != main_card(a) {
+                out.push(format!("P{p} discards {}", after.c(u).d.full_name()));
+            }
+        }
+        // drawn cards by count only (their names come from the sim's guess of the deck order); a card picked from
+        // the top of the deck is named by its pick already
+        let drawn = after.pl(p).hand.iter().filter(|&&u| before.c(u).zone == Zone::Deck && !picked.contains(&u)).count();
+        if drawn > 0 {
+            out.push(format!("P{p} draws {drawn}"));
+        }
+        for &u in &after.pl(p).play {
+            if before.c(u).zone != Zone::Play && Some(u) != main_card(a) && before.c(u).zone != Zone::Under {
+                out.push(format!("P{p} plays {} for free", after.c(u).d.full_name()));
+            }
+        }
+    }
+    out
+}
+
+/// The search's move in `g` and the rest of our turn (at most `steps` moves), each later move asked of the same
+/// search on a copy of the game. `exclude`: moves (Action::fmt text) it must not pick.
+pub fn search_line_ex(g: &Game, bot: &str, seed: u64, me: u8, steps: usize, exclude: &[String]) -> Result<Line, String> {
+    let t0 = Instant::now();
+    if g.active != me {
+        return Err("not our turn".into());
+    }
+    let mut pol = searcher(bot, seed)?;
+    let acts = allowed(g, g.legal_actions(), exclude);
+    let i = pol.choose_action(g, me, &acts);
+    let best = acts[i].clone();
+    let how = if pol.last_how.is_empty() { "only" } else { pol.last_how };
+    // the move's own scores, or (after an ink drop or a forced move, which aren't searched) the first searched
+    // decision of the plan, so the overlay can still show the options
+    let mut scores = pol.last_scores.clone();
+    let mut scored_step = 0usize;
+
+    let notes: Notes = Rc::new(RefCell::new(Vec::new()));
+    let [a0, a1] = policies(bot, seed, me)?;
+    let wrap = |p: Box<dyn Policy>| -> Box<dyn Policy> { Box::new(Recorder { inner: p, notes: notes.clone() }) };
+    let mut h = g.clone_with([wrap(a0), wrap(a1)]);
+    let mut line = Line { plan: vec![], games: vec![], notes: vec![], after: bare(g), end: "steps".into(), how,
+                          scores: vec![], scored_step: 0, ms: 0 };
+    let mut a = best;
+    for k in 0..steps {
+        line.plan.push(a.clone());
+        line.games.push(bare(&h));
+        if a == Action::End {
+            line.notes.push(vec![]);
+            line.end = "end".into();
+            break;
+        }
+        notes.borrow_mut().clear();
+        let res = h.do_action(&a);
+        let picks = std::mem::take(&mut *notes.borrow_mut());
+        line.notes.push(effects(line.games.last().unwrap(), &h, &a, picks));
+        if res.is_err() || h.ended {
+            line.end = "won".into();
+            break;
+        }
+        if h.active != me || k + 1 == steps {
+            break;
+        }
+        let acts = allowed(&h, h.legal_actions(), exclude);
+        let j = pol.choose_action(&h, me, &acts);
+        a = acts[j].clone();
+        if scores.is_empty() && pol.last_how == "search" {
+            scores = pol.last_scores.clone();
+            scored_step = line.plan.len();
+        }
+    }
+    line.after = bare(&h);
+    line.scores = scores;
+    line.scored_step = scored_step;
+    line.ms = t0.elapsed().as_millis() as u64;
+    Ok(line)
+}
+
+pub fn search_line(g: &Game, bot: &str, seed: u64, me: u8, steps: usize) -> Result<Line, String> {
+    search_line_ex(g, bot, seed, me, steps, &[])
+}

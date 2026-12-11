@@ -20,7 +20,8 @@ from .thinking import mulligan_thinking, thinking
 
 # more samples than in batch sims: we only need one decision, so accuracy beats speed
 DEFAULT_AI = {"top_k": 6, "samples": 6, "all_challenges": True}
-PLAYBOOK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "playbook.md")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLAYBOOK = os.path.join(ROOT, "docs", "playbook.md")
 PLAYBOOK_HEADINGS = {"porfiry": "## Porfiry (", "porfiry-v1": "## Porfiry v1", "amber-steel-worlds": "## Amber/Steel",
                      "circle-of-life-worlds": "## Circle of Life"}
 
@@ -45,6 +46,10 @@ def describe(g, a):
     if k == "ability":
         on = f" on {n(a[3])}" if len(a) > 3 else ""
         return f"Use {n(a[1])}: {a[2].replace('_', ' ').upper()}{on}"
+    if k == "gen_ability":
+        return f"Use {n(a[1])}'s ability"
+    if k == "move":
+        return f"Move {n(a[1])} to {n(a[2])}"
     if k == "end":
         return "End turn"
     return str(a)
@@ -52,7 +57,7 @@ def describe(g, a):
 
 def _act_json(g, a, refs):
     out = {"kind": a[0], "text": describe(g, a)}
-    cards = [x for x in a[1:] if isinstance(x, int)]
+    cards = [x for x in a[1:] if isinstance(x, int)] if a[0] != "gen_ability" else [a[1]]   # not its ability number
     if a[0] == "sing":
         cards = [a[1]] + list(a[2])
     out["cards"] = [{"id": g.c(u).def_id, "name": g.name(u), "ref": refs.get(u)} for u in cards]
@@ -133,7 +138,16 @@ def _race(g, me):
                     f"they do in {fmt(t_op)}: {lead}."}
 
 
-def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True):
+def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True, rust_full=True):
+    """use_rust: the move and plan come from the Rust search. rust_full: the whole answer comes from Rust
+    (rust/src/overlay: move text, plan, options, race, thinking, tips, mulligan); this Python code answers only
+    when that isn't available (binary missing or stale, LORCANA_ENGINE=python, a mulligan without a learned model)."""
+    if use_rust and rust_full:
+        from lorcana import rust
+        ans = rust.advise({"full": True, "state": state, "bot": os.environ.get("LORCANA_ADVISE_BOT", "mooo+search"),
+                           "seed": seed, "plan_steps": plan_steps, "root": ROOT})
+        if ans and ans.get("best"):
+            return ans
     t0 = time.time()
     state = dict(state)
     me = state.get("me", 0)
@@ -265,7 +279,7 @@ def _python_line(out, pol, pols, g, me, actions, refs, plan_steps, known_only):
                 break
             n0 = len(h.log_lines)
             h.do(a)
-            extra = [l.split(": ", 1)[-1] for l in h.log_lines[n0 + 1:]]
+            extra = [l.split(": ", 1)[-1].strip() for l in h.log_lines[n0 + 1:]]
             if extra:
                 plan[-1] += "  [" + "; ".join(extra) + "]"
     except GameOver:
@@ -333,7 +347,7 @@ def _rust_line(state, g, pols, me, plan_steps, seed, all_actions, actions, refs)
                 break
             n0 = len(h.log_lines)
             h.do(a)
-            extra = [l.split(": ", 1)[-1] for l in h.log_lines[n0 + 1:]]
+            extra = [l.split(": ", 1)[-1].strip() for l in h.log_lines[n0 + 1:]]
             if extra:
                 plan[-1] += "  [" + "; ".join(extra) + "]"
         else:

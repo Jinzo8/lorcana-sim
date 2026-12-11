@@ -153,7 +153,7 @@ rust/target/release/games --threads 8 < jobs.jsonl > results.jsonl            # 
 rust/target/release/circle --out data/circle --secs 300 --threads 4   # circle of life: MOOO vs CODY/MATT -> human-model training rows
 rust/target/release/control_audit --hero mooo+search:lines=true --deck circle-of-life-worlds --games 40   # what a bot does with each card (results/control-audit)
 rust/target/release/gamelog mooo+search mooo circle-of-life-worlds amber-steel-worlds 11 1                # a game log with card names
-rust/target/release/advise < requests.jsonl       # the overlay's move choice (advisor/advise.py calls it; results/advisor-rust)
+rust/target/release/advise < requests.jsonl       # the overlay's whole /advise answer (rust/src/overlay; advisor/advise.py keeps it running)
 ```
 
 Bot names: `cody`, `matt`, `mooo` play on the v5 human move model (the default since 2026-12-10, results/policy-v5;
