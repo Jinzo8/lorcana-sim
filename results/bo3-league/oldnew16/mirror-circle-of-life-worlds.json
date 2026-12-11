@@ -1,0 +1,16 @@
+[
+ {
+  "name": "NEW-MATT-M3",
+  "bot": "matt+search:algo=mcts,iters=30,cands=3,depth=1,quest_cand=true",
+  "deck": "circle-of-life-worlds",
+  "value": 0.0,
+  "policy": true
+ },
+ {
+  "name": "OLD-MATT@circle-of-life-worlds",
+  "bot": "matt-v5-noerl-nodeep-notes-turnplan",
+  "deck": "circle-of-life-worlds",
+  "value": 4.0,
+  "policy": false
+ }
+]

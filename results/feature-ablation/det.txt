@@ -1,0 +1,74 @@
+FULL        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 detectives-worlds        value 0 policy true
+NO-D1       mooo-v5+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=1 detectives-worlds        value 0 policy true
+NO-MULL     mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01+cfg:mull_model=0 detectives-worlds        value 0 policy true
+NO-DEEP     mooo-nodeep+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 detectives-worlds        value 0 policy true
+NO-NOTES    mooo-notes+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 detectives-worlds        value 0 policy true
+NO-FOCUS    mooo-nofocus+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 detectives-worlds        value 0 policy true
+NO-EXPOSE   mooo-noexpose+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 detectives-worlds        value 0 policy true
+NO-QCAND    mooo+search:sims=36,cands=6,depth=3,quest_cand=false,leaf_tie=0.01 detectives-worlds        value 0 policy true
+NO-TIE      mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0 detectives-worlds        value 0 policy true
+[1/40 30s] FULL vs NO-DEEP: 2-1 (FULL)
+[2/40 30s] FULL vs NO-NOTES: 2-0 (FULL)
+[3/40 40s] FULL vs NO-MULL: 1-2 (NO-MULL)
+[4/40 61s] FULL vs NO-EXPOSE: 2-0 (FULL)
+[5/40 62s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[6/40 69s] FULL vs NO-FOCUS: 0-2 (NO-FOCUS)
+[7/40 82s] FULL vs NO-D1: 2-1 (FULL)
+[8/40 82s] FULL vs NO-TIE: 2-1 (FULL)
+[9/40 84s] NO-MULL vs FULL: 2-0 (NO-MULL)
+[10/40 96s] NO-D1 vs FULL: 2-1 (NO-D1)
+[11/40 102s] NO-DEEP vs FULL: 2-0 (NO-DEEP)
+[12/40 110s] NO-NOTES vs FULL: 2-1 (NO-NOTES)
+[13/40 123s] NO-FOCUS vs FULL: 1-2 (FULL)
+[14/40 140s] NO-TIE vs FULL: 2-1 (NO-TIE)
+[15/40 140s] FULL vs NO-D1: 0-2 (NO-D1)
+[16/40 143s] NO-QCAND vs FULL: 1-2 (FULL)
+[17/40 145s] NO-EXPOSE vs FULL: 2-1 (NO-EXPOSE)
+[18/40 166s] FULL vs NO-DEEP: 2-0 (FULL)
+[19/40 167s] FULL vs NO-MULL: 2-0 (FULL)
+[20/40 174s] FULL vs NO-NOTES: 2-1 (FULL)
+[21/40 205s] FULL vs NO-TIE: 2-0 (FULL)
+[22/40 206s] FULL vs NO-FOCUS: 1-2 (NO-FOCUS)
+[23/40 214s] FULL vs NO-EXPOSE: 2-1 (FULL)
+[24/40 226s] FULL vs NO-QCAND: 1-2 (NO-QCAND)
+[25/40 231s] NO-D1 vs FULL: 1-2 (FULL)
+[26/40 231s] NO-DEEP vs FULL: 0-2 (FULL)
+[27/40 240s] NO-MULL vs FULL: 1-2 (FULL)
+[28/40 246s] NO-EXPOSE vs FULL: 2-0 (NO-EXPOSE)
+[29/40 264s] NO-NOTES vs FULL: 1-2 (FULL)
+[30/40 268s] NO-FOCUS vs FULL: 2-1 (NO-FOCUS)
+[31/40 268s] NO-QCAND vs FULL: 2-1 (NO-QCAND)
+[32/40 282s] FULL vs NO-D1: 0-2 (NO-D1)
+[33/40 284s] NO-TIE vs FULL: 1-2 (FULL)
+[34/40 290s] FULL vs NO-MULL: 2-1 (FULL)
+[35/40 298s] FULL vs NO-NOTES: 0-2 (NO-NOTES)
+[36/40 318s] FULL vs NO-EXPOSE: 0-2 (NO-EXPOSE)
+[37/40 346s] FULL vs NO-QCAND: 2-1 (FULL)
+[38/40 349s] FULL vs NO-DEEP: 1-2 (NO-DEEP)
+[39/40 393s] FULL vs NO-FOCUS: 2-1 (FULL)
+[40/40 412s] FULL vs NO-TIE: 1-2 (NO-TIE)
+
+40 matches in 411.6s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   FULL        detectives-worlds           60 20-0-20   52-54
+2   NO-D1       detectives-worlds            9   3-0-2     8-5
+3   NO-FOCUS    detectives-worlds            9   3-0-2     8-6
+4   NO-EXPOSE   detectives-worlds            9   3-0-2     7-5
+5   NO-QCAND    detectives-worlds            9   3-0-2     8-7
+6   NO-MULL     detectives-worlds            6   2-0-3     6-7
+7   NO-NOTES    detectives-worlds            6   2-0-3     6-7
+8   NO-TIE      detectives-worlds            6   2-0-3     6-8
+9   NO-DEEP     detectives-worlds            6   2-0-3     5-7
+
+games won, row vs column:
+                  FULL      NO-D1   NO-FOCUS  NO-EXPOSE   NO-QCAND    NO-MULL   NO-NOTES     NO-TIE    NO-DEEP
+FULL                 -        5-8        6-8        5-7        7-8        7-6        7-6        8-6        7-5
+NO-D1              8-5          -        0-0        0-0        0-0        0-0        0-0        0-0        0-0
+NO-FOCUS           8-6        0-0          -        0-0        0-0        0-0        0-0        0-0        0-0
+NO-EXPOSE          7-5        0-0        0-0          -        0-0        0-0        0-0        0-0        0-0
+NO-QCAND           8-7        0-0        0-0        0-0          -        0-0        0-0        0-0        0-0
+NO-MULL            6-7        0-0        0-0        0-0        0-0          -        0-0        0-0        0-0
+NO-NOTES           6-7        0-0        0-0        0-0        0-0        0-0          -        0-0        0-0
+NO-TIE             6-8        0-0        0-0        0-0        0-0        0-0        0-0          -        0-0
+NO-DEEP            5-7        0-0        0-0        0-0        0-0        0-0        0-0        0-0          -

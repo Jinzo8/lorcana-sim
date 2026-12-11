@@ -1,0 +1,109 @@
+NOTES-er    mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 emerald-ruby-worlds      value 0 policy true
+NONOTES-er  mooo-notes+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 emerald-ruby-worlds      value 0 policy true
+OPP0        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 emerald-steel-mexico     value 0 policy true
+OPP1        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amber-steel-worlds       value 0 policy true
+OPP2        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 detectives-worlds        value 0 policy true
+OPP3        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+OPP4        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 princess-aggro-worlds    value 0 policy true
+OPP5        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 circle-of-life-worlds    value 0 policy true
+OPP6        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3 value 0 policy true
+OPP7        mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2 value 0 policy true
+[1/72 6s] NONOTES-er vs OPP0: 0-2 (OPP0)
+[2/72 11s] NONOTES-er vs OPP2: 0-2 (OPP2)
+[3/72 17s] NONOTES-er vs OPP3: 0-2 (OPP3)
+[4/72 24s] NONOTES-er vs OPP1: 0-2 (OPP1)
+[5/72 29s] NONOTES-er vs OPP5: 0-2 (OPP5)
+[6/72 30s] NONOTES-er vs OPP4: 0-2 (OPP4)
+[7/72 32s] NONOTES-er vs OPP7: 0-2 (OPP7)
+[8/72 33s] NONOTES-er vs OPP6: 0-2 (OPP6)
+[9/72 39s] OPP1 vs NONOTES-er: 2-0 (OPP1)
+[10/72 47s] OPP0 vs NONOTES-er: 2-1 (OPP0)
+[11/72 50s] OPP2 vs NONOTES-er: 2-0 (OPP2)
+[12/72 59s] OPP3 vs NONOTES-er: 2-0 (OPP3)
+[13/72 64s] OPP4 vs NONOTES-er: 2-1 (OPP4)
+[14/72 66s] NONOTES-er vs NOTES-er: 1-2 (NOTES-er)
+[15/72 68s] OPP7 vs NONOTES-er: 2-0 (OPP7)
+[16/72 70s] NOTES-er vs NONOTES-er: 2-1 (NOTES-er)
+[17/72 76s] NOTES-er vs NONOTES-er: 2-0 (NOTES-er)
+[18/72 77s] NONOTES-er vs OPP0: 0-2 (OPP0)
+[19/72 85s] NONOTES-er vs OPP1: 0-2 (OPP1)
+[20/72 93s] OPP5 vs NONOTES-er: 2-0 (OPP5)
+[21/72 96s] NONOTES-er vs OPP2: 0-2 (OPP2)
+[22/72 97s] OPP6 vs NONOTES-er: 2-1 (OPP6)
+[23/72 98s] NONOTES-er vs OPP3: 0-2 (OPP3)
+[24/72 102s] NONOTES-er vs OPP5: 0-2 (OPP5)
+[25/72 105s] NONOTES-er vs OPP7: 0-2 (OPP7)
+[26/72 115s] OPP0 vs NONOTES-er: 2-0 (OPP0)
+[27/72 115s] NONOTES-er vs NOTES-er: 0-2 (NOTES-er)
+[28/72 116s] NONOTES-er vs OPP6: 0-2 (OPP6)
+[29/72 121s] NONOTES-er vs OPP4: 0-2 (OPP4)
+[30/72 134s] OPP1 vs NONOTES-er: 2-1 (OPP1)
+[31/72 135s] OPP3 vs NONOTES-er: 2-1 (OPP3)
+[32/72 140s] OPP6 vs NONOTES-er: 2-0 (OPP6)
+[33/72 144s] OPP2 vs NONOTES-er: 2-1 (OPP2)
+[34/72 144s] OPP7 vs NONOTES-er: 2-0 (OPP7)
+[35/72 146s] OPP5 vs NONOTES-er: 2-1 (OPP5)
+[36/72 147s] OPP4 vs NONOTES-er: 2-0 (OPP4)
+[37/72 157s] NONOTES-er vs OPP1: 0-2 (OPP1)
+[38/72 158s] NONOTES-er vs OPP0: 1-2 (OPP0)
+[39/72 163s] NONOTES-er vs OPP2: 0-2 (OPP2)
+[40/72 163s] NONOTES-er vs OPP4: 0-2 (OPP4)
+[41/72 168s] NOTES-er vs NONOTES-er: 2-1 (NOTES-er)
+[42/72 174s] NONOTES-er vs OPP6: 0-2 (OPP6)
+[43/72 176s] NONOTES-er vs OPP7: 0-2 (OPP7)
+[44/72 177s] NONOTES-er vs OPP3: 2-0 (NONOTES-er)
+[45/72 179s] NONOTES-er vs OPP5: 1-2 (OPP5)
+[46/72 189s] OPP0 vs NONOTES-er: 2-1 (OPP0)
+[47/72 193s] NONOTES-er vs NOTES-er: 0-2 (NOTES-er)
+[48/72 197s] OPP3 vs NONOTES-er: 2-0 (OPP3)
+[49/72 200s] OPP4 vs NONOTES-er: 2-0 (OPP4)
+[50/72 203s] OPP1 vs NONOTES-er: 2-1 (OPP1)
+[51/72 203s] OPP2 vs NONOTES-er: 2-0 (OPP2)
+[52/72 206s] OPP5 vs NONOTES-er: 2-0 (OPP5)
+[53/72 208s] OPP7 vs NONOTES-er: 2-0 (OPP7)
+[54/72 218s] OPP6 vs NONOTES-er: 2-0 (OPP6)
+[55/72 222s] NONOTES-er vs OPP1: 1-2 (OPP1)
+[56/72 238s] NONOTES-er vs OPP3: 0-2 (OPP3)
+[57/72 248s] NONOTES-er vs OPP2: 1-2 (OPP2)
+[58/72 255s] NONOTES-er vs OPP5: 0-2 (OPP5)
+[59/72 263s] NOTES-er vs NONOTES-er: 2-0 (NOTES-er)
+[60/72 267s] NONOTES-er vs OPP7: 0-2 (OPP7)
+[61/72 277s] NONOTES-er vs OPP0: 1-2 (OPP0)
+[62/72 289s] NONOTES-er vs OPP6: 1-2 (OPP6)
+[63/72 291s] OPP0 vs NONOTES-er: 2-0 (OPP0)
+[64/72 299s] NONOTES-er vs NOTES-er: 1-2 (NOTES-er)
+[65/72 303s] OPP1 vs NONOTES-er: 2-1 (OPP1)
+[66/72 307s] OPP2 vs NONOTES-er: 2-1 (OPP2)
+[67/72 308s] OPP3 vs NONOTES-er: 2-0 (OPP3)
+[68/72 315s] OPP6 vs NONOTES-er: 2-0 (OPP6)
+[69/72 317s] NONOTES-er vs OPP4: 0-2 (OPP4)
+[70/72 318s] OPP5 vs NONOTES-er: 2-0 (OPP5)
+[71/72 320s] OPP4 vs NONOTES-er: 2-0 (OPP4)
+[72/72 324s] OPP7 vs NONOTES-er: 0-2 (NONOTES-er)
+
+72 matches in 324.0s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   OPP4        princess-aggro-worlds       24   8-0-0    16-1
+2   OPP5        circle-of-life-worlds       24   8-0-0    16-2
+3   OPP6        ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3    24   8-0-0    16-2
+4   OPP2        detectives-worlds           24   8-0-0    16-3
+5   NOTES-er    emerald-ruby-worlds         24   8-0-0    16-4
+6   OPP0        emerald-steel-mexico        24   8-0-0    16-4
+7   OPP1        amber-steel-worlds          24   8-0-0    16-4
+8   OPP7        ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2    21   7-0-1    14-2
+9   OPP3        amethyst-steel-ccq          21   7-0-1    14-3
+10  NONOTES-er  emerald-ruby-worlds          6  2-0-70  25-140
+
+games won, row vs column:
+                  OPP4       OPP5       OPP6       OPP2   NOTES-er       OPP0       OPP1       OPP7       OPP3 NONOTES-er
+OPP4                 -        0-0        0-0        0-0        0-0        0-0        0-0        0-0        0-0       16-1
+OPP5               0-0          -        0-0        0-0        0-0        0-0        0-0        0-0        0-0       16-2
+OPP6               0-0        0-0          -        0-0        0-0        0-0        0-0        0-0        0-0       16-2
+OPP2               0-0        0-0        0-0          -        0-0        0-0        0-0        0-0        0-0       16-3
+NOTES-er           0-0        0-0        0-0        0-0          -        0-0        0-0        0-0        0-0       16-4
+OPP0               0-0        0-0        0-0        0-0        0-0          -        0-0        0-0        0-0       16-4
+OPP1               0-0        0-0        0-0        0-0        0-0        0-0          -        0-0        0-0       16-4
+OPP7               0-0        0-0        0-0        0-0        0-0        0-0        0-0          -        0-0       14-2
+OPP3               0-0        0-0        0-0        0-0        0-0        0-0        0-0        0-0          -       14-3
+NONOTES-er        1-16       2-16       2-16       3-16       4-16       4-16       4-16       2-14       3-14          -

@@ -1,0 +1,23 @@
+NEW-STARSCREEN-M2 starscreen+search:algo=mcts,iters=100,cands=6,depth=3,leaf_fund=0.15,quest_cand=true ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3 value 0 policy true
+OLD-STARSCREEN@merida-ink-inc-5k mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,leaf_fund=0.05,roll=mooo-v5 ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3 value 0 policy true
+[1/10 29s] NEW-STARSCREEN-M2 vs OLD-STARSCREEN@merida-ink-inc-5k: 2-1 (NEW-STARSCREEN-M2)
+[2/10 29s] NEW-STARSCREEN-M2 vs OLD-STARSCREEN@merida-ink-inc-5k: 2-1 (NEW-STARSCREEN-M2)
+[3/10 33s] OLD-STARSCREEN@merida-ink-inc-5k vs NEW-STARSCREEN-M2: 2-1 (OLD-STARSCREEN@merida-ink-inc-5k)
+[4/10 70s] OLD-STARSCREEN@merida-ink-inc-5k vs NEW-STARSCREEN-M2: 1-2 (NEW-STARSCREEN-M2)
+[5/10 74s] NEW-STARSCREEN-M2 vs OLD-STARSCREEN@merida-ink-inc-5k: 1-2 (OLD-STARSCREEN@merida-ink-inc-5k)
+[6/10 75s] OLD-STARSCREEN@merida-ink-inc-5k vs NEW-STARSCREEN-M2: 0-2 (NEW-STARSCREEN-M2)
+[7/10 82s] NEW-STARSCREEN-M2 vs OLD-STARSCREEN@merida-ink-inc-5k: 0-2 (OLD-STARSCREEN@merida-ink-inc-5k)
+[8/10 95s] OLD-STARSCREEN@merida-ink-inc-5k vs NEW-STARSCREEN-M2: 2-1 (OLD-STARSCREEN@merida-ink-inc-5k)
+[9/10 123s] OLD-STARSCREEN@merida-ink-inc-5k vs NEW-STARSCREEN-M2: 1-2 (NEW-STARSCREEN-M2)
+[10/10 127s] NEW-STARSCREEN-M2 vs OLD-STARSCREEN@merida-ink-inc-5k: 1-2 (OLD-STARSCREEN@merida-ink-inc-5k)
+
+10 matches in 127.3s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NEW-STARSCREEN-M2 ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3    15   5-0-5   14-14
+2   OLD-STARSCREEN@merida-ink-inc-5k ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3    15   5-0-5   14-14
+
+games won, row vs column:
+            NEW-STARSCREEN-M2 OLD-STARSCREEN@merida-ink-inc-5k
+NEW-STARSCREEN-M2          -      14-14
+OLD-STARSCREEN@merida-ink-inc-5k      14-14          -

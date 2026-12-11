@@ -1,0 +1,14 @@
+bracket: 79 games, 47 new-vs-old, new won 30 (64%)
+bracket new-vs-old matches: new won 13 of 18
+| deck | new bot | old bot | matches (new-old) | games (new-old) | new game win % | new on play / on draw |
+|---|---|---|---|---|---|---|
+| amber-steel-worlds | MOOO-M2 | MOOO | 6-4 | 14-10 | 58% ± 20 | 8/13 , 6/11 |
+| amethyst-steel-ccq | MOOO-F2 | MOOO | 6-4 | 14-12 | 54% ± 19 | 9/15 , 5/11 |
+| circle-of-life-worlds | MATT-M3 | MATT | 10-0 | 20-1 | 95% ± 9 | 8/8 , 12/13 |
+| detectives-worlds | ZACH-M1 | ZACH | 7-3 | 16-7 | 70% ± 19 | 7/11 , 9/12 |
+| emerald-steel-mexico | KRISTON-M1 | KRISTON | 7-3 | 16-11 | 59% ± 19 | 12/15 , 4/12 |
+| merida-ink-inc-5k | STARSCREEN-M2 | STARSCREEN | 5-5 | 14-14 | 50% ± 19 | 11/16 , 3/12 |
+| mickey-minnie-glasgow | ZACH-F1 | ZACH | 5-5 | 12-13 | 48% ± 20 | 8/15 , 4/10 |
+| princess-aggro-worlds | MATT-F4 | MATT | 10-0 | 20-0 | 100% ± 2 | 7/7 , 13/13 |
+
+mirror total: matches 56-24, games 126-68, new 64.9% ± 6.7

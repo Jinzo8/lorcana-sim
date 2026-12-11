@@ -1,0 +1,12 @@
+[
+ {
+  "name": "NEW-ZACH-F1",
+  "bot": "zach+search:leaf=value,sims=96,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2"
+ },
+ {
+  "name": "OLD-ZACH@mickey-minnie-glasgow",
+  "bot": "mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5,sims=96,prior=0.02,margin=0,roll_temp=0.5",
+  "deck": "ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2"
+ }
+]
