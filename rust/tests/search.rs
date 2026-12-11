@@ -25,7 +25,8 @@ fn search_switches() {
     assert!(z.turnplan.is_none());
     assert_eq!(c.search.unwrap().sims, 36);
     assert!(c.turnplan.is_some());
-    assert!(m.search.unwrap().race && m.cfg.lethal && m.turnplan.is_none());
+    let ms = m.search.unwrap();
+    assert!(ms.race && ms.plan == "race/stabilize/develop" && m.cfg.lethal && m.turnplan.is_none());
     assert_eq!(resolve("zach-v1").unwrap().search.unwrap().sims, 96);
     assert_eq!(resolve("mooo+search").unwrap().search.unwrap().sims, 36);
     assert_eq!(resolve("mooo+search:depth=5,leaf=eval").unwrap().search.unwrap().depth, 5);

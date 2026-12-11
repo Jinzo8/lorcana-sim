@@ -57,12 +57,19 @@ pub fn zach_search() -> SearchConfig {
 ///   (leaf_expose=0.1, bot/expose.rs), ours and theirs (ladder entry search-leafx, 1706).
 /// - CODY, the planner: the turn planner (bot/turnplan.rs) kept on under the search, so the candidates are whole
 ///   planned turns' first moves (ladder entry mooo+turnplan+search).
-/// - MATT, the racer: the lore race layer (bot/race.rs): the deep lethal finder at the root and leaves scored as won
-///   or lost when a player can quest to 20 with the board alone (league entry MOOO-RACE).
+/// - MATT, the strategist: plan-level search (bot/plan.rs) picks a goal each turn from race / stabilize / develop
+///   (league entry MOOO-PLAN, top of the deck-rotation fit), plus the lore race layer (bot/race.rs): the deep lethal
+///   finder, and leaves scored as won or lost when a player can quest to 20 with the board alone. The race layer
+///   alone played the 2026-12-11 test move for move as mooo+search, so the plan is MATT's real tool.
 /// The bots before the rebrand: "zach-v1" (96-playout ZACH), "cody-v2" / "matt-v2" (their own instincts, one-turn
 /// search with the planner); "cody-classic" / "matt-classic" are older still.
 pub fn zach_punisher_search() -> SearchConfig {
     SearchConfig { expose: 0.0, leaf_expose: 0.1, ..default_search() }
+}
+
+/// MATT's search since the 2026-12-11 rebrand (see zach_punisher_search).
+pub fn matt_strategist_search() -> SearchConfig {
+    SearchConfig { plan: "race/stabilize/develop".into(), ..default_search() }
 }
 
 /// What "+search" turns on when the bot has no search settings of its own (results/rust/search-layer.md): 36
@@ -166,7 +173,8 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         "matt-v2" => ("matt", true, Some(one_turn_search())),
         // the 2026-12-11 rebrand (see zach_punisher_search): MOOO's instincts under the roster search, one tool each
         "zach" => ("mooo", true, Some(zach_punisher_search())),
-        "cody" | "matt" => ("mooo", true, Some(default_search())),
+        "cody" => ("mooo", true, Some(default_search())),
+        "matt" => ("mooo", true, Some(matt_strategist_search())),
         "zach-v1" => ("mooo", true, Some(zach_search())),
         "mooo" => (lower.as_str(), true, None),
         // any other bot that bot_config knows (e.g. new model versions) may search too
