@@ -15,6 +15,7 @@ pub mod replay;
 pub mod cards;
 pub mod game;
 pub mod custom;
+pub mod decision;
 pub mod generic;
 pub mod ids;
 pub mod policy;

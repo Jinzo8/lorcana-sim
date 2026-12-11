@@ -88,6 +88,9 @@ pub struct BotConfig {
     /// look for a winning line this turn with any moves (race::find_lethal), not only quests, before anything
     /// else. Rust only (bot names ending "-race" / "-lethal").
     pub lethal: bool,
+    /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
+    /// decks it knows (others keep the human mulligan); 0 = off
+    pub mull_model: f64,
 }
 
 impl BotConfig {
@@ -115,6 +118,7 @@ impl BotConfig {
             "er_block" => self.er_block = num()?,
             "goal_w" => self.goal_w = num()?,
             "race" => self.race = num()?,
+            "mull_model" => self.mull_model = num()?,
             "guard" => self.guard = flag()?,
             "policy" => self.policy = flag()?,
             "combo_gate" => self.combo_gate = flag()?,
@@ -179,6 +183,9 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
         c.fund = 2.0;
         c.mull_human = Some(0.0);
     }
+    // the learned mulligan (bot/mullmodel.rs; Hayden's default since 2026-12-10, results/mulligan-model): +4.2 +- 1.2
+    // points for MOOO over the human keep rates, 2,160 paired games. "+cfg:mull_model=0" turns it off.
+    c.mull_model = 1.0;
     Some(c)
 }
 
@@ -210,6 +217,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         race: 0.0,
         deep: super::deep::DeepCfg::default(),
         lethal: false,
+        mull_model: 0.0,
     };
     match name.to_ascii_lowercase().as_str() {
         "cody" => Some(base("cody", 1.0, vec![("challenge", 2.0)], 1.0, "casual", 0.0)),
@@ -637,7 +645,19 @@ pub fn human_logp(gr: &Greedy, g: &Game, p: u8, acts: &[Action], gains: Option<&
 }
 
 impl Policy for HumanPolicy {
+    fn typed_decisions(&self) -> bool {
+        true
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
+        if self.cfg.mull_model != 0.0 {
+            let seed = hand.iter().fold(g.first as u64 * 1_000_003 + p as u64, |a, &u| a.wrapping_mul(31).wrapping_add(u as u64 + 7));
+            if let Some(back) = super::mullmodel::choose(g, p, hand, seed) {
+                return match self.deck_note(g, p) {
+                    Some(n) => super::notes::plan_mulligan(n, g, hand, back),
+                    None => back,
+                };
+            }
+        }
         let temp = self.cfg.mull_human.expect("bot without mull_human");
         let back = mulligan::human_mulligan(g, p, hand, &mut self.rng, temp);
         let back = match self.cfg.mull_style {
@@ -656,6 +676,10 @@ impl Policy for HumanPolicy {
     }
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
         super::deep::set_engine_w(self.cfg.deep.engine);
+        if info.default.is_some() {
+            // a hoisted choice (roadmap step 2): GreedyPolicy._hoisted answers it, before any other rule
+            return self.gr.choose(g, p, kind, options, info);
+        }
         if self.cfg.er_line != 0.0 {
             if let Some(j) = super::erline::choose(g, kind, options) {
                 return Some(j);

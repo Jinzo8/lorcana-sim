@@ -368,6 +368,7 @@ pub fn redeal(h: &mut Game, p: u8, rng: &mut PyRandom, how: Guess) {
             let mut mine = std::mem::take(&mut h.plm(p).deck);
             rng.shuffle(&mut mine);
             h.plm(p).deck = mine;
+            crate::bot::search::pin_bottom(h, p, rng);
         }
         Guess::Model => redeal_with(h, p, rng, model()),
     }
@@ -413,6 +414,7 @@ pub fn redeal_with(h: &mut Game, p: u8, rng: &mut PyRandom, m: &HandModel) {
     let mut mine = std::mem::take(&mut h.plm(p).deck);
     rng.shuffle(&mut mine);
     h.plm(p).deck = mine;
+    crate::bot::search::pin_bottom(h, p, rng);
 }
 
 impl crate::bot::search::HandGuess for Guess {

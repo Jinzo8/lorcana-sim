@@ -83,9 +83,7 @@ fn on_the_trail(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
         g.move_to(x, Zone::Hand)
     } else {
         g.move_to(x, Zone::Deck)?;
-        let deck = &mut g.plm(p).deck;
-        remove_val(deck, x);
-        deck.insert(0, x);
+        g.on_top(x);
         Ok(())
     }
 }
@@ -354,7 +352,9 @@ fn what_is_my_path(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     opts.retain(|&u| u != s && g.c(u).exerted);
     let opts = ab::choosable(g, p, opts);
     if !opts.is_empty() {
-        let n = opts.iter().map(|&u| ab::lore_value(g, u)).max().unwrap();
+        let dflt = max_by(&opts, |u| ab::lore_value(g, u));
+        let t = decide(g, p, "lore_from", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
+        let n = ab::lore_value(g, t);
         lore(g, p, n);
     }
     Ok(())
@@ -395,11 +395,13 @@ fn just_for_you(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 }
 
 // 11-50 Anna - Soothing Sister
-fn warm_heart(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn warm_heart(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts: Vec<Uid> =
         g.pl(p).discard.iter().copied().filter(|&u| is_char(g, u) && g.c(u).d.lore != 0).collect();
     if !opts.is_empty() {
-        let x = max_by(&opts, |u| g.c(u).d.lore).unwrap();
+        let dflt = max_by(&opts, |u| g.c(u).d.lore);
+        let info = AskInfo { uid: Some(s), ..Default::default() };
+        let Some(x) = decide(g, p, "bottom_from_discard", &opts, dflt, true, info) else { return Ok(()) };
         lore(g, p, g.c(x).d.lore);
         to_bottom(g, x)?;
     }
@@ -441,7 +443,11 @@ fn snowman(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     }
     if i == Some(1) {
         if g.c(worst).zone == Zone::Play {
-            to_bottom(g, worst)?;
+            // NO!: the opponent chooses which of their characters goes to the bottom (default: their least valuable)
+            let mine = g.chars(o);
+            let info = AskInfo { effect: Some("tuck"), ..Default::default() };
+            let t = decide(g, o, "banish_own", &mine, Some(worst), false, info).unwrap();
+            to_bottom(g, t)?;
         }
     } else {
         lore(g, Game::opp(o), 3);
@@ -474,7 +480,10 @@ fn persistent_problem(g: &mut Game, s: Uid, _p: u8, _c: &mut Ctx) -> Res {
 fn get_him(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts = g.chars(Game::opp(p));
     if !opts.is_empty() {
-        let t = max_by(&opts, |u| (willpower(g, u) - g.c(u).damage > 1, -char_val(g, u))).unwrap();
+        // the opponent chooses which of their characters takes the damage
+        let dflt = max_by(&opts, |u| (willpower(g, u) - g.c(u).damage > 1, -char_val(g, u)));
+        let info = AskInfo { uid: Some(s), effect: Some("damage"), ..Default::default() };
+        let t = decide(g, Game::opp(p), "pick_opp", &opts, dflt, false, info).unwrap();
         damage(g, t, 1, Some(s))?;
     }
     Ok(())
@@ -594,13 +603,14 @@ fn boost_targets(g: &Game, p: u8, exclude: Option<Uid>) -> Vec<Uid> {
     g.pl(p).play.iter().copied().filter(|&u| Some(u) != exclude && g.c(u).d.boost.is_some()).collect()
 }
 
-fn haunting_presence(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn haunting_presence(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let opts = g.chars(p);
     let Some(t) = choose(g, p, opts, "banish_own", false)? else { return Ok(()) };
     banish(g, t)?;
     let opts = boost_targets(g, p, None);
     if !opts.is_empty() {
-        let x = max_by(&opts, |u| g.c(u).d.cost).unwrap();
+        let dflt = max_by(&opts, |u| g.c(u).d.cost);
+        let x = decide(g, p, "boost_target", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         g.put_under(x)?;
     }
     Ok(())
@@ -655,7 +665,8 @@ fn hopping_in(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     if opts.is_empty() {
         return Ok(());
     }
-    let t = max_by(&opts, |u| g.c(u).d.cost).unwrap();
+    let dflt = max_by(&opts, |u| g.c(u).d.cost);
+    let t = decide(g, p, "boost_target", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     gn::leave_play(g, s, Zone::Discard, true)?;
     remove_val(&mut g.plm(p).play, s);
     let c = g.cm(s);
@@ -676,12 +687,14 @@ fn look_into_past(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 }
 
 // 11-150 Darkwing Duck
-fn modern_marvel(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn modern_marvel(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let its: Vec<Uid> = g.pl(p).discard.iter().copied().filter(|&u| g.c(u).d.ctype == CardType::Item).collect();
     if its.len() < 2 {
         return Ok(());
     }
-    let cheap = min_by(&its, |u| g.c(u).d.cost).unwrap();
+    let dflt = min_by(&its, |u| g.c(u).d.cost);
+    let info = AskInfo { uid: Some(s), ..Default::default() };
+    let Some(cheap) = decide(g, p, "bottom_from_discard", &its, dflt, true, info) else { return Ok(()) };
     to_bottom(g, cheap)?;
     let opts: Vec<Uid> = g
         .pl(p)

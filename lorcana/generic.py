@@ -5,6 +5,7 @@ Entry points are called from engine.py / abilities.py:
     activated_actions / use_activated, and the static helpers (stat_bonus, granted, flag, cost_mod).
 """
 from .cards import CARDS
+from . import decision as _decision
 from .textparse import parse_card, STATS
 
 _CACHE = {}
@@ -307,10 +308,10 @@ def pick(g, p, kind, opts, may, n=1, **info):
     for i in range(n):
         if not opts:
             break
-        x = g.ask(p, kind, opts, may=may or i > 0, **info)
+        x = g.ask(p, kind, opts, may=may or i > 0, max=n - i, **info)
         if x is None:
             if not (may or i > 0) and opts:
-                x = opts[0]
+                x = opts[0]     # a forced choice left unanswered (strict mode raises in Game.ask instead)
             else:
                 break
         out.append(x)
@@ -348,7 +349,12 @@ def run(g, src, ab, ctx=None):
             x = g.ask(p, "discard_own", list(hand), may=False) or hand[0]
             g.move(x, "discard")
     g.log(f"  {g.name(src)}: {ab.name or 'effect'}")
-    run_effects(g, src, p, ab.effects, ctx)
+    was = g.resolving
+    g.resolving = was + ((src, ab.text),)
+    try:
+        run_effects(g, src, p, ab.effects, ctx)
+    finally:
+        g.resolving = was
 
 
 def run_effects(g, src, p, effects, ctx):
@@ -359,11 +365,23 @@ def run_effects(g, src, p, effects, ctx):
 
 
 def _effect(g, src, p, e, ctx):
+    was, was_call = g.cur_effect, g.cur_call
+    g.cur_effect = e        # Decision.raw_effect / Decision.ir for any choice this effect asks
+    g.cur_call = (src, p, e, ctx)   # lets a bot replay this one effect on a copy with each answer (ai search)
+    try:
+        _effect1(g, src, p, e, ctx)
+    finally:
+        g.cur_effect, g.cur_call = was, was_call
+
+
+def _effect1(g, src, p, e, ctx):
     k = e[0]
     o = g.opp(p)
     pl = g.players[p]
     if k == "py":
         e[1](g, src, p, ctx)
+    elif k == "unsupported":
+        g.log(f"    (not implemented: {e[1]})")
     elif k == "ifelse":
         run_effects(g, src, p, e[2] if cond_ok(g, src, e[1], ctx) else e[3], ctx)
     elif k == "may":
@@ -391,7 +409,7 @@ def _effect(g, src, p, e, ctx):
     elif k == "boost_free":
         opts = [u for u in pl.play if g.cr(u).d.boost is not None]
         if opts and pl.deck:
-            x = g.ask(p, "buff", opts, may=True)
+            x = g.ask(p, "buff", opts, may=True, effect="boost_free")
             if x is not None:
                 g.put_under(x)
     elif k == "discard_hand":
@@ -442,7 +460,7 @@ def _effect(g, src, p, e, ctx):
     elif k == "ink_target":
         # "put chosen character into their player's inkwell facedown [and exerted]": optional only under "you may"
         kind = "ink_own" if e[1].get("side") == "own" else "debuff"
-        for u in _targets(g, p, e[1], src, ctx, kind):
+        for u in _targets(g, p, e[1], src, ctx, kind, effect="ink_target"):
             _leave_play(g, u, "inkwell")
             g.move(u, "inkwell")
             g.c(u).exerted = len(e) < 3 or bool(e[2])
@@ -509,13 +527,13 @@ def _effect(g, src, p, e, ctx):
                 ctx["prev"] = [x]
     elif k == "damage":
         spec, n = e[1], e[2]
-        targets = _targets(g, p, spec, src, ctx, "damage", amount=n)
+        targets = _targets(g, p, spec, src, ctx, "damage", amount=n, effect="damage")
         for u in targets:
             g.deal_damage(u, n, source=src, ignore_resist=e[3] if len(e) > 3 else False)
         ctx["prev"] = targets
         g.state_check()
     elif k == "put_damage":
-        targets = _targets(g, p, e[1], src, ctx, "damage", amount=e[2])
+        targets = _targets(g, p, e[1], src, ctx, "damage", amount=e[2], effect="put_damage")
         for u in targets:
             g.put_damage(u, e[2])
         ctx["prev"] = targets
@@ -537,7 +555,7 @@ def _effect(g, src, p, e, ctx):
             g.log(f"  returns {g.name(u)} to hand")
         ctx["prev"] = targets
     elif k == "tuck":
-        targets = _targets(g, p, e[1], src, ctx, "banish")
+        targets = _targets(g, p, e[1], src, ctx, "banish", effect="tuck")
         for u in targets:
             owner = g.cr(u).owner
             _leave_play(g, u, "deck")
@@ -554,7 +572,7 @@ def _effect(g, src, p, e, ctx):
         ctx["did"] = healed > 0
         ctx["prev"] = targets
     elif k == "exert":
-        targets = _targets(g, p, e[1], src, ctx, "debuff", exert=True)
+        targets = _targets(g, p, e[1], src, ctx, "debuff", exert=True, effect="exert")
         for u in targets:
             if not g.cr(u).exerted:
                 g.c(u).exerted = True
@@ -567,10 +585,10 @@ def _effect(g, src, p, e, ctx):
             g.c(u).exerted = False
         ctx["prev"] = targets
     elif k == "move_damage":
-        a = _targets(g, p, e[1], src, ctx, "heal", amount=e[3])
+        a = _targets(g, p, e[1], src, ctx, "heal", amount=e[3], effect="move_damage_from")
         if a:
             n = min(e[3], g.cr(a[0]).damage)
-            b = _targets(g, p, e[2], src, ctx, "damage", amount=n)
+            b = _targets(g, p, e[2], src, ctx, "damage", amount=n, effect="move_damage_to")
             if b and n:
                 g.heal(a[0], n)
                 g.put_damage(b[0], n)
@@ -579,12 +597,13 @@ def _effect(g, src, p, e, ctx):
         spec, changes, dur = e[1], e[2], e[3]
         good = all((ch[0] == "grant" and ch[1] not in ("reckless",)) or (ch[0] == "mod" and ch[2] > 0)
                    for ch in changes)
-        targets = _targets(g, p, spec, src, ctx, "buff" if good else "debuff", changes=changes)
+        targets = _targets(g, p, spec, src, ctx, "buff" if good else "debuff", changes=changes,
+                           effect=("mods", tuple(changes), dur), polarity=_decision.changes_polarity(changes))
         for u in targets:
             apply_changes(g, u, changes, dur, p)
         ctx["prev"] = targets
     elif k == "cant":
-        targets = _targets(g, p, e[1], src, ctx, "debuff", cant=tuple(e[2]))
+        targets = _targets(g, p, e[1], src, ctx, "debuff", cant=tuple(e[2]), effect=("cant", tuple(e[2]), e[3]))
         for u in targets:
             for w in e[2]:
                 if e[3] == "turn":
@@ -679,6 +698,22 @@ def has_ev(def_id):
     return bool(a and any(k.startswith("ev:") for k in a.by_trigger))
 
 
+def _bagged(fn):
+    """Run an event hook inside a bag scope: the triggers it raises wait in the bag and resolve when it ends."""
+    import functools
+
+    @functools.wraps(fn)
+    def w(g, *a, **k):
+        with bag_scope(g):
+            return fn(g, *a, **k)
+    return w
+
+
+def _bagged_late(fn):
+    return _bagged(fn)
+
+
+@_bagged_late
 def emit(g, ev, ctx):
     """Engine event (engine.py): run every 'ev:<ev>' ability of cards in play. Custom abilities (custom*.py)
     check in their own code whether the event concerns them."""
@@ -689,7 +724,27 @@ def emit(g, ev, ctx):
             c = g.cards[u]
             if c.def_id in ids and c.zone == "play":
                 for ab in abil(c.def_id).by_trigger.get(key, ()):
-                    run(g, u, ab, ctx)
+                    if len(ab.trigger) < 2 or _ev_ok(g, u, ab.trigger[1], ctx):
+                        trigger(g, u, ab, ctx)
+
+
+def _ev_ok(g, u, who, ctx):
+    """Filter of a parsed event trigger: "self" (the event is about this card), "here" (a character moved to this
+    location), "own" / "opp" (the event's player, or the controller of the card it is about)."""
+    prev = ctx.get("prev") or []
+    if who == "self":
+        return u in prev
+    if who == "here":
+        return ctx.get("loc") == u
+    owner = g.cr(u).owner
+    pl = ctx.get("player")
+    if pl is None and prev:
+        pl = g.cr(prev[0]).owner
+    if who == "own":
+        return pl == owner
+    if who == "opp":
+        return pl is not None and pl != owner
+    return True
 
 
 def aura_flag(g, u, name, ctx=None):
@@ -707,27 +762,125 @@ def aura_flag(g, u, name, ctx=None):
     return False
 
 
+# =========================================================================== the bag
+# Triggered abilities raised by one event wait in the bag (CR 6.2.3) and are resolved after it: the active player
+# resolves all of theirs first, choosing the order when they have more than one (Decision kind "order"), then the
+# other player. Triggers raised while the bag resolves join it, so the active player again picks among everything
+# waiting. "If" conditions are checked when an ability resolves (run -> cond_ok), and a game state check follows
+# every resolution (CR 1.8). Actions and activated abilities resolve at once; only these trigger hooks use the bag.
+# Hand-written cards in abilities.py fire their own triggers outside the bag.
+
+class BagEntry:
+    __slots__ = ("id", "controller", "source", "ability", "ctx", "state")
+
+    def __init__(self, id, controller, source, ability, ctx, state):
+        self.id, self.controller, self.source, self.ability, self.ctx, self.state = \
+            id, controller, source, ability, ctx, state
+
+    def __repr__(self):
+        return f"BagEntry({self.id}, P{self.controller}, {self.source}, {self.ability.name or self.ability.text[:20]!r})"
+
+
+# engine globals an ability may read when it resolves; kept as they were when it triggered
+_BAG_STATE = ("banish_info", "challenge_ctx", "banish_batch", "singers")
+
+
+def trigger(g, u, ab, ctx=None):
+    """A triggered ability of card u: into the bag while one is open, else resolved at once."""
+    bag = g.bag
+    if bag is None:
+        run(g, u, ab, ctx)
+        return
+    ctx = dict(ctx or {})
+    p = ctx.get("controller", g.cr(u).owner)
+    g.bag_seq += 1
+    bag.append(BagEntry(g.bag_seq, p, u, ab, ctx, tuple(getattr(g, k, None) for k in _BAG_STATE)))
+
+
+class bag_scope:
+    """`with bag_scope(g):` collects the triggers an event raises, and resolves them when the outermost scope
+    closes."""
+    __slots__ = ("g", "outer")
+
+    def __init__(self, g):
+        self.g = g
+
+    def __enter__(self):
+        g = self.g
+        self.outer = g.bag is None
+        if self.outer:
+            g.bag = []
+        return g.bag
+
+    def __exit__(self, et, ev, tb):
+        if not self.outer:
+            return False
+        g = self.g
+        try:
+            if et is None:
+                resolve_bag(g)
+        finally:
+            g.bag = None
+        return False
+
+
+def resolve_bag(g):
+    bag = g.bag
+    while bag and not g.ended:
+        a = g.active
+        mine = [e for e in bag if e.controller == a]
+        group = mine or [e for e in bag if e.controller != a]
+        if len(group) > 1:
+            p = group[0].controller
+            # default: the order the engine raised them in (what the sim always did)
+            e = g.ask(p, "order", group, may=False, default=group[0], src=None)
+            if e not in group:
+                e = group[0]
+        else:
+            e = group[0]
+        bag.remove(e)
+        _resolve_entry(g, e)
+
+
+def _resolve_entry(g, e):
+    if e.source not in g.cards:
+        return
+    saved = tuple(getattr(g, k, None) for k in _BAG_STATE)
+    for k, v in zip(_BAG_STATE, e.state):
+        setattr(g, k, v)
+    try:
+        run(g, e.source, e.ability, e.ctx)
+    finally:
+        for k, v in zip(_BAG_STATE, saved):
+            setattr(g, k, v)
+    if not g.ended:
+        g.state_check()
+
+
 # =========================================================================== hooks
 def fire(g, uid, trig, ctx=None):
     a = abil(g.cr(uid).def_id)
     if a is None:
         return
-    for ab in a.by_trigger.get(trig, ()):
-        run(g, uid, ab, ctx)
+    with bag_scope(g):
+        for ab in a.by_trigger.get(trig, ()):
+            trigger(g, uid, ab, ctx)
 
 
+@_bagged
 def on_play(g, uid, shifted=False):
     d = g.cr(uid).d
     a = abil(d.id)
     if a is not None:
         if d.type == "action":
             for ab in a.by_trigger.get("action", ()):
-                run(g, uid, ab, {"self_type": "song" if d.song else "action"})
+                run(g, uid, ab, {"self_type": "song" if d.song else "action"})   # an action resolves at once
         else:
             for ab in a.by_trigger.get("play", ()):
-                run(g, uid, ab, {"shifted": shifted, "self_type": d.type})
+                trigger(g, uid, ab, {"shifted": shifted, "self_type": d.type})
 
 
+@_bagged
 def after_play_any(g, uid):
     """'Whenever you play a ...' triggers on the player's other cards."""
     c = g.cr(uid)
@@ -738,7 +891,7 @@ def after_play_any(g, uid):
         if a is not None:
             for ab in a.by_trigger.get("opp_play", ()):
                 if _type_ok(d, ab.trigger[1]):
-                    run(g, u, ab, {"played": uid})
+                    trigger(g, u, ab, {"played": uid})
     for u in list(g.players[p].play):
         if u == uid:
             continue
@@ -751,9 +904,10 @@ def after_play_any(g, uid):
                 continue
             if cls and not d.has_class(cls):
                 continue
-            run(g, u, ab, {"prev": [uid] if g.cr(uid).zone == "play" else [], "played": uid})
+            trigger(g, u, ab, {"prev": [uid] if g.cr(uid).zone == "play" else [], "played": uid})
 
 
+@_bagged
 def on_quest(g, uid):
     fire(g, uid, "quest")
     on_quest_here(g, uid)
@@ -768,9 +922,10 @@ def on_quest(g, uid):
                 continue
             if cls and not g.has_class(uid, cls):
                 continue
-            run(g, u, ab, {"prev": [uid]})
+            trigger(g, u, ab, {"prev": [uid]})
 
 
+@_bagged
 def _fire_others(g, p, trig, subject, ctx, check=None):
     for u in list(g.players[p].play):
         a = abil(g.cr(u).def_id)
@@ -779,46 +934,50 @@ def _fire_others(g, p, trig, subject, ctx, check=None):
         for ab in a.by_trigger.get(trig, ()):
             if check is not None and not check(u, ab):
                 continue
-            run(g, u, ab, dict(ctx))
+            trigger(g, u, ab, dict(ctx))
 
 
 def _cls_ok(g, subject):
     return lambda u, ab: (len(ab.trigger) < 2 or not ab.trigger[1] or g.has_class(subject, ab.trigger[1]))
 
 
+@_bagged
 def on_challenge(g, att, dfn):
     fire(g, att, "challenges", {"prev": [dfn]})
     _fire_others(g, g.cr(att).owner, "your_challenges", att, {"prev": [dfn]}, _cls_ok(g, att))
     fire(g, dfn, "challenged", {"prev": [att]})
 
 
+@_bagged
 def on_boost(g, uid):
     """A card was put under uid."""
     fire(g, uid, "boosted")
     _fire_others(g, g.cr(uid).owner, "you_boost", uid, {"prev": [uid]})
 
 
+@_bagged
 def on_quest_here(g, uid):
     loc = g.cr(uid).at
     if loc is not None and loc >= 0 and g.cr(loc).zone == "play":
         fire(g, loc, "here_quests", {"prev": [uid]})
 
 
+@_bagged
 def on_banished(g, uid, in_challenge, by=None):
     """uid has just been banished (it is in the discard now)."""
     c = g.cr(uid)
     a = abil(c.def_id)
     if a is not None:
         for ab in a.by_trigger.get("banished", ()):
-            run(g, uid, ab, {"controller": c.owner})
+            trigger(g, uid, ab, {"controller": c.owner})
         if in_challenge:
             for ab in a.by_trigger.get("banished_challenge", ()):
-                run(g, uid, ab, {"controller": c.owner})
+                trigger(g, uid, ab, {"controller": c.owner})
             # "when this character is challenged and banished": only as the defender
             cc = g.challenge_ctx
             if cc is not None and cc[1] == uid:
                 for ab in a.by_trigger.get("banished_challenged", ()):
-                    run(g, uid, ab, {"controller": c.owner})
+                    trigger(g, uid, ab, {"controller": c.owner})
     # the challenger still "banishes another character" when it is banished by the same damage
     if in_challenge and by is not None and (g.cr(by).zone == "play" or by in g.banish_batch):
         fire(g, by, "banishes", {"prev": [uid]})
@@ -836,9 +995,16 @@ def on_banished(g, uid, in_challenge, by=None):
                 a2 = abil(g.cr(u).def_id)
                 if a2 is not None:
                     for ab in a2.by_trigger.get("opp_banished_challenge", ()):
-                        run(g, u, ab, {"prev": [uid]})
+                        trigger(g, u, ab, {"prev": [uid]})
 
 
+def sees_own_banish(ab):
+    """Does this "whenever one of your characters is banished" ability also trigger for its own card? Yes unless
+    it says "your other characters". tests/test_engine_audit.py lists every such card with its answer."""
+    return " other " not in f" {ab.text.lower()} "
+
+
+@_bagged
 def your_banished(g, uid):
     """Character uid was just banished: run its owner's "whenever one of your characters is banished" abilities.
     Called for every banished character, also hand-written ones (on_banished only runs for those in a challenge)."""
@@ -847,7 +1013,7 @@ def your_banished(g, uid):
         a2 = abil(g.cr(u).def_id)
         if a2 is not None:
             for ab in a2.by_trigger.get("your_banished", ()):
-                run(g, u, ab, {"prev": [uid]})
+                trigger(g, u, ab, {"prev": [uid]})
     # an ability that triggers as its card leaves play sees its own event: "whenever one of your characters is
     # banished" (not "other") triggers for the card itself, and for the other characters banished in the same
     # event (Belle - Snowfield Strategist under The Leviathan); those still in play were covered above
@@ -860,15 +1026,17 @@ def your_banished(g, uid):
         a2 = abil(x.def_id)
         if a2 is not None:
             for ab in a2.by_trigger.get("your_banished", ()):
-                if " other " not in f" {ab.text.lower()} ":
-                    run(g, u, ab, {"prev": [uid]})
+                if sees_own_banish(ab):
+                    trigger(g, u, ab, {"prev": [uid]})
 
 
+@_bagged
 def start_of_turn(g, p):
     for u in list(g.players[p].play):
         fire(g, u, "start")
 
 
+@_bagged
 def end_of_turn(g, p):
     """'At the end of your turn' triggers of p's cards, with a game state check after each one resolves
     (a character the first trigger leaves with lethal damage is banished before the next trigger chooses)."""

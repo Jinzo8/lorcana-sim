@@ -7,7 +7,7 @@ use crate::cards::{CardDef, CardType};
 use crate::game::Game;
 use crate::generic::{self as gn, Ctx};
 use crate::policy::AskInfo;
-use crate::state::{remove_val, Mod, Res, Uid, Zone};
+use crate::state::{Mod, Res, Uid, Zone};
 
 fn is_char(g: &Game, u: Uid) -> bool {
     g.c(u).d.ctype == CardType::Character
@@ -85,7 +85,8 @@ fn move_pair(g: &mut Game, s: Uid, p: u8, buff: Option<(&'static str, i32)>) -> 
     move_to_loc(g, s, loc)?;
     let others: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != s && g.c(u).at != loc as i16).collect();
     if !others.is_empty() {
-        let u = max_by(&others, |x| (!g.c(x).exerted, g.c(x).d.lore)).unwrap();
+        let dflt = max_by(&others, |x| (!g.c(x).exerted, g.c(x).d.lore));
+        let u = decide(g, p, "move_to_location", &others, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         move_to_loc(g, u, loc)?;
         if let Some((k, n)) = buff {
             tmp(g, u, k, n);
@@ -98,7 +99,8 @@ fn move_self(g: &mut Game, s: Uid, p: u8, pred: impl Fn(&Game, Uid) -> bool) -> 
     let locs: Vec<Uid> =
         locations(g, p).into_iter().filter(|&x| x as i16 != g.c(s).at && pred(g, x)).collect();
     if !locs.is_empty() {
-        let l = max_by(&locs, |x| g.c(x).d.lore).unwrap();
+        let dflt = max_by(&locs, |x| g.c(x).d.lore);
+        let l = decide(g, p, "which_location", &locs, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         move_to_loc(g, s, l)?;
     }
     Ok(())
@@ -134,12 +136,10 @@ fn hand_char_names(g: &Game, p: u8) -> Vec<&'static str> {
 }
 
 // 13-88 Kevin
-fn back_to_nest(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn back_to_nest(g: &mut Game, s: Uid, _p: u8, _c: &mut Ctx) -> Res {
     gn::leave_play(g, s, Zone::Deck, true)?;
     g.move_to(s, Zone::Deck)?;
-    let deck = &mut g.plm(p).deck;
-    remove_val(deck, s);
-    deck.insert(0, s);
+    g.on_top(s);
     Ok(())
 }
 
@@ -179,13 +179,14 @@ fn vine_pod_can(g: &Game, s: Uid) -> bool {
     g.chars(p).iter().any(|&u| names.contains(&g.c(u).d.name))
 }
 
-fn regenerate(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn regenerate(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let names = hand_char_names(g, p);
     let opts: Vec<Uid> = g.chars(p).into_iter().filter(|&u| names.contains(&g.c(u).d.name)).collect();
     if opts.is_empty() {
         return Ok(());
     }
-    let t = min_by(&opts, |u| char_val(g, u)).unwrap();
+    let dflt = min_by(&opts, |u| char_val(g, u));
+    let t = decide(g, p, "banish_own", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     let nm = g.c(t).d.name;
     banish(g, t)?;
     let new: Vec<Uid> = g.pl(p).hand.iter().copied().filter(|&u| is_char(g, u) && g.c(u).d.name == nm).collect();
@@ -215,7 +216,8 @@ fn moving_partner(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
     move_to_loc(g, s, loc)?;
     let others: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != s && g.c(u).at != loc as i16).collect();
     if !others.is_empty() {
-        let u = max_by(&others, |x| g.c(x).d.lore).unwrap();
+        let dflt = max_by(&others, |x| g.c(x).d.lore);
+        let u = decide(g, p, "move_to_location", &others, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         move_to_loc(g, u, loc)?;
     }
     Ok(())
@@ -242,6 +244,8 @@ fn prophetic_vision(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
     {
         let Game { rng, players, .. } = &mut *g;
         rng.shuffle(&mut players[p as usize].deck);
+            players[p as usize].known_bottom.clear();
+            players[p as usize].known_top.clear();
     }
     let Some(top) = reveal_top(g, p) else { return Ok(()) };
     if g.c(top).d.ctype == CardType::Action {
@@ -270,7 +274,8 @@ fn erratic_screams(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 fn balloons(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let locs = locations(g, p);
     if !locs.is_empty() {
-        let l = max_by(&locs, |x| g.c(x).d.lore).unwrap();
+        let dflt = max_by(&locs, |x| g.c(x).d.lore);
+        let l = decide(g, p, "which_location", &locs, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         g.cm(s).mods.push(Mod { key: "link", amount: l as i32, until: -9 });
     }
     Ok(())
@@ -285,7 +290,8 @@ fn moving_day(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let h: Vec<Uid> = g.chars(p).into_iter().filter(|&u| g.c(u).at == s as i16).collect();
     let locs: Vec<Uid> = locations(g, p).into_iter().filter(|&x| x != s).collect();
     if !h.is_empty() && !locs.is_empty() {
-        let l = max_by(&locs, |x| g.c(x).d.lore).unwrap();
+        let dflt = max_by(&locs, |x| g.c(x).d.lore);
+        let l = decide(g, p, "which_location", &locs, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         move_to_loc(g, h[0], l)?;
         lore(g, p, 1);
     }
@@ -399,7 +405,8 @@ fn botanical_evil(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
         return Ok(());
     }
     let Some(t) = choose_any(g, p, Side::Opp, true)? else { return Ok(()) };
-    let x = min_by(&fodder, |u| g.c(u).d.cost).unwrap();
+    let dflt = min_by(&fodder, |u| g.c(u).d.cost);
+    let x = decide(g, p, "discard_cost", &fodder, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     g.move_to(x, Zone::Discard)?;
     damage(g, t, 2, Some(s))?;
     Ok(())
@@ -558,10 +565,27 @@ fn city_secrets(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 }
 
 // 14-93 Honey Lemon
-fn advanced_chemistry(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+// 13-128 Sulley - Protective Monster
+fn fearsome_glare(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
+    let ink = g.pl(p).inkwell.clone();
+    if ink.is_empty() || ink.iter().all(|&u| g.c(u).exerted) {
+        return Ok(());
+    }
+    let info = AskInfo { uid: Some(s), effect: Some("exert_inkwell"), ..Default::default() };
+    if decide_yes(g, p, "may_hoisted", false, info) {
+        for u in ink {
+            g.cm(u).exerted = true;
+        }
+        g.refresh_auras();
+    }
+    Ok(())
+}
+
+fn advanced_chemistry(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let its: Vec<Uid> = items(g, p).into_iter().filter(|&u| g.c(u).d.cost <= 2).collect();
     if !its.is_empty() {
-        let x = min_by(&its, |u| g.c(u).d.cost).unwrap();
+        let dflt = min_by(&its, |u| g.c(u).d.cost);
+        let Some(x) = decide(g, p, "item_cost", &its, dflt, true, AskInfo { uid: Some(s), ..Default::default() }) else { return Ok(()) };
         banish(g, x)?;
         draw(g, p, 1)?;
         drop(g, p, 1)?;
@@ -612,10 +636,22 @@ fn twin_blades(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
     if !is_char(g, hit) {
         return Ok(());
     }
+    let n = strength(g, s);
     if let Some(t) = choose_char(g, p, Side::Opp, move |_, u| u != hit, None, false, None, false)? {
-        let n = strength(g, s);
         damage(g, t, n, None)?;
+        return Ok(());
     }
+    // "another chosen character" is not optional: with no opposing character to choose, one of ours takes it
+    // (Wasabi included). By default the least valuable one that survives, else the least valuable.
+    let mine: Vec<Uid> = g.chars(p).into_iter().filter(|&u| u != hit).collect();
+    if mine.is_empty() {
+        return Ok(());
+    }
+    let lives: Vec<Uid> =
+        mine.iter().copied().filter(|&u| n - ab::resist(g, u) < ab::willpower(g, u) - g.c(u).damage).collect();
+    let dflt = min_by(if lives.is_empty() { &mine } else { &lives }, |u| char_val(g, u)).unwrap();
+    let t = g.prefer(p, "twin_blades_own", &mine, dflt);
+    damage(g, t, n, None)?;
     Ok(())
 }
 
@@ -708,7 +744,9 @@ fn all_by_design(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     if !g.c(s).exerted || !g.pl(p).hand.is_empty() || g.pl(p).inkwell.len() < 8 {
         return Ok(());
     }
-    let x = max_by(&g.pl(p).inkwell, |u| g.c(u).d.cost).unwrap();
+    let ink = g.pl(p).inkwell.clone();
+    let dflt = max_by(&ink, |u| g.c(u).d.cost);
+    let x = decide(g, p, "look_take", &ink, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     g.move_to(x, Zone::Hand)?;
     for u in g.pl(p).inkwell.clone() {
         g.cm(u).exerted = true;
@@ -800,18 +838,20 @@ fn hat_couture(g: &mut Game, s: Uid, p: u8, c: &mut Ctx) -> Res {
 fn pockets_pay(g: &mut Game, s: Uid) -> Res<i32> {
     let p = g.c(s).owner;
     let its: Vec<Uid> = items(g, p).into_iter().filter(|&u| u != s).collect();
-    let x = min_by(&its, |u| g.c(u).d.cost).expect("min() of an empty list");
+    let dflt = min_by(&its, |u| g.c(u).d.cost).expect("min() of an empty list");
+    let x = decide(g, p, "item_cost", &its, Some(dflt), false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
     banish(g, x)?;
     Ok(0)
 }
 
 // 14-196 Tiana - Party Hostess
-fn ideal_venue(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn ideal_venue(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     draw(g, p, 2)?;
     let locs: Vec<Uid> =
         g.pl(p).hand.iter().copied().filter(|&u| g.c(u).d.ctype == CardType::Location).collect();
     if !locs.is_empty() {
-        let x = max_by(&locs, |u| g.c(u).d.cost).unwrap();
+        let dflt = max_by(&locs, |u| g.c(u).d.cost);
+        let x = decide(g, p, "play_free", &locs, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
         g.move_to(x, Zone::Discard)?;
         play_free(g, p, Some(x))?;
     } else {
@@ -838,13 +878,14 @@ fn people_gonna_come(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
 }
 
 // 14-201 Hyperia City Express
-fn easy_commute(g: &mut Game, _s: Uid, p: u8, _c: &mut Ctx) -> Res {
+fn easy_commute(g: &mut Game, s: Uid, p: u8, _c: &mut Ctx) -> Res {
     let loc = best_location(g, p);
     let lat = loc.map(|l| l as i16);
     let opts: Vec<Uid> = g.chars(p).into_iter().filter(|&u| Some(g.c(u).at) != lat).collect();
     if let Some(loc) = loc {
         if !opts.is_empty() {
-            let u = max_by(&opts, |u| (!g.c(u).exerted, g.c(u).d.lore)).unwrap();
+            let dflt = max_by(&opts, |u| (!g.c(u).exerted, g.c(u).d.lore));
+            let u = decide(g, p, "move_to_location", &opts, dflt, false, AskInfo { uid: Some(s), ..Default::default() }).unwrap();
             move_to_loc(g, u, loc)?;
         }
     }
@@ -1051,7 +1092,7 @@ pub static FNS: &[Entry] = &[
             ok()
         }),
     ),
-    ("13-128:play0.effects.0.1", Effect(|_g, _s, _p, _c| ok())),
+    ("custom_cards5._fearsome_glare", Effect(fearsome_glare)),
     (
         "13-132:quest0.effects.0.1",
         Effect(|g, _s, p, _c| {

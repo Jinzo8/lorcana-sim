@@ -89,3 +89,30 @@ goes to the inkwell. No bot ended a turn with the winning quests on the table in
   over the pools holding every hand-written card.
 - The fuzz after the fixes: 40,000 games, no violation.
 - Not measured: the effect on win rates. The wasted-action fix changes about 1 game in 100 for Circle of Life.
+
+## Follow-ups (2026-12-10, PR 199)
+
+What was done about the open points above, in the order of the five lessons from the audit.
+
+| # | Point | Outcome |
+|---|---|---|
+| 1 | The search forgot cards it saw go to the bottom of a deck (flaw 9) | Fixed. `PlayerState.known_bottom` / `known_top` hold what both players know about a deck's two ends (tucks, cards put back from the discard, Kevin, Gazelle, Safety Rope; a placeholder stands for a facedown card put under a known one; shuffles clear them). `search::determinize` and the hand-guess redeals put those cards back in place and no longer count them as possible hand cards. Rust only: the Python engine has no search that uses it |
+| 1 | Bots did not know Lilo - Bundled Up's shield | Fixed in both engines: the damage pick skips a character whose next damage is prevented (`abilities::shielded`) |
+| 2 | Hand-written cards outside the proven decks were unchecked | The remaining 13 were read against the printed cards. One flaw: **He Hurled His Thunderbolt** dealt its 4 damage and skipped "your Deity characters gain Challenger +2 this turn" (fixed in both engines). A new test compares cost, stats, inkable, type and seven keywords of every hand-written Core card with `lorcana/data/core_cards.json`: 91 ids, no difference. A correction to the audit: hand-written cards with abilities do carry their printed text in `rust/data/cards.json`; only the plain ones have none |
+| 3 | Decisions that read card text | Six places read text. All were checked against every Core card and are right today: the "your other characters" test in `generic::your_banished` (9 cards, now `sees_own_banish`), Stone by Day in `eval.rs` (15 cards, an ability name), "inkwell are exerted" and the play-count clause in `sanity.rs`, the ability-use key, and `plan::digs`. `digs` had two false hits (Goliath - Clan Leader and Ink Amplifier, where only the opponent draws), fixed. A test lists the cards the banish test touches, so a new one fails until someone reads it |
+| 4 | Choices made by a fixed rule | Belle - Snowfield Strategist's "you may" and each card of Sleight of Hand now go through `decide`, Luisa - Confident Climber's source through the new `prefer` (both engines). The default answer is the old rule, so no bot plays differently until one overrides it; the search and learned policies can now do that |
+| 4 | One-sided targets | Only one changes a result: Wasabi's Twin Blades says "another chosen character" with no "may", so with no opposing character left to choose one of ours takes the damage (fixed in both engines; the default is the least valuable one that survives). The others are equal to correct play: Triple Shot is "up to", nobody gives Shere Khan's or Mulan's bonus to an opposing character, and Piercing Attack with no opposing target is already never cast |
+| 4 | Discard-cost abilities once a turn (Jasmine, Demona) | Left as is. Lifting the cap lets the bots discard their hand for repeated Challenger +3; it needs a bot-side rule first |
+| 5 | Bot parity failing on `main` (first suspicion) | Not a bot difference. `rust/parity/py_bots.py` carries a plain-float copy of the bots' pick, and that copy never got the fundamentals term MOOO plays with. With it added, CODY, MATT and MOOO agree with the Rust `-v4` bots move for move again |
+| 5 | Checks that nobody runs | `rust/parity/ci.sh` runs the rules fuzzer, engine parity on nine deck pairs and bot parity on five in about two minutes. CI runs the Rust tests and that script on every pull request (job `engine`) |
+
+`rulecheck` now also checks `known_bottom` and `known_top` against the real deck after every action; that check
+found four places that moved deck cards around the bookkeeping while this was being written.
+
+Verification: all Rust tests (13 in `tests/rules.rs`) and the Python suite pass; `rulecheck random` clean on
+60,000 games over two seeds; `ci.sh` identical throughout; 150 judged games of CODY, MATT and MOOO and 24 of
+MOOO with search on the proven decks show no wasted action. Those 150 games hold two "challenge that deals 0
+damage" hits by CODY and MATT piloting Detectives (Higgins into Angel behind Resist, Pluto into Hamm). The first
+is the same move in the same game on `main`; neither was looked into further.
+
+Not measured: win rates. The search change only matters in games where a card is tucked or put on top of a deck.

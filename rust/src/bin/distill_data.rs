@@ -40,6 +40,15 @@ fn arg<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
 /// The searcher, handing its records out after every move (the game owns the box).
 struct Recorder(Arc<Mutex<Vec<Rec>>>, SearchPolicy);
 impl Policy for Recorder {
+    fn typed_decisions(&self) -> bool {
+        self.1.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.1.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.1.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         self.1.mulligan(g, p, hand)
     }

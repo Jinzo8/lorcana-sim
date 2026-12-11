@@ -1,9 +1,9 @@
 {
   "cody": {
-    "bot": "cody-classic-noerl-nodeep",
+    "bot": "cody-classic-noerl-nodeep+cfg:mull_model=0",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
   },
   "cody-2": {
     "bot": "cody",
@@ -24,10 +24,10 @@
     "note": "no search; cody, matt and mooo only"
   },
   "matt": {
-    "bot": "matt-classic-noerl-nodeep",
+    "bot": "matt-classic-noerl-nodeep+cfg:mull_model=0",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
   },
   "matt-2": {
     "bot": "matt",
@@ -48,16 +48,16 @@
     "note": "no search; cody, matt and mooo only"
   },
   "mooo": {
-    "bot": "mooo-noerl-nodeep",
+    "bot": "mooo-noerl-nodeep+cfg:mull_model=0",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
   },
   "mooo+search": {
-    "bot": "mooo-noerl+search-nodeep",
+    "bot": "mooo-noerl+search-nodeep+cfg:mull_model=0",
     "commit": "7b43da2",
     "added": "2026-12-10",
-    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults"
+    "note": "gauntlet; pinned to play as rated: before the deep principles, the Emerald/Ruby combo line and the stronger cody and matt became defaults; pinned to the old mulligan with +cfg:mull_model=0 since the learned mulligan became the default"
   },
   "mooo+turnplan+search": {
     "bot": "mooo+turnplan+search",
@@ -136,5 +136,17 @@
     "commit": "local merge",
     "added": "2026-12-10",
     "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep; quick run of 16 blocks"
+  },
+  "mull-base": {
+    "bot": "mooo+search-nodeep+cfg:mull_model=0",
+    "commit": "cb32df5+dirty",
+    "added": "2026-12-10",
+    "note": "mooo+search on the old (human keep-rate) mulligan, same build as mull-model; quick run of 16 blocks against cody, matt and mooo"
+  },
+  "mull-model": {
+    "bot": "mooo+search-nodeep+cfg:mull_model=1",
+    "commit": "cb32df5+dirty",
+    "added": "2026-12-10",
+    "note": "learned mulligan (bot/mullmodel.rs, results/mulligan-model); quick run of 16 blocks against cody, matt and mooo"
   }
 }

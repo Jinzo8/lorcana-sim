@@ -72,6 +72,47 @@ def encode(g, p):
     return dense(g, p), sparse(g, p)
 
 
+# ------------------------------------------------------------------ IR features (roadmap step 8)
+# What the cards on each side do, from their typed effect IR (lorcana/ir.py tags), not which cards they are: a
+# card the vocabulary has never seen still contributes. Not part of N_DENSE, so trained nets are unchanged; a new
+# net opts in by appending ir_dense() to dense().
+IR_ZONES = ("my_hand", "my_play", "opp_play")
+_TAG_VEC = {}
+
+
+def card_tags(def_id):
+    """The card's IR tag weights as a vector in ir.TAGS order (cached per card)."""
+    v = _TAG_VEC.get(def_id)
+    if v is None:
+        from . import ir
+        try:
+            t = ir.tags(ir.card_ir(def_id))
+        except Exception:
+            t = {}
+        v = _TAG_VEC[def_id] = [min(4.0, t.get(k, 0.0)) for k in ir.TAGS]
+    return v
+
+
+def n_ir():
+    from . import ir
+    return len(IR_ZONES) * len(ir.TAGS)
+
+
+def ir_dense(g, p):
+    """Summed tag vectors of my hand, my cards in play and the opponent's cards in play, scaled by 1/4."""
+    from . import ir
+    n = len(ir.TAGS)
+    out = [0.0] * (len(IR_ZONES) * n)
+    me, op = g.players[p], g.players[1 - p]
+    for z, cards in enumerate((me.hand, me.play, op.play)):
+        base = z * n
+        for u in cards:
+            for i, x in enumerate(card_tags(g.cr(u).def_id)):
+                if x:
+                    out[base + i] += x / 4.0
+    return out
+
+
 def action_kind(a):
     return KINDS.index(a[0]) if a[0] in KINDS else KINDS.index("other")
 

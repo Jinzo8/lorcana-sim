@@ -58,6 +58,15 @@ struct Logged {
 }
 
 impl Policy for Logged {
+    fn typed_decisions(&self) -> bool {
+        self.pol.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        self.pol.has_decide()
+    }
+    fn has_prefer(&self) -> bool {
+        self.pol.has_prefer()
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         let back = self.pol.mulligan(g, p, hand);
         self.out.borrow_mut().push(format!(

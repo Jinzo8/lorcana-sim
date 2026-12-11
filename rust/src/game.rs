@@ -116,6 +116,9 @@ pub struct Game {
     pub reveal_colors: bool,
     /// colours of each player's deck once revealed (lorcana/matchup.py)
     pub public_colors: Option<[u8; 2]>,
+    /// triggered abilities waiting to resolve (generic::bagged), None when no bag is open
+    pub bag: Option<Vec<crate::generic::BagEntry>>,
+    pub bag_seq: i32,
 }
 
 impl Game {
@@ -178,6 +181,8 @@ impl Game {
             ev_ids: Vec::new(),
             reveal_colors: false,
             public_colors: None,
+            bag: None,
+            bag_seq: 0,
         };
         g.refresh_auras();
         g.first = match first {
@@ -216,6 +221,8 @@ impl Game {
             ev_ids: self.ev_ids.clone(),
             reveal_colors: self.reveal_colors,
             public_colors: self.public_colors,
+            bag: None, // ... and its own triggers (abilities still waiting in this game's bag are not copied)
+            bag_seq: self.bag_seq,
         }
     }
 
@@ -282,12 +289,34 @@ impl Game {
         if options.is_empty() && info.allow_none == Some(false) {
             return None;
         }
+        if let Some(dflt) = info.default {
+            if !self.policies[p as usize].as_ref().expect("policy is busy (re-entrant ask)").typed_decisions() {
+                // a choice a hand-written card used to make by a fixed rule (roadmap step 2): bots that don't read
+                // typed decisions keep that rule's answer, so rollouts and random policies play as before
+                return dflt.and_then(|d| options.iter().position(|&o| o == d));
+            }
+        }
         let mut pol = self.policies[p as usize]
             .take()
             .expect("policy is busy (re-entrant ask)");
         let r = pol.choose(self, p, kind, options, info);
         self.policies[p as usize] = Some(pol);
         r
+    }
+
+    /// Policy::typed_decisions of player p's policy.
+    pub fn typed_decisions(&self, p: u8) -> bool {
+        self.policies[p as usize].as_ref().is_some_and(|pol| pol.typed_decisions())
+    }
+
+    /// Policy::has_prefer of player p's policy.
+    pub fn has_prefer(&self, p: u8) -> bool {
+        self.policies[p as usize].as_ref().is_some_and(|pol| pol.has_prefer())
+    }
+
+    /// Policy::has_decide of player p's policy.
+    pub fn has_decide(&self, p: u8) -> bool {
+        self.policies[p as usize].as_ref().is_some_and(|pol| pol.has_decide())
     }
 
     /// ask() over card uids with `may`.
@@ -340,6 +369,19 @@ impl Game {
         r
     }
 
+    /// A pick among `options` the sim makes by a fixed rule (default); a policy may answer it instead. An answer
+    /// that is not one of the options is ignored.
+    pub fn prefer(&mut self, p: u8, kind: &'static str, options: &[Uid], default: Uid) -> Uid {
+        let mut pol = self.policies[p as usize].take().expect("policy is busy");
+        let r = pol.prefer(self, p, kind, options, default);
+        self.policies[p as usize] = Some(pol);
+        if options.contains(&r) {
+            r
+        } else {
+            default
+        }
+    }
+
     pub fn chars(&self, p: u8) -> Vec<Uid> {
         self.pl(p)
             .play
@@ -389,6 +431,14 @@ impl Game {
             }
             if old == Zone::Inkwell && zone != Zone::Inkwell {
                 pl.revealed_ink.remove(u);
+            }
+            if old == Zone::Deck {
+                pl.forget_place(u);
+            }
+            // a card moved to the deck lands on the bottom; callers that shuffle empty the list, and
+            // `on_top` moves it
+            if zone == Zone::Deck && old != Zone::Deck {
+                pl.bottomed(u, matches!(old, Zone::Play | Zone::Discard));
             }
             for z in [
                 Zone::Deck,
@@ -512,11 +562,24 @@ impl Game {
         Ok(())
     }
 
+    /// Card u, just moved to its owner's deck from a public zone, was put on top (not on the bottom).
+    pub fn on_top(&mut self, u: Uid) {
+        let owner = self.c(u).owner;
+        let pl = self.plm(owner);
+        pl.forget_place(u);
+        remove_val(&mut pl.deck, u);
+        pl.deck.insert(0, u);
+        pl.known_top.insert(0, u);
+    }
+
     pub fn put_bottom(&mut self, p: u8, uids: &[Uid]) {
         for &u in uids {
             let pl = self.plm(p);
+            let seen = pl.known_bottom.contains(&u);
+            pl.forget_place(u);
             remove_val(&mut pl.deck, u);
             pl.deck.push(u);
+            pl.bottomed(u, seen);
             self.cm(u).zone = Zone::Deck;
         }
     }
@@ -527,7 +590,9 @@ impl Game {
         if self.pl(owner).deck.is_empty() {
             return Ok(());
         }
-        let top = self.plm(owner).deck.remove(0);
+        let top = self.pl(owner).deck[0];
+        self.plm(owner).forget_place(top);
+        self.plm(owner).deck.remove(0);
         self.cm(top).zone = Zone::Under;
         self.cm(u).under.push(top);
         gn::on_boost(self, u)
@@ -1830,6 +1895,7 @@ impl Game {
         let p = self.c(u).owner;
         {
             let pl = self.plm(p);
+            pl.forget_place(u);
             if !remove_val(&mut pl.hand, u) && !remove_val(&mut pl.discard, u) {
                 remove_val(&mut pl.deck, u);
             }

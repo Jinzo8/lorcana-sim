@@ -393,6 +393,12 @@ struct Scripted {
 }
 
 impl Policy for Scripted {
+    fn typed_decisions(&self) -> bool {
+        self.base.typed_decisions()
+    }
+    fn has_decide(&self) -> bool {
+        true
+    }
     fn mulligan(&mut self, g: &Game, p: u8, hand: &[Uid]) -> Vec<Uid> {
         self.base.mulligan(g, p, hand)
     }
