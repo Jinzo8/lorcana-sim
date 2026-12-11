@@ -191,5 +191,10 @@ Paired, 128 games per arm:
 | main 2af8346 (`mull-sweep/`) | 18.0% -> 20.3% (+2.3 ± 7.0) | 18.8% -> 26.6% (+7.8 ± 12.6) | 17.2% -> 14.1% (-3.1 ± 6.1) |
 
 Neither run is significant. The direction is the same both times: Circle of Life gains and Emerald/Amethyst loses
-a little. A Circle of Life-only run of 256+ paired games would settle whether the gain is real; Emerald/Amethyst
-should probably stay off.
+a little.
+
+Circle of Life only, 64 fresh deals per aggro deck, both seats, current main (`mull-sweep/col-256/`, 256 games per
+arm): **27.0% -> 30.1% (+3.1 ± 5.3)**; vs Amber/Steel 27.3% -> 26.6% (-0.8 ± 6.7), vs Princess 26.6% -> 33.6%
+(+7.0 ± 8.2); 48 results changed. All three Circle of Life runs together: **+4.2 ± 4.6 over 384 paired games**.
+That leans positive, just short of significant. The gain is against Princess, not Amber/Steel. Emerald/Amethyst
+should stay off.
