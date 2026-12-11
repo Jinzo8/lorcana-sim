@@ -220,6 +220,8 @@ impl SearchPolicy {
             seen: vec![],
         }];
         let mut tree_cfg = super::roster::spec(&cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&cfg.roll)).expect("unknown rollout bot");
+        // playouts stay on the bot's own model (d1): the human blend (human_mix) is for the real move choice only
+        tree_cfg.human_mix = 0.0;
         if let Some(x) = cfg.tree_gain.or(cfg.roll_gain) {
             tree_cfg.gain = x;
         }

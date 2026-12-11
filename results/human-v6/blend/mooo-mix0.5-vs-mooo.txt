@@ -1,0 +1,3 @@
+player=mooo+cfg:human_mix=0.5 search=off turnplan={"beam":8,"steps":12,"budget":1500,"margin":0.03,"roll":"mooo","leaf":"value","hide":true,"commit":false,"boost":1.0,"no_end":true,"expose":0.0} games/opp=4000 seed=4001 (297s)
+  vs mooo : 1998-2002-0  win 50.0% +- 1.5  (0.30 s/game, 27 searched moves/game, 11 ms/search, overruled 14%)
+  deep principles: changed the bot's top move at 4215 of 218785 decisions (1.9%)
