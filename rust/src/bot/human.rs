@@ -433,6 +433,13 @@ impl HumanPolicy {
         if self.gr.ink_stop(g, p) && !rest.is_empty() {
             return Err(rest);
         }
+        self.ink_step_forced(g, p, inks, actions)
+    }
+
+    /// ink_step without the "stop inking" checks (GreedyPolicy.choose_ink(force=True)): the card it would ink, or
+    /// Err when inking would cost the only card it can play.
+    pub fn ink_step_forced(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
         let hand = g.pl(p).hand.clone();
         let avail = g.ink_available(p);
         let playable: Vec<Uid> = actions
