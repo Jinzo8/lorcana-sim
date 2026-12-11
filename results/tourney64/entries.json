@@ -1,0 +1,322 @@
+[
+ {
+  "name": "STARSCREEN-LINES",
+  "bot": "starscreen+search:lines=true",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "HUMAN-INFER",
+  "bot": "human+search:infer=true",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "STARSCREEN-SONG",
+  "bot": "starscreen+search+cfg:song_keep=2",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "STARSCREEN-INFER",
+  "bot": "starscreen+search:infer=true",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "KRISTON-HANDINK",
+  "bot": "kriston+search+cfg:hand_ink=16,hand_mull=0.05",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "MATT-INKSEARCH",
+  "bot": "matt+search:ink_search=true",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "MOOO-QUEST",
+  "bot": "mooo+search:quest_cand=true",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "CODY-SONG",
+  "bot": "cody+search+cfg:song_keep=2",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "MATT-PUNISH",
+  "bot": "matt+search:leaf_expose=0.1",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "SEGHER-PUNISH",
+  "bot": "segher+search:leaf_expose=0.1",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "ZACH-LINES",
+  "bot": "zach+search:lines=true",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "SEGHER-INFER",
+  "bot": "segher+search:infer=true",
+  "deck": "emerald-ruby-sky"
+ },
+ {
+  "name": "SEGHER-TIE",
+  "bot": "segher+search:leaf_tie=0.05",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "KRISTON-INKSEARCH",
+  "bot": "kriston+search:ink_search=true",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "CODY-CARDS",
+  "bot": "cody+search:leaf_cards=0.1",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "MATT-LINES",
+  "bot": "matt+search:lines=true",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "MATT-FUND",
+  "bot": "matt+search:leaf_fund=0.05",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "STARSCREEN-HANDINK",
+  "bot": "starscreen+search+cfg:hand_ink=16,hand_mull=0.05",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "KRISTON-PLAN",
+  "bot": "kriston+search:plan=race/stabilize/develop",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "DEVEN-INKSEARCH",
+  "bot": "deven+search:ink_search=true",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "HUMAN-CARDS",
+  "bot": "human+search:leaf_cards=0.1",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "HUMAN-TIE",
+  "bot": "human+search:leaf_tie=0.05",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "DEVEN-FUND",
+  "bot": "deven+search:leaf_fund=0.05",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "MOOO-INFER",
+  "bot": "mooo+search:infer=true",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "DEVEN-HANDINK",
+  "bot": "deven+search+cfg:hand_ink=16,hand_mull=0.05",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "KRISTON-FUND",
+  "bot": "kriston+search:leaf_fund=0.05",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "KRISTON-PUNISH",
+  "bot": "kriston+search:leaf_expose=0.1",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "STARSCREEN-INKSEARCH",
+  "bot": "starscreen+search:ink_search=true",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "DEVEN-PUNISH",
+  "bot": "deven+search:leaf_expose=0.1",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "HUMAN-PUNISH",
+  "bot": "human+search:leaf_expose=0.1",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "SEGHER-CARDS",
+  "bot": "segher+search:leaf_cards=0.1",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "MOOO-INKSEARCH",
+  "bot": "mooo+search:ink_search=true",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "MATT-CARDS",
+  "bot": "matt+search:leaf_cards=0.1",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "MATT-SONG",
+  "bot": "matt+search+cfg:song_keep=2",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "ZACH-CARDS",
+  "bot": "zach+search:leaf_cards=0.1",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "ZACH-INKSEARCH",
+  "bot": "zach+search:ink_search=true",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "CODY-HANDINK",
+  "bot": "cody+search+cfg:hand_ink=16,hand_mull=0.05",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "ZACH-SONG",
+  "bot": "zach+search+cfg:song_keep=2",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "ZACH-QUEST",
+  "bot": "zach+search:quest_cand=true",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "SEGHER-SONG",
+  "bot": "segher+search+cfg:song_keep=2",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "HUMAN-QUEST",
+  "bot": "human+search:quest_cand=true",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "SEGHER-QUEST",
+  "bot": "segher+search:quest_cand=true",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "HUMAN-FUND",
+  "bot": "human+search:leaf_fund=0.05",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "KRISTON-SONG",
+  "bot": "kriston+search+cfg:song_keep=2",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "STARSCREEN-PLAN",
+  "bot": "starscreen+search:plan=race/stabilize/develop",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "ZACH-HANDINK",
+  "bot": "zach+search+cfg:hand_ink=16,hand_mull=0.05",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "CODY-LINES",
+  "bot": "cody+search:lines=true",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "DEVEN-QUEST",
+  "bot": "deven+search:quest_cand=true",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "MOOO-PUNISH",
+  "bot": "mooo+search:leaf_expose=0.1",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "CODY-INKSEARCH",
+  "bot": "cody+search:ink_search=true",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "MOOO-TIE",
+  "bot": "mooo+search:leaf_tie=0.05",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "SEGHER-FUND",
+  "bot": "segher+search:leaf_fund=0.05",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "HUMAN-PLAN",
+  "bot": "human+search:plan=race/stabilize/develop",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "MOOO-PLAN",
+  "bot": "mooo+search:plan=race/stabilize/develop",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "MATT-HANDINK",
+  "bot": "matt+search+cfg:hand_ink=16,hand_mull=0.05",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "CODY-PUNISH",
+  "bot": "cody+search:leaf_expose=0.1",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "ZACH-TIE",
+  "bot": "zach+search:leaf_tie=0.05",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "MOOO-FUND",
+  "bot": "mooo+search:leaf_fund=0.05",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "KRISTON-INFER",
+  "bot": "kriston+search:infer=true",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "STARSCREEN-PUNISH",
+  "bot": "starscreen+search:leaf_expose=0.1",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "DEVEN-PLAN",
+  "bot": "deven+search:plan=race/stabilize/develop",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "DEVEN-INFER",
+  "bot": "deven+search:infer=true",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "CODY-TIE",
+  "bot": "cody+search:leaf_tie=0.05",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "SEGHER-INKSEARCH",
+  "bot": "segher+search:ink_search=true",
+  "deck": "emerald-amethyst-red"
+ }
+]
