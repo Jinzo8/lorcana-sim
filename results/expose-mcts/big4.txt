@@ -1,0 +1,43 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true princess-aggro-worlds    value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true princess-aggro-worlds    value 0 policy true
+[1/30 23s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[2/30 40s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[3/30 77s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[4/30 112s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[5/30 132s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[6/30 136s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[7/30 175s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[8/30 182s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[9/30 220s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[10/30 242s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[11/30 320s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[12/30 328s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[13/30 374s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[14/30 391s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[15/30 441s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[16/30 441s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[17/30 470s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[18/30 489s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[19/30 528s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[20/30 529s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[21/30 531s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[22/30 532s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[23/30 566s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[24/30 623s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[25/30 669s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[26/30 706s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[27/30 726s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[28/30 754s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[29/30 846s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[30/30 948s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+
+30 matches in 948.2s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NOEXPOSE    princess-aggro-worlds       57 19-0-11   47-36
+2   EXPOSE      princess-aggro-worlds       33 11-0-19   36-47
+
+games won, row vs column:
+              NOEXPOSE     EXPOSE
+NOEXPOSE             -      47-36
+EXPOSE           36-47          -

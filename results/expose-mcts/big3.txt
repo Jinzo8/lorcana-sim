@@ -1,0 +1,43 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amethyst-steel-ccq       value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amethyst-steel-ccq       value 0 policy true
+[1/30 11s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[2/30 18s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[3/30 24s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[4/30 27s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[5/30 37s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[6/30 40s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[7/30 53s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[8/30 54s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[9/30 57s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[10/30 72s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[11/30 78s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[12/30 79s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[13/30 90s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[14/30 94s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[15/30 95s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[16/30 112s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[17/30 121s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[18/30 126s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[19/30 143s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[20/30 148s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[21/30 148s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[22/30 153s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[23/30 162s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[24/30 166s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[25/30 171s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[26/30 178s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[27/30 186s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[28/30 190s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[29/30 199s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[30/30 200s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+
+30 matches in 199.6s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   EXPOSE      amethyst-steel-ccq          48 16-0-14   39-39
+2   NOEXPOSE    amethyst-steel-ccq          42 14-0-16   39-39
+
+games won, row vs column:
+                EXPOSE   NOEXPOSE
+EXPOSE               -      39-39
+NOEXPOSE         39-39          -

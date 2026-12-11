@@ -1,0 +1,43 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true detectives-worlds        value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true detectives-worlds        value 0 policy true
+[1/30 18s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[2/30 31s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[3/30 37s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[4/30 43s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[5/30 50s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[6/30 53s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[7/30 71s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[8/30 73s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[9/30 82s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[10/30 83s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[11/30 89s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[12/30 99s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[13/30 105s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[14/30 106s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[15/30 119s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[16/30 124s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[17/30 134s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[18/30 136s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[19/30 142s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[20/30 152s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[21/30 153s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[22/30 163s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[23/30 164s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[24/30 167s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[25/30 181s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[26/30 184s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[27/30 188s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[28/30 198s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[29/30 203s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[30/30 207s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+
+30 matches in 207.5s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NOEXPOSE    detectives-worlds           51 17-0-13   44-36
+2   EXPOSE      detectives-worlds           39 13-0-17   36-44
+
+games won, row vs column:
+              NOEXPOSE     EXPOSE
+NOEXPOSE             -      44-36
+EXPOSE           36-44          -

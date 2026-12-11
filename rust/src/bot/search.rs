@@ -150,7 +150,7 @@ pub struct SearchConfig {
     /// one target that neither banishes alone as a two-move line
     #[serde(default = "focus_on")]
     pub focus: bool,
-    /// questing into a free kill (bot/expose.rs; on by default at 0.01 for the flat search and, since 2026-12-11, MCTS; `-noexpose` or `expose=0` turns it off): a quest's score loses this x the lore it stands to lose
+    /// questing into a free kill (bot/expose.rs; on by default at 0.01, `-noexpose` or `expose=0` turns it off): a quest's score loses this x the lore it stands to lose
     /// (the character's worth, less the lore gained) when an opposing character could banish it next turn and survive
     #[serde(default = "expose_on")]
     pub expose: f64,
