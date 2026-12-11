@@ -1,0 +1,59 @@
+NEW-KRISTON-M1 kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15,quest_cand=true emerald-steel-mexico     value 0 policy true
+NEW-MOOO-M2 mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amber-steel-worlds       value 0 policy true
+NEW-ZACH-M1 zach+search:algo=mcts,iters=300,cands=6,depth=3,quest_cand=true detectives-worlds        value 0 policy true
+NEW-MOOO-F2 mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 amethyst-steel-ccq       value 0 policy true
+NEW-MATT-F4 matt+search:sims=4,cands=2,depth=1,quest_cand=true,leaf_tie=0.01 princess-aggro-worlds    value 0 policy true
+NEW-MATT-M3 matt+search:algo=mcts,iters=30,cands=3,depth=1,quest_cand=true circle-of-life-worlds    value 0 policy true
+NEW-STARSCREEN-M2 starscreen+search:algo=mcts,iters=100,cands=6,depth=3,leaf_fund=0.15,quest_cand=true ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3 value 0 policy true
+NEW-ZACH-F1 zach+search:leaf=value,sims=96,cands=6,depth=3,quest_cand=true,leaf_tie=0.01 ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2 value 0 policy true
+OLD-ZACH@mickey-minnie-glasgow mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5,sims=96,prior=0.02,margin=0,roll_temp=0.5 ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2 value 0 policy true
+OLD-STARSCREEN@merida-ink-inc-5k mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,leaf_fund=0.05,roll=mooo-v5 ids:14-23*4,9-36*4,10-19*3,14-40*4,10-60*3,14-56*4,10-45*2,10-40*2,13-50*3,14-57*4,10-56*4,10-55*4,14-18*2,10-66*4,10-207*4,11-28*4,14-29*2,14-68*3 value 0 policy true
+OLD-MATT@circle-of-life-worlds matt-v5-noerl-nodeep-notes-turnplan circle-of-life-worlds    value 4 policy false
+OLD-MATT@princess-aggro-worlds matt-v5-noerl-nodeep-notes-turnplan princess-aggro-worlds    value 4 policy false
+OLD-MOOO@amethyst-steel-ccq mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5 amethyst-steel-ccq       value 0 policy true
+OLD-ZACH@detectives-worlds mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5,sims=96,prior=0.02,margin=0,roll_temp=0.5 detectives-worlds        value 0 policy true
+OLD-MOOO@amber-steel-worlds mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5 amber-steel-worlds       value 0 policy true
+OLD-KRISTON@emerald-steel-mexico kriston-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5 emerald-steel-mexico     value 0 policy true
+seeds: 1 NEW-KRISTON-M1, 2 NEW-MOOO-M2, 3 NEW-ZACH-M1, 4 NEW-MOOO-F2, 5 NEW-MATT-F4, 6 NEW-MATT-M3, 7 NEW-STARSCREEN-M2, 8 NEW-ZACH-F1, 9 OLD-ZACH@mickey-minnie-glasgow, 10 OLD-STARSCREEN@merida-ink-inc-5k, 11 OLD-MATT@circle-of-life-worlds, 12 OLD-MATT@princess-aggro-worlds, 13 OLD-MOOO@amethyst-steel-ccq, 14 OLD-ZACH@detectives-worlds, 15 OLD-MOOO@amber-steel-worlds, 16 OLD-KRISTON@emerald-steel-mexico
+[1s] W1 5v12: (5) NEW-MATT-F4 2-0 OLD-MATT@princess-aggro-worlds (12) -> NEW-MATT-F4   games: NEW-MATT-F4 (NEW-MATT-F4 first, 9 turns); NEW-MATT-F4 (OLD-MATT@princess-aggro-worlds first, 10 turns)
+[6s] W1 6v11: (6) NEW-MATT-M3 2-1 OLD-MATT@circle-of-life-worlds (11) -> NEW-MATT-M3   games: OLD-MATT@circle-of-life-worlds (OLD-MATT@circle-of-life-worlds first, 19 turns); NEW-MATT-M3 (NEW-MATT-M3 first, 19 turns); NEW-MATT-M3 (OLD-MATT@circle-of-life-worlds first, 14 turns)
+[28s] W1 8v9: (8) NEW-ZACH-F1 2-1 OLD-ZACH@mickey-minnie-glasgow (9) -> NEW-ZACH-F1   games: OLD-ZACH@mickey-minnie-glasgow (NEW-ZACH-F1 first, 16 turns); NEW-ZACH-F1 (NEW-ZACH-F1 first, 17 turns); NEW-ZACH-F1 (OLD-ZACH@mickey-minnie-glasgow first, 18 turns)
+[72s] W1 7v10: (7) NEW-STARSCREEN-M2 1-2 OLD-STARSCREEN@merida-ink-inc-5k (10) -> OLD-STARSCREEN@merida-ink-inc-5k   games: OLD-STARSCREEN@merida-ink-inc-5k (OLD-STARSCREEN@merida-ink-inc-5k first, 29 turns); NEW-STARSCREEN-M2 (NEW-STARSCREEN-M2 first, 23 turns); OLD-STARSCREEN@merida-ink-inc-5k (OLD-STARSCREEN@merida-ink-inc-5k first, 27 turns)
+[81s] W1 4v13: (4) NEW-MOOO-F2 2-0 OLD-MOOO@amethyst-steel-ccq (13) -> NEW-MOOO-F2   games: NEW-MOOO-F2 (OLD-MOOO@amethyst-steel-ccq first, 30 turns); NEW-MOOO-F2 (OLD-MOOO@amethyst-steel-ccq first, 18 turns)
+[121s] W1 2v15: (2) NEW-MOOO-M2 2-0 OLD-MOOO@amber-steel-worlds (15) -> NEW-MOOO-M2   games: NEW-MOOO-M2 (NEW-MOOO-M2 first, 11 turns); NEW-MOOO-M2 (OLD-MOOO@amber-steel-worlds first, 10 turns)
+[192s] W1 1v16: (1) NEW-KRISTON-M1 1-2 OLD-KRISTON@emerald-steel-mexico (16) -> OLD-KRISTON@emerald-steel-mexico   games: NEW-KRISTON-M1 (OLD-KRISTON@emerald-steel-mexico first, 14 turns); OLD-KRISTON@emerald-steel-mexico (OLD-KRISTON@emerald-steel-mexico first, 15 turns); OLD-KRISTON@emerald-steel-mexico (NEW-KRISTON-M1 first, 18 turns)
+[261s] W1 3v14: (3) NEW-ZACH-M1 2-1 OLD-ZACH@detectives-worlds (14) -> NEW-ZACH-M1   games: NEW-ZACH-M1 (NEW-ZACH-M1 first, 17 turns); OLD-ZACH@detectives-worlds (OLD-ZACH@detectives-worlds first, 21 turns); NEW-ZACH-M1 (NEW-ZACH-M1 first, 13 turns)
+[278s] W2 c: (2) NEW-MOOO-M2 2-0 OLD-STARSCREEN@merida-ink-inc-5k (10) -> NEW-MOOO-M2   games: NEW-MOOO-M2 (NEW-MOOO-M2 first, 11 turns); NEW-MOOO-M2 (OLD-STARSCREEN@merida-ink-inc-5k first, 12 turns)
+[283s] L1 d: (11) OLD-MATT@circle-of-life-worlds 0-2 OLD-ZACH@detectives-worlds (14) -> OLD-ZACH@detectives-worlds   games: OLD-ZACH@detectives-worlds (OLD-MATT@circle-of-life-worlds first, 18 turns); OLD-ZACH@detectives-worlds (OLD-MATT@circle-of-life-worlds first, 20 turns)
+[300s] W2 a: (8) NEW-ZACH-F1 0-2 OLD-KRISTON@emerald-steel-mexico (16) -> OLD-KRISTON@emerald-steel-mexico   games: OLD-KRISTON@emerald-steel-mexico (NEW-ZACH-F1 first, 16 turns); OLD-KRISTON@emerald-steel-mexico (NEW-ZACH-F1 first, 18 turns)
+[305s] L1 b: (12) OLD-MATT@princess-aggro-worlds 0-2 OLD-MOOO@amethyst-steel-ccq (13) -> OLD-MOOO@amethyst-steel-ccq   games: OLD-MOOO@amethyst-steel-ccq (OLD-MATT@princess-aggro-worlds first, 18 turns); OLD-MOOO@amethyst-steel-ccq (OLD-MATT@princess-aggro-worlds first, 18 turns)
+[326s] L1 a: (1) NEW-KRISTON-M1 2-0 OLD-ZACH@mickey-minnie-glasgow (9) -> NEW-KRISTON-M1   games: NEW-KRISTON-M1 (NEW-KRISTON-M1 first, 13 turns); NEW-KRISTON-M1 (OLD-ZACH@mickey-minnie-glasgow first, 16 turns)
+[331s] W2 b: (4) NEW-MOOO-F2 2-0 NEW-MATT-F4 (5) -> NEW-MOOO-F2   games: NEW-MOOO-F2 (NEW-MOOO-F2 first, 23 turns); NEW-MOOO-F2 (NEW-MATT-F4 first, 18 turns)
+[352s] L1 c: (7) NEW-STARSCREEN-M2 2-1 OLD-MOOO@amber-steel-worlds (15) -> NEW-STARSCREEN-M2   games: NEW-STARSCREEN-M2 (OLD-MOOO@amber-steel-worlds first, 18 turns); OLD-MOOO@amber-steel-worlds (OLD-MOOO@amber-steel-worlds first, 9 turns); NEW-STARSCREEN-M2 (NEW-STARSCREEN-M2 first, 13 turns)
+[361s] W2 d: (3) NEW-ZACH-M1 2-1 NEW-MATT-M3 (6) -> NEW-ZACH-M1   games: NEW-ZACH-M1 (NEW-MATT-M3 first, 26 turns); NEW-MATT-M3 (NEW-MATT-M3 first, 19 turns); NEW-ZACH-M1 (NEW-ZACH-M1 first, 19 turns)
+[387s] L2 c: (5) NEW-MATT-F4 2-0 NEW-STARSCREEN-M2 (7) -> NEW-MATT-F4   games: NEW-MATT-F4 (NEW-MATT-F4 first, 13 turns); NEW-MATT-F4 (NEW-STARSCREEN-M2 first, 20 turns)
+[397s] L2 d: (8) NEW-ZACH-F1 1-2 OLD-ZACH@detectives-worlds (14) -> OLD-ZACH@detectives-worlds   games: OLD-ZACH@detectives-worlds (OLD-ZACH@detectives-worlds first, 13 turns); NEW-ZACH-F1 (NEW-ZACH-F1 first, 21 turns); OLD-ZACH@detectives-worlds (OLD-ZACH@detectives-worlds first, 15 turns)
+[401s] L2 b: (10) OLD-STARSCREEN@merida-ink-inc-5k 1-2 OLD-MOOO@amethyst-steel-ccq (13) -> OLD-MOOO@amethyst-steel-ccq   games: OLD-STARSCREEN@merida-ink-inc-5k (OLD-MOOO@amethyst-steel-ccq first, 28 turns); OLD-MOOO@amethyst-steel-ccq (OLD-MOOO@amethyst-steel-ccq first, 15 turns); OLD-MOOO@amethyst-steel-ccq (OLD-STARSCREEN@merida-ink-inc-5k first, 24 turns)
+[436s] W semi 1: (4) NEW-MOOO-F2 2-1 OLD-KRISTON@emerald-steel-mexico (16) -> NEW-MOOO-F2   games: OLD-KRISTON@emerald-steel-mexico (OLD-KRISTON@emerald-steel-mexico first, 19 turns); NEW-MOOO-F2 (NEW-MOOO-F2 first, 21 turns); NEW-MOOO-F2 (OLD-KRISTON@emerald-steel-mexico first, 26 turns)
+[512s] L2 a: (1) NEW-KRISTON-M1 1-2 NEW-MATT-M3 (6) -> NEW-MATT-M3   games: NEW-MATT-M3 (NEW-KRISTON-M1 first, 18 turns); NEW-KRISTON-M1 (NEW-KRISTON-M1 first, 17 turns); NEW-MATT-M3 (NEW-MATT-M3 first, 21 turns)
+[560s] W semi 2: (2) NEW-MOOO-M2 2-0 NEW-ZACH-M1 (3) -> NEW-MOOO-M2   games: NEW-MOOO-M2 (NEW-ZACH-M1 first, 14 turns); NEW-MOOO-M2 (NEW-ZACH-M1 first, 14 turns)
+[573s] L3 a: (6) NEW-MATT-M3 2-0 OLD-MOOO@amethyst-steel-ccq (13) -> NEW-MATT-M3   games: NEW-MATT-M3 (OLD-MOOO@amethyst-steel-ccq first, 24 turns); NEW-MATT-M3 (OLD-MOOO@amethyst-steel-ccq first, 28 turns)
+[605s] L3 b: (5) NEW-MATT-F4 2-1 OLD-ZACH@detectives-worlds (14) -> NEW-MATT-F4   games: OLD-ZACH@detectives-worlds (OLD-ZACH@detectives-worlds first, 15 turns); NEW-MATT-F4 (NEW-MATT-F4 first, 13 turns); NEW-MATT-F4 (OLD-ZACH@detectives-worlds first, 16 turns)
+[653s] W final: (2) NEW-MOOO-M2 2-1 NEW-MOOO-F2 (4) -> NEW-MOOO-M2   games: NEW-MOOO-M2 (NEW-MOOO-M2 first, 15 turns); NEW-MOOO-F2 (NEW-MOOO-F2 first, 17 turns); NEW-MOOO-M2 (NEW-MOOO-M2 first, 19 turns)
+[722s] L4 a: (3) NEW-ZACH-M1 2-0 NEW-MATT-M3 (6) -> NEW-ZACH-M1   games: NEW-ZACH-M1 (NEW-MATT-M3 first, 28 turns); NEW-ZACH-M1 (NEW-MATT-M3 first, 14 turns)
+[901s] L4 b: (5) NEW-MATT-F4 1-2 OLD-KRISTON@emerald-steel-mexico (16) -> OLD-KRISTON@emerald-steel-mexico   games: OLD-KRISTON@emerald-steel-mexico (OLD-KRISTON@emerald-steel-mexico first, 15 turns); NEW-MATT-F4 (NEW-MATT-F4 first, 11 turns); OLD-KRISTON@emerald-steel-mexico (OLD-KRISTON@emerald-steel-mexico first, 13 turns)
+[1382s] L5: (3) NEW-ZACH-M1 2-1 OLD-KRISTON@emerald-steel-mexico (16) -> NEW-ZACH-M1   games: OLD-KRISTON@emerald-steel-mexico (OLD-KRISTON@emerald-steel-mexico first, 17 turns); NEW-ZACH-M1 (NEW-ZACH-M1 first, 13 turns); NEW-ZACH-M1 (OLD-KRISTON@emerald-steel-mexico first, 16 turns)
+[1460s] L final: (3) NEW-ZACH-M1 0-2 NEW-MOOO-F2 (4) -> NEW-MOOO-F2   games: NEW-MOOO-F2 (NEW-MOOO-F2 first, 25 turns); NEW-MOOO-F2 (NEW-ZACH-M1 first, 24 turns)
+[1646s] Grand final: (2) NEW-MOOO-M2 1-2 NEW-MOOO-F2 (4) -> NEW-MOOO-F2   games: NEW-MOOO-M2 (NEW-MOOO-F2 first, 16 turns); NEW-MOOO-F2 (NEW-MOOO-F2 first, 19 turns); NEW-MOOO-F2 (NEW-MOOO-M2 first, 24 turns)
+[1693s] Grand final reset: (2) NEW-MOOO-M2 1-2 NEW-MOOO-F2 (4) -> NEW-MOOO-F2   games: NEW-MOOO-F2 (NEW-MOOO-M2 first, 20 turns); NEW-MOOO-M2 (NEW-MOOO-M2 first, 13 turns); NEW-MOOO-F2 (NEW-MOOO-F2 first, 21 turns)
+
+31 matches in 1692.9s
+
+1     NEW-MOOO-F2
+2     NEW-MOOO-M2
+3     NEW-ZACH-M1
+4     OLD-KRISTON@emerald-steel-mexico
+5-6   NEW-MATT-M3, NEW-MATT-F4
+7-8   OLD-MOOO@amethyst-steel-ccq, OLD-ZACH@detectives-worlds
+9-12  NEW-KRISTON-M1, OLD-STARSCREEN@merida-ink-inc-5k, NEW-STARSCREEN-M2, NEW-ZACH-F1
+13-16 OLD-ZACH@mickey-minnie-glasgow, OLD-MATT@princess-aggro-worlds, OLD-MOOO@amber-steel-worlds, OLD-MATT@circle-of-life-worlds

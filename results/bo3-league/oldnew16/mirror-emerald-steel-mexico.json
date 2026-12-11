@@ -1,0 +1,13 @@
+[
+ {
+  "name": "NEW-KRISTON-M1",
+  "bot": "kriston+search:algo=mcts,iters=300,cands=6,depth=3,leaf_fund=0.15,quest_cand=true",
+  "deck": "emerald-steel-mexico",
+  "principles": 2.0
+ },
+ {
+  "name": "OLD-KRISTON@emerald-steel-mexico",
+  "bot": "kriston-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5",
+  "deck": "emerald-steel-mexico"
+ }
+]

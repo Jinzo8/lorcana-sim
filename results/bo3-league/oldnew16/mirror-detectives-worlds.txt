@@ -1,0 +1,23 @@
+NEW-ZACH-M1 zach+search:algo=mcts,iters=300,cands=6,depth=3,quest_cand=true detectives-worlds        value 0 policy true
+OLD-ZACH@detectives-worlds mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5,sims=96,prior=0.02,margin=0,roll_temp=0.5 detectives-worlds        value 0 policy true
+[1/10 115s] OLD-ZACH@detectives-worlds vs NEW-ZACH-M1: 0-2 (NEW-ZACH-M1)
+[2/10 146s] OLD-ZACH@detectives-worlds vs NEW-ZACH-M1: 0-2 (NEW-ZACH-M1)
+[3/10 153s] NEW-ZACH-M1 vs OLD-ZACH@detectives-worlds: 0-2 (OLD-ZACH@detectives-worlds)
+[4/10 254s] NEW-ZACH-M1 vs OLD-ZACH@detectives-worlds: 1-2 (OLD-ZACH@detectives-worlds)
+[5/10 318s] NEW-ZACH-M1 vs OLD-ZACH@detectives-worlds: 2-0 (NEW-ZACH-M1)
+[6/10 411s] OLD-ZACH@detectives-worlds vs NEW-ZACH-M1: 2-1 (OLD-ZACH@detectives-worlds)
+[7/10 466s] OLD-ZACH@detectives-worlds vs NEW-ZACH-M1: 0-2 (NEW-ZACH-M1)
+[8/10 470s] NEW-ZACH-M1 vs OLD-ZACH@detectives-worlds: 2-0 (NEW-ZACH-M1)
+[9/10 482s] NEW-ZACH-M1 vs OLD-ZACH@detectives-worlds: 2-1 (NEW-ZACH-M1)
+[10/10 489s] OLD-ZACH@detectives-worlds vs NEW-ZACH-M1: 0-2 (NEW-ZACH-M1)
+
+10 matches in 489.1s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NEW-ZACH-M1 detectives-worlds           21   7-0-3    16-7
+2   OLD-ZACH@detectives-worlds detectives-worlds            9   3-0-7    7-16
+
+games won, row vs column:
+            NEW-ZACH-M1 OLD-ZACH@detectives-worlds
+NEW-ZACH-M1          -       16-7
+OLD-ZACH@detectives-worlds       7-16          -

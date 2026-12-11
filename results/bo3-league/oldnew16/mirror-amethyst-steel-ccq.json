@@ -1,0 +1,12 @@
+[
+ {
+  "name": "NEW-MOOO-F2",
+  "bot": "mooo+search:sims=36,cands=6,depth=3,quest_cand=true,leaf_tie=0.01",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "OLD-MOOO@amethyst-steel-ccq",
+  "bot": "mooo-v5-noerl-nodeep-notes-nofocus-noexpose+search:leaf=value,roll=mooo-v5",
+  "deck": "amethyst-steel-ccq"
+ }
+]
