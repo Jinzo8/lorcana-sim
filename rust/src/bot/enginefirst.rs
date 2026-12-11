@@ -43,7 +43,10 @@ impl EngineFirst {
                 }
             }
         }
-        let r = note?.rules.iter().find(|r| r.kind == "engine_first" && notes::applies(g, p, &r.vs))?;
+        let own_turn = (g.turn + 1) / 2;
+        let r = note?.rules.iter().find(|r| {
+            r.kind == "engine_first" && notes::applies(g, p, &r.vs) && (r.to_turn == 0 || own_turn <= r.to_turn)
+        })?;
         let cands: Vec<usize> = (0..actions.len())
             .filter(|&i| match &actions[i] {
                 Action::GenAbility(u, _) => {
@@ -60,6 +63,10 @@ impl EngineFirst {
             return Some(first);
         }
         // "spare": keep the biggest castable card in hand castable
+        // early turns (to_turn set): wait for the turn's ink, so the check sees every card it makes castable
+        if r.to_turn > 0 && actions.iter().any(|a| matches!(a, Action::Ink(_))) {
+            return None;
+        }
         let ink = g.ink_available(p);
         let biggest = actions
             .iter()

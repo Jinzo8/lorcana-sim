@@ -58,6 +58,19 @@ The second plan sent the Corner back 0.46 times a game (0.08 before), cast it 0.
 times (0.53; nearly all spare copies), with 2.05 Corner draws a game (2.14): the same card flow as before, so the
 same results within the error.
 
+**When humans mill** (from-start games, turns that begin with the Photo in play): they use it on 65-87% of turns,
+most on own turns 4-5 (85-87%), and 45% of the time as the first move of the turn. The bot's rate is close from turn
+4 on (61-76%) but only 17% on its turn 3 (humans 70%), and it mills after its plays (first move 7%).
+Hayden: don't force the mill every turn, do it sometimes. Tested on top of his second plan, own turns 2-5 only
+(`engine_first` with `to_turn` 5):
+
+| mill on own turns 2-5 | vs the Phillip build | vs the second plan alone |
+|---|---|---|
+| when the biggest castable card stays castable ("spare") | -0.4 ± 3.9 | -1.5 ± 3.0 |
+| always | +1.1 ± 4.0 | +0.0 ± 3.4 |
+
+Early Photo uses went from about 1.5 to 1.8 / 2.6 a game; Corner draws stayed at 2.1.
+
 In the Photo-mill runs the Photo was used 6.2 (4.4) times a game instead of 3.8 and the Corner was hard-cast 0.16
 times instead of 0.69, but the Corner then drew only 1.2 (0.9) times a game instead of 2.1: milling into it didn't
 make up for the copies no longer cast. Photo on turn 1 stayed at ~55% of games (limited by having it in hand).

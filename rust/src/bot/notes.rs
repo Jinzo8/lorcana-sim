@@ -44,6 +44,9 @@ pub struct Rule {
     pub from_turn: i32,
     #[serde(default)]
     pub min_kill: usize,
+    /// engine_first: only on own turns up to this one (0 = every turn)
+    #[serde(default)]
+    pub to_turn: i32,
     #[serde(default)]
     pub choice: Option<String>,
     #[serde(default)]
