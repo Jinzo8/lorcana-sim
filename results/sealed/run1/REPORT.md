@@ -93,47 +93,47 @@ Deck style the bots kept (after playtesting): 3-ink 70 decks, 48% games, aggro 3
 
 ## Cards
 
-Cards in at least 3 decks; game win rate of the decks that ran them (shrunk toward 50%).
+Cards in at least 5 decks; game win rate of the decks that ran them (shrunk toward 50%).
 
 Best:
 
 | Card | Set | Ink | Rarity | Cost | Decks | Games | Game % |
 |---|---|---|---|---|---|---|---|
-| Dash Parr - Super Fast | 13 | ruby | Rare | 5 | 3 | 39 | 72% |
-| Negaduck - Public Enemy Number One | 11 | ruby | Rare | 5 | 4 | 46 | 67% |
 | Shere Khan - Menacing Predator | 9 | ruby | Rare | 3 | 5 | 63 | 67% |
-| Darkwing Duck - Darkwarrior | 11 | steel | Rare | 5 | 3 | 37 | 68% |
 | Dewey - Showy Nephew | 9 | sapphire | Uncommon | 3 | 6 | 81 | 65% |
 | Chief - Seasoned Tracker | 11 | steel | Uncommon | 3 | 5 | 60 | 65% |
-| World's Greatest Criminal Mind | 9 | amber | Uncommon | 3 | 3 | 37 | 65% |
-| The Weedwhacker | 13 | steel | Uncommon | 3 | 3 | 37 | 65% |
 | Rapunzel - Ethereal Protector | 11 | steel | Rare | 3 | 5 | 63 | 63% |
-| Maudie - Exasperated Nursemaid | 12 | steel | Uncommon | 3 | 3 | 39 | 64% |
-| Elinor - Renowned Diplomat | 12 | emerald | Super Rare | 4 | 3 | 39 | 64% |
 | Yax - Concert Goer | 14 | amber | Uncommon | 7 | 9 | 117 | 62% |
 | Kaa - Secretive Snake | 10 | emerald | Uncommon | 7 | 5 | 62 | 63% |
-| Elsa - Gloves Off | 9 | amethyst | Common | 4 | 4 | 49 | 63% |
-| Shanti - Village Girl | 10 | amber | Common | 3 | 4 | 49 | 63% |
+| Goliath - Guardian of Castle Wyvern | 10 | ruby | Uncommon | 4 | 5 | 64 | 62% |
+| Ernesto de la Cruz - Idol of Millions | 14 | ruby | Common | 3 | 10 | 125 | 62% |
+| Timothy Q. Mouse - Flight Instructor | 9 | amethyst | Common | 2 | 9 | 122 | 61% |
+| Aurora - Tranquil Princess | 9 | sapphire | Common | 2 | 8 | 107 | 61% |
+| Flynn Rider - Spectral Scoundrel | 10 | emerald | Uncommon | 1 | 5 | 64 | 61% |
+| Higgins - Undercover Officer | 10 | amber | Common | 1 | 6 | 76 | 61% |
+| Tyler Nguyen-Baker - 4*Town Fan | 13 | amber | Common | 1 | 6 | 70 | 60% |
+| Duke Weaselton - Surly Crook | 11 | steel | Rare | 3 | 5 | 65 | 60% |
+| Hercules - Beloved Hero | 9 | steel | Uncommon | 6 | 6 | 77 | 60% |
 
 Worst:
 
 | Card | Set | Ink | Rarity | Cost | Decks | Games | Game % |
 |---|---|---|---|---|---|---|---|
-| Raya - Determined Explorer | 14 | steel | Rare | 1 | 3 | 37 | 27% |
-| Lady Tremaine - Scornful Snob | 14 | ruby | Super Rare | 3 | 3 | 35 | 29% |
-| Eeyore - Overstuffed Donkey | 9 | steel | Common | 5 | 4 | 49 | 31% |
-| Winnie the Pooh - Hunny Archmage | 13 | amethyst | Common | 2 | 4 | 48 | 31% |
-| Priya Mangal - Immovable Fan | 14 | amber | Common | 2 | 3 | 38 | 32% |
-| Pizza Planet - Spaceport | 12 | emerald | Rare | 2 | 3 | 35 | 31% |
-| Agustin Madrigal - Exceptionally Kind | 12 | amber | Common | 4 | 4 | 45 | 33% |
-| Baloo - Carefree Bear | 10 | emerald | Rare | 5 | 4 | 47 | 34% |
-| Kit Cloudkicker - Unpredictable Courier | 14 | steel | Common | 1 | 4 | 49 | 35% |
-| Chip - Team Player | 12 | amber | Common | 6 | 4 | 48 | 35% |
-| Merlin - Completing His Research | 10 | amethyst | Uncommon | 2 | 4 | 50 | 36% |
 | Percy - Pupsicle | 11 | amber | Common | 3 | 7 | 92 | 37% |
 | Baloo - Delivery Pilot | 14 | steel | Uncommon | 2 | 7 | 84 | 37% |
 | Merlin - Bauble Expert | 14 | amethyst | Common | 3 | 6 | 76 | 37% |
-| Merryweather - Feisty Fairy | 12 | sapphire | Uncommon | 4 | 3 | 34 | 35% |
+| Flintheart Glomgold - Scheming Billionaire | 10 | emerald | Uncommon | 4 | 8 | 104 | 38% |
+| Marie - Caught in the Act | 14 | steel | Rare | 1 | 5 | 59 | 37% |
+| Molly Cunningham - Remembers to Share | 14 | emerald | Uncommon | 2 | 7 | 82 | 38% |
+| Kuzco - Picky Customer | 13 | ruby | Uncommon | 2 | 7 | 83 | 39% |
+| Jingle Joe - Sid's Toy | 12 | ruby | Common | 2 | 6 | 75 | 39% |
+| King Louie - Ice Cream Virtuoso | 14 | sapphire | Common | 3 | 5 | 62 | 39% |
+| Abu - Wise Sultan | 13 | amethyst | Uncommon | 1 | 6 | 72 | 39% |
+| Prince Naveen - Bundled Up | 11 | steel | Common | 5 | 6 | 77 | 39% |
+| Judy Hopps - Always Vigilant | 14 | amber | Rare | 4 | 6 | 74 | 39% |
+| Minnie Mouse - Busy Go-Getter | 14 | emerald | Common | 2 | 11 | 138 | 40% |
+| David Xanatos - Steel Clan Leader | 10 | steel | Uncommon | 3 | 6 | 76 | 39% |
+| Launchpad - Trusty Sidekick | 11 | steel | Common | 2 | 7 | 89 | 40% |
 
 By rarity (card-weighted game win rate): Legendary 52.6%, Super Rare 50.9%, Common 50.1%, Uncommon 49.7%, Rare 49.5%
 

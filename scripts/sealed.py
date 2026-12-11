@@ -57,8 +57,8 @@ FOIL_SLOT = [("Common", 0.50), ("Uncommon", 0.30), ("Rare", 0.12), ("Super Rare"
 
 
 def load_cards():
-    core = json.load(open(os.path.join(ROOT, "lorcana", "data", "core_cards.json")))["cards"]
-    rust = json.load(open(os.path.join(ROOT, "rust", "data", "cards.json")))
+    core = json.load(open(os.path.join(ROOT, "lorcana", "data", "core_cards.json"), encoding="utf-8"))["cards"]
+    rust = json.load(open(os.path.join(ROOT, "rust", "data", "cards.json"), encoding="utf-8"))
     by_id = {c["id"]: c for c in rust["cards"]}
     out = {}
     for c in core:
