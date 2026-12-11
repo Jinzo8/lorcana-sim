@@ -11,7 +11,8 @@
 //! loss drops an entry into the losers bracket, a second loss ends its run. Losers-bracket drop-ins are crossed
 //! (reverse order) so first-round rematches are avoided. The winners-bracket champion meets the losers-bracket
 //! champion in the grand final; if the losers-bracket side wins it, a second (reset) final decides the title.
-//! The higher original seed goes first in game 1 of every series.
+//! The higher original seed goes first in game 1 of every series, except that in the first round an entry with
+//! "r1_first": true in the entries file goes first in game 1 against an unmarked one.
 //!
 //! Entries: a JSON list of {"name", "bot" (roster name, any search switch), "deck" (a deck name, an "ids:" list, or
 //! a key of decks.json next to the entries file)}.
@@ -48,6 +49,8 @@ struct Entry {
     bot: String,
     deck_label: String,
     deck: Vec<u16>,
+    /// "r1_first": true in the entries file: goes first in game 1 of its first-round series (--double brackets)
+    r1_first: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -93,7 +96,8 @@ fn load_entries(path: &Path) -> Vec<Entry> {
             let spec = decks[&label]["ids"].as_str().map(String::from).unwrap_or_else(|| label.clone());
             let d = deck(&spec).unwrap_or_else(|| panic!("{name}: no deck {label}"));
             assert!(d.len() == 60, "{name}: deck {label} has {} cards", d.len());
-            Entry { name, bot, deck_label: label, deck: d }
+            let r1_first = e["r1_first"].as_bool().unwrap_or(false);
+            Entry { name, bot, deck_label: label, deck: d, r1_first }
         })
         .collect()
 }
@@ -188,9 +192,15 @@ fn standings(es: &[Entry], recs: &[Rec]) -> Vec<(usize, f64, usize, i32)> {
 /// A best-of series between seeds hi and lo (entry indexes); hi goes first in game 1, then the loser goes first.
 /// Returns (winner, wins of hi, wins of lo).
 fn series(es: &[Entry], log: &Log, stage: &str, hi: usize, lo: usize, base_seed: u64, best_of: u32) -> (usize, u32, u32) {
+    series_from(es, log, stage, hi, lo, base_seed, best_of, true)
+}
+
+/// As `series`, with who goes first in game 1 given (hi_first_g1).
+#[allow(clippy::too_many_arguments)]
+fn series_from(es: &[Entry], log: &Log, stage: &str, hi: usize, lo: usize, base_seed: u64, best_of: u32, hi_first_g1: bool) -> (usize, u32, u32) {
     let need = best_of / 2 + 1;
     let (mut whi, mut wlo, mut draws) = (0u32, 0u32, 0u32);
-    let mut hi_first = true;
+    let mut hi_first = hi_first_g1;
     let mut g = 0u64;
     while whi < need && wlo < need {
         let seed = base_seed + g;
@@ -237,8 +247,10 @@ fn run_round(
             let (hi, lo) = if x.0 < y.0 { (x, y) } else { (y, x) };
             let (es, log) = (es.clone(), log.clone());
             let base = seed * 1_000_000 + 500_000 + round * 10_000 + k as u64 * 100;
+            // first round: an entry marked r1_first goes first in game 1 (if only one side is marked)
+            let hi_first = !(stage == "wb1" && es[lo.1].r1_first && !es[hi.1].r1_first);
             std::thread::spawn(move || {
-                let (w, a, b) = series(&es, &log, &stage, hi.1, lo.1, base, best_of);
+                let (w, a, b) = series_from(&es, &log, &stage, hi.1, lo.1, base, best_of, hi_first);
                 eprintln!("  {stage}: ({}) {} {a}-{b} ({}) {}", hi.0, es[hi.1].name, lo.0, es[lo.1].name);
                 (hi, lo, w, a, b)
             })
