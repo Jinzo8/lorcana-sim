@@ -12,6 +12,8 @@
 //!   "mooo-notes", "zach-notes"             without the deck notes (bot/notes.rs), which every bot here applies by
 //!                                          default when its own deck matches one (bot_config alone keeps them off)
 //!   "zach-nofocus"                         the search without focus fire (bot/focus.rs), on by default
+//!   "zach-noreach"                         never ink the only playable card, even below an unreachable one (BotConfig
+//!                                          ink_reach, on by default)
 //!   "zach-noexpose"                        the search without the free-kill quest penalty (bot/expose.rs), on by
 //!                                          default (expose=0.01)
 //!   "mooo+cfg:principles=1,race=0.5"       any numeric or on/off BotConfig field set by name (BotConfig::set);
@@ -221,6 +223,10 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // "-nofocus": the search without focus fire (bot/focus.rs), which every search bot uses by default
     let no_focus = name.contains("-nofocus");
     let name = &name.replace("-nofocus", "");
+    // "-noreach": never ink the only card we could play, even with an unreachable card in hand (BotConfig
+    // ink_reach, on by default); its search's rollout bot too
+    let no_reach = name.contains("-noreach");
+    let name = &name.replace("-noreach", "");
     // "-noexpose": the search without the free-kill quest penalty (bot/expose.rs), on by default
     let no_expose = name.contains("-noexpose");
     let name = &name.replace("-noexpose", "");
@@ -306,6 +312,14 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     if no_expose {
         if let Some(c) = s.search.as_mut() {
             c.expose = 0.0;
+        }
+    }
+    if no_reach {
+        s.cfg.ink_reach = false;
+        if let Some(c) = s.search.as_mut() {
+            if !c.roll.contains("ink_reach") {
+                c.roll = if c.roll.contains("+cfg:") { format!("{},ink_reach=false", c.roll) } else { format!("{}+cfg:ink_reach=false", c.roll) };
+            }
         }
     }
     if no_deep {

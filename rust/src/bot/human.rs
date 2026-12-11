@@ -89,7 +89,8 @@ pub struct BotConfig {
     /// else. Rust only (bot names ending "-race" / "-lethal").
     pub lethal: bool,
     /// ink the only card we could play when the hand also holds a card we can't reach yet (an uninkable or
-    /// costlier card above our ink): without it a small hand can sit on 2-3 ink for the rest of the game
+    /// costlier card above our ink): without it a small hand can sit on 2-3 ink for the rest of the game.
+    /// On by default; bot names ending "-noreach" (or `+cfg:ink_reach=false`) turn it off
     pub ink_reach: bool,
     /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
     /// decks it knows (others keep the human mulligan); 0 = off
@@ -229,7 +230,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         race: 0.0,
         deep: super::deep::DeepCfg::default(),
         lethal: false,
-        ink_reach: false,
+        ink_reach: true,
         mull_model: 0.0,
         song_keep: 0.0,
         recur: 0.0,
