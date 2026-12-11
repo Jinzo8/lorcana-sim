@@ -47,6 +47,18 @@
     "added": "2026-12-11",
     "note": "rebrand candidates 2026-12-11; 8 blocks"
   },
+  "cody-hb": {
+    "bot": "cody+search:punish=1,info_first=0.01",
+    "commit": "f70f34b",
+    "added": "2026-12-11",
+    "note": "both checks (punish=1, info_first=0.01) on the roster bots, 2026-12-11"
+  },
+  "cody-hb0": {
+    "bot": "cody",
+    "commit": "f70f34b",
+    "added": "2026-12-11",
+    "note": "both checks (punish=1, info_first=0.01) on the roster bots, 2026-12-11"
+  },
   "cody-tie": {
     "bot": "mooo+search:quest_cand=true,leaf_tie=0.05",
     "commit": "0bc1238",
@@ -118,6 +130,18 @@
     "commit": "local merge",
     "added": "2026-12-10",
     "note": "rated in a local build of main + PR 180 + PR 183; opponents played with -nodeep"
+  },
+  "matt-hb": {
+    "bot": "matt+search:punish=1,info_first=0.01",
+    "commit": "f70f34b",
+    "added": "2026-12-11",
+    "note": "both checks (punish=1, info_first=0.01) on the roster bots, 2026-12-11"
+  },
+  "matt-hb0": {
+    "bot": "matt",
+    "commit": "f70f34b",
+    "added": "2026-12-11",
+    "note": "both checks (punish=1, info_first=0.01) on the roster bots, 2026-12-11"
   },
   "mimic": {
     "bot": "mimic",
@@ -304,5 +328,17 @@
     "commit": "0f0e7d7",
     "added": "2026-12-11",
     "note": "rebrand with mulligan tools 2026-12-11; 8 blocks"
+  },
+  "zach-hb": {
+    "bot": "zach+search:punish=1,info_first=0.01",
+    "commit": "f70f34b",
+    "added": "2026-12-11",
+    "note": "both checks (punish=1, info_first=0.01) on the roster bots, 2026-12-11"
+  },
+  "zach-hb0": {
+    "bot": "zach",
+    "commit": "f70f34b",
+    "added": "2026-12-11",
+    "note": "both checks (punish=1, info_first=0.01) on the roster bots, 2026-12-11"
   }
 }

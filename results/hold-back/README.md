@@ -53,6 +53,21 @@ decks, seats and seeds (labels `hb-base`, `hb-punish`, `hb-info`).
 its range: no measured harm, no proven gain at this size. The earlier `info_tie` cost about 3 points; `info_first`
 does not show that loss.
 
+### Both checks on the roster bots (after Hayden's go-ahead, same day)
+
+`zach`, `cody` and `matt` as they are today against the same bots with `+search:punish=1,info_first=0.01`, 200 paired
+games each against the gauntlet's mooo and mooo+search (labels `zach-hb0` / `zach-hb`, and so on).
+
+| Bot | With both checks | Without | Difference (95%) | Piloting aggro | control | midrange |
+|---|---|---|---|---|---|---|
+| ZACH | 53.5% | 53.0% | +0.5 ± 3.9 | +1.6 ± 5.5 | +5.6 ± 12.0 | -2.0 ± 5.8 |
+| CODY | 57.5% | 58.5% | -1.0 ± 4.5 | 0.0 ± 7.8 | +5.6 ± 6.7 | -4.0 ± 6.6 |
+| MATT | 54.5% | 56.0% | -1.5 ± 4.1 | +4.7 ± 4.5 | -8.3 ± 14.9 | -3.0 ± 5.1 |
+
+No bot moves outside its range. The midrange column is below zero for all three (and for `mooo+search:punish=1`
+above), the one pattern worth a larger run before either check becomes a bot default. The overlay uses both (Hayden's
+choice, 2026-12-11).
+
 ## Same root, not fixed here
 
 - The opponent in every rollout is still one line of play. `punish` tests one reply (a challenge on the character
