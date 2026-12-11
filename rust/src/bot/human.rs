@@ -130,6 +130,14 @@ pub struct BotConfig {
     /// recursion keep value in the ink choice (greedy.rs `recur_keep`: what a "return from your discard" card
     /// could bring back), as a multiple; 0 = off. Rust only, opt-in ("+cfg:recur=1").
     pub recur: f64,
+    /// sweeper-pair keep value in the ink and discard choices (greedy.rs `sweep_keep`: Malicious, Mean, and Scary
+    /// and To Wither a Flower in a deck that holds both, more with opposing characters the pair would banish), in
+    /// keep-value points; 0 = off. Rust only, opt-in ("+cfg:sweep_keep=3").
+    pub sweep_keep: f64,
+    /// discount-fuel keep value in the ink choice (greedy.rs `fuel_keep`: actions costing 3 or less while a
+    /// character that gets cheaper per action in the discard is still to come), in keep-value points; 0 = off.
+    /// Rust only, opt-in ("+cfg:fuel_keep=1").
+    pub fuel_keep: f64,
     /// mulligan: keep a cheap sweeper ("each opposing", cost <= 4) unless the opponent is shown as slow
     /// (mullmodel.rs `sweep_bonus`), +0.1 x W win chance; 0 = off. Rust only, opt-in ("+cfg:mull_sweep=1").
     pub mull_sweep: f64,
@@ -193,6 +201,8 @@ impl BotConfig {
             "hand_ink_pair" => self.hand_ink_pair = num()?,
             "hand_mull" => self.hand_mull = num()?,
             "recur" => self.recur = num()?,
+            "sweep_keep" => self.sweep_keep = num()?,
+            "fuel_keep" => self.fuel_keep = num()?,
             "mull_sweep" => self.mull_sweep = num()?,
             "mull_sweep_col" => self.mull_sweep_col = flag()?,
             "c_abil" => self.c_abil = num()?,
@@ -360,6 +370,8 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         hand_ink_pair: 1.0,
         hand_mull: 0.0,
         recur: 0.0,
+        sweep_keep: 0.0,
+        fuel_keep: 0.0,
         mull_sweep: 0.0,
         mull_sweep_col: false,
         c_abil: 0.0,
@@ -492,7 +504,17 @@ impl HumanPolicy {
     }
 
     /// GreedyPolicy.choose_ink's decision: Ok(the ink move), or Err(the other moves) when it would not ink now.
-    pub fn ink_step(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+    pub fn ink_step(&mut self, g: &Game, p: u8, inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
+        // the sweeper-pair keep value also counts in a deck note's own inking (notes.rs leviathan_keep)
+        super::greedy::set_sweep_keep_w(self.cfg.sweep_keep);
+        super::greedy::set_fuel_keep_w(self.cfg.fuel_keep);
+        let r = self.ink_step_inner(g, p, inks, actions);
+        super::greedy::set_sweep_keep_w(0.0);
+        super::greedy::set_fuel_keep_w(0.0);
+        r
+    }
+
+    fn ink_step_inner(&mut self, g: &Game, p: u8, mut inks: Vec<Action>, actions: &[Action]) -> Result<Action, Vec<Action>> {
         super::deep::set_engine_w(self.cfg.deep.engine);
         super::eval::set_deck_w(self.cfg.deck_out);
         let rest: Vec<Action> = actions.iter().filter(|a| !matches!(a, Action::Ink(_))).cloned().collect();
@@ -572,6 +594,7 @@ impl HumanPolicy {
         }
         super::greedy::set_song_keep_w(self.cfg.song_keep);
         super::greedy::set_recur_w(self.cfg.recur);
+        super::greedy::set_sweep_keep_w(self.cfg.sweep_keep);
         super::greedy::set_draw_keep_w(self.cfg.draw_keep);
         super::handink::set_cfg(self.cfg.hand_ink, self.cfg.hand_ink_base);
         super::handink::set_pair_w(self.cfg.hand_ink_pair);
@@ -579,6 +602,7 @@ impl HumanPolicy {
         super::greedy::set_draw_keep_w(0.0);
         super::greedy::set_song_keep_w(0.0);
         super::greedy::set_recur_w(0.0);
+        super::greedy::set_sweep_keep_w(0.0);
         super::handink::set_cfg(0.0, 1.0);
         Ok(inks[i].clone())
     }
@@ -940,7 +964,11 @@ impl Policy for HumanPolicy {
     fn choose(&mut self, g: &Game, p: u8, kind: &'static str, options: &[Choice], info: &AskInfo) -> Option<usize> {
         // GreedyPolicy.choose runs under the policy's own weights (_with_w)
         let w = self.gr.w;
-        super::irtags::with_w(w, || self.choose_inner(g, p, kind, options, info))
+        // the sweeper-pair keep value counts in the discard choices too (greedy.rs "discard_own" reads keep values)
+        super::greedy::set_sweep_keep_w(self.cfg.sweep_keep);
+        let j = super::irtags::with_w(w, || self.choose_inner(g, p, kind, options, info));
+        super::greedy::set_sweep_keep_w(0.0);
+        j
     }
 }
 

@@ -159,19 +159,19 @@ fn opp_set(g: &Game, p: u8) -> Vec<usize> {
 
 /// A cheap sweeper: costs 4 or less and its text hits "each opposing" character (Malicious, Mean, and Scary;
 /// To Wither a Flower). Read from the text, no card names.
-fn cheap_sweeper(id: &str) -> bool {
+pub(crate) fn cheap_sweeper(id: &str) -> bool {
     crate::cards::by_id(id).is_some_and(|d| d.cost <= 4 && d.text.to_ascii_lowercase().contains("each opposing"))
 }
 
 /// A sweeper that only hits damaged characters (To Wither a Flower: "each opposing damaged character").
-fn needs_damage(id: &str) -> bool {
+pub(crate) fn needs_damage(id: &str) -> bool {
     crate::cards::by_id(id).is_some_and(|d| d.text.to_ascii_lowercase().contains("damaged"))
 }
 
 /// A card that puts damage on opposing characters by itself (Malicious, Mean, and Scary; Don Karnage - Debonair
 /// Pirate; Three Arrows): its text deals damage or puts damage counters, and it is not itself a sweeper that needs
 /// damaged targets.
-fn deals_damage(id: &str) -> bool {
+pub(crate) fn deals_damage(id: &str) -> bool {
     crate::cards::by_id(id).is_some_and(|d| {
         let t = d.text.to_ascii_lowercase();
         (t.contains("damage counter") || (t.contains("deal ") && t.contains(" damage")))

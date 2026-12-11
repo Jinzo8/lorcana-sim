@@ -307,6 +307,70 @@ pub fn draw_play(g: &Game, u: Uid) -> f64 {
     }
 }
 
+// ---------------------------------------------------------------- sweeper pair keep (opt-in, Rust only)
+thread_local! {
+    static SWEEP_KEEP_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Weight of the sweeper-pair keep value in the ink and discard choices on this thread (BotConfig.sweep_keep;
+/// 0 = off).
+pub fn sweep_keep_w() -> f64 {
+    SWEEP_KEEP_W.with(|c| c.get())
+}
+
+pub fn set_sweep_keep_w(w: f64) {
+    SWEEP_KEEP_W.with(|c| c.set(w));
+}
+
+/// Sweeper-pair keep value of card u for player p, for a deck that holds the cheap sweeper pair
+/// (mullmodel::deck_has_combo: Malicious, Mean, and Scary puts 1 damage on each opposing character, To Wither a
+/// Flower deals 2 more to each damaged one; read from card text). Against Amber/Steel the bot inked Malicious in
+/// half of its games and threw To Wither a Flower to a "draw, then discard" effect three times out of four
+/// (results/er-vs-as-human), where spectated Emerald/Ruby players ink Malicious 7 times in 32 and cast it 2.5x as
+/// often as the bot on the same turns. The value: 1 for either half of the pair, plus 0.5 for each opposing
+/// character in play that the pair would banish (3 damage), up to 2 more. 0 for other cards and other decks.
+pub fn sweep_keep(g: &Game, p: u8, u: Uid) -> f64 {
+    use super::mullmodel::{cheap_sweeper, deals_damage, deck_has_combo, needs_damage};
+    let id = d(g, u).id;
+    if !cheap_sweeper(id) || !(needs_damage(id) || deals_damage(id)) || !deck_has_combo(g, p) {
+        return 0.0;
+    }
+    let kills = g.chars(1 - p).iter().filter(|&&x| ab::willpower(g, x) - g.c(x).damage <= 3).count();
+    1.0 + 0.5 * kills.min(4) as f64
+}
+
+// ---------------------------------------------------------------- discount fuel keep (opt-in, Rust only)
+thread_local! {
+    static FUEL_KEEP_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Weight of the discount-fuel keep value in the ink choice on this thread (BotConfig.fuel_keep; 0 = off).
+pub fn fuel_keep_w() -> f64 {
+    FUEL_KEEP_W.with(|c| c.get())
+}
+
+pub fn set_fuel_keep_w(w: f64) {
+    FUEL_KEEP_W.with(|c| c.set(w));
+}
+
+/// Discount-fuel keep value (0 or 1) of card u for player p in the ink choice: 1 for an action that costs 3 or less
+/// while p still has, in hand or deck, a character that costs 1 less "for each action card in your discard" (Olaf -
+/// Snowman of Action; read from card text). Each such action cast or sung is 1 ink off that character, so it is
+/// worth more played than inked. Spectated Emerald/Ruby players have 3.8 actions in the discard at the start of
+/// their turn 4 and 5.5 at turn 5; the bot has 2.4 and 4.0 against Amber/Steel (results/er-vs-as-human).
+pub fn fuel_keep(g: &Game, p: u8, u: Uid) -> f64 {
+    let dd = d(g, u);
+    if !dd.is(CardType::Action) || dd.cost > 3 {
+        return 0.0;
+    }
+    let pl = g.pl(p);
+    let payoff = pl.hand.iter().chain(&pl.deck).any(|&x| {
+        let xd = d(g, x);
+        xd.is_char() && xd.text.to_ascii_lowercase().contains("for each action card in your discard")
+    });
+    if payoff { 1.0 } else { 0.0 }
+}
+
 // ---------------------------------------------------------------- recursion keep (opt-in, Rust only)
 thread_local! {
     static RECUR_W: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
@@ -433,6 +497,14 @@ impl KeepValues<'_> {
         let dw = draw_keep_w();
         if dw != 0.0 {
             sk += dw * draw_keep(self.g, u);
+        }
+        let sw = sweep_keep_w();
+        if sw != 0.0 {
+            sk += sw * sweep_keep(self.g, self.p, u);
+        }
+        let fw = fuel_keep_w();
+        if fw != 0.0 {
+            sk += fw * fuel_keep(self.g, self.p, u);
         }
         let rw = recur_w();
         if rw != 0.0 {
