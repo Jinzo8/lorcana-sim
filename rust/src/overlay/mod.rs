@@ -315,11 +315,19 @@ pub fn advise(req: &Value) -> Result<Value, String> {
         let lib: Vec<&str> = g.pl(me).deck.iter().map(|&u| g.c(u).d.id).collect();
         // LookaheadPolicy(seed).rng, as Python passes it
         let mut rng = PyRandom::new(seed);
-        let info = my.and_then(|d| mull::explain_bottom(&models, &ids, &lib, g.first == me, d, opp_known, &mut rng));
+        // The old Python per-deck model (lorcana/mulligan_weights.json, 5 decks) only with "old_mull": true in the
+        // request (advise.py sends it when LORCANA_OLD_MULL=1): it
+        // is a linear fit whose keeps all score within a point of each other, and it sent back Angel - Siren Singer
+        // (a turn-1 play on the draw) to keep Don Karnage and Circle of Life (Hayden 2026-12-11). The bots' learned
+        // win model keeps Angel there.
+        let old = truthy(req.get("old_mull")) || std::env::var("LORCANA_OLD_MULL").is_ok_and(|v| v == "1");
+        let info = my
+            .filter(|_| old)
+            .and_then(|d| mull::explain_bottom(&models, &ids, &lib, g.first == me, d, opp_known, &mut rng));
         let Some(info) = info else {
-            // no learned per-deck model (most decks, including any list that isn't one of ours): the search bot's
-            // own mulligan, the hand-aware one the strong bots use (bot/handink.rs, on for every search bot since
-            // 2026-12-11), instead of the Python AI's "send back expensive and uninkable cards" rule
+            // the search bot's own mulligan: the learned win model for a proven list or a close variant
+            // (bot/mullmodel.rs), else the hand-aware human model (bot/handink.rs), never the Python AI's "send back
+            // expensive and uninkable cards" rule
             let back = roster_mulligan(&bot, seed, g, me, &hand)?;
             let used = crate::bot::mullmodel::model_deck(g, me, &hand, 45);
             return Ok(bot_mulligan(out, g, me, &hand, &back, refs, t0, used));

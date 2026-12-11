@@ -193,8 +193,10 @@ def test_duels_live_socket_card_ids():
     assert advise(st)["best"]["kind"] in ("ink", "play", "quest", "challenge", "end")
 
 
-def test_mulligan_badges_data():
-    """Each mulligan card carries the page's instance id and its put-back win change, for the on-card badges."""
+def test_mulligan_badges_data(monkeypatch):
+    """Each mulligan card carries the page's instance id and its put-back win change, for the on-card badges
+    (the old per-deck model's numbers: only with LORCANA_OLD_MULL=1; the bots' mulligan sends no change)."""
+    monkeypatch.setenv("LORCANA_OLD_MULL", "1")
     from .demo import sample_mulligan_snapshot
     from .duels import to_state
     snap = sample_mulligan_snapshot(3, "porfiry")

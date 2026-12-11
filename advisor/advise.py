@@ -171,7 +171,8 @@ def advise(state, ai=None, plan_steps=12, seed=1, use_rust=True, rust_full=True,
     if use_rust and rust_full and not keep_game:
         from lorcana import rust
         ans = rust.advise({"full": True, "state": state, "bot": os.environ.get("LORCANA_ADVISE_BOT", ADVISE_BOT),
-                           "seed": seed, "plan_steps": plan_steps, "root": ROOT})
+                           "seed": seed, "plan_steps": plan_steps, "root": ROOT,
+                           "old_mull": os.environ.get("LORCANA_OLD_MULL") == "1"})
         if ans and ans.get("best"):
             return ans
     t0 = time.time()
