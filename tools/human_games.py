@@ -56,6 +56,14 @@ def short_hash(s):
     return hashlib.sha1(s.encode("utf-8")).hexdigest()[:8] if s else None
 
 
+def sim_unknown(states):
+    """Card ids the overlay sent definitions for (it didn't know them) that the sim doesn't know either."""
+    from advisor.state import STANDINS
+    from lorcana.cards import CARDS
+    ids = {c for s in states for c in (s.get("cards") or {})}
+    return sorted(c for c in ids if canon(c) not in CARDS or STANDINS.get(canon(c)) in ("unknown", "vanilla"))
+
+
 def canon(cid):
     """One id per card: reprints and alternate printings map to the printing the sim implements."""
     from advisor.state import canonical
@@ -716,7 +724,7 @@ def build_live_game(gid, g, sim=True):
     if first is None:
         t1 = next((s for s in states if s.get("turn") == 1 and s.get("active") in (0, 1)), None)
         first = t1["active"] if t1 else None
-    unknown = sorted({c for s in states for c in (s.get("cards") or {})})
+    unknown = sim_unknown(states)
     complete = bool(first_turn is not None and first_turn <= 2 and winner is not None)
     for d in decisions:
         if winner is not None and d["seat"] in (0, 1):
@@ -855,7 +863,7 @@ def build_replay_game(path, sim=True, capture=False):
         "first": (rep["baseSnapshot"].get("firstPlayer") or 1) - 1 if rep.get("baseSnapshot") else None,
         "winner": winner, "end_reason": (rep.get("victoryReason") or "").lower() or None,
         "turns": [1, rep.get("turnCount")], "snapshots": len(states),
-        "unknown_cards": sorted({c for s in states for c in (s.get("cards") or {})}),
+        "unknown_cards": sim_unknown(states),
         "quality": {"complete": winner is not None, "from_start": True, "has_result": winner is not None,
                     "result_conflict": False, "exact_moves": True, "decisions": len(decisions),
                     "sim": dict(Counter(d["sim_check"] for d in decisions))},

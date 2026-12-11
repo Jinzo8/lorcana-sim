@@ -124,3 +124,86 @@ value (cards drawn, lore) beats keeping the character back. This is the same kin
 - `turns.jsonl`: one line per spectated turn: `human` moves, `bot` plan (mooo+search), `hand` given, `complete`.
 - `tools/spectate_vs_bot.py`: rebuilds this from `data/human/` (run `tools/human_games.py` on the logs first).
 - `rust/src/bin/advise.rs`: answers now include `ids` (card id per uid), so a plan can be read without rebuilding the game.
+
+## Second batch (later on 10 Dec) and the ink-search test
+
+**12 more spectated games** (30 in total). There were 115 more turns, 99 of them complete. The new decks include
+Emerald/Steel (4 seats, 2-2) and more Amber/Sapphire (3-1). No Merlin's Shop appeared in this batch, so gap 2 got no new data.
+`turns.jsonl` now holds all 281 turns.
+
+| All 252 complete turns | human | bot |
+| --- | --- | --- |
+| quests | 211 | 259 |
+| challenges | 175 | 145 |
+| activated abilities | 41 | 25 |
+| turns with 2+ challenges on one target | 16 | 4 of those 16 (plus 3 elsewhere) |
+
+- **Focus fire is the clearest gap.** The new batch added 10 human turns of it, and the bot's line matched 3.
+  Examples: 01a261bb turn 4 (two attackers kill a 4-25 the bot left alone and quested past), 01a261cc turn 8 (Tod twice
+  into a Detective), 01a261c7 turn 15.
+- **Inking (whole day):** with 5+ ink and 3 or fewer cards, humans inked in 48 of 129 turns. At 7 to 10 ink they still
+  inked in 42 of 100.
+- **Ink search, measured:** PR 173's `ink_search` was ported onto main in a scratch build and run as
+  `mooo+search:ink_search=true` against `mooo+search` (same build, 12 ladder blocks against cody, matt and mooo, 120
+  paired games). The result was 66.7% vs 68.3%, **-1.7 ± 4.1 points**. It changed play in 45 games but flipped only 4
+  results. Inking more does not decide bot-vs-bot games. The port was not committed.
+
+## Evening batch (128 games, focus fire on)
+
+**128 more spectated games** from the evening of 10 Dec (Core S14 BO1). Most were joined mid-game: 10 run from turn 1 or 2
+to a result, and 27 show how they ended. That leaves 1,090 complete turns to compare. The bot is `mooo+search` built from
+PR 198, so focus fire is on. Seats seen (where the importer could name the deck): Circle of Life 22, Amber/Steel 21,
+Emerald/Ruby 18, Detectives 18, Porfiry 33, Princess 7. The importer could not name 134 seats. Too few known results to rate decks.
+
+| 1,090 complete turns | human | bot | earlier 252 turns (human / bot) |
+| --- | --- | --- | --- |
+| quests | 1,040 | 1,226 | 211 / 259 |
+| challenges | 510 | 465 | 175 / 145 |
+| activated abilities | 330 | 227 | 41 / 25 |
+| turns with 2+ challenges on one target | 52 | 39 (28 of them the same turns) | 17 / 7 |
+
+- **Focus fire mostly closed.** The bot now gangs up in 39 turns against the humans' 52, and in 28 of the humans' 52.
+  That was 7 against 17 before PR 198. Challenges went from 83% to 91% of the human count.
+- **Questing into a free kill is the next gap.** In 184 cases the bot quested with a character the human left ready.
+  63% of those characters could have been killed for free on the opponent's next turn: an opposing character hits for
+  their remaining willpower and survives. That compares with 47% for characters both sides quested with. Humans keep the
+  exposed ones home, and the bot sends them anyway. `tools/spectate_holdback.py` repeats the count. It uses printed
+  stats and ignores Evasive, Bodyguard and Resist.
+- **Activated abilities still trail (330 vs 227).** Retro Evolution Device accounts for most of the gap (53 vs 17).
+  Humans fire it to replay Olaf for a second "lose 2 lore", while the bot pays for both Olafs, so this may not cost
+  much. Angel - Experiment 624's discard-for-2-damage was used 12 vs 1, and Junior Woodchuck Guidebook 16 vs 8.
+- **Cards the bot held that humans played:** Nick Wilde - Toy Drive Officer 23 of 56, Malicious, Mean, and Scary
+  19 of 68, Judy Hopps - Day Camp Instructor 15 of 50, Merlin's Shop 13 of 29 (gap 2 again). Most of these come from
+  the known caveat: the bot's hand is only the cards the human used, so it stops inking early and runs out of ink.
+- **Fixed in the same PR: 15 alternate printings the sim played as blank stand-ins.** These are set 14 enchanted or
+  alt-art ids (Max Goof - Karaoke Star 14-229 in 15 games, Tinker Bell - Curious Fairy 14-209 in 10, Flash 14-222 in 8,
+  ...). The catalogue dump lacks them, so the sim gave them 3-cost 2/3/1 stats. `tools/build_card_db.py` now has an
+  `EXTRA_ALT` table that maps each to its Core card. Re-importing this batch, moves the sim agrees with went from 3,986
+  to 4,124 of 5,014, and illegal moves from 184 to 109. Four ids are still unknown (14-216, 14-225, 14-226, 1-C1-2).
+  The report's "cards the sim doesn't implement" now lists only cards the sim really lacks.
+- `turns-evening.jsonl` holds the 1,218 turns, in the same format as `turns.jsonl`.
+
+## Night batch (50 games, focus fire and the free-kill penalty on)
+
+**50 more spectated games**, recorded late on 10 Dec. 6 run from the start to a result, which leaves 422 complete
+turns. The bot is `mooo+search` from main after #198 and #211: focus fire and `expose=0.01` are on, and this PR's
+alt-printing fix is in. Seats the importer could name: Circle of Life 14, Porfiry 18, Detectives 9, Princess 5,
+Emerald/Ruby 4, Amber/Steel 2.
+
+| 422 complete turns | human | bot |
+| --- | --- | --- |
+| quests | 371 | 446 |
+| challenges | 208 | 207 |
+| activated abilities | 79 | 52 |
+| turns with 2+ challenges on one target | 20 | 19 (11 of them the same turns) |
+
+- **Challenges are level.** Focus fire holds up: 19 gang turns against the humans' 20.
+- **The bot still quests more (446 vs 371).** Humans kept home 68 characters that the bot quested with, about the
+  same rate per turn as the evening batch (0.16 vs 0.17). 66% of those were exposed to a free kill, against 55% for
+  characters both quested with. At `expose=0.01` the penalty is too light to change this. It is the weight that cost
+  nothing on the ladder, and heavier weights lost a little against the bots.
+- **Abilities still trail (79 vs 52).** The usual cards again: Retro Evolution Device 10 vs 3, Pluto - Friendly
+  Pooch 10 vs 5, Junior Woodchuck Guidebook 5 vs 1, Demona 8 vs 5.
+- Two more alternate printings now map to their Core cards: Stitch - Carefree Surfer 1-206 and Stitch - Rock Star
+  9-DIS-3. Two set-14 ids (14-207, 14-221) still have no name in the logs.
+- `turns-night.jsonl` holds the 473 turns.
