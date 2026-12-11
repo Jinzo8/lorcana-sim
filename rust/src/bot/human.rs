@@ -198,6 +198,10 @@ pub fn bot_config(name: &str) -> Option<BotConfig> {
     // the learned mulligan (bot/mullmodel.rs; Hayden's default since 2026-12-10, results/mulligan-model): +4.2 +- 1.2
     // points for MOOO over the human keep rates, 2,160 paired games. "+cfg:mull_model=0" turns it off.
     c.mull_model = 1.0;
+    // recursion keep value (greedy.rs `recur_keep`; Hayden's default since 2026-12-11, results/control-human):
+    // Max Goof - Rebellious Teen inked 78% -> 41%, played 12% -> 31%; paired search games flat (28 -> 29 of 128).
+    // "+cfg:recur=0" turns it off.
+    c.recur = 3.0;
     Some(c)
 }
 
