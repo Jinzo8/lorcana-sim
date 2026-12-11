@@ -4,7 +4,8 @@
 //!                 [--threads N] [--playoff 8] [--best-of 7] [--legs 2]
 //!
 //! --legs 1: a single round robin (each pair once, the side going first alternating by entry index parity), a strict
-//! subset of the double round robin's games.
+//! subset of the double round robin's games. --legs 0: no regular season; the bracket is seeded by entry order (a
+//! straight knockout tournament, e.g. --legs 0 --playoff 16 --best-of 3).
 //!
 //! Entries: a JSON list of {"name", "bot" (roster name, any search switch), "deck" (a deck name, an "ids:" list, or
 //! a key of decks.json next to the entries file)}.
@@ -232,7 +233,7 @@ fn main() {
     // first (so going first is balanced); those games are the same as in the double round robin. Games of the
     // other leg already on file are ignored.
     let legs: u64 = arg(&args, "--legs").map_or(2, |x| x.parse().unwrap());
-    assert!(legs == 1 || legs == 2, "--legs must be 1 or 2");
+    assert!(legs <= 2, "--legs must be 0, 1 or 2");
     let one_leg = |i: usize, j: usize| ((i + j) % 2) as u64;
     let mut have = load_log(&gpath, &es);
     if legs == 1 {
@@ -248,7 +249,7 @@ fn main() {
     for i in 0..es.len() {
         for j in i + 1..es.len() {
             for leg in 0..2u64 {
-                if legs == 1 && leg != one_leg(i, j) {
+                if legs == 0 || (legs == 1 && leg != one_leg(i, j)) {
                     continue;
                 }
                 if log.find("regular", i, j, leg).is_none() {
@@ -352,6 +353,7 @@ fn main() {
     let mut md = String::new();
     md += &format!("# League season {seed}\n\nEntries `{}`, seed {seed}, {} games, {:.0} s.\n\n", entries_path.display(), recs.len(), t0.elapsed().as_secs_f64());
     md += &format!("**Champion: {} ({}, {})**\n\n", es[champion].name, es[champion].bot, es[champion].deck_label);
+    if legs > 0 {
     md += "## Regular season\n\n| # | entry | bot | deck | W-L-D | points | lore diff |\n|---|---|---|---|---|---|---|\n";
     for (k, &(i, p, g, l)) in table.iter().enumerate() {
         let w = recs.iter().filter(|r| r.stage == "regular" && ((r.a == i && r.w == 1.0) || (r.b == i && r.w == 0.0))).count();
@@ -369,12 +371,19 @@ fn main() {
             l
         );
     }
+    } else {
+        md += "## Seeds\n\n| seed | entry | bot | deck |\n|---|---|---|---|\n";
+        for (k, &(i, ..)) in table.iter().enumerate() {
+            md += &format!("| {} | **{}** | `{}` | {} |\n", k + 1, es[i].name, es[i].bot, es[i].deck_label);
+        }
+    }
     md += &format!("\n## Playoffs (best of {best_of})\n\n");
     for res in &rounds {
         let stage = match res.len() {
             1 => "Final",
             2 => "Semifinals",
             4 => "Quarterfinals",
+            8 => "Round of 16",
             _ => "Round",
         };
         md += &format!("**{stage}**\n\n");
@@ -387,7 +396,12 @@ fn main() {
     // deck and going-first summary
     let reg: Vec<&Rec> = recs.iter().filter(|r| r.stage == "regular").collect();
     let first_wins = reg.iter().filter(|r| (r.a_first && r.w == 1.0) || (!r.a_first && r.w == 0.0)).count();
-    md += &format!("Going first won {first_wins} of {} regular-season games.\n", reg.len());
+    if !reg.is_empty() {
+        md += &format!("Going first won {first_wins} of {} regular-season games.\n", reg.len());
+    } else {
+        let fw = recs.iter().filter(|r| (r.a_first && r.w == 1.0) || (!r.a_first && r.w == 0.0)).count();
+        md += &format!("Going first won {fw} of {} games.\n", recs.len());
+    }
     std::fs::write(out.join("standings.md"), &md).unwrap();
     println!("{md}");
 }

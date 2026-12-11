@@ -1,0 +1,82 @@
+[
+ {
+  "name": "MOOO-SEARCH",
+  "bot": "mooo+search",
+  "deck": "detectives-worlds"
+ },
+ {
+  "name": "CODY",
+  "bot": "cody",
+  "deck": "emerald-ruby-portugal"
+ },
+ {
+  "name": "ZACH",
+  "bot": "zach",
+  "deck": "emerald-ruby-portugal"
+ },
+ {
+  "name": "MATT",
+  "bot": "matt",
+  "deck": "princess-aggro-worlds"
+ },
+ {
+  "name": "MOOO-TIE",
+  "bot": "mooo+search:quest_cand=true,leaf_tie=0.05",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "MOOO-NOEXPOSE",
+  "bot": "mooo+search:expose=0",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "HUMAN",
+  "bot": "human+search",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "MOOO-FOCUS",
+  "bot": "mooo+search:focus=true",
+  "deck": "amethyst-steel-ccq"
+ },
+ {
+  "name": "MOOO-NODEEP",
+  "bot": "mooo+search-nodeep+cfg:mull_model=1",
+  "deck": "amber-amethyst-glasgow"
+ },
+ {
+  "name": "MOOO-EXPOSE5",
+  "bot": "mooo+search:expose=0.05",
+  "deck": "amethyst-ruby-glasgow"
+ },
+ {
+  "name": "MOOO-TURNPLAN",
+  "bot": "mooo+turnplan+search",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "MOOO-NOCTL",
+  "bot": "mooo+search:leaf=value_noctl-nodeep",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "DEVEN",
+  "bot": "deven",
+  "deck": "emerald-steel-mexico"
+ },
+ {
+  "name": "SEGHER-CIRCLE",
+  "bot": "segher",
+  "deck": "circle-of-life-worlds"
+ },
+ {
+  "name": "SEGHER-EA",
+  "bot": "segher",
+  "deck": "emerald-amethyst-red"
+ },
+ {
+  "name": "SEGHER-ER",
+  "bot": "segher",
+  "deck": "emerald-ruby-portugal"
+ }
+]
