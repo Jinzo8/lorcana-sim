@@ -356,3 +356,38 @@ def test_sung_song_keeps_its_singers():
     assert a["kind"] == "play" and a["singers"] == ["a", "b"]
     assert a["singer_names"] == ["Tod - Clever Fox", "Chernabog - Unnatural Force"]
     assert "singers" not in hg.action_from_duels({"type": "PLAY_CARD", "player": 1, "cardId": "9-26"})
+
+
+def test_move_log_is_kept_with_the_game(tmp_path):
+    """The overlay's "moves" records (duels.ink's own log): kept once each, summarised, and the cards a player
+    inked or played before we joined count as seen."""
+    path, _ = _quest_log(tmp_path)
+    e = lambda i, turn, player, typ, msg, cards=(): {
+        "id": f"e{i}", "timestamp": 1000 + i, "turnNumber": turn, "player": player, "type": typ, "message": msg,
+        "cardRefs": [{"id": c, "name": c} for c in cards]}
+    entries = [e(0, 1, 2, "MULLIGAN", "Opponent mulliganed 3 cards"),
+               e(1, 1, 1, "MULLIGAN", "You mulliganed 0 cards"),
+               e(2, 1, 1, "TURN_START", "Your turn begins"),
+               e(3, 1, 1, "CARD_INKED", "You added {card:0} to ink", ["10-5"]),
+               e(4, 1, 1, "CARD_PLAYED", "You played {card:0} (cost 1)", [JUDY]),
+               e(5, 1, 1, "TURN_END", "You ended your turn"),
+               e(6, 1, 2, "CARD_DRAWN", "Opponent drew a card"),
+               e(7, 1, 2, "CARD_INKED", "Opponent added {card:0} to ink", ["10-12"])]
+    with open(path, "a") as f:
+        f.write(json.dumps({"t": 5, "type": "moves", "entries": entries[:5]}) + "\n")
+        f.write(json.dumps({"t": 6, "type": "moves", "entries": entries[3:]}) + "\n")   # entries 3 and 4 again
+    rec, _ = _build(path)
+    m = rec["move_log"]
+    assert m["entries"] == 8 and m["turns"] == [1, 1] and m["first"] == 0
+    assert m["mulligans"] == {"1": 3, "0": 0}
+    assert [x[2] for x in m["moves"]] == ["MULLIGAN", "MULLIGAN", "CARD_INKED", "CARD_PLAYED", "TURN_END", "CARD_INKED"]
+    assert m["moves"][2] == [1, 0, "CARD_INKED", ["10-5"]]
+    seen0, seen1 = rec["players"][0]["deck_seen"], rec["players"][1]["deck_seen"]
+    assert "10-5" in seen0 and seen0.count(JUDY) == 1      # Judy is on the board in the snapshots: not counted twice
+    assert "10-12" in seen1
+
+
+def test_no_move_log_in_older_logs(tmp_path):
+    path, _ = _quest_log(tmp_path)
+    rec, _ = _build(path)
+    assert rec["move_log"] is None

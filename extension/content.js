@@ -19,6 +19,8 @@
   // remembered for this game: cards the opponent was seen inking (they turn face down a turn later),
   // and how many cards the opponent put back in their mulligan (read from the game's log entries)
   let oppInk = new Map(), oppMull = null, logSeen = new Set();
+  // duels.ink's move log (game log entries), saved with the game: ids already sent, entries waiting to be sent
+  let moveSeen = new Set(), movePending = [];
 
   const api = (path, body) => new Promise((res) => {
     try {
@@ -41,13 +43,41 @@
 
   function onFrame(f) {
     frames.push(f);
-    try { for (const m of A.decodeFrame(f)) scanLogs(m, 0); } catch (e) { /* not a log-carrying frame */ }
+    try { for (const m of A.decodeFrame(f)) { scanLogs(m, 0); collectMoves(m, 0); } } catch (e) { /* not a log-carrying frame */ }
     if (frames.length > MAX_FRAMES) frames.splice(0, frames.length - MAX_FRAMES);
     if (f.dir !== "in" && f.dir !== "http") { render(); return; }
     let s = null;
     try { s = tracker.ingest(f, { me: settings.me === "auto" ? null : Number(settings.me) }); } catch (e) { console.debug("[lorcana-advisor]", e); }
     if (s) onState(s, tracker.source);
     else renderSoon();
+    flushMoves();
+  }
+
+  // The move log: every game log entry duels.ink sends ({id, type, turnNumber, player, message, cardRefs, data}),
+  // each one once, as "moves" records in the game's log file. A spectator gets the whole log from turn 1 with
+  // every update, so a game joined late still has its earlier inks, plays, mulligans and effect choices.
+  const MOVE_SKIP = new Set(["TIMER_STARTED", "TIMER_INCREMENT", "TIMER_PAUSED", "TIMER_RESUMED"]);
+  function collectMoves(v, depth) {
+    if (!v || typeof v !== "object" || depth > 6) return;
+    if (Array.isArray(v)) { for (const x of v) collectMoves(x, depth + 1); return; }
+    if (typeof v.id === "string" && typeof v.type === "string" && typeof v.message === "string" && "turnNumber" in v) {
+      if (!moveSeen.has(v.id) && !MOVE_SKIP.has(v.type)) {
+        moveSeen.add(v.id);
+        const e = { id: v.id, timestamp: v.timestamp, turnNumber: v.turnNumber, player: v.player, type: v.type, message: v.message };
+        if (Array.isArray(v.cardRefs) && v.cardRefs.length) e.cardRefs = v.cardRefs;
+        if (v.instanceId != null) e.instanceId = v.instanceId;
+        if (v.data && typeof v.data === "object") e.data = v.data;
+        movePending.push(e);
+      }
+      return;
+    }
+    for (const k in v) if (v[k] && typeof v[k] === "object") collectMoves(v[k], depth + 1);
+  }
+  function flushMoves() {
+    if (!movePending.length || !gameId || decoySeen) return;
+    const entries = movePending;
+    movePending = [];
+    for (let i = 0; i < entries.length; i += 200) api("/log", { game_id: gameId, type: "moves", entries: entries.slice(i, i + 200) });
   }
 
   function newGameId() {
@@ -69,13 +99,13 @@
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: wire(prev) });
       gameId = sid;
       advice = null;
-      oppInk = new Map(); oppMull = null; logSeen = new Set();
+      oppInk = new Map(); oppMull = null; logSeen = new Set(); moveSeen = new Set(movePending.map((e) => e.id));
       api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: spectating() });
       if (onSpectatePage) logSpectatedPlayers(gameId);
     } else if (!sid && (!gameId || (prev && (lore(s) < lore(prev) || (s.turn && prev.turn && s.turn < prev.turn))))) {
       if (gameId && prev) api("/log", { game_id: gameId, type: "end", last_state: prev });
       gameId = newGameId();
-      oppInk = new Map(); oppMull = null; logSeen = new Set();
+      oppInk = new Map(); oppMull = null; logSeen = new Set(); moveSeen = new Set(movePending.map((e) => e.id));
       api("/log", { game_id: gameId, type: "start", url: location.href, source, settings, spectate: spectating() });
     }
     if (s.duels) rememberOppInk(s.duels);
