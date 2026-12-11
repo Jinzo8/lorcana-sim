@@ -1,4 +1,4 @@
-# Questing into a free kill (opt-in `expose`)
+# Questing into a free kill (`expose`, on by default)
 
 **Where it came from:** the evening batch of spectated games (`results/spectate-2026-12-10`, 1,090 complete turns).
 In 184 cases the search bot quested with a character that the human left at home. 63% of those characters could
@@ -14,7 +14,7 @@ both sides quested with.
 
 With `mooo+search:expose=W`, the search subtracts `W x risk` (chance to win) from that quest's score. A quest with
 risk is also never skipped as a "sure" move. This is a soft weight, not a rule: a quest that is worth more than the
-risk still happens. Hayden (2026-12-11) turned it **on by default at 0.01**, the weight that cost nothing on the ladder. `-noexpose` or
+risk still happens. It is **on by default at 0.01** (since 2026-12-11), the weight that cost nothing on the ladder. `-noexpose` or
 `expose=0` turns it off, and the ladder gauntlet is pinned `-noexpose` so old ratings stay comparable.
 
 **Does it play like the humans?** Take spectated turn 01a261d2 turn 21 as an example. The human quested once and
