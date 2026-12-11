@@ -216,6 +216,110 @@ def to_state(snap):
 
 
 # ---------------------------------------------------------------- replays
+# "you pay N less for the next character you play this turn" isn't in a live snapshot: follow it from each
+# snapshot's lastAction, per game (replays get it from their log lines in replay_steps instead)
+_ON_ACTIVATE = {"9-21": 1, "9-32": 1, "12-11": 1}      # Pluto, Lantern, Hamm: {E} abilities
+_ON_PLAY = {"11-29": 2, "11-13": 1}                    # Akood et Emuti; Grandmother Willow (once a turn)
+_ON_QUEST = {"14-13": 1}                               # Mr. Manchas
+_WILLOW, _FUNZONE = "11-13", "10-34"                  # Duckburg - Funso's Funzone: questing here, 2 less
+
+
+def _canon_id(cid):
+    if not isinstance(cid, str):
+        return cid
+    from advisor.state import canonical
+    from lorcana.cards import canon
+    try:
+        return canon(canonical(cid))
+    except Exception:
+        return cid
+
+
+class LiveDiscounts:
+    """Pending next-character discounts for one game, fed every snapshot in order.
+
+    Mirrors the sim: discounts sum onto the next character played, then clear; they end with the turn; each
+    Grandmother Willow gives 1 at the start of its owner's turn, or when played if that turn hasn't had it."""
+
+    def __init__(self):
+        self.disc = {}            # player id -> [n, ...]
+        self.cur = None
+        self.version = None
+        self.willow = set()       # Willow instances that gave their discount this turn
+
+    def _side(self, snap, pid):
+        me = snap.get("viewingAs") or 1
+        return (snap.get("myPlayer") if pid == me else snap.get("opponent")) or {}
+
+    def _field(self, snap, pid):
+        return [c for c in self._side(snap, pid).get("field") or [] if isinstance(c, dict)]
+
+    def update(self, snap):
+        """Returns {str(player id): [n, ...]} after this snapshot (also left in snap["_discounts"])."""
+        if not isinstance(snap, dict):
+            return {}
+        v = snap.get("stateVersion")
+        # the same snapshot can come twice (advise and log); an older one late: neither moves the game on
+        fresh = not (isinstance(v, int) and isinstance(self.version, int) and v <= self.version)
+        if fresh:
+            self.version = v
+        cur = snap.get("currentPlayer")
+        if not fresh:
+            cur = self.cur
+        if snap.get("status") == "playing" and cur and cur != self.cur:
+            self.disc, self.willow, self.cur = {}, set(), cur
+            for c in self._field(snap, cur):
+                if _canon_id(card_id(c)) == _WILLOW:
+                    self.willow.add(c.get("instanceId"))
+                    self.disc.setdefault(cur, []).append(1)
+        la = snap.get("lastAction") if fresh else None
+        if isinstance(la, dict) and la.get("player") == cur:
+            kind, cid = la.get("type"), _canon_id(la.get("cardId"))
+            pid = la.get("player")
+            if kind == "PLAY_CARD":
+                d = CARDS.get(cid)
+                if d is not None and d.type == "character":
+                    self.disc.pop(pid, None)            # spent on this character
+                n = _ON_PLAY.get(cid)
+                if cid == _WILLOW:
+                    ref = la.get("cardInstanceId")
+                    n = None if ref in self.willow else 1
+                    self.willow.add(ref)
+                if n:
+                    self.disc.setdefault(pid, []).append(n)
+            elif kind == "ACTIVATE_ABILITY" and cid in _ON_ACTIVATE:
+                self.disc.setdefault(pid, []).append(_ON_ACTIVATE[cid])
+            elif kind == "QUEST":
+                n = _ON_QUEST.get(cid, 0)
+                at = next((c.get("locationInstanceId") for c in self._field(snap, pid)
+                           if c.get("instanceId") == la.get("cardInstanceId")), None)
+                if at and any(c.get("instanceId") == at and _canon_id(card_id(c)) == _FUNZONE
+                              for c in self._field(snap, pid)):
+                    n += 2
+                if n:
+                    self.disc.setdefault(pid, []).append(n)
+        out = {str(k): list(v) for k, v in self.disc.items() if v}
+        snap.pop("_discounts", None)
+        if out:
+            snap["_discounts"] = out
+        return out
+
+
+_live_disc = {}
+
+
+def track_discounts(snap):
+    """LiveDiscounts for the game this snapshot belongs to (kept for the last 64 games)."""
+    gid = snap.get("id") if isinstance(snap, dict) else None
+    if gid is None:
+        return {}
+    t = _live_disc.pop(gid, None) or LiveDiscounts()
+    _live_disc[gid] = t
+    while len(_live_disc) > 64:
+        _live_disc.pop(next(iter(_live_disc)))
+    return t.update(snap)
+
+
 def apply_patch(doc, ops):
     for op in ops:
         parts = [p.replace("~1", "/").replace("~0", "~") for p in op["path"].split("/")[1:]]

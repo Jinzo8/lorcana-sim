@@ -31,7 +31,7 @@ from urllib.parse import parse_qs, urlparse
 from lorcana.decks import DECKS
 
 from .advise import advise
-from .duels import to_state
+from .duels import to_state, track_discounts
 from .mydeck import deck_for, remember
 
 # Since 2026-12-08 duels.ink sends spectators decoy game states: made-up card ids ("decoy-<n>-<k>"),
@@ -175,6 +175,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(200, {"ok": True, "decoy": True})
                 if isinstance(body.get("duels"), dict):
                     remember(body["duels"])
+                    track_discounts(body["duels"])
                     body["state"] = to_state(body["duels"])
                     body["duels"] = slim(body["duels"])
                 log_event(gid, body)
@@ -184,6 +185,7 @@ class Handler(BaseHTTPRequestHandler):
             if isinstance(body.get("duels"), dict):
                 # raw duels.ink snapshot from the extension: map it here, so mapping fixes
                 # only need a server restart, not an extension update
+                track_discounts(body["duels"])
                 state = to_state(body["duels"])
                 for k in ("my_deck", "opp_deck"):
                     if body.get(k):

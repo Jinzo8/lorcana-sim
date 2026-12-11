@@ -639,6 +639,23 @@ def is_decoy_game(g):
     return any(r.get("type") == "decoy" or DECOY_RE.search(json.dumps(r)) for r in g["records"])
 
 
+def add_live_discounts(snaps):
+    """Pending "pay N less for the next character" discounts, which a logged state lacks: follow them from the
+    raw duels.ink snapshots' lastAction (advisor.duels.LiveDiscounts) and put them on the states' players."""
+    from advisor.duels import LiveDiscounts
+    t = LiveDiscounts()
+    for r in snaps:
+        raw = r.get("duels")
+        if not isinstance(raw, dict) or not raw.get("currentPlayer"):
+            continue
+        out = t.update(dict(raw))
+        st = r["state"]
+        if out and len(st.get("players") or []) == 2:
+            st = r["state"] = dict(st, players=[dict(p) for p in st["players"]])
+            for pid, d in out.items():
+                st["players"][int(pid) - 1]["discounts"] = list(d)
+
+
 def build_live_game(gid, g, sim=True):
     sources = {s for s in g["sources"] if s}
     snaps, results, pending_flags, info = [], [], 0, None
@@ -659,6 +676,7 @@ def build_live_game(gid, g, sim=True):
             info = r
     if not snaps:
         return None, []
+    add_live_discounts(snaps)
     states = [s["state"] for s in snaps]
     me = next((s.get("me") for s in states if s.get("me") in (0, 1)), 0)
     pov = "spectate" if g["kind"] == "spectate" else ("self" if g["kind"] == "game" else "unknown")
