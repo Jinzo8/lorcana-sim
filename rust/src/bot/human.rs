@@ -88,6 +88,9 @@ pub struct BotConfig {
     /// look for a winning line this turn with any moves (race::find_lethal), not only quests, before anything
     /// else. Rust only (bot names ending "-race" / "-lethal").
     pub lethal: bool,
+    /// ink the only card we could play when the hand also holds a card we can't reach yet (an uninkable or
+    /// costlier card above our ink): without it a small hand can sit on 2-3 ink for the rest of the game
+    pub ink_reach: bool,
     /// learned mulligan (bot/mullmodel.rs): 1 = score every keep by the hand model's expected win chance, for the
     /// decks it knows (others keep the human mulligan); 0 = off
     pub mull_model: f64,
@@ -132,6 +135,7 @@ impl BotConfig {
             "combo_gate" => self.combo_gate = flag()?,
             "notes" => self.notes = flag()?,
             "lethal" => self.lethal = flag()?,
+            "ink_reach" => self.ink_reach = flag()?,
             _ => return Err(format!("unknown bot setting {key} (see BotConfig::set in bot/human.rs)")),
         }
         Ok(())
@@ -225,6 +229,7 @@ fn bot_config_v4(name: &str) -> Option<BotConfig> {
         race: 0.0,
         deep: super::deep::DeepCfg::default(),
         lethal: false,
+        ink_reach: false,
         mull_model: 0.0,
         song_keep: 0.0,
         recur: 0.0,
@@ -360,7 +365,13 @@ impl HumanPolicy {
             })
             .collect();
         let only_play = |u: Uid| playable.contains(&u) && !hand.iter().any(|&v| v != u && g.c(v).d.cost <= avail + 1);
-        let keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
+        let mut keep: Vec<Action> = inks.iter().filter(|a| !only_play(nets::act_card(a).unwrap())).cloned().collect();
+        if keep.is_empty() && self.cfg.ink_reach {
+            let well = g.pl(p).inkwell.len() as i32;
+            if hand.iter().any(|&v| g.c(v).d.cost > well + 1) {
+                keep = inks.clone();
+            }
+        }
         if keep.is_empty() {
             if !rest.is_empty() {
                 return Err(rest);
