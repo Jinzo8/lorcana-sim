@@ -70,10 +70,13 @@ fn no_charge_when_the_attacker_would_die_too() {
 #[test]
 fn on_by_default_and_noexpose_turns_it_off() {
     use lorcana::bot::roster::resolve;
-    for name in ["mooo+search", "zach"] {
+    for name in ["mooo+search", "cody", "matt", "zach-v1"] {
         assert_eq!(resolve(name).unwrap().search.unwrap().expose, 0.01, "{name}");
         assert_eq!(resolve(&format!("{name}-noexpose")).unwrap().search.unwrap().expose, 0.0, "{name}-noexpose");
     }
+    // ZACH (since the 2026-12-11 rebrand) counts free kills at the leaves instead of the quest penalty
+    let z = resolve("zach").unwrap().search.unwrap();
+    assert_eq!((z.expose, z.leaf_expose), (0.0, 0.1));
     assert_eq!(resolve("mooo+search:expose=0.02").unwrap().search.unwrap().expose, 0.02);
     assert_eq!(resolve("mooo+search-nofocus-noexpose+cfg:mull_model=0").unwrap().search.unwrap().expose, 0.0);
 }
