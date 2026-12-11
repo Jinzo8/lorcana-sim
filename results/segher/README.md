@@ -55,3 +55,19 @@ Caveats: the field is piloted by plain `mooo` (searching Amber/Steel takes minut
 numbers are against a weaker opponent than `mooo+search`; SEGHER on aggro or midrange decks is untested; the
 hand-aware options' +2.5 is within noise. SEGHER costs ~2.7x `mooo+search` per decision (96 vs 36 rollouts plus
 the lines).
+
+## Against searching aggro (seed 700000, SEGHER with the hand-aware ink and mulligan)
+
+`tools/segher_bench_aggro.py HERO mooo+search 10 700000`: Circle of Life and Emerald/Amethyst against Amber/Steel,
+Princess Aggro and Emerald/Steel piloted by `mooo+search`, 240 games.
+
+| hero on control | win % | paired |
+|---|---|---|
+| `mooo+search` | 27.5 | |
+| `segher` | **37.9** | **+10.4 ± 3.6** |
+
+Per matchup (40 games a cell, ±8; people from duels.ink): Circle v Amber/Steel 25 -> 48 (people 47), Circle v
+Princess 28 -> 48 (people 51), Circle v Emerald/Steel 50 -> 55; Emerald/Amethyst v Amber/Steel 30 -> 35 (people 38),
+v Princess 28 -> 28 (people 43), v Emerald/Steel 5 -> 15. Circle of Life now plays aggro at the human level;
+Emerald/Amethyst is still well short against Princess and Emerald/Steel. On the play 31 -> 42%, on the draw 24 ->
+34%.
