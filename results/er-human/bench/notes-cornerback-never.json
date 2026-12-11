@@ -1,0 +1,139 @@
+{
+ "_doc": "Deck notes: what the sim learned about piloting a deck, as rules any human-style bot (CODY, MATT, MOOO, and the search bots built on them) applies when its own deck matches. See rust/src/bot/notes.rs for the rule types and docs/deck-notes.md for how to add a deck.",
+ "decks": [
+  {
+   "name": "circle-of-life",
+   "about": "Emerald/Amber Circle of Life combo (Worlds 2026 #1): Malicious, Mean, and Scary / To Wither a Flower / Prince Phillip sweeps, Circle of Life and Milo for late value. Source: circle-of-life-notes.md (project files), 2026-12-10.",
+   "signature": [
+    "9-26",
+    "9-73",
+    "10-97",
+    "13-101",
+    "12-82",
+    "11-77",
+    "11-29",
+    "14-88"
+   ],
+   "min_match": 5,
+   "rules": [
+    {
+     "type": "no_ink",
+     "cards": [
+      "9-73"
+     ],
+     "vs": "fast",
+     "why": "Prince Phillip (banish every damaged opposing character) is the turnaround vs aggro: games where he landed won 39% vs 14% (Amber/Steel) and 46% vs 21% (Princess), yet MOOO inked one in 61% of games."
+    },
+    {
+     "type": "bias",
+     "kind": "challenge",
+     "vs": "fast",
+     "logit": 0.5,
+     "why": "Vs aggro, more challenges went with more wins (Amber/Steel 8% -> 22%, Princess 15% -> 28%): trade, the slower deck has to."
+    },
+    {
+     "type": "bias",
+     "kind": "challenge",
+     "vs": "slow",
+     "logit": -0.5,
+     "why": "Vs slower decks, more challenges went with fewer wins (Emerald/Ruby 95% -> 38%, Emerald/Amethyst/Red 64% -> 22%): race instead of trading."
+    },
+    {
+     "type": "combo",
+     "first": "10-97",
+     "then": "13-101",
+     "from_turn": 5,
+     "min_kill": 3,
+     "vs": "any",
+     "logit": 2.0,
+     "why": "Malicious then To Wither a Flower: fires on own turns 3-4 won 29-40%, from turn 6 47-56%. Pushed only from own turn 5 onto a board where it banishes 3+ characters. (Forcing it every game cost 1.1 points; a gated push was neutral.)"
+    },
+    {
+     "type": "prefer",
+     "choice": "play_from_discard",
+     "cards": [
+      "9-73",
+      "12-82"
+     ],
+     "why": "Circle of Life's free play: Phillip and Milo won 53% as targets, Chernabog (MOOO's most common pick) 43%."
+    }
+   ],
+   "left_out": [
+    "Forcing the Malicious + Wither combo every game: -1.1 +- 0.3 (paired, 54,529 games).",
+    "Holding Malicious vs slow decks: correlation only, and the forced-combo hold cost points.",
+    "Mulligan changes: within each matchup the number of cards sent back made no difference."
+   ]
+  },
+  {
+   "name": "emerald-ruby",
+   "about": "Emerald/Ruby discard value (Worlds 2026): Olaf, The Leviathan and Stegmutt get cheap off the discard, Retro Evolution Device, Malicious Mean and Scary / To Wither a Flower / Prince Phillip sweeps. Source: emerald-ruby-notes.md (project files), 2026-12-10.",
+   "signature": [
+    "11-122",
+    "12-125",
+    "11-100",
+    "14-133",
+    "14-132",
+    "12-113",
+    "11-79",
+    "9-73",
+    "10-97",
+    "13-101"
+   ],
+   "min_match": 5,
+   "rules": [
+    {
+     "type": "ink_plan",
+     "plan": "leviathan",
+     "vs": "any",
+     "why": "Audit of 20 logged games vs Circle of Life (results/kriston-mcts-vs-starscreen, 2026-12-10): the general ink choice inked Retro Evolution Device 17 times and Olaf 16 times, stopped at 9 ink so The Leviathan (10) was never hard-cast, and the old 'never ink Prince Phillip' rule made it ink its only play of the turn (Tod, Malicious) and pass. The plan keeps one copy of each engine piece, inks extra copies and dead cards first, and inks to 10 with The Leviathan in hand.",
+     "mull_keep": [
+      "14-132",
+      "11-100",
+      "13-81"
+     ],
+     "keep": {
+      "14-133": 9.5
+     }
+    },
+    {
+     "type": "bias",
+     "kind": "challenge",
+     "vs": "not_slow",
+     "logit": 0.5,
+     "why": "Against every non-slow deck, more challenges went with more wins (Circle of Life 11% -> 28%, Princess 2% -> 11%, Detectives 1% -> 6%): this is the slower deck, so it trades. Not vs the mirror, where it went the other way (69% -> 42%)."
+    },
+    {
+     "type": "combo",
+     "first": "10-97",
+     "then": "13-101",
+     "from_turn": 5,
+     "min_kill": 3,
+     "vs": "any",
+     "logit": 2.0,
+     "why": "Malicious then To Wither a Flower: fired goes with more wins in almost every matchup (Porfiry 24% vs 7%, Detectives 14% vs 2%); fires on own turn 4 won 20%, from turn 7 28-40%."
+    },
+    {
+     "type": "want",
+     "cards": [
+      "14-132"
+     ],
+     "vs": "any",
+     "logit": 3.0
+    },
+    {
+     "type": "want",
+     "cards": [
+      "14-133"
+     ],
+     "vs": "any",
+     "logit": 1.5
+    }
+   ],
+   "left_out": [
+    "Questing: MOOO never quested in 45% of games and lost all of them, but that is the deck being behind, not a choice to fix with a nudge.",
+    "The Leviathan was cast in only 4-6% of games (it needs 2+ cards put in the discard that turn); a set-up plan needs more than a static rule.",
+    "Mulligans: sending back more cards went with fewer wins (18% -> 7%), but that is the hand, not the choice."
+   ]
+  }
+ ]
+}
