@@ -26,13 +26,21 @@ PLAYBOOK_HEADINGS = {"porfiry": "## Porfiry (", "porfiry-v1": "## Porfiry v1", "
                      "circle-of-life-worlds": "## Circle of Life"}
 
 
+def _paid(g, u):
+    """What playing card u costs now ("N ink", or "free" when a discount such as Grandmother Willow's covers it)."""
+    c = g.c(u)
+    d = c.d
+    n = g.char_cost(c.owner, u, d.cost) if d.type == "character" else g.other_cost(c.owner, u)
+    return "free" if n == 0 and d.cost > 0 else f"{n} ink"
+
+
 def describe(g, a):
     n = g.name
     k = a[0]
     if k == "ink":
         return f"Ink {n(a[1])}"
     if k == "play":
-        return f"Play {n(a[1])} ({g.c(a[1]).d.cost} ink)"
+        return f"Play {n(a[1])} ({_paid(g, a[1])})"
     if k == "shift":
         return f"Shift {n(a[1])} onto {n(a[2])}"
     if k == "sing":

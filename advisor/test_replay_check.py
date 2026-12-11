@@ -38,6 +38,9 @@ def test_day_camp_judy_order():
     higgins = _find(h, "play", "Higgins - Undercover Officer")
     assert "order-after" in _kinds(check_plan(g, pols, 0, [ink, judy, higgins, ("end",)]))
     assert "order-after" not in _kinds(check_plan(g, pols, 0, [ink, higgins, judy, ("end",)]))
+    # Judy alone, with Higgins still affordable before her: her ability is wasted
+    assert "after-alone" in _kinds(check_plan(g, pols, 0, [ink, judy, ("end",)]))
+    assert "after-alone" not in _kinds(check_plan(g, pols, 0, [ink, higgins, judy, ("end",)]))
 
 
 def test_missed_ink_and_illegal():
@@ -61,6 +64,16 @@ def test_info_first_and_same_name():
     assert "same-name" in _kinds(check_plan(g, pols, 0, [judys[0], q2], shown=shown))
     shown[1] = "Quest with the other Judy Hopps - Day Camp Instructor (+1 lore)"
     assert "same-name" not in _kinds(check_plan(g, pols, 0, [judys[0], q2], shown=shown))
+
+
+def test_draw_shifting_the_deck_is_not_a_reveal():
+    """A draw moves every card left in the deck one place up; that shows none of them (real games, 2026-12-11:
+    Bobby Zimuruski's draw was flagged because the discarded card shared a name with a deck card)."""
+    from .replay_check import _moved
+    assert not _moved(("0", "deck", 5, 30), ("0", "deck", 4, 30))      # a card above it was drawn
+    assert not _moved(("0", "deck", 5, 30), ("0", "deck", 5, 31))      # a card went under it
+    assert _moved(("0", "deck", 0, 35), ("0", "deck", 35, 0))          # looked at and put on the bottom
+    assert _moved(("0", "deck", 0, 35), ("0", "hand", 7, 0))
 
 
 def test_hidden_cards_named_or_played():

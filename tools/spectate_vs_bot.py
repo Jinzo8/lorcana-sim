@@ -23,6 +23,10 @@ ap.add_argument('--threads',type=int,default=4)
 ap.add_argument('--timeout',type=int,default=40)
 ap.add_argument('--full-hand',action='store_true',
     help='own games (replays seen from your seat): replay only your turns, with your real hand from the position')
+ap.add_argument('--no-ability-discards',action='store_true',
+    help="don't add the cards discarded from hand to pay for an ability (Angel - Experiment 624's GOOD AIM: \"choose "
+         "and discard a card to ...\"). By default they go in the partial hand, read from the next turn's discard, "
+         "since a hand of only the played and inked cards often leaves the bot nothing to discard")
 ap.add_argument('--free-plays',action='store_true',
     help='also put in the hand the characters that entered play that turn without a logged play (played for free '
          'by an effect such as Retro Evolution Device), read from the next turn\'s first position')
@@ -38,6 +42,27 @@ for d in dec:
     if cur is None or cur[0]!=k: cur=(k,[]); groups.append(cur)
     cur[1].append(d)
 for k,ds in groups: groups_by[k]=ds
+# the group logged right after each one, same game (its first position is this turn's end; duels.ink's turn numbers
+# don't always step one seat to the other in log order)
+next_group={k:(groups[i+1][1] if i+1<len(groups) and groups[i+1][0][0]==k[0] else None) for i,(k,_) in enumerate(groups)}
+import re
+CARD_TEXT={}
+for f in ('core_cards.json','legacy_cards.json'):
+    for c in json.load(open(os.path.join(ROOT,'lorcana','data',f),encoding='utf-8'))['cards']:
+        t=' '.join(x if isinstance(x,str) else json.dumps(x) for x in (c.get('abilities') or []))
+        for i in [c['id']]+(c.get('alt') or []): CARD_TEXT[i]=t
+DISCARD_COST=re.compile(r'discard (a|one) cards? to ',re.I)
+def ability_discards(st,seat,acts,nxt):
+    """Cards that went from hand to the discard to pay for this turn's abilities (at most one per such ability):
+    new discard ids by the next logged turn's first position, less the actions played and the cards that left play."""
+    k=sum(1 for a in acts if a['kind']=='ability' and a['cards'] and DISCARD_COST.search(CARD_TEXT.get(canon(a['cards'][0]),'')))
+    if not k or not nxt: return []
+    me0=st['players'][seat]; me1=nxt[0]['state']['players'][seat]
+    new=collections.Counter(me1['discard'])-collections.Counter(me0['discard'])
+    played=collections.Counter(a['cards'][0] for a in acts if a['kind'] in ('play','sing','shift') and a['cards'])
+    gone=collections.Counter(c['id'] for c in me0['play'])-collections.Counter(c['id'] for c in me1['play'])
+    left=new-played-gone
+    return list(left.elements())[:k]
 done=set()
 import os
 if os.path.exists(OUT):
@@ -65,6 +90,8 @@ for (gid,turn,seat),ds in groups:
         free=[c['id'] for c in nxt[0]['state']['players'][seat]['play']
               if c.get('ref') and c['ref'] not in before and c['ref'] not in logged]
         hand+=free
+    if not A.no_ability_discards and not A.full_hand:
+        hand+=ability_discards(st,seat,acts,next_group.get((gid,turn,seat)))
     if A.full_hand:
         if st.get('me')!=seat or not isinstance(st['players'][seat].get('hand'),list): continue
         hand=[c['id'] for c in st['players'][seat]['hand']]

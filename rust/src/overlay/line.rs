@@ -20,6 +20,9 @@ pub fn searcher(bot: &str, seed: u64) -> Result<SearchPolicy, String> {
     // the overlay asks the rollouts whether to ink, not the bot's "enough ink" rule (2026-12-10: 6 ink, 3 cards
     // in hand, the plan never inked)
     pol.cfg.ink_search = true;
+    // don't ink a character another play this turn makes affordable (2026-12-11: inked Bobby Zimuruski, then
+    // played Grandmother Willow, whose discount would have made Bobby free)
+    pol.cfg.discount_hold = true;
     Ok(pol)
 }
 

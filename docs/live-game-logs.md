@@ -53,6 +53,9 @@ every exactly-logged move in the sim and lists where the sim and duels.ink disag
   duels.ink's free undo and is dropped.
 - `result.winner` is a seat (0/1) from the duels.ink reader but duels.ink's player id (1/2) from the generic reader.
 - First run and findings: `results/human-games/FINDINGS.md`.
+- Into the Rust human move model: `rust/target/release/policy_data --decisions data/human-live/decisions.jsonl
+  --out data/policy-live` turns the imported decisions into training positions for `policy_train` (flagged as live,
+  scored apart as `held_out_live`). Recipe and results: `results/human-v6/README.md`.
 
 ## Replay test (checking the overlay's suggestions)
 

@@ -14,8 +14,12 @@
 //!   "mooo+info", "cody+info"               with information first (bot/infofirst.rs); off by default: no gain
 //!                                          for CODY/MATT/MOOO, a loss for the search bots (results/info-first)
 //!   "zach-nofocus"                         the search without focus fire (bot/focus.rs), on by default
+//!   "zach-nohand"                          the search bot without the hand-aware ink choice and mulligan
+//!                                          (bot/handink.rs), on by default for search bots
 //!   "zach-noreach"                         never ink the only playable card, even below an unreachable one (BotConfig
 //!                                          ink_reach, on by default)
+//!   "zach-nodeckout"                       without the deck-out guard in evaluate (BotConfig deck_out, on by default)
+//!   "zach-nomovefirst"                     without moving into a paying location first (sanity::move_first)
 //!   "zach-noexpose"                        the search without the free-kill quest penalty (bot/expose.rs), on by
 //!                                          default (expose=0.01)
 //!   "mooo+cfg:principles=1,race=0.5"       any numeric or on/off BotConfig field set by name (BotConfig::set);
@@ -236,6 +240,9 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     // off, "-deep@..." sets the pieces and weights
     if cfg.net != super::human::Net::V4 && !cfg.pure {
         cfg.deep = super::deep::DeepCfg::all();
+        // the deck-out guard and "move into a paying location first" (spectated games, 2026-12-11)
+        cfg.deck_out = super::eval::DECK_OUT;
+        cfg.move_first = true;
     }
     let name: &'static str = match lower.as_str() {
         "zach" | "zach-v1" | "cody" | "matt" | "cody-v2" | "matt-v2" | "starscreen" | "segher" | "deven" => crate::state::intern(&lower),
@@ -302,12 +309,22 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // ink_reach, on by default); its search's rollout bot too
     let no_reach = name.contains("-noreach");
     let name = &name.replace("-noreach", "");
+    // "-nodeckout": no deck-out guard in evaluate (BotConfig deck_out, on by default); its rollouts too
+    let no_deckout = name.contains("-nodeckout");
+    let name = &name.replace("-nodeckout", "");
+    // "-nomovefirst": no "move into a paying location first" (BotConfig move_first, on by default); its rollouts too
+    let no_movefirst = name.contains("-nomovefirst");
+    let name = &name.replace("-nomovefirst", "");
     // "-noexpose": the search without the free-kill quest penalty (bot/expose.rs), on by default
     let no_expose = name.contains("-noexpose");
     let name = &name.replace("-noexpose", "");
     // "-nodraw": a search bot without the draw value (draw_play=1, draw_keep=3), on by default for search bots
     let no_draw = name.contains("-nodraw");
     let name = &name.replace("-nodraw", "");
+    // "-nohand": a search bot without the hand-aware ink choice and mulligan (hand_ink=16, hand_mull=0.05), on by
+    // default for search bots
+    let no_hand = name.contains("-nohand");
+    let name = &name.replace("-nohand", "");
     // "-turnplan": play without the turn planner, which the plain roster bots use by default
     let no_plan = name.contains("-turnplan");
     let name = &name.replace("-turnplan", "");
@@ -403,6 +420,22 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
             }
         }
     }
+    for (off, key) in [(no_deckout, "deck_out=0"), (no_movefirst, "move_first=false")] {
+        if !off {
+            continue;
+        }
+        if key.starts_with("deck_out") {
+            s.cfg.deck_out = 0.0;
+        } else {
+            s.cfg.move_first = false;
+        }
+        if let Some(c) = s.search.as_mut() {
+            let k = key.split('=').next().unwrap();
+            if !c.roll.contains(k) {
+                c.roll = if c.roll.contains("+cfg:") { format!("{},{key}", c.roll) } else { format!("{}+cfg:{key}", c.roll) };
+            }
+        }
+    }
     if no_deep {
         s.cfg.deep = super::deep::DeepCfg::default();
     }
@@ -427,6 +460,18 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     if s.search.is_some() && !no_draw {
         s.cfg.draw_play = 1.0;
         s.cfg.draw_keep = 3.0;
+    }
+    // hand-aware ink choice and mulligan (bot/handink.rs) on for every search bot (Hayden, 2026-12-11;
+    // results/hand-ink: +4.6 +- 2.1 over 648 paired searched games on the nine proven decks, +4.0 twice on Circle of
+    // Life; no gain without the search, so the plain bots stay as they were). Its rollouts play as before.
+    // "-nohand" or "+cfg:hand_ink=0,hand_mull=0" turns them off.
+    if s.search.is_some() && !no_hand {
+        if s.cfg.hand_ink == 0.0 {
+            s.cfg.hand_ink = 16.0;
+        }
+        if s.cfg.hand_mull == 0.0 {
+            s.cfg.hand_mull = 0.05;
+        }
     }
     for kv in cfg_opts.iter().flat_map(|o| o.split(',')).filter(|kv| !kv.is_empty()) {
         let (k, v) = kv.split_once('=').ok_or_else(|| format!("bot setting {kv}: expected key=value"))?;
@@ -474,4 +519,24 @@ pub fn build_spec(s: &BotSpec, seed: u64) -> Box<dyn Policy> {
 /// A policy for the bot name (with its search switch).
 pub fn build(name: &str, seed: u64) -> Result<Box<dyn Policy>, String> {
     Ok(build_spec(&resolve(name)?, seed))
+}
+
+#[cfg(test)]
+mod hand_default_tests {
+    use super::resolve;
+
+    #[test]
+    fn hand_aware_ink_and_mulligan_are_on_for_search_bots_only() {
+        let on = resolve("mooo+search").unwrap().cfg;
+        assert_eq!((on.hand_ink, on.hand_mull), (16.0, 0.05));
+        assert_eq!(resolve("zach").unwrap().cfg.hand_ink, 16.0);
+        let plain = resolve("mooo").unwrap().cfg;
+        assert_eq!((plain.hand_ink, plain.hand_mull), (0.0, 0.0));
+        let off = resolve("mooo+search-nohand").unwrap().cfg;
+        assert_eq!((off.hand_ink, off.hand_mull), (0.0, 0.0));
+        let set = resolve("mooo+search+cfg:hand_ink=0,hand_mull=0").unwrap().cfg;
+        assert_eq!((set.hand_ink, set.hand_mull), (0.0, 0.0));
+        // "-noreach" on a search bot gives its rollout bot a "+cfg:" suffix, which the search must be able to read
+        assert!(resolve("mooo+search-noreach").unwrap().search.unwrap().roll.contains("+cfg:ink_reach=false"));
+    }
 }

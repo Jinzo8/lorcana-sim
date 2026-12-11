@@ -54,6 +54,8 @@ pub const F_PARTIAL: u8 = 1;
 pub const F_S14: u8 = 2;
 /// (bot games, bin/fastsim --log) the mover went on to win the game
 pub const F_WON: u8 = 8;
+/// from the overlay's live logs (spectated or own games, tools/human_games.py decisions), not a replay
+pub const F_LIVE: u8 = 16;
 
 /// One training position.
 pub struct RawPos {
@@ -276,10 +278,17 @@ pub fn extract_file(path: &Path, history: Option<&Value>) -> Result<Vec<RawPos>,
     }
     let gid_s = rec["game_id"].as_str().map(|s| s.to_string()).unwrap_or_else(|| rec["game_id"].to_string());
     let s14 = rec.get("queue").and_then(|q| q.as_str()).map_or(false, |q| q.to_uppercase().starts_with("S14"));
-    let gid = hash64(&gid_s);
     let split = split_of(&gid_s);
     let file = hash64(&path.file_name().unwrap().to_string_lossy());
     ds.sort_by_key(|d| d["i"].as_i64().unwrap_or(0));
+    Ok(extract_decisions(&gid_s, s14, split, file, 0, &ds))
+}
+
+/// Every training position of one game's decisions (sorted by "i"), as tools/human_games.py writes them to
+/// decisions.jsonl. extract_file does this for a replay; bin/policy_data --decisions for the overlay's live logs
+/// (flags |= F_LIVE there). `split` as split_of, or 2 to hold the game out.
+pub fn extract_decisions(gid_s: &str, s14: bool, split: u8, file: u64, flags: u8, ds: &[Value]) -> Vec<RawPos> {
+    let gid = hash64(gid_s);
     let gr = Greedy::default();
     let mut out = vec![];
     let mut ctx: HashMap<(i64, i64), Ctx> = HashMap::new();
@@ -292,7 +301,7 @@ pub fn extract_file(path: &Path, history: Option<&Value>) -> Result<Vec<RawPos>,
         let (dd, partial) = if usable(d) {
             (Some(d.clone()), false)
         } else {
-            match partial_state(&ds, j) {
+            match partial_state(ds, j) {
                 Some(d2) if usable(&d2) => (Some(d2), true),
                 _ => (None, false),
             }
@@ -304,7 +313,7 @@ pub fn extract_file(path: &Path, history: Option<&Value>) -> Result<Vec<RawPos>,
                     gid,
                     file,
                     seat: seat as u8,
-                    flags: (partial as u8 * F_PARTIAL) | (s14 as u8 * F_S14),
+                    flags: (partial as u8 * F_PARTIAL) | (s14 as u8 * F_S14) | flags,
                     split,
                     turn: turn.max(0) as u16,
                     dense,
@@ -328,7 +337,7 @@ pub fn extract_file(path: &Path, history: Option<&Value>) -> Result<Vec<RawPos>,
             e.n += 1;
         }
     }
-    Ok(out)
+    out
 }
 
 fn action_kind_name(k: &str) -> usize {

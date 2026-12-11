@@ -1,0 +1,2 @@
+player=human-v6 search=off turnplan=off games/opp=4000 seed=3001 (28s)
+  vs human: 2022-1978-0  win 50.5% +- 1.5  (0.03 s/game, 0 searched moves/game, 0 ms/search, overruled 0%)

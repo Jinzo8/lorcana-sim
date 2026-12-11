@@ -329,6 +329,64 @@ pub fn challenge_first(g: &Game, p: u8, a: &Action, actions: &[Action]) -> Optio
     best
 }
 
+/// Move first (spectated games, 2026-12-11): a move into one of our locations whose "moves here" trigger pays now
+/// (Merlin's Shop and Smithy: draw a card and gain 1 lore, once a turn per Shop). Humans move in before they quest or
+/// challenge with that character (moving doesn't exert) and spend spare ink moving before the turn ends; the bot
+/// mostly quested and passed. Given the picked move `a`: for a quest or challenge with character u, the best paying
+/// Move(u, location) that leaves u able to do `a` and, unless it pays 2 or more, ink for every card still playable;
+/// for the end of the turn, the best paying move of any character. "Pays" = cards drawn plus lore gained on a copy, at least 1.
+pub fn move_first(g: &Game, p: u8, a: &Action, actions: &[Action]) -> Option<Action> {
+    let who = match a {
+        Action::Quest(u) | Action::Challenge(u, _) => Some(*u),
+        Action::End => None,
+        _ => return None,
+    };
+    if !actions.iter().any(|m| matches!(m, Action::Move(..))) {
+        return None;
+    }
+    let ink = g.ink_available(p);
+    // ink a play still on the table may need (moves before the end of the turn spend only what is left over)
+    let need = if who.is_some() {
+        actions
+            .iter()
+            .filter_map(|b| match b {
+                Action::Play(x) | Action::Sing(x, _) => Some(g.c(*x).d.cost),
+                _ => None,
+            })
+            .max()
+            .unwrap_or(0)
+    } else {
+        0
+    };
+    let pl = g.pl(p);
+    let (hand0, lore0) = (pl.hand.len() as i32, pl.lore);
+    let mut best: Option<Action> = None;
+    let mut gain = 0;
+    for m in actions {
+        let Action::Move(u, l) = m else { continue };
+        if who.is_some_and(|w| w != *u) || g.c(*l).owner != p {
+            continue;
+        }
+        let short = ink - g.move_cost(*u, *l) < need;
+        let mut h = copy(g);
+        if h.do_action(m).is_err() || h.state_check().is_err() || h.ended {
+            continue;
+        }
+        let q = h.pl(p);
+        let got = (q.hand.len() as i32 - hand0) + (q.lore - lore0);
+        // a move that pays 2+ (a card and a lore) beats keeping its ink for a play, as the humans played it
+        if got < 1 || got <= gain || (short && got < 2) {
+            continue;
+        }
+        if who.is_some() && !h.legal_actions().contains(a) {
+            continue;
+        }
+        gain = got;
+        best = Some(m.clone());
+    }
+    best
+}
+
 // ---------------------------------------------------------------- information first (sanity.info_move)
 const INFO_WORDS: &[&str] = &["DRAW", "LOOK AT THE TOP", "REVEAL THE TOP"];
 const QUEST_WORDS: &[&str] = &["THIS CHARACTER QUESTS", "SHE QUESTS", "HE QUESTS"];

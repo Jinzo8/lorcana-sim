@@ -168,6 +168,10 @@ pub struct SearchConfig {
     /// with `lines`: keep the cards of the best line available now or with this many more ink out of the inkwell
     /// while another card can be inked (0 = only this turn's line)
     pub hold: i32,
+    /// keep a character out of the inkwell when another card played this turn (with the ink about to be added)
+    /// makes it cheaper and affordable, e.g. Grandmother Willow's "next character costs 1 less" making a 1-cost
+    /// character free (unchanged if that would leave no ink move). The overlay turns it on.
+    pub discount_hold: bool,
 }
 
 fn focus_on() -> bool {
@@ -225,6 +229,7 @@ impl Default for SearchConfig {
             focus: true,
             expose: expose_on(),
             hold: 2,
+            discount_hold: false,
         }
     }
 }
@@ -317,6 +322,11 @@ impl Searchable for HumanPolicy {
         }
         if let Some(b) = sanity::challenge_first(g, p, &a, actions) {
             a = b;
+        }
+        if self.cfg.move_first {
+            if let Some(b) = sanity::move_first(g, p, &a, actions) {
+                a = b;
+            }
         }
         a
     }
@@ -639,7 +649,14 @@ impl SearchPolicy {
     /// The rollout bots; with `goal` = Some((p, goal)), p's side follows the goal.
     fn roll_pols_goal(&self, s: u64, goal: Option<(u8, Goal)>) -> [Box<dyn Policy>; 2] {
         let mk = |k: u64| -> Box<dyn Policy> {
-            let mut c = super::roster::spec(&self.cfg.roll).map(|x| x.cfg).or_else(|| bot_config(&self.cfg.roll)).expect("unknown rollout bot");
+            // the rollout bot's name may carry "+cfg:key=value,.." (roster::resolve adds "+cfg:ink_reach=false" for
+            // "-noreach"), which roster::spec doesn't read
+            let (roll, opts) = self.cfg.roll.split_once("+cfg:").unwrap_or((self.cfg.roll.as_str(), ""));
+            let mut c = super::roster::spec(roll).map(|x| x.cfg).or_else(|| bot_config(roll)).expect("unknown rollout bot");
+            for kv in opts.split(',').filter(|kv| !kv.is_empty()) {
+                let (k, v) = kv.split_once('=').expect("rollout bot setting: expected key=value");
+                c.set(k.trim(), v.trim()).expect("rollout bot setting");
+            }
             // rollouts stay light: the deep principles only when the rollout bot's name asks for them
             if !self.cfg.roll.contains("-deep") {
                 c.deep = super::deep::DeepCfg::default();
@@ -824,6 +841,12 @@ impl SearchPolicy {
                         if !lines.iter().any(|x| x.0 == k && x.1 == [b.clone()]) {
                             lines.push((k, vec![b]));
                         }
+                    }
+                }
+                // three on one, for a target no pair banishes (focus::triples)
+                for l in super::focus::triples(seen, p, acts, 1) {
+                    if let Some(k) = acts.iter().position(|x| *x == l[0]) {
+                        lines.push((k, l[1..].to_vec()));
                     }
                 }
             }
@@ -1014,7 +1037,10 @@ impl SearchPolicy {
         let inks: Vec<Action> = acts.iter().filter(|a| matches!(a, Action::Ink(_))).cloned().collect();
         let mut ink_cand = None;
         if !inks.is_empty() {
-            let (inks, unlock) = self.hold_pieces(seen, p, inks);
+            let (mut inks, unlock) = self.hold_pieces(seen, p, inks);
+            if self.cfg.discount_hold {
+                inks = hold_discounted(seen, p, inks);
+            }
             match self.base.ink_move(seen, p, inks.clone(), &acts) {
                 Ok(a) => {
                     self.last_how = "ink";
@@ -1065,6 +1091,53 @@ impl SearchPolicy {
         let i = self.search(g, seen, p, &acts, plan, neutral_last);
         let a = acts[i].clone();
         self.base.finish_move(seen, p, a, &acts)
+    }
+}
+
+/// Characters in p's hand that another play this turn makes cheaper and affordable, after inking one of `inks`
+/// (Grandmother Willow then a free 1-cost character, Akood et Emuti then a character 2 cheaper).
+pub fn discount_unlocked(g: &Game, p: u8, inks: &[Action]) -> Vec<Uid> {
+    let pols = || [super::greedy::quick(), super::greedy::quick()];
+    let cost = |h: &Game, y: Uid| h.char_cost(p, y, h.c(y).d.cost);
+    let mut out: Vec<Uid> = vec![];
+    for x in inks {
+        let mut h = g.clone_with(pols());
+        if h.do_action(x).is_err() {
+            continue;
+        }
+        let plays: Vec<Uid> = h.legal_actions().iter().filter_map(|a| match a {
+            Action::Play(r) => Some(*r),
+            _ => None,
+        }).collect();
+        for r in plays {
+            let before: Vec<(Uid, i32)> =
+                h.pl(p).hand.iter().filter(|&&y| y != r && h.c(y).d.is_char()).map(|&y| (y, cost(&h, y))).collect();
+            let mut h2 = h.clone_with(pols());
+            if h2.do_action(&Action::Play(r)).is_err() || h2.active != p {
+                continue;
+            }
+            let ink = h2.ink_available(p);
+            for (y, c0) in before {
+                if h2.pl(p).hand.contains(&y) && cost(&h2, y) < c0 && cost(&h2, y) <= ink && !out.contains(&y) {
+                    out.push(y);
+                }
+            }
+        }
+    }
+    out
+}
+
+/// The ink moves left after keeping `discount_unlocked` characters out of the inkwell (unchanged if none is left).
+pub fn hold_discounted(g: &Game, p: u8, inks: Vec<Action>) -> Vec<Action> {
+    let keep = discount_unlocked(g, p, &inks);
+    if keep.is_empty() {
+        return inks;
+    }
+    let other: Vec<Action> = inks.iter().filter(|a| !matches!(a, Action::Ink(u) if keep.contains(u))).cloned().collect();
+    if other.is_empty() {
+        inks
+    } else {
+        other
     }
 }
 
