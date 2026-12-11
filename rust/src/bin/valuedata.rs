@@ -3,6 +3,7 @@
 //!     valuedata selfplay --games 20000 --seed 1 --threads 4 --out data/value/self [--bots cody,matt,mooo] [--every 3]
 //!     valuedata selfplay --games 3000 --entries results/value-model/entries-search.json --out data/value/search
 //!
+//! --bots random: uniformly random legal moves.
 //! --minutes M: start no new game after M minutes.
 //! --entries: a JSON list of {"bot": roster name with search switch, "deck": ..}; each game is two different entries
 //!   (search bots' full games, so the model sees how strong play converts setups into wins).
@@ -205,6 +206,10 @@ impl Policy for Recorder {
 /// A bot by name: a roster name with its search switch ("zach+search:leaf=value,sims=36") through the roster, any
 /// other name through bot_config as before (so the old dumps' bots play exactly as they did).
 fn make_bot(name: &str, seed: u64) -> Box<dyn Policy> {
+    if name == "random" {
+        // uniformly random legal moves (fast bulk data, like fastsim)
+        return Box::new(lorcana::policy::RandomPolicy::new(seed, None));
+    }
     if name.contains("+search") || name.contains("-search") || bot_config(name).is_none() {
         let s = roster::resolve(name).unwrap_or_else(|e| panic!("{name}: {e}"));
         roster::build_spec(&s, seed)
