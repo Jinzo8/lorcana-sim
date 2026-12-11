@@ -196,10 +196,10 @@ pub fn spec(name: &str) -> Option<BotSpec> {
         cfg.lethal = true;
     }
     // deck notes on, except for the -v4 bots, which stay the Python bots move for move
-    cfg.notes = cfg.net != super::human::Net::V4;
+    cfg.notes = cfg.net != super::human::Net::V4 && !cfg.pure;
     // deep principles (bot/deep.rs) on at weight 1 for the same bots (Hayden, 2026-12-10); "-nodeep" turns them
     // off, "-deep@..." sets the pieces and weights
-    if cfg.net != super::human::Net::V4 {
+    if cfg.net != super::human::Net::V4 && !cfg.pure {
         cfg.deep = super::deep::DeepCfg::all();
     }
     let name: &'static str = match lower.as_str() {
@@ -208,7 +208,8 @@ pub fn spec(name: &str) -> Option<BotSpec> {
     };
     // the turn planner on by default (Hayden, 2026-12-10; results/turnplan), except for the -v4 bots (Python-identical)
     // and the bots that search by default (the planner adds nothing under the search)
-    let turnplan = (cfg.net != super::human::Net::V4 && search.is_none()).then(TurnPlanConfig::default);
+    // (HUMAN neither: it plays the human move model's own pick)
+    let turnplan = (cfg.net != super::human::Net::V4 && search.is_none() && !cfg.pure).then(TurnPlanConfig::default);
     let plan_under_search = matches!(lower.as_str(), "cody-v2" | "matt-v2");
     let turnplan = if plan_under_search { Some(TurnPlanConfig::default()) } else { turnplan };
     Some(BotSpec { name, cfg, allow_search, search, turnplan, plan_under_search })
@@ -293,6 +294,9 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
                 return Err(format!("{bot} is not allowed to use the search"));
             }
             let opts = sw["+search".len()..].trim_start_matches(':');
+            // HUMAN's search ("human+search") is the default search: HUMAN's instincts rank the moves and make the
+            // ink, effect and mulligan choices, MOOO plays out the rollouts (results/human-bot: 54% vs MOOO and
+            // 63.6% human agreement, against 45% and 62.3% with HUMAN in the rollouts, "human+search:roll=human")
             s.search = Some(parse_search(s.search.clone().unwrap_or_else(default_search), opts)?);
         }
         sw => return Err(format!("unknown bot switch {sw} (+search, -search)")),
@@ -369,8 +373,8 @@ pub fn resolve(name: &str) -> Result<BotSpec, String> {
     // with the search on, the planner only when the name asks for it ("+turnplan+search"); without it, on for every
     // bot but the -v4 ones ("zach-search" plays as "mooo")
     // nor for the "-race" / "-lethal" bots, whose lethal finder runs inside the bot's own move choice, which the
-    // planner replaces ("+turnplan" still turns it on)
-    s.turnplan = ((s.search.is_none() || s.plan_under_search) && s.cfg.net != super::human::Net::V4 && !s.cfg.lethal && s.cfg.race == 0.0)
+    // planner replaces ("+turnplan" still turns it on); nor for HUMAN (`pure`), which plays the human model's pick
+    s.turnplan = ((s.search.is_none() || s.plan_under_search) && s.cfg.net != super::human::Net::V4 && !s.cfg.lethal && s.cfg.race == 0.0 && !s.cfg.pure)
         .then(TurnPlanConfig::default);
     if plan.is_some() {
         s.turnplan = plan;
