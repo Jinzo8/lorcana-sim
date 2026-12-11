@@ -10,7 +10,7 @@ compared game for game.
     python tools/overlay_bench.py --opp cody --opp mooo-v4 --games 288
     python tools/overlay_bench.py --no-base             # skip the plain search bot
 
-Builds rust/src/bin/overlay_bench.rs (release) first. Writes results/overlay-bench/<tag>/ (jobs, results, README.md
+Builds rust/src/bin/overlay_bench.rs (release) first. Writes results/overlay-bench/<tag>/ (jobs, results, table.md
 table) and prints the table.
 """
 import argparse
@@ -141,7 +141,7 @@ def main():
         print(lines[-1], flush=True)
     lines += ["", "Info-first changed the overlay's move in "
               + ", ".join(f"{s['reordered']} of {s['calls']} decisions vs {o}" for o, s in summary.items()) + "."]
-    open(os.path.join(out_dir, "README.md"), "w").write("\n".join(lines) + "\n")
+    open(os.path.join(out_dir, "table.md"), "w").write("\n".join(lines) + "\n")
     json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w"), indent=1)
     print("\n".join(lines))
 
