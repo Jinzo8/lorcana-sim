@@ -278,3 +278,7 @@
 {"stage":"semifinal","a":"ZACH","b":"MATT-CLASSIC","g":4,"seed":3510104,"a_first":false,"w":1.0,"lore":[20,7],"turns":12,"deck_a":"amber-steel-worlds","deck_b":"princess-aggro-worlds"}
 {"stage":"final","a":"ZACH","b":"MOOO-PLAN","g":0,"seed":3520000,"a_first":true,"w":0.0,"lore":[13,20],"turns":18,"deck_a":"amber-steel-worlds","deck_b":"amethyst-ruby-glasgow"}
 {"stage":"final","a":"ZACH","b":"MOOO-PLAN","g":1,"seed":3520001,"a_first":true,"w":1.0,"lore":[21,8],"turns":15,"deck_a":"amber-steel-worlds","deck_b":"amethyst-ruby-glasgow"}
+{"stage":"final","a":"ZACH","b":"MOOO-PLAN","g":2,"seed":3520002,"a_first":false,"w":1.0,"lore":[20,15],"turns":16,"deck_a":"amber-steel-worlds","deck_b":"amethyst-ruby-glasgow"}
+{"stage":"final","a":"ZACH","b":"MOOO-PLAN","g":3,"seed":3520003,"a_first":false,"w":0.0,"lore":[14,20],"turns":21,"deck_a":"amber-steel-worlds","deck_b":"amethyst-ruby-glasgow"}
+{"stage":"final","a":"ZACH","b":"MOOO-PLAN","g":4,"seed":3520004,"a_first":true,"w":1.0,"lore":[20,0],"turns":11,"deck_a":"amber-steel-worlds","deck_b":"amethyst-ruby-glasgow"}
+{"stage":"final","a":"ZACH","b":"MOOO-PLAN","g":5,"seed":3520005,"a_first":false,"w":1.0,"lore":[20,1],"turns":14,"deck_a":"amber-steel-worlds","deck_b":"amethyst-ruby-glasgow"}

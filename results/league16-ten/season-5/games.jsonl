@@ -1,0 +1,14 @@
+{"stage":"regular","a":"MOOO","b":"CODY-CLASSIC","g":0,"seed":6000054,"a_first":true,"w":1.0,"lore":[20,14],"turns":33,"deck_a":"amber-ruby-actions-glasgow","deck_b":"amethyst-steel-ccq"}
+{"stage":"regular","a":"STARSCREEN","b":"MATT","g":0,"seed":6000078,"a_first":true,"w":0.0,"lore":[15,20],"turns":28,"deck_a":"detectives-worlds","deck_b":"amber-amethyst-glasgow"}
+{"stage":"regular","a":"ZACH","b":"MATT-CLASSIC","g":0,"seed":6000028,"a_first":true,"w":1.0,"lore":[20,14],"turns":11,"deck_a":"amber-steel-worlds","deck_b":"princess-aggro-worlds"}
+{"stage":"regular","a":"MOOO-RACE","b":"MOOO-MCTS-PUCT","g":0,"seed":6000120,"a_first":true,"w":1.0,"lore":[20,4],"turns":19,"deck_a":"mickey-minnie-glasgow","deck_b":"shere-khan-top-deck-keep"}
+{"stage":"regular","a":"MOOO-MCTS","b":"MOOO-LINES","g":0,"seed":6000138,"a_first":true,"w":1.0,"lore":[20,16],"turns":25,"deck_a":"emerald-amethyst-red","deck_b":"circle-of-life-worlds"}
+{"stage":"regular","a":"KRISTON-MCTS","b":"CODY","g":0,"seed":6000100,"a_first":true,"w":0.0,"lore":[11,20],"turns":26,"deck_a":"merida-ink-inc-5k","deck_b":"princesses-barcelona"}
+{"stage":"regular","a":"MOOO-PLAN","b":"MOOO-GUESS","g":0,"seed":6000168,"a_first":true,"w":1.0,"lore":[21,0],"turns":17,"deck_a":"amethyst-ruby-glasgow","deck_b":"amber-emerald-songs-barcelona"}
+{"stage":"regular","a":"MOOO-TURNPLAN","b":"ZACH-MCTS","g":0,"seed":6000154,"a_first":true,"w":1.0,"lore":[21,16],"turns":23,"deck_a":"emerald-steel-mexico","deck_b":"steelsong-barcelona"}
+{"stage":"regular","a":"MOOO","b":"MATT-CLASSIC","g":0,"seed":6000056,"a_first":true,"w":0.0,"lore":[2,20],"turns":16,"deck_a":"amber-ruby-actions-glasgow","deck_b":"princess-aggro-worlds"}
+{"stage":"regular","a":"KRISTON-MCTS","b":"CODY-CLASSIC","g":0,"seed":6000104,"a_first":true,"w":1.0,"lore":[20,4],"turns":39,"deck_a":"merida-ink-inc-5k","deck_b":"amethyst-steel-ccq"}
+{"stage":"regular","a":"MOOO-RACE","b":"MATT","g":0,"seed":6000124,"a_first":true,"w":1.0,"lore":[22,2],"turns":15,"deck_a":"mickey-minnie-glasgow","deck_b":"amber-amethyst-glasgow"}
+{"stage":"regular","a":"MOOO-MCTS","b":"CODY","g":0,"seed":6000142,"a_first":true,"w":1.0,"lore":[20,12],"turns":25,"deck_a":"emerald-amethyst-red","deck_b":"princesses-barcelona"}
+{"stage":"regular","a":"MOOO-TURNPLAN","b":"MOOO-MCTS-PUCT","g":0,"seed":6000158,"a_first":true,"w":1.0,"lore":[20,0],"turns":17,"deck_a":"emerald-steel-mexico","deck_b":"shere-khan-top-deck-keep"}
+{"stage":"regular","a":"MOOO-PLAN","b":"MOOO-LINES","g":0,"seed":6000172,"a_first":true,"w":0.0,"lore":[15,22],"turns":34,"deck_a":"amethyst-ruby-glasgow","deck_b":"circle-of-life-worlds"}
