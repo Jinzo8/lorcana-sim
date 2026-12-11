@@ -1605,6 +1605,9 @@ impl Game {
                         self.use_discounts(p, u); // a free play doesn't use up discounts
                     }
                     let from_discard = self.c(u).zone == Zone::Discard;
+                    if from_discard {
+                        self.remember_me_lock(p, d.name);
+                    }
                     self.enter_play(u, None)?;
                     if from_discard && self.c(u).zone == Zone::Play {
                         self.cm(u).exerted = true; // The Horned King - Merciless Master
@@ -1641,6 +1644,9 @@ impl Game {
                 }
                 self.pay_ink(p, cost)?;
                 self.use_discounts(p, u);
+                if self.c(u).zone == Zone::Discard {
+                    self.remember_me_lock(p, d.name);
+                }
                 if let Some(t2) = *t2 {
                     self.merge_under(t, t2);
                 }
@@ -1813,6 +1819,15 @@ impl Game {
         b.under.clear();
         b.exerted = false;
         b.damage = 0;
+    }
+
+    /// Remember Me (14-29): a character played from the discard under its turn effect locks its name for the rest
+    /// of the turn ("you can't play characters with the same name as characters you played this way this turn").
+    /// The lock is kept in turn_fx under seat p + 2 so it clears with the turn and can't match a (seat, effect) key.
+    fn remember_me_lock(&mut self, p: u8, name: &'static str) {
+        if self.turn_fx.contains(&(p, "discard_play")) {
+            self.turn_fx.push((p + 2, name));
+        }
     }
 
     pub fn enter_play(&mut self, u: Uid, shift_onto: Option<Uid>) -> Res {

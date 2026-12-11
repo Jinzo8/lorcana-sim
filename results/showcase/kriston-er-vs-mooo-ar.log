@@ -1,0 +1,244 @@
+
+== T1 P0 | lore 0-0 | ink 0 vs 0 | hand 7 vs 7 | deck 53
+   hand: Rivera Family Photo(1), Tod (Clever)(3), Strike a Good Match(2), Another Tale to Spin(2), Lyle Tiberius Rourke (Adventurer)(2), Rivera Family Photo(1), Inner Strength(1)
+   mine: 
+   opp : 
+   P0 ink Rivera Family Photo   [7 options, 0 quests, ink left 0]
+   P0 PLAY Rivera Family Photo (1)   [3 options, 0 quests, ink left 1]
+   P0 end   [1 options, 0 quests, ink left 0]
+
+== T2 P1 | lore 0-0 | ink 0 vs 1 | hand 8 vs 5 | deck 52
+   hand: Della's Moon Lullaby(2), Copper (On)(6), The Horseman Strikes!(3), Rivera Family Photo(1), Inner Strength(1), Olaf (Snowman)(9), Miguel Rivera (Accomplished)(5), Red Alert(4)
+   mine: 
+   opp : [Rivera Family Photo]
+   P1 ink Copper (On)   [8 options, 0 quests, ink left 0]
+   P1 PLAY Rivera Family Photo (1)   [3 options, 0 quests, ink left 1]
+   P1 end   [1 options, 0 quests, ink left 0]
+
+== T3 P0 | lore 0-0 | ink 1 vs 1 | hand 6 vs 6 | deck 52
+   hand: Tod (Clever)(3), Strike a Good Match(2), Another Tale to Spin(2), Lyle Tiberius Rourke (Adventurer)(2), Inner Strength(1), Olaf (Snowman)(9)
+   mine: [Rivera Family Photo]
+   opp : [Rivera Family Photo]
+   P0 ink Another Tale to Spin   [9 options, 0 quests, ink left 1]
+   P0 PLAY Lyle Tiberius Rourke (Adventurer) (2)   [5 options, 0 quests, ink left 2]
+      P0 may_effect: True  (of True, False)
+      P0 discard_own: Inner Strength  (of Tod (Clever), Strike a Good Match, Inner Strength, Olaf (Snowman), Tod (Clever))
+   P0 end   [1 options, 0 quests, ink left 0]
+
+== T4 P1 | lore 0-0 | ink 1 vs 2 | hand 7 vs 4 | deck 51
+   hand: Della's Moon Lullaby(2), The Horseman Strikes!(3), Inner Strength(1), Olaf (Snowman)(9), Miguel Rivera (Accomplished)(5), Red Alert(4), Jebidiah Farnsworth (Cookie)(2)
+   mine: [Rivera Family Photo]
+   opp : [Rivera Family Photo] | Lyle Tiberius Rourke (Adventurer) 2/2 L1
+   P1 ink The Horseman Strikes!   [9 options, 0 quests, ink left 1]
+   P1 PLAY Jebidiah Farnsworth (Cookie) (2)   [5 options, 0 quests, ink left 2]
+   P1 end   [1 options, 0 quests, ink left 0]
+
+== T5 P0 | lore 0-0 | ink 2 vs 2 | hand 5 vs 5 | deck 50
+   hand: Tod (Clever)(3), Strike a Good Match(2), Olaf (Snowman)(9), Tod (Clever)(3), Retro Evolution Device(3)
+   mine: [Rivera Family Photo] | Lyle Tiberius Rourke (Adventurer) 2/2 L1
+   opp : [Rivera Family Photo] | Jebidiah Farnsworth (Cookie) 3/3 L0
+   P0 ink Strike a Good Match   [9 options, 1 quests, ink left 2]
+   P0 PLAY Retro Evolution Device (3)   [5 options, 1 quests, ink left 3]
+   P0 end   [2 options, 1 quests, ink left 0]
+
+== T6 P1 | lore 0-0 | ink 2 vs 3 | hand 6 vs 3 | deck 50
+   hand: Della's Moon Lullaby(2), Inner Strength(1), Olaf (Snowman)(9), Miguel Rivera (Accomplished)(5), Red Alert(4), Rivera Family Photo(1)
+   mine: [Rivera Family Photo] | Jebidiah Farnsworth (Cookie) 3/3 L0
+   opp : [Rivera Family Photo] | Lyle Tiberius Rourke (Adventurer) 2/2 L1 | [Retro Evolution Device]
+   P1 ink Inner Strength   [11 options, 0 quests, ink left 2]
+   P1 PLAY Rivera Family Photo (1)   [5 options, 0 quests, ink left 3]
+   P1 gen_ability gen_ability 87 0   [5 options, 0 quests, ink left 2]
+      P1 choose_mode: 0  (of 0, 1)
+   P1 gen_ability gen_ability 84 0   [3 options, 0 quests, ink left 1]
+      P1 choose_mode: 0  (of 0, 1)
+   P1 end   [2 options, 0 quests, ink left 0]
+
+== T7 P0 | lore 0-0 | ink 3 vs 3 | hand 4 vs 4 | deck 49
+   hand: Tod (Clever)(3), Olaf (Snowman)(9), Tod (Clever)(3), Retro Evolution Device(3)
+   mine: [Rivera Family Photo] | Lyle Tiberius Rourke (Adventurer) 2/2 L1 | [Retro Evolution Device]
+   opp : [Rivera Family Photo] | Jebidiah Farnsworth (Cookie) 3/3 L0 | [Rivera Family Photo]
+   P0 ink Retro Evolution Device   [9 options, 1 quests, ink left 3]
+   P0 PLAY Tod (Clever) (3)   [5 options, 1 quests, ink left 4]
+      P0 discard_own: Retro Evolution Device  (of Olaf (Snowman), Tod (Clever), Another Tale to Spin, Retro Evolution Device)
+   P0 end   [5 options, 1 quests, ink left 1]
+
+== T8 P1 | lore 0-0 | ink 3 vs 4 | hand 5 vs 3 | deck 45
+   hand: Della's Moon Lullaby(2), Olaf (Snowman)(9), Miguel Rivera (Accomplished)(5), Red Alert(4), Rivera Family Photo(1)
+   mine: [Rivera Family Photo] | Jebidiah Farnsworth (Cookie) 3/3 L0 | [Rivera Family Photo]
+   opp : [Rivera Family Photo] | Lyle Tiberius Rourke (Adventurer) 2/2 L1 | [Retro Evolution Device] | Tod (Clever) 1/2 L1
+   P1 ink Della's Moon Lullaby   [10 options, 0 quests, ink left 3]
+   P1 PLAY Rivera Family Photo (1)   [5 options, 0 quests, ink left 4]
+   P1 gen_ability gen_ability 87 0   [4 options, 0 quests, ink left 3]
+      P1 choose_mode: 0  (of 0, 1)
+   P1 gen_ability gen_ability 84 0   [3 options, 0 quests, ink left 2]
+      P1 choose_mode: 0  (of 0, 1)
+   P1 gen_ability gen_ability 86 0   [2 options, 0 quests, ink left 1]
+      P1 choose_mode: 0  (of 0, 1)
+   P1 end   [1 options, 0 quests, ink left 0]
+
+== T9 P0 | lore 0-0 | ink 4 vs 4 | hand 4 vs 3 | deck 46
+   hand: Olaf (Snowman)(9), Tod (Clever)(3), Another Tale to Spin(2), To Wither a Flower(4)
+   mine: [Rivera Family Photo] | Lyle Tiberius Rourke (Adventurer) 2/2 L1 | [Retro Evolution Device] | Tod (Clever) 1/2 L1
+   opp : [Rivera Family Photo] | Jebidiah Farnsworth (Cookie) 3/3 L0 | [Rivera Family Photo] | [Rivera Family Photo]
+   P0 ink Another Tale to Spin   [13 options, 2 quests, ink left 4]
+   P0 PLAY Tod (Clever) (3)   [7 options, 2 quests, ink left 5]
+      P0 discard_own: To Wither a Flower  (of Olaf (Snowman), To Wither a Flower, Tod (Clever), Strange Things)
+   P0 gen_ability gen_ability 50 0   [5 options, 2 quests, ink left 2]
+      P0 choose_mode: 0  (of 0, 1)
+   P0 gen_ability gen_ability 53 0   [5 options, 2 quests, ink left 1]
+      P0 dino_banish: Tod (Clever)  (of Lyle Tiberius Rourke (Adventurer), Tod (Clever), Tod (Clever))
+      P0 discard_own: Strange Things  (of Olaf (Snowman), Strange Things, Inner Strength, Strike a Good Match)
+   P0 SING Strike a Good Match with Lyle Tiberius Rourke (Adventurer)   [3 options, 1 quests, ink left 0]
+      P0 discard_own: Inner Strength  (of Olaf (Snowman), Inner Strength, Strike a Good Match, Max Goof (Karaoke))
+   P0 end   [1 options, 0 quests, ink left 0]
+
+== T10 P1 | lore 0-0 | ink 4 vs 5 | hand 4 vs 3 | deck 38
+   hand: Olaf (Snowman)(9), Miguel Rivera (Accomplished)(5), Red Alert(4), Olaf (Snowman)(9)
+   mine: [Rivera Family Photo] | Jebidiah Farnsworth (Cookie) 3/3 L0 | [Rivera Family Photo] | [Rivera Family Photo]
+   opp : [Rivera Family Photo] | Lyle Tiberius Rourke (Adventurer) 2/2 L1 x | [Retro Evolution Device] | Tod (Clever) 1/2 L1 | [The Torn Corner] | Tod (Clever) 1/2 L1
+   P1 ink Red Alert   [8 options, 0 quests, ink left 4]
+   P1 PLAY Olaf (Snowman) (9)   [6 options, 0 quests, ink left 5]
+   P1 CHALLENGE Jebidiah Farnsworth (Cookie) 3/3 L0 -> Lyle Tiberius Rourke (Adventurer) 2/2 L1 x   [4 options, 0 quests, ink left 1]
+   P1 gen_ability gen_ability 87 0   [4 options, 0 quests, ink left 1]
+      P1 choose_mode: 1  (of 0, 1)
+   P1 end   [1 options, 0 quests, ink left 0]
+
+== T11 P0 | lore 0-1 | ink 5 vs 5 | hand 4 vs 2 | deck 37
+   hand: Olaf (Snowman)(9), Strike a Good Match(2), Max Goof (Karaoke)(3), The Leviathan (Guardian)(10)
+   mine: [Rivera Family Photo] | [Retro Evolution Device] | Tod (Clever) 1/2 L1 | [The Torn Corner] | Tod (Clever) 1/2 L1
+   opp : [Rivera Family Photo] | Jebidiah Farnsworth (Cookie) 3/1(-2) L0 x | [Rivera Family Photo] | [Rivera Family Photo] | Olaf (Snowman) 4/4 L2
+   P0 SING Strike a Good Match with Tod (Clever)   [13 options, 2 quests, ink left 5]
+      P0 discard_own: Olaf (Snowman)  (of Olaf (Snowman), Max Goof (Karaoke), The Leviathan (Guardian), Malicious, Mean, and Scary, Olaf (Snowman))
+   P0 PLAY Olaf (Snowman) (9)   [12 options, 1 quests, ink left 5]
+   P0 gen_ability gen_ability 53 0   [8 options, 1 quests, ink left 2]
+      P0 dino_banish: Olaf (Snowman)  (of Tod (Clever), Tod (Clever), Olaf (Snowman))
+      P0 dino_play: The Leviathan (Guardian)  (of Max Goof (Karaoke), The Leviathan (Guardian))
+   P0 ink Malicious, Mean, and Scary   [7 options, 1 quests, ink left 1]
+   P0 gen_ability gen_ability 50 0   [4 options, 1 quests, ink left 2]
+      P0 choose_mode: 1  (of 0, 1)
+   P0 quest Tod (Clever) (+1)   [3 options, 1 quests, ink left 1]
+   P0 gen_ability gen_ability 59 0   [2 options, 0 quests, ink left 1]
+   P0 end   [1 options, 0 quests, ink left 0]
+
+== T12 P1 | lore 0-2 | ink 5 vs 6 | hand 3 vs 2 | deck 37
+   hand: Miguel Rivera (Accomplished)(5), Olaf (Snowman)(9), Jebidiah Farnsworth (Cookie)(2)
+   mine: [Rivera Family Photo] | [Rivera Family Photo] | [Rivera Family Photo]
+   opp : [Rivera Family Photo] | [Retro Evolution Device] | Tod (Clever) 1/2 L1 x | [The Torn Corner] | Tod (Clever) 1/2 L1 x | The Leviathan (Guardian) 10/10 L3
+   P1 ink Jebidiah Farnsworth (Cookie)   [9 options, 0 quests, ink left 5]
+   P1 PLAY Olaf (Snowman) (9)   [6 options, 0 quests, ink left 6]
+   P1 gen_ability gen_ability 87 0   [4 options, 0 quests, ink left 2]
+      P1 choose_mode: 1  (of 0, 1)
+   P1 gen_ability gen_ability 84 0   [3 options, 0 quests, ink left 1]
+      P1 choose_mode: 1  (of 0, 1)
+   P1 end   [1 options, 0 quests, ink left 0]
+
+== T13 P0 | lore 0-2 | ink 6 vs 6 | hand 3 vs 1 | deck 33
+   hand: Max Goof (Karaoke)(3), The Torn Corner(3), Improvise(1)
+   mine: [Rivera Family Photo] | [Retro Evolution Device] | Tod (Clever) 1/2 L1 | [The Torn Corner] | Tod (Clever) 1/2 L1 | The Leviathan (Guardian) 10/10 L3
+   opp : [Rivera Family Photo] | [Rivera Family Photo] | [Rivera Family Photo] | Olaf (Snowman) 4/4 L2
+   P0 quest The Leviathan (Guardian) (+3)   [13 options, 3 quests, ink left 6]
+   P0 quest Tod (Clever) (+1)   [12 options, 2 quests, ink left 6]
+   P0 quest Tod (Clever) (+1)   [11 options, 1 quests, ink left 6]
+   P0 PLAY Max Goof (Karaoke) (3)   [10 options, 0 quests, ink left 6]
+   P0 gen_ability gen_ability 50 0   [7 options, 0 quests, ink left 3]
+      P0 choose_mode: 1  (of 0, 1)
+   P0 gen_ability gen_ability 59 0   [5 options, 0 quests, ink left 2]
+   P0 ink The Torn Corner   [6 options, 0 quests, ink left 1]
+   P0 PLAY Improvise (1)   [3 options, 0 quests, ink left 2]
+      P0 buff: Max Goof (Karaoke)  (of Tod (Clever), Tod (Clever), The Leviathan (Guardian), Max Goof (Karaoke), Olaf (Snowman))
+   P0 gen_ability gen_ability 53 0   [2 options, 0 quests, ink left 1]
+      P0 dino_banish: Tod (Clever)  (of Tod (Clever), Tod (Clever), The Leviathan (Guardian), Max Goof (Karaoke))
+      P0 may_effect: True  (of True, False)
+      P0 discard_own: Prince Phillip (Vanquisher)  (of Prince Phillip (Vanquisher), Lyle Tiberius Rourke (Adventurer))
+   P0 end   [1 options, 0 quests, ink left 0]
+
+== T14 P1 | lore 1-6 | ink 6 vs 7 | hand 2 vs 1 | deck 36
+   hand: Miguel Rivera (Accomplished)(5), Hercules (Young)(2)
+   mine: [Rivera Family Photo] | [Rivera Family Photo] | [Rivera Family Photo] | Olaf (Snowman) 4/4 L2
+   opp : [Rivera Family Photo] | [Retro Evolution Device] | [The Torn Corner] | Tod (Clever) 1/2 L1 x | The Leviathan (Guardian) 10/10 L3 x | Max Goof (Karaoke) 1/3 L1 | Lyle Tiberius Rourke (Adventurer) 2/2 L1
+   P1 PLAY Miguel Rivera (Accomplished) (5)   [9 options, 1 quests, ink left 6]
+      P1 return_to_hand: Olaf (Snowman)  (of Roller Bob (Sid's), Liquidator (Iced), Olaf (Snowman), Liquidator (Iced), Olaf (Snowman), Jebidiah Farnsworth (Cookie))
+   P1 ink Olaf (Snowman)   [8 options, 1 quests, ink left 1]
+   P1 PLAY Hercules (Young) (2)   [8 options, 1 quests, ink left 2]
+      P1 may_hoisted: True  (of True, False)
+      P1 return_to_hand: Olaf (Snowman)  (of Inner Strength, Roller Bob (Sid's), Inner Strength, Rivera Family Photo, Liquidator (Iced), Raging Storm, Time to Go!, Liquidator (Iced), Raging Storm, Olaf (Snowman), Jebidiah Farnsworth (Cookie))
+   P1 CHALLENGE Olaf (Snowman) 4/4 L2 -> Tod (Clever) 1/2 L1 x   [4 options, 1 quests, ink left 0]
+   P1 end   [1 options, 0 quests, ink left 0]
+
+== T15 P0 | lore 6-1 | ink 7 vs 7 | hand 2 vs 1 | deck 29
+   hand: Lyle Tiberius Rourke (Adventurer)(2), Strange Things(4)
+   mine: [Rivera Family Photo] | [Retro Evolution Device] | [The Torn Corner] | The Leviathan (Guardian) 10/10 L3 | Max Goof (Karaoke) 1/3 L1 | Lyle Tiberius Rourke (Adventurer) 2/2 L1
+   opp : [Rivera Family Photo] | [Rivera Family Photo] | [Rivera Family Photo] | Olaf (Snowman) 4/3(-1) L2 x | Miguel Rivera (Accomplished) 4/5 L1 | Hercules (Young) 2/1 L1
+   P0 CHALLENGE The Leviathan (Guardian) 10/10 L3 -> Olaf (Snowman) 4/3(-1) L2 x   [15 options, 3 quests, ink left 7]
+   P0 PLAY Lyle Tiberius Rourke (Adventurer) (2)   [10 options, 2 quests, ink left 7]
+      P0 may_effect: True  (of True, False)
+      P0 discard_own: Strange Things  (of Strange Things, Improvise)
+   P0 quest Max Goof (Karaoke) (+4)   [7 options, 2 quests, ink left 5]
+   P0 quest Lyle Tiberius Rourke (Adventurer) (+1)   [6 options, 1 quests, ink left 5]
+   P0 gen_ability gen_ability 50 0   [5 options, 0 quests, ink left 5]
+      P0 choose_mode: 1  (of 0, 1)
+   P0 gen_ability gen_ability 59 0   [4 options, 0 quests, ink left 4]
+   P0 PLAY Improvise (1)   [5 options, 0 quests, ink left 3]
+      P0 buff: Lyle Tiberius Rourke (Adventurer)  (of The Leviathan (Guardian), Max Goof (Karaoke), Lyle Tiberius Rourke (Adventurer), Lyle Tiberius Rourke (Adventurer), Miguel Rivera (Accomplished), Hercules (Young))
+   P0 PLAY Lyle Tiberius Rourke (Adventurer) (2)   [6 options, 0 quests, ink left 2]
+      P0 may_effect: True  (of True, False)
+      P0 discard_own: Inner Strength  (of Inner Strength, The Leviathan (Guardian))
+   P0 end   [1 options, 0 quests, ink left 0]
+      P0 order: 17  (of 17, 18, 19)
+      P0 order: 18  (of 18, 19)
+
+== T16 P1 | lore 0-12 | ink 7 vs 7 | hand 2 vs 1 | deck 35
+   hand: Olaf (Snowman)(9), Or Rewrite History!(3)
+   mine: [Rivera Family Photo] | [Rivera Family Photo] | [Rivera Family Photo] | Miguel Rivera (Accomplished) 4/5 L1 | Hercules (Young) 2/1 L1
+   opp : [Rivera Family Photo] | [Retro Evolution Device] | [The Torn Corner] | The Leviathan (Guardian) 10/6(-4) L3 x | Max Goof (Karaoke) 1/3 L4 x | Lyle Tiberius Rourke (Adventurer) 2/2 L1 x | Lyle Tiberius Rourke (Adventurer) 2/2 L1 | Lyle Tiberius Rourke (Adventurer) 2/2 L1
+   P1 ink Olaf (Snowman)   [17 options, 2 quests, ink left 7]
+   P1 CHALLENGE Miguel Rivera (Accomplished) 4/5 L1 -> Max Goof (Karaoke) 1/3 L4 x   [14 options, 2 quests, ink left 8]
+   P1 gen_ability gen_ability 87 0   [8 options, 1 quests, ink left 8]
+      P1 choose_mode: 1  (of 0, 1)
+   P1 gen_ability gen_ability 84 0   [7 options, 1 quests, ink left 7]
+      P1 choose_mode: 1  (of 0, 1)
+   P1 gen_ability gen_ability 86 0   [6 options, 1 quests, ink left 6]
+      P1 choose_mode: 1  (of 0, 1)
+   P1 PLAY Or Rewrite History! (3)   [5 options, 1 quests, ink left 5]
+      P1 return_to_hand: Olaf (Snowman)  (of Roller Bob (Sid's), Liquidator (Iced), Liquidator (Iced), Jebidiah Farnsworth (Cookie), Olaf (Snowman))
+   P1 CHALLENGE Hercules (Young) 2/1 L1 -> Lyle Tiberius Rourke (Adventurer) 2/2 L1 x   [4 options, 1 quests, ink left 2]
+   P1 end   [1 options, 0 quests, ink left 2]
+
+== T17 P0 | lore 12-3 | ink 7 vs 8 | hand 2 vs 1 | deck 24
+   hand: The Leviathan (Guardian)(10), Rivera Family Photo(1)
+   mine: [Rivera Family Photo] | [Retro Evolution Device] | [The Torn Corner] | The Leviathan (Guardian) 10/6(-4) L3 | Lyle Tiberius Rourke (Adventurer) 2/2 L1 | Lyle Tiberius Rourke (Adventurer) 2/2 L1
+   opp : [Rivera Family Photo] | [Rivera Family Photo] | [Rivera Family Photo] | Miguel Rivera (Accomplished) 4/4(-1) L1 x
+   P0 quest The Leviathan (Guardian) (+3)   [12 options, 3 quests, ink left 7]
+   P0 quest Lyle Tiberius Rourke (Adventurer) (+1)   [10 options, 2 quests, ink left 7]
+   P0 quest Lyle Tiberius Rourke (Adventurer) (+1)   [8 options, 1 quests, ink left 7]
+   P0 gen_ability gen_ability 50 0   [6 options, 0 quests, ink left 7]
+      P0 choose_mode: 1  (of 0, 1)
+   P0 PLAY Rivera Family Photo (1)   [5 options, 0 quests, ink left 6]
+   P0 gen_ability gen_ability 48 0   [4 options, 0 quests, ink left 5]
+      P0 choose_mode: 1  (of 0, 1)
+   P0 gen_ability gen_ability 59 0   [3 options, 0 quests, ink left 4]
+   P0 gen_ability gen_ability 53 0   [4 options, 0 quests, ink left 3]
+   P0 end   [2 options, 0 quests, ink left 2]
+      P0 order: 21  (of 21, 22)
+
+== T18 P1 | lore 3-19 | ink 8 vs 7 | hand 2 vs 1 | deck 34
+   hand: Olaf (Snowman)(9), Della's Moon Lullaby(2)
+   mine: [Rivera Family Photo] | [Rivera Family Photo] | [Rivera Family Photo] | Miguel Rivera (Accomplished) 4/4(-1) L1
+   opp : [Rivera Family Photo] | [Retro Evolution Device] | [The Torn Corner] | Lyle Tiberius Rourke (Adventurer) 2/2 L1 x | Lyle Tiberius Rourke (Adventurer) 2/2 L1 x | [Rivera Family Photo] | The Leviathan (Guardian) 10/10 L3
+   P1 ink Della's Moon Lullaby   [12 options, 1 quests, ink left 8]
+   P1 PLAY Olaf (Snowman) (9)   [8 options, 1 quests, ink left 9]
+   P1 CHALLENGE Miguel Rivera (Accomplished) 4/4(-1) L1 -> Lyle Tiberius Rourke (Adventurer) 2/2 L1 x   [7 options, 1 quests, ink left 6]
+   P1 gen_ability gen_ability 87 0   [4 options, 0 quests, ink left 6]
+      P1 choose_mode: 1  (of 0, 1)
+   P1 gen_ability gen_ability 84 0   [3 options, 0 quests, ink left 5]
+      P1 choose_mode: 1  (of 0, 1)
+   P1 gen_ability gen_ability 86 0   [2 options, 0 quests, ink left 4]
+      P1 choose_mode: 1  (of 0, 1)
+   P1 end   [1 options, 0 quests, ink left 3]
+
+== T19 P0 | lore 17-6 | ink 7 vs 9 | hand 2 vs 0 | deck 22
+   hand: Malicious, Mean, and Scary(3), Retro Evolution Device(3)
+   mine: [Rivera Family Photo] | [Retro Evolution Device] | [The Torn Corner] | Lyle Tiberius Rourke (Adventurer) 2/2 L1 | [Rivera Family Photo] | The Leviathan (Guardian) 10/10 L3
+   opp : [Rivera Family Photo] | [Rivera Family Photo] | [Rivera Family Photo] | Miguel Rivera (Accomplished) 4/2(-3) L1 x | Olaf (Snowman) 4/4 L2
+   P0 quest The Leviathan (Guardian) (+3)   [13 options, 2 quests, ink left 7]
+RESULT winner Some(0) turn 19 lore 20-6
