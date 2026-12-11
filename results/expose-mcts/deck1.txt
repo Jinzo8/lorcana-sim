@@ -1,0 +1,23 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amber-steel-worlds       value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amber-steel-worlds       value 0 policy true
+[1/10 112s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[2/10 119s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[3/10 139s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[4/10 154s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[5/10 155s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[6/10 207s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[7/10 211s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[8/10 235s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[9/10 376s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[10/10 385s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+
+10 matches in 385.0s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   EXPOSE      amber-steel-worlds          15   5-0-5   13-13
+2   NOEXPOSE    amber-steel-worlds          15   5-0-5   13-13
+
+games won, row vs column:
+                EXPOSE   NOEXPOSE
+EXPOSE               -      13-13
+NOEXPOSE         13-13          -

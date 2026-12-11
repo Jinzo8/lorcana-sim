@@ -1,0 +1,23 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2 value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2 value 0 policy true
+[1/10 3s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[2/10 4s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[3/10 5s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[4/10 8s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[5/10 9s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[6/10 11s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[7/10 12s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[8/10 12s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[9/10 15s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[10/10 18s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+
+10 matches in 17.9s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NOEXPOSE    ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2    21   7-0-3    14-8
+2   EXPOSE      ids:13-87*4,12-159*4,11-159*4,11-72*4,14-152*2,10-160*4,13-81*3,11-77*1,13-92*4,10-147*3,13-156*4,13-84*3,13-99*4,12-82*4,14-155*4,13-173*2,9-163*1,11-94*3,9-97*2     9   3-0-7    8-14
+
+games won, row vs column:
+              NOEXPOSE     EXPOSE
+NOEXPOSE             -       14-8
+EXPOSE            8-14          -

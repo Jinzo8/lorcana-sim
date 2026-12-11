@@ -1,0 +1,47 @@
+{
+ "mooo+search": {
+  "games": 288,
+  "wins": 134,
+  "rate": 0.4652777777777778,
+  "first": [
+   75,
+   144
+  ],
+  "calls": 10433,
+  "reordered": 573,
+  "base_wins": 144,
+  "base_rate": 0.5,
+  "paired_diff": -0.034722222222222224,
+  "paired_ci": 0.05523895219686275
+ },
+ "cody": {
+  "games": 288,
+  "wins": 134,
+  "rate": 0.4652777777777778,
+  "first": [
+   77,
+   144
+  ],
+  "calls": 10233,
+  "reordered": 566,
+  "base_wins": 136,
+  "base_rate": 0.4722222222222222,
+  "paired_diff": -0.006944444444444444,
+  "paired_ci": 0.054533294709359664
+ },
+ "mooo-v4": {
+  "games": 288,
+  "wins": 200,
+  "rate": 0.6944444444444444,
+  "first": [
+   110,
+   144
+  ],
+  "calls": 10392,
+  "reordered": 615,
+  "base_wins": 207,
+  "base_rate": 0.71875,
+  "paired_diff": -0.024305555555555556,
+  "paired_ci": 0.04763888888888889
+ }
+}

@@ -1,0 +1,23 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amethyst-steel-ccq       value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amethyst-steel-ccq       value 0 policy true
+[1/10 11s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[2/10 15s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[3/10 28s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[4/10 33s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[5/10 33s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[6/10 40s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[7/10 52s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[8/10 56s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[9/10 57s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[10/10 60s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+
+10 matches in 60.1s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NOEXPOSE    amethyst-steel-ccq          15   5-0-5   15-12
+2   EXPOSE      amethyst-steel-ccq          15   5-0-5   12-15
+
+games won, row vs column:
+              NOEXPOSE     EXPOSE
+NOEXPOSE             -      15-12
+EXPOSE           12-15          -

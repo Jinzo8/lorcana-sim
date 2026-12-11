@@ -29,12 +29,24 @@ fn which(g: &Game, u: Uid) -> String {
     }
 }
 
+/// advise._paid: what playing card u costs now ("N ink", or "free" when a discount covers it all)
+fn paid(g: &Game, u: Uid) -> String {
+    let p = g.c(u).owner;
+    let d = g.c(u).d;
+    let n = if d.is_char() { g.char_cost(p, u, d.cost) } else { g.other_cost(p, u) };
+    if n == 0 && d.cost > 0 {
+        "free".into()
+    } else {
+        format!("{n} ink")
+    }
+}
+
 /// advise.describe(g, a)
 pub fn describe(g: &Game, a: &Action) -> String {
     let n = |u: &Uid| name(g, *u);
     match a {
         Action::Ink(u) => format!("Ink {}", n(u)),
-        Action::Play(u) => format!("Play {} ({} ink)", n(u), g.c(*u).d.cost),
+        Action::Play(u) => format!("Play {} ({})", n(u), paid(g, *u)),
         Action::Shift(u, t, _) => format!("Shift {} onto {}", n(u), n(t)),
         Action::Sing(u, s) => format!("Sing {} with {}", n(u), s.iter().map(n).collect::<Vec<_>>().join(", ")),
         Action::Quest(u) => format!("Quest with {} (+{} lore)", which(g, *u), ab::lore_value(g, *u)),

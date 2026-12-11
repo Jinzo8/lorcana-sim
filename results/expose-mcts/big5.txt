@@ -1,0 +1,43 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true circle-of-life-worlds    value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true circle-of-life-worlds    value 0 policy true
+[1/30 8s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[2/30 8s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[3/30 8s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[4/30 10s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[5/30 13s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[6/30 17s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[7/30 19s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[8/30 20s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[9/30 22s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[10/30 23s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[11/30 27s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[12/30 27s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[13/30 30s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[14/30 33s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[15/30 33s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[16/30 36s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[17/30 37s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[18/30 43s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[19/30 44s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[20/30 44s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[21/30 45s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[22/30 49s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[23/30 52s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[24/30 56s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[25/30 57s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[26/30 59s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[27/30 60s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[28/30 66s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[29/30 67s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[30/30 68s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+
+30 matches in 67.7s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   EXPOSE      circle-of-life-worlds       60 20-0-10   48-32
+2   NOEXPOSE    circle-of-life-worlds       30 10-0-20   32-48
+
+games won, row vs column:
+                EXPOSE   NOEXPOSE
+EXPOSE               -      48-32
+NOEXPOSE         32-48          -

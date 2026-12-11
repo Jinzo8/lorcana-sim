@@ -161,3 +161,59 @@ recurred sweeper matters.
 
 **Default (Hayden, 2026-12-11):** `recur=3` is on for every roster bot (`bot_config`); `+cfg:recur=0` turns it off.
 The ladder gauntlet entries are pinned with `+cfg:mull_model=0,recur=0` so they play as rated.
+
+## Control vs aggro with the search bots, and the mulligan (2026-12-11)
+
+`mooo+search` on both sides, Circle of Life and Emerald/Amethyst vs Amber/Steel and Princess Aggro, 16 deals each,
+both seats (jobs `mull-sweep/jobs-*.jsonl`; the control seat's bot name is the only change between arms).
+
+**Early turns match humans.** Over the control deck's first five turns the bot plays 0.26 / 0.69 / 0.93 / 0.85 /
+0.96 characters per turn and quests 0.6 times in all. Human control seats in the spectated games: 0.33 / 0.62 /
+0.72 / 0.84 / 0.92 characters per turn, and they quest about as little (12 to 88 turns per turn number). Aggro
+plays 7.5 characters and quests 8.2 times in those five turns, in the sim and with people alike.
+
+**The mulligan does not.** Against Amber/Steel and Princess, Circle of Life sends back Malicious, To Wither a Flower,
+Circle of Life and Prince Phillip about 100% of the time, but keeps Milo Thatch (7) 93% and Don Karnage (6) 99%.
+duels.ink players keep (all matchups pooled): Malicious 32%, Wither 24%, Milo 12%, Don Karnage 16%. In keep-7 MOOO
+games (`mull_data --hero-mull keep7`, 668 Circle of Life hands vs those two decks) hands holding Malicious won
+29.1% vs 17.6% without, Wither 27.4% vs 19.7%. The learned model averages over every opponent (the runners don't
+show colours before the mulligan), and the human keep rates are pooled too, so neither sees the matchup.
+
+**`mull_sweep=W`** (`rust/src/bot/mullmodel.rs` `sweep_bonus`, opt-in `+cfg:mull_sweep=1`): a keep that holds a
+card costing 4 or less whose text hits "each opposing" character gets +0.1 x W win chance, unless the opponent is
+shown as slow. Composes with `hand_mull`. Malicious kept 0% -> 83%, Wither 0% -> 53%; cards sent back 3.8 -> 3.4.
+
+Paired, 128 games per arm:
+
+| Run | All | Circle of Life | Emerald/Amethyst |
+| --- | --- | --- | --- |
+| main db4d460 | 20.3% -> 20.3% (+0.0 ± 7.2) | +4.7 ± 12.7 | -4.7 ± 6.8 |
+| main 2af8346 (`mull-sweep/`) | 18.0% -> 20.3% (+2.3 ± 7.0) | 18.8% -> 26.6% (+7.8 ± 12.6) | 17.2% -> 14.1% (-3.1 ± 6.1) |
+
+Neither run is significant. The direction is the same both times: Circle of Life gains and Emerald/Amethyst loses
+a little.
+
+Circle of Life only, 64 fresh deals per aggro deck, both seats, current main (`mull-sweep/col-256/`, 256 games per
+arm): **27.0% -> 30.1% (+3.1 ± 5.3)**; vs Amber/Steel 27.3% -> 26.6% (-0.8 ± 6.7), vs Princess 26.6% -> 33.6%
+(+7.0 ± 8.2); 48 results changed. All three Circle of Life runs together: **+4.2 ± 4.6 over 384 paired games**.
+That leans positive, just short of significant. The gain is against Princess, not Amber/Steel. Emerald/Amethyst
+should stay off.
+
+**v2 (Hayden, 2026-12-11): Wither needs a damage source, and Malicious + Wither is an opening combo.** To Wither a
+Flower ("each opposing damaged") now counts only when the keep also holds a card that deals damage by itself
+(text: "deal ... damage" or "damage counter", e.g. Malicious, Don Karnage - Debonair Pirate, Piercing Attack).
+A keep holding a damage sweeper and a damaged-only sweeper (Malicious + Wither) gets double the bonus. Same 1,500
+keep-or-not deals: hands dealt both now keep both 38 of 44 (v1: 0; old: 0); Wither without Malicious is kept 17 of
+51 (v1: 40). Same 256 paired games: **27.0% -> 28.9% (+2.0 ± 4.8)**; Amber/Steel -1.6 ± 6.5, Princess +5.5 ± 7.0
+(`col-256/paired-sweep-v2.jsonl`). Same picture as v1: small, positive, not proven.
+
+**Default (Hayden, 2026-12-11):** on for any deck holding both Malicious, Mean, and Scary and To Wither a Flower
+(read from card text: a cheap "each opposing" sweeper that deals damage plus one that hits damaged characters).
+Among the proven lists that is Circle of Life; Emerald/Ruby (outside the pool) has both too. Emerald/Amethyst has
+Malicious but no Wither, so it mulligans as before. Roster bots get `mull_sweep_col` (weight 1 for such decks).
+Decks the learned mulligan model doesn't know (Emerald/Ruby) use the keep-rate mulligan, which has no win-chance
+scale to add to, so `mullmodel::sweep_keep` takes a sent-back sweeper out of the mulligan when keeping it raises
+the bonus. Check, 3,000 MOOO mulligans across the 9 proven decks plus Emerald/Ruby, vs Amber/Steel and Princess:
+Circle of Life kept Malicious 18 of 20 and both cards 5 of 6; Emerald/Ruby 0 of 27 before, 26 of 27 after (both
+cards 7 of 8); Emerald/Amethyst 0 of 28. `+cfg:mull_sweep_col=0` turns it off; `+cfg:mull_sweep=W` turns it on
+for every deck. The ladder gauntlet is pinned with `mull_sweep_col=0`. No win-rate test on Emerald/Ruby.

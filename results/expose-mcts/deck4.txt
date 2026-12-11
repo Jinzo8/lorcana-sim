@@ -1,0 +1,23 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true princess-aggro-worlds    value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true princess-aggro-worlds    value 0 policy true
+[1/10 37s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[2/10 108s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[3/10 109s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[4/10 163s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[5/10 197s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[6/10 208s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[7/10 241s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[8/10 271s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[9/10 390s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[10/10 407s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+
+10 matches in 406.7s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   EXPOSE      princess-aggro-worlds       18   6-0-4   15-11
+2   NOEXPOSE    princess-aggro-worlds       12   4-0-6   11-15
+
+games won, row vs column:
+                EXPOSE   NOEXPOSE
+EXPOSE               -      15-11
+NOEXPOSE         11-15          -

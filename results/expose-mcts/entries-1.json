@@ -1,0 +1,12 @@
+[
+ {
+  "name": "EXPOSE",
+  "bot": "mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true",
+  "deck": "amber-steel-worlds"
+ },
+ {
+  "name": "NOEXPOSE",
+  "bot": "mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true",
+  "deck": "amber-steel-worlds"
+ }
+]

@@ -1,0 +1,43 @@
+EXPOSE      mooo+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amber-steel-worlds       value 0 policy true
+NOEXPOSE    mooo-noexpose+search:algo=mcts,iters=100,cands=6,depth=3,quest_cand=true amber-steel-worlds       value 0 policy true
+[1/30 22s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[2/30 33s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[3/30 60s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[4/30 72s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+[5/30 84s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[6/30 94s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[7/30 122s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[8/30 129s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[9/30 144s] NOEXPOSE vs EXPOSE: 0-2 (EXPOSE)
+[10/30 175s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[11/30 193s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[12/30 199s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[13/30 210s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[14/30 236s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[15/30 236s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[16/30 240s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[17/30 247s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[18/30 259s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[19/30 264s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[20/30 270s] EXPOSE vs NOEXPOSE: 2-0 (EXPOSE)
+[21/30 276s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[22/30 282s] NOEXPOSE vs EXPOSE: 1-2 (EXPOSE)
+[23/30 345s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[24/30 351s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[25/30 372s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[26/30 389s] EXPOSE vs NOEXPOSE: 1-2 (NOEXPOSE)
+[27/30 459s] NOEXPOSE vs EXPOSE: 2-0 (NOEXPOSE)
+[28/30 501s] NOEXPOSE vs EXPOSE: 2-1 (NOEXPOSE)
+[29/30 507s] EXPOSE vs NOEXPOSE: 2-1 (EXPOSE)
+[30/30 612s] EXPOSE vs NOEXPOSE: 0-2 (NOEXPOSE)
+
+30 matches in 612.0s on 4 threads
+
+#   bot         deck                       pts matches   games
+1   NOEXPOSE    amber-steel-worlds          51 17-0-13   43-36
+2   EXPOSE      amber-steel-worlds          39 13-0-17   36-43
+
+games won, row vs column:
+              NOEXPOSE     EXPOSE
+NOEXPOSE             -      43-36
+EXPOSE           36-43          -

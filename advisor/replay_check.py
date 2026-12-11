@@ -19,6 +19,9 @@ Each suggested plan is played out again on the sim game the advice was built on 
                         Clawhauser, ...) played first while the plan plays another character after it
 - warn   after-alone    such a card played as the first character while another character fits in the ink before it
 - warn   info-first     a move that draws or looks at cards comes after other moves it could have gone before
+                        (not when an earlier step made it cheaper, e.g. Grandmother Willow before a free Bobby)
+- warn   inked-discount the plan inks a character that a later step's discount makes affordable this turn
+                        (inking Bobby Zimuruski, then playing Grandmother Willow, who would have made him free)
 - warn   missed-ink     the plan never inks although we haven't inked this turn and hold an inkable card
 - warn   same-name      a step uses a card with the same name as one an earlier step exerted, without saying
                         "the other" (reads like the exerted card acting twice)
@@ -43,7 +46,7 @@ CASES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "replay_cases")
 SOURCES = [CASES, os.path.join(ROOT, "data", "live-games"), os.path.join(ROOT, "data", "flagged", "flags.jsonl"),
            os.path.join(ROOT, "data", "replays")]
 SEVERITY = {"after-alone": "warn", "illegal": "error", "hidden-info": "error", "order-after": "error", "info-first": "warn",
-            "missed-ink": "warn", "same-name": "warn", "engine-split": "warn", "fallback": "note"}
+            "missed-ink": "warn", "inked-discount": "warn", "same-name": "warn", "engine-split": "warn", "fallback": "note"}
 
 _INFO = re.compile(r"\bDRAWS?\b|LOOK AT THE TOP|REVEALS? THE TOP")
 _QUESTS = ("THIS CHARACTER QUESTS", "SHE QUESTS", "HE QUESTS", "THEY QUEST")
@@ -110,6 +113,12 @@ def _moved(a, b):
     return a[2] != b[2] and a[3] != b[3]
 
 
+def _cost(g, u):
+    """What playing card u costs in g right now (discounts included)."""
+    c = g.c(u)
+    return g.char_cost(c.owner, u, c.d.cost) if c.d.type == "character" else g.other_cost(c.owner, u)
+
+
 def _issue(kind, step, text):
     return {"kind": kind, "severity": SEVERITY[kind], "step": step, "text": text}
 
@@ -128,6 +137,8 @@ def check_plan(g, pols, me, raw, shown=None, first_legal=None):
     is_char = lambda x, a: a[0] in ("play", "shift") and x.c(a[1]).d.type == "character"
     exerted_by = {}           # name -> uid exerted earlier in the plan
     seen_non_info = None      # first step that isn't ink or an information move
+    inked_chars = []          # (step, uid) of characters the plan inked
+    flagged_ink = set()
     for i, a in enumerate(raw):
         if a[0] == "end":
             break
@@ -145,16 +156,16 @@ def check_plan(g, pols, me, raw, shown=None, first_legal=None):
             issues.append(_issue("order-after", i, f"'{text}' comes before the other character the plan plays, so "
                                                    "its 'if you played another character this turn' is wasted"))
         elif is_char(h, a) and h.name(a[1]) in AFTER_CHAR and not h.players[me].chars_played:
-            cost = h.c(a[1]).d.cost
-            room = h.ink_available(me) - cost
+            room = h.ink_available(me) - _cost(h, a[1])
             setup = [b for b in legal if is_char(h, b) and b[0] == "play" and h.name(b[1]) not in AFTER_CHAR
-                     and h.c(b[1]).d.cost <= room]
+                     and _cost(h, b[1]) <= room]
             if setup:
                 issues.append(_issue("after-alone", i, f"'{text}' is the first character this turn, but "
                                                        f"{h.name(setup[0][1])} fits in the ink before it and would "
                                                        "turn on its 'if you played another character' ability"))
         if info_move(h, a):
-            if seen_non_info is not None and a in start_legal:
+            cheaper = a[0] == "play" and _cost(h, a[1]) < _cost(g, a[1])    # an earlier step set it up
+            if seen_non_info is not None and a in start_legal and not cheaper:
                 issues.append(_issue("info-first", i, f"'{text}' draws or looks at cards but comes after "
                                                       f"'{seen_non_info}'; information first"))
         elif a[0] != "ink" and seen_non_info is None:
@@ -169,7 +180,10 @@ def check_plan(g, pols, me, raw, shown=None, first_legal=None):
                     issues.append(_issue("same-name", i, f"'{shown_t.split('  [')[0]}' uses a second {n} right after "
                                                          "another step exerted the first one; say 'the other'"))
                 exerted_by.setdefault(n, u)
+        if a[0] == "ink" and h.c(a[1]).d.type == "character":
+            inked_chars.append((i, a[1]))
         before = _where(h, hidden)
+        in_hand = {h.name(u) for u in h.players[me].hand if u not in hidden}
         n0 = len(h.log_lines)
         try:
             h.do(a)
@@ -180,10 +194,20 @@ def check_plan(g, pols, me, raw, shown=None, first_legal=None):
         after = _where(h, hidden)
         touched = {u for u in hidden if _moved(before.get(u), after.get(u))}
         own = {h.name(u) for u in _uids(a)}
-        leaked = sorted({h.name(u) for u in touched if h.name(u) not in own and h.name(u) in out_text})
+        # a name we can see in our own hand isn't a leak (Bobby discarding the second Grandmother Willow)
+        leaked = sorted({h.name(u) for u in touched if h.name(u) not in own and h.name(u) not in in_hand and
+                         h.name(u) in out_text})
         if leaked:
             issues.append(_issue("hidden-info", i, f"step {i + 1} names {len(leaked)} card(s) that a hidden deck or "
                                                    "hand would only show when it happens"))
+        if a[0] in ("play", "shift") and h.active == me:
+            for k, y in inked_chars:
+                c = h.c(y)
+                if y not in flagged_ink and h.char_cost(me, y, c.d.cost) < c.d.cost and \
+                        h.char_cost(me, y, c.d.cost) <= h.ink_available(me):
+                    flagged_ink.add(y)
+                    issues.append(_issue("inked-discount", k, f"'Ink {h.name(y)}' puts a character in the inkwell that "
+                                                              f"'{text}' makes affordable this turn; ink another card"))
     if not g.players[me].inked and not any(a[0] == "ink" for a in raw) and \
             any(g.c(u).d.inkable for u in g.players[me].hand) and any(a[0] == "ink" for a in start_legal):
         issues.append(_issue("missed-ink", None, "the plan never inks, with an inkable card in hand and no ink yet "
