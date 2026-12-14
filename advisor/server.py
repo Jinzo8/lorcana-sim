@@ -16,6 +16,7 @@ POST /review   body: .replay.gz bytes -> {"markdown": review}
 POST /facts    body: {"duels": <snapshot>, "my_deck"?, "opp_deck"?, "opp_inked"?} -> deck/discard counts and warnings
                for the overlay's hover info (advisor/facts.py; counting only, no AI)
 POST /advise also takes {"duels": <raw duels.ink snapshot>, "my_deck"?, "opp_deck"?}
+--brain <braincana v0 run folder>: /advise answers also carry BRAIN's view under "brain" (advisor/brain_bridge.py)
 Only listens on localhost. No dependencies beyond the standard library.
 """
 import argparse
@@ -38,6 +39,7 @@ from .mydeck import deck_for, remember
 # turn numbers that jump around, and no live updates. They are not real games, so they are not logged.
 DECOY_RE = re.compile(r'"decoy-[0-9]')
 _decoy_games = set()
+BRAIN = None   # advisor.brain_bridge.Bridge when started with --brain
 
 
 def has_decoys(v):
@@ -178,6 +180,8 @@ class Handler(BaseHTTPRequestHandler):
                     track_discounts(body["duels"])
                     body["state"] = to_state(body["duels"])
                     body["duels"] = slim(body["duels"])
+                    if BRAIN and body.get("type") == "snapshot":
+                        BRAIN.seen(body["duels"])
                 log_event(gid, body)
                 return self._send(200, {"ok": True})
             ai = body.pop("ai", None)
@@ -204,6 +208,8 @@ class Handler(BaseHTTPRequestHandler):
                 state = body
                 state.pop("_meta", None)
             adv = advise(state, ai=ai)
+            if BRAIN and isinstance(body.get("duels"), dict):
+                adv = dict(adv, brain=BRAIN.ask(slim(body["duels"])))
             log_event(gid, {"type": "advice", "state": state, "advice": adv})
             self._send(200, adv)
         except Exception as e:   # report, don't crash the server mid-game
@@ -219,7 +225,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--brain", help="a braincana v0 run folder: add BRAIN's view to each answer")
+    ap.add_argument("--brain-device", default="cpu")
     args = ap.parse_args()
+    if args.brain:
+        global BRAIN
+        from .brain_bridge import Bridge
+        BRAIN = Bridge(args.brain, args.brain_device)
+        print(f"BRAIN's view on, from {args.brain}")
     srv = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     srv.verbose = args.verbose
     print(f"Lorcana advisor listening on http://127.0.0.1:{args.port}  (Ctrl+C to stop)")
