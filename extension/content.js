@@ -597,6 +597,12 @@
       // the headline, so a plan that replays cards already played doesn't read as current
       body += `<div class="adv${stale}">`;
       body += `<div class="best">${esc(advice.best?.text)}</div>`;
+      // BRAIN's view (server started with --brain): its top moves by chance and its win chance; shown beside the advice, never in its place
+      const br = advice.brain;
+      if (br && br.moves && br.moves.length) {
+        body += `<div class="brain"><b>BRAIN</b> <span class="muted">(win ${Math.round(100 * br.win)}%${br.hand === false ? ", no hand shown: board moves only" : ""})</span><ol>${br.moves.slice(0, 3).map((m) =>
+          `<li>${esc(m.move)} <span class="muted">${Math.round(100 * m.p)}%</span></li>`).join("")}</ol></div>`;
+      } else if (br && br.error) body += `<div class="muted">BRAIN: ${esc(br.error)}</div>`;
       const md = advice.mulligan_detail;
       if (md && md.cards) {
         if (settings.badges && s && s.phase === "mulligan" && badgeFound === 0)
@@ -655,7 +661,7 @@
   button.flag{background:#4a2f33;border-color:#7a4a50} .flagbox textarea{width:100%;box-sizing:border-box;background:#1b1e2e;color:#eee;border:1px solid #556;border-radius:5px;font:13px system-ui;margin-top:4px}
   .c{padding:8px 10px} .muted{color:#99a;font-size:11px} .err{color:#ff8a80} .warn{color:#ffd180;font-size:12px;margin-top:6px}
   .caution{color:#ffab91;font-size:12px;border-left:3px solid #ff7043;padding:3px 6px;margin:4px 0;background:rgba(255,112,67,.08)}
-  .best{font-size:18px;font-weight:700;color:#ffe082;margin:6px 0} .adv.stale{opacity:.45} .note{color:#c5e1a5;margin:4px 0}
+  .best{font-size:18px;font-weight:700;color:#ffe082;margin:6px 0} .brain{margin:4px 0 6px;padding:4px 6px;border-left:3px solid #80cbc4} .brain ol{margin:2px 0 0 18px;padding:0} .adv.stale{opacity:.45} .note{color:#c5e1a5;margin:4px 0}
   .race{font-size:12px;color:#b3c7ff;margin-bottom:4px} ul{margin:4px 0 0 16px;padding:0;font-size:13px}
   .lbl{color:#aab;font-size:11px;text-transform:uppercase;margin-top:6px} ol{margin:4px 0 0 18px;padding:0}
   table{font-size:12px;border-collapse:collapse} td{padding:1px 4px;vertical-align:top} td:first-child{color:#99a;text-align:right}
