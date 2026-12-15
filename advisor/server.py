@@ -17,6 +17,8 @@ POST /facts    body: {"duels": <snapshot>, "my_deck"?, "opp_deck"?, "opp_inked"?
                for the overlay's hover info (advisor/facts.py; counting only, no AI)
 POST /advise also takes {"duels": <raw duels.ink snapshot>, "my_deck"?, "opp_deck"?}
 --brain <braincana v0 run folder>: /advise answers also carry BRAIN's view under "brain" (advisor/brain_bridge.py)
+POST /brain    body: {"duels": <snapshot>} -> {"brain": BRAIN's view alone} (null without --brain), for a prompt on
+               screen, when the overlay asks no advice
 Only listens on localhost. No dependencies beyond the standard library.
 """
 import argparse
@@ -150,7 +152,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"error": "not found"})
 
     def do_POST(self):
-        if self.path not in ("/advise", "/log", "/review", "/flag", "/facts"):
+        if self.path not in ("/advise", "/log", "/review", "/flag", "/facts", "/brain"):
             return self._send(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length", 0))
@@ -168,6 +170,12 @@ class Handler(BaseHTTPRequestHandler):
                 remember(body["duels"])
                 my_deck = deck_for(body["duels"].get("id"), LOG_DIR) or body.get("my_deck")
                 return self._send(200, facts(body["duels"], my_deck, body.get("opp_deck"), body.get("opp_inked")))
+            if self.path == "/brain":
+                # BRAIN's view alone, for a prompt on screen (the overlay asks no advice then): its answer to the
+                # choice, from the same bridge and cache as /advise, so the snapshot joins the game's history once
+                if not isinstance(body.get("duels"), dict):
+                    return self._send(400, {"error": "needs a duels.ink snapshot"})
+                return self._send(200, {"brain": BRAIN.ask(slim(body["duels"])) if BRAIN else None})
             if self.path == "/log":
                 gid = body.pop("game_id", None)
                 if any(isinstance(body.get(k), dict) and has_decoys(body[k]) for k in ("duels", "state", "last_state")):

@@ -99,6 +99,9 @@
     const mine = s.phase === "mulligan" || (s.phase !== "wait" && s.phase !== "finished" && s.active === s.me && !(s._meta && s._meta.prompt));
     // spectator mode: log both players for the human-opponent model (tools/human_model.py), never ask for advice
     if (settings.auto && mine && !spectating()) requestAdvice();
+    // a prompt on screen gets no advice, but BRAIN (server started with --brain) may answer the choice itself
+    if (settings.auto && !spectating() && s.duels && s._meta && s._meta.prompt) requestBrainPrompt();
+    else { brainPrompt = null; brainPromptFor = ""; }
   }
   let loggedResult = false, decoySeen = false;
 
@@ -243,6 +246,18 @@
     if (pending) { pending = false; requestAdvice(); }   // the game moved on while we were thinking
   }
   let pending = false, adviceFor = "", adviceStale = false;
+
+  // BRAIN's answer to a prompt on screen: the server's /brain, a snapshot at a time (the newest wins)
+  let brainPrompt = null, brainPromptFor = "";
+  async function requestBrainPrompt() {
+    const forKey = lastKey;
+    if (forKey === brainPromptFor) return;
+    brainPromptFor = forKey;
+    const r = await api("/brain", { duels: JSON.parse(forKey) });
+    if (forKey !== lastKey) return;   // the screen moved on
+    brainPrompt = r.ok && r.data ? r.data.brain : null;
+    render();
+  }
 
   // counting-only facts (deck, discard, lethal, ink) for the hover info and warnings: cheap, so asked on every change
   async function requestFacts() {
@@ -588,7 +603,14 @@
       body += `<div class="mullnote">Opponent put back ${oppMull} card${oppMull === 1 ? "" : "s"} in their mulligan.</div>`;
     if (busy) body += `<div class="muted">Thinking…</div>`;
     if (error) body += `<div class="err">${esc(error)}</div>`;
-    if (s && s._meta && s._meta.prompt) body += `<div class="note">Finish the choice on screen first.</div>`;
+    if (s && s._meta && s._meta.prompt) {
+      body += `<div class="note">Finish the choice on screen first.</div>`;
+      const bp = brainPrompt;
+      if (bp && bp.options && bp.options.length)
+        body += `<div class="brain"><b>BRAIN</b> <span class="muted">(${esc(bp.kind || bp.prompt || "choice")}${bp.source ? " from " + esc(bp.source) : ""})</span><ol>${bp.options.slice(0, 3).map((o) =>
+          `<li>${esc(o.option)} <span class="muted">${Math.round(100 * o.p)}%</span></li>`).join("")}</ol></div>`;
+      else if (bp && (bp.wait || bp.error)) body += `<div class="muted">BRAIN: ${esc(bp.wait || bp.error)}</div>`;
+    }
     else if (s && s.phase !== "mulligan" && s.active !== s.me && s.phase !== "finished") body += `<div class="note">Opponent's turn: next suggestion when your turn starts.</div>`;
     if (advice) {
       const stale = busy || adviceStale ? " stale" : "";
@@ -602,7 +624,11 @@
       if (br && br.moves && br.moves.length) {
         body += `<div class="brain"><b>BRAIN</b> <span class="muted">(win ${Math.round(100 * br.win)}%${br.hand === false ? ", no hand shown: board moves only" : ""})</span><ol>${br.moves.slice(0, 3).map((m) =>
           `<li>${esc(m.move)} <span class="muted">${Math.round(100 * m.p)}%</span></li>`).join("")}</ol></div>`;
-      } else if (br && br.error) body += `<div class="muted">BRAIN: ${esc(br.error)}</div>`;
+      } else if (br && br.mulligan) {
+        const back = br.put_back || [];
+        body += `<div class="brain"><b>BRAIN</b> <span class="muted">(mulligan)</span> ${back.length ? "Put back: " + back.map(esc).join(", ") : "Keep all"}${br.hand && br.hand.length ? `<table class="mull">${br.hand.map((c) =>
+          `<tr><td class="${c.p_back > 0.5 ? "back" : "keep"}">${c.p_back > 0.5 ? "Put back" : "Keep"}</td><td>${esc(c.card)} <span class="muted">${Math.round(100 * c.p_back)}% back</span></td></tr>`).join("")}</table>` : ""}</div>`;
+      } else if (br && (br.error || (br.wait && s && s.phase === "mulligan"))) body += `<div class="muted">BRAIN: ${esc(br.error || br.wait)}</div>`;
       const md = advice.mulligan_detail;
       if (md && md.cards) {
         if (settings.badges && s && s.phase === "mulligan" && badgeFound === 0)
